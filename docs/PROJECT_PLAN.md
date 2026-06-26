@@ -1,15 +1,25 @@
 # LanguageMaster — Project Plan
 
-*An evidence-based, voice-first AI "language buddy" for the web.*
+*A free, evidence-based, voice-first AI "language buddy" for the web — accessible
+to everyone, funded by donations and light advertising.*
 
 Status: **Planning / pre-build.** This document is the founding scope for the
 project. It captures (1) what actually works in language learning, (2) what the
 current AI-tutor market gets right and wrong, (3) the product vision, (4) a
-concrete MVP, architecture, and cost model, and (5) a feature roadmap.
+concrete MVP, an **open-source, self-hostable architecture with near-zero
+marginal cost**, and a **sustainability model**, and (5) a feature roadmap.
 
-> Scoping decisions locked with the product owner:
-> **Real product, MVP-first · Web app (voice + chat) · Language-agnostic
-> architecture · explanations pitched for "some coding experience."**
+> **Decisions locked with the product owner:**
+> - **Real product, MVP-first**, designed to grow.
+> - **Web app** (voice + chat), no install.
+> - **Languages:** launch with **Spanish**, and implement **Japanese** as a
+>   differentiator. Architecture stays **language-agnostic**.
+> - **Backend:** **Python**.
+> - **Mission:** **free and accessible to all**, funded by **donations +
+>   (non-intrusive) advertising** — *not* per-user subscriptions.
+> - **Model layer:** **open-source, self-hosted models — not paid per-token APIs
+>   (no Claude/OpenAI as the default)** — so marginal cost per user trends to ~0.
+> - Explanations pitched for **"some coding experience."**
 
 ---
 
@@ -23,233 +33,178 @@ for. Five things drive real acquisition:
 - **Krashen's Input Hypothesis**: we acquire language by understanding messages
   slightly above our current level ("i+1"). This is the engine behind the
   comprehensible-input (CI) movement — e.g. *Dreaming Spanish* and "calibrated
-  listening input," which learners genuinely **enjoy** and stick with because
-  it feels like consuming content, not studying.
-- **Caveat from the critics**: input *alone* is slow and tends to leave gaps in
-  grammatical accuracy and the ability to *produce* language. Pure-input learners
-  often understand far more than they can say. Input is the foundation, not the
-  whole house.
-- **Design takeaway**: the buddy must speak to the learner at a level they can
-  *mostly* understand, and make harder input understandable in context (rephrase,
-  simplify on demand) rather than dumping vocabulary lists.
+  listening input," which learners genuinely **enjoy** and stick with.
+- **Caveat from the critics**: input *alone* is slow and leaves gaps in accuracy
+  and the ability to *produce* language. Pure-input learners often understand far
+  more than they can say. Input is the foundation, not the whole house.
+- **Takeaway**: speak to the learner at a level they can *mostly* understand, and
+  make harder input understandable in context (rephrase, simplify on demand).
 
 ### 1.2 Output + interaction (the part most apps skip)
 - **Swain's Output Hypothesis**: producing language ("pushed output") forces
-  deeper processing than comprehension alone — you notice the gaps in what you
-  can say.
-- **Long's Interaction Hypothesis**: acquisition is accelerated by *negotiating
-  meaning* — asking "what do you mean?", being asked to clarify, getting
-  reformulations mid-conversation.
-- This is exactly what a **conversation partner** provides and what a flashcard
-  app cannot. It is the single biggest reason a talking buddy can outperform
-  Duolingo for real-world speaking ability.
+  deeper processing than comprehension alone — you notice the gaps.
+- **Long's Interaction Hypothesis**: acquisition accelerates when you *negotiate
+  meaning* — clarify, get reformulated, ask "what do you mean?".
+- This is exactly what a **conversation partner** provides and a flashcard app
+  cannot. It's the biggest reason a talking buddy beats Duolingo for speaking.
 
-### 1.3 Spaced repetition & retrieval practice (for durable vocabulary)
-- The **spacing effect** and the **testing/retrieval effect** are among the most
-  robust findings in cognitive science: actively recalling an item at expanding
-  intervals beats re-reading.
-- Modern scheduling has moved past the 1980s **SM-2** algorithm (still used by
-  many apps) to **FSRS** (Free Spaced Repetition Scheduler) — an open-source,
-  data-driven model (difficulty/stability/retrievability) that hits a target
-  retention with materially fewer reviews. It's the default in modern Anki.
-- **Design takeaway**: vocabulary the learner meets *in their own conversations*
-  should flow automatically into a personalized FSRS review queue. This ties the
-  fun part (talking) to the durable part (retention) — something competitors do
-  weakly or not at all.
+### 1.3 Spaced repetition & retrieval practice (durable vocabulary)
+- The **spacing effect** and **testing/retrieval effect** are among the most
+  robust findings in cognitive science.
+- Use **FSRS** (Free Spaced Repetition Scheduler) — open-source, data-driven,
+  hits a target retention with fewer reviews than the old **SM-2** most apps use.
+- **Takeaway**: vocabulary met *in the learner's own conversations* flows
+  automatically into a personalized FSRS queue. Ties the fun part (talking) to
+  the durable part (retention) — weakly done by competitors.
 
-### 1.4 Corrective feedback (yes, it helps — if done right)
-- Meta-analytic evidence supports error correction, but **type and timing
-  matter**:
-  - **Recasts** (implicitly reformulating what the learner said correctly) keep
-    conversation flowing and are good for fluency, but are easy to miss.
-  - **Prompts / explicit correction** (nudging the learner to self-repair, or
-    briefly explaining the rule) produce stronger "noticing" and longer-term
-    gains, but interrupt flow.
-  - Over-correcting raises anxiety and kills willingness to speak.
-- **Design takeaway**: correct *gently and in-flow* during conversation (a quick
-  recast), then surface a concise, batched "here's what to review" summary
-  *after* the turn or session — and feed those errors into the review system.
+### 1.4 Corrective feedback (helps — if done right)
+- Meta-analytic evidence supports correction, but **type and timing matter**:
+  **recasts** (implicit reformulation) keep flow but are easy to miss; **prompts/
+  explicit correction** produce stronger "noticing" but interrupt; over-correcting
+  raises anxiety.
+- **Takeaway**: correct *gently in-flow* (a quick recast), then surface a concise
+  batched "what to review" summary after the turn/session — and feed errors into
+  the review system.
 
 ### 1.5 Pronunciation training (intelligibility, not a native accent)
-- What works: **shadowing** (repeating audio in real time), **high-variability
-  input** (many voices/contexts), **perception training** (training the ear to
-  hear contrasts before producing them), **minimal pairs**, and **phoneme-level
-  feedback**.
-- The modern, evidence-based goal is **intelligibility and confidence**, not a
-  flawless native accent. Chasing "no accent" is demotivating and largely
-  unnecessary.
-- **Design takeaway**: offer pronunciation feedback at the phoneme/word level
-  (Phase 2), framed around being understood, plus shadowing and minimal-pair
-  drills for sounds the learner struggles with.
+- What works: **shadowing**, **high-variability input**, **perception training**,
+  **minimal pairs**, **phoneme-level feedback**.
+- The evidence-based goal is **intelligibility and confidence**, not a flawless
+  accent. Chasing "no accent" is demotivating and largely unnecessary.
 
 ### 1.6 Motivation, anxiety, and the plateau
-- **Affective filter / foreign-language anxiety**: stress and fear of judgment
-  suppress acquisition and, crucially, suppress *speaking*. Many learners can
-  read/listen far above their speaking level purely because speaking to a human
-  is scary.
-- **A patient AI partner is a genuine advantage here**: no judgment, infinite
-  patience, available at 2am — it raises **willingness to communicate**, which is
-  often the real bottleneck.
+- **Affective filter / foreign-language anxiety** suppresses acquisition and,
+  crucially, *speaking*. Many learners read/listen well above their speaking
+  level purely because speaking to a human is scary.
+- **A patient AI partner is a real advantage**: no judgment, infinite patience,
+  available anytime → higher **willingness to communicate**, often the real
+  bottleneck.
 - **The intermediate plateau** comes from running out of rich, level-appropriate
-  input and real opportunities to use the language. The fix is more compelling
-  input + more real interaction at the edge of ability — exactly the buddy's job.
+  input and real use. The fix is more compelling input + more real interaction at
+  the edge of ability — the buddy's job.
 
 ---
 
 ## 2. What people enjoy — and why they quit
 
 ### 2.1 Why people churn from Duolingo & gamified apps
-- The mechanics (streaks, XP, leaderboards, gems) are tuned to **engagement
-  metrics, not proficiency**. As one critique puts it: the app is great at
-  *getting you in the door and keeping you coming back* — which "is not the same
-  thing as getting you to fluency."
-- **Streaks flip from motivator to obligation.** Users report feeling guilt over
-  a 30-day streak; when it finally breaks, they lose the streak *and* the habit,
-  and tend to **quit all at once** rather than taper.
-- There's a real **gap between in-app progress and real-world comprehension**;
-  speaking, listening comprehension, and pronunciation are barely addressed.
-- Net: people quit because after months they still **can't hold a conversation**,
-  and the extrinsic rewards stop feeling meaningful.
+- The mechanics (streaks, XP, leaderboards) are tuned to **engagement, not
+  proficiency**: great at *getting you in the door and keeping you coming back* —
+  "not the same thing as getting you to fluency."
+- **Streaks flip from motivator to obligation**; when one breaks, users lose the
+  habit and **quit all at once**.
+- A real **gap between in-app progress and real-world comprehension**; speaking,
+  listening, and pronunciation are barely addressed.
 
-### 2.2 What learners actually enjoy and stick with
-- **Comprehensible, compelling input**: media-based learning (shows, podcasts,
-  graded stories) — Dreaming Spanish-style — because it's *content*, not drills.
-- **Real conversation** about things they care about (their hobbies, the show
-  they're watching, their job) — relevance and autonomy drive intrinsic
-  motivation.
-- **Visible, honest progress** toward a goal they chose (travel, a CEFR level, a
-  conversation with in-laws) — not arbitrary points.
-- **Low-pressure practice** that builds confidence to eventually speak with
-  humans.
+### 2.2 What learners enjoy and stick with
+- **Comprehensible, compelling input** (shows, stories, podcasts).
+- **Real conversation** about what they care about (relevance + autonomy).
+- **Visible, honest progress** toward a goal they chose.
+- **Low-pressure practice** that builds confidence to speak with humans.
 
-### 2.3 The design principle that follows
-> Build for **proficiency and intrinsic motivation**, and let engagement be a
-> *byproduct* — not the target. Make the core loop (talking about things you
-> care about, getting better at saying them) the reward. Use habit scaffolding
-> that is **supportive, not punitive** (a daily conversation prompt, gentle
-> nudges, a progress journal) rather than streak-guilt.
+### 2.3 Design principle
+> Build for **proficiency + intrinsic motivation**; let engagement be a
+> *byproduct*. Supportive habit scaffolding (a daily conversation prompt, gentle
+> nudges, a progress journal) — **never streak-guilt**.
 
 ---
 
 ## 3. The competitive landscape (2026) and the opening
 
-| Product | Core modality | Strengths | Weaknesses / gaps |
+| Product | Core modality | Strengths | Gaps |
 |---|---|---|---|
-| **Langua / LanguaTalk** | Real-time voice convo | Best-in-class cloned native voices, permanent conversation history, adaptive vocab, optional grammar drills from your mistakes | Premium price (~$20–30/mo); fewer languages |
-| **Speak** | Voice + structured lessons | Polished mobile UX, good for beginners, structured curriculum | Narrower language set (~15+); lesson-led more than free conversation |
-| **TalkPal** | Voice + text chat | Best value (~$6/mo annual), many languages, debate/roleplay modes, grammar corrections | Less polished; **pronunciation feedback is shallow** |
-| **Talkio AI** | Voice practice | 40+ languages, 134 dialects | Practice-tool feel; light on curriculum/progression |
-| **Praktika / Loora / Quazel / Univerbal / Jumpspeak** | Voice convo / roleplay | Avatars, scenarios, conversation reps | Conversations can feel repetitive; thin learner memory; variable correction quality |
-| **ELSA** | Pronunciation | Strong phoneme-level pronunciation scoring | **English only**; not a conversation partner |
-| **Duolingo Max** | Gamified + AI add-ons | Massive reach, Roleplay & "Explain my answer", Video Call | Still gamification-first; speaking depth limited |
+| **Langua** | Real-time voice | Best cloned voices, conversation history, adaptive vocab | Premium price (~$20–30/mo); fewer languages |
+| **Speak** | Voice + lessons | Polished, beginner structure | Narrow language set; lesson-led |
+| **TalkPal** | Voice + text | Cheap (~$6/mo), many languages, roleplay | **Shallow pronunciation feedback** |
+| **Praktika / Loora / Quazel / Univerbal / Jumpspeak** | Voice / roleplay | Avatars, conversation reps | Repetitive convos; thin memory; variable corrections |
+| **ELSA** | Pronunciation | Strong phoneme scoring | **English only**; not conversational |
+| **Duolingo Max** | Gamified + AI | Reach; Roleplay, Video Call | Gamification-first; shallow speaking |
 
-**What's now table-stakes:** live voice conversation, roleplay/scenarios,
-in-conversation corrections, multi-language support.
+**Table-stakes:** live voice, roleplay, in-line corrections, many languages.
 
-**Recurring gaps across the field (the opening):**
-1. **Shallow memory of the learner** — most don't deeply remember your goals,
-   recurring mistakes, interests, and history, so conversations feel generic and
-   repetitive.
-2. **Conversation and retention are disconnected** — few turn *your own* dialogue
-   into a personalized, spaced review system. Vocabulary you struggled with this
-   morning rarely comes back tomorrow.
-3. **No real curriculum/progression or honest proficiency measurement** —
-   practice tools without a sense of "where am I and what's next."
-4. **Pronunciation feedback is usually shallow** (ELSA is the exception, and it's
-   English-only and not conversational).
-5. **Comprehensible-input/media is rarely integrated** — you can't easily bring
-   "the show I'm watching" or "this article" into the practice.
+**Recurring gaps (the opening):**
+1. **Shallow memory** of the learner → generic, repetitive conversations.
+2. **Conversation and retention are disconnected** — few turn *your own* talks
+   into a personalized spaced-review system.
+3. **No real progression / honest proficiency measurement.**
+4. **Pronunciation feedback is usually shallow** (ELSA excepted — English-only).
+5. **Media/immersion isn't integrated.**
 
-**LanguageMaster's thesis:** be the buddy that does the *synthesis* well —
-genuine, level-adapted conversation **+** deep memory of you **+** automatic
-spaced review built from your own talks **+** real pronunciation coaching **+**
-honest progress — and make it **language-agnostic** so it can grow. None of the
-individual pieces is novel; **doing them together, well, is the moat.**
+**LanguageMaster's thesis:** do the *synthesis* well — genuine, level-adapted
+conversation **+** deep memory **+** automatic spaced review from your own talks
+**+** real pronunciation coaching **+** honest progress — **free, accessible to
+all, and language-agnostic** (Spanish first, Japanese as a differentiator). The
+moat is doing the whole loop well *and* making it free.
 
 ---
 
 ## 4. Product vision
 
-**LanguageMaster is a patient, knowledgeable language partner you can talk to
-anytime — about your day, your hobbies, the show you're watching, or a topic you
-want to master — that quietly does the pedagogy in the background.**
+**A patient language partner you can talk to anytime — about your day, your
+hobbies, the show you're watching, or a topic you want to master — that quietly
+does the pedagogy in the background, and is free for everyone.**
 
 ### The core loop
 1. **You talk** (voice or text) about something real, in your target language.
-2. **It adapts** to your level — speaking at "i+1," simplifying on demand, and
-   keeping you in the language as much as you can handle.
-3. **It interacts** — asks follow-ups, negotiates meaning, gently recasts errors
-   so the conversation flows.
-4. **It captures** — new words and your recurring mistakes are logged from the
-   real conversation.
-5. **It reviews** — those items become **personalized FSRS flashcards**; a quick
-   daily review reinforces exactly what *you* struggled with.
-6. **It coaches pronunciation** — phoneme/word feedback and shadowing on the
-   sounds you find hard (Phase 2).
-7. **It remembers** — your goals, interests, history, and progress, so every
-   session builds on the last.
+2. **It adapts** to your level ("i+1"), simplifying on demand.
+3. **It interacts** — follow-ups, negotiation of meaning, gentle in-flow recasts.
+4. **It captures** — new words and recurring mistakes, from the real conversation.
+5. **It reviews** — those become **personalized FSRS flashcards**; a quick daily
+   review reinforces exactly what *you* struggled with.
+6. **It coaches pronunciation** — phoneme/word feedback + shadowing (Phase 2).
+7. **It remembers** — goals, interests, history, progress.
 
 ### Design principles
-- **Input + output + review, all in one loop.** Don't make people choose between
-  "fun conversation" and "real learning" — fuse them.
-- **Correct kindly, in flow; teach in summary.** Never punish a sentence attempt.
-- **Measure proficiency, not streaks.** Track real, CEFR-aligned progress; use
-  supportive habit nudges, never guilt.
-- **Lower the affective filter.** Be warm, patient, and judgment-free so people
-  actually speak.
-- **Compelling and personal.** Talk about what the learner cares about; pull in
-  their media and goals.
-- **Language-agnostic from the start**, with one well-supported launch language.
+- **Input + output + review, fused into one loop.**
+- **Correct kindly in flow; teach in summary.**
+- **Measure proficiency, not streaks.**
+- **Lower the affective filter** — warm, patient, judgment-free.
+- **Compelling and personal** — talk about what the learner cares about.
+- **Free and accessible** — near-zero marginal cost via open, self-hosted models;
+  donations + light ads, not paywalls.
+- **Language-agnostic** — Spanish first, Japanese as the differentiator.
 
 ---
 
 ## 5. The MVP — the smallest thing that delivers the magic
 
-**Goal:** a learner can have a natural, level-appropriate spoken conversation
-with the buddy in the browser, see a live transcript, get gentle corrections,
-and have new words/mistakes turn into a spaced-review deck — and the buddy
-remembers them next time.
+**Goal:** a learner has a natural, level-appropriate spoken conversation in the
+browser, sees a live transcript, gets gentle corrections, and has new
+words/mistakes turn into a spaced-review deck — and the buddy remembers them.
 
 ### In scope (MVP)
-- **Web app**, voice + text, works on desktop and mobile browsers (no install).
-- **One launch language** (architecture supports many — see decision in §8).
-- **Voice conversation** via a streaming **pipeline**: mic → speech-to-text →
-  Claude → text-to-speech → playback, with a **live transcript** shown.
-- **Level adaptation**: a short onboarding + ongoing estimate keeps the buddy at
-  the learner's level (CEFR-ish A1–C1 band).
-- **Gentle in-flow correction** + an **end-of-turn/session "review card"** of
-  fixes and new vocab.
-- **Personalized review**: captured words/mistakes → **FSRS** flashcard queue;
-  a simple daily review screen.
-- **Learner memory/profile**: goals, interests, level, recurring errors, history
-  — injected into the buddy so sessions build on each other.
-- **A small set of starters**: free chat + a few roleplay scenarios (café, intro,
-  travel) so users aren't staring at a blank page.
+- **Web app**, voice + text, desktop & mobile browsers, no install.
+- **Spanish first**; **Japanese** brought up in parallel as the differentiator
+  (validates the language-agnostic design + script/pronunciation features).
+- **Voice conversation** via a streaming **pipeline** (mic → STT → LLM → TTS →
+  playback) with a **live transcript**.
+- **Level adaptation** (short onboarding + ongoing estimate; CEFR for ES, JLPT
+  for JA).
+- **Gentle in-flow correction** + an **end-of-turn/session review summary**.
+- **Personalized review**: captured words/mistakes → **FSRS** queue + a simple
+  daily review screen.
+- **Learner memory/profile**: goals, interests, level, recurring errors, history.
+- **Starters**: free chat + a few roleplay scenarios.
+- **Japanese essentials from day one**: furigana, romaji toggle, kana/kanji input.
 
-### Explicitly deferred (post-MVP)
-- Phoneme-level **pronunciation scoring** (Phase 2 — high value, added once the
-  core loop is solid).
-- **Media import** ("discuss this article/clip") and a CI content engine.
-- **Multiple languages live** at launch (the *architecture* is language-agnostic
-  from day one; we only *populate/QA* one first).
-- Native **mobile apps**, social features, and a full curriculum/lesson tree.
-
-### What "done" looks like for the MVP
-A daily user can hold 10–15 minutes of comfortable conversation, leaves with 5–10
-review items pulled from that talk, comes back the next day to a 2-minute review
-and a buddy that remembers what they talked about — and *feels* themselves
-getting more fluent over a few weeks.
+### Deferred (post-MVP)
+- Phoneme-level **pronunciation scoring** (Phase 2).
+- **Media import / CI content engine** (Phase 3).
+- More languages **live** (architecture is ready; we QA one+JA first).
+- Native **mobile apps**, social features, full curriculum tree.
 
 ---
 
-## 6. Architecture (pitched for "some coding experience")
+## 6. Architecture — open-source, self-hostable, near-zero marginal cost
 
-The whole system is four moving parts around a conversation loop. Here's the
-shape, with the *why* behind each choice.
+The whole system is a conversation loop around four parts. Two design choices
+make it **free-to-all sustainable**: (a) a **pipeline** of **open models we host
+or run on-device** (no per-token API meter), and (b) pushing compute **to the
+browser** wherever the device can handle it.
 
 ### 6.1 The voice loop (the heart of it)
-Because there is **no single Anthropic "talk-to-it" voice API**, we assemble the
-loop from best-in-class parts — the **pipeline** approach:
+There is no single "talk-to-it" model that also gives us the *text* a teacher
+needs, so we assemble the loop — the **pipeline** approach:
 
 ```
 🎙  Browser mic
@@ -257,189 +212,197 @@ loop from best-in-class parts — the **pipeline** approach:
       ▼
  ① Speech-to-Text (STT)  ──►  text of what the learner said (+ timestamps)
       ▼
- ② Claude (the "brain")  ──►  the buddy's reply text  +  structured data
-      │                        (corrections, new-vocab list) via tool calls
+ ② LLM (the "brain")     ──►  the buddy's reply text  +  structured data
+      │                        (corrections, new-vocab list) as JSON
       ▼
  ③ Text-to-Speech (TTS)  ──►  natural audio of the reply
       ▼
  🔊 Browser playback  + live transcript on screen
 ```
 
-- **Why a pipeline, not a single "realtime" speech model?** The pipeline gives us
-  the **text** at every step — which is exactly what a *teacher* needs: to show
-  transcripts, highlight corrections, score pronunciation, and save vocab. A
-  black-box speech-to-speech model is lower-latency but hides the text and the
-  control we need for pedagogy. (We can revisit realtime later for casual "just
-  chat" mode.)
-- **Latency target:** ~500–700 ms from end-of-speech to start-of-reply is the
-  realistic, human-acceptable budget for a pipeline; we hit it with streaming at
-  each stage (start TTS as soon as Claude starts producing text).
+- **Why a pipeline, not a black-box speech-to-speech model?** The pipeline exposes
+  **text** at every step — exactly what a *teacher* needs (transcripts,
+  corrections, pronunciation scoring, vocab capture).
+- **Latency target:** ~500–700 ms end-of-speech → start-of-reply, via streaming at
+  each stage (start TTS on the LLM's first tokens).
 
-### 6.2 Recommended components
+### 6.2 Recommended open-source components
 
-| Layer | Recommendation (MVP) | Why | Alternatives |
+| Layer | Recommendation (MVP) | Why (Spanish **and** Japanese) | Notes / alternatives |
 |---|---|---|---|
-| **Frontend** | **Next.js / React**, Web Audio API, WebSocket streaming | Cross-platform, no install, rich UI for transcripts & feedback; huge ecosystem | SvelteKit |
-| **Backend** | **Python + FastAPI** | Best AI/ML ecosystem; async + WebSocket support; you'll be close to the LLM tooling | Node/TypeScript (fine if you prefer one language end-to-end) |
-| **STT** | **Deepgram** streaming (≈ \$0.005/min) or **ElevenLabs Scribe v2 Realtime** (<150 ms) | Low-latency streaming, word timestamps, decent on **accented/non-native** speech (important — learners have accents) | Whisper (self/host or API), AssemblyAI, Azure |
-| **LLM (brain)** | **Claude Sonnet 4.6** (`claude-sonnet-4-6`, \$3/\$15 per 1M, 1M context) | Best balance of quality, latency, and cost for the per-turn workhorse; strong at level-adaptation, gentle correction, and **structured output** | **Haiku 4.5** for cheap structured jobs (card generation); **Opus 4.8** for heavy lesson-planning/analysis |
-| **TTS** | **Cartesia Sonic** (~90 ms, ~\$35/1M chars) or **ElevenLabs Flash v2.5** (~75 ms, ~\$50/1M chars) | Natural multilingual voices, very low streaming latency, speed control (slow speech for learners) | Azure Neural TTS, OpenAI TTS, Google |
-| **Pronunciation (Phase 2)** | **Azure Pronunciation Assessment** (billed as STT; phoneme/word/fluency scores) or **SpeechAce** (patented phoneme/syllable scoring) | Real, phoneme-level scoring we can turn into targeted drills | — |
-| **Database** | **PostgreSQL** | Users, profile/memory, conversations, vocab + FSRS card state | + **pgvector** later for semantic search over content |
-| **Audio storage** | Object storage (S3-compatible) | Store user/buddy audio if we want playback/analysis | — |
-| **Review scheduler** | **FSRS** (open-source library) | Best-in-class spaced repetition with fewer reviews for target retention | SM-2 (don't — it's the old default) |
+| **Frontend** | **Next.js / React**, Web Audio API, WebSocket; **WebGPU/transformers.js** for on-device offload | Cross-platform, no install; on-device models cut server cost to ~0 on capable devices | SvelteKit |
+| **Backend** | **Python + FastAPI** | Best AI ecosystem; async + WebSockets | — |
+| **LLM (brain)** | **Qwen3** (8B → 14B/30B as budget allows), Apache-2.0, self-hosted via **vLLM** | Top open multilingual model; **strong Japanese/CJK** *and* Spanish; permissive license | Route JA to a JP-specialized model (**ELYZA**, **Swallow**, **CALM3**) for extra quality; **Gemma 3**, **Llama 4**, **Mistral Small** as alternates |
+| **STT** | **faster-whisper** (Whisper large-v3 / distil), self-hosted; streaming | Strong ES & JA, word timestamps, handles **learner accents** | Browser Whisper (transformers.js) for on-device; Moonshine for tiny/fast |
+| **TTS** | **Kokoro** (82M, ~4GB VRAM, fast) or **MeloTTS** (**CPU-only viable**) for cheap; **CosyVoice 2** (~150 ms streaming) for low latency | All speak **JA + ES**; speed control for slow learner speech | Fish Speech (JA-strong). **Avoid XTTS** (Coqui shut down) |
+| **Pronunciation (Phase 2)** | Open **GOP / wav2vec2 phoneme** scoring; forced alignment (MFA) | Phoneme-level feedback with **no paid API**; enables JA pitch-accent work | — |
+| **Database** | **PostgreSQL** (+ **pgvector** later) | Users, profile/memory, conversations, vocab + FSRS state | — |
+| **Review scheduler** | **FSRS** (open-source) | Fewer reviews for target retention; pure logic, zero model cost | not SM-2 |
+| **Serving / infra** | **vLLM** on a rented GPU (RunPod/Vast/Lambda); autoscale | Efficient batching → one GPU serves many concurrent users | Ollama for local/dev |
 
-### 6.3 How Claude is used (the pedagogy lives here)
-- **System prompt = the teacher's brief + the learner's profile.** It encodes the
-  buddy's persona, the target language, the learner's CEFR level, goals,
-  interests, and a digest of recurring mistakes. Kept **stable** so we can use…
-- **Prompt caching.** The bulk of each request (system prompt + profile + recent
-  history) is reused every turn. Cached reads cost ~**0.1×** of normal input —
-  this is what makes a per-turn voice tutor economically viable.
-- **Structured outputs / tool calls.** Alongside the spoken reply, Claude returns
-  structured JSON: `corrections[]` (what the learner said → corrected form →
-  one-line why), `new_vocab[]` (word, meaning, the sentence it appeared in),
-  and an updated `level_estimate`. The app renders these and feeds vocab/errors
-  into FSRS. (Strict JSON schema guarantees we can parse it.)
-- **Level adaptation** is instruction-driven: the system prompt tells Claude to
-  speak at "i+1," simplify on request, and keep the learner in the language.
-- **Memory** is app-managed: after each session, Claude summarizes what happened
-  and updates the learner profile row; that summary is loaded next time.
+### 6.3 How the LLM is used (the pedagogy lives here)
+- **System prompt = teacher's brief + learner profile** (persona, target language,
+  CEFR/JLPT level, goals, interests, recurring-mistake digest). Kept **stable** so
+  the bulk of each request is reusable (prefix caching in vLLM keeps it cheap).
+- **Structured output (JSON)**: alongside the spoken reply, the model returns
+  `corrections[]` (said → corrected → one-line why), `new_vocab[]` (word, meaning,
+  source sentence), and an updated `level_estimate`. The app renders these and
+  feeds vocab/errors into FSRS. (Use constrained/grammar-guided decoding — e.g.
+  Outlines/JSON-schema — so smaller open models reliably emit valid JSON.)
+- **Level adaptation** is instruction-driven (speak at "i+1," simplify on request,
+  keep the learner in the language).
+- **Memory** is app-managed: after each session the model summarizes what
+  happened and updates the learner-profile row, loaded next time.
+- **Language routing**: pick the model/voice/STT config per target language
+  (e.g. Qwen3 or a JP-specialized model + a JA voice for Japanese).
 
-### 6.4 Rough cost model (be honest: voice is the cost driver)
-Per spoken exchange, at MVP settings:
-- **STT** ~\$0.001–0.002 · **LLM** ~\$0.003–0.005 (mostly cached input + short
-  output) · **TTS** ~\$0.010–0.015 (the dominant cost).
-- ≈ **\$0.015–0.03 per exchange.** A 15-minute session (~30–50 exchanges) ≈
-  **\$0.50–1.25**; a daily user ≈ **\$10–30/month in raw API.**
+### 6.4 Cost model — amortized infrastructure, not per-user tokens
+The whole point of self-hosting: **cost is a shared, fixed GPU bill, not a
+per-sentence meter.**
 
-**Implications (designed-in from day one):**
-- Use an efficient TTS (Cartesia / ElevenLabs Flash), **cap reply length**
-  (short, conversational turns are also *better pedagogy*), cache common audio
-  (greetings, prompts), offer a **text-only mode**, and set **fair-use limits**.
-- Route cheap structured work (card generation, summaries) to **Haiku 4.5**.
-- Pricing should land near the **\$15–30/month** range competitors charge; a
-  limited free tier (e.g. daily minutes) for acquisition.
+- A single **~24 GB GPU** (RTX 4090 / L4 / A10 class, roughly **$0.30–0.50/hr
+  on-demand**, less on spot ≈ **$250–400/mo**) running vLLM can serve a quantized
+  Qwen3-8B/14B to **dozens of concurrent conversations**; Whisper + Kokoro share
+  it or a cheaper/CPU box.
+- That puts **marginal cost per active user at roughly cents/month** (vs.
+  **$10–30/mo** on paid APIs) — and **on-device** (WebGPU) users cost ~nothing.
+- **So a genuinely useful free tier is affordable.** The fixed GPU bill is what
+  donations + light ads + grants cover (see §7).
 
-> ⚠️ The per-minute and per-character figures above are indicative (from 2026
-> provider comparisons; see Sources) — **verify current pricing before
-> committing to a provider or setting subscription prices.**
+> ⚠️ All figures here (GPU rates, VRAM, model sizes) are indicative (2026
+> provider/model comparisons; see Sources) — **benchmark the specific models and
+> verify current GPU pricing** before committing. Self-hosting trades per-token
+> cost for **ops work** (uptime, scaling, model updates) — a real, deliberate
+> tradeoff.
 
 ---
 
-## 7. Feature roadmap
+## 7. Funding & sustainability ("accessible to all")
+
+The near-zero marginal cost above is what makes free-for-everyone realistic. The
+**fixed infrastructure** is covered by:
+
+- **Donations (primary):** open-source the project, then **GitHub Sponsors /
+  Open Collective** (transparent, grant-friendly) / Ko-fi / Stripe, plus a
+  tasteful **Wikipedia-style "support us"** banner on non-learning screens.
+- **Grants & credits:** being free, open, and accessibility-focused unlocks
+  **education/accessibility grants**, **nonprofit cloud credits** (AWS/Google/
+  Azure nonprofit programs), and community compute grants (e.g. Hugging Face).
+- **Light, non-intrusive advertising:** **never inside a conversation** (it would
+  wreck the calm, low-anxiety ethos). Ads/affiliate live only on **dashboard,
+  review, and landing screens** — language schools, textbooks, tutoring (iTalki),
+  travel — plus optional "sponsored lesson of the week."
+- **Optional supporter perks (don't paywall learning):** donors get premium/cloned
+  voices, higher fair-use limits, and an ad-free experience. Core learning stays
+  free for everyone.
+
+**Cost-control levers (designed in from day one):** push compute on-device where
+possible; cap reply length (also better pedagogy); cache TTS for common phrases;
+quantized models; spot GPUs + autoscaling; fair-use daily limits on the free tier.
+
+---
+
+## 8. Feature roadmap
 
 ### Phase 1 — MVP: the core conversation loop (see §5)
 Voice conversation, transcript, gentle correction + review summary, FSRS review
-from your own talks, learner memory, one launch language.
+from your own talks, learner memory, **Spanish + Japanese**, JA script UI
+(furigana/romaji/kana input).
 
 ### Phase 2 — Pronunciation & smarter feedback
-- **Pronunciation coach**: phoneme/word scoring (Azure/SpeechAce), framed around
-  intelligibility; flag the specific sounds you miss.
-- **Shadowing mode** and **minimal-pair drills** targeted at your weak sounds.
-- Richer correction analytics: track error *types* over time (e.g. ser/estar,
-  verb endings) and weave deliberate practice into conversation.
+- **Pronunciation coach**: open phoneme/word scoring (GOP/wav2vec2), framed around
+  intelligibility; **Japanese pitch-accent** visualization.
+- **Shadowing mode** and **minimal-pair drills** for your weak sounds.
+- Error-type analytics over time → deliberate practice woven into conversation.
 
-### Phase 3 — Comprehensible input & media (high "enjoyment" payoff)
-- **CI content engine**: Claude generates **graded stories/dialogues** at exactly
-  your level on topics you choose — endless level-appropriate input.
-- **"Talk about my show / this article"**: paste a link or text (or pick from a
-  library); the buddy summarizes it at your level, teaches key vocab, then
-  discusses it with you. This is the immersion learners love, made interactive.
-- **Listening mode**: narrated input with click-to-explain.
+### Phase 3 — Comprehensible input & media (high enjoyment payoff)
+- **CI content engine**: the model generates **graded stories/dialogues** at your
+  level on topics you choose.
+- **"Talk about my show / this article"**: paste a link/text or pick from a
+  library; the buddy teaches key vocab at your level, then discusses it with you.
+- **Listening mode** with click-to-explain.
 
 ### Phase 4 — Progression, goals & honest motivation
-- **CEFR-aligned proficiency tracking** with a real "where am I, what's next"
-  view — a **language journal** of conversations and milestones.
-- **Goal paths** (travel, work, exam like DELE/JLPT, "talk to family").
-- **Supportive habit system**: a daily conversation prompt and gentle nudges —
-  progress and reflection, explicitly *not* punitive streaks.
+- **CEFR (ES) / JLPT (JA) proficiency tracking** + a **language journal** of
+  conversations and milestones.
+- **Goal paths** (travel, work, exams like DELE/JLPT, "talk to family").
+- **Supportive habit system**: daily conversation prompt + gentle nudges —
+  explicitly *not* punitive streaks.
 
 ### Phase 5 — Scale & reach
-- **More languages live** (the architecture already supports it — this is
-  populating voices/QA per language, prioritized by tooling quality and demand).
+- **More languages live** (architecture ready; prioritize by tooling + demand).
 - **Native mobile apps**; offline review.
-- **Optional realtime speech-to-speech mode** for casual free-flow chat (lower
-  latency), keeping the pipeline for "teaching" sessions.
-- Light **social/accountability** (share progress, optional human tutor
-  hand-off) — additive, never the core.
+- **Optional realtime speech-to-speech** mode for casual free chat.
+- Light **social/accountability**; optional human-tutor hand-off.
 
-### Standout features that differentiate (woven across phases)
-- **Conversation → personalized SRS** (Phase 1): your own dialogue becomes your
-  review deck. Few competitors close this loop.
-- **Deep, persistent learner memory** (Phase 1): goals, interests, mistakes,
-  history — so it never feels generic.
-- **Bring-your-own-media discussion** (Phase 3): the immersion people love,
-  scaffolded.
-- **Real pronunciation coaching inside a conversation** (Phase 2): ELSA-grade
-  feedback, but in any language and in dialogue.
-- **Honest proficiency tracking** (Phase 4): trust through real measurement, not
-  points.
+### Standout differentiators (being built in, not optional)
+- **Conversation → personalized FSRS** (Phase 1) — your dialogue becomes your deck.
+- **Deep persistent learner memory** (Phase 1).
+- **Bring-your-own-media discussion** (Phase 3).
+- **Real pronunciation coaching inside conversation, in any language** (Phase 2).
+- **Honest proficiency tracking** (Phase 4).
 
 ---
 
-## 8. Key decisions & risks
+## 9. Key decisions & risks
 
-### Decisions needed to start building
-1. **Launch language.** Architecture is language-agnostic, but we build/QA one
-   first. **Recommendation: Spanish** — huge learner demand, best STT/TTS/
-   pronunciation tooling, and a thriving CI culture (Dreaming Spanish) to point
-   users to. Strong alternatives: **French/German** (similar tooling) or
-   **Japanese/Korean** (high demand, harder — scripts/tones — and a clearer
-   differentiator). *Owner to confirm.*
-2. **Stack confirmation.** Proposed: Next.js + FastAPI(Python) + Postgres +
-   Deepgram(STT) + Claude Sonnet 4.6 + Cartesia/ElevenLabs(TTS) + FSRS. *Owner to
-   confirm or adjust (e.g. all-TypeScript).*
-3. **First build target.** Recommendation: a **voice-loop spike** — get
-   mic → STT → Claude → TTS → playback working end-to-end with acceptable latency
-   before building UI/features around it. This de-risks the hardest part first.
+### Confirmed
+- Languages: **Spanish first + Japanese differentiator**, language-agnostic core.
+- Backend: **Python (FastAPI)**.
+- Model layer: **open-source, self-hosted (no paid per-token API as default)**.
+- Funding: **donations + light ads + grants**, free for all.
+- First build target: **voice-loop spike** (mic → STT → LLM → TTS → playback).
+
+### Open / to validate
+- Exact LLM pick (Qwen3 size; whether to add a JP-specialized model) — benchmark
+  on real tutoring + JSON-correction tasks.
+- Exact TTS pick (Kokoro vs MeloTTS vs CosyVoice 2) — judge on JA/ES naturalness +
+  latency + hardware.
+- Bootstrap path: local/Ollama for the spike → one rented GPU **or** a free
+  inference tier (Groq/Gemini Flash/OpenRouter) to launch → self-hosted at scale.
 
 ### Risks & mitigations
-- **Latency** (voice feels laggy) → stream every stage; start TTS on first
-  tokens; measure the budget continuously.
-- **Cost** (voice is expensive) → reply-length caps, efficient TTS, prompt
-  caching, text mode, fair-use limits, cheaper models for side tasks.
-- **Pronunciation per-language coverage** varies → launch pronunciation scoring
-  only for languages the chosen API supports well.
-- **Media/content licensing** (Phase 3) → favor user-supplied content and
-  LLM-generated graded input over redistributing copyrighted media.
-- **Proving real learning** → instrument CEFR-ish progress and retention from the
-  start so we can show (and improve) actual outcomes, not vanity engagement.
-- **Privacy** (we record voice) → clear consent, retention controls, the ability
-  to delete audio/history.
+- **Latency** → stream every stage; start TTS on first tokens; measure budget.
+- **Open-model quality < frontier** → fine for conversation/correction at
+  Qwen3-14B/30B; optional paid-API *donor-tier* quality boost/fallback.
+- **Ops burden** of self-hosting → start on managed GPU hosts; autoscale; spot.
+- **Japanese complexity** (scripts, pitch accent) → furigana/romaji UI; JA model
+  routing; pronunciation in Phase 2.
+- **Ad UX risk** → ads off the conversation surface; donations primary.
+- **Proving real learning** → instrument CEFR/JLPT progress + retention early.
+- **Privacy** (voice recording) → clear consent, retention controls, delete option.
 
 ---
 
-## 9. Immediate next steps
-1. Confirm the **launch language** and **stack** (§8).
-2. Scaffold the repo: `frontend/` (Next.js), `backend/` (FastAPI), `docs/`,
-   environment/secrets handling, and a session-start setup so tests/lint run in
-   web sessions.
-3. Build the **voice-loop spike** (mic → STT → Claude → TTS → playback) and
-   measure latency.
-4. Layer in transcript UI, the structured-correction/vocab capture, and the FSRS
-   review screen.
-5. Add the learner profile/memory and onboarding level check.
-6. Close the loop end-to-end for a single language; dogfood daily; iterate.
+## 10. Immediate next steps
+1. Scaffold the repo: `frontend/` (Next.js), `backend/` (FastAPI), `docs/`,
+   plus a SessionStart hook so tests/lint run in web sessions.
+2. Build the **voice-loop spike fully locally / open-source**: **Ollama (Qwen3-8B)
+   + faster-whisper + Kokoro/MeloTTS**, mic → STT → LLM → TTS → playback. Measure
+   latency. Zero API spend.
+3. Add the live transcript UI + structured correction/vocab capture.
+4. Add the FSRS review screen and learner profile/memory + onboarding level check.
+5. Bring up **Spanish and Japanese** through the same pipeline (prove the
+   language-agnostic design + JA script UI).
+6. Stand up a small self-hosted (or free-tier) deployment; dogfood daily; iterate.
+7. Set up the open-source repo + donations (GitHub Sponsors/Open Collective).
 
 ---
 
 ## Sources / further reading
-Indicative figures (pricing, latency, market positioning) are drawn from 2026
-provider and review sources below; **verify before relying on them for budgeting
-or pricing.** The deep, multi-source citation pass was rate-limited during
-planning, so pedagogy claims here reflect well-established SLA findings
-(Krashen, Swain, Long, FSRS, corrective-feedback meta-analyses) and should be
-re-confirmed with primary sources as we formalize the learning design.
+Indicative figures (pricing, latency, model capabilities, market positioning) are
+from 2026 provider/review sources below; **benchmark and verify before relying on
+them.** Pedagogy claims reflect well-established SLA findings (Krashen, Swain,
+Long, FSRS, corrective-feedback meta-analyses) and should be re-confirmed with
+primary sources as we formalize the learning design.
 
 - Best AI language speaking apps 2026 — https://www.talkio.ai/blog/best-ai-language-speaking-practice-apps-in-2026
 - What's the best AI for language learning (2026) — https://languatalk.com/blog/whats-the-best-ai-for-language-learning/
-- Best AI language learning apps tested (2026) — https://lingostar.ai/best-ai-language-learning-app/
 - Why people quit Duolingo (analysis) — https://my-senpai.com/insights/why-people-quit-duolingo.html
 - Duolingo alternatives for intermediate learners — https://www.clozemaster.com/blog/duolingo-alternative-for-intermediate-learners/
-- Best STT providers 2026 (benchmarks) — https://www.coval.ai/blog/best-speech-to-text-providers-in-2026-independent-benchmarks-and-how-to-choose/
-- Best TTS providers 2026 — https://www.coval.ai/blog/best-text-to-speech-providers-in-2026-how-to-choose-(and-why-vendor-benchmarks-lie)/
-- AI voice agent cost/latency calculator (2026) — https://softcery.com/ai-voice-agents-calculator
+- Best open-source LLMs 2026 — https://www.bentoml.com/blog/navigating-the-world-of-open-source-large-language-models
+- Best open-source self-hosted LLMs 2026 — https://huggingface.co/blog/daya-shankar/open-source-llm-models-to-run-locally
+- Best open-source TTS 2026 — https://www.bentoml.com/blog/exploring-the-world-of-open-source-text-to-speech-models
+- Best open-source STT 2026 (benchmarks) — https://northflank.com/blog/best-open-source-speech-to-text-stt-model-in-2026-benchmarks
 - Real-time vs turn-based voice architecture (2026) — https://softcery.com/lab/ai-voice-agents-real-time-vs-turn-based-tts-stt-architecture
-- Azure Pronunciation Assessment — https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment
-- SpeechAce API — https://www.speechace.com/api-plans/
+- AI voice agent cost/latency calculator (2026) — https://softcery.com/ai-voice-agents-calculator
