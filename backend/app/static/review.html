@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LanguageMaster · Review</title>
+<style>
+  :root { --bg:#101418; --panel:#1a2028; --ink:#e8edf2; --dim:#93a1b0; --accent:#4fc08d; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink);
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  header { width:100%; padding:.75rem 1rem; background:var(--panel); }
+  a { color:var(--accent); }
+  #card { background:var(--panel); border-radius:1rem; padding:2rem; margin-top:3rem;
+          width:min(90vw, 480px); text-align:center; }
+  #front { font-size:2rem; margin:.5rem 0; }
+  #reading { color:var(--dim); }
+  #back { display:none; margin-top:1rem; border-top:1px solid #2c3640; padding-top:1rem; }
+  #example { color:var(--dim); font-style:italic; margin-top:.5rem; }
+  button { font:inherit; border-radius:.5rem; border:1px solid #2c3640; background:#12181f;
+           color:var(--ink); padding:.6rem 1rem; cursor:pointer; margin:.25rem; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#08130d; font-weight:600; }
+  #grades { display:none; margin-top:1rem; }
+  #done { color:var(--dim); margin-top:3rem; }
+</style>
+</head>
+<body>
+<header><a href="/">← Back to conversation</a></header>
+<div id="card" hidden>
+  <div id="front"></div>
+  <div id="reading"></div>
+  <div id="back">
+    <div id="meaning"></div>
+    <div id="example"></div>
+  </div>
+  <button id="reveal" class="primary">Show answer</button>
+  <div id="grades">
+    <button data-r="1">Again</button>
+    <button data-r="2">Hard</button>
+    <button data-r="3" class="primary">Good</button>
+    <button data-r="4">Easy</button>
+  </div>
+</div>
+<div id="done" hidden></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const lang = localStorage.getItem("lm_lang") || "es";
+let queue = [], current = null;
+
+async function load() {
+  const data = await fetch(`/api/review/due?user=default&lang=${lang}`).then(r => r.json());
+  queue = data.cards;
+  next();
+}
+
+function next() {
+  current = queue.shift();
+  if (!current) {
+    $("card").hidden = true;
+    $("done").hidden = false;
+    $("done").textContent = "All done for now — go have a conversation and earn more cards 🎉";
+    return;
+  }
+  $("card").hidden = false;
+  $("front").textContent = current.term;
+  $("reading").textContent = current.reading || "";
+  $("meaning").textContent = current.meaning_en;
+  $("example").textContent = current.example;
+  $("back").style.display = "none";
+  $("grades").style.display = "none";
+  $("reveal").style.display = "inline-block";
+}
+
+$("reveal").onclick = () => {
+  $("back").style.display = "block";
+  $("grades").style.display = "block";
+  $("reveal").style.display = "none";
+};
+
+$("grades").addEventListener("click", async (e) => {
+  const rating = e.target.dataset.r;
+  if (!rating || !current) return;
+  await fetch("/api/review/grade", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ card_id: current.id, rating: Number(rating) }),
+  });
+  next();
+});
+
+load();
+</script>
+</body>
+</html>

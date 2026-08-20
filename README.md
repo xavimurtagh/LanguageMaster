@@ -9,8 +9,52 @@ review built from your own conversations.
 **Mission: accessible to all** — free, open-source, funded by donations and
 light (non-intrusive) advertising, not subscriptions.
 
-> **Status: planning / pre-build.** Full scope, research basis, architecture,
+> **Status: voice-loop spike built.** Full scope, research basis, architecture,
 > cost model, and roadmap: **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)**.
+
+## Quickstart
+
+**Try it instantly (mock mode — no models needed):**
+
+```bash
+cd backend
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/uvicorn app.main:app --reload
+# open http://localhost:8000  (canned replies + beep audio, full loop works)
+.venv/bin/pytest   # run the test suite
+```
+
+**Real models, fully local & free (Spanish + Japanese):**
+
+```bash
+# 1. LLM: install Ollama (https://ollama.com) and pull the brain
+ollama pull qwen3:8b
+
+# 2. STT + TTS: install the local extra
+cd backend && .venv/bin/pip install -e ".[local]"
+
+# 3. Kokoro TTS assets (one-time, ~350 MB) into backend/models/
+mkdir -p models
+curl -L -o models/kokoro-v1.0.onnx  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+curl -L -o models/voices-v1.0.bin   https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+
+# 4. Run with real providers
+LM_PROVIDERS=local .venv/bin/uvicorn app.main:app
+```
+
+**No GPU / weak machine?** Point the LLM at any OpenAI-compatible free tier and
+keep STT/TTS local (Whisper `small` + Kokoro run fine on CPU):
+
+```bash
+LM_PROVIDERS=local \
+LM_LLM_BASE_URL=https://api.groq.com/openai/v1 \
+LM_LLM_API_KEY=... \
+LM_LLM_MODEL=llama-3.3-70b-versatile \
+.venv/bin/uvicorn app.main:app
+```
+
+Configuration is all env vars with the `LM_` prefix — see `backend/app/config.py`.
+`/review` is the FSRS flashcard queue built from your own conversations.
 
 ## The idea in one loop
 1. You talk (voice or text) in your target language.

@@ -1,0 +1,54 @@
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from app.models import Correction
+from app.store import Store
+
+
+@pytest.fixture
+def store(tmp_path):
+    return Store(str(tmp_path / "test.db"))
+
+
+def test_profile_roundtrip(store):
+    assert store.get_profile("u1", "es") is None
+    store.upsert_profile("u1", "es", "A2", "wants to travel to Peru")
+    profile = store.get_profile("u1", "es")
+    assert profile["level"] == "A2" and "Peru" in profile["summary"]
+    store.upsert_profile("u1", "es", "B1")
+    profile = store.get_profile("u1", "es")
+    assert profile["level"] == "B1" and "Peru" in profile["summary"]
+
+
+def test_turns_history_and_recent_corrections(store):
+    corr = [Correction(original="yo sabo", corrected="yo sé")]
+    store.add_turn("u1", "es", "yo sabo", "¡Claro que sé!", corr)
+    store.add_turn("u1", "es", "gracias", "De nada.", [])
+    turns = store.recent_turns("u1", "es")
+    assert [t["user_text"] for t in turns] == ["yo sabo", "gracias"]
+    recents = store.recent_corrections("u1", "es")
+    assert recents[0].original == "yo sabo"
+
+
+def test_cards_dedupe_due_and_grading(store):
+    assert store.add_card("u1", "es", "saber", None, "to know", "Yo sé.")
+    assert not store.add_card("u1", "es", "saber", None, "dup", "dup")
+
+    due = store.due_cards("u1", "es")
+    assert len(due) == 1 and due[0]["term"] == "saber"
+
+    new_due = store.grade_card(due[0]["id"], rating=3)
+    assert new_due is not None
+    later = datetime.now(timezone.utc) + timedelta(seconds=1)
+    assert datetime.fromisoformat(new_due) > later - timedelta(seconds=2)
+
+    assert store.grade_card(99999, rating=3) is None
+
+
+def test_cards_scoped_by_user_and_language(store):
+    store.add_card("u1", "es", "saber", None, "to know", "")
+    store.add_card("u1", "ja", "知る", "しる", "to know", "")
+    assert len(store.due_cards("u1", "es")) == 1
+    assert len(store.due_cards("u2", "es")) == 0
+    assert store.due_cards("u1", "ja")[0]["reading"] == "しる"
