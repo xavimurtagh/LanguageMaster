@@ -3,17 +3,22 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 from app.config import settings
 from app.languages import LANGUAGES, LEVELS
 from app.models import GradeIn
 from app.providers import get_providers
 from app.store import Store
+from app.tutor.level import suggest_level
+from app.tutor.memory import update_profile_summary
 from app.tutor.session import run_turn, send_greeting
 
 STATIC_DIR = Path(__file__).parent / "static"
+
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI):
@@ -24,6 +29,13 @@ async def _lifespan(app: FastAPI):
 
 app = FastAPI(title="LanguageMaster", lifespan=_lifespan)
 
+# The Next.js dev server runs on :3000 and talks to this backend directly.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
@@ -46,6 +58,32 @@ def health() -> dict:
         "languages": {code: cfg.name_en for code, cfg in LANGUAGES.items()},
         "levels": LEVELS,
     }
+
+
+class LevelIn(BaseModel):
+    user: str = "default"
+    lang: str
+    level: str
+
+
+@app.get("/api/profile")
+def profile(user: str = "default", lang: str = "es") -> dict:
+    store: Store = app.state.store
+    row = store.get_profile(user, lang)
+    level = row["level"] if row else "A1"
+    return {
+        "level": level,
+        "summary": row["summary"] if row else None,
+        "suggested_level": suggest_level(level, store.level_estimates(user, lang)),
+    }
+
+
+@app.post("/api/profile/level")
+def set_level(body: LevelIn) -> dict:
+    if body.lang not in LANGUAGES or body.level not in LEVELS:
+        return {"ok": False, "error": "unknown language or level"}
+    app.state.store.upsert_profile(body.user, body.lang, body.level)
+    return {"ok": True, "level": body.level}
 
 
 @app.get("/api/review/due")
@@ -89,6 +127,7 @@ async def conversation_ws(
         level=level,
         user_id=user,
     )
+    turns_done = 0
     try:
         await send_greeting(**common)
         while True:
@@ -97,9 +136,14 @@ async def conversation_ws(
                 break
             if message.get("bytes") is not None:
                 await run_turn(stt=stt, audio=message["bytes"], **common)
+                turns_done += 1
             elif message.get("text") is not None:
                 data = json.loads(message["text"])
                 if data.get("type") == "user_text":
                     await run_turn(stt=stt, text=data.get("text", ""), **common)
+                    turns_done += 1
     except WebSocketDisconnect:
         pass
+    finally:
+        if turns_done:
+            await update_profile_summary(llm, store, lang_cfg, user)

@@ -9,20 +9,36 @@ review built from your own conversations.
 **Mission: accessible to all** — free, open-source, funded by donations and
 light (non-intrusive) advertising, not subscriptions.
 
-> **Status: voice-loop spike built.** Full scope, research basis, architecture,
-> cost model, and roadmap: **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)**.
+> **Status: voice loop + memory + Next.js frontend built.** Full scope, research
+> basis, architecture, cost model, and roadmap:
+> **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)**.
+
+What works today: sentence-streamed voice conversation (Spanish + Japanese) with
+live transcript, gentle in-flow corrections + per-turn analysis, vocab flowing
+into an FSRS review deck, **session memory** (Kai summarizes each session into a
+learner profile it reads next time), **automatic level suggestions** from your
+recent turns, Japanese **furigana/romaji** rendering, and per-turn latency
+readouts.
 
 ## Quickstart
 
 **Try it instantly (mock mode — no models needed):**
 
 ```bash
+# Backend (terminal 1)
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/uvicorn app.main:app --reload
-# open http://localhost:8000  (canned replies + beep audio, full loop works)
-.venv/bin/pytest   # run the test suite
+.venv/bin/uvicorn app.main:app --reload      # http://localhost:8000
+.venv/bin/pytest                             # 47-test suite
+
+# Frontend (terminal 2)
+cd frontend
+npm install && npm run dev                   # http://localhost:3000
 ```
+
+The frontend talks to the backend at `http://localhost:8000` by default; set
+`NEXT_PUBLIC_BACKEND_URL` to change it. (A no-Node fallback demo UI is also
+served by the backend itself at `http://localhost:8000`.)
 
 **Real models, fully local & free (Spanish + Japanese):**
 

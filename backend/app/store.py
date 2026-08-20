@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS turns (
     created_at TEXT NOT NULL,
     user_text TEXT NOT NULL,
     reply_text TEXT NOT NULL,
-    corrections_json TEXT NOT NULL DEFAULT '[]'
+    corrections_json TEXT NOT NULL DEFAULT '[]',
+    level_estimate TEXT
 );
 CREATE TABLE IF NOT EXISTS cards (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -48,6 +49,10 @@ class Store:
         self._db_path = db_path
         with self._conn() as conn:
             conn.executescript(_SCHEMA)
+            try:  # migration for pre-level_estimate spike databases
+                conn.execute("ALTER TABLE turns ADD COLUMN level_estimate TEXT")
+            except sqlite3.OperationalError:
+                pass
 
     def _conn(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self._db_path)
@@ -78,6 +83,14 @@ class Store:
                 (user_id, language, level, summary, _now_iso()),
             )
 
+    def update_summary(self, user_id: str, language: str, summary: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """UPDATE profiles SET summary=?, updated_at=?
+                   WHERE user_id=? AND language=?""",
+                (summary, _now_iso(), user_id, language),
+            )
+
     # -- turns --------------------------------------------------------------
 
     def add_turn(
@@ -87,12 +100,13 @@ class Store:
         user_text: str,
         reply_text: str,
         corrections: list[Correction],
+        level_estimate: str | None = None,
     ) -> None:
         with self._conn() as conn:
             conn.execute(
                 """INSERT INTO turns (user_id, language, created_at, user_text,
-                                      reply_text, corrections_json)
-                   VALUES (?,?,?,?,?,?)""",
+                                      reply_text, corrections_json, level_estimate)
+                   VALUES (?,?,?,?,?,?,?)""",
                 (
                     user_id,
                     language,
@@ -100,8 +114,19 @@ class Store:
                     user_text,
                     reply_text,
                     json.dumps([c.model_dump() for c in corrections]),
+                    level_estimate,
                 ),
             )
+
+    def level_estimates(self, user_id: str, language: str, limit: int = 10) -> list[str]:
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT level_estimate FROM turns
+                   WHERE user_id=? AND language=? AND level_estimate IS NOT NULL
+                   ORDER BY id DESC LIMIT ?""",
+                (user_id, language, limit),
+            ).fetchall()
+        return [r["level_estimate"] for r in rows]
 
     def recent_turns(self, user_id: str, language: str, limit: int = 6) -> list[dict]:
         with self._conn() as conn:

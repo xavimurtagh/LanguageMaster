@@ -61,6 +61,20 @@
 const $ = (id) => document.getElementById(id);
 let ws = null, mediaRecorder = null, chunks = [], currentBuddyEl = null;
 
+// TTS arrives as one wav per sentence; play strictly in order.
+const audioQueue = [];
+let audioPlaying = false;
+function playNextAudio() {
+  if (audioPlaying) return;
+  const url = audioQueue.shift();
+  if (!url) return;
+  audioPlaying = true;
+  const a = new Audio(url);
+  const done = () => { URL.revokeObjectURL(url); audioPlaying = false; playNextAudio(); };
+  a.onended = done; a.onerror = done;
+  a.play().catch(done);
+}
+
 const state = {
   lang: localStorage.getItem("lm_lang") || "es",
   level: localStorage.getItem("lm_level") || "A2",
@@ -101,8 +115,8 @@ function connect() {
   ws.onclose = () => { $("talk").disabled = $("textInput").disabled = $("send").disabled = true; };
   ws.onmessage = (ev) => {
     if (ev.data instanceof ArrayBuffer) {
-      const url = URL.createObjectURL(new Blob([ev.data], { type: "audio/wav" }));
-      new Audio(url).play().catch(() => {});
+      audioQueue.push(URL.createObjectURL(new Blob([ev.data], { type: "audio/wav" })));
+      playNextAudio();
       return;
     }
     const m = JSON.parse(ev.data);

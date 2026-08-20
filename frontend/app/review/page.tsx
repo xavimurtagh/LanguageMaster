@@ -1,0 +1,77 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { BACKEND_URL } from "@/lib/config";
+import type { ReviewCard } from "@/lib/types";
+
+const USER = "default";
+
+export default function ReviewPage() {
+  const [queue, setQueue] = useState<ReviewCard[] | null>(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const lang = localStorage.getItem("lm_lang") ?? "es";
+    fetch(`${BACKEND_URL}/api/review/due?user=${USER}&lang=${lang}`)
+      .then((r) => r.json())
+      .then((data) => setQueue(data.cards))
+      .catch(() => setQueue([]));
+  }, []);
+
+  const current = queue?.[0];
+
+  async function grade(rating: number) {
+    if (!current) return;
+    await fetch(`${BACKEND_URL}/api/review/grade`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ card_id: current.id, rating }),
+    });
+    setQueue((q) => (q ? q.slice(1) : q));
+    setRevealed(false);
+  }
+
+  return (
+    <div className="review-shell">
+      <header className="topbar" style={{ width: "100%" }}>
+        <a href="/">← Back to conversation</a>
+      </header>
+
+      {queue === null && <div className="review-done">Loading…</div>}
+
+      {queue !== null && !current && (
+        <div className="review-done">
+          All done for now — go have a conversation and earn more cards 🎉
+        </div>
+      )}
+
+      {current && (
+        <div className="review-card">
+          <div className="review-front">{current.term}</div>
+          <div className="review-reading">{current.reading}</div>
+          {revealed ? (
+            <>
+              <div className="review-back">
+                <div>{current.meaning_en}</div>
+                <div className="review-example">{current.example}</div>
+              </div>
+              <div className="review-grades">
+                <button onClick={() => grade(1)}>Again</button>
+                <button onClick={() => grade(2)}>Hard</button>
+                <button className="primary" onClick={() => grade(3)}>
+                  Good
+                </button>
+                <button onClick={() => grade(4)}>Easy</button>
+              </div>
+            </>
+          ) : (
+            <button className="primary" onClick={() => setRevealed(true)}>
+              Show answer
+            </button>
+          )}
+          <div className="review-count">{queue.length} card(s) due</div>
+        </div>
+      )}
+    </div>
+  );
+}

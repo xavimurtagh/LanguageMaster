@@ -22,20 +22,20 @@ def recv(ws):
     return ("bytes", message["bytes"])
 
 
-def collect_turn(ws):
-    """Read messages until the analysis arrives; return them keyed by type."""
-    seen = {"reply_deltas": [], "audio": None}
+def read_until(ws, stop_type):
+    """Collect a message sequence; audio chunks can interleave anywhere."""
+    seen = {"audio": [], "reply_deltas": []}
     while True:
         kind, payload = recv(ws)
         if kind == "bytes":
-            seen["audio"] = payload
+            seen["audio"].append(payload)
             continue
         if payload["type"] == "reply_delta":
             seen["reply_deltas"].append(payload["text"])
-        else:
-            seen[payload["type"]] = payload
-            if payload["type"] == "analysis":
-                return seen
+            continue
+        seen[payload["type"]] = payload
+        if payload["type"] == stop_type:
+            return seen
 
 
 def test_health_reports_mock_mode(client):
@@ -44,25 +44,26 @@ def test_health_reports_mock_mode(client):
     assert set(data["languages"]) == {"es", "ja"}
 
 
-def test_text_turn_produces_reply_audio_analysis_and_cards(client):
+def test_text_turn_full_flow(client):
     with client.websocket_connect("/ws?lang=es&level=A2&user=t1") as ws:
-        kind, greeting = recv(ws)
-        assert kind == "json" and greeting["type"] == "greeting" and greeting["text"]
-        kind, audio = recv(ws)
-        assert kind == "bytes" and audio[:4] == b"RIFF"
+        opening = read_until(ws, "ready")
+        assert opening["greeting"]["text"].startswith("¡Hola!")
+        assert len(opening["audio"]) >= 2  # greeting spoken sentence-by-sentence
+        assert all(a[:4] == b"RIFF" for a in opening["audio"])
 
         ws.send_text(json.dumps({"type": "user_text", "text": "yo sabo hablar"}))
-        seen = collect_turn(ws)
+        seen = read_until(ws, "analysis")
 
         assert seen["reply"]["text"].startswith("¡Qué bien!")
         assert "".join(seen["reply_deltas"]) == seen["reply"]["text"]
-        assert seen["audio"][:4] == b"RIFF"
+        assert len(seen["audio"]) == 3  # three sentences -> three audio chunks
+        assert "first_token_ms" in seen["timing"] and "total_ms" in seen["timing"]
         assert seen["analysis"]["corrections"][0]["corrected"] == "yo sé"
         assert seen["analysis"]["cards_added"] == ["saber"]
+        assert seen["analysis"]["suggested_level"] is None  # not enough samples yet
 
     due = client.get("/api/review/due?user=t1&lang=es").json()["cards"]
     assert [c["term"] for c in due] == ["saber"]
-
     graded = client.post(
         "/api/review/grade", json={"card_id": due[0]["id"], "rating": 3}
     ).json()
@@ -70,27 +71,50 @@ def test_text_turn_produces_reply_audio_analysis_and_cards(client):
     assert client.get("/api/review/due?user=t1&lang=es").json()["cards"] == []
 
 
-def test_audio_turn_goes_through_stt(client):
+def test_audio_turn_and_japanese_ruby(client):
     with client.websocket_connect("/ws?lang=ja&level=A1&user=t2") as ws:
-        recv(ws)  # greeting json
-        recv(ws)  # greeting audio
+        opening = read_until(ws, "ready")
+        assert any(seg["t"] == "元気" for seg in opening["greeting"]["ruby"])
+
         ws.send_bytes(b"\x00" * 2000)
-        kind, stt = recv(ws)
-        assert kind == "json" and stt["type"] == "stt"
-        assert "日本語" in stt["text"]
-        seen = collect_turn(ws)
-        assert seen["reply"]["text"]
+        seen = read_until(ws, "analysis")
+        assert "日本語" in seen["stt"]["text"]
+        assert "stt_ms" in seen["timing"]
+        ruby = seen["reply"]["ruby"]
+        assert "".join(seg["t"] for seg in ruby) == seen["reply"]["text"]
+        assert any(seg["furi"] for seg in ruby)
+        assert seen["analysis"]["new_vocab"][0]["reading"] == "べんきょう"
 
 
-def test_second_connection_gets_history_aware_greeting(client):
+def test_disconnect_updates_profile_summary_and_level_flow(client):
     with client.websocket_connect("/ws?lang=es&level=A2&user=t3") as ws:
-        recv(ws), recv(ws)
+        read_until(ws, "ready")
         ws.send_text(json.dumps({"type": "user_text", "text": "hola"}))
-        collect_turn(ws)
-    # Reconnect: greeting flow must still work with stored history present.
-    with client.websocket_connect("/ws?lang=es&level=A2&user=t3") as ws:
-        kind, greeting = recv(ws)
-        assert greeting["type"] == "greeting"
+        read_until(ws, "analysis")
+    profile = client.get("/api/profile?user=t3&lang=es").json()
+    assert profile["summary"] == "Practices daily; interested in travel; struggles with irregular verbs."
+
+    ok = client.post(
+        "/api/profile/level", json={"user": "t3", "lang": "es", "level": "B1"}
+    ).json()
+    assert ok["ok"]
+    assert client.get("/api/profile?user=t3&lang=es").json()["level"] == "B1"
+
+
+def test_level_suggestion_appears_after_enough_estimates(client):
+    with client.websocket_connect("/ws?lang=ja&level=B1&user=t4") as ws:
+        read_until(ws, "ready")
+        last = None
+        for _ in range(5):  # mock ja analysis always estimates A1
+            ws.send_text(json.dumps({"type": "user_text", "text": "こんにちは"}))
+            last = read_until(ws, "analysis")
+        assert last["analysis"]["suggested_level"] == "A2"
+
+
+def test_no_summary_written_for_turnless_session(client):
+    with client.websocket_connect("/ws?lang=es&level=A2&user=t5") as ws:
+        read_until(ws, "ready")
+    assert client.get("/api/profile?user=t5&lang=es").json()["summary"] is None
 
 
 def test_rejects_unknown_language(client):
