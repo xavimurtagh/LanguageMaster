@@ -1,6 +1,7 @@
 from app.languages import LanguageConfig
 from app.models import Correction
 from app.providers.base import Message
+from app.tutor.scenarios import Scenario
 
 # Speaking guidance per CEFR band. "i+1": mostly comprehensible, slightly stretching.
 LEVEL_GUIDES = {
@@ -53,11 +54,27 @@ def profile_block(summary: str | None, recent_corrections: list[Correction]) -> 
     return "\n".join(parts)
 
 
+def roleplay_block(scenario: Scenario, lang_code: str) -> str:
+    goals = "; ".join(scenario.goals)
+    notes = scenario.notes_for(lang_code)
+    notes_line = f"\nRegister notes: {notes}" if notes else ""
+    return f"""\
+ROLEPLAY MODE - the scene comes first.
+Setting: {scenario.setting_for(lang_code)}{notes_line}
+You play: {scenario.kai_role}. The learner plays: {scenario.learner_role}.
+The learner's mission: {goals}.
+- Stay in character and keep the scene realistic and moving.
+- Leave the communicative work to the learner: never accomplish their mission for them (for example, don't list what they might order before they try).
+- If the learner is stuck or switches to English, step out of character for one short hint in parentheses, then step back in.
+- When the whole mission is done, close the scene naturally in character."""
+
+
 def build_system_prompt(
     lang: LanguageConfig,
     level: str,
     summary: str | None = None,
     recent_corrections: list[Correction] | None = None,
+    scenario: Scenario | None = None,
 ) -> str:
     sections = [
         CORE_RULES,
@@ -66,6 +83,8 @@ def build_system_prompt(
         f"Level guidance: {LEVEL_GUIDES.get(level, LEVEL_GUIDES['B1'])}",
         f"Language notes: {lang.prompt_addendum}",
     ]
+    if scenario is not None:
+        sections.append(roleplay_block(scenario, lang.code))
     extra = profile_block(summary, recent_corrections or [])
     if extra:
         sections.append(extra)
@@ -75,6 +94,11 @@ def build_system_prompt(
 GREETING_INSTRUCTION = (
     "(Start the conversation: greet me warmly in one short sentence in the target "
     "language and ask me one easy question appropriate for my level.)"
+)
+
+SCENARIO_GREETING_INSTRUCTION = (
+    "(Begin the roleplay now, in character and in the target language only: one or "
+    "two short lines that set the scene and invite me to speak.)"
 )
 
 ANALYSIS_SYSTEM = (
@@ -97,15 +121,26 @@ Rules:
 - If there is nothing to report, return empty lists. STRICT JSON only."""
 
 
+GOALS_ADDENDUM = """
+
+This utterance is part of a roleplay. The learner's mission goals (0-indexed):
+{goals}
+Also include "goals_met": a list of the indices of goals this utterance accomplishes. Judge communication, not accuracy: a goal counts if the message gets across, even with mistakes. Use [] if none."""
+
+
 def build_analysis_messages(
-    lang: LanguageConfig, level: str, utterance: str
+    lang: LanguageConfig,
+    level: str,
+    utterance: str,
+    goals: tuple[str, ...] | None = None,
 ) -> list[Message]:
+    content = ANALYSIS_TEMPLATE.format(
+        language=lang.name_en, level=level, utterance=utterance
+    )
+    if goals:
+        listed = "\n".join(f"{i}. {g}" for i, g in enumerate(goals))
+        content += GOALS_ADDENDUM.format(goals=listed)
     return [
         {"role": "system", "content": ANALYSIS_SYSTEM},
-        {
-            "role": "user",
-            "content": ANALYSIS_TEMPLATE.format(
-                language=lang.name_en, level=level, utterance=utterance
-            ),
-        },
+        {"role": "user", "content": content},
     ]

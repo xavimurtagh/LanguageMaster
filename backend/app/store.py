@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS profiles (
     language TEXT NOT NULL,
     level TEXT NOT NULL DEFAULT 'A1',
     summary TEXT,
+    onboarded INTEGER NOT NULL DEFAULT 0,
     updated_at TEXT NOT NULL,
     PRIMARY KEY (user_id, language)
 );
@@ -22,7 +23,9 @@ CREATE TABLE IF NOT EXISTS turns (
     user_text TEXT NOT NULL,
     reply_text TEXT NOT NULL,
     corrections_json TEXT NOT NULL DEFAULT '[]',
-    level_estimate TEXT
+    level_estimate TEXT,
+    session_id TEXT,
+    scenario TEXT
 );
 CREATE TABLE IF NOT EXISTS cards (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -40,6 +43,14 @@ CREATE TABLE IF NOT EXISTS cards (
 """
 
 
+_MIGRATIONS = [
+    "ALTER TABLE turns ADD COLUMN level_estimate TEXT",
+    "ALTER TABLE turns ADD COLUMN session_id TEXT",
+    "ALTER TABLE turns ADD COLUMN scenario TEXT",
+    "ALTER TABLE profiles ADD COLUMN onboarded INTEGER NOT NULL DEFAULT 0",
+]
+
+
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -49,10 +60,11 @@ class Store:
         self._db_path = db_path
         with self._conn() as conn:
             conn.executescript(_SCHEMA)
-            try:  # migration for pre-level_estimate spike databases
-                conn.execute("ALTER TABLE turns ADD COLUMN level_estimate TEXT")
-            except sqlite3.OperationalError:
-                pass
+            for migration in _MIGRATIONS:  # bring older spike databases up to date
+                try:
+                    conn.execute(migration)
+                except sqlite3.OperationalError:
+                    pass  # column already exists
 
     def _conn(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self._db_path)
@@ -91,6 +103,21 @@ class Store:
                 (summary, _now_iso(), user_id, language),
             )
 
+    def complete_onboarding(
+        self, user_id: str, language: str, level: str, summary: str | None
+    ) -> None:
+        """Onboarding (or a redo) is authoritative: it replaces level and summary."""
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO profiles (user_id, language, level, summary, onboarded,
+                                         updated_at)
+                   VALUES (?,?,?,?,1,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET
+                     level=excluded.level, summary=excluded.summary, onboarded=1,
+                     updated_at=excluded.updated_at""",
+                (user_id, language, level, summary, _now_iso()),
+            )
+
     # -- turns --------------------------------------------------------------
 
     def add_turn(
@@ -101,12 +128,15 @@ class Store:
         reply_text: str,
         corrections: list[Correction],
         level_estimate: str | None = None,
+        session_id: str | None = None,
+        scenario: str | None = None,
     ) -> None:
         with self._conn() as conn:
             conn.execute(
                 """INSERT INTO turns (user_id, language, created_at, user_text,
-                                      reply_text, corrections_json, level_estimate)
-                   VALUES (?,?,?,?,?,?,?)""",
+                                      reply_text, corrections_json, level_estimate,
+                                      session_id, scenario)
+                   VALUES (?,?,?,?,?,?,?,?,?)""",
                 (
                     user_id,
                     language,
@@ -115,6 +145,8 @@ class Store:
                     reply_text,
                     json.dumps([c.model_dump() for c in corrections]),
                     level_estimate,
+                    session_id,
+                    scenario,
                 ),
             )
 
@@ -128,13 +160,27 @@ class Store:
             ).fetchall()
         return [r["level_estimate"] for r in rows]
 
-    def recent_turns(self, user_id: str, language: str, limit: int = 6) -> list[dict]:
+    def recent_turns(
+        self,
+        user_id: str,
+        language: str,
+        limit: int = 6,
+        session_id: str | None = None,
+        free_chat_only: bool = False,
+    ) -> list[dict]:
+        """session_id scopes to one connection (a roleplay scene starts fresh);
+        free_chat_only keeps roleplay lines out of free-chat history."""
+        query = "SELECT user_text, reply_text FROM turns WHERE user_id=? AND language=?"
+        params: list = [user_id, language]
+        if session_id is not None:
+            query += " AND session_id=?"
+            params.append(session_id)
+        if free_chat_only:
+            query += " AND scenario IS NULL"
+        query += " ORDER BY id DESC LIMIT ?"
+        params.append(limit)
         with self._conn() as conn:
-            rows = conn.execute(
-                """SELECT user_text, reply_text FROM turns
-                   WHERE user_id=? AND language=? ORDER BY id DESC LIMIT ?""",
-                (user_id, language, limit),
-            ).fetchall()
+            rows = conn.execute(query, params).fetchall()
         return [dict(r) for r in reversed(rows)]
 
     def recent_corrections(

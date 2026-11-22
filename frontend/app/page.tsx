@@ -8,17 +8,32 @@ import type {
   ChatMessage,
   Correction,
   Health,
+  Profile,
+  Scenario,
   ServerMessage,
   Timing,
   VocabItem,
 } from "@/lib/types";
+import { useRecorder } from "@/lib/useRecorder";
 
 const USER = "default";
+const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+
+interface Progress {
+  goals_met: number[];
+  total: number;
+  complete: boolean;
+}
 
 export default function ConversationPage() {
   const [health, setHealth] = useState<Health | null>(null);
   const [lang, setLang] = useState("es");
   const [level, setLevel] = useState("A2");
+  const [onboarded, setOnboarded] = useState<boolean | null>(null);
+  const [scenarios, setScenarios] = useState<Scenario[]>([]);
+  const [scenarioId, setScenarioId] = useState("");
+  const [activeScenario, setActiveScenario] = useState<Scenario | null>(null);
+  const [progress, setProgress] = useState<Progress | null>(null);
   const [connected, setConnected] = useState(false);
   const [ready, setReady] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -28,12 +43,19 @@ export default function ConversationPage() {
   const [suggestedLevel, setSuggestedLevel] = useState<string | null>(null);
   const [showFurigana, setShowFurigana] = useState(true);
   const [showRomaji, setShowRomaji] = useState(false);
-  const [recording, setRecording] = useState(false);
   const [draft, setDraft] = useState("");
 
   const wsRef = useRef<WebSocket | null>(null);
   const audioRef = useRef<AudioQueue | null>(null);
-  const recorderRef = useRef<MediaRecorder | null>(null);
+
+  const recorder = useRecorder((audio) => {
+    const ws = wsRef.current;
+    if (ws && ws.readyState === WebSocket.OPEN) ws.send(audio);
+  });
+
+  function addSys(text: string) {
+    setMessages((m) => [...m, { role: "sys", text }]);
+  }
 
   useEffect(() => {
     setLang(localStorage.getItem("lm_lang") ?? "es");
@@ -41,24 +63,29 @@ export default function ConversationPage() {
     fetch(`${BACKEND_URL}/api/health`)
       .then((r) => r.json())
       .then(setHealth)
-      .catch(() =>
-        addSys(`Backend unreachable at ${BACKEND_URL} - is uvicorn running?`),
-      );
+      .catch(() => addSys(`Backend unreachable at ${BACKEND_URL} - is uvicorn running?`));
     return () => wsRef.current?.close();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function addSys(text: string) {
-    setMessages((m) => [...m, { role: "sys", text }]);
-  }
+  // Per-language profile (placement level) and scenario list.
+  useEffect(() => {
+    fetch(`${BACKEND_URL}/api/profile?user=${USER}&lang=${lang}`)
+      .then((r) => r.json())
+      .then((p: Profile) => {
+        setOnboarded(p.onboarded);
+        if (p.onboarded) setLevel(p.level);
+      })
+      .catch(() => setOnboarded(null));
+    fetch(`${BACKEND_URL}/api/scenarios?lang=${lang}`)
+      .then((r) => r.json())
+      .then((d) => setScenarios(d.scenarios))
+      .catch(() => setScenarios([]));
+  }, [lang]);
 
   const handleMessage = useCallback((msg: ServerMessage) => {
     switch (msg.type) {
       case "greeting":
-        setMessages((m) => [
-          ...m,
-          { role: "buddy", text: msg.text, ruby: msg.ruby },
-        ]);
+        setMessages((m) => [...m, { role: "buddy", text: msg.text, ruby: msg.ruby }]);
         break;
       case "ready":
         setReady(true);
@@ -70,10 +97,7 @@ export default function ConversationPage() {
         setMessages((m) => {
           const last = m[m.length - 1];
           if (last?.role === "buddy" && last.streaming) {
-            return [
-              ...m.slice(0, -1),
-              { ...last, text: last.text + msg.text },
-            ];
+            return [...m.slice(0, -1), { ...last, text: last.text + msg.text }];
           }
           return [...m, { role: "buddy", text: msg.text, streaming: true }];
         });
@@ -81,19 +105,26 @@ export default function ConversationPage() {
       case "reply":
         setMessages((m) => {
           const last = m[m.length - 1];
-          if (last?.role === "buddy" && last.streaming) {
-            return [
-              ...m.slice(0, -1),
-              { role: "buddy", text: msg.text, ruby: msg.ruby },
-            ];
-          }
-          return [...m, { role: "buddy", text: msg.text, ruby: msg.ruby }];
+          const final: ChatMessage = { role: "buddy", text: msg.text, ruby: msg.ruby };
+          if (last?.role === "buddy" && last.streaming) return [...m.slice(0, -1), final];
+          return [...m, final];
         });
         break;
       case "analysis":
         setCorrections((c) => [...msg.corrections, ...c]);
         setVocab((v) => [...msg.new_vocab, ...v]);
         setSuggestedLevel(msg.suggested_level);
+        break;
+      case "scenario_progress":
+        setProgress((prev) => {
+          if (msg.complete && !prev?.complete) {
+            setMessages((m) => [
+              ...m,
+              { role: "sys", text: "🎉 Mission complete! Keep chatting or pick a new scene." },
+            ]);
+          }
+          return msg;
+        });
         break;
       case "timing":
         setTiming(msg);
@@ -105,23 +136,29 @@ export default function ConversationPage() {
   }, []);
 
   const connect = useCallback(
-    (langChoice: string, levelChoice: string) => {
+    (langChoice: string, levelChoice: string, scenarioChoice: string) => {
       wsRef.current?.close();
       audioRef.current?.clear();
       audioRef.current = new AudioQueue();
       setMessages([]);
       setReady(false);
       setSuggestedLevel(null);
+      setProgress(null);
+      setActiveScenario(scenarios.find((s) => s.id === scenarioChoice) ?? null);
       localStorage.setItem("lm_lang", langChoice);
       localStorage.setItem("lm_level", levelChoice);
 
+      const scenarioParam = scenarioChoice ? `&scenario=${scenarioChoice}` : "";
       const ws = new WebSocket(
-        wsUrl(`/ws?lang=${langChoice}&level=${levelChoice}&user=${USER}`),
+        wsUrl(`/ws?lang=${langChoice}&level=${levelChoice}&user=${USER}${scenarioParam}`),
       );
       ws.binaryType = "arraybuffer";
       ws.onopen = () => {
         setConnected(true);
-        addSys(`Connected - ${langChoice} at ${levelChoice}`);
+        addSys(
+          `Connected - ${langChoice} at ${levelChoice}` +
+            (scenarioChoice ? ` - roleplay: ${scenarioChoice}` : " - free chat"),
+        );
       };
       ws.onclose = () => {
         setConnected(false);
@@ -136,7 +173,7 @@ export default function ConversationPage() {
       };
       wsRef.current = ws;
     },
-    [handleMessage],
+    [handleMessage, scenarios],
   );
 
   function sendText() {
@@ -148,35 +185,6 @@ export default function ConversationPage() {
     setDraft("");
   }
 
-  async function startRecording() {
-    if (recording) return;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const chunks: Blob[] = [];
-      const recorder = new MediaRecorder(stream, { mimeType: "audio/webm" });
-      recorder.ondataavailable = (e) => chunks.push(e.data);
-      recorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunks, { type: "audio/webm" });
-        const ws = wsRef.current;
-        if (blob.size > 1000 && ws && ws.readyState === WebSocket.OPEN) {
-          ws.send(await blob.arrayBuffer());
-        }
-      };
-      recorder.start();
-      recorderRef.current = recorder;
-      setRecording(true);
-    } catch {
-      addSys("Microphone unavailable - check browser permissions.");
-    }
-  }
-
-  function stopRecording() {
-    const recorder = recorderRef.current;
-    if (recorder && recorder.state !== "inactive") recorder.stop();
-    setRecording(false);
-  }
-
   async function acceptSuggestedLevel() {
     if (!suggestedLevel) return;
     await fetch(`${BACKEND_URL}/api/profile/level`, {
@@ -185,10 +193,11 @@ export default function ConversationPage() {
       body: JSON.stringify({ user: USER, lang, level: suggestedLevel }),
     });
     setLevel(suggestedLevel);
-    connect(lang, suggestedLevel);
+    connect(lang, suggestedLevel, scenarioId);
   }
 
   const isJa = lang === "ja";
+  const aboveLevel = (s: Scenario) => LEVELS.indexOf(s.min_level) > LEVELS.indexOf(level);
 
   return (
     <>
@@ -212,23 +221,31 @@ export default function ConversationPage() {
           )}
         </select>
         <select value={level} onChange={(e) => setLevel(e.target.value)}>
-          {(health?.levels ?? ["A1", "A2", "B1", "B2", "C1"]).map((l) => (
+          {(health?.levels ?? LEVELS).map((l) => (
             <option key={l} value={l}>
               {l}
             </option>
           ))}
         </select>
-        <button className="primary" onClick={() => connect(lang, level)}>
+        <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)}>
+          <option value="">💬 Free chat</option>
+          {scenarios.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.emoji} {s.title}
+              {aboveLevel(s) ? ` (stretch: ${s.min_level}+)` : ""}
+            </option>
+          ))}
+        </select>
+        <button className="primary" onClick={() => connect(lang, level, scenarioId)}>
           {connected ? "Restart" : "Start"}
         </button>
+        <a href="/onboarding">Placement</a>
         <a href="/review">Review deck →</a>
       </header>
 
       {suggestedLevel && (
         <div className="suggestion-banner">
-          <span>
-            Kai thinks {suggestedLevel} would fit you better than {level}.
-          </span>
+          <span>Kai thinks {suggestedLevel} would fit you better than {level}.</span>
           <button className="primary" onClick={acceptSuggestedLevel}>
             Switch to {suggestedLevel}
           </button>
@@ -240,9 +257,18 @@ export default function ConversationPage() {
         <section className="chat">
           <div className="log">
             {messages.length === 0 && (
-              <div className="msg sys">
-                Pick a language and level, then press Start.
-              </div>
+              <>
+                {onboarded === false && (
+                  <div className="placement-card">
+                    New to {health?.languages[lang] ?? "this language"}? Take the{" "}
+                    <a href="/onboarding">2-minute placement check</a> so Kai starts at
+                    the right level and knows what you like to talk about.
+                  </div>
+                )}
+                <div className="msg sys">
+                  Pick free chat or a roleplay scene, then press Start.
+                </div>
+              </>
             )}
             {messages.map((m, i) => (
               <div key={i} className={`msg ${m.role}`}>
@@ -257,14 +283,14 @@ export default function ConversationPage() {
           </div>
           <div className="controls">
             <button
-              className={recording ? "talk-recording" : ""}
+              className={recorder.recording ? "talk-recording" : ""}
               disabled={!ready}
               onPointerDown={(e) => {
                 e.preventDefault();
-                startRecording();
+                recorder.start();
               }}
-              onPointerUp={stopRecording}
-              onPointerLeave={stopRecording}
+              onPointerUp={recorder.stop}
+              onPointerLeave={recorder.stop}
               title="Hold to talk"
             >
               🎙 Hold to talk
@@ -283,6 +309,7 @@ export default function ConversationPage() {
               Send
             </button>
           </div>
+          {recorder.error && <div className="timing">{recorder.error}</div>}
           <div className="timing">
             {timing?.total_ms != null && (
               <>
@@ -295,6 +322,29 @@ export default function ConversationPage() {
         </section>
 
         <aside>
+          {activeScenario && (
+            <div className="side-box mission">
+              <h2>
+                {activeScenario.emoji} Your mission
+              </h2>
+              <div className="scene">
+                {activeScenario.setting} You are {activeScenario.learner_role}.
+              </div>
+              <ul>
+                {activeScenario.goals.map((g, i) => {
+                  const done = progress?.goals_met.includes(i);
+                  return (
+                    <li key={i} className={done ? "done" : ""}>
+                      {done ? "✅" : "⬜"} {g}
+                    </li>
+                  );
+                })}
+              </ul>
+              {progress?.complete && (
+                <div className="mission-complete">Mission complete! 🎉</div>
+              )}
+            </div>
+          )}
           {isJa && (
             <div className="side-box toggles">
               <label>

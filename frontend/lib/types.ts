@@ -41,7 +41,43 @@ export type ServerMessage =
       suggested_level: string | null;
     }
   | ({ type: "timing" } & Timing)
+  | {
+      type: "scenario_progress";
+      goals_met: number[];
+      total: number;
+      complete: boolean;
+    }
   | { type: "error"; message: string };
+
+export interface Scenario {
+  id: string;
+  title: string;
+  emoji: string;
+  min_level: string;
+  setting: string;
+  learner_role: string;
+  goals: string[];
+}
+
+export interface CanDoItem {
+  id: string;
+  level: string;
+  text: string;
+}
+
+export interface OnboardingInfo {
+  can_do: CanDoItem[];
+  prompts: { prompt: string; hint: string }[];
+  goals: Record<string, string>;
+}
+
+export interface OnboardingResult {
+  ok: boolean;
+  level: string;
+  can_do_level: string;
+  sample_level: string | null;
+  summary: string | null;
+}
 
 export interface ChatMessage {
   role: "me" | "buddy" | "sys";
@@ -59,6 +95,7 @@ export interface Health {
 export interface Profile {
   level: string;
   summary: string | null;
+  onboarded: boolean;
   suggested_level: string | null;
 }
 

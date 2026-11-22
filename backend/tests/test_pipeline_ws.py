@@ -117,6 +117,85 @@ def test_no_summary_written_for_turnless_session(client):
     assert client.get("/api/profile?user=t5&lang=es").json()["summary"] is None
 
 
+def test_onboarding_flow_sets_level_summary_and_flag(client):
+    info = client.get("/api/onboarding?lang=ja").json()
+    assert len(info["prompts"]) == 3 and "travel" in info["goals"]
+    assert client.get("/api/profile?user=o1&lang=ja").json()["onboarded"] is False
+
+    can_do = [i["id"] for i in info["can_do"] if i["level"] in ("A1", "A2")]
+    result = client.post(
+        "/api/onboarding",
+        json={
+            "user": "o1",
+            "lang": "ja",
+            "can_do": can_do,
+            "answers": ["私はアナです", "", ""],
+            "goal": "media",
+            "interests": "anime, cooking",
+        },
+    ).json()
+    # can-do says A2, mock sample estimate says B1 -> midpoint rounds down to A2
+    assert result == {
+        "ok": True,
+        "level": "A2",
+        "can_do_level": "A2",
+        "sample_level": "B1",
+        "summary": "Main goal: enjoy shows, music, games, or books. Interests: anime, cooking.",
+    }
+    profile = client.get("/api/profile?user=o1&lang=ja").json()
+    assert profile["onboarded"] is True and profile["level"] == "A2"
+    assert "anime" in profile["summary"]
+
+
+def test_transcribe_endpoint(client):
+    ok = client.post("/api/transcribe?lang=es", content=b"\x00" * 3000).json()
+    assert ok["ok"] and "español" in ok["text"]
+    assert client.post("/api/transcribe?lang=es", content=b"").json()["ok"] is False
+
+
+def test_scenarios_endpoint_localizes_setting(client):
+    es = {s["id"]: s for s in client.get("/api/scenarios?lang=es").json()["scenarios"]}
+    ja = {s["id"]: s for s in client.get("/api/scenarios?lang=ja").json()["scenarios"]}
+    assert "Mexico City" in es["cafe"]["setting"]
+    assert "Shibuya" in ja["cafe"]["setting"]
+
+
+def test_scenario_session_tracks_mission_and_stays_out_of_memory(client):
+    with client.websocket_connect("/ws?lang=es&level=A1&user=s1&scenario=cafe") as ws:
+        read_until(ws, "ready")
+        ws.send_text(json.dumps({"type": "user_text", "text": "un café, por favor"}))
+        read_until(ws, "analysis")
+        kind, progress = recv(ws)
+        assert progress == {
+            "type": "scenario_progress",
+            "goals_met": [0],
+            "total": 3,
+            "complete": False,
+        }
+    # Roleplay must not rewrite the learner profile...
+    assert client.get("/api/profile?user=s1&lang=es").json()["summary"] is None
+    # ...but vocab learned in a scene still lands in the review deck.
+    assert client.get("/api/review/due?user=s1&lang=es").json()["cards"]
+
+
+def test_free_chat_history_excludes_roleplay_turns(client):
+    from app.main import app as the_app
+
+    with client.websocket_connect("/ws?lang=es&level=A1&user=s2&scenario=hotel") as ws:
+        read_until(ws, "ready")
+        ws.send_text(json.dumps({"type": "user_text", "text": "tengo una reserva"}))
+        read_until(ws, "scenario_progress")
+    store = the_app.state.store
+    assert store.recent_turns("s2", "es", free_chat_only=True) == []
+    assert len(store.recent_turns("s2", "es")) == 1
+
+
+def test_rejects_unknown_scenario(client):
+    with pytest.raises(Exception):
+        with client.websocket_connect("/ws?lang=es&level=A2&scenario=moon") as ws:
+            ws.receive()
+
+
 def test_rejects_unknown_language(client):
     with pytest.raises(Exception):
         with client.websocket_connect("/ws?lang=xx&level=A2") as ws:

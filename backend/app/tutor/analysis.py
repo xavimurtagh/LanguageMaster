@@ -39,14 +39,21 @@ def _candidates(text: str):
 
 
 async def run_analysis(
-    llm: LLMProvider, lang: LanguageConfig, level: str, utterance: str
+    llm: LLMProvider,
+    lang: LanguageConfig,
+    level: str,
+    utterance: str,
+    goals: tuple[str, ...] | None = None,
 ) -> TurnAnalysis:
     if not utterance.strip():
         return TurnAnalysis()
     try:
         raw = await llm.complete(
-            build_analysis_messages(lang, level, utterance), json_mode=True
+            build_analysis_messages(lang, level, utterance, goals), json_mode=True
         )
     except Exception:
         return TurnAnalysis()
-    return parse_analysis_json(raw)
+    analysis = parse_analysis_json(raw)
+    n_goals = len(goals) if goals else 0
+    analysis.goals_met = sorted({g for g in analysis.goals_met if 0 <= g < n_goals})
+    return analysis

@@ -19,6 +19,16 @@ class TurnAnalysis(BaseModel):
     corrections: list[Correction] = Field(default_factory=list)
     new_vocab: list[VocabItem] = Field(default_factory=list)
     level_estimate: str | None = None
+    goals_met: list[int] = Field(default_factory=list)  # scenario goal indices
+
+
+class OnboardingIn(BaseModel):
+    user: str = "default"
+    lang: str
+    can_do: list[str] = Field(default_factory=list)
+    answers: list[str] = Field(default_factory=list)
+    goal: str | None = None
+    interests: str = ""
 
 
 class ReviewCardOut(BaseModel):

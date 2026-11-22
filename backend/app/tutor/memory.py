@@ -27,7 +27,8 @@ MAX_SUMMARY_CHARS = 500
 async def update_profile_summary(
     llm: LLMProvider, store: Store, lang: LanguageConfig, user_id: str
 ) -> None:
-    turns = store.recent_turns(user_id, lang.code, limit=10)
+    # Roleplay lines are fiction ("I've had a headache for days") - never profile them.
+    turns = store.recent_turns(user_id, lang.code, limit=10, free_chat_only=True)
     if not turns:
         return
     convo = "\n".join(f"Learner: {t['user_text']}\nKai: {t['reply_text']}" for t in turns)

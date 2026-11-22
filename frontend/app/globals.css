@@ -105,6 +105,7 @@ button.danger { background: var(--danger); border-color: var(--danger); color: #
 .msg.buddy { background: var(--buddy); align-self: flex-start; }
 .msg.sys { color: var(--dim); font-size: 0.8rem; align-self: center; background: none; }
 
+ruby { ruby-align: center; } /* don't spread base kanji under long readings */
 ruby rt { font-size: 0.55em; color: var(--dim); }
 .romaji { display: block; font-size: 0.75em; color: var(--dim); margin-top: 0.15rem; }
 
@@ -135,6 +136,43 @@ ruby rt { font-size: 0.55em; color: var(--dim); }
 
 .toggles { display: flex; gap: 0.9rem; font-size: 0.85rem; color: var(--dim); align-items: center; }
 .toggles label { display: flex; gap: 0.3rem; align-items: center; cursor: pointer; }
+
+.muted { color: var(--dim); font-size: 0.9rem; }
+
+.onboard-shell { display: flex; flex-direction: column; align-items: center; padding-bottom: 4rem; }
+.onboard-card {
+  background: var(--panel);
+  border-radius: 1rem;
+  padding: 1.75rem 2rem;
+  margin-top: 2.5rem;
+  width: min(92vw, 620px);
+}
+.onboard-card h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
+.onboard-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; }
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.6rem; }
+.choice { padding: 0.9rem; text-align: left; font-size: 1rem; }
+.choice small { display: block; color: var(--dim); }
+.choice.selected { border-color: var(--accent); background: #173326; }
+.cando-row { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.cando-row input { margin-top: 0.25rem; }
+.prompt-block { margin: 1rem 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.prompt-block textarea {
+  font: inherit; border-radius: 0.5rem; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--ink); padding: 0.5rem 0.7rem; resize: vertical;
+}
+.prompt-block button { align-self: flex-start; }
+.prompt-text { font-size: 1.05rem; }
+.start-link {
+  display: inline-block; margin-top: 0.75rem; background: var(--accent); color: var(--accent-ink);
+  padding: 0.6rem 1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;
+}
+
+.placement-card { border: 1px dashed var(--accent); border-radius: 0.6rem; padding: 0.75rem 1rem; align-self: center; text-align: center; max-width: 420px; }
+
+.mission li { list-style: none; margin-left: -1.1rem; }
+.mission li.done { color: var(--accent); }
+.mission .scene { color: var(--dim); font-size: 0.85rem; margin-bottom: 0.5rem; }
+.mission-complete { color: var(--accent); font-weight: 600; margin-top: 0.5rem; }
 
 .review-shell { display: flex; flex-direction: column; align-items: center; padding-bottom: 4rem; }
 .review-card {

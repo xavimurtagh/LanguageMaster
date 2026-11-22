@@ -9,26 +9,49 @@ from app.store import Store
 from app.tutor.analysis import run_analysis
 from app.tutor.chunking import SentenceChunker, split_sentences
 from app.tutor.level import suggest_level
-from app.tutor.prompts import GREETING_INSTRUCTION, build_system_prompt
+from app.models import TurnAnalysis
+from app.tutor.prompts import (
+    GREETING_INSTRUCTION,
+    SCENARIO_GREETING_INSTRUCTION,
+    build_system_prompt,
+)
 from app.tutor.ruby import annotate
+from app.tutor.scenarios import Scenario
 
 SendJson = Callable[[dict], Awaitable[None]]
 SendBytes = Callable[[bytes], Awaitable[None]]
 
 
-def _system_message(store: Store, lang: LanguageConfig, level: str, user_id: str) -> Message:
+def _system_message(
+    store: Store,
+    lang: LanguageConfig,
+    level: str,
+    user_id: str,
+    scenario: Scenario | None,
+) -> Message:
     profile = store.get_profile(user_id, lang.code)
     summary = profile["summary"] if profile else None
     recents = store.recent_corrections(user_id, lang.code)
     return {
         "role": "system",
-        "content": build_system_prompt(lang, level, summary, recents),
+        "content": build_system_prompt(lang, level, summary, recents, scenario),
     }
 
 
-def _history_messages(store: Store, lang: LanguageConfig, user_id: str) -> list[Message]:
+def _history_messages(
+    store: Store,
+    lang: LanguageConfig,
+    user_id: str,
+    scenario: Scenario | None,
+    session_id: str | None,
+) -> list[Message]:
+    """Free chat continues across sessions; a roleplay scene starts fresh each time."""
+    if scenario is not None:
+        turns = store.recent_turns(user_id, lang.code, session_id=session_id)
+    else:
+        turns = store.recent_turns(user_id, lang.code, free_chat_only=True)
     messages: list[Message] = []
-    for turn in store.recent_turns(user_id, lang.code):
+    for turn in turns:
         messages.append({"role": "user", "content": turn["user_text"]})
         messages.append({"role": "assistant", "content": turn["reply_text"]})
     return messages
@@ -66,11 +89,14 @@ async def send_greeting(
     lang: LanguageConfig,
     level: str,
     user_id: str,
+    scenario: Scenario | None = None,
+    session_id: str | None = None,
 ) -> None:
+    instruction = SCENARIO_GREETING_INSTRUCTION if scenario else GREETING_INSTRUCTION
     messages = [
-        _system_message(store, lang, level, user_id),
-        *_history_messages(store, lang, user_id),
-        {"role": "user", "content": GREETING_INSTRUCTION},
+        _system_message(store, lang, level, user_id, scenario),
+        *_history_messages(store, lang, user_id, scenario, session_id),
+        {"role": "user", "content": instruction},
     ]
     text = await llm.complete(messages)
     await send_json(_with_ruby({"type": "greeting", "text": text}, text, lang))
@@ -91,7 +117,9 @@ async def run_turn(
     user_id: str,
     text: str | None = None,
     audio: bytes | None = None,
-) -> None:
+    scenario: Scenario | None = None,
+    session_id: str | None = None,
+) -> TurnAnalysis | None:
     """One conversational exchange: (audio->STT) -> streamed reply -> TTS -> analysis.
 
     Latency design: the analysis call runs concurrently with reply generation, and TTS
@@ -108,13 +136,14 @@ async def run_turn(
         user_text = text or ""
     if not user_text.strip():
         await send_json({"type": "error", "message": "I couldn't hear that - try again?"})
-        return
+        return None
 
-    analysis_task = asyncio.create_task(run_analysis(llm, lang, level, user_text))
+    goals = scenario.goals if scenario else None
+    analysis_task = asyncio.create_task(run_analysis(llm, lang, level, user_text, goals))
 
     messages = [
-        _system_message(store, lang, level, user_id),
-        *_history_messages(store, lang, user_id),
+        _system_message(store, lang, level, user_id, scenario),
+        *_history_messages(store, lang, user_id, scenario, session_id),
         {"role": "user", "content": user_text},
     ]
 
@@ -163,7 +192,14 @@ async def run_turn(
 
     analysis = await analysis_task
     store.add_turn(
-        user_id, lang.code, user_text, reply, analysis.corrections, analysis.level_estimate
+        user_id,
+        lang.code,
+        user_text,
+        reply,
+        analysis.corrections,
+        analysis.level_estimate,
+        session_id=session_id,
+        scenario=scenario.id if scenario else None,
     )
     added = []
     for item in analysis.new_vocab:
@@ -186,3 +222,4 @@ async def run_turn(
             "suggested_level": suggest_level(level, store.level_estimates(user_id, lang.code)),
         }
     )
+    return analysis

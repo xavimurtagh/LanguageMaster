@@ -28,7 +28,9 @@ def _is_japanese(messages: list[Message]) -> bool:
     # The analysis template mentions "Japanese" for every language (kana rule),
     # so match only the phrasings that identify the *target* language.
     return any(
-        "Japanese (日本語)" in m["content"] or "studying Japanese" in m["content"]
+        "Japanese (日本語)" in m["content"]
+        or "studying Japanese" in m["content"]
+        or "learner of Japanese" in m["content"]
         for m in messages
     )
 
@@ -77,6 +79,7 @@ class MockLLM:
                     }
                 ],
                 "level_estimate": "A2",
+                "goals_met": [0, 7],  # 7 is out of range: exercises sanitizing
             }
         ),
         "ja": json.dumps(
@@ -98,9 +101,11 @@ class MockLLM:
                     }
                 ],
                 "level_estimate": "A1",
+                "goals_met": [0, 7],
             }
         ),
     }
+    PLACEMENT_JSON = json.dumps({"level_estimate": "B1"})
 
     @staticmethod
     def _lang(messages: list[Message]) -> str:
@@ -112,6 +117,8 @@ class MockLLM:
 
     async def complete(self, messages: list[Message], json_mode: bool = False) -> str:
         if json_mode:
+            if messages and "placement examiner" in messages[0]["content"]:
+                return self.PLACEMENT_JSON
             return self.ANALYSES[self._lang(messages)]
         if _is_profile_task(messages):
             return self.PROFILE_SUMMARY

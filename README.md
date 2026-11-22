@@ -17,8 +17,16 @@ What works today: sentence-streamed voice conversation (Spanish + Japanese) with
 live transcript, gentle in-flow corrections + per-turn analysis, vocab flowing
 into an FSRS review deck, **session memory** (Kai summarizes each session into a
 learner profile it reads next time), **automatic level suggestions** from your
-recent turns, Japanese **furigana/romaji** rendering, and per-turn latency
-readouts.
+recent turns, Japanese **furigana/romaji** rendering (context-aware readings via
+MeCab, so 今日は reads きょうは, not こんにちは), and per-turn latency readouts.
+
+- **Placement onboarding** (`/onboarding`, ~2 min): CEFR can-do self-assessment
+  (one band at a time), three short spoken-or-typed prompts scored by the model,
+  combined conservatively; plus goal + interests to seed Kai's memory.
+- **Task-based roleplays**: café, introductions, directions, hotel, doctor, job
+  interview — each with a 3-goal mission that ticks off live as you accomplish it
+  (judged on communication, not grammar). Roleplay is kept out of your learner
+  profile and free-chat history; vocab from scenes still lands in your deck.
 
 ## Quickstart
 
@@ -29,7 +37,7 @@ readouts.
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/uvicorn app.main:app --reload      # http://localhost:8000
-.venv/bin/pytest                             # 47-test suite
+.venv/bin/pytest                             # 71-test suite
 
 # Frontend (terminal 2)
 cd frontend
