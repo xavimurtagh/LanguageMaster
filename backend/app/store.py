@@ -1,6 +1,8 @@
 import json
 import sqlite3
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta, timezone
 
 from app.models import Correction
 from app.srs import scheduler
@@ -40,19 +42,76 @@ CREATE TABLE IF NOT EXISTS cards (
     created_at TEXT NOT NULL,
     UNIQUE (user_id, language, term)
 );
+CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    card_id INTEGER NOT NULL,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    rating INTEGER NOT NULL,
+    reviewed_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS texts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    level TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    topic TEXT,
+    title TEXT NOT NULL,
+    content_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS missions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    scenario TEXT NOT NULL,
+    completed_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS level_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    level TEXT NOT NULL,
+    source TEXT NOT NULL,
+    changed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_turns_user ON turns (user_id, language, id);
+CREATE INDEX IF NOT EXISTS idx_cards_due ON cards (user_id, language, due);
+CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews (user_id, language, reviewed_at);
 """
 
-
 _MIGRATIONS = [
+    "ALTER TABLE cards ADD COLUMN term_key TEXT",
     "ALTER TABLE turns ADD COLUMN level_estimate TEXT",
     "ALTER TABLE turns ADD COLUMN session_id TEXT",
     "ALTER TABLE turns ADD COLUMN scenario TEXT",
     "ALTER TABLE profiles ADD COLUMN onboarded INTEGER NOT NULL DEFAULT 0",
 ]
 
+_USER_TABLES = ["profiles", "turns", "cards", "reviews", "texts", "missions", "level_history"]
+
+FSRS_STATE_REVIEW = 2  # py-fsrs State.Review: the card has graduated from learning
+
+# Leading articles ignored when deciding whether two terms are the same card:
+# "el vendedor" (with the gender cue we want learners to see) == "vendedor".
+_ARTICLES = {"es": ("el ", "la ", "los ", "las ", "un ", "una ", "unos ", "unas ")}
+
+
+def term_key(term: str, language: str) -> str:
+    key = " ".join(term.lower().split())
+    for article in _ARTICLES.get(language, ()):
+        if key.startswith(article) and len(key) > len(article):
+            return key[len(article):]
+    return key
+
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _local_date(iso: str, tz_offset_minutes: int) -> date:
+    return (datetime.fromisoformat(iso) + timedelta(minutes=tz_offset_minutes)).date()
 
 
 class Store:
@@ -65,11 +124,29 @@ class Store:
                     conn.execute(migration)
                 except sqlite3.OperationalError:
                     pass  # column already exists
+            for row in conn.execute(
+                "SELECT id, term, language FROM cards WHERE term_key IS NULL"
+            ).fetchall():
+                conn.execute(
+                    "UPDATE cards SET term_key=? WHERE id=?",
+                    (term_key(row["term"], row["language"]), row["id"]),
+                )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_cards_key ON cards (user_id, language, term_key)"
+            )
 
-    def _conn(self) -> sqlite3.Connection:
+    @contextmanager
+    def _conn(self):
         conn = sqlite3.connect(self._db_path)
         conn.row_factory = sqlite3.Row
-        return conn
+        try:
+            yield conn
+            conn.commit()
+        except BaseException:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
     # -- profile / memory ---------------------------------------------------
 
@@ -82,9 +159,18 @@ class Store:
         return dict(row) if row else None
 
     def upsert_profile(
-        self, user_id: str, language: str, level: str, summary: str | None = None
+        self,
+        user_id: str,
+        language: str,
+        level: str,
+        summary: str | None = None,
+        source: str = "manual",
     ) -> None:
         with self._conn() as conn:
+            current = conn.execute(
+                "SELECT level FROM profiles WHERE user_id=? AND language=?",
+                (user_id, language),
+            ).fetchone()
             conn.execute(
                 """INSERT INTO profiles (user_id, language, level, summary, updated_at)
                    VALUES (?,?,?,?,?)
@@ -94,6 +180,8 @@ class Store:
                      updated_at=excluded.updated_at""",
                 (user_id, language, level, summary, _now_iso()),
             )
+            if current is None or current["level"] != level:
+                self._log_level(conn, user_id, language, level, source)
 
     def update_summary(self, user_id: str, language: str, summary: str) -> None:
         with self._conn() as conn:
@@ -117,6 +205,15 @@ class Store:
                      updated_at=excluded.updated_at""",
                 (user_id, language, level, summary, _now_iso()),
             )
+            self._log_level(conn, user_id, language, level, "placement")
+
+    @staticmethod
+    def _log_level(conn, user_id: str, language: str, level: str, source: str) -> None:
+        conn.execute(
+            """INSERT INTO level_history (user_id, language, level, source, changed_at)
+               VALUES (?,?,?,?,?)""",
+            (user_id, language, level, source, _now_iso()),
+        )
 
     # -- turns --------------------------------------------------------------
 
@@ -183,15 +280,18 @@ class Store:
             rows = conn.execute(query, params).fetchall()
         return [dict(r) for r in reversed(rows)]
 
+    def _recent_correction_rows(self, conn, user_id: str, language: str, turns: int):
+        return conn.execute(
+            """SELECT corrections_json FROM turns
+               WHERE user_id=? AND language=? ORDER BY id DESC LIMIT ?""",
+            (user_id, language, turns),
+        ).fetchall()
+
     def recent_corrections(
         self, user_id: str, language: str, limit: int = 8
     ) -> list[Correction]:
         with self._conn() as conn:
-            rows = conn.execute(
-                """SELECT corrections_json FROM turns
-                   WHERE user_id=? AND language=? ORDER BY id DESC LIMIT 20""",
-                (user_id, language),
-            ).fetchall()
+            rows = self._recent_correction_rows(conn, user_id, language, 20)
         out: list[Correction] = []
         for r in rows:
             for c in json.loads(r["corrections_json"]):
@@ -199,6 +299,29 @@ class Store:
                 if len(out) >= limit:
                     return out
         return out
+
+    def error_focus(
+        self, user_id: str, language: str, turns: int = 100, top: int = 4
+    ) -> list[dict]:
+        """Recurring error types, most frequent first, each with recent examples.
+        'other' is excluded: it is a catch-all, not something to practise."""
+        with self._conn() as conn:
+            rows = self._recent_correction_rows(conn, user_id, language, turns)
+        counts: Counter[str] = Counter()
+        examples: dict[str, list[dict]] = defaultdict(list)
+        for r in rows:  # newest first, so examples are the most recent ones
+            for c in json.loads(r["corrections_json"]):
+                kind = c.get("error_type") or "other"
+                if kind == "other":
+                    continue
+                counts[kind] += 1
+                example = {"original": c.get("original", ""), "corrected": c.get("corrected", "")}
+                if len(examples[kind]) < 2 and example not in examples[kind]:
+                    examples[kind].append(example)
+        return [
+            {"error_type": kind, "count": n, "examples": examples[kind]}
+            for kind, n in counts.most_common(top)
+        ]
 
     # -- vocabulary cards (FSRS) -------------------------------------------
 
@@ -211,18 +334,27 @@ class Store:
         meaning_en: str,
         example: str,
     ) -> bool:
-        """Create a new FSRS card; returns False if the term already exists."""
+        """Create a new FSRS card; returns False if the deck already has this term
+        (compared without leading articles: el vendedor == vendedor)."""
         state = scheduler.new_card_state()
+        key = term_key(term, language)
         try:
             with self._conn() as conn:
+                exists = conn.execute(
+                    "SELECT 1 FROM cards WHERE user_id=? AND language=? AND term_key=?",
+                    (user_id, language, key),
+                ).fetchone()
+                if exists:
+                    return False
                 conn.execute(
-                    """INSERT INTO cards (user_id, language, term, reading, meaning_en,
-                                          example, fsrs_json, due, created_at)
-                       VALUES (?,?,?,?,?,?,?,?,?)""",
+                    """INSERT INTO cards (user_id, language, term, term_key, reading,
+                                          meaning_en, example, fsrs_json, due, created_at)
+                       VALUES (?,?,?,?,?,?,?,?,?,?)""",
                     (
                         user_id,
                         language,
                         term,
+                        key,
                         reading,
                         meaning_en,
                         example,
@@ -255,7 +387,7 @@ class Store:
         """Apply an FSRS review; returns the new due date, or None if unknown card."""
         with self._conn() as conn:
             row = conn.execute(
-                "SELECT fsrs_json FROM cards WHERE id=?", (card_id,)
+                "SELECT fsrs_json, user_id, language FROM cards WHERE id=?", (card_id,)
             ).fetchone()
             if row is None:
                 return None
@@ -264,6 +396,11 @@ class Store:
             conn.execute(
                 "UPDATE cards SET fsrs_json=?, due=? WHERE id=?",
                 (json.dumps(state), due, card_id),
+            )
+            conn.execute(
+                """INSERT INTO reviews (card_id, user_id, language, rating, reviewed_at)
+                   VALUES (?,?,?,?,?)""",
+                (card_id, row["user_id"], row["language"], rating, _now_iso()),
             )
         return due
 
@@ -275,3 +412,205 @@ class Store:
                 (user_id, language, limit),
             ).fetchall()
         return [dict(r) for r in rows]
+
+    def practice_terms(self, user_id: str, language: str, limit: int = 6) -> list[str]:
+        """Deck words worth meeting again in reading: due ones first, then newest."""
+        now_iso = _now_iso()
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT term FROM cards WHERE user_id=? AND language=?
+                   ORDER BY (due<=?) DESC, id DESC LIMIT ?""",
+                (user_id, language, now_iso, limit),
+            ).fetchall()
+        return [r["term"] for r in rows]
+
+    # -- reading texts -----------------------------------------------------
+
+    def add_text(
+        self,
+        user_id: str,
+        language: str,
+        level: str,
+        kind: str,
+        topic: str | None,
+        title: str,
+        content: dict,
+    ) -> int:
+        with self._conn() as conn:
+            cur = conn.execute(
+                """INSERT INTO texts (user_id, language, level, kind, topic, title,
+                                      content_json, created_at)
+                   VALUES (?,?,?,?,?,?,?,?)""",
+                (
+                    user_id,
+                    language,
+                    level,
+                    kind,
+                    topic,
+                    title,
+                    json.dumps(content, ensure_ascii=False),
+                    _now_iso(),
+                ),
+            )
+            return int(cur.lastrowid)
+
+    def get_text(self, text_id: int, user_id: str) -> dict | None:
+        """Scoped by user: one learner can never open another's texts by id."""
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT * FROM texts WHERE id=? AND user_id=?", (text_id, user_id)
+            ).fetchone()
+        if row is None:
+            return None
+        data = dict(row)
+        data["content"] = json.loads(data.pop("content_json"))
+        return data
+
+    def list_texts(self, user_id: str, language: str, limit: int = 20) -> list[dict]:
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT id, level, kind, topic, title, created_at FROM texts
+                   WHERE user_id=? AND language=? ORDER BY id DESC LIMIT ?""",
+                (user_id, language, limit),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    # -- missions ------------------------------------------------------------
+
+    def record_mission(self, user_id: str, language: str, scenario: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO missions (user_id, language, scenario, completed_at)
+                   VALUES (?,?,?,?)""",
+                (user_id, language, scenario, _now_iso()),
+            )
+
+    # -- progress ----------------------------------------------------------
+
+    def progress(
+        self,
+        user_id: str,
+        language: str,
+        tz_offset_minutes: int = 0,
+        days: int = 35,
+        now: datetime | None = None,
+    ) -> dict:
+        """Everything the progress page shows. Days are bucketed in the learner's
+        local time (tz_offset_minutes east of UTC), so late-evening practice lands
+        on the right day."""
+        now = now or datetime.now(timezone.utc)
+        today = (now + timedelta(minutes=tz_offset_minutes)).date()
+        window_start = today - timedelta(days=days - 1)
+        since_iso = (now - timedelta(days=days + 1)).isoformat()
+        args = (user_id, language)
+
+        with self._conn() as conn:
+            turn_rows = conn.execute(
+                """SELECT created_at, session_id, scenario, corrections_json FROM turns
+                   WHERE user_id=? AND language=? ORDER BY id""",
+                args,
+            ).fetchall()
+            review_rows = conn.execute(
+                """SELECT rating, reviewed_at FROM reviews
+                   WHERE user_id=? AND language=? AND reviewed_at>=?""",
+                (*args, since_iso),
+            ).fetchall()
+            text_rows = conn.execute(
+                "SELECT created_at FROM texts WHERE user_id=? AND language=?", args
+            ).fetchall()
+            card_rows = conn.execute(
+                "SELECT fsrs_json, due FROM cards WHERE user_id=? AND language=?", args
+            ).fetchall()
+            level_rows = conn.execute(
+                """SELECT level, source, changed_at FROM level_history
+                   WHERE user_id=? AND language=? ORDER BY id""",
+                args,
+            ).fetchall()
+            mission_rows = conn.execute(
+                """SELECT scenario, completed_at FROM missions
+                   WHERE user_id=? AND language=? ORDER BY id DESC""",
+                args,
+            ).fetchall()
+
+        # Activity calendar: one bucket per local day in the window.
+        buckets = {
+            window_start + timedelta(days=i): {"turns": 0, "reviews": 0, "texts": 0}
+            for i in range(days)
+        }
+        for r in turn_rows:
+            d = _local_date(r["created_at"], tz_offset_minutes)
+            if d in buckets:
+                buckets[d]["turns"] += 1
+        for r in review_rows:
+            d = _local_date(r["reviewed_at"], tz_offset_minutes)
+            if d in buckets:
+                buckets[d]["reviews"] += 1
+        for r in text_rows:
+            d = _local_date(r["created_at"], tz_offset_minutes)
+            if d in buckets:
+                buckets[d]["texts"] += 1
+        activity = [{"date": d.isoformat(), **c} for d, c in sorted(buckets.items())]
+        active = {d for d, c in buckets.items() if any(c.values())}
+
+        # Sessions journal (newest first).
+        sessions: dict[str, dict] = {}
+        for r in turn_rows:
+            sid = r["session_id"]
+            if sid is None:
+                continue
+            s = sessions.setdefault(
+                sid,
+                {
+                    "session_id": sid,
+                    "started_at": r["created_at"],
+                    "scenario": r["scenario"],
+                    "turns": 0,
+                    "corrections": 0,
+                },
+            )
+            s["ended_at"] = r["created_at"]
+            s["turns"] += 1
+            s["corrections"] += len(json.loads(r["corrections_json"]))
+        journal = sorted(sessions.values(), key=lambda s: s["started_at"], reverse=True)
+
+        recalled = sum(1 for r in review_rows if r["rating"] >= 2)
+        now_iso = now.isoformat()
+        established = sum(
+            1 for r in card_rows if json.loads(r["fsrs_json"]).get("state") == FSRS_STATE_REVIEW
+        )
+
+        return {
+            "today": today.isoformat(),
+            "activity": activity,
+            "days_active_7": sum(1 for d in active if (today - d).days < 7),
+            "days_active_30": sum(1 for d in active if (today - d).days < 30),
+            "totals": {
+                "turns": len(turn_rows),
+                "sessions": len(sessions),
+                "texts": len(text_rows),
+                "cards": len(card_rows),
+                "cards_established": established,
+                "cards_due": sum(1 for r in card_rows if r["due"] <= now_iso),
+                "missions": len({r["scenario"] for r in mission_rows}),
+            },
+            "retention": {
+                "reviews": len(review_rows),
+                "recalled": recalled,
+                "rate": round(recalled / len(review_rows), 3) if review_rows else None,
+            },
+            "level_history": [dict(r) for r in level_rows],
+            "focus": self.error_focus(user_id, language),
+            "missions": [dict(r) for r in mission_rows],
+            "journal": journal[:15],
+        }
+
+    # -- privacy -------------------------------------------------------------
+
+    def delete_user(self, user_id: str) -> dict[str, int]:
+        """Erase every row belonging to a learner, in every language."""
+        deleted: dict[str, int] = {}
+        with self._conn() as conn:
+            for table in _USER_TABLES:
+                cur = conn.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,))
+                deleted[table] = cur.rowcount
+        return deleted

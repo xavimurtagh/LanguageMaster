@@ -107,3 +107,93 @@ export interface ReviewCard {
   example: string;
   due: string;
 }
+
+export interface GlossItem {
+  term: string;
+  reading: string | null;
+  meaning_en: string;
+}
+
+export interface ReadingQuestion {
+  question: string;
+  options: string[];
+  answer: number;
+}
+
+export interface ReadingText {
+  id: number;
+  language: string;
+  level: string;
+  kind: "story" | "adapted";
+  topic: string | null;
+  title: string;
+  created_at: string;
+  paragraphs: string[];
+  glossary: GlossItem[];
+  questions: ReadingQuestion[];
+  ruby: RubySeg[][] | null;
+}
+
+export interface ReadingSummary {
+  id: number;
+  level: string;
+  kind: "story" | "adapted";
+  topic: string | null;
+  title: string;
+  created_at: string;
+}
+
+export interface Gloss {
+  term: string;
+  reading: string | null;
+  meaning_en: string;
+  note: string;
+}
+
+export interface Topics {
+  daily: string;
+  suggestions: string[];
+}
+
+export interface ActivityDay {
+  date: string;
+  turns: number;
+  reviews: number;
+  texts: number;
+}
+
+export interface FocusArea {
+  error_type: string;
+  count: number;
+  examples: { original: string; corrected: string }[];
+}
+
+export interface JournalEntry {
+  session_id: string;
+  started_at: string;
+  ended_at: string;
+  scenario: string | null;
+  turns: number;
+  corrections: number;
+}
+
+export interface ProgressData {
+  today: string;
+  activity: ActivityDay[];
+  days_active_7: number;
+  days_active_30: number;
+  totals: {
+    turns: number;
+    sessions: number;
+    texts: number;
+    cards: number;
+    cards_established: number;
+    cards_due: number;
+    missions: number;
+  };
+  retention: { reviews: number; recalled: number; rate: number | null };
+  level_history: { level: string; source: string; changed_at: string }[];
+  focus: FocusArea[];
+  missions: { scenario: string; completed_at: string }[];
+  journal: JournalEntry[];
+}

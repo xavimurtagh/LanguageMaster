@@ -1,24 +1,58 @@
 """Reading annotations for Japanese text (furigana + romaji), computed server-side
 so the frontend can render <ruby> without shipping a dictionary to the browser.
 
-Readings come from MeCab (fugashi + UniDic), which reads words in context:
-a context-free dictionary would render 今日は as the greeting こんにちは, and a
-wrong reading teaches a wrong word. Furigana covers only the kanji (okurigana
-stays bare), and particles are romanized as spoken (は -> wa, を -> o, へ -> e).
+Wrong furigana teaches wrong words, and beginners can't spot the mistakes, so
+readings come from layers, each fixing what the one below gets wrong:
+
+1. Sudachi (long-unit mode) for broad, modern vocabulary: it reads compounds as
+   wholes (お母さん, 日本人, 土曜日, 魚市場), where a small dictionary guesses
+   per character (おははさん, にほんにん).
+2. A compound lexicon for the few multi-token cases it still splits.
+3. Counter phonology (ja_numbers) for numbers: no dictionary reads 三本, 一分 or
+   四時 reliably, but the sound changes are a closed, rule-governed system.
+4. Spoken-form romaji: particles は/へ/を -> wa/e/o, a token-final っ doubles the
+   next consonant (頑張って -> ganbatte).
+
+Furigana covers only kanji; okurigana stays bare.
 """
 
 import re
+import threading
+from dataclasses import dataclass
 from functools import lru_cache
+
+from app.tutor.ja_numbers import COUNTERS, NUMERAL_RE, counted_reading, number_reading, parse_number
 
 _KANJI_RE = re.compile(r"[一-鿿々〆ヶ]")
 _KANA_RE = re.compile(r"^[ぁ-ゖァ-ヺー]+$")
+_COUNTER_ALT = "|".join(re.escape(c) for c in COUNTERS)
+_NUM_COUNTER_RE = re.compile(rf"(?P<num>{NUMERAL_RE.pattern}|何)(?P<counter>{_COUNTER_ALT})?")
 
-# Known UniDic picks that are rarer than everyday usage.
-_READING_OVERRIDES = {"日本": "にほん"}
-# 何 is なに before these particles, なん elsewhere (何で, 何の, 何時...).
+# Multi-token compounds Sudachi splits, with their reading.
+_COMPOUNDS = {
+    "何曜日": "なんようび",
+    "日本中": "にほんじゅう",
+    "一日中": "いちにちじゅう",
+    "一年中": "いちねんじゅう",
+    "一晩中": "ひとばんじゅう",
+}
+# Single words where the dictionary's pick is rarer than everyday usage.
+_OVERRIDES = {"明日": "あした", "市場": "いちば", "日本": "にほん", "私": "わたし"}
+# 何 is なに before these particles, なん elsewhere.
 _NANI_BEFORE = {"を", "が", "も", "か", "に"}
-
+_SPOKEN_PARTICLES = {"は": "わ", "へ": "え", "を": "お"}
 _PUNCT = {"。": ".", "、": ",", "！": "!", "？": "?", "「": '"', "」": '"'}
+
+_lock = threading.Lock()  # Sudachi tokenizers are not safe to share across threads
+
+
+@dataclass
+class _Unit:
+    surface: str
+    kana: str | None  # hiragana reading, None when there is nothing to read
+    pos: str  # coarse part of speech
+    fixed: bool = False  # reading already final (numbers, compounds)
+    proper: bool = False  # tagged as a proper noun
 
 
 def _to_hiragana(kana: str) -> str:
@@ -26,10 +60,10 @@ def _to_hiragana(kana: str) -> str:
 
 
 @lru_cache(maxsize=1)
-def _tagger():
-    from fugashi import Tagger
+def _tokenizer():
+    from sudachipy import Dictionary, SplitMode
 
-    return Tagger()
+    return Dictionary(dict="core").tokenizer(mode=SplitMode.C)
 
 
 @lru_cache(maxsize=1)
@@ -41,6 +75,94 @@ def _kakasi():
 
 def _romaji(hira: str) -> str:
     return "".join(item["hepburn"] for item in _kakasi().convert(hira))
+
+
+def _tokenize(text: str) -> list[_Unit]:
+    with _lock:
+        morphemes = [
+            (m.begin(), m.end(), m.reading_form(), m.part_of_speech())
+            for m in _tokenizer().tokenize(text)
+        ]
+    units: list[_Unit] = []
+    consumed = 0
+    for begin, end, reading, pos_tags in morphemes:
+        if begin > consumed:  # keep anything the tokenizer skipped
+            units.append(_Unit(text[consumed:begin], None, "空白"))
+        pos = pos_tags[0]
+        hira = _to_hiragana(reading) if reading else ""
+        kana = hira if _KANA_RE.match(hira or "x") and pos not in ("空白", "補助記号") else None
+        units.append(_Unit(text[begin:end], kana, pos, proper=pos_tags[1] == "固有名詞"))
+        consumed = end
+    if consumed < len(text):
+        units.append(_Unit(text[consumed:], None, "空白"))
+    return units
+
+
+def _merge_compounds(units: list[_Unit]) -> list[_Unit]:
+    out: list[_Unit] = []
+    i = 0
+    while i < len(units):
+        for size in (4, 3, 2):
+            joined = "".join(u.surface for u in units[i : i + size])
+            if len(units[i : i + size]) == size and joined in _COMPOUNDS:
+                out.append(_Unit(joined, _COMPOUNDS[joined], "名詞", fixed=True))
+                i += size
+                break
+        else:
+            out.append(units[i])
+            i += 1
+    return out
+
+
+def _merge_numbers(units: list[_Unit]) -> list[_Unit]:
+    """Fold numeral (+ counter) runs into one unit with a rule-based reading.
+    Handles split tokens (三 + 本), tokens the dictionary merged or misread as a
+    name (三本 as ミモト, 三百 as ミツオ), and 何 + counter."""
+    out: list[_Unit] = []
+    i = 0
+    while i < len(units):
+        unit = units[i]
+        m = _NUM_COUNTER_RE.fullmatch(unit.surface)
+        # A single ordinary token holding number + counter is a contextual call by
+        # the dictionary (十分です = じゅうぶん, "enough"): trust it. Rules apply when
+        # the pair was split (十 + 分 -> じゅっぷん) or misread as a name (三本 ミモト).
+        trusted_word = m is not None and m.group("counter") is not None and not unit.proper
+        lone_nan = m is not None and m.group("num") == "何" and m.group("counter") is None and not (
+            i + 1 < len(units) and units[i + 1].surface in COUNTERS
+        )
+        if m is None or trusted_word or lone_nan:
+            out.append(unit)
+            i += 1
+            continue
+
+        surface = unit.surface
+        num_text, counter = m.group("num"), m.group("counter")
+        j = i + 1
+        if counter is None:
+            # a numeral split across tokens (rare), then an optional counter token
+            while j < len(units) and NUMERAL_RE.fullmatch(units[j].surface) and num_text != "何":
+                num_text += units[j].surface
+                surface += units[j].surface
+                j += 1
+            if j < len(units) and units[j].surface in COUNTERS:
+                counter = units[j].surface
+                surface += counter
+                j += 1
+
+        n = None if num_text == "何" else parse_number(num_text)
+        after_month = bool(out) and out[-1].surface.endswith("月")
+        reading = None
+        if counter is not None and (n is not None or num_text == "何"):
+            reading = counted_reading(n, counter, after_month=after_month)
+        if reading is None and n is not None and counter is None:
+            reading = number_reading(n)
+        if reading is None:  # unknown combination: leave the dictionary's units alone
+            out.append(unit)
+            i += 1
+            continue
+        out.append(_Unit(surface, reading, "名詞", fixed=True))
+        i = j
+    return out
 
 
 def split_okurigana(surface: str, reading: str) -> list[tuple[str, str | None]]:
@@ -73,11 +195,6 @@ def split_okurigana(surface: str, reading: str) -> list[tuple[str, str | None]]:
     return parts
 
 
-def _feature(word, name: str) -> str | None:
-    value = getattr(word.feature, name, None)
-    return value if value and value != "*" else None
-
-
 def annotate(text: str, lang_code: str) -> list[dict] | None:
     """Returns [{"t": segment, "furi": hiragana|None, "roma": hepburn|None}, ...]
     for Japanese, or None for languages that need no reading help. Joining the
@@ -85,46 +202,39 @@ def annotate(text: str, lang_code: str) -> list[dict] | None:
     if lang_code != "ja" or not text:
         return None
     try:
-        words = list(_tagger()(text))
+        units = _merge_numbers(_merge_compounds(_tokenize(text)))
     except Exception:
         return None
 
-    # Pass 1: tokens -> segment groups, each with the kana used for romaji.
+    # Pass 1: units -> segment groups, each with the kana used for romaji.
     groups: list[tuple[list[dict], str | None]] = []
-    consumed = 0
-    for i, word in enumerate(words):
-        surface = word.surface
-        # MeCab drops whitespace between tokens; keep it so text round-trips.
-        start = text.find(surface, consumed)
-        if start > consumed:
-            groups.append(([{"t": text[consumed:start], "furi": None, "roma": None}], None))
-        consumed = (start if start >= 0 else consumed) + len(surface)
-
-        kana = _feature(word, "kana")
+    for i, unit in enumerate(units):
+        surface = unit.surface
         if surface in _PUNCT:
             groups.append(([{"t": surface, "furi": None, "roma": _PUNCT[surface]}], None))
             continue
-        if kana is None:
+        if unit.kana is None:
             groups.append(([{"t": surface, "furi": None, "roma": None}], None))
             continue
 
-        reading = _READING_OVERRIDES.get(surface, _to_hiragana(kana))
-        if surface == "何":
-            nxt = words[i + 1].surface if i + 1 < len(words) else ""
-            reading = "なに" if nxt in _NANI_BEFORE else "なん"
+        reading = unit.kana
+        if not unit.fixed:
+            reading = _OVERRIDES.get(surface, reading)
+            if surface == "何":
+                nxt = units[i + 1].surface if i + 1 < len(units) else ""
+                reading = "なに" if nxt in _NANI_BEFORE else "なん"
 
-        # Particles and set greetings are romanized as spoken: は->wa, こんにちは->konnichiwa.
-        as_spoken = _feature(word, "pos1") in ("助詞", "感動詞")
-        spoken = _to_hiragana(_feature(word, "pron") or kana) if as_spoken else reading
+        spoken = reading
+        if unit.pos == "助詞" and surface in _SPOKEN_PARTICLES:
+            spoken = _SPOKEN_PARTICLES[surface]
+        elif unit.pos == "感動詞" and surface.endswith("は") and reading.endswith("は"):
+            spoken = reading[:-1] + "わ"  # こんにちは, こんばんは
 
         if _KANJI_RE.search(surface):
             parts = split_okurigana(surface, reading)
         else:
             parts = [(surface, None)]
         groups.append(([{"t": t, "furi": f, "roma": None} for t, f in parts], spoken))
-
-    if consumed < len(text):
-        groups.append(([{"t": text[consumed:], "furi": None, "roma": None}], None))
 
     # Pass 2: romaji. A token-final っ doubles the next consonant (頑張っ+て ->
     # ganbatte), so it is romanized together with the following token.

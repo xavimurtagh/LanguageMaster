@@ -1,0 +1,456 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import NavLinks from "@/components/NavLinks";
+import TappableText from "@/components/TappableText";
+import { AudioQueue } from "@/lib/audioQueue";
+import { BACKEND_URL } from "@/lib/config";
+import type { Gloss, Profile, ReadingSummary, ReadingText, Topics } from "@/lib/types";
+
+const USER = "default";
+const LANG_NAMES: Record<string, string> = { es: "Spanish", ja: "Japanese" };
+
+interface OpenGloss {
+  word: string;
+  sentence: string;
+  result: Gloss | null;
+  error: string | null;
+  added: boolean | null;
+}
+
+async function errorText(resp: Response): Promise<string> {
+  try {
+    const body = await resp.json();
+    return typeof body.detail === "string" ? body.detail : "Something went wrong.";
+  } catch {
+    return "Something went wrong.";
+  }
+}
+
+/** The sentence around a tapped word: the gloss is meaning-in-context. */
+function sentenceAround(paragraph: string, word: string): string {
+  const sentences = paragraph.match(/[^.!?。！？]+[.!?。！？]*/g) ?? [paragraph];
+  return sentences.find((s) => s.includes(word))?.trim() ?? paragraph;
+}
+
+export default function ReadPage() {
+  const [lang, setLang] = useState("es");
+  const [level, setLevel] = useState("A2");
+  const [mode, setMode] = useState<"story" | "adapt">("story");
+  const [topic, setTopic] = useState("");
+  const [source, setSource] = useState("");
+  const [topics, setTopics] = useState<Topics | null>(null);
+  const [library, setLibrary] = useState<ReadingSummary[]>([]);
+  const [text, setText] = useState<ReadingText | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [showFurigana, setShowFurigana] = useState(true);
+  const [gloss, setGloss] = useState<OpenGloss | null>(null);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [inDeck, setInDeck] = useState<Set<string>>(new Set());
+  const audioRef = useRef<AudioQueue | null>(null);
+
+  const loadLibrary = useCallback((code: string) => {
+    fetch(`${BACKEND_URL}/api/reading?user=${USER}&lang=${code}`)
+      .then((r) => r.json())
+      .then((d) => setLibrary(d.texts ?? []))
+      .catch(() => setLibrary([]));
+  }, []);
+
+  const openText = useCallback(async (id: number) => {
+    const resp = await fetch(`${BACKEND_URL}/api/reading/${id}?user=${USER}`);
+    if (!resp.ok) {
+      setError(await errorText(resp));
+      return;
+    }
+    const data: ReadingText = await resp.json();
+    setText(data);
+    setAnswers({});
+    setGloss(null);
+    setInDeck(new Set());
+    history.replaceState(null, "", `/read?id=${id}`);
+  }, []);
+
+  useEffect(() => {
+    audioRef.current = new AudioQueue();
+    const code = localStorage.getItem("lm_lang") ?? "es";
+    setLang(code);
+    setLevel(localStorage.getItem("lm_level") ?? "A2");
+    fetch(`${BACKEND_URL}/api/profile?user=${USER}&lang=${code}`)
+      .then((r) => r.json())
+      .then((p: Profile) => p.onboarded && setLevel(p.level))
+      .catch(() => {});
+    const tz = -new Date().getTimezoneOffset();
+    fetch(`${BACKEND_URL}/api/topics?user=${USER}&tz=${tz}`)
+      .then((r) => r.json())
+      .then(setTopics)
+      .catch(() => {});
+    loadLibrary(code);
+    const id = new URLSearchParams(window.location.search).get("id");
+    if (id) openText(Number(id));
+    return () => audioRef.current?.clear();
+  }, [loadLibrary, openText]);
+
+  async function create() {
+    setBusy(true);
+    setError(null);
+    try {
+      const resp =
+        mode === "story"
+          ? await fetch(`${BACKEND_URL}/api/reading/story`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ user: USER, lang, level, topic }),
+            })
+          : await fetch(`${BACKEND_URL}/api/reading/adapt`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ user: USER, lang, level, text: source }),
+            });
+      if (!resp.ok) {
+        setError(await errorText(resp));
+        return;
+      }
+      const data: ReadingText = await resp.json();
+      setText(data);
+      setAnswers({});
+      setGloss(null);
+      setInDeck(new Set());
+      history.replaceState(null, "", `/read?id=${data.id}`);
+      loadLibrary(lang);
+    } catch {
+      setError(`Backend unreachable at ${BACKEND_URL}.`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function play(indices: number[]) {
+    if (!text) return;
+    audioRef.current?.clear();
+    for (const p of indices) {
+      const resp = await fetch(`${BACKEND_URL}/api/reading/${text.id}/audio?user=${USER}&p=${p}`);
+      if (resp.ok) audioRef.current?.enqueue(await resp.arrayBuffer());
+    }
+  }
+
+  async function tap(word: string, paragraph: string) {
+    if (!text) return;
+    const sentence = sentenceAround(paragraph, word);
+    setGloss({ word, sentence, result: null, error: null, added: null });
+    const resp = await fetch(`${BACKEND_URL}/api/gloss`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang: text.language, level: text.level, word, sentence }),
+    });
+    const next = resp.ok
+      ? { result: (await resp.json()) as Gloss, error: null }
+      : { result: null, error: await errorText(resp) };
+    setGloss((g) => (g && g.word === word ? { ...g, ...next } : g));
+  }
+
+  async function addToDeck(term: string, reading: string | null, meaning: string, example: string) {
+    if (!text) return false;
+    const resp = await fetch(`${BACKEND_URL}/api/cards`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        user: USER,
+        lang: text.language,
+        term,
+        reading,
+        meaning_en: meaning,
+        example,
+      }),
+    });
+    if (!resp.ok) return false;
+    setInDeck((s) => new Set(s).add(term));
+    return (await resp.json()).added as boolean;
+  }
+
+  const isJa = text?.language === "ja";
+  const answered = Object.keys(answers).length;
+  const correct = text
+    ? text.questions.filter((q, i) => answers[i] === q.answer).length
+    : 0;
+
+  return (
+    <>
+      <header className="topbar">
+        <h1>
+          LanguageMaster <span>· read with Kai</span>
+        </h1>
+        <span className="muted">
+          {LANG_NAMES[lang] ?? lang} · {level}
+        </span>
+        <NavLinks />
+      </header>
+
+      <main className="read-layout">
+        <aside>
+          <div className="side-box">
+            <div className="tabs" role="tablist">
+              <button
+                role="tab"
+                aria-selected={mode === "story"}
+                className={mode === "story" ? "tab active" : "tab"}
+                onClick={() => setMode("story")}
+              >
+                Story for me
+              </button>
+              <button
+                role="tab"
+                aria-selected={mode === "adapt"}
+                className={mode === "adapt" ? "tab active" : "tab"}
+                onClick={() => setMode("adapt")}
+              >
+                Bring a text
+              </button>
+            </div>
+
+            {mode === "story" ? (
+              <>
+                <p className="muted">
+                  A short story at your level that reuses words from your review deck.
+                </p>
+                <input
+                  type="text"
+                  style={{ width: "100%" }}
+                  maxLength={100}
+                  placeholder={topics ? `Topic (today: ${topics.daily})` : "Topic"}
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                />
+                <div className="chips">
+                  {topics?.suggestions.map((t) => (
+                    <button key={t} className="chip" onClick={() => setTopic(t)}>
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="muted">
+                  Paste an article, subtitles, or lyrics in any language — Kai retells it
+                  at your level.
+                </p>
+                <textarea
+                  className="source-input"
+                  rows={7}
+                  maxLength={6000}
+                  placeholder="Paste text here…"
+                  value={source}
+                  onChange={(e) => setSource(e.target.value)}
+                />
+              </>
+            )}
+            <button className="primary wide" disabled={busy} onClick={create}>
+              {busy ? "Kai is writing…" : mode === "story" ? "Write my story" : "Adapt it"}
+            </button>
+            {error && <p className="error-text">{error}</p>}
+          </div>
+
+          <div className="side-box">
+            <h2>Your library</h2>
+            {library.length === 0 && <p className="muted">Nothing yet.</p>}
+            <ul className="library">
+              {library.map((t) => (
+                <li key={t.id}>
+                  <button
+                    className={text?.id === t.id ? "lib-item active" : "lib-item"}
+                    onClick={() => openText(t.id)}
+                  >
+                    {t.title}
+                    <small>
+                      {t.kind === "adapted" ? "adapted" : t.topic} · {t.level}
+                    </small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        <section className="reader">
+          {!text && (
+            <div className="reader-empty">
+              <h2>Read something you can (almost) fully understand.</h2>
+              <p className="muted">
+                Comfortable reading — nearly every word familiar — is where vocabulary
+                grows fastest. Pick a topic or bring your own text, then tap any word you
+                don&apos;t know.
+              </p>
+            </div>
+          )}
+
+          {text && (
+            <>
+              <div className="reader-head">
+                <div>
+                  <h2 className="reader-title">{text.title}</h2>
+                  <span className="muted">
+                    {text.level} · {text.kind === "adapted" ? "adapted text" : text.topic}
+                  </span>
+                </div>
+                <div className="reader-actions">
+                  {isJa && (
+                    <label className="toggles">
+                      <input
+                        type="checkbox"
+                        checked={showFurigana}
+                        onChange={(e) => setShowFurigana(e.target.checked)}
+                      />
+                      Furigana
+                    </label>
+                  )}
+                  <button onClick={() => play(text.paragraphs.map((_, i) => i))}>
+                    ▶ Listen to all
+                  </button>
+                </div>
+              </div>
+
+              {text.paragraphs.map((p, i) => (
+                <div key={i} className="para">
+                  <button
+                    className="para-play"
+                    aria-label={`Listen to paragraph ${i + 1}`}
+                    onClick={() => play([i])}
+                  >
+                    ▶
+                  </button>
+                  <p>
+                    <TappableText
+                      text={p}
+                      ruby={text.ruby?.[i]}
+                      showFurigana={showFurigana}
+                      onTap={(w) => tap(w, p)}
+                    />
+                  </p>
+                </div>
+              ))}
+
+              {gloss && (
+                <div className="gloss-card" role="dialog" aria-label={`Meaning of ${gloss.word}`}>
+                  <button
+                    className="gloss-close"
+                    aria-label="Close"
+                    onClick={() => setGloss(null)}
+                  >
+                    ×
+                  </button>
+                  {!gloss.result && !gloss.error && <p className="muted">Looking up “{gloss.word}”…</p>}
+                  {gloss.error && <p className="error-text">{gloss.error}</p>}
+                  {gloss.result && (
+                    <>
+                      <div className="gloss-term">
+                        {gloss.result.term}
+                        {gloss.result.reading && (
+                          <span className="muted"> ({gloss.result.reading})</span>
+                        )}
+                      </div>
+                      <div>{gloss.result.meaning_en}</div>
+                      {gloss.result.note && <div className="muted">{gloss.result.note}</div>}
+                      <button
+                        className="primary"
+                        disabled={inDeck.has(gloss.result.term)}
+                        onClick={async () => {
+                          const r = gloss.result!;
+                          const added = await addToDeck(r.term, r.reading, r.meaning_en, gloss.sentence);
+                          setGloss((g) => (g ? { ...g, added } : g));
+                        }}
+                      >
+                        {inDeck.has(gloss.result.term)
+                          ? gloss.added === false
+                            ? "Already in your deck"
+                            : "✓ Added to deck"
+                          : "+ Add to my deck"}
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {text.glossary.length > 0 && (
+                <div className="side-box">
+                  <h2>New words</h2>
+                  <ul className="glossary">
+                    {text.glossary.map((g) => (
+                      <li key={g.term}>
+                        <span>
+                          <b>{g.term}</b>
+                          {g.reading && <span className="muted"> ({g.reading})</span>} —{" "}
+                          {g.meaning_en}
+                        </span>
+                        <button
+                          disabled={inDeck.has(g.term)}
+                          onClick={() =>
+                            addToDeck(
+                              g.term,
+                              g.reading,
+                              g.meaning_en,
+                              text.paragraphs.find((p) => p.includes(g.term)) ?? "",
+                            )
+                          }
+                        >
+                          {inDeck.has(g.term) ? "✓ in deck" : "+ deck"}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {text.questions.length > 0 && (
+                <div className="side-box">
+                  <h2>Did you get it?</h2>
+                  {text.questions.map((q, qi) => (
+                    <div key={qi} className="question">
+                      <div className="question-text">{q.question}</div>
+                      <div className="options">
+                        {q.options.map((opt, oi) => {
+                          const chosen = answers[qi] === oi;
+                          const reveal = answers[qi] !== undefined;
+                          const cls = !reveal
+                            ? "option"
+                            : oi === q.answer
+                              ? "option right"
+                              : chosen
+                                ? "option wrong"
+                                : "option";
+                          return (
+                            <button
+                              key={oi}
+                              className={cls}
+                              disabled={reveal}
+                              onClick={() => setAnswers((a) => ({ ...a, [qi]: oi }))}
+                            >
+                              {reveal && oi === q.answer ? "✓ " : reveal && chosen ? "✗ " : ""}
+                              {opt}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                  {answered === text.questions.length && (
+                    <p className="muted">
+                      {correct} of {text.questions.length} —{" "}
+                      {correct === text.questions.length
+                        ? "great reading!"
+                        : "re-read the paragraph and tap any words that tripped you up."}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <a className="start-link" href={`/?text=${text.id}`}>
+                Discuss it with Kai →
+              </a>
+            </>
+          )}
+        </section>
+      </main>
+    </>
+  );
+}

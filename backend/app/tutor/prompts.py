@@ -39,10 +39,20 @@ You are Kai, a warm, patient language partner. You are chatting BY VOICE, so:
 - Keep the learner speaking the target language as much as their level allows."""
 
 
-def profile_block(summary: str | None, recent_corrections: list[Correction]) -> str:
+def profile_block(
+    summary: str | None,
+    recent_corrections: list[Correction],
+    focus_areas: list[str] | None = None,
+) -> str:
     parts = []
     if summary:
         parts.append(f"About the learner: {summary}")
+    if focus_areas:
+        parts.append(
+            "Their recurring weak spots: " + ", ".join(focus_areas) + ". Create natural "
+            "chances to use these structures (your questions can invite them), but "
+            "never drill or announce it."
+        )
     if recent_corrections:
         seen = "; ".join(
             f"said '{c.original}' for '{c.corrected}'" for c in recent_corrections[:4]
@@ -75,6 +85,8 @@ def build_system_prompt(
     summary: str | None = None,
     recent_corrections: list[Correction] | None = None,
     scenario: Scenario | None = None,
+    focus_areas: list[str] | None = None,
+    discussion: str | None = None,
 ) -> str:
     sections = [
         CORE_RULES,
@@ -85,7 +97,9 @@ def build_system_prompt(
     ]
     if scenario is not None:
         sections.append(roleplay_block(scenario, lang.code))
-    extra = profile_block(summary, recent_corrections or [])
+    if discussion:
+        sections.append(discussion)
+    extra = profile_block(summary, recent_corrections or [], focus_areas)
     if extra:
         sections.append(extra)
     return "\n\n".join(sections)
@@ -95,6 +109,20 @@ GREETING_INSTRUCTION = (
     "(Start the conversation: greet me warmly in one short sentence in the target "
     "language and ask me one easy question appropriate for my level.)"
 )
+
+DISCUSSION_GREETING_INSTRUCTION = (
+    "(I just finished reading the text. In the target language, ask me one short, easy "
+    "question about what I thought of it.)"
+)
+
+
+def topic_greeting_instruction(topic: str) -> str:
+    return (
+        "(Start the conversation by inviting me to talk about this topic: "
+        f"{topic}. Greet me in one short sentence in the target language, then ask "
+        "one easy question about it, appropriate for my level.)"
+    )
+
 
 SCENARIO_GREETING_INSTRUCTION = (
     "(Begin the roleplay now, in character and in the target language only: one or "
@@ -116,7 +144,7 @@ Return JSON with exactly this shape:
 
 Rules:
 - corrections: at most 3, most important first. Only real language errors (grammar, word choice, particles, politeness); never casing or punctuation. explanation: max 12 words, in English. error_type: one of conjugation, gender, particle, word-order, vocabulary, politeness, other.
-- new_vocab: at most 3 items this learner should review - words they got wrong, groped for, or clearly just met. example: one short natural sentence in {language}. reading: kana if the language is Japanese, otherwise null.
+- new_vocab: at most 3 items this learner should review - words they got wrong, groped for, or clearly just met. term: dictionary form; for nouns in languages with grammatical gender, include the definite article (el vendedor, la mesa). example: one short natural sentence in {language}. reading: kana if the language is Japanese, otherwise null.
 - level_estimate: your CEFR guess from this utterance alone, or null if too little signal.
 - If there is nothing to report, return empty lists. STRICT JSON only."""
 

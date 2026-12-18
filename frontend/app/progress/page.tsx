@@ -1,0 +1,383 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import NavLinks from "@/components/NavLinks";
+import { BACKEND_URL } from "@/lib/config";
+import type { ActivityDay, ProgressData, Scenario } from "@/lib/types";
+
+const USER = "default";
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+// Sequential single hue (reference blue ramp), dark surface: near-zero recedes
+// toward the surface, more activity steps lighter.
+const STEPS = [
+  { min: 1, color: "#0f4a96" },
+  { min: 5, color: "#2370cd" },
+  { min: 15, color: "#519ced" },
+  { min: 30, color: "#9dc8f7" },
+];
+const ERROR_NAMES: Record<string, string> = {
+  conjugation: "Verb conjugation",
+  gender: "Gender & agreement",
+  particle: "Particles",
+  "word-order": "Word order",
+  vocabulary: "Word choice",
+  politeness: "Politeness level",
+};
+const LEVEL_SOURCES: Record<string, string> = {
+  placement: "placement check",
+  manual: "you chose it",
+  suggestion: "you accepted Kai's suggestion",
+};
+
+// A recall rate over a handful of reviews is noise, not progress.
+const MIN_REVIEWS_FOR_RATE = 5;
+
+function plural(n: number, word: string, many = `${word}s`) {
+  return `${n} ${n === 1 ? word : many}`;
+}
+
+function total(d: ActivityDay) {
+  return d.turns + d.reviews + d.texts;
+}
+
+function cellColor(n: number): string | undefined {
+  let color: string | undefined;
+  for (const s of STEPS) if (n >= s.min) color = s.color;
+  return color;
+}
+
+function fmtDay(iso: string) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  });
+}
+
+function fmtWhen(iso: string) {
+  return new Date(iso).toLocaleString(undefined, {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function dayDetail(d: ActivityDay) {
+  const parts = [];
+  if (d.turns) parts.push(plural(d.turns, "conversation turn"));
+  if (d.reviews) parts.push(plural(d.reviews, "review"));
+  if (d.texts) parts.push(`${plural(d.texts, "text")} read`);
+  return parts.length ? parts.join(", ") : "no practice";
+}
+
+export default function ProgressPage() {
+  const [lang, setLang] = useState("es");
+  const [data, setData] = useState<ProgressData | null>(null);
+  const [scenarios, setScenarios] = useState<Record<string, Scenario>>({});
+  const [hover, setHover] = useState<ActivityDay | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback((code: string) => {
+    const tz = -new Date().getTimezoneOffset();
+    fetch(`${BACKEND_URL}/api/progress?user=${USER}&lang=${code}&tz=${tz}`)
+      .then((r) => r.json())
+      .then(setData)
+      .catch(() => setError(`Backend unreachable at ${BACKEND_URL}.`));
+    fetch(`${BACKEND_URL}/api/scenarios?lang=${code}`)
+      .then((r) => r.json())
+      .then((d) =>
+        setScenarios(Object.fromEntries((d.scenarios as Scenario[]).map((s) => [s.id, s]))),
+      )
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const code = localStorage.getItem("lm_lang") ?? "es";
+    setLang(code);
+    load(code);
+  }, [load]);
+
+  async function deleteEverything() {
+    const ok = window.confirm(
+      "Delete all your LanguageMaster data — conversations, review deck, texts, and " +
+        "progress — in every language? This can't be undone.",
+    );
+    if (!ok) return;
+    await fetch(`${BACKEND_URL}/api/user?user=${USER}`, { method: "DELETE" });
+    localStorage.removeItem("lm_level");
+    load(lang);
+  }
+
+  // Calendar grid: weeks as rows, Mon..Sun columns; pad the first week.
+  const weeks: (ActivityDay | null)[][] = [];
+  if (data) {
+    const first = new Date(`${data.activity[0].date}T12:00:00`);
+    const lead = (first.getDay() + 6) % 7; // Monday = 0
+    const cells: (ActivityDay | null)[] = [...Array(lead).fill(null), ...data.activity];
+    while (cells.length % 7) cells.push(null);
+    for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  }
+  const maxFocus = Math.max(1, ...(data?.focus.map((f) => f.count) ?? [1]));
+  const t = data?.totals;
+  const reviews = data?.retention.reviews ?? 0;
+  const rate = reviews >= MIN_REVIEWS_FOR_RATE ? data?.retention.rate : null;
+
+  return (
+    <>
+      <header className="topbar">
+        <h1>
+          LanguageMaster <span>· your progress</span>
+        </h1>
+        <select
+          value={lang}
+          aria-label="Language"
+          onChange={(e) => {
+            setLang(e.target.value);
+            localStorage.setItem("lm_lang", e.target.value);
+            load(e.target.value);
+          }}
+        >
+          <option value="es">Spanish</option>
+          <option value="ja">Japanese</option>
+        </select>
+        <NavLinks />
+      </header>
+
+      <main className="progress-page">
+        {error && <p className="error-text">{error}</p>}
+        {data && t && (
+          <>
+            <section className="kpi-row" aria-label="Summary">
+              <div className="stat">
+                <div className="stat-label">Days practiced</div>
+                <div className="stat-value">{data.days_active_7}</div>
+                <div className="stat-sub">this week · {data.days_active_30} in the last 30</div>
+              </div>
+              <div className="stat">
+                <div className="stat-label">Conversations</div>
+                <div className="stat-value">{t.sessions}</div>
+                <div className="stat-sub">{plural(t.turns, "thing")} said</div>
+              </div>
+              <div className="stat">
+                <div className="stat-label">Words in your deck</div>
+                <div className="stat-value">{t.cards}</div>
+                <div className="stat-sub">
+                  {t.cards_established} well learned · {t.cards_due} due now
+                </div>
+              </div>
+              <div className="stat">
+                <div className="stat-label">Recall</div>
+                <div className="stat-value">{rate == null ? "–" : `${Math.round(rate * 100)}%`}</div>
+                <div className="stat-sub">
+                  {rate != null
+                    ? `${data.retention.recalled} of ${reviews} reviews remembered`
+                    : reviews
+                      ? `${plural(reviews, "review")} so far — shown after ${MIN_REVIEWS_FOR_RATE}`
+                      : "review some cards to see this"}
+                </div>
+              </div>
+              <div className="stat">
+                <div className="stat-label">Roleplay missions</div>
+                <div className="stat-value">{t.missions}</div>
+                <div className="stat-sub">different scenes completed</div>
+              </div>
+              <div className="stat">
+                <div className="stat-label">Texts read</div>
+                <div className="stat-value">{t.texts}</div>
+                <div className="stat-sub">stories & adapted texts</div>
+              </div>
+            </section>
+
+            <section className="side-box">
+              <h2>Last 5 weeks</h2>
+              <p className="muted">
+                No streaks here — practice when life allows. Every conversation counts.
+              </p>
+              <div className="calendar" role="grid" aria-label="Practice calendar">
+                <div className="cal-row cal-head" role="row">
+                  {WEEKDAYS.map((d) => (
+                    <span key={d} role="columnheader">
+                      {d}
+                    </span>
+                  ))}
+                </div>
+                {weeks.map((week, wi) => (
+                  <div key={wi} className="cal-row" role="row">
+                    {week.map((d, di) =>
+                      d ? (
+                        <button
+                          key={di}
+                          role="gridcell"
+                          className={d.date === data.today ? "cal-cell today" : "cal-cell"}
+                          style={{ background: cellColor(total(d)) }}
+                          aria-label={`${fmtDay(d.date)}: ${dayDetail(d)}`}
+                          onMouseEnter={() => setHover(d)}
+                          onMouseLeave={() => setHover(null)}
+                          onFocus={() => setHover(d)}
+                          onBlur={() => setHover(null)}
+                        />
+                      ) : (
+                        <span key={di} className="cal-pad" />
+                      ),
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="cal-foot">
+                <div className="cal-tip" aria-live="polite">
+                  {hover ? (
+                    <>
+                      <b>{fmtDay(hover.date)}</b> — {dayDetail(hover)}
+                    </>
+                  ) : (
+                    <span className="muted">Hover or tab through the days for details.</span>
+                  )}
+                </div>
+                <div className="cal-legend" aria-hidden="true">
+                  Less
+                  <span className="cal-cell legend" />
+                  {STEPS.map((s) => (
+                    <span key={s.min} className="cal-cell legend" style={{ background: s.color }} />
+                  ))}
+                  More
+                </div>
+              </div>
+              <details className="table-view">
+                <summary>View as table</summary>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Day</th>
+                      <th>Conversation turns</th>
+                      <th>Reviews</th>
+                      <th>Texts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.activity
+                      .filter((d) => total(d) > 0)
+                      .reverse()
+                      .map((d) => (
+                        <tr key={d.date}>
+                          <td>{fmtDay(d.date)}</td>
+                          <td>{d.turns}</td>
+                          <td>{d.reviews}</td>
+                          <td>{d.texts}</td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </details>
+            </section>
+
+            <div className="progress-cols">
+              <section className="side-box">
+                <h2>What to work on</h2>
+                {data.focus.length === 0 ? (
+                  <p className="muted">
+                    Patterns in your mistakes will show up here after a few conversations.
+                  </p>
+                ) : (
+                  <>
+                    <p className="muted">
+                      Kai already gives you extra natural practice on your top spots.
+                    </p>
+                    <ul className="meters">
+                      {data.focus.map((f) => (
+                        <li key={f.error_type}>
+                          <div className="meter-head">
+                            <span>{ERROR_NAMES[f.error_type] ?? f.error_type}</span>
+                            <span className="meter-count">{f.count}×</span>
+                          </div>
+                          <div className="meter-track" aria-hidden="true">
+                            <div
+                              className="meter-fill"
+                              style={{ width: `${(f.count / maxFocus) * 100}%` }}
+                            />
+                          </div>
+                          {f.examples.map((e, i) => (
+                            <div key={i} className="meter-example">
+                              <span className="corr-original">{e.original}</span> →{" "}
+                              <span className="corr-fixed">{e.corrected}</span>
+                            </div>
+                          ))}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </section>
+
+              <section className="side-box">
+                <h2>Your level</h2>
+                {data.level_history.length === 0 ? (
+                  <p className="muted">
+                    Take the <a href="/onboarding">placement check</a> to set your level.
+                  </p>
+                ) : (
+                  <ol className="timeline">
+                    {data.level_history.map((h, i) => (
+                      <li key={i}>
+                        <b>{h.level}</b>{" "}
+                        <span className="muted">
+                          {fmtWhen(h.changed_at)} · {LEVEL_SOURCES[h.source] ?? h.source}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {data.missions.length > 0 && (
+                  <>
+                    <h2 style={{ marginTop: "1rem" }}>Missions completed</h2>
+                    <div className="chips">
+                      {[...new Set(data.missions.map((m) => m.scenario))].map((id) => (
+                        <span key={id} className="chip static">
+                          {scenarios[id]?.emoji} {scenarios[id]?.title ?? id}
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </section>
+            </div>
+
+            <section className="side-box">
+              <h2>Journal</h2>
+              {data.journal.length === 0 ? (
+                <p className="muted">Your conversations will be listed here.</p>
+              ) : (
+                <ul className="journal">
+                  {data.journal.map((j) => (
+                    <li key={j.session_id}>
+                      <span className="journal-kind">
+                        {j.scenario
+                          ? `${scenarios[j.scenario]?.emoji ?? "🎭"} ${scenarios[j.scenario]?.title ?? j.scenario}`
+                          : "💬 Free chat"}
+                      </span>
+                      <span className="muted">{fmtWhen(j.started_at)}</span>
+                      <span className="muted">
+                        {plural(j.turns, "turn")} · {plural(j.corrections, "correction")}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section className="side-box privacy">
+              <h2>Your data</h2>
+              <p className="muted">
+                Everything Kai remembers about you lives in this app&apos;s database. You can
+                erase all of it, in every language, at any time.
+              </p>
+              <button className="danger" onClick={deleteEverything}>
+                Delete all my data
+              </button>
+            </section>
+          </>
+        )}
+      </main>
+    </>
+  );
+}

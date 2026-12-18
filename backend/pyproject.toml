@@ -15,8 +15,8 @@ dependencies = [
     "httpx>=0.27",
     "fsrs>=6.0,<7",
     "pykakasi>=2.2",  # kana -> romaji
-    "fugashi>=1.3",  # MeCab: context-aware Japanese readings
-    "unidic-lite>=1.0.8",
+    "sudachipy>=0.6.8",  # Japanese readings (long-unit segmentation)
+    "sudachidict_core>=20240409",
 ]
 
 [project.optional-dependencies]

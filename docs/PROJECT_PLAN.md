@@ -3,8 +3,9 @@
 *A free, evidence-based, voice-first AI "language buddy" for the web — accessible
 to everyone, funded by donations and light advertising.*
 
-Status: **Planning / pre-build.** This document is the founding scope for the
-project. It captures (1) what actually works in language learning, (2) what the
+Status: **Phase 1 built (mock mode verified end to end); parts of Phases 2–4
+pulled forward** — see the ✅ / 🟡 / ⬜ markers in §8. This document is the
+founding scope for the project. It captures (1) what actually works in language learning, (2) what the
 current AI-tutor market gets right and wrong, (3) the product vision, (4) a
 concrete MVP, an **open-source, self-hostable architecture with near-zero
 marginal cost**, and a **sustainability model**, and (5) a feature roadmap.
@@ -304,29 +305,38 @@ quantized models; spot GPUs + autoscaling; fair-use daily limits on the free tie
 
 ## 8. Feature roadmap
 
-### Phase 1 — MVP: the core conversation loop (see §5)
-Voice conversation, transcript, gentle correction + review summary, FSRS review
+Legend: ✅ built · 🟡 partly built · ⬜ not started.
+
+### Phase 1 — MVP: the core conversation loop (see §5) ✅
+✅ Voice conversation, transcript, gentle correction + review summary, FSRS review
 from your own talks, learner memory, **Spanish + Japanese**, JA script UI
-(furigana/romaji/kana input).
+(furigana/romaji/kana input). ✅ Also built: placement onboarding, six
+task-based roleplays with live missions, level suggestions.
+⬜ Still open: running on real local models (Qwen3 / Whisper / Kokoro) and
+tuning latency; accounts (everything is a single "default" user today).
 
 ### Phase 2 — Pronunciation & smarter feedback
-- **Pronunciation coach**: open phoneme/word scoring (GOP/wav2vec2), framed around
+- ⬜ **Pronunciation coach**: open phoneme/word scoring (GOP/wav2vec2), framed around
   intelligibility; **Japanese pitch-accent** visualization.
-- **Shadowing mode** and **minimal-pair drills** for your weak sounds.
-- Error-type analytics over time → deliberate practice woven into conversation.
+- ⬜ **Shadowing mode** and **minimal-pair drills** for your weak sounds.
+- 🟡 Error-type analytics over time → deliberate practice woven into conversation.
+  *(Built: recurring errors ≥2× are fed into Kai's prompt and shown on /progress.)*
 
 ### Phase 3 — Comprehensible input & media (high enjoyment payoff)
-- **CI content engine**: the model generates **graded stories/dialogues** at your
+- ✅ **CI content engine**: the model generates **graded stories/dialogues** at your
   level on topics you choose.
-- **"Talk about my show / this article"**: paste a link/text or pick from a
+- 🟡 **"Talk about my show / this article"**: *(built for pasted text, with
+  tap-to-gloss, quiz and "Discuss it with Kai"; links/URL import not yet)* paste a link/text or pick from a
   library; the buddy teaches key vocab at your level, then discusses it with you.
-- **Listening mode** with click-to-explain.
+- 🟡 **Listening mode** with click-to-explain. *(Per-paragraph audio in the
+  reader; a dedicated listening-first mode is not built.)*
 
 ### Phase 4 — Progression, goals & honest motivation
-- **CEFR (ES) / JLPT (JA) proficiency tracking** + a **language journal** of
-  conversations and milestones.
-- **Goal paths** (travel, work, exams like DELE/JLPT, "talk to family").
-- **Supportive habit system**: daily conversation prompt + gentle nudges —
+- 🟡 **CEFR (ES) / JLPT (JA) proficiency tracking** + a **language journal** of
+  conversations and milestones. *(Built: CEFR level timeline, session journal,
+  activity calendar, recall rate. JLPT mapping not yet.)*
+- ⬜ **Goal paths** (travel, work, exams like DELE/JLPT, "talk to family").
+- 🟡 **Supportive habit system**: *(daily topic built; nudges not)* daily conversation prompt + gentle nudges —
   explicitly *not* punitive streaks.
 
 ### Phase 5 — Scale & reach

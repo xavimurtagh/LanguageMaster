@@ -1,24 +1,27 @@
 import json
 import uuid
+from typing import Literal
 from contextlib import asynccontextmanager
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.config import settings
-from app.languages import LANGUAGES, LEVELS
+from app.languages import LANGUAGES, LEVELS, tts_speed
 from app.models import GradeIn, OnboardingIn
 from app.providers import get_providers
 from app.store import Store
-from app.tutor import onboarding
+from app.tutor import onboarding, reading, topics
 from app.tutor.level import suggest_level
 from app.tutor.memory import update_profile_summary
 from app.tutor.scenarios import SCENARIOS
-from app.tutor.session import run_turn, send_greeting
+from app.tutor.ruby import annotate
+from app.tutor.session import SessionContext, run_turn, send_greeting
 
 MAX_AUDIO_BYTES = 10 * 1024 * 1024
 
@@ -69,6 +72,7 @@ class LevelIn(BaseModel):
     user: str = "default"
     lang: str
     level: str
+    source: Literal["manual", "suggestion"] = "manual"
 
 
 @app.get("/api/profile")
@@ -139,7 +143,7 @@ def scenarios(lang: str = "es") -> dict:
 def set_level(body: LevelIn) -> dict:
     if body.lang not in LANGUAGES or body.level not in LEVELS:
         return {"ok": False, "error": "unknown language or level"}
-    app.state.store.upsert_profile(body.user, body.lang, body.level)
+    app.state.store.upsert_profile(body.user, body.lang, body.level, source=body.source)
     return {"ok": True, "level": body.level}
 
 
@@ -161,6 +165,180 @@ def cards_recent(user: str = "default", lang: str = "es") -> dict:
     return {"cards": app.state.store.recent_cards(user, lang)}
 
 
+class StoryIn(BaseModel):
+    user: str = "default"
+    lang: str
+    level: str
+    topic: str = ""
+
+
+class AdaptIn(BaseModel):
+    user: str = "default"
+    lang: str
+    level: str
+    text: str
+
+
+class GlossIn(BaseModel):
+    lang: str
+    level: str = "A2"
+    word: str
+    sentence: str = ""
+
+
+class CardIn(BaseModel):
+    user: str = "default"
+    lang: str
+    term: str
+    reading: str | None = None
+    meaning_en: str = ""
+    example: str = ""
+
+
+def _require(lang: str, level: str | None = None) -> None:
+    if lang not in LANGUAGES:
+        raise HTTPException(400, "unknown language")
+    if level is not None and level not in LEVELS:
+        raise HTTPException(400, "unknown level")
+
+
+def _text_payload(text: dict) -> dict:
+    """A stored text plus reading aids (furigana) for its paragraphs."""
+    content = text["content"]
+    ruby = [annotate(p, text["language"]) for p in content["paragraphs"]]
+    return {
+        "id": text["id"],
+        "language": text["language"],
+        "level": text["level"],
+        "kind": text["kind"],
+        "topic": text["topic"],
+        "title": text["title"],
+        "created_at": text["created_at"],
+        **content,
+        "ruby": ruby if text["language"] == "ja" else None,
+    }
+
+
+async def _create_text(user: str, lang: str, level: str, kind: str, topic, messages) -> dict:
+    _stt, llm, _tts = app.state.providers
+    result = await reading.generate(llm, messages)
+    if result is None:
+        raise HTTPException(502, "Kai couldn't write that one - please try again.")
+    store: Store = app.state.store
+    text_id = store.add_text(
+        user, lang, level, kind, topic, result.title, result.model_dump(exclude={"title"})
+    )
+    return _text_payload(store.get_text(text_id, user))
+
+
+@app.post("/api/reading/story")
+async def reading_story(body: StoryIn) -> dict:
+    _require(body.lang, body.level)
+    store: Store = app.state.store
+    topic = body.topic.strip()[: reading.MAX_TOPIC_CHARS] or topics.daily_topic(
+        body.user, datetime.now(timezone.utc).date()
+    )
+    profile = store.get_profile(body.user, body.lang)
+    messages = reading.build_story_messages(
+        LANGUAGES[body.lang],
+        body.level,
+        topic,
+        store.practice_terms(body.user, body.lang),
+        profile["summary"] if profile else None,
+    )
+    return await _create_text(body.user, body.lang, body.level, "story", topic, messages)
+
+
+@app.post("/api/reading/adapt")
+async def reading_adapt(body: AdaptIn) -> dict:
+    _require(body.lang, body.level)
+    source = body.text.strip()
+    if len(source) < 20:
+        raise HTTPException(400, "Paste a little more text (at least a sentence or two).")
+    messages = reading.build_adapt_messages(LANGUAGES[body.lang], body.level, source)
+    return await _create_text(body.user, body.lang, body.level, "adapted", None, messages)
+
+
+@app.get("/api/reading")
+def reading_list(user: str = "default", lang: str = "es") -> dict:
+    _require(lang)
+    return {"texts": app.state.store.list_texts(user, lang)}
+
+
+@app.get("/api/reading/{text_id}")
+def reading_get(text_id: int, user: str = "default") -> dict:
+    text = app.state.store.get_text(text_id, user)
+    if text is None:
+        raise HTTPException(404, "text not found")
+    return _text_payload(text)
+
+
+@app.get("/api/reading/{text_id}/audio")
+async def reading_audio(text_id: int, p: int = 0, user: str = "default") -> Response:
+    text = app.state.store.get_text(text_id, user)
+    if text is None:
+        raise HTTPException(404, "text not found")
+    paragraphs = text["content"]["paragraphs"]
+    if not 0 <= p < len(paragraphs):
+        raise HTTPException(404, "paragraph not found")
+    _stt, _llm, tts = app.state.providers
+    wav = await tts.synthesize(
+        paragraphs[p], LANGUAGES[text["language"]], tts_speed(text["level"])
+    )
+    return Response(content=wav, media_type="audio/wav")
+
+
+@app.post("/api/gloss")
+async def gloss_word(body: GlossIn) -> dict:
+    _require(body.lang, body.level)
+    word = body.word.strip()
+    if not word or len(word) > 60:
+        raise HTTPException(400, "pick a single word or short phrase")
+    _stt, llm, _tts = app.state.providers
+    result = await reading.gloss(llm, LANGUAGES[body.lang], body.level, word, body.sentence)
+    if result is None:
+        raise HTTPException(502, "Couldn't look that up - please try again.")
+    return result.model_dump()
+
+
+@app.post("/api/cards")
+def add_card(body: CardIn) -> dict:
+    _require(body.lang)
+    term = body.term.strip()
+    if not term:
+        raise HTTPException(400, "term is required")
+    added = app.state.store.add_card(
+        body.user, body.lang, term, body.reading, body.meaning_en, body.example
+    )
+    return {"ok": True, "added": added}
+
+
+def _local_today(tz: int) -> date:
+    return (datetime.now(timezone.utc) + timedelta(minutes=tz)).date()
+
+
+@app.get("/api/topics")
+def daily_topics(user: str = "default", tz: int = 0) -> dict:
+    today = _local_today(tz)
+    return {
+        "daily": topics.daily_topic(user, today),
+        "suggestions": topics.topic_suggestions(user, today),
+    }
+
+
+@app.get("/api/progress")
+def progress(user: str = "default", lang: str = "es", tz: int = 0) -> dict:
+    _require(lang)
+    if not -14 * 60 <= tz <= 14 * 60:
+        raise HTTPException(400, "tz must be minutes east of UTC")
+    return app.state.store.progress(user, lang, tz_offset_minutes=tz)
+
+
+@app.delete("/api/user")
+def delete_user(user: str = "default") -> dict:
+    return {"ok": True, "deleted": app.state.store.delete_user(user)}
+
+
 @app.websocket("/ws")
 async def conversation_ws(
     ws: WebSocket,
@@ -168,19 +346,30 @@ async def conversation_ws(
     level: str = "A2",
     user: str = "default",
     scenario: str | None = None,
+    text_id: int | None = None,
+    topic: str | None = None,
 ) -> None:
-    if lang not in LANGUAGES or level not in LEVELS or (
-        scenario and scenario not in SCENARIOS
+    store: Store = app.state.store
+    text = store.get_text(text_id, user) if text_id is not None else None
+    if (
+        lang not in LANGUAGES
+        or level not in LEVELS
+        or (scenario and scenario not in SCENARIOS)
+        or (text_id is not None and (text is None or text["language"] != lang))
     ):
         await ws.close(code=4000)
         return
     await ws.accept()
     lang_cfg = LANGUAGES[lang]
     scen = SCENARIOS.get(scenario) if scenario else None
-    session_id = uuid.uuid4().hex
+    ctx = SessionContext(
+        scenario=scen,
+        session_id=uuid.uuid4().hex,
+        discussion=reading.discussion_context(text) if text else None,
+        topic=(topic or "").strip()[: reading.MAX_TOPIC_CHARS] or None,
+    )
     goals_done: set[int] = set()
     stt, llm, tts = app.state.providers
-    store: Store = app.state.store
     store.upsert_profile(user, lang, level)
 
     common = dict(
@@ -192,20 +381,23 @@ async def conversation_ws(
         lang=lang_cfg,
         level=level,
         user_id=user,
-        scenario=scen,
-        session_id=session_id,
+        ctx=ctx,
     )
 
     async def report_progress(analysis) -> None:
         if scen is None or analysis is None:
             return
+        was_complete = len(goals_done) == len(scen.goals)
         goals_done.update(analysis.goals_met)
+        complete = len(goals_done) == len(scen.goals)
+        if complete and not was_complete:
+            store.record_mission(user, lang, scen.id)
         await ws.send_json(
             {
                 "type": "scenario_progress",
                 "goals_met": sorted(goals_done),
                 "total": len(scen.goals),
-                "complete": len(goals_done) == len(scen.goals),
+                "complete": complete,
             }
         )
 
@@ -218,12 +410,19 @@ async def conversation_ws(
                 break
             analysis = None
             if message.get("bytes") is not None:
-                analysis = await run_turn(stt=stt, audio=message["bytes"], **common)
+                audio = message["bytes"]
+                if len(audio) > MAX_AUDIO_BYTES:
+                    await ws.send_json({"type": "error", "message": "That clip is too long."})
+                    continue
+                analysis = await run_turn(stt=stt, audio=audio, **common)
                 turns_done += 1
             elif message.get("text") is not None:
-                data = json.loads(message["text"])
-                if data.get("type") == "user_text":
-                    analysis = await run_turn(stt=stt, text=data.get("text", ""), **common)
+                try:
+                    data = json.loads(message["text"])
+                except json.JSONDecodeError:
+                    continue  # ignore malformed frames rather than dropping the session
+                if isinstance(data, dict) and data.get("type") == "user_text":
+                    analysis = await run_turn(stt=stt, text=str(data.get("text", "")), **common)
                     turns_done += 1
             await report_progress(analysis)
     except WebSocketDisconnect:

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import NavLinks from "@/components/NavLinks";
 import { BACKEND_URL } from "@/lib/config";
 import type { ReviewCard } from "@/lib/types";
 
@@ -34,7 +35,10 @@ export default function ReviewPage() {
   return (
     <div className="review-shell">
       <header className="topbar" style={{ width: "100%" }}>
-        <a href="/">← Back to conversation</a>
+        <h1>
+          LanguageMaster <span>· review</span>
+        </h1>
+        <NavLinks />
       </header>
 
       {queue === null && <div className="review-done">Loading…</div>}

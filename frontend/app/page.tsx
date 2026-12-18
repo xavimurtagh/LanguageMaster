@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import NavLinks from "@/components/NavLinks";
 import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { BACKEND_URL, wsUrl } from "@/lib/config";
@@ -12,6 +13,7 @@ import type {
   Scenario,
   ServerMessage,
   Timing,
+  Topics,
   VocabItem,
 } from "@/lib/types";
 import { useRecorder } from "@/lib/useRecorder";
@@ -44,6 +46,8 @@ export default function ConversationPage() {
   const [showFurigana, setShowFurigana] = useState(true);
   const [showRomaji, setShowRomaji] = useState(false);
   const [draft, setDraft] = useState("");
+  const [discussion, setDiscussion] = useState<{ id: number; title: string } | null>(null);
+  const [topics, setTopics] = useState<Topics | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
   const audioRef = useRef<AudioQueue | null>(null);
@@ -64,6 +68,22 @@ export default function ConversationPage() {
       .then((r) => r.json())
       .then(setHealth)
       .catch(() => addSys(`Backend unreachable at ${BACKEND_URL} - is uvicorn running?`));
+    const tz = -new Date().getTimezoneOffset();
+    fetch(`${BACKEND_URL}/api/topics?user=${USER}&tz=${tz}`)
+      .then((r) => r.json())
+      .then(setTopics)
+      .catch(() => {});
+    const textId = new URLSearchParams(window.location.search).get("text");
+    if (textId) {
+      fetch(`${BACKEND_URL}/api/reading/${textId}?user=${USER}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((t) => {
+          if (!t) return;
+          setDiscussion({ id: t.id, title: t.title });
+          setLang(t.language);
+        })
+        .catch(() => {});
+    }
     return () => wsRef.current?.close();
   }, []);
 
@@ -136,7 +156,12 @@ export default function ConversationPage() {
   }, []);
 
   const connect = useCallback(
-    (langChoice: string, levelChoice: string, scenarioChoice: string) => {
+    (
+      langChoice: string,
+      levelChoice: string,
+      scenarioChoice: string,
+      opts: { textId?: number; topic?: string } = {},
+    ) => {
       wsRef.current?.close();
       audioRef.current?.clear();
       audioRef.current = new AudioQueue();
@@ -148,17 +173,22 @@ export default function ConversationPage() {
       localStorage.setItem("lm_lang", langChoice);
       localStorage.setItem("lm_level", levelChoice);
 
-      const scenarioParam = scenarioChoice ? `&scenario=${scenarioChoice}` : "";
-      const ws = new WebSocket(
-        wsUrl(`/ws?lang=${langChoice}&level=${levelChoice}&user=${USER}${scenarioParam}`),
-      );
+      const params = new URLSearchParams({ lang: langChoice, level: levelChoice, user: USER });
+      if (scenarioChoice) params.set("scenario", scenarioChoice);
+      if (opts.textId != null) params.set("text_id", String(opts.textId));
+      if (opts.topic) params.set("topic", opts.topic);
+      const ws = new WebSocket(wsUrl(`/ws?${params}`));
       ws.binaryType = "arraybuffer";
       ws.onopen = () => {
         setConnected(true);
-        addSys(
-          `Connected - ${langChoice} at ${levelChoice}` +
-            (scenarioChoice ? ` - roleplay: ${scenarioChoice}` : " - free chat"),
-        );
+        const mode = scenarioChoice
+          ? ` - roleplay: ${scenarioChoice}`
+          : opts.textId != null
+            ? " - discussing what you read"
+            : opts.topic
+              ? ` - topic: ${opts.topic}`
+              : " - free chat";
+        addSys(`Connected - ${langChoice} at ${levelChoice}${mode}`);
       };
       ws.onclose = () => {
         setConnected(false);
@@ -190,10 +220,14 @@ export default function ConversationPage() {
     await fetch(`${BACKEND_URL}/api/profile/level`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user: USER, lang, level: suggestedLevel }),
+      body: JSON.stringify({ user: USER, lang, level: suggestedLevel, source: "suggestion" }),
     });
     setLevel(suggestedLevel);
-    connect(lang, suggestedLevel, scenarioId);
+    connect(lang, suggestedLevel, scenarioId, discussionOpts());
+  }
+
+  function discussionOpts() {
+    return discussion && !scenarioId ? { textId: discussion.id } : {};
   }
 
   const isJa = lang === "ja";
@@ -236,12 +270,31 @@ export default function ConversationPage() {
             </option>
           ))}
         </select>
-        <button className="primary" onClick={() => connect(lang, level, scenarioId)}>
+        <button
+          className="primary"
+          onClick={() => connect(lang, level, scenarioId, discussionOpts())}
+        >
           {connected ? "Restart" : "Start"}
         </button>
-        <a href="/onboarding">Placement</a>
-        <a href="/review">Review deck →</a>
+        <NavLinks />
       </header>
+
+      {discussion && (
+        <div className="suggestion-banner">
+          <span>
+            📖 Talking about <b>{discussion.title}</b>
+            {scenarioId && " (pick “Free chat” to discuss it)"}
+          </span>
+          <button
+            onClick={() => {
+              setDiscussion(null);
+              history.replaceState(null, "", "/");
+            }}
+          >
+            Back to free chat
+          </button>
+        </div>
+      )}
 
       {suggestedLevel && (
         <div className="suggestion-banner">
@@ -265,8 +318,25 @@ export default function ConversationPage() {
                     the right level and knows what you like to talk about.
                   </div>
                 )}
+                {topics && !discussion && (
+                  <div className="topic-card">
+                    <div className="muted">Today&apos;s conversation topic</div>
+                    <div className="topic-name">{topics.daily}</div>
+                    <button
+                      className="primary"
+                      onClick={() => {
+                        setScenarioId("");
+                        connect(lang, level, "", { topic: topics.daily });
+                      }}
+                    >
+                      Talk about it
+                    </button>
+                  </div>
+                )}
                 <div className="msg sys">
-                  Pick free chat or a roleplay scene, then press Start.
+                  {discussion
+                    ? "Press Start to talk with Kai about what you read."
+                    : "…or pick free chat or a roleplay scene, then press Start."}
                 </div>
               </>
             )}

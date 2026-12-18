@@ -1,0 +1,24 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
+const LINKS = [
+  { href: "/", label: "Talk" },
+  { href: "/read", label: "Read" },
+  { href: "/review", label: "Review" },
+  { href: "/progress", label: "Progress" },
+  { href: "/onboarding", label: "Placement" },
+];
+
+export default function NavLinks() {
+  const path = usePathname();
+  return (
+    <nav className="nav-links" aria-label="Sections">
+      {LINKS.map((l) => (
+        <a key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>
+          {l.label}
+        </a>
+      ))}
+    </nav>
+  );
+}

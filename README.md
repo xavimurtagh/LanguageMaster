@@ -9,7 +9,9 @@ review built from your own conversations.
 **Mission: accessible to all** — free, open-source, funded by donations and
 light (non-intrusive) advertising, not subscriptions.
 
-> **Status: voice loop + memory + Next.js frontend built.** Full scope, research
+> **Status: Phase 1 MVP feature-complete in mock mode** (talk, placement,
+> roleplays, reading studio, review, progress). Not yet run end-to-end on real
+> local models. Full scope, research
 > basis, architecture, cost model, and roadmap:
 > **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)**.
 
@@ -17,8 +19,9 @@ What works today: sentence-streamed voice conversation (Spanish + Japanese) with
 live transcript, gentle in-flow corrections + per-turn analysis, vocab flowing
 into an FSRS review deck, **session memory** (Kai summarizes each session into a
 learner profile it reads next time), **automatic level suggestions** from your
-recent turns, Japanese **furigana/romaji** rendering (context-aware readings via
-MeCab, so 今日は reads きょうは, not こんにちは), and per-turn latency readouts.
+recent turns, Japanese **furigana/romaji** rendering (Sudachi readings plus a hand-built
+counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, 一分→いっぷん,
+四月→しがつ, 市場→いちば), and per-turn latency readouts.
 
 - **Placement onboarding** (`/onboarding`, ~2 min): CEFR can-do self-assessment
   (one band at a time), three short spoken-or-typed prompts scored by the model,
@@ -27,6 +30,18 @@ MeCab, so 今日は reads きょうは, not こんにちは), and per-turn laten
   interview — each with a 3-goal mission that ticks off live as you accomplish it
   (judged on communication, not grammar). Roleplay is kept out of your learner
   profile and free-chat history; vocab from scenes still lands in your deck.
+- **Reading studio** (`/read`): graded stories written at your level (seeded
+  with words you're learning and your interests) or *any* text you paste,
+  adapted to your level. Tap any word for an in-context gloss and add it to your
+  deck; listen per paragraph; answer a short comprehension check; then
+  **"Discuss it with Kai"** — a voice conversation about what you just read.
+- **Daily topic**: a fresh conversation starter each day on the Talk page.
+- **Weak-spot focus**: recurring error patterns (≥2×) are fed back into Kai's
+  prompt so it creates natural chances to practise them.
+- **Progress & journal** (`/progress`): days practised (no streaks, no guilt),
+  a 5-week activity calendar, words learned vs. due, recall rate (only after
+  enough reviews to mean something), level timeline, missions, a session
+  journal, and **delete all my data** in one click.
 
 ## Quickstart
 
@@ -37,7 +52,7 @@ MeCab, so 今日は reads きょうは, not こんにちは), and per-turn laten
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/uvicorn app.main:app --reload      # http://localhost:8000
-.venv/bin/pytest                             # 71-test suite
+.venv/bin/pytest                             # 275-test suite
 
 # Frontend (terminal 2)
 cd frontend

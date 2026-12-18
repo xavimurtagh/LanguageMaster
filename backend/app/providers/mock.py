@@ -106,6 +106,67 @@ class MockLLM:
         ),
     }
     PLACEMENT_JSON = json.dumps({"level_estimate": "B1"})
+    STORIES = {
+        "es": json.dumps(
+            {
+                "title": "Un día en el mercado",
+                "paragraphs": [
+                    "Ana va al mercado los sábados. Le gusta mucho.",
+                    "Compra fruta, pan y un café. El vendedor es muy simpático.",
+                    "Después, Ana camina a casa y cocina con su hermano.",
+                ],
+                "glossary": [
+                    {"term": "el vendedor", "reading": None, "meaning_en": "the seller"}
+                ],
+                "questions": [
+                    {
+                        "question": "When does Ana go to the market?",
+                        "options": ["On Saturdays", "Every day", "On Mondays"],
+                        "answer": 0,
+                    },
+                    {"question": "Broken question", "options": ["only one"], "answer": 0},
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        "ja": json.dumps(
+            {
+                "title": "市場の一日",
+                "paragraphs": [
+                    "アナさんは毎週土曜日に市場へ行きます。",
+                    "果物とパンを買います。店の人はとても親切です。",
+                ],
+                "glossary": [{"term": "市場", "reading": "いちば", "meaning_en": "market"}],
+                "questions": [
+                    {
+                        "question": "When does Ana go to the market?",
+                        "options": ["Every Saturday", "Every day", "Never"],
+                        "answer": 0,
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+    }
+    GLOSSES = {
+        "es": json.dumps(
+            {
+                "term": "vendedor",
+                "reading": None,
+                "meaning_en": "seller, vendor",
+                "note": "From vender (to sell); feminine: vendedora.",
+            }
+        ),
+        "ja": json.dumps(
+            {
+                "term": "親切",
+                "reading": "しんせつ",
+                "meaning_en": "kind, friendly",
+                "note": "A na-adjective: 親切な人 = a kind person.",
+            },
+            ensure_ascii=False,
+        ),
+    }
 
     @staticmethod
     def _lang(messages: list[Message]) -> str:
@@ -117,8 +178,13 @@ class MockLLM:
 
     async def complete(self, messages: list[Message], json_mode: bool = False) -> str:
         if json_mode:
-            if messages and "placement examiner" in messages[0]["content"]:
+            system = messages[0]["content"] if messages else ""
+            if "placement examiner" in system:
                 return self.PLACEMENT_JSON
+            if "graded-reader author" in system:
+                return self.STORIES[self._lang(messages)]
+            if "bilingual dictionary" in system:
+                return self.GLOSSES[self._lang(messages)]
             return self.ANALYSES[self._lang(messages)]
         if _is_profile_task(messages):
             return self.PROFILE_SUMMARY

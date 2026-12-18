@@ -1,6 +1,7 @@
 import asyncio
 import time
 from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
 
 from app.languages import LanguageConfig, tts_speed
 from app.providers.base import LLMProvider, Message, STTProvider, TTSProvider
@@ -11,9 +12,11 @@ from app.tutor.chunking import SentenceChunker, split_sentences
 from app.tutor.level import suggest_level
 from app.models import TurnAnalysis
 from app.tutor.prompts import (
+    DISCUSSION_GREETING_INSTRUCTION,
     GREETING_INSTRUCTION,
     SCENARIO_GREETING_INSTRUCTION,
     build_system_prompt,
+    topic_greeting_instruction,
 )
 from app.tutor.ruby import annotate
 from app.tutor.scenarios import Scenario
@@ -21,33 +24,59 @@ from app.tutor.scenarios import Scenario
 SendJson = Callable[[dict], Awaitable[None]]
 SendBytes = Callable[[bytes], Awaitable[None]]
 
+FOCUS_MIN_COUNT = 2  # a single slip is noise; a weak spot recurs
+
+
+@dataclass(frozen=True)
+class SessionContext:
+    """What kind of conversation one connection is."""
+
+    scenario: Scenario | None = None
+    session_id: str | None = None
+    discussion: str | None = None  # system-prompt section: a text the learner just read
+    topic: str | None = None  # opening topic for free chat (e.g. the daily topic)
+
+    def greeting_instruction(self) -> str:
+        if self.scenario:
+            return SCENARIO_GREETING_INSTRUCTION
+        if self.discussion:
+            return DISCUSSION_GREETING_INSTRUCTION
+        if self.topic:
+            return topic_greeting_instruction(self.topic)
+        return GREETING_INSTRUCTION
+
 
 def _system_message(
-    store: Store,
-    lang: LanguageConfig,
-    level: str,
-    user_id: str,
-    scenario: Scenario | None,
+    store: Store, lang: LanguageConfig, level: str, user_id: str, ctx: SessionContext
 ) -> Message:
     profile = store.get_profile(user_id, lang.code)
     summary = profile["summary"] if profile else None
     recents = store.recent_corrections(user_id, lang.code)
+    focus = [
+        f["error_type"]
+        for f in store.error_focus(user_id, lang.code, turns=40, top=2)
+        if f["count"] >= FOCUS_MIN_COUNT
+    ]
     return {
         "role": "system",
-        "content": build_system_prompt(lang, level, summary, recents, scenario),
+        "content": build_system_prompt(
+            lang,
+            level,
+            summary,
+            recents,
+            ctx.scenario,
+            focus_areas=focus,
+            discussion=ctx.discussion,
+        ),
     }
 
 
 def _history_messages(
-    store: Store,
-    lang: LanguageConfig,
-    user_id: str,
-    scenario: Scenario | None,
-    session_id: str | None,
+    store: Store, lang: LanguageConfig, user_id: str, ctx: SessionContext
 ) -> list[Message]:
     """Free chat continues across sessions; a roleplay scene starts fresh each time."""
-    if scenario is not None:
-        turns = store.recent_turns(user_id, lang.code, session_id=session_id)
+    if ctx.scenario is not None:
+        turns = store.recent_turns(user_id, lang.code, session_id=ctx.session_id)
     else:
         turns = store.recent_turns(user_id, lang.code, free_chat_only=True)
     messages: list[Message] = []
@@ -89,14 +118,12 @@ async def send_greeting(
     lang: LanguageConfig,
     level: str,
     user_id: str,
-    scenario: Scenario | None = None,
-    session_id: str | None = None,
+    ctx: SessionContext = SessionContext(),
 ) -> None:
-    instruction = SCENARIO_GREETING_INSTRUCTION if scenario else GREETING_INSTRUCTION
     messages = [
-        _system_message(store, lang, level, user_id, scenario),
-        *_history_messages(store, lang, user_id, scenario, session_id),
-        {"role": "user", "content": instruction},
+        _system_message(store, lang, level, user_id, ctx),
+        *_history_messages(store, lang, user_id, ctx),
+        {"role": "user", "content": ctx.greeting_instruction()},
     ]
     text = await llm.complete(messages)
     await send_json(_with_ruby({"type": "greeting", "text": text}, text, lang))
@@ -117,8 +144,7 @@ async def run_turn(
     user_id: str,
     text: str | None = None,
     audio: bytes | None = None,
-    scenario: Scenario | None = None,
-    session_id: str | None = None,
+    ctx: SessionContext = SessionContext(),
 ) -> TurnAnalysis | None:
     """One conversational exchange: (audio->STT) -> streamed reply -> TTS -> analysis.
 
@@ -138,12 +164,13 @@ async def run_turn(
         await send_json({"type": "error", "message": "I couldn't hear that - try again?"})
         return None
 
+    scenario = ctx.scenario
     goals = scenario.goals if scenario else None
     analysis_task = asyncio.create_task(run_analysis(llm, lang, level, user_text, goals))
 
     messages = [
-        _system_message(store, lang, level, user_id, scenario),
-        *_history_messages(store, lang, user_id, scenario, session_id),
+        _system_message(store, lang, level, user_id, ctx),
+        *_history_messages(store, lang, user_id, ctx),
         {"role": "user", "content": user_text},
     ]
 
@@ -198,7 +225,7 @@ async def run_turn(
         reply,
         analysis.corrections,
         analysis.level_estimate,
-        session_id=session_id,
+        session_id=ctx.session_id,
         scenario=scenario.id if scenario else None,
     )
     added = []
