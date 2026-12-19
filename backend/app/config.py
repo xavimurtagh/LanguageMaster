@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     kokoro_model_path: str = "models/kokoro-v1.0.onnx"
     kokoro_voices_path: str = "models/voices-v1.0.bin"
 
+    # Pronunciation coach: int8 ONNX phoneme recognizer (model.onnx + vocab.json).
+    # Without it, Spanish feedback is word-level only. See docs/REAL_MODELS.md.
+    phoneme_model_dir: str = "models/phoneme"
+
     db_path: str = "languagemaster.db"
 
     model_config = {"env_prefix": "LM_"}

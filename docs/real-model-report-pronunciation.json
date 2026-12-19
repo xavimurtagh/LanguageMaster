@@ -1,0 +1,569 @@
+{
+  "model": "qwen3:8b",
+  "stt": "small",
+  "results": [
+    {
+      "group": "pron",
+      "name": "es_native_ef_dora_El perro de ",
+      "ok": true,
+      "ms": 2331,
+      "clear": "10/10",
+      "issues": {},
+      "heard": "El perro de mi hermano corre rápido por la calle."
+    },
+    {
+      "group": "pron",
+      "name": "es_native_em_alex_El perro de ",
+      "ok": true,
+      "ms": 2344,
+      "clear": "10/10",
+      "issues": {},
+      "heard": "El perro de mi hermano corre rápido por la calle."
+    },
+    {
+      "group": "pron",
+      "name": "es_native_em_santa_El perro de ",
+      "ok": true,
+      "ms": 2286,
+      "clear": "10/10",
+      "issues": {},
+      "heard": "El perro de mi hermano corre rápido por la calle."
+    },
+    {
+      "group": "pron",
+      "name": "es_american_af_heart_El perro de ",
+      "ok": true,
+      "ms": 2516,
+      "clear": "1/10",
+      "issues": {
+        "es_r": [
+          "perro",
+          "hermano",
+          "rápido",
+          "por"
+        ],
+        "es_reduced_vowel": [
+          "de",
+          "la"
+        ],
+        "es_glide_vowel": [
+          "mi",
+          "hermano"
+        ],
+        "es_silent_h": [
+          "hermano"
+        ],
+        "es_a_vowel": [
+          "calle"
+        ],
+        "es_ll": [
+          "calle"
+        ],
+        "es_sound": [
+          "corre",
+          "calle"
+        ]
+      },
+      "heard": "El perro de mi hermano, cardrapido por la cal."
+    },
+    {
+      "group": "pron",
+      "name": "es_american_am_adam_El perro de ",
+      "ok": true,
+      "ms": 2669,
+      "clear": "2/10",
+      "issues": {
+        "es_r": [
+          "perro",
+          "hermano",
+          "rápido",
+          "por"
+        ],
+        "es_a_vowel": [
+          "rápido",
+          "calle"
+        ],
+        "es_reduced_vowel": [
+          "de"
+        ],
+        "es_glide_vowel": [
+          "mi"
+        ],
+        "es_silent_h": [
+          "hermano"
+        ],
+        "es_ll": [
+          "calle"
+        ],
+        "es_sound": [
+          "corre",
+          "calle"
+        ]
+      },
+      "heard": "El Perro de Mai, Hermano, Codrapido, Por la Cal."
+    },
+    {
+      "group": "pron",
+      "name": "es_only_r_El perro de ",
+      "ok": true,
+      "ms": 2340,
+      "clear": "3/10",
+      "issues": {
+        "es_r": [
+          "perro",
+          "hermano",
+          "corre",
+          "rápido",
+          "por"
+        ],
+        "es_reduced_vowel": [
+          "perro",
+          "de"
+        ],
+        "es_sound": [
+          "hermano",
+          "corre",
+          "calle"
+        ]
+      },
+      "heard": "El perro de mi hermano corre rápido por la calle."
+    },
+    {
+      "group": "pron",
+      "name": "es_native_ef_dora_Hola, hoy ha",
+      "ok": true,
+      "ms": 1838,
+      "clear": "8/8",
+      "issues": {},
+      "heard": "Hola, hoy hace mucho calor en la ciudad."
+    },
+    {
+      "group": "pron",
+      "name": "es_native_em_alex_Hola, hoy ha",
+      "ok": true,
+      "ms": 2072,
+      "clear": "8/8",
+      "issues": {},
+      "heard": "Hola, hoy hace mucho calor en la ciudad."
+    },
+    {
+      "group": "pron",
+      "name": "es_native_em_santa_Hola, hoy ha",
+      "ok": true,
+      "ms": 2033,
+      "clear": "8/8",
+      "issues": {},
+      "heard": "Hola, hoy hace mucho calor en la ciudad."
+    },
+    {
+      "group": "pron",
+      "name": "es_american_af_heart_Hola, hoy ha",
+      "ok": true,
+      "ms": 2278,
+      "clear": "1/8",
+      "issues": {
+        "es_a_vowel": [
+          "calor",
+          "la"
+        ],
+        "es_reduced_vowel": [
+          "Hola"
+        ],
+        "es_glide_vowel": [
+          "hace"
+        ],
+        "es_r": [
+          "calor"
+        ],
+        "es_sound": [
+          "Hola",
+          "hoy",
+          "hace",
+          "mucho",
+          "calor",
+          "ciudad"
+        ]
+      },
+      "heard": "Hola, juegues mucho calor, y les see you dad."
+    },
+    {
+      "group": "pron",
+      "name": "es_american_am_adam_Hola, hoy ha",
+      "ok": true,
+      "ms": 2442,
+      "clear": "0/8",
+      "issues": {
+        "es_a_vowel": [
+          "calor",
+          "la",
+          "ciudad"
+        ],
+        "es_glide_vowel": [
+          "hoy",
+          "hace"
+        ],
+        "es_reduced_vowel": [
+          "Hola"
+        ],
+        "es_r": [
+          "calor"
+        ],
+        "es_sound": [
+          "Hola",
+          "hoy",
+          "hace",
+          "mucho",
+          "calor",
+          "en",
+          "ciudad"
+        ]
+      },
+      "heard": "Hola, hoiheys, mucho calor y les see you dad."
+    },
+    {
+      "group": "pron",
+      "name": "es_only_r_Hola, hoy ha",
+      "ok": true,
+      "ms": 2235,
+      "clear": "5/8",
+      "issues": {
+        "es_r": [
+          "calor"
+        ],
+        "es_reduced_vowel": [
+          "en"
+        ],
+        "es_a_vowel": [
+          "la"
+        ]
+      },
+      "heard": "Hola, hoy hace mucho calor, unless you that."
+    },
+    {
+      "group": "pron",
+      "name": "es_native_ef_dora_Me llamo Cec",
+      "ok": true,
+      "ms": 2382,
+      "clear": "9/9",
+      "issues": {},
+      "heard": "Me llamo Cecilia y vivo cerca de la playa."
+    },
+    {
+      "group": "pron",
+      "name": "es_native_em_alex_Me llamo Cec",
+      "ok": true,
+      "ms": 2624,
+      "clear": "9/9",
+      "issues": {},
+      "heard": "Me llamo Cecilia y vivo cerca de la playa."
+    },
+    {
+      "group": "pron",
+      "name": "es_native_em_santa_Me llamo Cec",
+      "ok": true,
+      "ms": 2533,
+      "clear": "9/9",
+      "issues": {},
+      "heard": "Me llamo Cecilia y vivo cerca de la playa."
+    },
+    {
+      "group": "pron",
+      "name": "es_american_af_heart_Me llamo Cec",
+      "ok": true,
+      "ms": 3130,
+      "clear": "1/9",
+      "issues": {
+        "es_reduced_vowel": [
+          "Cecilia",
+          "cerca",
+          "de",
+          "la",
+          "playa"
+        ],
+        "es_glide_vowel": [
+          "y",
+          "playa"
+        ],
+        "es_ll": [
+          "llamo"
+        ],
+        "es_r": [
+          "cerca"
+        ],
+        "es_sound": [
+          "Me",
+          "Cecilia",
+          "cerca",
+          "playa"
+        ]
+      },
+      "heard": "Milamo, Sicilia, Why Vivo Cirque de La Playa."
+    },
+    {
+      "group": "pron",
+      "name": "es_american_am_adam_Me llamo Cec",
+      "ok": true,
+      "ms": 2594,
+      "clear": "2/9",
+      "issues": {
+        "es_reduced_vowel": [
+          "Cecilia",
+          "cerca",
+          "de",
+          "playa"
+        ],
+        "es_glide_vowel": [
+          "y",
+          "playa"
+        ],
+        "es_ll": [
+          "llamo"
+        ],
+        "es_r": [
+          "cerca"
+        ],
+        "es_sound": [
+          "Me",
+          "Cecilia",
+          "cerca",
+          "playa"
+        ]
+      },
+      "heard": "Milomo, Sicilia, Waivivo Circa de La Playa."
+    },
+    {
+      "group": "pron",
+      "name": "es_only_r_Me llamo Cec",
+      "ok": true,
+      "ms": 2430,
+      "clear": "7/9",
+      "issues": {
+        "es_r": [
+          "cerca"
+        ],
+        "es_sound": [
+          "Me"
+        ]
+      },
+      "heard": "Me llamo Cecilia y vivo cerca de la playa."
+    },
+    {
+      "group": "pron",
+      "name": "ja_native_jf_alpha_おばあさんに",
+      "ok": true,
+      "ms": 2097,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "おばあさんに会いました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_native_jm_kumo_おばあさんに",
+      "ok": true,
+      "ms": 1682,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "おばあさんに会いました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_american_おばあさんに",
+      "ok": true,
+      "ms": 1780,
+      "clear": "0/3",
+      "issues": {
+        "ja_n": [
+          "おばあさん"
+        ],
+        "ja_long_vowel": [
+          "あいました"
+        ],
+        "ja_sound": [
+          "おばあさん",
+          "に",
+          "あいました"
+        ]
+      },
+      "heard": "オーバス・ナイ・エマシーダ"
+    },
+    {
+      "group": "pron",
+      "name": "ja_no_long_vowel_おばあさんに",
+      "ok": true,
+      "ms": 1640,
+      "clear": "2/3",
+      "issues": {
+        "ja_long_vowel": [
+          "おばあさん"
+        ]
+      },
+      "heard": "おばさんに会いました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_native_jf_alpha_ちょっと ま",
+      "ok": true,
+      "ms": 1649,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "ちょっと待ってください"
+    },
+    {
+      "group": "pron",
+      "name": "ja_native_jm_kumo_ちょっと ま",
+      "ok": true,
+      "ms": 1664,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "ちょっと待ってください"
+    },
+    {
+      "group": "pron",
+      "name": "ja_american_ちょっと ま",
+      "ok": true,
+      "ms": 1840,
+      "clear": "0/3",
+      "issues": {
+        "ja_vowel": [
+          "まって",
+          "ください"
+        ],
+        "ja_small_tsu": [
+          "ちょっと"
+        ],
+        "ja_long_vowel": [
+          "ください"
+        ],
+        "ja_sound": [
+          "ください"
+        ]
+      },
+      "heard": "チョート・メット・キューデサイ"
+    },
+    {
+      "group": "pron",
+      "name": "ja_no_small_tsu_ちょっと ま",
+      "ok": true,
+      "ms": 1455,
+      "clear": "2/3",
+      "issues": {
+        "ja_small_tsu": [
+          "まって"
+        ]
+      },
+      "heard": "ちょっと待てください"
+    },
+    {
+      "group": "pron",
+      "name": "ja_native_jf_alpha_がっこうへ ",
+      "ok": true,
+      "ms": 1493,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "学校へ行きました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_native_jm_kumo_がっこうへ ",
+      "ok": true,
+      "ms": 1692,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "学校へ行きました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_american_がっこうへ ",
+      "ok": true,
+      "ms": 2082,
+      "clear": "0/3",
+      "issues": {
+        "ja_long_vowel": [
+          "がっこう",
+          "いきました"
+        ],
+        "ja_small_tsu": [
+          "がっこう"
+        ],
+        "ja_vowel": [
+          "いきました"
+        ],
+        "ja_sound": [
+          "へ",
+          "いきました"
+        ]
+      },
+      "heard": "がこいやけましら"
+    },
+    {
+      "group": "pron",
+      "name": "ja_no_long_vowel_がっこうへ ",
+      "ok": false,
+      "ms": 1721,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "学校へ行きました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_no_small_tsu_がっこうへ ",
+      "ok": false,
+      "ms": 1580,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "学校へ行きました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_native_jf_alpha_きってを か",
+      "ok": true,
+      "ms": 1588,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "切手を買いました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_native_jm_kumo_きってを か",
+      "ok": true,
+      "ms": 1814,
+      "clear": "3/3",
+      "issues": {},
+      "heard": "切ってお買いました"
+    },
+    {
+      "group": "pron",
+      "name": "ja_american_きってを か",
+      "ok": true,
+      "ms": 1972,
+      "clear": "0/3",
+      "issues": {
+        "ja_small_tsu": [
+          "きって"
+        ],
+        "ja_sound": [
+          "きって",
+          "を",
+          "かいました"
+        ]
+      },
+      "heard": "KIDOKAIMASHIRA"
+    },
+    {
+      "group": "pron",
+      "name": "ja_no_small_tsu_きってを か",
+      "ok": true,
+      "ms": 1790,
+      "clear": "2/3",
+      "issues": {
+        "ja_small_tsu": [
+          "きって"
+        ],
+        "ja_sound": [
+          "きって"
+        ]
+      },
+      "heard": "着手を買いました"
+    }
+  ]
+}

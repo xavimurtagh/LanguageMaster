@@ -316,9 +316,14 @@ task-based roleplays with live missions, level suggestions.
 tuning latency; accounts (everything is a single "default" user today).
 
 ### Phase 2 — Pronunciation & smarter feedback
-- ⬜ **Pronunciation coach**: open phoneme/word scoring (GOP/wav2vec2), framed around
-  intelligibility; **Japanese pitch-accent** visualization.
-- ⬜ **Shadowing mode** and **minimal-pair drills** for your weak sounds.
+- 🟡 **Pronunciation coach**: open phoneme/word scoring (GOP/wav2vec2), framed around
+  intelligibility; **Japanese pitch-accent** visualization. *(Built: Spanish sound-level
+  coaching with an int8 wav2vec2 phoneme recognizer plus word-level Whisper checks;
+  Japanese beat-level checks (long vowels, っ, ん) via Whisper. Not built: pitch accent;
+  phoneme-level Japanese, since the recognizer misheard native Japanese.)*
+- 🟡 **Shadowing mode** and **minimal-pair drills** for your weak sounds. *(Built: listen
+  (normal/slow) → repeat → feedback, sound drills per issue, weak sounds tracked over
+  attempts, and "Practise saying this" on any Kai message.)*
 - 🟡 Error-type analytics over time → deliberate practice woven into conversation.
   *(Built: recurring errors ≥2× are fed into Kai's prompt and shown on /progress.)*
 

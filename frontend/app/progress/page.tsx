@@ -310,6 +310,42 @@ export default function ProgressPage() {
               </section>
 
               <section className="side-box">
+                <h2>Sounds to work on</h2>
+                {!data.pronunciation || data.pronunciation.attempts === 0 ? (
+                  <p className="muted">
+                    Practise saying a few sentences on the <a href="/speak">Speak</a> page and
+                    the sounds worth working on will show up here.
+                  </p>
+                ) : (
+                  <>
+                    <p className="muted">
+                      {data.pronunciation.clear_words} of {data.pronunciation.total_words} words
+                      came through clearly in your last{" "}
+                      {plural(data.pronunciation.attempts, "attempt", "attempts")}.
+                    </p>
+                    <ul className="meters">
+                      {data.pronunciation.issues.map((p) => (
+                        <li key={p.id}>
+                          <div className="meter-head">
+                            <a href="/speak">{p.title}</a>
+                            <span className="meter-count">{p.count}×</span>
+                          </div>
+                          <div className="meter-track" aria-hidden="true">
+                            <div
+                              className="meter-fill"
+                              style={{
+                                width: `${(p.count / Math.max(1, data.pronunciation!.attempts)) * 100}%`,
+                              }}
+                            />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </section>
+
+              <section className="side-box">
                 <h2>Your level</h2>
                 {data.level_history.length === 0 ? (
                   <p className="muted">

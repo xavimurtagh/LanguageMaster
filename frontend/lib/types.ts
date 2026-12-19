@@ -214,4 +214,48 @@ export interface ProgressData {
   focus: FocusArea[];
   missions: { scenario: string; completed_at: string }[];
   journal: JournalEntry[];
+  pronunciation?: {
+    attempts: number;
+    clear_words: number;
+    total_words: number;
+    issues: { id: string; title: string; count: number }[];
+  };
+}
+
+// ---------------------------------------------------------------- pronunciation
+
+export interface PronIssue {
+  id: string;
+  title: string;
+  tip: string;
+  words?: string[];
+  drills: string[];
+  count?: number;
+}
+
+export interface PronWord {
+  text: string;
+  status: "good" | "close" | "unclear" | null;
+  issues: string[];
+  sounds: string[];
+}
+
+export interface PronAssessment {
+  lang: string;
+  text: string;
+  heard: string;
+  method: "sounds+words" | "words" | "beats";
+  clear: number;
+  total: number;
+  words: PronWord[];
+  issues: PronIssue[];
+}
+
+export interface PronPractice {
+  method: PronAssessment["method"];
+  summary: { attempts: number; clear_words: number; total_words: number };
+  weak: PronIssue[];
+  drills: PronIssue[];
+  from_conversation: string[];
+  from_deck: string[];
 }

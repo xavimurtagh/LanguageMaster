@@ -519,6 +519,87 @@ def check_speech(settings: Settings) -> dict[str, bytes]:
     return clips
 
 
+# --------------------------------------------------------------------------- pronunciation
+
+PRON_ES = [
+    "El perro de mi hermano corre rápido por la calle.",
+    "Hola, hoy hace mucho calor en la ciudad.",
+    "Me llamo Cecilia y vivo cerca de la playa.",
+]
+PRON_JA = [
+    ("おばあさんに あいました。", "obaasan ni aimashita"),
+    ("ちょっと まって ください。", "chotto matte kudasai"),
+    ("がっこうへ いきました。", "gakkou e ikimashita"),
+    ("きってを かいました。", "kitte o kaimashita"),
+]
+
+
+def check_pronunciation(settings: Settings) -> None:
+    """Native voices must come back clear (no false alarms); English-accented and
+    targeted mistakes must be found and named."""
+    from app.providers.phonemes import get_phoneme_recognizer
+    from app.providers.stt_faster_whisper import FasterWhisperSTT
+    from app.providers.tts_kokoro import KokoroTTS, pcm_float_to_wav
+    from app.pronunciation.service import assess
+    from app.providers.ja_phonemes import japanese_phonemes
+
+    tts, stt = KokoroTTS(settings), FasterWhisperSTT(settings)
+    recognizer = get_phoneme_recognizer(settings.model_copy(update={"providers": "local"}))
+    kokoro = tts._kokoro
+    if recognizer is None:
+        record("pron", "recognizer_loaded", False, None, path=settings.phoneme_model_dir)
+
+    def speak(phonemes: str, voice: str, lang_code: str) -> bytes:
+        samples, sr = kokoro.create(phonemes, voice=voice, speed=1.0, lang=lang_code, is_phonemes=True)
+        return pcm_float_to_wav(samples, sr)
+
+    def run(name, audio, text, lang, ok_fn):
+        t0 = time.monotonic()
+        a = asyncio.run(assess(audio, text, lang, stt, recognizer))
+        ids = [i["id"] for i in a.issues]
+        record(
+            "pron",
+            name,
+            ok_fn(a, ids),
+            ms_since(t0),
+            clear=f"{a.clear}/{a.total}",
+            issues={i["id"]: i["words"] for i in a.issues},
+            heard=a.heard,
+        )
+        return a
+
+    real_issue = lambda ids: [i for i in ids if not i.endswith("_sound")]  # noqa: E731
+    for text in PRON_ES:
+        es_ph = kokoro.tokenizer.phonemize(text, "es")
+        en_ph = kokoro.tokenizer.phonemize(text, "en-us")
+        for voice in ("ef_dora", "em_alex", "em_santa"):
+            run(f"es_native_{voice}_{text[:12]}", speak(es_ph, voice, "es"), text, ES,
+                lambda a, ids: a.clear >= a.total - 1 and not real_issue(ids))
+        for voice in ("af_heart", "am_adam"):
+            run(f"es_american_{voice}_{text[:12]}", speak(en_ph, voice, "en-us"), text, ES,
+                lambda a, ids: a.clear <= a.total * 0.7 and bool(real_issue(ids)))
+        if "r" in text.lower():
+            # Good Spanish vowels, English r only.
+            only_r = es_ph.replace("ɾ", "ɹ").replace("r", "ɹ")
+            run(f"es_only_r_{text[:12]}", speak(only_r, "af_heart", "en-us"), text, ES,
+                lambda a, ids: "es_r" in ids)
+
+    for text, romaji in PRON_JA:
+        ph = japanese_phonemes(text)
+        for voice in ("jf_alpha", "jm_kumo"):
+            run(f"ja_native_{voice}_{text[:6]}", speak(ph, voice, "ja"), text, JA,
+                lambda a, ids: a.clear == a.total and not ids)
+        en_ph = kokoro.tokenizer.phonemize(romaji, "en-us")
+        run(f"ja_american_{text[:6]}", speak(en_ph, "am_adam", "en-us"), text, JA,
+            lambda a, ids: a.clear < a.total and bool(ids))
+        if "ː" in ph:
+            run(f"ja_no_long_vowel_{text[:6]}", speak(ph.replace("ː", ""), "jf_alpha", "ja"), text, JA,
+                lambda a, ids: "ja_long_vowel" in ids)
+        if "ʔ" in ph:
+            run(f"ja_no_small_tsu_{text[:6]}", speak(ph.replace("ʔ", ""), "jf_alpha", "ja"), text, JA,
+                lambda a, ids: "ja_small_tsu" in ids)
+
+
 # --------------------------------------------------------------------------- end to end
 
 
@@ -669,7 +750,7 @@ async def run_llm(settings: Settings) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", default="llm,speech", help="comma list: llm, speech, ws")
+    ap.add_argument("--only", default="llm,speech", help="comma list: llm, speech, pron, ws")
     ap.add_argument("--ws", default="ws://localhost:8000", help="backend base URL for --only ws")
     ap.add_argument("--out", help="write results as JSON here")
     ap.add_argument("--think", type=float, default=4.0, help="learner pause between turns (s)")
@@ -683,6 +764,8 @@ def main() -> None:
     clips: dict[str, bytes] = {}
     if "speech" in only:
         clips = check_speech(settings)
+    if "pron" in only:
+        check_pronunciation(settings)
     if "ws" in only:
         asyncio.run(check_ws(args.ws, clips or make_clips(settings), args.think))
 

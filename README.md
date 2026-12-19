@@ -38,6 +38,13 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   Every text is **reviewed before you see it**: a sense check (nonsense is rewritten,
   or refused), grammar proofreading with an A-or-B verification step, exact rules
   for common Japanese errors, and an English quiz at A1–A2.
+- **Pronunciation coach** (`/speak`): listen to Kai (normal or slow), say the
+  sentence, and see which words came through and which sounds to work on - with a
+  short physical tip and practice sentences. Aims for **being understood**, not a
+  native accent. Spanish is checked sound by sound (open-source phoneme recognizer)
+  and word by word; Japanese beat by beat (long vowels, っ, ん). Practise Kai's own
+  sentences from your conversations, your deck examples, or sound drills; recurring
+  weak sounds show up on Progress.
 - **Daily topic**: a fresh conversation starter each day on the Talk page.
 - **Weak-spot focus**: recurring error patterns (≥2×) are fed back into Kai's
   prompt so it creates natural chances to practise them.
@@ -55,7 +62,7 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/uvicorn app.main:app --reload      # http://localhost:8000
-.venv/bin/pytest                             # 359-test suite
+.venv/bin/pytest                             # 405-test suite
 
 # Frontend (terminal 2)
 cd frontend
@@ -85,13 +92,21 @@ export LM_LLM_BASE_URL=http://localhost:8080/v1
 # 2. STT + TTS (+ Japanese phonemizer): install the local extra
 cd backend && .venv/bin/pip install -e ".[local]"
 
-# 3. Kokoro TTS assets (one-time, ~340 MB) into backend/models/
+# 3. Phoneme recognizer for the Spanish pronunciation coach (int8 ONNX, ~355 MB;
+#    optional - without it Spanish feedback is word-level only)
+mkdir -p models/phoneme
+for f in onnx/model_quantized.onnx vocab.json; do
+  curl -L -o models/phoneme/$(basename $f | sed 's/model_quantized/model/') \
+    https://huggingface.co/KraZho/wav2vec2-xlsr-53-espeak-cv-ft-ONNX-int8/resolve/main/$f
+done
+
+# 4. Kokoro TTS assets (one-time, ~340 MB) into backend/models/
 mkdir -p models
 curl -L -o models/kokoro-v1.0.onnx  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 curl -L -o models/voices-v1.0.bin   https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 
-# 4. Check the stack (speech round-trip, tutor quality, latency) - then run it
-.venv/bin/python scripts/check_local_models.py --only speech,llm
+# 5. Check the stack (speech, pronunciation, tutor quality, latency) - then run it
+.venv/bin/python scripts/check_local_models.py --only speech,pron,llm
 LM_PROVIDERS=local .venv/bin/uvicorn app.main:app
 ```
 

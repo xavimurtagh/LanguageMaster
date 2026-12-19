@@ -174,6 +174,48 @@ it adds a second or two. `LM_PROOFREAD_TEXTS=false` turns it off.
 The rules also back up learner feedback: in Japanese turns, a rule-detected error
 the model missed is added to the corrections. That fixes the たのしいでした miss below.
 
+### 11. The pronunciation coach
+Goal: show which words a listener would understand and which sounds got in the
+way, with a short physical tip, not an "accent score".
+
+**Spanish: sounds and words.** An open phoneme recognizer
+(wav2vec2-xlsr-53-espeak-cv-ft, Apache-2.0, int8 ONNX, 355 MB, run on the
+onnxruntime already installed for Kokoro, so no PyTorch) hears the sounds actually
+produced, with no language model to "autocorrect" toward real words. The int8 and
+full-precision models gave identical output, and it takes about 0.3 s per 3 s of speech.
+Expected sounds come from a rule-based Latin American converter
+(`app/pronunciation/es_g2p.py`) instead of espeak, whose Castilian θ and ʎ would
+mark a good Latin American "s" or "y" as errors. An optimal weighted alignment treats
+allophones and regional variants as correct (b/β, d/ð, ll/y, s/θ, j/h, e/ɛ). It also
+treats tap and trill as the same r: the recognizer can't tell them apart, so the coach
+doesn't claim to. Whisper separately says whether each word was understood.
+
+**Japanese: beats.** On Japanese the recognizer misheard *native* speech (き as
+dʒ/tʃ/ɕ, no っ, stray tone digits from other languages), and false alarms on correct
+speech would be the worst failure. So Japanese uses Whisper's transcript, turned
+into kana by the furigana engine and compared beat by beat. That catches long vowels,
+っ and ん, the contrasts that change words (おばさん "aunt" vs おばあさん
+"grandmother"). Whisper is unreliable on single words (きって came back as 言って
+even from a native voice), so practice always uses sentences.
+
+Measured with `--only pron` (Kokoro voices as speakers; American voices reading
+through English pronunciation rules as "learners"):
+
+| Speaker | Words judged clear | Runs with any issue |
+|---|---|---|
+| Native Spanish, 3 voices × 3 sentences | **81 / 81** | **0 / 9** |
+| American-accented Spanish | 7 / 54 | 6 / 6 (r, vowel reduction, glides, silent h, ll) |
+| Good Spanish with only an English r | 15 / 27 | 3 / 3, r flagged on every r-word |
+| Native Japanese, 2 voices × 4 sentences | **24 / 24** | **0 / 8** |
+| American-accented Japanese | 0 / 12 | 4 / 4 |
+| Japanese with one long vowel or っ dropped | – | 3 / 5 caught |
+
+Two early false alarms on native speech were fixed rather than tolerated. The
+recognizer emitted a held consonant twice ("tʃ tʃ" in *mucho*), and Whisper wrote お
+for the particle を (same sound). An assessment takes about 2 s on CPU. A real
+browser microphone recording (Chromium fed the audio as a fake mic) went through
+the whole page: `docs/screenshots/real-06-speak-es.png`, `real-07-speak-ja.png`.
+
 ## Known limitations (still true)
 
 - **8B-model grammar slips.** Kai occasionally makes a learner-level mistake
@@ -206,6 +248,14 @@ the model missed is added to the corrections. That fixes the たのしいでし�
 - **Ollama wasn't tested here** (its model registry was unreachable from the test
   machine). It runs the same llama.cpp engine; `OLLAMA_NUM_PARALLEL=2` is the
   equivalent setting.
+- **Pronunciation: Whisper fills in common words.** With the long vowel or っ removed
+  from がっこう, Whisper still wrote 学校, so that error passed (2 of the 5 targeted
+  Japanese cases). In intelligibility terms a listener would probably understand
+  too, but timing errors in very common Japanese words can slip through. Japanese
+  pitch accent isn't assessed at all.
+- **Pronunciation was tested with synthetic speakers.** Kokoro voices stood in for
+  learners; real learner recordings (children, other first languages, noisy rooms)
+  are the next test. The Spanish tips assume English-speaking learners.
 - **The checks are automated proxies.** They catch regressions; they don't prove
   learning. Real learners and a teacher's review are the next step.
 

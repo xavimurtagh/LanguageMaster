@@ -85,6 +85,7 @@ class Morpheme:
     normalized: str = ""  # canonical form: すき -> 好き, のり -> 乗る
     begin: int = 0
     end: int = 0
+    reading: str = ""  # hiragana
 
 
 def morphemes(text: str) -> list[Morpheme]:
@@ -100,6 +101,7 @@ def morphemes(text: str) -> list[Morpheme]:
                 m.normalized_form(),
                 m.begin(),
                 m.end(),
+                _to_hiragana(m.reading_form()) if m.reading_form() else "",
             )
             for m in _tokenizer().tokenize(text)
         ]

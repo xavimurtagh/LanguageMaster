@@ -348,6 +348,11 @@ export default function ConversationPage() {
                   showFurigana={showFurigana}
                   showRomaji={showRomaji}
                 />
+                {m.role === "buddy" && !m.streaming && m.text.length <= 200 && (
+                  <a className="practise-link" href={`/speak?text=${encodeURIComponent(m.text)}`}>
+                    🎯 Practise saying this
+                  </a>
+                )}
               </div>
             ))}
           </div>

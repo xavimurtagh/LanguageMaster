@@ -313,3 +313,26 @@ button.word:hover, button.word:focus-visible { background: #23374a; outline: non
 .proofread strong { color: var(--accent); font-weight: 600; }
 .translation summary { cursor: pointer; color: var(--dim); }
 .translation p { margin: 0.6rem 0 0; line-height: 1.6; }
+
+/* Speak (pronunciation coach) */
+.speak-phrase { font-size: 1.6rem; line-height: 2.4; }
+.speak-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 1rem; }
+.pron-words { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 1.25rem; margin: 0.6rem 0; }
+.pron-word { padding: 0.15rem 0.55rem; border-radius: 8px; border: 1px solid var(--line); }
+.pron-word.good { border-color: var(--accent); color: var(--accent); }
+.pron-word.close { border-color: var(--warn); color: var(--warn); }
+.pron-word.unclear { border-color: #d98080; color: #d98080; background: rgba(217, 128, 128, 0.08); }
+.pron-punct { color: var(--dim); align-self: center; }
+.pron-legend { font-size: 0.85rem; }
+.issue-card { border-top: 1px solid var(--line); padding-top: 0.75rem; margin-top: 0.75rem; }
+.issue-card h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.issue-card p { margin: 0.3rem 0; }
+.drill { margin: 0.4rem 0; }
+.drill .linklike { text-align: left; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+.chip.active { border-color: var(--accent); color: var(--accent); }
+.practise-link { display: block; font-size: 0.78rem; margin-top: 0.3rem; color: var(--dim); }
+.practise-link:hover { color: var(--accent); }
+.wide-input { width: 100%; box-sizing: border-box; }
+.pron-summary { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.4rem; }

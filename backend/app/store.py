@@ -76,6 +76,17 @@ CREATE TABLE IF NOT EXISTS level_history (
     source TEXT NOT NULL,
     changed_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS pron_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    text TEXT NOT NULL,
+    clear INTEGER NOT NULL,
+    total INTEGER NOT NULL,
+    issues_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_pron_user ON pron_attempts (user_id, language, id);
 CREATE INDEX IF NOT EXISTS idx_turns_user ON turns (user_id, language, id);
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards (user_id, language, due);
 CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews (user_id, language, reviewed_at);
@@ -89,7 +100,9 @@ _MIGRATIONS = [
     "ALTER TABLE profiles ADD COLUMN onboarded INTEGER NOT NULL DEFAULT 0",
 ]
 
-_USER_TABLES = ["profiles", "turns", "cards", "reviews", "texts", "missions", "level_history"]
+_USER_TABLES = [
+    "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts"
+]
 
 FSRS_STATE_REVIEW = 2  # py-fsrs State.Review: the card has graduated from learning
 
@@ -495,6 +508,44 @@ class Store:
                    VALUES (?,?,?,?)""",
                 (user_id, language, scenario, _now_iso()),
             )
+
+    # -- pronunciation -------------------------------------------------------
+
+    def add_pron_attempt(
+        self, user_id: str, language: str, text: str, clear: int, total: int, issues: list[str]
+    ) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO pron_attempts (user_id, language, text, clear, total,
+                                              issues_json, created_at)
+                   VALUES (?,?,?,?,?,?,?)""",
+                (user_id, language, text, clear, total, json.dumps(issues), _now_iso()),
+            )
+
+    def pron_summary(self, user_id: str, language: str, last: int = 30) -> dict:
+        """Recurring sounds over the learner's recent attempts (an issue counts
+        once per attempt), plus how clear those attempts were."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT clear, total, issues_json FROM pron_attempts
+                   WHERE user_id=? AND language=? ORDER BY id DESC LIMIT ?""",
+                (user_id, language, last),
+            ).fetchall()
+        counts: dict[str, int] = {}
+        for row in rows:
+            for issue in set(json.loads(row["issues_json"])):
+                counts[issue] = counts.get(issue, 0) + 1
+        clear = sum(r["clear"] for r in rows)
+        total = sum(r["total"] for r in rows)
+        return {
+            "attempts": len(rows),
+            "clear_words": clear,
+            "total_words": total,
+            "issues": sorted(
+                ({"id": k, "count": v} for k, v in counts.items()),
+                key=lambda d: -d["count"],
+            ),
+        }
 
     # -- progress ----------------------------------------------------------
 

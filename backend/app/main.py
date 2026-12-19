@@ -17,6 +17,9 @@ from app.languages import LANGUAGES, LEVELS, tts_speed
 from app.models import GradeIn, OnboardingIn
 from app.providers import get_providers
 from app.store import Store
+from app.pronunciation import service as pronunciation
+from app.pronunciation.issues import ISSUES
+from app.providers.phonemes import get_phoneme_recognizer
 from app.tutor import onboarding, proofread, reading, topics
 from app.tutor.level import suggest_level
 from app.tutor.memory import update_profile_summary
@@ -33,6 +36,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 async def _lifespan(app: FastAPI):
     app.state.store = Store(settings.db_path)
     app.state.providers = get_providers(settings)
+    app.state.phonemes = get_phoneme_recognizer(settings)
     app.state.analysis_gate = asyncio.Semaphore(max(1, settings.analysis_concurrency))
     yield
 
@@ -134,6 +138,69 @@ async def transcribe(request: Request, lang: str = "es") -> dict:
     stt, _llm, _tts = app.state.providers
     text = await stt.transcribe(audio, LANGUAGES[lang].stt_code)
     return {"ok": True, "text": text}
+
+
+# -- pronunciation coach -----------------------------------------------------
+
+
+def _pron_method(lang: str) -> str:
+    if lang == "ja":
+        return "beats"
+    return "sounds+words" if app.state.phonemes is not None else "words"
+
+
+@app.post("/api/pronunciation/assess")
+async def pronunciation_assess(
+    request: Request, text: str, user: str = "default", lang: str = "es"
+) -> dict:
+    if lang not in LANGUAGES:
+        raise HTTPException(400, "Unknown language.")
+    text = text.strip()
+    if not text or len(text) > pronunciation.MAX_TEXT_CHARS:
+        raise HTTPException(400, "Pick a sentence of up to 200 characters.")
+    audio = await request.body()
+    if not audio or len(audio) > MAX_AUDIO_BYTES:
+        raise HTTPException(400, "Empty or oversized recording.")
+    stt, _llm, _tts = app.state.providers
+    result = await pronunciation.assess(audio, text, LANGUAGES[lang], stt, app.state.phonemes)
+    if result.total:
+        app.state.store.add_pron_attempt(
+            user, lang, text, result.clear, result.total, [i["id"] for i in result.issues]
+        )
+    return result.to_dict()
+
+
+@app.get("/api/pronunciation/practice")
+def pronunciation_practice(user: str = "default", lang: str = "es") -> dict:
+    if lang not in LANGUAGES:
+        raise HTTPException(400, "Unknown language.")
+    return pronunciation.practice(app.state.store, user, LANGUAGES[lang], _pron_method(lang))
+
+
+@app.get("/api/ruby")
+def ruby(text: str, lang: str = "ja") -> dict:
+    """Reading help for any short sentence (furigana + romaji for Japanese)."""
+    return {"ruby": annotate(text[: pronunciation.MAX_TEXT_CHARS], lang)}
+
+
+class SpeakIn(BaseModel):
+    text: str
+    lang: str = "es"
+    level: str = "A2"
+    slow: bool = False
+
+
+@app.post("/api/speak")
+async def speak(body: SpeakIn) -> Response:
+    """Kai says any short sentence: the model to copy when practising."""
+    _require(body.lang, body.level)
+    text = body.text.strip()
+    if not text or len(text) > pronunciation.MAX_TEXT_CHARS:
+        raise HTTPException(400, "Pick a sentence of up to 200 characters.")
+    _stt, _llm, tts = app.state.providers
+    speed = 0.7 if body.slow else tts_speed(body.level)
+    wav = await tts.synthesize(text, LANGUAGES[body.lang], speed)
+    return Response(content=wav, media_type="audio/wav")
 
 
 @app.get("/api/scenarios")
@@ -352,7 +419,15 @@ def progress(user: str = "default", lang: str = "es", tz: int = 0) -> dict:
     _require(lang)
     if not -14 * 60 <= tz <= 14 * 60:
         raise HTTPException(400, "tz must be minutes east of UTC")
-    return app.state.store.progress(user, lang, tz_offset_minutes=tz)
+    data = app.state.store.progress(user, lang, tz_offset_minutes=tz)
+    pron = app.state.store.pron_summary(user, lang)
+    pron["issues"] = [
+        {**i, "title": ISSUES[i["id"]].title}
+        for i in pron["issues"]
+        if i["id"] in ISSUES and ISSUES[i["id"]].drills
+    ][:4]
+    data["pronunciation"] = pron
+    return data
 
 
 @app.delete("/api/user")
