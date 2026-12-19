@@ -11,6 +11,21 @@ class Settings(BaseSettings):
     llm_base_url: str = "http://localhost:11434/v1"
     llm_api_key: str = ""
     llm_model: str = "qwen3:8b"
+    # Hybrid reasoning models (Qwen3) "think" before answering by default: on CPU
+    # that is tens of seconds of silence per turn. A voice buddy needs replies now.
+    llm_thinking: bool = False
+    # Long generations (stories, adaptations) take minutes on a CPU.
+    llm_timeout_s: float = 300.0
+    # Start the per-turn analysis together with the reply. Only for servers that
+    # batch concurrent requests (vLLM, Ollama with OLLAMA_NUM_PARALLEL>1 on a GPU);
+    # on single-slot servers it would make the reply wait behind the analysis.
+    analysis_parallel: bool = False
+    # How many turn analyses may run at once across the whole app; the rest queue.
+    # Give the LLM server at least this many slots PLUS one, so a conversation
+    # reply always finds a free slot (llama-server -np 2 / OLLAMA_NUM_PARALLEL=2
+    # for the default of 1). On a CPU an analysis outlasts a learner's turn, so
+    # without this cap they pile up and fill every slot.
+    analysis_concurrency: int = 1
 
     # faster-whisper model size: tiny/base/small/medium/large-v3 (or distil variants)
     stt_model: str = "small"

@@ -227,9 +227,9 @@ class Store:
         level_estimate: str | None = None,
         session_id: str | None = None,
         scenario: str | None = None,
-    ) -> None:
+    ) -> int:
         with self._conn() as conn:
-            conn.execute(
+            cur = conn.execute(
                 """INSERT INTO turns (user_id, language, created_at, user_text,
                                       reply_text, corrections_json, level_estimate,
                                       session_id, scenario)
@@ -245,6 +245,17 @@ class Store:
                     session_id,
                     scenario,
                 ),
+            )
+            return cur.lastrowid
+
+    def set_turn_analysis(
+        self, turn_id: int, corrections: list[Correction], level_estimate: str | None
+    ) -> None:
+        """Fill in a turn's analysis, which finishes after the turn itself is stored."""
+        with self._conn() as conn:
+            conn.execute(
+                "UPDATE turns SET corrections_json = ?, level_estimate = ? WHERE id = ?",
+                (json.dumps([c.model_dump() for c in corrections]), level_estimate, turn_id),
             )
 
     def level_estimates(self, user_id: str, language: str, limit: int = 10) -> list[str]:

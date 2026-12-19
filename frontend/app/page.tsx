@@ -105,7 +105,15 @@ export default function ConversationPage() {
   const handleMessage = useCallback((msg: ServerMessage) => {
     switch (msg.type) {
       case "greeting":
-        setMessages((m) => [...m, { role: "buddy", text: msg.text, ruby: msg.ruby }]);
+      case "reply":
+        // Both stream in as reply_delta first; the final message (with furigana)
+        // replaces the streaming bubble.
+        setMessages((m) => {
+          const last = m[m.length - 1];
+          const final: ChatMessage = { role: "buddy", text: msg.text, ruby: msg.ruby };
+          if (last?.role === "buddy" && last.streaming) return [...m.slice(0, -1), final];
+          return [...m, final];
+        });
         break;
       case "ready":
         setReady(true);
@@ -120,14 +128,6 @@ export default function ConversationPage() {
             return [...m.slice(0, -1), { ...last, text: last.text + msg.text }];
           }
           return [...m, { role: "buddy", text: msg.text, streaming: true }];
-        });
-        break;
-      case "reply":
-        setMessages((m) => {
-          const last = m[m.length - 1];
-          const final: ChatMessage = { role: "buddy", text: msg.text, ruby: msg.ruby };
-          if (last?.role === "buddy" && last.streaming) return [...m.slice(0, -1), final];
-          return [...m, final];
         });
         break;
       case "analysis":

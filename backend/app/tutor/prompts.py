@@ -144,7 +144,7 @@ Return JSON with exactly this shape:
 
 Rules:
 - corrections: at most 3, most important first. Only real language errors (grammar, word choice, particles, politeness); never casing or punctuation. explanation: max 12 words, in English. error_type: one of conjugation, gender, particle, word-order, vocabulary, politeness, other.
-- new_vocab: at most 3 items this learner should review - words they got wrong, groped for, or clearly just met. term: dictionary form; for nouns in languages with grammatical gender, include the definite article (el vendedor, la mesa). example: one short natural sentence in {language}. reading: kana if the language is Japanese, otherwise null.
+- new_vocab: at most 3 words to review - only words they got wrong or groped for (e.g. said in English); a correct sentence gets []. term: dictionary form; for nouns in languages with grammatical gender, include the definite article (el vendedor, la mesa). example: one short natural sentence in {language}. reading: kana if the language is Japanese, otherwise null.
 - level_estimate: your CEFR guess from this utterance alone, or null if too little signal.
 - If there is nothing to report, return empty lists. STRICT JSON only."""
 
@@ -156,6 +156,56 @@ This utterance is part of a roleplay. The learner's mission goals (0-indexed):
 Also include "goals_met": a list of the indices of goals this utterance accomplishes. Judge communication, not accuracy: a goal counts if the message gets across, even with mistakes. Use [] if none."""
 
 
+# Worked examples: Qwen3-8B followed demonstrations where it ignored rules
+# (it kept listing correctly-used words as vocab until shown a correct sentence
+# with empty lists). Deliberately unlike the cases in check_local_models.py.
+ANALYSIS_EXAMPLES = {
+    "es": [
+        (
+            "ayer comí en un restaurante y la comida fue muy bueno",
+            '{"corrections": [{"original": "la comida fue muy bueno", "corrected": "la comida fue muy buena", '
+            '"explanation": "adjective agrees with feminine comida", "error_type": "gender"}], '
+            '"new_vocab": [{"term": "bueno", "reading": null, "meaning_en": "good (buena with feminine nouns)", '
+            '"example": "La sopa está muy buena."}], "level_estimate": "A2"}',
+        ),
+        (
+            "mi hermano trabaja en un hospital",
+            '{"corrections": [], "new_vocab": [], "level_estimate": "A2"}',
+        ),
+    ],
+    "ja": [
+        (
+            "としょかんで ほんが よみました",
+            '{"corrections": [{"original": "ほんが よみました", "corrected": "ほんを よみました", '
+            '"explanation": "the object of よむ takes を", "error_type": "particle"}], '
+            '"new_vocab": [{"term": "よむ", "reading": "よむ", "meaning_en": "to read", '
+            '"example": "まいばん ほんを よみます。"}], "level_estimate": "A1"}',
+        ),
+        (
+            # The error hides in the second sentence - the model used to stop
+            # after a correct first one (missed たのしいでした in 2/2 runs).
+            "しゅうまつは うみへ いきました。とても さむいでした。",
+            '{"corrections": [{"original": "さむいでした", "corrected": "さむかったです", '
+            '"explanation": "past of an i-adjective: drop い, add かったです", '
+            '"error_type": "conjugation"}], "new_vocab": [{"term": "さむい", "reading": "さむい", '
+            '"meaning_en": "cold (weather)", "example": "きょうは さむいですね。"}], "level_estimate": "A1"}',
+        ),
+        (
+            "まいにち コーヒーを のみます",
+            '{"corrections": [], "new_vocab": [], "level_estimate": "A1"}',
+        ),
+    ],
+}
+
+
+def _examples_block(lang_code: str) -> str:
+    examples = ANALYSIS_EXAMPLES.get(lang_code)
+    if not examples:
+        return ""
+    shown = "\n\n".join(f'Learner said: "{said}"\nJSON: {out}' for said, out in examples)
+    return f"\n\nExamples:\n{shown}"
+
+
 def build_analysis_messages(
     lang: LanguageConfig,
     level: str,
@@ -164,7 +214,7 @@ def build_analysis_messages(
 ) -> list[Message]:
     content = ANALYSIS_TEMPLATE.format(
         language=lang.name_en, level=level, utterance=utterance
-    )
+    ) + _examples_block(lang.code)
     if goals:
         listed = "\n".join(f"{i}. {g}" for i, g in enumerate(goals))
         content += GOALS_ADDENDUM.format(goals=listed)

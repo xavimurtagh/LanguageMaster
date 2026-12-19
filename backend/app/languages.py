@@ -22,8 +22,12 @@ LANGUAGES: dict[str, LanguageConfig] = {
         tts_voice="ef_dora",
         tts_lang="es",
         prompt_addendum=(
-            "Use neutral Latin American Spanish and the tú form. "
-            "Prefer high-frequency vocabulary."
+            # A worked example, not a rule: Qwen3-8B ignored "never use vosotros"
+            # (5/6 replies said "comprasteis"); with this example, 0/6.
+            "Use neutral Latin American Spanish: tú for one person, ustedes for "
+            'several. Example - learner: "Fui al cine con mi novio." You: "¡Qué '
+            'divertido! ¿Qué película vieron?" (vieron, never visteis). Prefer '
+            "high-frequency vocabulary."
         ),
         level_note="CEFR",
     ),
@@ -35,10 +39,14 @@ LANGUAGES: dict[str, LanguageConfig] = {
         tts_voice="jf_alpha",
         tts_lang="ja",
         prompt_addendum=(
+            # Worked example: casual endings (いいね！面白かった？) at A1 dropped
+            # from 2/6 replies to 0/6 with it; a bare rule did not hold.
             "At A1-A2, prefer kana and only very common kanji, simple particles, and the "
-            "polite です/ます form. From B1, use normal kanji and mix polite/casual as "
-            "context suggests. Never write romaji: the app renders reading help itself, "
-            "and romaji would be spoken aloud twice."
+            "polite です/ます form in every sentence (example - learner: "
+            '"きのう映画を見ました。" you: "いいですね！どんな映画でしたか？"; never '
+            "casual endings like 〜の？ or 〜た？ at these levels). From B1, use normal "
+            "kanji and mix polite/casual as context suggests. Never write romaji: the "
+            "app renders reading help itself, and romaji would be spoken aloud twice."
         ),
         level_note="CEFR (≈JLPT: A1≈N5, A2≈N4, B1≈N3, B2≈N2, C1≈N1)",
     ),

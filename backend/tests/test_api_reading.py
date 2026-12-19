@@ -20,7 +20,7 @@ class SpyLLM(MockLLM):
         async for chunk in super().stream_chat(messages):
             yield chunk
 
-    async def complete(self, messages, json_mode=False):
+    async def complete(self, messages, json_mode=False, temperature=None):
         self.calls.append(messages)
         raw = await super().complete(messages, json_mode)
         if json_mode and self.goals_met is not None and "goals_met" in messages[-1]["content"]:
@@ -92,7 +92,7 @@ def test_story_defaults_to_daily_topic_and_reuses_deck_words(client):
 
 def test_story_generation_failure_is_502(client):
     class Broken(MockLLM):
-        async def complete(self, messages, json_mode=False):
+        async def complete(self, messages, json_mode=False, temperature=None):
             return "nope"
 
     use_spy(Broken())

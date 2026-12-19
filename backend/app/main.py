@@ -1,3 +1,4 @@
+import asyncio
 import json
 import uuid
 from typing import Literal
@@ -32,6 +33,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 async def _lifespan(app: FastAPI):
     app.state.store = Store(settings.db_path)
     app.state.providers = get_providers(settings)
+    app.state.analysis_gate = asyncio.Semaphore(max(1, settings.analysis_concurrency))
     yield
 
 
@@ -221,7 +223,7 @@ def _text_payload(text: dict) -> dict:
 
 async def _create_text(user: str, lang: str, level: str, kind: str, topic, messages) -> dict:
     _stt, llm, _tts = app.state.providers
-    result = await reading.generate(llm, messages)
+    result = await reading.generate(llm, messages, LANGUAGES[lang])
     if result is None:
         raise HTTPException(502, "Kai couldn't write that one - please try again.")
     store: Store = app.state.store
@@ -401,6 +403,24 @@ async def conversation_ws(
             }
         )
 
+    pending: set[asyncio.Task] = set()
+
+    def follow_up(analysis_task: asyncio.Task | None) -> None:
+        """Mission progress waits for the analysis; listening must not."""
+        if analysis_task is None:
+            return
+
+        async def run() -> None:
+            analysis = await analysis_task
+            try:
+                await report_progress(analysis)
+            except Exception:
+                pass  # socket closed meanwhile; the mission is recorded regardless
+
+        task = asyncio.create_task(run())
+        pending.add(task)
+        task.add_done_callback(pending.discard)
+
     turns_done = 0
     try:
         await send_greeting(**common)
@@ -408,13 +428,20 @@ async def conversation_ws(
             message = await ws.receive()
             if message.get("type") == "websocket.disconnect":
                 break
-            analysis = None
             if message.get("bytes") is not None:
                 audio = message["bytes"]
                 if len(audio) > MAX_AUDIO_BYTES:
                     await ws.send_json({"type": "error", "message": "That clip is too long."})
                     continue
-                analysis = await run_turn(stt=stt, audio=audio, **common)
+                follow_up(
+                    await run_turn(
+                        stt=stt,
+                        audio=audio,
+                        analysis_parallel=settings.analysis_parallel,
+                        analysis_gate=app.state.analysis_gate,
+                        **common,
+                    )
+                )
                 turns_done += 1
             elif message.get("text") is not None:
                 try:
@@ -422,12 +449,23 @@ async def conversation_ws(
                 except json.JSONDecodeError:
                     continue  # ignore malformed frames rather than dropping the session
                 if isinstance(data, dict) and data.get("type") == "user_text":
-                    analysis = await run_turn(stt=stt, text=str(data.get("text", "")), **common)
+                    follow_up(
+                        await run_turn(
+                            stt=stt,
+                            text=str(data.get("text", "")),
+                            analysis_parallel=settings.analysis_parallel,
+                            analysis_gate=app.state.analysis_gate,
+                            **common,
+                        )
+                    )
                     turns_done += 1
-            await report_progress(analysis)
     except WebSocketDisconnect:
         pass
     finally:
+        # Let in-flight analyses land (cards, corrections, missions) before the
+        # profile summary reads the session.
+        if pending:
+            await asyncio.gather(*pending, return_exceptions=True)
         # Roleplay is fiction: only free-chat sessions update the learner profile.
         if turns_done and scen is None:
             await update_profile_summary(llm, store, lang_cfg, user)

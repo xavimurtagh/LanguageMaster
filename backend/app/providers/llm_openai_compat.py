@@ -5,7 +5,7 @@ from collections.abc import AsyncIterator
 import httpx
 
 from app.config import Settings
-from app.providers.base import Message
+from app.providers.base import TEMP_CHAT, Message
 
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
 
@@ -60,19 +60,49 @@ class ReasoningFilter:
         return out
 
 
+NO_THINK = "/no_think"
+
+
+def with_thinking_disabled(messages: list[Message]) -> list[Message]:
+    """Qwen3's soft switch: '/no_think' in the system prompt skips the reasoning
+    phase on every backend (Ollama, vLLM, llama.cpp) - no server flag needed.
+    The model still emits an empty <think></think> pair, which ReasoningFilter
+    and strip_reasoning remove."""
+    out = [dict(m) for m in messages]
+    if out and out[0]["role"] == "system":
+        out[0]["content"] = f"{out[0]['content']}\n\n{NO_THINK}"
+    else:
+        out.insert(0, {"role": "system", "content": NO_THINK})
+    return out
+
+
+def uses_soft_think_switch(model: str) -> bool:
+    return "qwen3" in model.lower()
+
+
 class OpenAICompatLLM:
     """Chat client for any OpenAI-compatible endpoint: Ollama, vLLM, Groq, OpenRouter."""
 
     def __init__(self, settings: Settings) -> None:
         self._base_url = settings.llm_base_url.rstrip("/")
         self._model = settings.llm_model
+        self._no_think = not settings.llm_thinking and uses_soft_think_switch(self._model)
         headers = {}
         if settings.llm_api_key:
             headers["Authorization"] = f"Bearer {settings.llm_api_key}"
-        self._client = httpx.AsyncClient(headers=headers, timeout=120.0)
+        self._client = httpx.AsyncClient(headers=headers, timeout=settings.llm_timeout_s)
+
+    def _prepare(self, messages: list[Message]) -> list[Message]:
+        return with_thinking_disabled(messages) if self._no_think else messages
 
     async def stream_chat(self, messages: list[Message]) -> AsyncIterator[str]:
-        payload = {"model": self._model, "messages": messages, "stream": True}
+        payload = {
+            "model": self._model,
+            "messages": self._prepare(messages),
+            "stream": True,
+            "temperature": TEMP_CHAT,
+            "top_p": 0.8,
+        }
         async with self._client.stream(
             "POST", f"{self._base_url}/chat/completions", json=payload
         ) as resp:
@@ -90,8 +120,15 @@ class OpenAICompatLLM:
                 if delta:
                     yield delta
 
-    async def complete(self, messages: list[Message], json_mode: bool = False) -> str:
-        payload: dict = {"model": self._model, "messages": messages, "stream": False}
+    async def complete(
+        self, messages: list[Message], json_mode: bool = False, temperature: float | None = None
+    ) -> str:
+        payload: dict = {
+            "model": self._model,
+            "messages": self._prepare(messages),
+            "stream": False,
+            "temperature": TEMP_CHAT if temperature is None else temperature,
+        }
         if json_mode:
             # Widely supported (Ollama, vLLM, Groq); harmless where ignored.
             payload["response_format"] = {"type": "json_object"}

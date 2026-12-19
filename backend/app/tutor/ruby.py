@@ -37,7 +37,7 @@ _COMPOUNDS = {
     "一晩中": "ひとばんじゅう",
 }
 # Single words where the dictionary's pick is rarer than everyday usage.
-_OVERRIDES = {"明日": "あした", "市場": "いちば", "日本": "にほん", "私": "わたし"}
+READING_OVERRIDES = {"明日": "あした", "市場": "いちば", "日本": "にほん", "私": "わたし"}
 # 何 is なに before these particles, なん elsewhere.
 _NANI_BEFORE = {"を", "が", "も", "か", "に"}
 _SPOKEN_PARTICLES = {"は": "わ", "へ": "え", "を": "お"}
@@ -219,7 +219,7 @@ def annotate(text: str, lang_code: str) -> list[dict] | None:
 
         reading = unit.kana
         if not unit.fixed:
-            reading = _OVERRIDES.get(surface, reading)
+            reading = READING_OVERRIDES.get(surface, reading)
             if surface == "何":
                 nxt = units[i + 1].surface if i + 1 < len(units) else ""
                 reading = "なに" if nxt in _NANI_BEFORE else "なん"
@@ -250,3 +250,29 @@ def annotate(text: str, lang_code: str) -> list[dict] | None:
         i += 1
 
     return [seg for segs, _ in groups for seg in segs]
+
+
+_KANA_RE = re.compile(r"^[\u3040-\u30ffー]+$")
+
+
+def reading_of(term: str) -> str | None:
+    """The hiragana reading of a Japanese word or phrase, from the same engine
+    that renders furigana, so a gloss card or flashcard never disagrees with the
+    reading shown above the word in the text. None if it can't be read fully."""
+    term = term.strip()
+    if not term:
+        return None
+    if _KANA_RE.match(term):
+        return term
+    segments = annotate(term, "ja")
+    if not segments:
+        return None
+    out = []
+    for seg in segments:
+        if seg["furi"]:
+            out.append(seg["furi"])
+        elif _KANA_RE.match(seg["t"]):
+            out.append(seg["t"])
+        else:
+            return None  # unread kanji or Latin text
+    return "".join(out)

@@ -1,4 +1,5 @@
 import asyncio
+import threading
 import io
 import struct
 import wave
@@ -26,12 +27,39 @@ class KokoroTTS:
         from kokoro_onnx import Kokoro  # lazy: heavy import, [local] extra
 
         self._kokoro = Kokoro(settings.kokoro_model_path, settings.kokoro_voices_path)
+        self._lock = threading.Lock()
+        self._warm_up_japanese()
+
+    @staticmethod
+    def _warm_up_japanese() -> None:
+        """Load OpenJTalk now (first use costs seconds and may download its
+        dictionary) rather than during a learner's first Japanese sentence."""
+        try:
+            from app.providers.ja_phonemes import japanese_phonemes
+
+            japanese_phonemes("こんにちは")
+        except Exception:
+            pass  # Japanese extras not installed; Spanish still works
 
     async def synthesize(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
         return await asyncio.to_thread(self._synthesize_sync, text, lang, speed)
 
     def _synthesize_sync(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
-        samples, sample_rate = self._kokoro.create(
-            text, voice=lang.tts_voice, speed=speed, lang=lang.tts_lang
-        )
+        if lang.code == "ja":
+            # espeak-ng (Kokoro's default phonemizer) can't read Japanese.
+            from app.providers.ja_phonemes import japanese_phonemes
+
+            text, is_phonemes = japanese_phonemes(text), True
+            if not text:
+                return pcm_float_to_wav([], 24000)
+        else:
+            is_phonemes = False
+        with self._lock:  # one ONNX run at a time; it already uses every core
+            samples, sample_rate = self._kokoro.create(
+                text,
+                voice=lang.tts_voice,
+                speed=speed,
+                lang=lang.tts_lang,
+                is_phonemes=is_phonemes,
+            )
         return pcm_float_to_wav(samples, sample_rate)

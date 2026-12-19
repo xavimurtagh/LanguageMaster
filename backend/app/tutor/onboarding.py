@@ -6,7 +6,7 @@ import json
 import re
 
 from app.languages import LEVELS, LanguageConfig
-from app.providers.base import LLMProvider
+from app.providers.base import TEMP_PRECISE, LLMProvider
 
 # Paraphrased from the CEFR self-assessment grid; three per band.
 CAN_DO: dict[str, list[str]] = {
@@ -135,6 +135,7 @@ async def estimate_from_samples(
                 },
             ],
             json_mode=True,
+            temperature=TEMP_PRECISE,
         )
     except Exception:
         return None

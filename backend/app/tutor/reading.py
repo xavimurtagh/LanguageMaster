@@ -9,8 +9,9 @@ reading doubles as spaced, in-context review.
 from pydantic import BaseModel, Field, field_validator
 
 from app.languages import LanguageConfig
-from app.providers.base import LLMProvider
+from app.providers.base import TEMP_CREATIVE, TEMP_PRECISE, LLMProvider
 from app.tutor.jsonparse import extract_json
+from app.tutor.ruby import reading_of
 
 MAX_SOURCE_CHARS = 6000
 MAX_TOPIC_CHARS = 100
@@ -94,6 +95,7 @@ _SCHEMA = (
 
 _RULES = """\
 Comprehensibility is the point: nearly every word must already be familiar at {level}, with at most {new} genuinely new words, each introduced with enough context to guess it.
+Write the title and the story in {language}.
 {language_notes}
 Then write 3 multiple-choice comprehension questions about the meaning (not trivia), in {question_language}, each with 3 options; "answer" is the 0-based index of the correct option.
 glossary: the new or hardest words (max 8) in dictionary form (for nouns in languages with grammatical gender, include the definite article (el vendedor, la mesa)); reading: kana if the language is Japanese, otherwise null; meaning_en in English.
@@ -107,6 +109,17 @@ def _length_spec(lang: LanguageConfig, level: str) -> tuple[str, int, int]:
     return f"about {words} words", paragraphs, new
 
 
+def _script_note(lang: LanguageConfig, level: str) -> str:
+    if lang.code == "ja" and level in ("A1", "A2"):
+        return (
+            " For this reader: write mostly in hiragana. Use kanji only for the most "
+            "basic words a beginner learns first (日, 月, 人, 山, 川, 大, 小, 中, 何, "
+            "今日, 学校, 先生, 友達, 食べる, 行く, 見る); write everything else in kana, "
+            "e.g. うみ, すなはま, かい, たいよう."
+        )
+    return ""
+
+
 def _rules(lang: LanguageConfig, level: str, new: int) -> str:
     # Questions in English at A-levels so the question itself never blocks
     # comprehension; in the target language from B1, where they add input.
@@ -114,7 +127,8 @@ def _rules(lang: LanguageConfig, level: str, new: int) -> str:
     return _RULES.format(
         level=level,
         new=new,
-        language_notes=f"Language notes: {lang.prompt_addendum}",
+        language=lang.name_en,
+        language_notes=f"Language notes: {lang.prompt_addendum}{_script_note(lang, level)}",
         question_language=question_language,
     )
 
@@ -168,12 +182,18 @@ def build_adapt_messages(lang: LanguageConfig, level: str, source: str) -> list[
     ]
 
 
-async def generate(llm: LLMProvider, messages: list[dict]) -> Reading | None:
+async def generate(
+    llm: LLMProvider, messages: list[dict], lang: LanguageConfig | None = None
+) -> Reading | None:
     try:
-        raw = await llm.complete(messages, json_mode=True)
+        raw = await llm.complete(messages, json_mode=True, temperature=TEMP_CREATIVE)
     except Exception:
         return None
-    return parse_reading(raw)
+    result = parse_reading(raw)
+    if result is not None and lang is not None and lang.code == "ja":
+        for item in result.glossary:
+            item.reading = reading_of(item.term) or item.reading
+    return result
 
 
 GLOSS_SYSTEM = (
@@ -205,7 +225,11 @@ async def gloss(
     llm: LLMProvider, lang: LanguageConfig, level: str, word: str, sentence: str
 ) -> Gloss | None:
     try:
-        raw = await llm.complete(build_gloss_messages(lang, level, word, sentence), json_mode=True)
+        raw = await llm.complete(
+            build_gloss_messages(lang, level, word, sentence),
+            json_mode=True,
+            temperature=TEMP_PRECISE,
+        )
     except Exception:
         return None
     data = extract_json(raw)
@@ -215,7 +239,11 @@ async def gloss(
         result = Gloss.model_validate(data)
     except Exception:
         return None
-    return result if result.term.strip() else None
+    if not result.term.strip():
+        return None
+    if lang.code == "ja":
+        result.reading = reading_of(result.term) or result.reading
+    return result
 
 
 def discussion_context(text: dict) -> str:

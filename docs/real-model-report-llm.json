@@ -1,0 +1,371 @@
+{
+  "model": "qwen3:8b",
+  "stt": "small",
+  "results": [
+    {
+      "group": "llm",
+      "name": "reply_thinking_on",
+      "ok": true,
+      "ms": 84563,
+      "total_ms": 86538,
+      "reply": "¡Qué bien! ¿Qué compraste en el mercado?"
+    },
+    {
+      "group": "llm",
+      "name": "reply_thinking_off",
+      "ok": true,
+      "ms": 1937,
+      "total_ms": 4034,
+      "reply": "¡Qué bien! ¿Qué compraron en el mercado?"
+    },
+    {
+      "group": "chat",
+      "name": "es_A2_greeting",
+      "ok": true,
+      "ms": 2632,
+      "first_token_ms": 2204,
+      "total_ms": 4283,
+      "failed": [],
+      "reply": "¡Hola! ¿Te gustaría ir al cine esta noche?"
+    },
+    {
+      "group": "chat",
+      "name": "es_A2_turn",
+      "ok": false,
+      "ms": 3013,
+      "first_token_ms": 1806,
+      "total_ms": 6231,
+      "failed": [
+        "ends_with_question"
+      ],
+      "reply": "¡Qué bien suena! ¿Qué hicieron allí? (¿Qué actividades tuvieron en la playa?)"
+    },
+    {
+      "group": "chat",
+      "name": "es_B1_turn",
+      "ok": true,
+      "ms": 5104,
+      "first_token_ms": 3711,
+      "total_ms": 7208,
+      "failed": [],
+      "reply": "Eso es muy común al principio. ¿Qué haces cuando el arroz se quema?"
+    },
+    {
+      "group": "chat",
+      "name": "es_A1_turn",
+      "ok": true,
+      "ms": 4255,
+      "first_token_ms": 3465,
+      "total_ms": 5473,
+      "failed": [],
+      "reply": "Hola, Ana. ¿De qué escuela eres?"
+    },
+    {
+      "group": "chat",
+      "name": "ja_A1_greeting",
+      "ok": true,
+      "ms": 4773,
+      "first_token_ms": 4391,
+      "total_ms": 5621,
+      "failed": [],
+      "reply": "こんにちは！今日は何してたの？"
+    },
+    {
+      "group": "chat",
+      "name": "ja_A1_turn",
+      "ok": true,
+      "ms": 2721,
+      "first_token_ms": 2104,
+      "total_ms": 3138,
+      "failed": [],
+      "reply": "いいですね！映画面白かった？"
+    },
+    {
+      "group": "chat",
+      "name": "ja_A2_turn",
+      "ok": true,
+      "ms": 6786,
+      "first_token_ms": 4986,
+      "total_ms": 9032,
+      "failed": [],
+      "reply": "週末京都に行きたいですね！お寺が好きというのは素敵です。どこのお寺が好きですか？"
+    },
+    {
+      "group": "analysis",
+      "name": "es_Yo sabo que la pro",
+      "ok": true,
+      "ms": 34846,
+      "expect": {
+        "min": 2
+      },
+      "corrections": [
+        "Yo sabo que la problema es muy difícil -> Yo sé que el problema es muy difícil (conjugation)",
+        "la problema -> el problema (gender)"
+      ],
+      "vocab": [
+        "problema"
+      ],
+      "level": "A2"
+    },
+    {
+      "group": "analysis",
+      "name": "es_Ayer fui al cine c",
+      "ok": true,
+      "ms": 5650,
+      "expect": {
+        "max": 0
+      },
+      "corrections": [],
+      "vocab": [],
+      "level": "A2"
+    },
+    {
+      "group": "analysis",
+      "name": "es_Mi casa es muy gra",
+      "ok": true,
+      "ms": 5712,
+      "expect": {
+        "max": 0
+      },
+      "corrections": [],
+      "vocab": [],
+      "level": "A1"
+    },
+    {
+      "group": "analysis",
+      "name": "es_Si tendría más din",
+      "ok": true,
+      "ms": 29536,
+      "expect": {
+        "min": 1
+      },
+      "corrections": [
+        "Si tendría más dinero, viajaría a Japón -> Si tuviera más dinero, viajaría a Japón (conjugation)"
+      ],
+      "vocab": [
+        "viajaría"
+      ],
+      "level": "B1"
+    },
+    {
+      "group": "analysis",
+      "name": "ja_わたしは がっこうを いきます。",
+      "ok": true,
+      "ms": 28314,
+      "expect": {
+        "min": 1
+      },
+      "corrections": [
+        "がっこうを いきます -> がっこうへ いきます (particle)"
+      ],
+      "vocab": [
+        "いきます"
+      ],
+      "level": "A1"
+    },
+    {
+      "group": "analysis",
+      "name": "ja_きのう、ともだちと えいがを みまし",
+      "ok": true,
+      "ms": 36446,
+      "expect": {
+        "max": 0
+      },
+      "corrections": [],
+      "vocab": [],
+      "level": "A1"
+    },
+    {
+      "group": "roleplay",
+      "name": "cafe_Hola, quiero un café",
+      "ok": true,
+      "ms": 17458,
+      "expected": [
+        0
+      ],
+      "got": [
+        0
+      ]
+    },
+    {
+      "group": "roleplay",
+      "name": "cafe_¿Cuánto cuesta todo?",
+      "ok": true,
+      "ms": 29056,
+      "expected": [
+        2
+      ],
+      "got": [
+        2
+      ]
+    },
+    {
+      "group": "roleplay",
+      "name": "cafe_Hola, buenos días.",
+      "ok": true,
+      "ms": 16525,
+      "expected": [],
+      "got": []
+    },
+    {
+      "group": "placement",
+      "name": "beginner",
+      "ok": true,
+      "ms": 5740,
+      "level": "A1"
+    },
+    {
+      "group": "placement",
+      "name": "advanced",
+      "ok": true,
+      "ms": 6195,
+      "level": "B1"
+    },
+    {
+      "group": "reading",
+      "name": "story_es_A2",
+      "ok": true,
+      "ms": 95467,
+      "title": "El Perro Perdido",
+      "paragraphs": 3,
+      "chars": 335,
+      "glossary": 6,
+      "questions": 3,
+      "first": "María fue al parque con su hermana. En el parque, vieron a un perro perdido. El perro estaba triste y lloraba."
+    },
+    {
+      "group": "reading",
+      "name": "story_ja_A1",
+      "ok": true,
+      "ms": 80700,
+      "title": "浜のひび",
+      "paragraphs": 3,
+      "chars": 166,
+      "glossary": 3,
+      "questions": 3,
+      "first": "きのうは、ともだちとうみにいきました。すなはまがきれいでした。たいようがまぶしくて、まぶたがつぶれました。"
+    },
+    {
+      "group": "reading",
+      "name": "adapt_en_to_es_A2",
+      "ok": true,
+      "ms": 130663,
+      "title": "Calle sin coches",
+      "first": "El consejo de la ciudad aprobó un plan el martes. El plan dice que tres calles del centro de la ciudad serán solo para caminar. Esto pasará el verano próximo."
+    },
+    {
+      "group": "reading",
+      "name": "gloss_es_vendedor",
+      "ok": true,
+      "ms": 10872,
+      "gloss": {
+        "term": "el vendedor",
+        "reading": null,
+        "meaning_en": "the seller",
+        "note": "masculine noun; used with 'el'"
+      }
+    },
+    {
+      "group": "reading",
+      "name": "gloss_ja_市場",
+      "ok": true,
+      "ms": 11450,
+      "gloss": {
+        "term": "市場",
+        "reading": "いちば",
+        "meaning_en": "market",
+        "note": "Place where goods are sold; often used in daily contexts."
+      }
+    },
+    {
+      "group": "memory",
+      "name": "profile_summary",
+      "ok": true,
+      "ms": 14431,
+      "failed": [],
+      "summary": "Marta, Spanish learner, works as a nurse in Sevilla. Likes tennis, plays on weekends. Shared personal fact: her name and job. Struggles: said \"yo jugo\" for \"yo juego\"."
+    },
+    {
+      "group": "speech",
+      "name": "kokoro_load",
+      "ok": true,
+      "ms": 952
+    },
+    {
+      "group": "speech",
+      "name": "whisper_load",
+      "ok": true,
+      "ms": 1392,
+      "model": "small"
+    },
+    {
+      "group": "speech",
+      "name": "roundtrip_es_0",
+      "ok": true,
+      "ms": 897,
+      "audio_s": 3.37,
+      "rtf": 0.27,
+      "stt_ms": 1668,
+      "similarity": 1.0,
+      "said": "Hola, ¿qué tal tu día? Yo fui al mercado esta mañana.",
+      "heard": "Hola, ¿qué tal tu día? Yo fui al mercado esta mañana."
+    },
+    {
+      "group": "speech",
+      "name": "roundtrip_es_1",
+      "ok": true,
+      "ms": 825,
+      "audio_s": 3.29,
+      "rtf": 0.25,
+      "stt_ms": 1660,
+      "similarity": 1.0,
+      "said": "El vendedor me dio una manzana gratis, ¡qué amable!",
+      "heard": "El vendedor me dio una manzana gratis que amable."
+    },
+    {
+      "group": "speech",
+      "name": "roundtrip_ja_0",
+      "ok": true,
+      "ms": 771,
+      "audio_s": 2.6,
+      "rtf": 0.3,
+      "stt_ms": 1279,
+      "similarity": 1.0,
+      "said": "こんにちは。今日は何をしましたか。",
+      "heard": "こんにちは、今日は何をしましたか"
+    },
+    {
+      "group": "speech",
+      "name": "roundtrip_ja_1",
+      "ok": true,
+      "ms": 719,
+      "audio_s": 2.47,
+      "rtf": 0.29,
+      "stt_ms": 1410,
+      "similarity": 0.83,
+      "said": "毎週土曜日に市場へ行きます。",
+      "heard": "毎週土曜日に1倍へ行きます"
+    },
+    {
+      "group": "speech",
+      "name": "roundtrip_ja_2",
+      "ok": true,
+      "ms": 828,
+      "audio_s": 2.9,
+      "rtf": 0.29,
+      "stt_ms": 1401,
+      "similarity": 1.0,
+      "said": "私はお母さんと日本へ行きました。",
+      "heard": "私はお母さんと日本へ行きました"
+    },
+    {
+      "group": "speech",
+      "name": "ja_espeak_baseline",
+      "ok": true,
+      "ms": null,
+      "similarity": 0.5,
+      "heard": "こんにちは、エンチャイニーズやレト、エンチャイニーズやレトフ、エンチャイニーズやレトをしましたか。",
+      "note": "Kokoro's default phonemizer, for comparison only"
+    }
+  ]
+}

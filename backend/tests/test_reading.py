@@ -68,7 +68,7 @@ def test_generate_and_gloss_with_mock():
 
 def test_gloss_failure_returns_none():
     class BrokenLLM(MockLLM):
-        async def complete(self, messages, json_mode=False):
+        async def complete(self, messages, json_mode=False, temperature=None):
             return "no json here"
 
     assert asyncio.run(reading.gloss(BrokenLLM(), LANGUAGES["es"], "A2", "x", "y")) is None

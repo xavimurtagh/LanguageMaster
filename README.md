@@ -52,7 +52,7 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/uvicorn app.main:app --reload      # http://localhost:8000
-.venv/bin/pytest                             # 275-test suite
+.venv/bin/pytest                             # 308-test suite
 
 # Frontend (terminal 2)
 cd frontend
@@ -65,21 +65,34 @@ served by the backend itself at `http://localhost:8000`.)
 
 **Real models, fully local & free (Spanish + Japanese):**
 
-```bash
-# 1. LLM: install Ollama (https://ollama.com) and pull the brain
-ollama pull qwen3:8b
+Tested end to end on a 4-core CPU with no GPU (Qwen3-8B Q4_K_M, Whisper small,
+Kokoro): Kai's first spoken word arrives **5–8 s** after you stop talking. A GPU
+brings that to about 1–2 s. Measurements and what we learned are in
+**[`docs/REAL_MODELS.md`](docs/REAL_MODELS.md)**.
 
-# 2. STT + TTS: install the local extra
+```bash
+# 1. LLM server with TWO slots: one for the conversation, one for background
+#    grammar analysis (see docs/REAL_MODELS.md for why this matters).
+#    Either llama.cpp (tested):
+llama-server -hf Qwen/Qwen3-8B-GGUF:Q4_K_M --alias qwen3:8b -np 2 -c 12288 --port 8080
+export LM_LLM_BASE_URL=http://localhost:8080/v1
+#    ...or Ollama:
+#    OLLAMA_NUM_PARALLEL=2 OLLAMA_CONTEXT_LENGTH=8192 ollama serve & ollama pull qwen3:8b
+
+# 2. STT + TTS (+ Japanese phonemizer): install the local extra
 cd backend && .venv/bin/pip install -e ".[local]"
 
-# 3. Kokoro TTS assets (one-time, ~350 MB) into backend/models/
+# 3. Kokoro TTS assets (one-time, ~340 MB) into backend/models/
 mkdir -p models
 curl -L -o models/kokoro-v1.0.onnx  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 curl -L -o models/voices-v1.0.bin   https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 
-# 4. Run with real providers
+# 4. Check the stack (speech round-trip, tutor quality, latency) - then run it
+.venv/bin/python scripts/check_local_models.py --only speech,llm
 LM_PROVIDERS=local .venv/bin/uvicorn app.main:app
 ```
+
+Qwen3's slow "thinking" phase is switched off automatically (`LM_LLM_THINKING`).
 
 **No GPU / weak machine?** Point the LLM at any OpenAI-compatible free tier and
 keep STT/TTS local (Whisper `small` + Kokoro run fine on CPU):

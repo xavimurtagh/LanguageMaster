@@ -172,11 +172,28 @@ class MockLLM:
     def _lang(messages: list[Message]) -> str:
         return "ja" if _is_japanese(messages) else "es"
 
+    @staticmethod
+    def _is_opening(messages: list[Message]) -> bool:
+        # Opening instructions are parenthesized stage directions to Kai.
+        if not messages or messages[-1]["role"] != "user":
+            return False
+        return messages[-1]["content"].startswith("(")
+
     async def stream_chat(self, messages: list[Message]) -> AsyncIterator[str]:
-        for chunk in self.REPLY_CHUNKS[self._lang(messages)]:
+        lang = self._lang(messages)
+        if self._is_opening(messages):
+            # Mid-sentence split exercises the sentence chunker on the greeting too.
+            greeting = self.GREETINGS[lang]
+            cut = len(greeting) // 2
+            for chunk in (greeting[:cut], greeting[cut:]):
+                yield chunk
+            return
+        for chunk in self.REPLY_CHUNKS[lang]:
             yield chunk
 
-    async def complete(self, messages: list[Message], json_mode: bool = False) -> str:
+    async def complete(
+        self, messages: list[Message], json_mode: bool = False, temperature: float | None = None
+    ) -> str:
         if json_mode:
             system = messages[0]["content"] if messages else ""
             if "placement examiner" in system:

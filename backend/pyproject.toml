@@ -24,7 +24,11 @@ dev = ["pytest>=8"]
 # Real local models. Not needed for mock mode or tests.
 local = [
     "faster-whisper>=1.0",
-    "kokoro-onnx>=0.4",
+    "kokoro-onnx>=0.6",
+    # Japanese TTS: Kokoro's espeak phonemizer can't read Japanese; see
+    # app/providers/ja_phonemes.py. pyopenjtalk fetches its dictionary on first use.
+    "misaki[ja]>=0.9.4",
+    "pyopenjtalk>=0.4",
 ]
 
 [tool.setuptools.packages.find]

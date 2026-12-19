@@ -53,7 +53,7 @@ def test_estimate_from_samples_uses_llm_and_skips_empty():
 
 def test_estimate_tolerates_prose_wrapped_json():
     class ChattyLLM(MockLLM):
-        async def complete(self, messages, json_mode=False):
+        async def complete(self, messages, json_mode=False, temperature=None):
             return 'Sure: {"level_estimate": "A2"} hope it helps'
 
     level = asyncio.run(

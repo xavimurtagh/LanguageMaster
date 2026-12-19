@@ -1,0 +1,98 @@
+{
+  "model": "qwen3:8b",
+  "stt": "small",
+  "results": [
+    {
+      "group": "ws",
+      "name": "es_greeting",
+      "ok": true,
+      "ms": 8553,
+      "first_text_ms": 7472,
+      "reply": "¡Hola! ¿Te gustaría ir al cine este fin de semana?"
+    },
+    {
+      "group": "ws",
+      "name": "es_turn1_voice",
+      "ok": true,
+      "ms": 4788,
+      "first_text_ms": 3350,
+      "analyses_pending_at_send": 0,
+      "heard": "Hola, ayer fui al mercado con mi hermana.",
+      "reply": "¡Qué bien! ¿Qué compraron en el mercado?"
+    },
+    {
+      "group": "ws",
+      "name": "es_turn2",
+      "ok": true,
+      "ms": 9498,
+      "first_text_ms": 7555,
+      "analyses_pending_at_send": 1,
+      "heard": null,
+      "reply": "¡Genial! ¿Qué frutas compraron?"
+    },
+    {
+      "group": "ws",
+      "name": "es_turn3",
+      "ok": true,
+      "ms": 12694,
+      "first_text_ms": 9885,
+      "analyses_pending_at_send": 2,
+      "heard": null,
+      "reply": "Sí, a veces cocino. ¿Qué tipo de comida te gusta preparar?"
+    },
+    {
+      "group": "ws",
+      "name": "es_all_analyses_arrived",
+      "ok": true,
+      "ms": null,
+      "count": 3,
+      "extra_wait_s": 9.4
+    },
+    {
+      "group": "ws",
+      "name": "ja_greeting",
+      "ok": true,
+      "ms": 11351,
+      "first_text_ms": 9550,
+      "reply": "こんにちは！今日は何してましたか？"
+    },
+    {
+      "group": "ws",
+      "name": "ja_turn1_voice",
+      "ok": true,
+      "ms": 7920,
+      "first_text_ms": 6458,
+      "analyses_pending_at_send": 0,
+      "heard": "昨日友達と映画を見ました",
+      "reply": "いいね！映画は何でしたか？"
+    },
+    {
+      "group": "ws",
+      "name": "ja_turn2",
+      "ok": true,
+      "ms": 10087,
+      "first_text_ms": 7255,
+      "analyses_pending_at_send": 1,
+      "heard": null,
+      "reply": "アクション映画ですか！どんなアクションがありましたか？"
+    },
+    {
+      "group": "ws",
+      "name": "ja_turn3",
+      "ok": true,
+      "ms": 9105,
+      "first_text_ms": 4321,
+      "analyses_pending_at_send": 2,
+      "heard": null,
+      "reply": "週末によく映画を見ますか？どこで見ますか？"
+    },
+    {
+      "group": "ws",
+      "name": "ja_all_analyses_arrived",
+      "ok": true,
+      "ms": null,
+      "count": 3,
+      "extra_wait_s": 112.4
+    }
+  ]
+}

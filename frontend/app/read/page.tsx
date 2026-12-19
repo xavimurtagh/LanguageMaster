@@ -43,6 +43,7 @@ export default function ReadPage() {
   const [library, setLibrary] = useState<ReadingSummary[]>([]);
   const [text, setText] = useState<ReadingText | null>(null);
   const [busy, setBusy] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [showFurigana, setShowFurigana] = useState(true);
   const [gloss, setGloss] = useState<OpenGloss | null>(null);
@@ -90,6 +91,16 @@ export default function ReadPage() {
     if (id) openText(Number(id));
     return () => audioRef.current?.clear();
   }, [loadLibrary, openText]);
+
+  // A graded text takes seconds on a GPU but a minute or two on a CPU-only
+  // home server; show progress so a long wait doesn't look like a hang.
+  useEffect(() => {
+    if (!busy) return;
+    setElapsed(0);
+    const started = Date.now();
+    const timer = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [busy]);
 
   async function create() {
     setBusy(true);
@@ -246,8 +257,18 @@ export default function ReadPage() {
               </>
             )}
             <button className="primary wide" disabled={busy} onClick={create}>
-              {busy ? "Kai is writing…" : mode === "story" ? "Write my story" : "Adapt it"}
+              {busy
+                ? `Kai is writing… ${elapsed}s`
+                : mode === "story"
+                  ? "Write my story"
+                  : "Adapt it"}
             </button>
+            {busy && elapsed >= 10 && (
+              <p className="muted" role="status">
+                Writing a whole graded text takes a while — up to a couple of minutes if
+                Kai runs on a computer without a graphics card.
+              </p>
+            )}
             {error && <p className="error-text">{error}</p>}
           </div>
 
