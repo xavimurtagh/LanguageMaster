@@ -1,0 +1,6 @@
+# Automatic HTTPS (Let's Encrypt) for $LM_DOMAIN; with "localhost", a local CA.
+# Caddy doesn't log requests unless asked to - keep it that way (privacy page).
+{$LM_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8000
+}

@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app import main as main_module
 from app.main import app
+from tests.conftest import uid
 
 
 @pytest.fixture
@@ -12,6 +13,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main_module.settings, "providers", "mock")
     monkeypatch.setattr(main_module.settings, "db_path", str(tmp_path / "ws.db"))
     with TestClient(app) as c:
+        c.get("/api/auth/me")  # a browser's first visit: starts a guest session
         yield c
 
 
@@ -45,7 +47,7 @@ def test_health_reports_mock_mode(client):
 
 
 def test_text_turn_full_flow(client):
-    with client.websocket_connect("/ws?lang=es&level=A2&user=t1") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A2") as ws:
         opening = read_until(ws, "ready")
         assert opening["greeting"]["text"].startswith("¡Hola!")
         assert len(opening["audio"]) >= 2  # greeting spoken sentence-by-sentence
@@ -62,17 +64,17 @@ def test_text_turn_full_flow(client):
         assert seen["analysis"]["cards_added"] == ["saber"]
         assert seen["analysis"]["suggested_level"] is None  # not enough samples yet
 
-    due = client.get("/api/review/due?user=t1&lang=es").json()["cards"]
+    due = client.get("/api/review/due?lang=es").json()["cards"]
     assert [c["term"] for c in due] == ["saber"]
     graded = client.post(
         "/api/review/grade", json={"card_id": due[0]["id"], "rating": 3}
     ).json()
     assert graded["ok"]
-    assert client.get("/api/review/due?user=t1&lang=es").json()["cards"] == []
+    assert client.get("/api/review/due?lang=es").json()["cards"] == []
 
 
 def test_audio_turn_and_japanese_ruby(client):
-    with client.websocket_connect("/ws?lang=ja&level=A1&user=t2") as ws:
+    with client.websocket_connect("/ws?lang=ja&level=A1") as ws:
         opening = read_until(ws, "ready")
         assert any(seg["t"] == "元気" for seg in opening["greeting"]["ruby"])
 
@@ -87,22 +89,22 @@ def test_audio_turn_and_japanese_ruby(client):
 
 
 def test_disconnect_updates_profile_summary_and_level_flow(client):
-    with client.websocket_connect("/ws?lang=es&level=A2&user=t3") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A2") as ws:
         read_until(ws, "ready")
         ws.send_text(json.dumps({"type": "user_text", "text": "hola"}))
         read_until(ws, "analysis")
-    profile = client.get("/api/profile?user=t3&lang=es").json()
+    profile = client.get("/api/profile?lang=es").json()
     assert profile["summary"] == "Practices daily; interested in travel; struggles with irregular verbs."
 
     ok = client.post(
-        "/api/profile/level", json={"user": "t3", "lang": "es", "level": "B1"}
+        "/api/profile/level", json={"lang": "es", "level": "B1"}
     ).json()
     assert ok["ok"]
-    assert client.get("/api/profile?user=t3&lang=es").json()["level"] == "B1"
+    assert client.get("/api/profile?lang=es").json()["level"] == "B1"
 
 
 def test_level_suggestion_appears_after_enough_estimates(client):
-    with client.websocket_connect("/ws?lang=ja&level=B1&user=t4") as ws:
+    with client.websocket_connect("/ws?lang=ja&level=B1") as ws:
         read_until(ws, "ready")
         last = None
         for _ in range(5):  # mock ja analysis always estimates A1
@@ -112,15 +114,15 @@ def test_level_suggestion_appears_after_enough_estimates(client):
 
 
 def test_no_summary_written_for_turnless_session(client):
-    with client.websocket_connect("/ws?lang=es&level=A2&user=t5") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A2") as ws:
         read_until(ws, "ready")
-    assert client.get("/api/profile?user=t5&lang=es").json()["summary"] is None
+    assert client.get("/api/profile?lang=es").json()["summary"] is None
 
 
 def test_onboarding_flow_sets_level_summary_and_flag(client):
     info = client.get("/api/onboarding?lang=ja").json()
     assert len(info["prompts"]) == 3 and "travel" in info["goals"]
-    assert client.get("/api/profile?user=o1&lang=ja").json()["onboarded"] is False
+    assert client.get("/api/profile?lang=ja").json()["onboarded"] is False
 
     can_do = [i["id"] for i in info["can_do"] if i["level"] in ("A1", "A2")]
     result = client.post(
@@ -142,7 +144,7 @@ def test_onboarding_flow_sets_level_summary_and_flag(client):
         "sample_level": "B1",
         "summary": "Main goal: enjoy shows, music, games, or books. Interests: anime, cooking.",
     }
-    profile = client.get("/api/profile?user=o1&lang=ja").json()
+    profile = client.get("/api/profile?lang=ja").json()
     assert profile["onboarded"] is True and profile["level"] == "A2"
     assert "anime" in profile["summary"]
 
@@ -161,7 +163,7 @@ def test_scenarios_endpoint_localizes_setting(client):
 
 
 def test_scenario_session_tracks_mission_and_stays_out_of_memory(client):
-    with client.websocket_connect("/ws?lang=es&level=A1&user=s1&scenario=cafe") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A1&scenario=cafe") as ws:
         read_until(ws, "ready")
         ws.send_text(json.dumps({"type": "user_text", "text": "un café, por favor"}))
         read_until(ws, "analysis")
@@ -173,21 +175,22 @@ def test_scenario_session_tracks_mission_and_stays_out_of_memory(client):
             "complete": False,
         }
     # Roleplay must not rewrite the learner profile...
-    assert client.get("/api/profile?user=s1&lang=es").json()["summary"] is None
+    assert client.get("/api/profile?lang=es").json()["summary"] is None
     # ...but vocab learned in a scene still lands in the review deck.
-    assert client.get("/api/review/due?user=s1&lang=es").json()["cards"]
+    assert client.get("/api/review/due?lang=es").json()["cards"]
 
 
 def test_free_chat_history_excludes_roleplay_turns(client):
     from app.main import app as the_app
 
-    with client.websocket_connect("/ws?lang=es&level=A1&user=s2&scenario=hotel") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A1&scenario=hotel") as ws:
         read_until(ws, "ready")
         ws.send_text(json.dumps({"type": "user_text", "text": "tengo una reserva"}))
         read_until(ws, "scenario_progress")
     store = the_app.state.store
-    assert store.recent_turns("s2", "es", free_chat_only=True) == []
-    assert len(store.recent_turns("s2", "es")) == 1
+    me = uid(client)
+    assert store.recent_turns(me, "es", free_chat_only=True) == []
+    assert len(store.recent_turns(me, "es")) == 1
 
 
 def test_rejects_unknown_scenario(client):

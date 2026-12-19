@@ -1,17 +1,19 @@
 import asyncio
 import json
 import uuid
-from typing import Literal
 from contextlib import asynccontextmanager
+from typing import Annotated, Literal
+from urllib.parse import urlparse
 from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi import Depends, FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from app import auth
+from app.auth import current_user, fair_use
 from app.config import settings
 from app.languages import LANGUAGES, LEVELS, tts_speed
 from app.models import GradeIn, OnboardingIn
@@ -29,7 +31,8 @@ from app.tutor.session import SessionContext, run_turn, send_greeting
 
 MAX_AUDIO_BYTES = 10 * 1024 * 1024
 
-STATIC_DIR = Path(__file__).parent / "static"
+# The signed-in learner, from the session cookie (see app/auth.py).
+User = Annotated[str, Depends(current_user)]
 
 
 @asynccontextmanager
@@ -38,30 +41,50 @@ async def _lifespan(app: FastAPI):
     app.state.providers = get_providers(settings)
     app.state.phonemes = get_phoneme_recognizer(settings)
     app.state.analysis_gate = asyncio.Semaphore(max(1, settings.analysis_concurrency))
+    if settings.auth_mode == "accounts":
+        app.state.store.purge_stale_guests(settings.guest_retention_days)
     yield
 
 
 app = FastAPI(title="LanguageMaster", lifespan=_lifespan)
 
-# The Next.js dev server runs on :3000 and talks to this backend directly.
+
+def origin_allowed(origin: str | None, host: str | None) -> bool:
+    """Same origin as this server, or an explicitly allowed one (the Next.js dev
+    server). Requests without an Origin header (curl, server-to-server) pass;
+    browsers always send one on cross-site requests."""
+    if not origin:
+        return True
+    return origin in settings.allowed_origins or urlparse(origin).netloc == host
+
+
+@app.middleware("http")
+async def guard(request: Request, call_next):
+    # Cookie sessions + SameSite=Lax already keep other sites' forms out; this
+    # also refuses state-changing requests from pages on other origins.
+    if request.method not in ("GET", "HEAD", "OPTIONS") and not origin_allowed(
+        request.headers.get("origin"), request.headers.get("host")
+    ):
+        return JSONResponse({"detail": "Cross-site request refused."}, status_code=403)
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Permissions-Policy", "microphone=(self), camera=(), geolocation=()")
+    if settings.cookie_secure:
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+    return response
+
+
+# The Next.js dev server (:3000) talks to this backend directly, with cookies.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=settings.allowed_origins,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-
-
-@app.get("/")
-def index() -> FileResponse:
-    return FileResponse(STATIC_DIR / "index.html")
-
-
-@app.get("/review")
-def review_page() -> FileResponse:
-    return FileResponse(STATIC_DIR / "review.html")
+app.include_router(auth.router)
 
 
 @app.get("/api/health")
@@ -75,14 +98,13 @@ def health() -> dict:
 
 
 class LevelIn(BaseModel):
-    user: str = "default"
     lang: str
     level: str
     source: Literal["manual", "suggestion"] = "manual"
 
 
 @app.get("/api/profile")
-def profile(user: str = "default", lang: str = "es") -> dict:
+def profile(user: User, lang: str = "es") -> dict:
     store: Store = app.state.store
     row = store.get_profile(user, lang)
     level = row["level"] if row else "A1"
@@ -106,9 +128,10 @@ def onboarding_info(lang: str = "es") -> dict:
 
 
 @app.post("/api/onboarding")
-async def onboarding_submit(body: OnboardingIn) -> dict:
+async def onboarding_submit(body: OnboardingIn, user: User) -> dict:
     if body.lang not in LANGUAGES:
         return {"ok": False, "error": "unknown language"}
+    fair_use("onboarding", user)
     lang_cfg = LANGUAGES[body.lang]
     _stt, llm, _tts = app.state.providers
     can_do_level = onboarding.level_from_can_do(body.can_do)
@@ -118,7 +141,7 @@ async def onboarding_submit(body: OnboardingIn) -> dict:
     )
     level = onboarding.combine_levels(can_do_level, sample_level)
     summary = onboarding.seed_summary(body.goal, body.interests)
-    app.state.store.complete_onboarding(body.user, body.lang, level, summary)
+    app.state.store.complete_onboarding(user, body.lang, level, summary)
     return {
         "ok": True,
         "level": level,
@@ -129,9 +152,10 @@ async def onboarding_submit(body: OnboardingIn) -> dict:
 
 
 @app.post("/api/transcribe")
-async def transcribe(request: Request, lang: str = "es") -> dict:
+async def transcribe(request: Request, user: User, lang: str = "es") -> dict:
     if lang not in LANGUAGES:
         return {"ok": False, "error": "unknown language"}
+    fair_use("transcribe", user)
     audio = await request.body()
     if not audio or len(audio) > MAX_AUDIO_BYTES:
         return {"ok": False, "error": "empty or oversized audio"}
@@ -151,7 +175,7 @@ def _pron_method(lang: str) -> str:
 
 @app.post("/api/pronunciation/assess")
 async def pronunciation_assess(
-    request: Request, text: str, user: str = "default", lang: str = "es"
+    request: Request, text: str, user: User, lang: str = "es"
 ) -> dict:
     if lang not in LANGUAGES:
         raise HTTPException(400, "Unknown language.")
@@ -161,6 +185,7 @@ async def pronunciation_assess(
     audio = await request.body()
     if not audio or len(audio) > MAX_AUDIO_BYTES:
         raise HTTPException(400, "Empty or oversized recording.")
+    fair_use("assess", user)
     stt, _llm, _tts = app.state.providers
     result = await pronunciation.assess(audio, text, LANGUAGES[lang], stt, app.state.phonemes)
     if result.total:
@@ -171,7 +196,7 @@ async def pronunciation_assess(
 
 
 @app.get("/api/pronunciation/practice")
-def pronunciation_practice(user: str = "default", lang: str = "es") -> dict:
+def pronunciation_practice(user: User, lang: str = "es") -> dict:
     if lang not in LANGUAGES:
         raise HTTPException(400, "Unknown language.")
     return pronunciation.practice(app.state.store, user, LANGUAGES[lang], _pron_method(lang))
@@ -191,9 +216,10 @@ class SpeakIn(BaseModel):
 
 
 @app.post("/api/speak")
-async def speak(body: SpeakIn) -> Response:
+async def speak(body: SpeakIn, user: User) -> Response:
     """Kai says any short sentence: the model to copy when practising."""
     _require(body.lang, body.level)
+    fair_use("speak", user)
     text = body.text.strip()
     if not text or len(text) > pronunciation.MAX_TEXT_CHARS:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
@@ -209,40 +235,38 @@ def scenarios(lang: str = "es") -> dict:
 
 
 @app.post("/api/profile/level")
-def set_level(body: LevelIn) -> dict:
+def set_level(body: LevelIn, user: User) -> dict:
     if body.lang not in LANGUAGES or body.level not in LEVELS:
         return {"ok": False, "error": "unknown language or level"}
-    app.state.store.upsert_profile(body.user, body.lang, body.level, source=body.source)
+    app.state.store.upsert_profile(user, body.lang, body.level, source=body.source)
     return {"ok": True, "level": body.level}
 
 
 @app.get("/api/review/due")
-def review_due(user: str = "default", lang: str = "es", limit: int = 20) -> dict:
+def review_due(user: User, lang: str = "es", limit: int = 20) -> dict:
     return {"cards": app.state.store.due_cards(user, lang, limit=limit)}
 
 
 @app.post("/api/review/grade")
-def review_grade(grade: GradeIn) -> dict:
-    due = app.state.store.grade_card(grade.card_id, grade.rating)
+def review_grade(grade: GradeIn, user: User) -> dict:
+    due = app.state.store.grade_card(grade.card_id, grade.rating, user)
     if due is None:
         return {"ok": False, "error": "unknown card"}
     return {"ok": True, "due": due}
 
 
 @app.get("/api/cards/recent")
-def cards_recent(user: str = "default", lang: str = "es") -> dict:
+def cards_recent(user: User, lang: str = "es") -> dict:
     return {"cards": app.state.store.recent_cards(user, lang)}
 
 
 class StoryIn(BaseModel):
-    user: str = "default"
     lang: str
     level: str
     topic: str = ""
 
 
 class AdaptIn(BaseModel):
-    user: str = "default"
     lang: str
     level: str
     text: str
@@ -256,7 +280,6 @@ class GlossIn(BaseModel):
 
 
 class CardIn(BaseModel):
-    user: str = "default"
     lang: str
     term: str
     reading: str | None = None
@@ -289,6 +312,7 @@ def _text_payload(text: dict) -> dict:
 
 
 async def _create_text(user: str, lang: str, level: str, kind: str, topic, messages) -> dict:
+    fair_use("text", user)
     _stt, llm, _tts = app.state.providers
     result = await reading.generate(llm, messages, LANGUAGES[lang])
     if result is None:
@@ -320,41 +344,41 @@ async def _create_text(user: str, lang: str, level: str, kind: str, topic, messa
 
 
 @app.post("/api/reading/story")
-async def reading_story(body: StoryIn) -> dict:
+async def reading_story(body: StoryIn, user: User) -> dict:
     _require(body.lang, body.level)
     store: Store = app.state.store
     topic = body.topic.strip()[: reading.MAX_TOPIC_CHARS] or topics.daily_topic(
-        body.user, datetime.now(timezone.utc).date()
+        user, datetime.now(timezone.utc).date()
     )
-    profile = store.get_profile(body.user, body.lang)
+    profile = store.get_profile(user, body.lang)
     messages = reading.build_story_messages(
         LANGUAGES[body.lang],
         body.level,
         topic,
-        store.practice_terms(body.user, body.lang),
+        store.practice_terms(user, body.lang),
         profile["summary"] if profile else None,
     )
-    return await _create_text(body.user, body.lang, body.level, "story", topic, messages)
+    return await _create_text(user, body.lang, body.level, "story", topic, messages)
 
 
 @app.post("/api/reading/adapt")
-async def reading_adapt(body: AdaptIn) -> dict:
+async def reading_adapt(body: AdaptIn, user: User) -> dict:
     _require(body.lang, body.level)
     source = body.text.strip()
     if len(source) < 20:
         raise HTTPException(400, "Paste a little more text (at least a sentence or two).")
     messages = reading.build_adapt_messages(LANGUAGES[body.lang], body.level, source)
-    return await _create_text(body.user, body.lang, body.level, "adapted", None, messages)
+    return await _create_text(user, body.lang, body.level, "adapted", None, messages)
 
 
 @app.get("/api/reading")
-def reading_list(user: str = "default", lang: str = "es") -> dict:
+def reading_list(user: User, lang: str = "es") -> dict:
     _require(lang)
     return {"texts": app.state.store.list_texts(user, lang)}
 
 
 @app.get("/api/reading/{text_id}")
-def reading_get(text_id: int, user: str = "default") -> dict:
+def reading_get(text_id: int, user: User) -> dict:
     text = app.state.store.get_text(text_id, user)
     if text is None:
         raise HTTPException(404, "text not found")
@@ -362,7 +386,7 @@ def reading_get(text_id: int, user: str = "default") -> dict:
 
 
 @app.get("/api/reading/{text_id}/audio")
-async def reading_audio(text_id: int, p: int = 0, user: str = "default") -> Response:
+async def reading_audio(text_id: int, user: User, p: int = 0) -> Response:
     text = app.state.store.get_text(text_id, user)
     if text is None:
         raise HTTPException(404, "text not found")
@@ -377,8 +401,9 @@ async def reading_audio(text_id: int, p: int = 0, user: str = "default") -> Resp
 
 
 @app.post("/api/gloss")
-async def gloss_word(body: GlossIn) -> dict:
+async def gloss_word(body: GlossIn, user: User) -> dict:
     _require(body.lang, body.level)
+    fair_use("gloss", user)
     word = body.word.strip()
     if not word or len(word) > 60:
         raise HTTPException(400, "pick a single word or short phrase")
@@ -390,13 +415,13 @@ async def gloss_word(body: GlossIn) -> dict:
 
 
 @app.post("/api/cards")
-def add_card(body: CardIn) -> dict:
+def add_card(body: CardIn, user: User) -> dict:
     _require(body.lang)
     term = body.term.strip()
     if not term:
         raise HTTPException(400, "term is required")
     added = app.state.store.add_card(
-        body.user, body.lang, term, body.reading, body.meaning_en, body.example
+        user, body.lang, term, body.reading, body.meaning_en, body.example
     )
     return {"ok": True, "added": added}
 
@@ -406,7 +431,7 @@ def _local_today(tz: int) -> date:
 
 
 @app.get("/api/topics")
-def daily_topics(user: str = "default", tz: int = 0) -> dict:
+def daily_topics(user: User, tz: int = 0) -> dict:
     today = _local_today(tz)
     return {
         "daily": topics.daily_topic(user, today),
@@ -415,7 +440,7 @@ def daily_topics(user: str = "default", tz: int = 0) -> dict:
 
 
 @app.get("/api/progress")
-def progress(user: str = "default", lang: str = "es", tz: int = 0) -> dict:
+def progress(user: User, lang: str = "es", tz: int = 0) -> dict:
     _require(lang)
     if not -14 * 60 <= tz <= 14 * 60:
         raise HTTPException(400, "tz must be minutes east of UTC")
@@ -430,9 +455,30 @@ def progress(user: str = "default", lang: str = "es", tz: int = 0) -> dict:
     return data
 
 
-@app.delete("/api/user")
-def delete_user(user: str = "default") -> dict:
-    return {"ok": True, "deleted": app.state.store.delete_user(user)}
+@app.delete("/api/account")
+def delete_account(user: User, response: Response) -> dict:
+    """Erase everything: learning data in every language, and (with accounts)
+    the account itself and its sessions."""
+    store: Store = app.state.store
+    if settings.auth_mode == "single":
+        return {"ok": True, "deleted": store.delete_user(user)}
+    deleted = store.delete_account(user)
+    response.delete_cookie(auth.COOKIE, path="/")
+    return {"ok": True, "deleted": deleted}
+
+
+_TURN_LIMIT = (
+    "You've reached today's fair-use limit for conversation - it resets tomorrow. "
+    "LanguageMaster is free and donation-funded; limits keep it free for everyone."
+)
+
+
+def _turn_allowed(user: str) -> bool:
+    try:
+        fair_use("turn", user)
+    except HTTPException:
+        return False
+    return True
 
 
 @app.websocket("/ws")
@@ -440,12 +486,20 @@ async def conversation_ws(
     ws: WebSocket,
     lang: str = "es",
     level: str = "A2",
-    user: str = "default",
     scenario: str | None = None,
     text_id: int | None = None,
     topic: str | None = None,
 ) -> None:
     store: Store = app.state.store
+    # Browsers send cookies with WebSocket handshakes from any page, so check
+    # the page's origin as well as the session.
+    if not origin_allowed(ws.headers.get("origin"), ws.headers.get("host")):
+        await ws.close(code=4403)
+        return
+    user = auth.session_user(ws)
+    if user is None:
+        await ws.close(code=4401)
+        return
     text = store.get_text(text_id, user) if text_id is not None else None
     if (
         lang not in LANGUAGES
@@ -527,6 +581,9 @@ async def conversation_ws(
                 if len(audio) > MAX_AUDIO_BYTES:
                     await ws.send_json({"type": "error", "message": "That clip is too long."})
                     continue
+                if not _turn_allowed(user):
+                    await ws.send_json({"type": "error", "message": _TURN_LIMIT})
+                    continue
                 follow_up(
                     await run_turn(
                         stt=stt,
@@ -543,6 +600,9 @@ async def conversation_ws(
                 except json.JSONDecodeError:
                     continue  # ignore malformed frames rather than dropping the session
                 if isinstance(data, dict) and data.get("type") == "user_text":
+                    if not _turn_allowed(user):
+                        await ws.send_json({"type": "error", "message": _TURN_LIMIT})
+                        continue
                     follow_up(
                         await run_turn(
                             stt=stt,
@@ -563,3 +623,20 @@ async def conversation_ws(
         # Roleplay is fiction: only free-chat sessions update the learner profile.
         if turns_done and scen is None:
             await update_profile_summary(llm, store, lang_cfg, user)
+
+
+# -- the web app itself --------------------------------------------------------
+# Production serves the built frontend (Next.js static export) from here, so the
+# pages, API and WebSocket share one origin and the session cookie just works.
+if settings.frontend_dir:
+    app.mount("/", StaticFiles(directory=settings.frontend_dir, html=True), name="frontend")
+else:
+
+    @app.get("/", response_class=HTMLResponse)
+    def api_root() -> str:
+        return (
+            "<!doctype html><title>LanguageMaster API</title>"
+            "<p>The LanguageMaster API is running. Open the web app with "
+            "<code>npm run dev</code> in <code>frontend/</code>, or build it and set "
+            "<code>LM_FRONTEND_DIR</code> to serve it from here.</p>"
+        )

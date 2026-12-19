@@ -11,3 +11,4 @@ models/
 *.bin
 .next/
 *.tsbuildinfo
+frontend/out/

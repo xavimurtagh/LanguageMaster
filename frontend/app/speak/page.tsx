@@ -4,11 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import NavLinks from "@/components/NavLinks";
 import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
-import { BACKEND_URL } from "@/lib/config";
+import { api } from "@/lib/api";
 import { useRecorder } from "@/lib/useRecorder";
 import type { Profile, PronAssessment, PronIssue, PronPractice, RubySeg } from "@/lib/types";
 
-const USER = "default";
 const LANG_NAMES: Record<string, string> = { es: "Spanish", ja: "Japanese" };
 const STATUS = {
   good: { mark: "✓", label: "clear" },
@@ -49,7 +48,7 @@ export default function SpeakPage() {
   const isJa = lang === "ja";
 
   const loadPractice = useCallback((code: string) => {
-    fetch(`${BACKEND_URL}/api/pronunciation/practice?user=${USER}&lang=${code}`)
+    api(`/api/pronunciation/practice?lang=${code}`)
       .then((r) => r.json())
       .then(setPractice)
       .catch(() => setPractice(null));
@@ -70,7 +69,7 @@ export default function SpeakPage() {
     const code = localStorage.getItem("lm_lang") ?? "es";
     setLang(code);
     setLevel(localStorage.getItem("lm_level") ?? "A2");
-    fetch(`${BACKEND_URL}/api/profile?user=${USER}&lang=${code}`)
+    api(`/api/profile?lang=${code}`)
       .then((r) => r.json())
       .then((p: Profile) => p.onboarded && setLevel(p.level))
       .catch(() => {});
@@ -86,7 +85,7 @@ export default function SpeakPage() {
       setRuby(undefined);
       return;
     }
-    fetch(`${BACKEND_URL}/api/ruby?lang=ja&text=${encodeURIComponent(phrase)}`)
+    api(`/api/ruby?lang=ja&text=${encodeURIComponent(phrase)}`)
       .then((r) => r.json())
       .then((d) => setRuby(d.ruby ?? undefined))
       .catch(() => setRuby(undefined));
@@ -95,7 +94,7 @@ export default function SpeakPage() {
   async function listen(slow: boolean) {
     if (!phrase) return;
     audioRef.current?.clear();
-    const resp = await fetch(`${BACKEND_URL}/api/speak`, {
+    const resp = await api(`/api/speak`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: phrase, lang, level, slow }),
@@ -109,8 +108,8 @@ export default function SpeakPage() {
       setBusy(true);
       setError(null);
       try {
-        const params = new URLSearchParams({ user: USER, lang, text: phrase });
-        const resp = await fetch(`${BACKEND_URL}/api/pronunciation/assess?${params}`, {
+        const params = new URLSearchParams({ lang, text: phrase });
+        const resp = await api(`/api/pronunciation/assess?${params}`, {
           method: "POST",
           body: audio,
         });
@@ -121,7 +120,7 @@ export default function SpeakPage() {
         setResult(await resp.json());
         loadPractice(lang);
       } catch {
-        setError(`Backend unreachable at ${BACKEND_URL}.`);
+        setError("Can't reach the LanguageMaster server - check your connection.");
       } finally {
         setBusy(false);
       }

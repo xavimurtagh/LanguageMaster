@@ -259,3 +259,14 @@ export interface PronPractice {
   from_conversation: string[];
   from_deck: string[];
 }
+
+// ---------------------------------------------------------------- accounts
+
+export interface Me {
+  mode: "accounts" | "single";
+  username: string | null;
+  is_guest: boolean;
+  has_data: boolean;
+  created_at?: string;
+  recovery_code?: string; // only right after register / recover
+}

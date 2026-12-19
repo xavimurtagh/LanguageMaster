@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BACKEND_URL } from "@/lib/config";
+import { api } from "@/lib/api";
 import type { OnboardingInfo, OnboardingResult } from "@/lib/types";
 import { useRecorder } from "@/lib/useRecorder";
 
-const USER = "default";
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 const PASS = 2; // statements per band needed to climb (matches backend)
 const JLPT: Record<string, string> = { A1: "N5", A2: "N4", B1: "N3", B2: "N2", C1: "N1" };
@@ -29,7 +28,7 @@ export default function OnboardingPage() {
     const idx = activePrompt.current;
     setBusy(true);
     try {
-      const res = await fetch(`${BACKEND_URL}/api/transcribe?lang=${lang}`, {
+      const res = await api(`/api/transcribe?lang=${lang}`, {
         method: "POST",
         body: audio,
       }).then((r) => r.json());
@@ -49,7 +48,7 @@ export default function OnboardingPage() {
 
   async function chooseLanguage(code: string) {
     setLang(code);
-    const data = await fetch(`${BACKEND_URL}/api/onboarding?lang=${code}`).then((r) =>
+    const data = await api(`/api/onboarding?lang=${code}`).then((r) =>
       r.json(),
     );
     setInfo(data);
@@ -77,11 +76,10 @@ export default function OnboardingPage() {
   async function submit() {
     setBusy(true);
     try {
-      const res: OnboardingResult = await fetch(`${BACKEND_URL}/api/onboarding`, {
+      const res: OnboardingResult = await api(`/api/onboarding`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          user: USER,
           lang,
           can_do: Array.from(checked),
           answers,

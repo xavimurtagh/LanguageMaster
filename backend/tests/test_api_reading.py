@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 from app import main as main_module
 from app.main import app
 from app.providers.mock import MockLLM
+from tests.conftest import stranger, uid
 
 
 class SpyLLM(MockLLM):
@@ -35,6 +36,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main_module.settings, "providers", "mock")
     monkeypatch.setattr(main_module.settings, "db_path", str(tmp_path / "api.db"))
     with TestClient(app) as c:
+        c.get("/api/auth/me")  # a browser's first visit: starts a guest session
         yield c
 
 
@@ -59,8 +61,8 @@ def read_until(ws, stop_type):
                 return seen
 
 
-def story(client, lang="es", user="r1", **extra):
-    body = {"user": user, "lang": lang, "level": "A2", **extra}
+def story(client, lang="es", **extra):
+    body = {"lang": lang, "level": "A2", **extra}
     return client.post("/api/reading/story", json=body)
 
 
@@ -82,9 +84,9 @@ def test_story_endpoint_japanese_has_furigana(client):
 
 def test_story_defaults_to_daily_topic_and_reuses_deck_words(client):
     spy = use_spy(SpyLLM())
-    client.post("/api/cards", json={"user": "r2", "lang": "es", "term": "mercado"})
-    data = story(client, user="r2").json()
-    daily = client.get("/api/topics?user=r2").json()["daily"]
+    client.post("/api/cards", json={"lang": "es", "term": "mercado"})
+    data = story(client).json()
+    daily = client.get("/api/topics").json()["daily"]
     assert data["topic"] == daily
     writer = next(c for c in spy.calls if "graded-reader author" in c[0]["content"])
     prompt = writer[1]["content"]
@@ -109,18 +111,18 @@ def test_story_is_proofread_before_it_is_saved(client):
             return await super().complete(messages, json_mode, temperature)
 
     spy = use_spy(Proofing())
-    data = story(client, user="p1").json()
+    data = story(client).json()
     assert any("proofreader" in c[0]["content"] for c in spy.calls)
     assert "simpático y amable" in " ".join(data["paragraphs"])
     assert data["proofread"]["fixes"][0]["by"] == "proofreader"
-    reopened = client.get(f"/api/reading/{data['id']}?user=p1").json()
+    reopened = client.get(f"/api/reading/{data['id']}").json()
     assert "simpático y amable" in " ".join(reopened["paragraphs"])
 
 
 def test_proofreading_can_be_switched_off(client, monkeypatch):
     monkeypatch.setattr(main_module.settings, "proofread_texts", False)
     spy = use_spy(SpyLLM())
-    data = story(client, user="p2").json()
+    data = story(client).json()
     assert not any("proofreader" in c[0]["content"] for c in spy.calls)
     assert "proofread" not in data
 
@@ -142,21 +144,24 @@ def test_adapt_endpoint(client):
     assert short.status_code == 400
     ok = client.post(
         "/api/reading/adapt",
-        json={"user": "r3", "lang": "es", "level": "B1", "text": "A long article " * 5},
+        json={"lang": "es", "level": "B1", "text": "A long article " * 5},
     ).json()
     assert ok["kind"] == "adapted" and ok["topic"] is None
 
 
 def test_list_get_scoping_and_audio(client):
-    text_id = story(client, user="r4").json()["id"]
-    assert client.get("/api/reading?user=r4&lang=es").json()["texts"][0]["id"] == text_id
-    assert client.get(f"/api/reading/{text_id}?user=r4").json()["id"] == text_id
-    assert client.get(f"/api/reading/{text_id}?user=intruder").status_code == 404
+    text_id = story(client).json()["id"]
+    assert client.get("/api/reading?lang=es").json()["texts"][0]["id"] == text_id
+    assert client.get(f"/api/reading/{text_id}").json()["id"] == text_id
+    with stranger(client):
+        assert client.get(f"/api/reading/{text_id}").status_code == 404
+        assert client.get(f"/api/reading/{text_id}/audio?p=1").status_code == 404
+        assert client.get("/api/reading?lang=es").json()["texts"] == []
 
-    audio = client.get(f"/api/reading/{text_id}/audio?user=r4&p=1")
+    audio = client.get(f"/api/reading/{text_id}/audio?p=1")
     assert audio.status_code == 200 and audio.headers["content-type"] == "audio/wav"
     assert audio.content[:4] == b"RIFF"
-    assert client.get(f"/api/reading/{text_id}/audio?user=r4&p=9").status_code == 404
+    assert client.get(f"/api/reading/{text_id}/audio?p=9").status_code == 404
 
 
 def test_gloss_and_add_card(client):
@@ -168,17 +173,17 @@ def test_gloss_and_add_card(client):
     assert client.post("/api/gloss", json={"lang": "es", "word": " "}).status_code == 400
     assert client.post("/api/gloss", json={"lang": "xx", "word": "a"}).status_code == 400
 
-    card = {"user": "r5", "lang": "es", "term": g["term"], "meaning_en": g["meaning_en"]}
+    card = {"lang": "es", "term": g["term"], "meaning_en": g["meaning_en"]}
     assert client.post("/api/cards", json=card).json() == {"ok": True, "added": True}
     assert client.post("/api/cards", json=card).json() == {"ok": True, "added": False}
-    due = client.get("/api/review/due?user=r5&lang=es").json()["cards"]
+    due = client.get("/api/review/due?lang=es").json()["cards"]
     assert [c["term"] for c in due] == ["vendedor"]
 
 
 def test_discussion_session_carries_the_text(client):
     spy = use_spy(SpyLLM())
-    text = story(client, user="r6").json()
-    with client.websocket_connect(f"/ws?lang=es&level=A2&user=r6&text_id={text['id']}") as ws:
+    text = story(client).json()
+    with client.websocket_connect(f"/ws?lang=es&level=A2&text_id={text['id']}") as ws:
         read_until(ws, "ready")
         greeting_call = spy.calls[-1]
         assert "DISCUSSION MODE" in greeting_call[0]["content"]
@@ -191,39 +196,42 @@ def test_discussion_session_carries_the_text(client):
 
 
 def test_discussion_rejects_foreign_or_unknown_texts(client):
-    ja_id = story(client, lang="ja", user="r7").json()["id"]
+    ja_id = story(client, lang="ja").json()["id"]
     for url in (
-        f"/ws?lang=es&level=A2&user=r7&text_id={ja_id}",  # wrong language
-        "/ws?lang=es&level=A2&user=r7&text_id=999",  # unknown
-        f"/ws?lang=ja&level=A2&user=intruder&text_id={ja_id}",  # someone else's
+        f"/ws?lang=es&level=A2&text_id={ja_id}",  # wrong language
+        "/ws?lang=es&level=A2&text_id=999",  # unknown
     ):
         with pytest.raises(Exception):
             with client.websocket_connect(url) as ws:
+                ws.receive()
+    with stranger(client):  # someone else's text
+        with pytest.raises(Exception):
+            with client.websocket_connect(f"/ws?lang=ja&level=A2&text_id={ja_id}") as ws:
                 ws.receive()
 
 
 def test_topic_session_opens_on_the_topic(client):
     spy = use_spy(SpyLLM())
-    with client.websocket_connect("/ws?lang=es&level=A2&user=r8&topic=your%20morning%20routine") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A2&topic=your%20morning%20routine") as ws:
         read_until(ws, "ready")
     assert "your morning routine" in spy.calls[-1][-1]["content"]
 
 
 def test_mission_recorded_once_and_visible_in_progress(client):
     use_spy(SpyLLM(goals_met=[0, 1, 2]))
-    with client.websocket_connect("/ws?lang=es&level=A1&user=r9&scenario=cafe") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A1&scenario=cafe") as ws:
         read_until(ws, "ready")
         for _ in range(2):  # completing twice in one session must not double-count
             ws.send_text(json.dumps({"type": "user_text", "text": "un café y una tostada"}))
             progress = read_until(ws, "scenario_progress")["scenario_progress"]
             assert progress["complete"] is True
-    p = client.get("/api/progress?user=r9&lang=es").json()
+    p = client.get("/api/progress?lang=es").json()
     assert p["totals"]["missions"] == 1 and len(p["missions"]) == 1
 
 
 def test_recurring_errors_become_focus_areas_in_kais_prompt(client):
     spy = use_spy(SpyLLM())
-    with client.websocket_connect("/ws?lang=es&level=A2&user=r10") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A2") as ws:
         read_until(ws, "ready")
         for text in ("yo sabo", "yo sabo mucho", "otra vez"):
             ws.send_text(json.dumps({"type": "user_text", "text": text}))
@@ -235,7 +243,7 @@ def test_recurring_errors_become_focus_areas_in_kais_prompt(client):
 
 
 def test_malformed_frames_do_not_kill_the_session(client):
-    with client.websocket_connect("/ws?lang=es&level=A2&user=r11") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A2") as ws:
         read_until(ws, "ready")
         ws.send_text("this is not json")
         ws.send_text(json.dumps(["not", "a", "dict"]))
@@ -244,33 +252,41 @@ def test_malformed_frames_do_not_kill_the_session(client):
 
 
 def test_progress_endpoint_after_conversation(client):
-    with client.websocket_connect("/ws?lang=es&level=A2&user=r12") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A2") as ws:
         read_until(ws, "ready")
         ws.send_text(json.dumps({"type": "user_text", "text": "yo sabo"}))
         read_until(ws, "analysis")
-    p = client.get("/api/progress?user=r12&lang=es&tz=60").json()
+    p = client.get("/api/progress?lang=es&tz=60").json()
     assert p["totals"]["turns"] == 1 and p["totals"]["sessions"] == 1
     assert p["days_active_7"] == 1 and p["activity"][-1]["turns"] == 1
     assert p["focus"][0]["error_type"] == "conjugation"
     assert p["level_history"][0]["level"] == "A2"
-    assert client.get("/api/progress?user=r12&lang=es&tz=9999").status_code == 400
+    assert client.get("/api/progress?lang=es&tz=9999").status_code == 400
 
 
-def test_delete_user_endpoint(client):
-    client.post("/api/cards", json={"user": "r13", "lang": "es", "term": "hola"})
-    story(client, user="r13")
-    resp = client.delete("/api/user?user=r13").json()
+def test_delete_account_endpoint(client):
+    client.post("/api/cards", json={"lang": "es", "term": "hola"})
+    story(client)
+    with stranger(client):  # someone else's data must survive
+        client.post("/api/cards", json={"lang": "es", "term": "adiós"})
+        other = uid(client)
+    resp = client.delete("/api/account").json()
     assert resp["ok"] and resp["deleted"]["cards"] == 1 and resp["deleted"]["texts"] == 1
-    assert client.get("/api/reading?user=r13&lang=es").json()["texts"] == []
+    assert resp["deleted"]["users"] == 1 and resp["deleted"]["sessions"] == 1
+    assert client.get("/api/reading?lang=es").status_code == 401  # signed out
+    assert client.get("/api/auth/me").json()["has_data"] is False  # a fresh guest
+    from app.main import app as the_app
+
+    assert the_app.state.store.recent_cards(other, "es")[0]["term"] == "adiós"
 
 
 def test_suggested_level_acceptance_is_logged_as_suggestion(client):
-    client.post("/api/profile/level", json={"user": "r14", "lang": "es", "level": "A2"})
+    client.post("/api/profile/level", json={"lang": "es", "level": "A2"})
     client.post(
         "/api/profile/level",
-        json={"user": "r14", "lang": "es", "level": "B1", "source": "suggestion"},
+        json={"lang": "es", "level": "B1", "source": "suggestion"},
     )
-    history = client.get("/api/progress?user=r14&lang=es").json()["level_history"]
+    history = client.get("/api/progress?lang=es").json()["level_history"]
     assert [h["source"] for h in history] == ["manual", "suggestion"]
 
 
@@ -291,7 +307,7 @@ def test_nonsense_story_is_rewritten_through_the_api(client):
             return await super().complete(messages, json_mode, temperature)
 
     spy = use_spy(Judge())
-    data = story(client, user="s1").json()
+    data = story(client).json()
     assert spy.drafts == 2
     retry_prompt = [c for c in spy.calls if "graded-reader author" in c[0]["content"]][-1][-1]["content"]
     assert "rejected because: nonsense" in retry_prompt
@@ -306,6 +322,6 @@ def test_text_that_stays_nonsense_is_never_saved(client):
             return await super().complete(messages, json_mode, temperature)
 
     use_spy(AlwaysNonsense())
-    resp = story(client, user="s2")
+    resp = story(client)
     assert resp.status_code == 502 and "makes sense" in resp.json()["detail"]
-    assert client.get("/api/reading?user=s2&lang=es").json()["texts"] == []
+    assert client.get("/api/reading?lang=es").json()["texts"] == []

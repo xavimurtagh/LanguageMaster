@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic_settings import BaseSettings
 
 
@@ -44,6 +46,24 @@ class Settings(BaseSettings):
     phoneme_model_dir: str = "models/phoneme"
 
     db_path: str = "languagemaster.db"
+
+    # -- accounts & hosting ---------------------------------------------------
+    # "accounts": every visitor gets a guest account (optionally named with a
+    # password). "single": a personal install with one learner and no login.
+    auth_mode: Literal["accounts", "single"] = "accounts"
+    # Send the session cookie over HTTPS only. Turn on in production.
+    cookie_secure: bool = False
+    # Browser origins allowed to call the API (besides the server's own origin).
+    allowed_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
+    # Behind a reverse proxy (Caddy, nginx): read the client IP from X-Forwarded-For.
+    trust_proxy: bool = False
+    # Daily fair-use limits per learner (see app/auth.py LIMITS).
+    fair_use: bool = True
+    # Guest accounts unused for this many days are deleted with their data.
+    guest_retention_days: int = 180
+    # Serve the built frontend (next build -> out/) from this directory, so the
+    # whole app is one origin. Empty: API only (use `npm run dev` for the UI).
+    frontend_dir: str = ""
 
     model_config = {"env_prefix": "LM_"}
 

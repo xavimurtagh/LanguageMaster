@@ -41,9 +41,9 @@ def test_reviews_logged_and_retention(store):
     store.add_card("u", "es", "saber", None, "to know", "")
     store.add_card("u", "es", "comer", None, "to eat", "")
     cards = store.due_cards("u", "es")
-    store.grade_card(cards[0]["id"], 1)  # forgot
-    store.grade_card(cards[1]["id"], 3)  # recalled
-    store.grade_card(cards[1]["id"], 4)
+    store.grade_card(cards[0]["id"], 1, "u")  # forgot
+    store.grade_card(cards[1]["id"], 3, "u")  # recalled
+    store.grade_card(cards[1]["id"], 4, "u")
     r = store.progress("u", "es")["retention"]
     assert r == {"reviews": 3, "recalled": 2, "rate": 0.667}
 
@@ -111,7 +111,7 @@ def test_cards_established_after_graduation(store):
     store.add_card("u", "es", "saber", None, "to know", "")
     card = store.due_cards("u", "es")[0]
     assert store.progress("u", "es")["totals"]["cards_established"] == 0
-    store.grade_card(card["id"], 4)  # Easy graduates a new card straight to review
+    store.grade_card(card["id"], 4, "u")  # Easy graduates a new card straight to review
     totals = store.progress("u", "es")["totals"]
     assert totals["cards_established"] == 1 and totals["cards_due"] == 0
 
@@ -120,7 +120,7 @@ def test_practice_terms_prefers_due_cards(store):
     store.add_card("u", "es", "viejo", None, "", "")
     store.add_card("u", "es", "nuevo", None, "", "")
     old = store.due_cards("u", "es")[0]
-    store.grade_card(old["id"], 4)  # 'viejo' no longer due
+    store.grade_card(old["id"], 4, "u")  # 'viejo' no longer due
     assert store.practice_terms("u", "es")[0] == "nuevo"
 
 
@@ -139,7 +139,7 @@ def test_delete_user_erases_everything_but_only_theirs(store):
         store.record_mission(user, "es", "cafe")
         insert_turn(store, datetime.now(timezone.utc).isoformat(), "s", user=user)
     card = store.due_cards("u", "es")[0]
-    store.grade_card(card["id"], 3)
+    store.grade_card(card["id"], 3, "u")
 
     deleted = store.delete_user("u")
     assert deleted["profiles"] == 1 and deleted["reviews"] == 1 and deleted["turns"] == 1

@@ -9,11 +9,11 @@ review built from your own conversations.
 **Mission: accessible to all** — free, open-source, funded by donations and
 light (non-intrusive) advertising, not subscriptions.
 
-> **Status: Phase 1 MVP feature-complete in mock mode** (talk, placement,
-> roleplays, reading studio, review, progress). Not yet run end-to-end on real
-> local models. Full scope, research
-> basis, architecture, cost model, and roadmap:
-> **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)**.
+> **Status: Phase 1 built and running end to end on real open-source models**
+> (talk, placement, roleplays, reading studio with proofreading, pronunciation
+> coach, review, progress), with accounts and a one-command deploy
+> ([`docs/DEPLOY.md`](docs/DEPLOY.md)). Measurements: [`docs/REAL_MODELS.md`](docs/REAL_MODELS.md).
+> Scope, research basis and roadmap: **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)**.
 
 What works today: sentence-streamed voice conversation (Spanish + Japanese) with
 live transcript, gentle in-flow corrections + per-turn analysis, vocab flowing
@@ -52,6 +52,10 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   a 5-week activity calendar, words learned vs. due, recall rate (only after
   enough reviews to mean something), level timeline, missions, a session
   journal, and **delete all my data** in one click.
+- **Accounts without the friction**: start learning instantly as a guest; add a
+  username and password to keep your progress and use other devices. No email
+  needed: a one-time recovery code replaces email resets. No tracking, no
+  analytics, voice recordings never stored ([privacy page](frontend/app/privacy/page.tsx)).
 
 ## Quickstart
 
@@ -62,16 +66,27 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/uvicorn app.main:app --reload      # http://localhost:8000
-.venv/bin/pytest                             # 405-test suite
+.venv/bin/pytest                             # 428-test suite
 
 # Frontend (terminal 2)
 cd frontend
 npm install && npm run dev                   # http://localhost:3000
 ```
 
-The frontend talks to the backend at `http://localhost:8000` by default; set
-`NEXT_PUBLIC_BACKEND_URL` to change it. (A no-Node fallback demo UI is also
-served by the backend itself at `http://localhost:8000`.)
+In development the frontend (`:3000`) talks to the backend at
+`http://localhost:8000`; set `NEXT_PUBLIC_BACKEND_URL` to change it. Every visitor
+gets a guest account automatically (`LM_AUTH_MODE=single` turns accounts off for a
+personal install). In production the backend serves the built frontend itself
+(`npm run build` → `frontend/out`, `LM_FRONTEND_DIR`), so everything is one origin.
+
+**Put it online (one server, HTTPS, no per-token costs):**
+
+```bash
+cp deploy/env.example .env        # set LM_DOMAIN
+docker compose up -d --build      # Caddy (HTTPS) -> app -> llm (llama.cpp)
+```
+
+See **[`docs/DEPLOY.md`](docs/DEPLOY.md)**: hardware sizing, backups, updates, GPU.
 
 **Real models, fully local & free (Spanish + Japanese):**
 

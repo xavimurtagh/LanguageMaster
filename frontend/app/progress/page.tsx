@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import NavLinks from "@/components/NavLinks";
-import { BACKEND_URL } from "@/lib/config";
+import { api, getMe } from "@/lib/api";
 import type { ActivityDay, ProgressData, Scenario } from "@/lib/types";
 
-const USER = "default";
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 // Sequential single hue (reference blue ramp), dark surface: near-zero recedes
 // toward the surface, more activity steps lighter.
@@ -80,11 +79,11 @@ export default function ProgressPage() {
 
   const load = useCallback((code: string) => {
     const tz = -new Date().getTimezoneOffset();
-    fetch(`${BACKEND_URL}/api/progress?user=${USER}&lang=${code}&tz=${tz}`)
+    api(`/api/progress?lang=${code}&tz=${tz}`)
       .then((r) => r.json())
       .then(setData)
-      .catch(() => setError(`Backend unreachable at ${BACKEND_URL}.`));
-    fetch(`${BACKEND_URL}/api/scenarios?lang=${code}`)
+      .catch(() => setError("Can't reach the LanguageMaster server - check your connection."));
+    api(`/api/scenarios?lang=${code}`)
       .then((r) => r.json())
       .then((d) =>
         setScenarios(Object.fromEntries((d.scenarios as Scenario[]).map((s) => [s.id, s]))),
@@ -104,8 +103,9 @@ export default function ProgressPage() {
         "progress — in every language? This can't be undone.",
     );
     if (!ok) return;
-    await fetch(`${BACKEND_URL}/api/user?user=${USER}`, { method: "DELETE" });
+    await api(`/api/account`, { method: "DELETE" });
     localStorage.removeItem("lm_level");
+    await getMe(true); // the account is gone: start a fresh guest session
     load(lang);
   }
 

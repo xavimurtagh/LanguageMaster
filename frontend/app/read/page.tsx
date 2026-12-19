@@ -4,10 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import NavLinks from "@/components/NavLinks";
 import TappableText from "@/components/TappableText";
 import { AudioQueue } from "@/lib/audioQueue";
-import { BACKEND_URL } from "@/lib/config";
+import { api } from "@/lib/api";
 import type { Gloss, Profile, Proofread, ReadingSummary, ReadingText, Topics } from "@/lib/types";
 
-const USER = "default";
 const LANG_NAMES: Record<string, string> = { es: "Spanish", ja: "Japanese" };
 
 interface OpenGloss {
@@ -52,14 +51,14 @@ export default function ReadPage() {
   const audioRef = useRef<AudioQueue | null>(null);
 
   const loadLibrary = useCallback((code: string) => {
-    fetch(`${BACKEND_URL}/api/reading?user=${USER}&lang=${code}`)
+    api(`/api/reading?lang=${code}`)
       .then((r) => r.json())
       .then((d) => setLibrary(d.texts ?? []))
       .catch(() => setLibrary([]));
   }, []);
 
   const openText = useCallback(async (id: number) => {
-    const resp = await fetch(`${BACKEND_URL}/api/reading/${id}?user=${USER}`);
+    const resp = await api(`/api/reading/${id}`);
     if (!resp.ok) {
       setError(await errorText(resp));
       return;
@@ -77,12 +76,12 @@ export default function ReadPage() {
     const code = localStorage.getItem("lm_lang") ?? "es";
     setLang(code);
     setLevel(localStorage.getItem("lm_level") ?? "A2");
-    fetch(`${BACKEND_URL}/api/profile?user=${USER}&lang=${code}`)
+    api(`/api/profile?lang=${code}`)
       .then((r) => r.json())
       .then((p: Profile) => p.onboarded && setLevel(p.level))
       .catch(() => {});
     const tz = -new Date().getTimezoneOffset();
-    fetch(`${BACKEND_URL}/api/topics?user=${USER}&tz=${tz}`)
+    api(`/api/topics?tz=${tz}`)
       .then((r) => r.json())
       .then(setTopics)
       .catch(() => {});
@@ -108,15 +107,15 @@ export default function ReadPage() {
     try {
       const resp =
         mode === "story"
-          ? await fetch(`${BACKEND_URL}/api/reading/story`, {
+          ? await api(`/api/reading/story`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ user: USER, lang, level, topic }),
+              body: JSON.stringify({ lang, level, topic }),
             })
-          : await fetch(`${BACKEND_URL}/api/reading/adapt`, {
+          : await api(`/api/reading/adapt`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ user: USER, lang, level, text: source }),
+              body: JSON.stringify({ lang, level, text: source }),
             });
       if (!resp.ok) {
         setError(await errorText(resp));
@@ -130,7 +129,7 @@ export default function ReadPage() {
       history.replaceState(null, "", `/read?id=${data.id}`);
       loadLibrary(lang);
     } catch {
-      setError(`Backend unreachable at ${BACKEND_URL}.`);
+      setError("Can't reach the LanguageMaster server - check your connection.");
     } finally {
       setBusy(false);
     }
@@ -140,7 +139,7 @@ export default function ReadPage() {
     if (!text) return;
     audioRef.current?.clear();
     for (const p of indices) {
-      const resp = await fetch(`${BACKEND_URL}/api/reading/${text.id}/audio?user=${USER}&p=${p}`);
+      const resp = await api(`/api/reading/${text.id}/audio?p=${p}`);
       if (resp.ok) audioRef.current?.enqueue(await resp.arrayBuffer());
     }
   }
@@ -149,7 +148,7 @@ export default function ReadPage() {
     if (!text) return;
     const sentence = sentenceAround(paragraph, word);
     setGloss({ word, sentence, result: null, error: null, added: null });
-    const resp = await fetch(`${BACKEND_URL}/api/gloss`, {
+    const resp = await api(`/api/gloss`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lang: text.language, level: text.level, word, sentence }),
@@ -162,11 +161,10 @@ export default function ReadPage() {
 
   async function addToDeck(term: string, reading: string | null, meaning: string, example: string) {
     if (!text) return false;
-    const resp = await fetch(`${BACKEND_URL}/api/cards`, {
+    const resp = await api(`/api/cards`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        user: USER,
         lang: text.language,
         term,
         reading,

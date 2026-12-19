@@ -23,7 +23,6 @@ class TurnAnalysis(BaseModel):
 
 
 class OnboardingIn(BaseModel):
-    user: str = "default"
     lang: str
     can_do: list[str] = Field(default_factory=list)
     answers: list[str] = Field(default_factory=list)

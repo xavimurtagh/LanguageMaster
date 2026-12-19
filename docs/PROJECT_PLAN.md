@@ -312,8 +312,9 @@ Legend: ✅ built · 🟡 partly built · ⬜ not started.
 from your own talks, learner memory, **Spanish + Japanese**, JA script UI
 (furigana/romaji/kana input). ✅ Also built: placement onboarding, six
 task-based roleplays with live missions, level suggestions.
-⬜ Still open: running on real local models (Qwen3 / Whisper / Kokoro) and
-tuning latency; accounts (everything is a single "default" user today).
+✅ Running on real local models (Qwen3 / Whisper / Kokoro), latency tuned
+(docs/REAL_MODELS.md). ✅ Accounts (guest-first, optional username + password,
+recovery code, no email) and a one-server Docker deploy with HTTPS (docs/DEPLOY.md).
 
 ### Phase 2 — Pronunciation & smarter feedback
 - 🟡 **Pronunciation coach**: open phoneme/word scoring (GOP/wav2vec2), framed around

@@ -17,6 +17,7 @@ dependencies = [
     "pykakasi>=2.2",  # kana -> romaji
     "sudachipy>=0.6.8",  # Japanese readings (long-unit segmentation)
     "sudachidict_core>=20240409",
+    "argon2-cffi>=23.1",  # password hashing (Argon2id)
 ]
 
 [project.optional-dependencies]

@@ -121,13 +121,14 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main_module.settings, "providers", "mock")
     monkeypatch.setattr(main_module.settings, "db_path", str(tmp_path / "pron.db"))
     with TestClient(app) as c:
+        c.get("/api/auth/me")  # a browser's first visit: starts a guest session
         yield c
 
 
 def test_assess_endpoint_records_the_attempt(client):
     resp = client.post(
         "/api/pronunciation/assess",
-        params={"user": "p1", "lang": "es", "text": "El perro corre rápido."},
+        params={"lang": "es", "text": "El perro corre rápido."},
         content=b"RIFF....fake audio",
     )
     data = resp.json()
@@ -138,10 +139,10 @@ def test_assess_endpoint_records_the_attempt(client):
     for _ in range(1):
         client.post(
             "/api/pronunciation/assess",
-            params={"user": "p1", "lang": "es", "text": "Pero el carro es caro."},
+            params={"lang": "es", "text": "Pero el carro es caro."},
             content=b"x",
         )
-    practice = client.get("/api/pronunciation/practice", params={"user": "p1", "lang": "es"}).json()
+    practice = client.get("/api/pronunciation/practice", params={"lang": "es"}).json()
     assert practice["summary"]["attempts"] == 2
     assert practice["weak"][0]["id"] == "es_r" and practice["weak"][0]["count"] == 2
     assert {d["id"] for d in practice["drills"]} >= {"es_r", "es_silent_h"}
@@ -161,11 +162,11 @@ def test_practice_offers_the_learners_own_sentences(client):
             if msg.get("text") and f'"type": "{kind}"' in msg["text"].replace('":"', '": "'):
                 return
 
-    with client.websocket_connect("/ws?lang=es&level=A2&user=p2") as ws:
+    with client.websocket_connect("/ws?lang=es&level=A2") as ws:
         until(ws, "ready")
         ws.send_json({"type": "user_text", "text": "yo sabo cocinar"})
         until(ws, "analysis")
-    practice = client.get("/api/pronunciation/practice", params={"user": "p2", "lang": "es"}).json()
+    practice = client.get("/api/pronunciation/practice", params={"lang": "es"}).json()
     assert practice["from_conversation"]  # Kai's own replies, as short sentences
     assert all(len(s.split()) <= 12 for s in practice["from_conversation"])
     assert practice["from_deck"]  # example sentences from cards
@@ -185,8 +186,8 @@ def test_ruby_endpoint(client):
 
 def test_progress_includes_sounds_to_work_on(client):
     for text in ("El perro corre.", "Pero el carro es caro."):
-        client.post("/api/pronunciation/assess", params={"user": "p3", "lang": "es", "text": text}, content=b"x")
-    pron = client.get("/api/progress", params={"user": "p3", "lang": "es"}).json()["pronunciation"]
+        client.post("/api/pronunciation/assess", params={"lang": "es", "text": text}, content=b"x")
+    pron = client.get("/api/progress", params={"lang": "es"}).json()["pronunciation"]
     assert pron["attempts"] == 2
     assert pron["issues"][0] == {"id": "es_r", "count": 2, "title": "The Spanish r"}
 

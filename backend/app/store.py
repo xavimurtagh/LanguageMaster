@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import uuid
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
@@ -76,6 +77,21 @@ CREATE TABLE IF NOT EXISTS level_history (
     source TEXT NOT NULL,
     changed_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    username TEXT UNIQUE,              -- NULL for guest accounts
+    password_hash TEXT,
+    recovery_hash TEXT,
+    created_at TEXT NOT NULL,
+    last_seen TEXT NOT NULL            -- a date, not a timestamp: enough to tidy up
+);
+CREATE TABLE IF NOT EXISTS sessions (
+    token_hash TEXT PRIMARY KEY,       -- only a hash of the cookie is stored
+    user_id TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id);
 CREATE TABLE IF NOT EXISTS pron_attempts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id TEXT NOT NULL,
@@ -131,6 +147,9 @@ class Store:
     def __init__(self, db_path: str) -> None:
         self._db_path = db_path
         with self._conn() as conn:
+            # WAL: readers don't block the writer, so many learners can use one file.
+            if db_path != ":memory:":
+                conn.execute("PRAGMA journal_mode=WAL")
             conn.executescript(_SCHEMA)
             for migration in _MIGRATIONS:  # bring older spike databases up to date
                 try:
@@ -150,8 +169,9 @@ class Store:
 
     @contextmanager
     def _conn(self):
-        conn = sqlite3.connect(self._db_path)
+        conn = sqlite3.connect(self._db_path, timeout=10)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA busy_timeout = 10000")
         try:
             yield conn
             conn.commit()
@@ -407,11 +427,13 @@ class Store:
             ).fetchall()
         return [dict(r) for r in rows]
 
-    def grade_card(self, card_id: int, rating: int) -> str | None:
-        """Apply an FSRS review; returns the new due date, or None if unknown card."""
+    def grade_card(self, card_id: int, rating: int, user_id: str) -> str | None:
+        """Apply an FSRS review; returns the new due date, or None if the card
+        doesn't exist or belongs to someone else."""
         with self._conn() as conn:
             row = conn.execute(
-                "SELECT fsrs_json, user_id, language FROM cards WHERE id=?", (card_id,)
+                "SELECT fsrs_json, user_id, language FROM cards WHERE id=? AND user_id=?",
+                (card_id, user_id),
             ).fetchone()
             if row is None:
                 return None
@@ -665,6 +687,116 @@ class Store:
             "missions": [dict(r) for r in mission_rows],
             "journal": journal[:15],
         }
+
+    # -- accounts --------------------------------------------------------------
+
+    def create_user(self) -> str:
+        user_id = uuid.uuid4().hex
+        now = _now_iso()
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT INTO users (id, created_at, last_seen) VALUES (?,?,?)",
+                (user_id, now, now[:10]),
+            )
+        return user_id
+
+    def get_user(self, user_id: str) -> dict | None:
+        with self._conn() as conn:
+            row = conn.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
+        return dict(row) if row else None
+
+    def user_by_username(self, username: str) -> dict | None:
+        with self._conn() as conn:
+            row = conn.execute("SELECT * FROM users WHERE username=?", (username,)).fetchone()
+        return dict(row) if row else None
+
+    def set_credentials(
+        self, user_id: str, username: str, password_hash: str, recovery_hash: str
+    ) -> bool:
+        """Name a guest account. False if the username is taken."""
+        try:
+            with self._conn() as conn:
+                conn.execute(
+                    """UPDATE users SET username=?, password_hash=?, recovery_hash=?
+                       WHERE id=?""",
+                    (username, password_hash, recovery_hash, user_id),
+                )
+        except sqlite3.IntegrityError:
+            return False
+        return True
+
+    def set_password(self, user_id: str, password_hash: str, recovery_hash: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                "UPDATE users SET password_hash=?, recovery_hash=? WHERE id=?",
+                (password_hash, recovery_hash, user_id),
+            )
+
+    def create_session(self, user_id: str, token_hash: str, expires_at: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?,?,?,?)",
+                (token_hash, user_id, _now_iso(), expires_at),
+            )
+
+    def session_user(self, token_hash: str) -> str | None:
+        """The user behind a live session; also marks the account as seen today."""
+        now = _now_iso()
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT user_id FROM sessions WHERE token_hash=? AND expires_at > ?",
+                (token_hash, now),
+            ).fetchone()
+            if row is None:
+                return None
+            conn.execute(
+                "UPDATE users SET last_seen=? WHERE id=? AND last_seen < ?",
+                (now[:10], row["user_id"], now[:10]),
+            )
+        return row["user_id"]
+
+    def delete_session(self, token_hash: str) -> None:
+        with self._conn() as conn:
+            conn.execute("DELETE FROM sessions WHERE token_hash=?", (token_hash,))
+
+    def delete_sessions(self, user_id: str, keep: str | None = None) -> int:
+        with self._conn() as conn:
+            cur = conn.execute(
+                "DELETE FROM sessions WHERE user_id=? AND token_hash IS NOT ?",
+                (user_id, keep),
+            )
+        return cur.rowcount
+
+    def has_learning_data(self, user_id: str) -> bool:
+        with self._conn() as conn:
+            for table in ("turns", "cards", "texts", "pron_attempts"):
+                if conn.execute(f"SELECT 1 FROM {table} WHERE user_id=? LIMIT 1", (user_id,)).fetchone():
+                    return True
+        return False
+
+    def delete_account(self, user_id: str) -> dict[str, int]:
+        """Everything: learning data in every language, the account, its sessions."""
+        deleted = self.delete_user(user_id)
+        with self._conn() as conn:
+            deleted["sessions"] = conn.execute("DELETE FROM sessions WHERE user_id=?", (user_id,)).rowcount
+            deleted["users"] = conn.execute("DELETE FROM users WHERE id=?", (user_id,)).rowcount
+        return deleted
+
+    def purge_stale_guests(self, days: int = 180) -> int:
+        """Guest accounts nobody has used for `days` (and expired sessions) are
+        removed with all their data - a guest can't come back without a cookie."""
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
+        with self._conn() as conn:
+            conn.execute("DELETE FROM sessions WHERE expires_at <= ?", (_now_iso(),))
+            stale = [
+                r["id"]
+                for r in conn.execute(
+                    "SELECT id FROM users WHERE username IS NULL AND last_seen < ?", (cutoff,)
+                ).fetchall()
+            ]
+        for user_id in stale:
+            self.delete_account(user_id)
+        return len(stale)
 
     # -- privacy -------------------------------------------------------------
 

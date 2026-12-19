@@ -38,12 +38,12 @@ def test_cards_dedupe_due_and_grading(store):
     due = store.due_cards("u1", "es")
     assert len(due) == 1 and due[0]["term"] == "saber"
 
-    new_due = store.grade_card(due[0]["id"], rating=3)
+    new_due = store.grade_card(due[0]["id"], rating=3, user_id="u1")
     assert new_due is not None
     later = datetime.now(timezone.utc) + timedelta(seconds=1)
     assert datetime.fromisoformat(new_due) > later - timedelta(seconds=2)
 
-    assert store.grade_card(99999, rating=3) is None
+    assert store.grade_card(99999, rating=3, user_id="u1") is None
 
 
 def test_cards_scoped_by_user_and_language(store):
@@ -52,3 +52,10 @@ def test_cards_scoped_by_user_and_language(store):
     assert len(store.due_cards("u1", "es")) == 1
     assert len(store.due_cards("u2", "es")) == 0
     assert store.due_cards("u1", "ja")[0]["reading"] == "しる"
+
+
+def test_a_card_can_only_be_graded_by_its_owner(store):
+    store.add_card("u1", "es", "saber", None, "to know", "Yo sé.")
+    card_id = store.due_cards("u1", "es")[0]["id"]
+    assert store.grade_card(card_id, rating=3, user_id="intruder") is None
+    assert store.due_cards("u1", "es")[0]["id"] == card_id  # untouched

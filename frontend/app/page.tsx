@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import NavLinks from "@/components/NavLinks";
 import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
-import { BACKEND_URL, wsUrl } from "@/lib/config";
+import { api } from "@/lib/api";
+import { wsUrl } from "@/lib/config";
 import type {
   ChatMessage,
   Correction,
@@ -18,7 +19,6 @@ import type {
 } from "@/lib/types";
 import { useRecorder } from "@/lib/useRecorder";
 
-const USER = "default";
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
 interface Progress {
@@ -64,18 +64,18 @@ export default function ConversationPage() {
   useEffect(() => {
     setLang(localStorage.getItem("lm_lang") ?? "es");
     setLevel(localStorage.getItem("lm_level") ?? "A2");
-    fetch(`${BACKEND_URL}/api/health`)
+    api(`/api/health`)
       .then((r) => r.json())
       .then(setHealth)
-      .catch(() => addSys(`Backend unreachable at ${BACKEND_URL} - is uvicorn running?`));
+      .catch(() => addSys("Can't reach the LanguageMaster server - check your connection (or that the backend is running)."));
     const tz = -new Date().getTimezoneOffset();
-    fetch(`${BACKEND_URL}/api/topics?user=${USER}&tz=${tz}`)
+    api(`/api/topics?tz=${tz}`)
       .then((r) => r.json())
       .then(setTopics)
       .catch(() => {});
     const textId = new URLSearchParams(window.location.search).get("text");
     if (textId) {
-      fetch(`${BACKEND_URL}/api/reading/${textId}?user=${USER}`)
+      api(`/api/reading/${textId}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((t) => {
           if (!t) return;
@@ -89,14 +89,14 @@ export default function ConversationPage() {
 
   // Per-language profile (placement level) and scenario list.
   useEffect(() => {
-    fetch(`${BACKEND_URL}/api/profile?user=${USER}&lang=${lang}`)
+    api(`/api/profile?lang=${lang}`)
       .then((r) => r.json())
       .then((p: Profile) => {
         setOnboarded(p.onboarded);
         if (p.onboarded) setLevel(p.level);
       })
       .catch(() => setOnboarded(null));
-    fetch(`${BACKEND_URL}/api/scenarios?lang=${lang}`)
+    api(`/api/scenarios?lang=${lang}`)
       .then((r) => r.json())
       .then((d) => setScenarios(d.scenarios))
       .catch(() => setScenarios([]));
@@ -173,7 +173,7 @@ export default function ConversationPage() {
       localStorage.setItem("lm_lang", langChoice);
       localStorage.setItem("lm_level", levelChoice);
 
-      const params = new URLSearchParams({ lang: langChoice, level: levelChoice, user: USER });
+      const params = new URLSearchParams({ lang: langChoice, level: levelChoice });
       if (scenarioChoice) params.set("scenario", scenarioChoice);
       if (opts.textId != null) params.set("text_id", String(opts.textId));
       if (opts.topic) params.set("topic", opts.topic);
@@ -217,10 +217,10 @@ export default function ConversationPage() {
 
   async function acceptSuggestedLevel() {
     if (!suggestedLevel) return;
-    await fetch(`${BACKEND_URL}/api/profile/level`, {
+    await api(`/api/profile/level`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user: USER, lang, level: suggestedLevel, source: "suggestion" }),
+      body: JSON.stringify({ lang, level: suggestedLevel, source: "suggestion" }),
     });
     setLevel(suggestedLevel);
     connect(lang, suggestedLevel, scenarioId, discussionOpts());

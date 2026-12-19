@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/review", label: "Review" },
   { href: "/progress", label: "Progress" },
   { href: "/onboarding", label: "Placement" },
+  { href: "/account", label: "Account" },
 ];
 
 export default function NavLinks() {

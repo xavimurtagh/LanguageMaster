@@ -1,0 +1,78 @@
+# LanguageMaster on one server: Caddy (HTTPS) -> app (pages + API) -> llm.
+#   cp deploy/env.example .env   # set LM_DOMAIN
+#   docker compose up -d --build
+# First start downloads ~6 GB of models (LLM, Whisper, Kokoro, phoneme model).
+# See docs/DEPLOY.md.
+
+services:
+  app:
+    image: languagemaster-app:latest
+    build: .
+    restart: unless-stopped
+    environment:
+      LM_LLM_BASE_URL: http://llm:8080/v1
+      LM_LLM_MODEL: qwen3:8b
+      LM_STT_MODEL: ${LM_STT_MODEL:-small}
+      LM_AUTH_MODE: ${LM_AUTH_MODE:-accounts}
+      LM_COOKIE_SECURE: ${LM_COOKIE_SECURE:-true}
+      LM_TRUST_PROXY: "true"
+      LM_ALLOWED_ORIGINS: "[]"   # one origin: no cross-site callers
+    volumes:
+      - data:/data
+      - models:/models
+    depends_on:
+      llm:
+        condition: service_healthy
+
+  llm:
+    image: languagemaster-llm:latest
+    build:
+      context: deploy
+      dockerfile: llm.Dockerfile
+    restart: unless-stopped
+    # Two slots: one for the conversation, one for background analysis
+    # (docs/REAL_MODELS.md, "Analyses piled up"). Downloads the model on first start.
+    command:
+      - -hf
+      - ${LM_LLM_HF:-Qwen/Qwen3-8B-GGUF:Q4_K_M}
+      - --alias
+      - qwen3:8b
+      - -np
+      - "2"
+      - -c
+      - "12288"
+      - --cache-ram
+      - "1024"
+      # Load weights into RAM once: with memory-mapping, llama.cpp held them twice
+      # (11.4 GB vs ~6 GB for the 8B model, docs/REAL_MODELS.md).
+      - --load-mode
+      - none
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+    volumes:
+      - llm_cache:/cache
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      LM_DOMAIN: ${LM_DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  data:
+  models:
+  llm_cache:
+  caddy_data:
+  caddy_config:

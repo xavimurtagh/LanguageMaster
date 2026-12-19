@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from "react";
 import NavLinks from "@/components/NavLinks";
-import { BACKEND_URL } from "@/lib/config";
+import { api } from "@/lib/api";
 import type { ReviewCard } from "@/lib/types";
 
-const USER = "default";
 
 export default function ReviewPage() {
   const [queue, setQueue] = useState<ReviewCard[] | null>(null);
@@ -13,7 +12,7 @@ export default function ReviewPage() {
 
   useEffect(() => {
     const lang = localStorage.getItem("lm_lang") ?? "es";
-    fetch(`${BACKEND_URL}/api/review/due?user=${USER}&lang=${lang}`)
+    api(`/api/review/due?lang=${lang}`)
       .then((r) => r.json())
       .then((data) => setQueue(data.cards))
       .catch(() => setQueue([]));
@@ -23,7 +22,7 @@ export default function ReviewPage() {
 
   async function grade(rating: number) {
     if (!current) return;
-    await fetch(`${BACKEND_URL}/api/review/grade`, {
+    await api(`/api/review/grade`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ card_id: current.id, rating }),
