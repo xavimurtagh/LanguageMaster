@@ -130,6 +130,50 @@ any number that appears in neither the conversation nor the existing profile.
 - **Japanese warm-up:** OpenJTalk now loads at startup, not during the learner's
   first Japanese sentence.
 
+### 10. Stories are reviewed before a learner sees them
+A real A1 story said おいしいかったです (should be おいしかったです), wrote its A1 quiz
+in Japanese, and another was grammatical nonsense ("the fireworks were father,
+grandfather and grandmother"). A text that teaches a mistake is worse than no text.
+Every story and adapted text now passes four layers (`app/tutor/proofread.py`):
+
+1. **Sense check.** The model translates the text into English, then judges the
+   English. Asked directly, it called the fireworks story fine; translating first, it
+   caught it 2/2 and passed sensible stories 4/4. A failing text is rewritten once
+   with the problem as feedback. If it still fails, it is **never shown**: the learner
+   is asked to try again. The translation is offered after the quiz ("check
+   yourself").
+2. **Rules for Japanese** (`app/tutor/ja_grammar.py`), using Sudachi's grammar tags:
+   i-adjective past (おいしいかった, たのしいでした) and fixed particles for a closed list
+   of predicates (好き/嫌い/上手/下手/欲しい/分かる take が; 乗る/会う take に). The model
+   judged ねこを すきです correct and never proposed a fix, so rules do it. They
+   leave look-alikes such as きれいでした, ほんを よみました and えきを あるきました alone
+   (all covered by tests).
+3. **LLM proofreader.** Shown a whole text, it fixed one error and stopped (missed
+   1 of 2 Spanish errors 3/3), and it "fixed" correct Japanese in 2/3 runs. Now it
+   gives a verdict on **every numbered sentence**, and each proposed fix must win an
+   **A-or-B check** ("is A already correct?") before it is applied. Code also rejects
+   fixes whose text isn't there, and edits too big to be a fix.
+4. **Quiz language.** A1–A2 quizzes must be in English. Code detects the language,
+   and a targeted call translates if needed. The model wrote A2 quizzes in Spanish
+   in 2 of 2 fresh Spanish stories; both were translated.
+
+Measured (`--only llm`, proofread group, Qwen3-8B on CPU):
+
+| Case | Before | After |
+|---|---|---|
+| Spanish story with 2 seeded errors | 1 of 2 fixed (3/3 runs) | **2 of 2 fixed, 3/3** |
+| Clean Spanish story (should not change) | untouched 3/3 | **untouched 3/3** |
+| Japanese story, seeded adjective + particle errors | particle missed 3/3 | **both fixed, 3/3** (rules) |
+| Clean Japanese story (should not change) | wrongly changed 2/3 | **untouched 3/3** |
+| Fresh stories (2 Spanish A2, 2 Japanese A1) | – | 3 accepted; 1 nonsense Japanese story **caught and refused** after one rewrite |
+
+Cost on CPU: the review adds about 20–60 s to a 60–120 s story, plus a second
+draft when the first fails the sense check (one Japanese story in four). On a GPU
+it adds a second or two. `LM_PROOFREAD_TEXTS=false` turns it off.
+
+The rules also back up learner feedback: in Japanese turns, a rule-detected error
+the model missed is added to the corrections. That fixes the たのしいでした miss below.
+
 ## Known limitations (still true)
 
 - **8B-model grammar slips.** Kai occasionally makes a learner-level mistake
@@ -137,21 +181,23 @@ any number that appears in neither the conversation nor the existing profile.
   its own, or picks odd story titles. These come from the model. A larger model fixes
   most of this but needs a GPU or more RAM; Qwen3-30B-A3B (a mixture-of-experts
   model, ~3B active) would be the next thing to try on a 32 GB CPU box.
-- **Stories can contain mistakes.** A real A1 story (screenshot
-  `docs/screenshots/real-04-read-ja-real.png`) said おいしいかったです, which
-  should be おいしかったです. That's the same i-adjective error learners make, now
-  in text meant to teach them. That story also wrote its quiz questions in Japanese,
-  although A1–A2 questions should be in English. This is the most important quality
-  gap: a proofreading pass (a second LLM call that checks the story) or a larger
-  model before stories reach real learners.
+- **The proofreader still misses some errors.** A fresh Spanish story kept
+  *se riían* (should be *se reían*) through review (screenshot
+  `docs/screenshots/real-05-read-es-proofread.png`). Misspellings that aren't
+  real words could be caught exactly by a Hunspell dictionary with conjugation rules.
+  We tried `pyspellchecker`, but its Spanish list lacks ordinary verb forms (*quería*,
+  *sentaron*), so it was dropped. Japanese rules cover only the listed patterns.
+- **Qwen3-8B writes weak A1 Japanese stories.** One in four was nonsense even
+  after a rewrite, and so was refused; accepted ones can be very short. A larger
+  model would help most here.
 - **Grading is good, not perfect.** The analysis can return a whole-sentence
   correction instead of pinpointing each error, and its vocabulary terms are not
   always in dictionary form (いきます instead of いく).
-- **Errors in a later sentence can be missed.** In 「…えいがを みました。とても
-  たのしいでした。」 the analysis missed たのしいでした (should be たのしかったです) in
-  4/4 runs. The same error on its own is caught every time and labelled correctly.
-  A worked example of this exact pattern didn't fix it. Analysing each sentence
-  separately would, at the cost of more LLM time per turn on CPU; on a GPU that's cheap.
+- **Errors in a later sentence can be missed** by the model's analysis (it missed
+  たのしいでした after a correct sentence in 4/4 runs). For the patterns the Japanese
+  rules know, the rules now add the correction. Other error types in later sentences
+  can still slip through; analysing each sentence separately would catch more, at
+  the cost of LLM time on CPU.
 - **Speech-to-text errors can look like learner errors.** If Whisper picks the
   wrong kanji for a correct Japanese sentence, the analysis may "correct" it. Not
   yet seen in testing; worth watching with real learners.
@@ -187,3 +233,4 @@ Relevant settings (`LM_` environment variables, see `backend/app/config.py`):
 | `LM_LLM_TIMEOUT_S` | `300` | Per-request LLM timeout |
 | `LM_ANALYSIS_CONCURRENCY` | `1` | Analyses in flight app-wide; give the server this + 1 slots |
 | `LM_ANALYSIS_PARALLEL` | `false` | Start the analysis together with the reply (batching GPU servers only) |
+| `LM_PROOFREAD_TEXTS` | `true` | Review stories and adapted texts (sense, grammar, quiz language) before showing them |

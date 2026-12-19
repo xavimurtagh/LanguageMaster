@@ -1,0 +1,188 @@
+[
+  {
+    "group": "proofread",
+    "name": "es_seeded_errors_1",
+    "ok": true,
+    "ms": 37470,
+    "fixes": [
+      "Lucía tiene una bicicleta nuevo. -> Lucía tiene una bicicleta nueva. (proofreader)",
+      "Su hermano juegan al fútbol con sus amigos. -> Su hermano juega al fútbol con sus amigos. (proofreader)"
+    ],
+    "llm_fixes": 2,
+    "quiz": "What does Lucía have?"
+  },
+  {
+    "group": "proofread",
+    "name": "es_seeded_errors_2",
+    "ok": true,
+    "ms": 40037,
+    "fixes": [
+      "Lucía tiene una bicicleta nuevo. -> Lucía tiene una bicicleta nueva. (proofreader)",
+      "Su hermano juegan al fútbol con sus amigos. -> Su hermano juega al fútbol con sus amigos. (proofreader)"
+    ],
+    "llm_fixes": 2,
+    "quiz": "What does Lucía have?"
+  },
+  {
+    "group": "proofread",
+    "name": "es_seeded_errors_3",
+    "ok": true,
+    "ms": 39040,
+    "fixes": [
+      "Lucía tiene una bicicleta nuevo. -> Lucía tiene una bicicleta nueva. (proofreader)",
+      "Su hermano juegan al fútbol con sus amigos. -> Su hermano juega al fútbol con sus amigos. (proofreader)"
+    ],
+    "llm_fixes": 2,
+    "quiz": "What does Lucía have?"
+  },
+  {
+    "group": "proofread",
+    "name": "es_clean_1",
+    "ok": true,
+    "ms": 16194,
+    "fixes": [],
+    "llm_fixes": 0,
+    "quiz": "What does Lucía have?"
+  },
+  {
+    "group": "proofread",
+    "name": "es_clean_2",
+    "ok": true,
+    "ms": 15980,
+    "fixes": [],
+    "llm_fixes": 0,
+    "quiz": "What does Lucía have?"
+  },
+  {
+    "group": "proofread",
+    "name": "es_clean_3",
+    "ok": true,
+    "ms": 18090,
+    "fixes": [],
+    "llm_fixes": 0,
+    "quiz": "What does Lucía have?"
+  },
+  {
+    "group": "proofread",
+    "name": "ja_seeded_errors_1",
+    "ok": true,
+    "ms": 28434,
+    "fixes": [
+      "かわいいでした -> かわいかったです (rule)",
+      "ねこを すき -> ねこが すき (rule)"
+    ],
+    "llm_fixes": 0,
+    "quiz": "Where did you go?"
+  },
+  {
+    "group": "proofread",
+    "name": "ja_seeded_errors_2",
+    "ok": true,
+    "ms": 22915,
+    "fixes": [
+      "かわいいでした -> かわいかったです (rule)",
+      "ねこを すき -> ねこが すき (rule)"
+    ],
+    "llm_fixes": 0,
+    "quiz": "Where did you go?"
+  },
+  {
+    "group": "proofread",
+    "name": "ja_seeded_errors_3",
+    "ok": true,
+    "ms": 22445,
+    "fixes": [
+      "かわいいでした -> かわいかったです (rule)",
+      "ねこを すき -> ねこが すき (rule)"
+    ],
+    "llm_fixes": 0,
+    "quiz": "Where did you go?"
+  },
+  {
+    "group": "proofread",
+    "name": "ja_clean_1",
+    "ok": true,
+    "ms": 27474,
+    "fixes": [],
+    "llm_fixes": 0,
+    "quiz": "Where did they go?"
+  },
+  {
+    "group": "proofread",
+    "name": "ja_clean_2",
+    "ok": true,
+    "ms": 22189,
+    "fixes": [],
+    "llm_fixes": 0,
+    "quiz": "Where did they go?"
+  },
+  {
+    "group": "proofread",
+    "name": "ja_clean_3",
+    "ok": true,
+    "ms": 22058,
+    "fixes": [],
+    "llm_fixes": 0,
+    "quiz": "Where did they go?"
+  },
+  {
+    "group": "proofread",
+    "name": "fresh_es_A2_a_birthday_party",
+    "ok": true,
+    "ms": 103799,
+    "generate_ms": 95954,
+    "sense_ok": true,
+    "rewrites": 0,
+    "problem": "",
+    "fixes": [],
+    "rejected": 0,
+    "quiz_translated": true,
+    "text": "María tiene 8 años. Hoy es su cumpleaños. Su madre prepara una fiesta en casa. Invita a todos sus amigos. En la mesa hay pasteles, helados y chocolate. Los amigos llegan con regalos. María se siente muy feliz. Todos cantan la canción del cumpleaños. María abre los regalos. Tiene un nuevo juguete. Después de la fiesta, María se va a dormir. Está muy contenta. Su madre dice: 'Feliz cumpleaños, hija'",
+    "english": "Maria is 8 years old. Today is her birthday. Her mother prepares a party at home. She invites all her friends. On the table there are cakes, ice creams, and chocolate.\nThe friends arrive with gifts. Maria feels very happy. Everyone sings the birthday song. Maria opens the gifts. She has a new toy.\nAfter the party, Maria goes to sleep. She is very happy. Her mother says: 'Happy birthday, daughter.'"
+  },
+  {
+    "group": "proofread",
+    "name": "fresh_es_A2_a_lost_cat",
+    "ok": true,
+    "ms": 101108,
+    "generate_ms": 92794,
+    "sense_ok": true,
+    "rewrites": 0,
+    "problem": "",
+    "fixes": [],
+    "rejected": 0,
+    "quiz_translated": true,
+    "text": "Ana tiene un gato llamado Max. Max es muy bonito y siempre juega con ella. Un día, Max se escapó de la casa. Ana buscó por toda la casa, pero no lo encontró. Ana preguntó a sus vecinos si habían visto a Max. Uno de ellos dijo que vio a Max en el parque. Ana fue al parque y lo encontró. Max estaba jugando con un pájaro. Ana lo abrazó y lo llevó a casa. Max estaba feliz de verla. Ana decidió poner u",
+    "english": "Ana has a cat named Max. Max is very pretty and always plays with her. One day, Max ran away from the house. Ana looked everywhere in the house, but did not find him. Ana asked her neighbors if they had seen Max. One of them said that he saw Max in the park. Ana went to the park and found him. Max was playing with a bird. Ana hugged him and took him home. Max was happy to see her. Ana decided to p"
+  },
+  {
+    "group": "proofread",
+    "name": "fresh_ja_A1_a_rainy_day",
+    "ok": false,
+    "ms": 196436,
+    "generate_ms": 121406,
+    "sense_ok": false,
+    "rewrites": 1,
+    "problem": "Sea cannot rain; person cannot sing with friend",
+    "fixes": [],
+    "rejected": 0,
+    "quiz_translated": true,
+    "text": "きのうは うみが あめ ふりました。わたしは おけいこ して いませんでした。おけいこ する ことは きらい です。 あめ ふる と はや なりました。わたしは うた う と とも なって しました。うた う ことは すき です。 あめ は おわり になりました。わたしは とも に おはなし しました。おはなし する ことは たのしい です。",
+    "english": ""
+  },
+  {
+    "group": "proofread",
+    "name": "fresh_ja_A1_a_visit_to_grandma",
+    "ok": true,
+    "ms": 57030,
+    "generate_ms": 61440,
+    "sense_ok": true,
+    "rewrites": 0,
+    "problem": "",
+    "fixes": [],
+    "rejected": 0,
+    "quiz_translated": true,
+    "text": "きのう、おばあちゃんのいえにいきました。おばあちゃんは、おひさまがきれいなときにおいしいお茶をのみます。",
+    "english": "Yesterday, I went to grandmother's house. Grandmother drinks delicious tea when the sun is nice."
+  }
+]

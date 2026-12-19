@@ -202,6 +202,14 @@ class MockLLM:
                 return self.STORIES[self._lang(messages)]
             if "bilingual dictionary" in system:
                 return self.GLOSSES[self._lang(messages)]
+            if "proofreader" in system:
+                return '{"sentences": []}'
+            if "grammar judge" in system:
+                return '{"answer": "A"}'
+            if "editor of graded readers" in system:
+                return json.dumps({"english": "A rough translation.", "makes_sense": True, "problem": ""})
+            if "translate reading-comprehension quizzes" in system:
+                return '{"questions": []}'  # invalid on purpose: originals are kept
             return self.ANALYSES[self._lang(messages)]
         if _is_profile_task(messages):
             return self.PROFILE_SUMMARY

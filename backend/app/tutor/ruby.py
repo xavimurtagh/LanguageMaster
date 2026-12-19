@@ -77,6 +77,34 @@ def _romaji(hira: str) -> str:
     return "".join(item["hepburn"] for item in _kakasi().convert(hira))
 
 
+@dataclass(frozen=True)
+class Morpheme:
+    surface: str
+    pos: str  # top-level part of speech, e.g. 形容詞
+    dictionary_form: str
+    normalized: str = ""  # canonical form: すき -> 好き, のり -> 乗る
+    begin: int = 0
+    end: int = 0
+
+
+def morphemes(text: str) -> list[Morpheme]:
+    """Sudachi morphemes (shared tokenizer and lock) for grammar checks."""
+    if not text:
+        return []
+    with _lock:
+        return [
+            Morpheme(
+                m.surface(),
+                m.part_of_speech()[0],
+                m.dictionary_form(),
+                m.normalized_form(),
+                m.begin(),
+                m.end(),
+            )
+            for m in _tokenizer().tokenize(text)
+        ]
+
+
 def _tokenize(text: str) -> list[_Unit]:
     with _lock:
         morphemes = [

@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     # for the default of 1). On a CPU an analysis outlasts a learner's turn, so
     # without this cap they pile up and fill every slot.
     analysis_concurrency: int = 1
+    # Proofread stories and adapted texts before the learner sees them (a second
+    # LLM call; ~30 s extra on a CPU, about a second on a GPU).
+    proofread_texts: bool = True
 
     # faster-whisper model size: tiny/base/small/medium/large-v3 (or distil variants)
     stt_model: str = "small"

@@ -86,8 +86,43 @@ def test_story_defaults_to_daily_topic_and_reuses_deck_words(client):
     data = story(client, user="r2").json()
     daily = client.get("/api/topics?user=r2").json()["daily"]
     assert data["topic"] == daily
-    prompt = spy.calls[-1][1]["content"]
+    writer = next(c for c in spy.calls if "graded-reader author" in c[0]["content"])
+    prompt = writer[1]["content"]
     assert "mercado" in prompt and daily in prompt
+
+
+def test_story_is_proofread_before_it_is_saved(client):
+    """A fix from the proofreader reaches the saved text, with a report."""
+
+    class Proofing(SpyLLM):
+        async def complete(self, messages, json_mode=False, temperature=None):
+            system = messages[0]["content"]
+            if "proofreader" in system:
+                self.calls.append(messages)
+                numbered = messages[1]["content"].splitlines()
+                n = next(int(line.split(".")[0]) for line in numbered if line[:1].isdigit() and "simpático" in line)
+                return json.dumps(
+                    {"sentences": [{"n": n, "ok": False, "fixed": "El vendedor es muy simpático y amable.", "why": "test"}]}
+                )
+            if "grammar judge" in system:
+                return '{"answer": "B"}'
+            return await super().complete(messages, json_mode, temperature)
+
+    spy = use_spy(Proofing())
+    data = story(client, user="p1").json()
+    assert any("proofreader" in c[0]["content"] for c in spy.calls)
+    assert "simpático y amable" in " ".join(data["paragraphs"])
+    assert data["proofread"]["fixes"][0]["by"] == "proofreader"
+    reopened = client.get(f"/api/reading/{data['id']}?user=p1").json()
+    assert "simpático y amable" in " ".join(reopened["paragraphs"])
+
+
+def test_proofreading_can_be_switched_off(client, monkeypatch):
+    monkeypatch.setattr(main_module.settings, "proofread_texts", False)
+    spy = use_spy(SpyLLM())
+    data = story(client, user="p2").json()
+    assert not any("proofreader" in c[0]["content"] for c in spy.calls)
+    assert "proofread" not in data
 
 
 def test_story_generation_failure_is_502(client):
@@ -237,3 +272,40 @@ def test_suggested_level_acceptance_is_logged_as_suggestion(client):
     )
     history = client.get("/api/progress?user=r14&lang=es").json()["level_history"]
     assert [h["source"] for h in history] == ["manual", "suggestion"]
+
+
+def test_nonsense_story_is_rewritten_through_the_api(client):
+    class Judge(SpyLLM):
+        def __init__(self):
+            super().__init__()
+            self.drafts = 0
+
+        async def complete(self, messages, json_mode=False, temperature=None):
+            system = messages[0]["content"]
+            if "graded-reader author" in system:
+                self.drafts += 1
+                self.calls.append(messages)
+            if "editor of graded readers" in system:
+                first = self.drafts == 1
+                return json.dumps({"english": "x", "makes_sense": not first, "problem": "nonsense" if first else ""})
+            return await super().complete(messages, json_mode, temperature)
+
+    spy = use_spy(Judge())
+    data = story(client, user="s1").json()
+    assert spy.drafts == 2
+    retry_prompt = [c for c in spy.calls if "graded-reader author" in c[0]["content"]][-1][-1]["content"]
+    assert "rejected because: nonsense" in retry_prompt
+    assert data["proofread"]["rewrites"] == 1 and data["proofread"]["sense_ok"] is True
+
+
+def test_text_that_stays_nonsense_is_never_saved(client):
+    class AlwaysNonsense(SpyLLM):
+        async def complete(self, messages, json_mode=False, temperature=None):
+            if "editor of graded readers" in messages[0]["content"]:
+                return json.dumps({"english": "x", "makes_sense": False, "problem": "the sea rained"})
+            return await super().complete(messages, json_mode, temperature)
+
+    use_spy(AlwaysNonsense())
+    resp = story(client, user="s2")
+    assert resp.status_code == 502 and "makes sense" in resp.json()["detail"]
+    assert client.get("/api/reading?user=s2&lang=es").json()["texts"] == []

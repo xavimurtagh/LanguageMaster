@@ -35,6 +35,9 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   adapted to your level. Tap any word for an in-context gloss and add it to your
   deck; listen per paragraph; answer a short comprehension check; then
   **"Discuss it with Kai"** — a voice conversation about what you just read.
+  Every text is **reviewed before you see it**: a sense check (nonsense is rewritten,
+  or refused), grammar proofreading with an A-or-B verification step, exact rules
+  for common Japanese errors, and an English quiz at A1–A2.
 - **Daily topic**: a fresh conversation starter each day on the Talk page.
 - **Weak-spot focus**: recurring error patterns (≥2×) are fed back into Kai's
   prompt so it creates natural chances to practise them.
@@ -52,7 +55,7 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/uvicorn app.main:app --reload      # http://localhost:8000
-.venv/bin/pytest                             # 308-test suite
+.venv/bin/pytest                             # 359-test suite
 
 # Frontend (terminal 2)
 cd frontend

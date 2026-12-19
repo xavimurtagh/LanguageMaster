@@ -17,7 +17,7 @@ from app.languages import LANGUAGES, LEVELS, tts_speed
 from app.models import GradeIn, OnboardingIn
 from app.providers import get_providers
 from app.store import Store
-from app.tutor import onboarding, reading, topics
+from app.tutor import onboarding, proofread, reading, topics
 from app.tutor.level import suggest_level
 from app.tutor.memory import update_profile_summary
 from app.tutor.scenarios import SCENARIOS
@@ -226,10 +226,29 @@ async def _create_text(user: str, lang: str, level: str, kind: str, topic, messa
     result = await reading.generate(llm, messages, LANGUAGES[lang])
     if result is None:
         raise HTTPException(502, "Kai couldn't write that one - please try again.")
+    content = result.model_dump(exclude={"title"})
+    if settings.proofread_texts:
+
+        async def rewrite(problem: str) -> reading.Reading | None:
+            note = (
+                f"\n\nAn earlier draft was rejected because: {problem or 'it did not make sense'}. "
+                "Write a new one in which every event follows logically."
+            )
+            retry = [*messages[:-1], {**messages[-1], "content": messages[-1]["content"] + note}]
+            return await reading.generate(llm, retry, LANGUAGES[lang])
+
+        result, report = await proofread.review(llm, LANGUAGES[lang], level, result, rewrite)
+        if report.sense_ok is False:
+            # Still nonsense after a rewrite: a broken text teaches nothing, so
+            # it is never saved or shown (measured: one A1 Japanese draft in four).
+            raise HTTPException(
+                502,
+                "Kai couldn't write a version that makes sense - please try again, "
+                "or pick another topic.",
+            )
+        content = result.model_dump(exclude={"title"}) | {"proofread": report.to_dict()}
     store: Store = app.state.store
-    text_id = store.add_text(
-        user, lang, level, kind, topic, result.title, result.model_dump(exclude={"title"})
-    )
+    text_id = store.add_text(user, lang, level, kind, topic, result.title, content)
     return _text_payload(store.get_text(text_id, user))
 
 

@@ -3,6 +3,7 @@ import re
 from app.languages import LanguageConfig
 from app.models import Correction, TurnAnalysis
 from app.providers.base import TEMP_PRECISE, LLMProvider
+from app.tutor.ja_grammar import find_errors
 from app.tutor.jsonparse import extract_json
 from app.tutor.prompts import build_analysis_messages
 from app.tutor.ruby import reading_of
@@ -75,6 +76,24 @@ def drop_correctly_used_vocab(analysis: TurnAnalysis, utterance: str) -> TurnAna
     return analysis
 
 
+def _with_rule_findings(corrections: list[Correction], utterance: str) -> list[Correction]:
+    """Add rule-detected errors the model missed (see ja_grammar)."""
+    out = list(corrections)
+    for fix in find_errors(utterance):
+        if any(_norm(fix.original) in _norm(c.original) for c in out):
+            continue
+        out.insert(
+            0,
+            Correction(
+                original=fix.original,
+                corrected=fix.corrected,
+                explanation=fix.explanation,
+                error_type=fix.error_type,
+            ),
+        )
+    return out[:3]
+
+
 def _norm(text: str) -> str:
     return _IGNORED.sub("", text.casefold())
 
@@ -98,6 +117,7 @@ async def run_analysis(
         return TurnAnalysis()
     analysis = drop_correctly_used_vocab(parse_analysis_json(raw), utterance)
     if lang.code == "ja":
+        analysis.corrections = _with_rule_findings(analysis.corrections, utterance)
         for item in analysis.new_vocab:
             item.reading = reading_of(item.term) or item.reading
     n_goals = len(goals) if goals else 0

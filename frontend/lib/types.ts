@@ -132,6 +132,24 @@ export interface ReadingText {
   glossary: GlossItem[];
   questions: ReadingQuestion[];
   ruby: RubySeg[][] | null;
+  proofread?: Proofread;
+}
+
+export interface ProofreadFix {
+  original: string;
+  corrected: string;
+  why: string;
+  by: "rule" | "proofreader";
+}
+
+export interface Proofread {
+  fixes: ProofreadFix[];
+  questions_translated: boolean;
+  rejected?: number;
+  sense_ok?: boolean | null;
+  sense_problem?: string;
+  rewrites?: number;
+  translation?: string;
 }
 
 export interface ReadingSummary {

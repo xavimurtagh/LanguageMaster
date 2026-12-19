@@ -167,3 +167,27 @@ def test_keeps_broad_correction_that_fixes_more_than_the_specific_ones():
     }
     a = parse_analysis_json(json.dumps(data))
     assert len(a.corrections) == 2  # the sentence-level one also carries sabo -> sé
+
+
+def test_rule_checker_adds_japanese_errors_the_model_missed():
+    class LLM:
+        async def complete(self, messages, json_mode=False, temperature=None):
+            return '{"corrections": [], "new_vocab": []}'
+
+    a = asyncio.run(
+        run_analysis(LLM(), LANGUAGES["ja"], "A1", "えいがを みました。とても たのしいでした。")
+    )
+    assert [(c.original, c.corrected) for c in a.corrections] == [("たのしいでした", "たのしかったです")]
+    assert a.corrections[0].error_type == "conjugation"
+
+
+def test_rule_checker_does_not_duplicate_a_model_correction():
+    class LLM:
+        async def complete(self, messages, json_mode=False, temperature=None):
+            return json.dumps(
+                {"corrections": [{"original": "とても たのしいでした", "corrected": "とても たのしかったです"}]},
+                ensure_ascii=False,
+            )
+
+    a = asyncio.run(run_analysis(LLM(), LANGUAGES["ja"], "A1", "とても たのしいでした。"))
+    assert len(a.corrections) == 1

@@ -285,6 +285,110 @@ async def check_reading(llm: OpenAICompatLLM) -> None:
         )
 
 
+def _seeded(lang, paragraphs: list[str], question: dict, title: str) -> "reading.Reading":
+    return reading.Reading.model_validate(
+        {"title": title, "paragraphs": paragraphs, "glossary": [], "questions": [question]}
+    )
+
+
+ES_BAD = [
+    "Lucía y su hermano van al parque los sábados. El parque es muy bonito y tranquilo.",
+    "Lucía tiene una bicicleta nuevo. Su hermano juegan al fútbol con sus amigos.",
+    "Después, ellos comen helado y vuelven a casa.",
+]
+ES_GOOD = [p.replace("bicicleta nuevo", "bicicleta nueva").replace("hermano juegan", "hermano juega") for p in ES_BAD]
+ES_Q = {"question": "What does Lucía have?", "options": ["A new bike", "A dog", "A ball"], "answer": 0}
+JA_BAD = [
+    "にちようびに、こうえんへ いきました。",
+    # 好き takes が: unambiguous. (The first seed, いぬが あいました, turned out to be
+    # grammatical - "the dog met someone" - so the model's "ok" was defensible.)
+    "こうえんで ねこを みました。わたしは ねこを すきです。とても かわいいでした。",
+    "それから、ともだちと ジュースを のみました。",
+]
+JA_GOOD = [p.replace("ねこを すきです", "ねこが すきです").replace("かわいいでした", "かわいかったです") for p in JA_BAD]
+JA_Q_JA = {"question": "どこへ いきましたか？", "options": ["こうえん", "がっこう", "みせ"], "answer": 0}
+JA_Q_EN = {"question": "Where did they go?", "options": ["A park", "A school", "A shop"], "answer": 0}
+
+
+async def check_proofread(llm: OpenAICompatLLM, runs: int = 3) -> None:
+    """Seeded errors must be fixed; clean text must come back untouched."""
+    from app.tutor.proofread import proofread
+
+    cases = [
+        ("es_seeded_errors", ES, "A2", _seeded(ES, ES_BAD, ES_Q, "Un sábado en el parque"),
+         ["bicicleta nueva", "hermano juega"], ["bicicleta nuevo", "hermano juegan"], None),
+        ("es_clean", ES, "A2", _seeded(ES, ES_GOOD, ES_Q, "Un sábado en el parque"), [], [], None),
+        ("ja_seeded_errors", JA, "A1", _seeded(JA, JA_BAD, JA_Q_JA, "にちようび"),
+         ["ねこが すきです", "かわいかったです"], ["ねこを すきです", "かわいいでした"], True),
+        ("ja_clean", JA, "A1", _seeded(JA, JA_GOOD, JA_Q_EN, "にちようび"), [], [], None),
+    ]
+    for name, lang, level, story, must_have, must_not, quiz_en in cases:
+        for run in range(runs):
+            t0 = time.monotonic()
+            fixed, report = await proofread(llm, lang, level, story.model_copy(deep=True))
+            body = " ".join(fixed.paragraphs)
+            by_llm = [f for f in report.fixes if f["by"] == "proofreader"]
+            if must_have:
+                ok = all(x in body for x in must_have) and not any(x in body for x in must_not)
+            else:
+                ok = not report.fixes and fixed.paragraphs == story.paragraphs
+            if quiz_en:
+                ok = ok and report.questions_translated
+            record(
+                "proofread",
+                f"{name}_{run + 1}",
+                ok,
+                ms_since(t0),
+                fixes=[f"{f['original']} -> {f['corrected']} ({f['by']})" for f in report.fixes],
+                llm_fixes=len(by_llm),
+                quiz=fixed.questions[0].question,
+            )
+
+    # Fresh stories, as a learner would get them: what does proofreading change?
+    from app.tutor.ja_grammar import find_errors
+    from app.tutor.proofread import in_english
+
+    from app.tutor.proofread import review
+
+    for lang, level, topic in (
+        (ES, "A2", "a birthday party"),
+        (ES, "A2", "a lost cat"),
+        (JA, "A1", "a rainy day"),
+        (JA, "A1", "a visit to grandma"),
+    ):
+        messages = reading.build_story_messages(lang, level, topic, [], None)
+        t0 = time.monotonic()
+        story = await reading.generate(llm, messages, lang)
+        gen_ms = ms_since(t0)
+        if story is None:
+            record("proofread", f"fresh_{lang.code}", False, gen_ms, error="generation failed")
+            continue
+
+        async def rewrite(problem: str, messages=messages, lang=lang):
+            note = f"\n\nAn earlier draft was rejected because: {problem}. Write a new one in which every event follows logically."
+            return await reading.generate(llm, [*messages[:-1], {**messages[-1], "content": messages[-1]["content"] + note}], lang)
+
+        t1 = time.monotonic()
+        fixed, report = await review(llm, lang, level, story, rewrite)
+        leftover = [f.original for p in fixed.paragraphs for f in find_errors(p)] if lang is JA else []
+        quiz_ok = level not in ("A1", "A2") or all(in_english(q.question, lang) for q in fixed.questions)
+        record(
+            "proofread",
+            f"fresh_{lang.code}_{level}_{topic.replace(' ', '_')}",
+            not leftover and quiz_ok and report.sense_ok is not False,
+            ms_since(t1),
+            generate_ms=round(gen_ms),
+            sense_ok=report.sense_ok,
+            rewrites=report.rewrites,
+            problem=report.sense_problem,
+            fixes=[f"{f['original']} -> {f['corrected']} ({f['by']})" for f in report.fixes],
+            rejected=report.rejected,
+            quiz_translated=report.questions_translated,
+            text=" ".join(fixed.paragraphs)[:400],
+            english=report.translation[:400],
+        )
+
+
 async def check_memory(llm: OpenAICompatLLM) -> None:
     convo = (
         "Learner: Hola, me llamo Marta y soy enfermera en Sevilla.\n"
@@ -559,6 +663,7 @@ async def run_llm(settings: Settings) -> None:
     await check_goals(llm)
     await check_placement(llm)
     await check_reading(llm)
+    await check_proofread(llm)
     await check_memory(llm)
 
 

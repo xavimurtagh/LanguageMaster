@@ -5,7 +5,7 @@ import NavLinks from "@/components/NavLinks";
 import TappableText from "@/components/TappableText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { BACKEND_URL } from "@/lib/config";
-import type { Gloss, Profile, ReadingSummary, ReadingText, Topics } from "@/lib/types";
+import type { Gloss, Profile, Proofread, ReadingSummary, ReadingText, Topics } from "@/lib/types";
 
 const USER = "default";
 const LANG_NAMES: Record<string, string> = { es: "Spanish", ja: "Japanese" };
@@ -265,8 +265,8 @@ export default function ReadPage() {
             </button>
             {busy && elapsed >= 10 && (
               <p className="muted" role="status">
-                Writing a whole graded text takes a while — up to a couple of minutes if
-                Kai runs on a computer without a graphics card.
+                Kai writes the text, then proofreads it. That takes a while — up to a
+                couple of minutes if Kai runs on a computer without a graphics card.
               </p>
             )}
             {error && <p className="error-text">{error}</p>}
@@ -313,6 +313,7 @@ export default function ReadPage() {
                   <span className="muted">
                     {text.level} · {text.kind === "adapted" ? "adapted text" : text.topic}
                   </span>
+                  {text.proofread && <ProofreadNote report={text.proofread} />}
                 </div>
                 <div className="reader-actions">
                   {isJa && (
@@ -465,6 +466,13 @@ export default function ReadPage() {
                 </div>
               )}
 
+              {text.proofread?.translation && (
+                <details className="side-box translation">
+                  <summary>Rough English translation — check yourself after reading</summary>
+                  <p>{text.proofread.translation}</p>
+                </details>
+              )}
+
               <a className="start-link" href={`/?text=${text.id}`}>
                 Discuss it with Kai →
               </a>
@@ -473,5 +481,29 @@ export default function ReadPage() {
         </section>
       </main>
     </>
+  );
+}
+
+/** "Checked by Kai" - what the proofreading pass changed, if anything. Seeing a
+ * corrected mistake is itself useful input, and it keeps the app honest. */
+function ProofreadNote({ report }: { report: Proofread }) {
+  const n = report.fixes.length;
+  if (n === 0) {
+    return <p className="proofread muted">✓ Proofread by Kai — no mistakes found</p>;
+  }
+  return (
+    <details className="proofread muted">
+      <summary>
+        ✓ Proofread by Kai — fixed {n} {n === 1 ? "mistake" : "mistakes"}
+      </summary>
+      <ul>
+        {report.fixes.map((f, i) => (
+          <li key={i}>
+            <s>{f.original}</s> → <strong>{f.corrected}</strong>
+            {f.why && <span> · {f.why}</span>}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

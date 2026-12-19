@@ -303,3 +303,13 @@ button.word:hover, button.word:focus-visible { background: #23374a; outline: non
 .journal li { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.5rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
 @media (max-width: 600px) { .journal li { grid-template-columns: 1fr; gap: 0.1rem; } }
 .privacy { border: 1px solid #4a2a2d; }
+
+/* Proofreading note under a reader title */
+.proofread { margin: 0.35rem 0 0; font-size: 0.85rem; }
+.proofread summary { cursor: pointer; }
+.proofread ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.proofread li { margin: 0.15rem 0; }
+.proofread s { color: #d98080; }
+.proofread strong { color: var(--accent); font-weight: 600; }
+.translation summary { cursor: pointer; color: var(--dim); }
+.translation p { margin: 0.6rem 0 0; line-height: 1.6; }
