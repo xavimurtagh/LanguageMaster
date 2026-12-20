@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     phoneme_model_dir: str = "models/phoneme"
 
     db_path: str = "languagemaster.db"
+    # Spoken audio for course content is made once and kept here (a few MB per
+    # language), so lessons cost no speech synthesis after the first learner.
+    audio_cache_dir: str = "audio-cache"
 
     # -- accounts & hosting ---------------------------------------------------
     # "accounts": every visitor gets a guest account (optionally named with a

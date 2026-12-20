@@ -81,6 +81,8 @@ consistent online backups with SQLite's backup API, safe while the app runs:
 Copy `/data/backups` off the server (e.g. `docker compose cp app:/data/backups ./backups`
 then rsync / restic). To restore: stop `app`, put the backup in place as
 `/data/languagemaster.db` (delete any `-wal`/`-shm` files next to it), start `app`.
+`/data/audio-cache` holds spoken audio for the course; it rebuilds itself, so it
+doesn't need backing up.
 
 **Updates.** `git pull && docker compose up -d --build`. The database schema
 migrates itself on start. Back up first.

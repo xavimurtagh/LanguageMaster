@@ -1,0 +1,481 @@
+"""Turns course content into lessons of exercises - by code, not by a model.
+
+Each unit becomes five lessons (two of words, grammar, phrases, conversation)
+and each kana set one lesson. Exercises are shuffled from a seed, so a retry
+can mix things up while a given seed always gives the same lesson (testable,
+and cache-friendly).
+
+Exercise kinds the player understands:
+  info    - a card that teaches (word, grammar point, dialogue, kana)
+  choose  - pick one of several choices; `answer` is the index
+  tiles   - build a sentence from word tiles; `answer` is the token list
+  type    - type the answer; checked on the server (`accepted`)
+  speak   - say it; the pronunciation coach listens (never blocks progress)
+"""
+
+import random
+from dataclasses import dataclass
+from functools import lru_cache
+
+from app.course import content, kana
+from app.course.answers import ja_romaji
+from app.course.content import Phrase, Unit, Word
+
+LESSONS = [
+    ("words1", "New words"),
+    ("words2", "More words"),
+    ("grammar", "How it works"),
+    ("phrases", "Phrases"),
+    ("dialogue", "Conversation"),
+]
+LESSON_IDS = [k for k, _ in LESSONS]
+
+
+@dataclass
+class Ctx:
+    lang: str
+    rng: random.Random
+    n: int = 0
+
+    def next_id(self, kind: str) -> str:
+        self.n += 1
+        return f"{kind}-{self.n}"
+
+
+def _roma(lang: str, text: str) -> str | None:
+    return ja_romaji(text) if lang == "ja" else None
+
+
+def _t(lang: str, text: str) -> dict:
+    """A piece of target-language text, with romaji for Japanese."""
+    return {"text": text, "lang": lang, "roma": _roma(lang, text)}
+
+
+def _en(text: str) -> dict:
+    return {"text": text, "lang": "en", "roma": None}
+
+
+def _choose(ctx: Ctx, skill, instruction, prompt, right: dict, wrong: list[dict], **extra) -> dict:
+    choices = [right, *wrong]
+    ctx.rng.shuffle(choices)
+    return {
+        "id": ctx.next_id("choose"),
+        "kind": "choose",
+        "skill": skill,
+        "instruction": instruction,
+        "prompt": prompt,
+        "choices": choices,
+        "answer": choices.index(right),
+        **extra,
+    }
+
+
+def _pick(ctx: Ctx, pool: list, exclude, k: int = 3) -> list:
+    seen = set(exclude)
+    unique = []
+    for item in pool:
+        if item not in seen:
+            seen.add(item)
+            unique.append(item)
+    near, far = unique[:12], unique[12:]  # same unit first: harder, more useful
+    ctx.rng.shuffle(near)
+    ctx.rng.shuffle(far)
+    return (near + far)[:k]
+
+
+# -- words -------------------------------------------------------------------
+
+
+def _word_pools(unit: Unit) -> tuple[list[str], list[str]]:
+    """Distractor pools for terms and meanings: this unit first, then the rest."""
+    others = [w for u in content.units(unit.lang) if u.id != unit.id for w in u.words]
+    words = list(unit.words) + others
+    return [w.term for w in words], [w.meaning for w in words]
+
+
+def _word_info(ctx: Ctx, w: Word) -> dict:
+    return {
+        "id": ctx.next_id("info"),
+        "kind": "info",
+        "skill": "intro",
+        "info": {
+            "type": "word",
+            "term": w.term,
+            "roma": _roma(ctx.lang, w.term),
+            "meaning": w.meaning,
+            "example": w.example,
+            "example_roma": _roma(ctx.lang, w.example),
+            "example_en": w.example_en,
+        },
+        "prompt": {"audio": _speakable(w.term), "lang": ctx.lang},
+        "term": w.term,
+    }
+
+
+def _speakable(term: str) -> str:
+    return term.replace("〜", "")
+
+
+def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int) -> list[dict]:
+    terms, meanings = _word_pools(unit)
+    lang = ctx.lang
+    out = []
+    listen = {w.term for w in ctx.rng.sample(words, (len(words) + 1) // 2)}
+    for w in words:
+        out.append(_choose(
+            ctx, "meaning", "What does this mean?", {**_t(lang, w.term), "audio": _speakable(w.term)},
+            _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
+            term=w.term,
+        ))
+        out.append(_choose(
+            ctx, "recall", "Pick the word", _en(w.meaning),
+            _t(lang, w.term), [_t(lang, t) for t in _pick(ctx, terms, [w.term])],
+            term=w.term,
+        ))
+        if w.term not in listen:
+            continue
+        out.append(_choose(
+            ctx, "listening", "What did you hear?",
+            {"text": None, "lang": lang, "audio": _speakable(w.term), "roma": None},
+            _t(lang, w.term), [_t(lang, t) for t in _pick(ctx, terms, [w.term])],
+            term=w.term,
+        ))
+    ctx.rng.shuffle(out)
+    # Typing comes last: recall is hardest once the words are familiar.
+    typeable = [w for w in words if not w.term.startswith("〜")]
+    for w in ctx.rng.sample(typeable, min(typed, len(typeable))):
+        out.append({
+            "id": ctx.next_id("type"),
+            "kind": "type",
+            "skill": "recall",
+            "instruction": _type_instruction(lang),
+            "prompt": _en(w.meaning),
+            "accepted": [w.term] + _article_free(lang, w.term),
+            "answer_lang": lang,
+            "term": w.term,
+        })
+    return out
+
+
+def _article_free(lang: str, term: str) -> list[str]:
+    """'el café' also accepts 'café' - the article is shown in the answer, though."""
+    if lang != "es":
+        return []
+    first, _, rest = term.partition(" ")
+    return [rest] if first.lower() in {"el", "la", "los", "las", "un", "una"} and rest else []
+
+
+def _type_instruction(lang: str) -> str:
+    return "Type it in Japanese (kana or romaji)" if lang == "ja" else "Type it in Spanish"
+
+
+def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
+    half = (len(unit.words) + 1) // 2
+    new = unit.words[:half] if part == 1 else unit.words[half:]
+    items = [_word_info(ctx, w) for w in new]
+    drills = _word_drills(ctx, unit, new, typed=2)
+    if part == 2:  # a quick look back at the first half
+        terms, meanings = _word_pools(unit)
+        for w in ctx.rng.sample(unit.words[:half], min(3, half)):
+            drills.insert(ctx.rng.randrange(len(drills) - 1), _choose(
+                ctx, "review", "Remember this one?", {**_t(ctx.lang, w.term), "audio": _speakable(w.term)},
+                _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
+                term=w.term,
+            ))
+    return items + drills
+
+
+# -- sentences ---------------------------------------------------------------
+
+
+def _tiles(ctx: Ctx, phrase: Phrase, unit: Unit, skill="sentence") -> dict:
+    tokens = content.phrase_tokens(phrase)
+    others = [t for p in unit.phrases if p is not phrase for t in content.phrase_tokens(p)]
+    extra = _pick(ctx, others, tokens, k=2 if len(tokens) < 6 else 3)
+    tiles = tokens + extra
+    ctx.rng.shuffle(tiles)
+    return {
+        "id": ctx.next_id("tiles"),
+        "kind": "tiles",
+        "skill": skill,
+        "instruction": "Build the sentence",
+        "prompt": _en(phrase.en),
+        "tiles": tiles,
+        "answer": tokens,
+        "full": _t(ctx.lang, phrase.text),
+        "lang": ctx.lang,
+    }
+
+
+def _speak(ctx: Ctx, text: str, en: str) -> dict:
+    return {
+        "id": ctx.next_id("speak"),
+        "kind": "speak",
+        "skill": "speaking",
+        "instruction": "Say it out loud",
+        "prompt": {**_t(ctx.lang, text), "audio": text, "en": en},
+    }
+
+
+def _grammar_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
+    out = []
+    for g in unit.grammar:
+        out.append({
+            "id": ctx.next_id("info"),
+            "kind": "info",
+            "skill": "intro",
+            "info": {
+                "type": "grammar",
+                "title": g.title,
+                "body": " ".join(g.explanation.split()),
+                "examples": [
+                    {**_t(ctx.lang, t), "en": en} for t, en in g.examples
+                ],
+            },
+        })
+        practice = []
+        for c in g.practice:
+            practice.append(_choose(
+                ctx, "grammar", "Fill the gap",
+                {**_t(ctx.lang, c.sentence), "en": c.en},
+                _t(ctx.lang, c.options[c.answer]),
+                [_t(ctx.lang, o) for i, o in enumerate(c.options) if i != c.answer],
+                explain=c.explain,
+                full=_t(ctx.lang, c.sentence.replace("___", c.options[c.answer])),
+            ))
+        ctx.rng.shuffle(practice)
+        out.extend(practice)
+    for p in ctx.rng.sample(unit.phrases, min(2, len(unit.phrases))):
+        out.append(_tiles(ctx, p, unit))
+    return out
+
+
+def _phrases_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
+    phrases = list(unit.phrases)
+    out = []
+    for p in phrases:
+        out.append(_tiles(ctx, p, unit))
+    ctx.rng.shuffle(out)
+    dictation = ctx.rng.sample(phrases, min(2, len(phrases)))
+    for p in dictation:
+        out.append({
+            "id": ctx.next_id("type"),
+            "kind": "type",
+            "skill": "listening",
+            "instruction": "Type what you hear",
+            "prompt": {"text": None, "lang": ctx.lang, "audio": p.text, "roma": None, "en": p.en},
+            "accepted": [p.text],
+            "answer_lang": ctx.lang,
+        })
+    rest = [p for p in phrases if p not in dictation] or phrases
+    for p in ctx.rng.sample(rest, min(2, len(rest))):
+        out.append({
+            "id": ctx.next_id("type"),
+            "kind": "type",
+            "skill": "recall",
+            "instruction": _type_instruction(ctx.lang),
+            "prompt": _en(p.en),
+            "accepted": [p.text, *p.accept],
+            "answer_lang": ctx.lang,
+        })
+    for p in ctx.rng.sample(phrases, min(2, len(phrases))):
+        out.append(_speak(ctx, p.text, p.en))
+    return out
+
+
+def _dialogue_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
+    lines = unit.dialogue
+    out = [{
+        "id": ctx.next_id("info"),
+        "kind": "info",
+        "skill": "intro",
+        "info": {
+            "type": "dialogue",
+            "title": unit.title_en,
+            "lines": [{"speaker": l.speaker, **_t(ctx.lang, l.text), "en": l.en} for l in lines],
+        },
+    }]
+    ens = [l.en for l in lines] + [p.en for p in unit.phrases]
+    drills = []
+    for i, line in enumerate(lines):
+        if i % 2 == 0:
+            drills.append(_choose(
+                ctx, "listening", f"Listen: what does {line.speaker} say?",
+                {"text": None, "lang": ctx.lang, "audio": line.text, "roma": None},
+                _en(line.en), [_en(e) for e in _pick(ctx, ens, [line.en])],
+                full=_t(ctx.lang, line.text),
+            ))
+        else:
+            drills.append(_choose(
+                ctx, "reading", "What does this mean?",
+                {**_t(ctx.lang, line.text), "audio": line.text},
+                _en(line.en), [_en(e) for e in _pick(ctx, ens, [line.en])],
+            ))
+    out.extend(drills)
+    # Answer for yourself: the reply lines become tiles and speaking practice.
+    replies = [l for i, l in enumerate(lines) if i % 2 == 1] or list(lines)
+    for line in replies[:2]:
+        out.append(_tiles(ctx, Phrase(text=line.text, en=line.en, tokens=_line_tokens(ctx, line.text)), unit, "sentence"))
+    out.append(_speak(ctx, replies[0].text, replies[0].en))
+    return out
+
+
+def _line_tokens(ctx: Ctx, text: str) -> list[str] | None:
+    """Dialogue lines have no hand-written tiles; Japanese splits on its spaces
+    (beginner text is written with spaces between phrases)."""
+    if ctx.lang != "ja":
+        return None
+    return [t.strip("、。？！") for t in text.replace("、", " ").replace("。", " ").split() if t.strip("、。？！")]
+
+
+_BUILDERS = {
+    "words1": lambda ctx, u: _words_lesson(ctx, u, 1),
+    "words2": lambda ctx, u: _words_lesson(ctx, u, 2),
+    "grammar": _grammar_lesson,
+    "phrases": _phrases_lesson,
+    "dialogue": _dialogue_lesson,
+}
+
+
+def unit_lesson(unit: Unit, lesson: str, seed: int = 0) -> list[dict]:
+    if lesson not in _BUILDERS:
+        raise KeyError(lesson)
+    ctx = Ctx(unit.lang, random.Random(f"{unit.id}:{lesson}:{seed}"))
+    return _BUILDERS[lesson](ctx, unit)
+
+
+def lesson_terms(unit: Unit, lesson: str) -> list[Word]:
+    """Words that go into the review deck when this lesson is completed."""
+    half = (len(unit.words) + 1) // 2
+    if lesson == "words1":
+        return list(unit.words[:half])
+    if lesson == "words2":
+        return list(unit.words[half:])
+    return []
+
+
+# -- kana --------------------------------------------------------------------
+
+_NOT_A_SOUND = {"っ", "ッ", "ー"}
+_SIGNS = {
+    "っ": "A small っ isn't a sound: it's a short pause that doubles the next consonant. "
+          "がっこう = ga-k-kou.",
+    "ッ": "Small ッ works like small っ: a tiny pause. ベッド = be-d-do.",
+    "ー": "The long mark ー holds the vowel before it: ケーキ = keeki, コーヒー = koohii.",
+}
+
+
+def kana_lesson(set_id: str, seed: int = 0) -> list[dict]:
+    found = kana.set_by_id(set_id)
+    if found is None:
+        raise KeyError(set_id)
+    _sid, title, script, chars = found
+    mnemonics, sets = content.kana_content()
+    meta = sets[set_id]
+    ctx = Ctx("ja", random.Random(f"kana:{set_id}:{seed}"))
+    known = kana.known_before(set_id)
+    sounds = [(k, r) for k, r in chars if k not in _NOT_A_SOUND]
+
+    out: list[dict] = [{
+        "id": ctx.next_id("info"),
+        "kind": "info",
+        "skill": "intro",
+        "info": {"type": "kana-set", "title": title, "body": meta.intro, "script": script,
+                 "grid": [{"kana": k, "romaji": r} for k, r in chars]},
+    }]
+    if len(sounds) <= 12:  # one card per character; bigger sets teach the pattern instead
+        for k, r in sounds:
+            out.append({
+                "id": ctx.next_id("info"),
+                "kind": "info",
+                "skill": "intro",
+                "info": {"type": "kana", "kana": k, "romaji": r, "mnemonic": mnemonics.get(k, "")},
+                "prompt": {"audio": k, "lang": "ja"},
+            })
+    for k in _SIGNS:
+        if k in dict(chars):
+            out.append({
+                "id": ctx.next_id("info"),
+                "kind": "info",
+                "skill": "intro",
+                "info": {"type": "kana", "kana": k, "romaji": dict(chars)[k], "mnemonic": _SIGNS[k]},
+            })
+
+    same_script = [(k, r) for s in kana.SETS if s[2] == script for k, r in s[3]
+                   if k in known and k not in _NOT_A_SOUND]
+    pool_kana = [k for k, _ in sounds] + [k for k, _ in same_script]
+    pool_roma = [r for _, r in sounds] + [r for _, r in same_script]
+    quiz = sounds if len(sounds) <= 10 else ctx.rng.sample(sounds, 10)
+    drills = []
+    for k, r in quiz:
+        drills.append(_choose(
+            ctx, "kana", "Which sound is this?", {"text": k, "lang": "ja", "roma": None, "big": True},
+            _en(r), [_en(x) for x in _pick(ctx, pool_roma, [r])], term=k,
+        ))
+        drills.append(_choose(
+            ctx, "listening", "Which one did you hear?",
+            {"text": None, "lang": "ja", "audio": k, "roma": None},
+            {"text": k, "lang": "ja", "roma": None},
+            [{"text": x, "lang": "ja", "roma": None} for x in _pick(ctx, pool_kana, [k])], term=k,
+        ))
+    ctx.rng.shuffle(drills)
+    for k, r in quiz[: min(6, len(quiz))]:
+        drills.append(_choose(
+            ctx, "kana", f"Find “{r}”", _en(r),
+            {"text": k, "lang": "ja", "roma": None},
+            [{"text": x, "lang": "ja", "roma": None} for x in _pick(ctx, pool_kana, [k])], term=k,
+        ))
+    out.extend(drills)
+
+    # Read real words built only from what's been taught so far.
+    meanings = [w.meaning for s in sets.values() for w in s.words]
+    for w in meta.words:
+        out.append(_choose(
+            ctx, "reading", "Read it: what does it mean?",
+            {"text": w.word, "lang": "ja", "roma": None, "audio": w.word, "big": True},
+            _en(w.meaning), [_en(m) for m in _pick(ctx, [x.meaning for x in meta.words] + meanings, [w.meaning])],
+            full={"text": w.word, "lang": "ja", "roma": ja_romaji(w.word)},
+        ))
+    for w in ctx.rng.sample(meta.words, min(3, len(meta.words))):
+        out.append({
+            "id": ctx.next_id("type"),
+            "kind": "type",
+            "skill": "reading",
+            "instruction": "Type how it sounds in romaji",
+            "prompt": {"text": w.word, "lang": "ja", "roma": None, "big": True, "en": w.meaning},
+            "accepted": [w.word],
+            "answer_lang": "ja",
+        })
+    return out
+
+
+def kana_cards(set_id: str) -> list[tuple[str, str, str]]:
+    """(word, reading, meaning) for the review deck after a kana lesson."""
+    _mn, sets = content.kana_content()
+    return [(w.word, w.word, w.meaning) for w in sets[set_id].words]
+
+
+# -- audio whitelist ---------------------------------------------------------
+
+
+@lru_cache(maxsize=None)
+def course_texts(lang: str) -> frozenset[str]:
+    """Every string the course may ask to hear. Only these are cached on disk,
+    so audio for the whole course is made once and then served for free."""
+    out: set[str] = set()
+    for u in content.units(lang):
+        for w in u.words:
+            out.update({_speakable(w.term), w.example})
+        for g in u.grammar:
+            out.update(t for t, _ in g.examples)
+        for p in u.phrases:
+            out.add(p.text)
+        for l in u.dialogue:
+            out.add(l.text)
+    if lang == "ja":
+        _mn, sets = content.kana_content()
+        for s in kana.SETS:
+            out.update(k for k, _ in s[3] if k not in _NOT_A_SOUND)
+        for meta in sets.values():
+            out.update(w.word for w in meta.words)
+    return frozenset(out)

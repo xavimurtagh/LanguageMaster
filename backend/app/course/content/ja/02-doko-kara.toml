@@ -1,0 +1,163 @@
+id = "ja-02"
+order = 2
+level = "A1"
+title = "どこから きましたか"
+title_en = "Where are you from?"
+can_do = "Say where you are from and ask simple yes/no questions"
+after_kana = "k6"
+
+[[words]]
+term = "はい"
+meaning = "yes"
+example = "はい、そうです。"
+example_en = "Yes, that's right."
+
+[[words]]
+term = "いいえ"
+meaning = "no"
+example = "いいえ、ちがいます。"
+example_en = "No, that's not right."
+
+[[words]]
+term = "か"
+meaning = "(question marker at the end of a sentence)"
+example = "がくせいですか。"
+example_en = "Are you a student?"
+
+[[words]]
+term = "どこ"
+meaning = "where"
+example = "どこから きましたか。"
+example_en = "Where are you from? (lit. where did you come from?)"
+
+[[words]]
+term = "から"
+meaning = "from"
+example = "メキシコから きました。"
+example_en = "I'm from Mexico. (lit. I came from Mexico.)"
+
+[[words]]
+term = "きました"
+meaning = "came"
+example = "スペインから きました。"
+example_en = "I'm from Spain."
+
+[[words]]
+term = "にほん"
+meaning = "Japan"
+example = "にほんは きれいです。"
+example_en = "Japan is beautiful."
+
+[[words]]
+term = "〜じん"
+meaning = "(person) from a country: にほんじん = Japanese person"
+example = "わたしは にほんじんです。"
+example_en = "I'm Japanese."
+
+[[words]]
+term = "アメリカ"
+meaning = "America, the USA"
+example = "アメリカから きました。"
+example_en = "I'm from the USA."
+
+[[words]]
+term = "イギリス"
+meaning = "the UK, Britain"
+example = "イギリスじんですか。"
+example_en = "Are you British?"
+
+[[words]]
+term = "スペイン"
+meaning = "Spain"
+example = "スペインから きました。"
+example_en = "I'm from Spain."
+
+[[words]]
+term = "そうです"
+meaning = "that's right"
+example = "はい、そうです。"
+example_en = "Yes, that's right."
+
+[[grammar]]
+title = "Questions with か"
+explanation = """
+Turn a statement into a question by adding **か** at the end - no change in word order: \
+*がくせいです* (I'm a student) → *がくせいですか* (Are you a student?). Answer with **はい** (yes) \
+or **いいえ** (no).
+"""
+examples = [
+  ["にほんじんですか。", "Are you Japanese?"],
+  ["はい、にほんじんです。", "Yes, I'm Japanese."],
+]
+
+[[grammar.practice]]
+sentence = "アメリカじんです___。"
+options = ["か", "は"]
+answer = 0
+en = "Are you American?"
+explain = "か at the end makes a question."
+
+[[grammar]]
+title = "〜から きました - I'm from…"
+explanation = """
+To say where you're from, say *(place)***から きました** - "I came from (place)". **から** \
+means "from". The country + **じん** means a person from there: *スペインじん* (a Spaniard).
+"""
+examples = [
+  ["イギリスから きました。", "I'm from the UK."],
+  ["わたしは メキシコじんです。", "I'm Mexican."],
+]
+
+[[grammar.practice]]
+sentence = "スペイン___ きました。"
+options = ["から", "は", "か"]
+answer = 0
+en = "I'm from Spain."
+explain = "から = from."
+
+[[grammar.practice]]
+sentence = "わたしは にほん___です。"
+options = ["じん", "から"]
+answer = 0
+en = "I'm Japanese."
+explain = "Country + じん = a person from that country."
+
+[[phrases]]
+text = "どこから きましたか。"
+en = "Where are you from?"
+tokens = ["どこ", "から", "きました", "か"]
+
+[[phrases]]
+text = "アメリカから きました。"
+en = "I'm from the USA."
+tokens = ["アメリカ", "から", "きました"]
+
+[[phrases]]
+text = "にほんじんですか。"
+en = "Are you Japanese?"
+tokens = ["にほんじん", "です", "か"]
+
+[[phrases]]
+text = "はい、そうです。"
+en = "Yes, that's right."
+tokens = ["はい", "そうです"]
+
+[[phrases]]
+text = "いいえ、スペインじんです。"
+en = "No, I'm Spanish."
+tokens = ["いいえ", "スペインじん", "です"]
+
+[[dialogue]]
+speaker = "たなか"
+text = "アナさんは どこから きましたか。"
+en = "Ana, where are you from?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "スペインから きました。たなかさんは にほんじんですか。"
+en = "I'm from Spain. Are you Japanese, Mr./Ms. Tanaka?"
+
+[[dialogue]]
+speaker = "たなか"
+text = "はい、そうです。"
+en = "Yes, that's right."

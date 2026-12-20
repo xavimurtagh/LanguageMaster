@@ -147,7 +147,7 @@ export default function LoginPage() {
                 </button>
               </form>
               <p className="muted">
-                New here? You don&apos;t need an account to start - just <a href="/">start talking</a>.
+                New here? You don&apos;t need an account to start - just <a href="/">start learning</a>.
               </p>
             </>
           )}

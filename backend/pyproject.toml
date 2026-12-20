@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "languagemaster-backend"
 version = "0.1.0"
 description = "LanguageMaster backend: voice-loop tutor pipeline (STT -> LLM -> TTS), FSRS review, learner memory"
-requires-python = ">=3.10"
+requires-python = ">=3.11"  # tomllib (course content)
 dependencies = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",  # [standard] brings the WebSocket library
@@ -34,6 +34,9 @@ local = [
 
 [tool.setuptools.packages.find]
 include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.course" = ["content/*/*.toml"]  # the course itself
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

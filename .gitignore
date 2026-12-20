@@ -12,3 +12,4 @@ models/
 .next/
 *.tsbuildinfo
 frontend/out/
+audio-cache/

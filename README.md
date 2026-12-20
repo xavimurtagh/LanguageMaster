@@ -10,8 +10,8 @@ review built from your own conversations.
 light (non-intrusive) advertising, not subscriptions.
 
 > **Status: Phase 1 built and running end to end on real open-source models**
-> (talk, placement, roleplays, reading studio with proofreading, pronunciation
-> coach, review, progress), with accounts and a one-command deploy
+> (a structured **Learn path** course, talk, placement, roleplays, reading studio
+> with proofreading, pronunciation coach, review, progress), with accounts and a one-command deploy
 > ([`docs/DEPLOY.md`](docs/DEPLOY.md)). Measurements: [`docs/REAL_MODELS.md`](docs/REAL_MODELS.md).
 > Scope, research basis and roadmap: **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)**.
 
@@ -23,6 +23,19 @@ recent turns, Japanese **furigana/romaji** rendering (Sudachi readings plus a ha
 counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, 一分→いっぷん,
 四月→しがつ, 市場→いちば), and per-turn latency readouts.
 
+- **Learn path** (`/`, the home page): a structured beginner course that needs no
+  AI model to run. Japanese starts with **hiragana and katakana** (17 short sets,
+  with memory aids, listening and real words built only from kana you've learned),
+  then units; Spanish starts with units. Each unit has five ~5-minute lessons -
+  new words, more words, how it works (grammar), phrases, conversation - using six
+  exercise types: pick the meaning, pick the word, listen and choose, build the
+  sentence from tiles, type it (accents and long vowels get a kind "almost"; Japanese
+  can be typed in kana, kanji or romaji), and say it (checked by the pronunciation
+  coach). Mistakes come back at the end of the lesson; finished lessons put their
+  words into your review deck. A **Today** box shows the next lesson, words due and
+  a nudge to talk with Kai. Audio is made once per sentence and cached, so the
+  course costs almost nothing to serve. Content is plain TOML that's easy to review
+  ([how to add a unit](#adding-course-content)).
 - **Placement onboarding** (`/onboarding`, ~2 min): CEFR can-do self-assessment
   (one band at a time), three short spoken-or-typed prompts scored by the model,
   combined conservatively; plus goal + interests to seed Kai's memory.
@@ -45,7 +58,7 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   and word by word; Japanese beat by beat (long vowels, っ, ん). Practise Kai's own
   sentences from your conversations, your deck examples, or sound drills; recurring
   weak sounds show up on Progress.
-- **Daily topic**: a fresh conversation starter each day on the Talk page.
+- **Daily topic**: a fresh conversation starter each day on the Talk page (`/talk`).
 - **Weak-spot focus**: recurring error patterns (≥2×) are fed back into Kai's
   prompt so it creates natural chances to practise them.
 - **Progress & journal** (`/progress`): days practised (no streaks, no guilt),
@@ -140,6 +153,16 @@ LM_LLM_MODEL=llama-3.3-70b-versatile \
 
 Configuration is all env vars with the `LM_` prefix — see `backend/app/config.py`.
 `/review` is the FSRS flashcard queue built from your own conversations.
+
+## Adding course content
+
+Units live in `backend/app/course/content/<lang>/NN-name.toml`: words (with an
+example each), grammar notes with fill-the-gap practice, phrases (with tiles for
+Japanese) and a short dialogue. Exercises are generated from them by code. Kana
+sets and their memory aids are in `content/ja/kana.toml`. `tests/test_course.py`
+checks every edit: Japanese units may only use kana taught before them
+(`after_kana`), pass the Japanese grammar rules, and have readable romaji; Spanish
+keeps its accents and opening ¿ ¡; every exercise must be answerable.
 
 ## The idea in one loop
 1. You talk (voice or text) in your target language.

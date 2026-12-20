@@ -316,6 +316,18 @@ task-based roleplays with live missions, level suggestions.
 (docs/REAL_MODELS.md). ✅ Accounts (guest-first, optional username + password,
 recovery code, no email) and a one-server Docker deploy with HTTPS (docs/DEPLOY.md).
 
+### Phase 1.5 — A free course anyone can start today 🟡
+The free core is curated content plus deterministic exercises plus cached audio:
+no per-learner model cost, so it can serve many learners from a small server.
+The AI conversation partner becomes the premium tier once people use the app.
+- ✅ **Learn path**: kana course (hiragana + katakana, 17 sets with memory aids),
+  A1 units (Spanish 5, Japanese 3), five lessons per unit, six exercise types,
+  kind answer checking (accents, long vowels, particles, kana/kanji/romaji input),
+  lesson progress, words flow into the FSRS deck, a Today plan, cached course audio.
+- ⬜ More units to A2 (both languages), verb-conjugation trainers, checkpoints.
+- ⬜ Better review (audio-first and typed recall), listening lessons, a free
+  graded-reader library, kanji N5–N4, offline/PWA.
+
 ### Phase 2 — Pronunciation & smarter feedback
 - 🟡 **Pronunciation coach**: open phoneme/word scoring (GOP/wav2vec2), framed around
   intelligibility; **Japanese pitch-accent** visualization. *(Built: Spanish sound-level

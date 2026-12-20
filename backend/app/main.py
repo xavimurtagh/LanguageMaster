@@ -14,6 +14,7 @@ from pydantic import BaseModel
 
 from app import auth
 from app.auth import current_user, fair_use
+from app.course import api as learn
 from app.config import settings
 from app.languages import LANGUAGES, LEVELS, tts_speed
 from app.models import GradeIn, OnboardingIn
@@ -85,6 +86,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth.router)
+app.include_router(learn.router)
 
 
 @app.get("/api/health")

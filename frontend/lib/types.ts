@@ -270,3 +270,73 @@ export interface Me {
   created_at?: string;
   recovery_code?: string; // only right after register / recover
 }
+
+// ---------------------------------------------------------------- learn path
+
+export interface LText {
+  text: string | null;
+  lang: string;
+  roma?: string | null;
+  audio?: string | null;
+  en?: string;
+  big?: boolean;
+}
+
+export interface LessonItemBase {
+  id: string;
+  skill: string;
+  instruction?: string;
+  prompt?: LText;
+  term?: string;
+  explain?: string;
+  full?: LText;
+}
+
+export type LessonInfo =
+  | { type: "word"; term: string; roma: string | null; meaning: string; example: string; example_roma: string | null; example_en: string }
+  | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
+  | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
+  | { type: "kana-set"; title: string; body: string; script: string; grid: { kana: string; romaji: string }[] }
+  | { type: "kana"; kana: string; romaji: string; mnemonic: string };
+
+export type LessonItem =
+  | (LessonItemBase & { kind: "info"; info: LessonInfo })
+  | (LessonItemBase & { kind: "choose"; choices: LText[]; answer: number })
+  | (LessonItemBase & { kind: "tiles"; tiles: string[]; answer: string[]; lang: string })
+  | (LessonItemBase & { kind: "type"; accepted: string[]; answer_lang: string })
+  | (LessonItemBase & { kind: "speak" });
+
+export interface Lesson {
+  lang: string;
+  item: string;
+  title: string;
+  unit?: { id: string; title: string; title_en: string };
+  items: LessonItem[];
+}
+
+export interface CheckResult {
+  verdict: "correct" | "almost" | "wrong";
+  expected: string;
+  note: string;
+  romaji?: string | null;
+}
+
+export interface CourseLesson {
+  id: string;
+  title: string;
+  done: boolean;
+  best: number | null;
+}
+
+export type CourseNode =
+  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number }
+  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null };
+
+export interface Course {
+  lang: string;
+  path: CourseNode[];
+  recommended:
+    | { type: "kana"; id: string; title: string }
+    | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string }
+    | null;
+}

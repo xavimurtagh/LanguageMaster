@@ -1,0 +1,144 @@
+id = "es-01"
+order = 1
+level = "A1"
+title = "¡Hola!"
+title_en = "Hello!"
+can_do = "Greet someone, say your name and ask theirs"
+
+[[words]]
+term = "hola"
+meaning = "hello, hi"
+example = "¡Hola, Ana!"
+example_en = "Hi, Ana!"
+
+[[words]]
+term = "buenos días"
+meaning = "good morning"
+example = "Buenos días, señora."
+example_en = "Good morning, ma'am."
+
+[[words]]
+term = "buenas tardes"
+meaning = "good afternoon"
+example = "Buenas tardes, ¿cómo estás?"
+example_en = "Good afternoon, how are you?"
+
+[[words]]
+term = "buenas noches"
+meaning = "good evening, good night"
+example = "Buenas noches, hasta mañana."
+example_en = "Good night, see you tomorrow."
+
+[[words]]
+term = "me llamo"
+meaning = "my name is (I call myself)"
+example = "Me llamo Carlos."
+example_en = "My name is Carlos."
+
+[[words]]
+term = "¿cómo te llamas?"
+meaning = "what's your name?"
+example = "Hola, ¿cómo te llamas?"
+example_en = "Hi, what's your name?"
+
+[[words]]
+term = "mucho gusto"
+meaning = "nice to meet you"
+example = "Mucho gusto, Lucía."
+example_en = "Nice to meet you, Lucía."
+
+[[words]]
+term = "adiós"
+meaning = "goodbye"
+example = "Adiós, Pedro."
+example_en = "Goodbye, Pedro."
+
+[[words]]
+term = "hasta luego"
+meaning = "see you later"
+example = "Hasta luego, amigos."
+example_en = "See you later, friends."
+
+[[words]]
+term = "gracias"
+meaning = "thank you"
+example = "Muchas gracias."
+example_en = "Thank you very much."
+
+[[words]]
+term = "de nada"
+meaning = "you're welcome"
+example = "—Gracias. —De nada."
+example_en = "—Thanks. —You're welcome."
+
+[[words]]
+term = "por favor"
+meaning = "please"
+example = "Un café, por favor."
+example_en = "A coffee, please."
+
+[[grammar]]
+title = "Me llamo… / ¿Cómo te llamas?"
+explanation = """
+To give your name, say **me llamo** + name (literally "I call myself"). To ask a friend's name, \
+say **¿cómo te llamas?** - the **-s** on *llamas* means "you". Spanish questions start with an \
+upside-down **¿**.
+"""
+examples = [
+  ["Me llamo Ana.", "My name is Ana."],
+  ["¿Cómo te llamas?", "What's your name?"],
+]
+
+[[grammar.practice]]
+sentence = "Hola, me ___ Sofía."
+options = ["llamo", "llamas", "llama"]
+answer = 0
+en = "Hi, my name is Sofía."
+explain = "About yourself: me llamo."
+
+[[grammar.practice]]
+sentence = "¿Cómo te ___?"
+options = ["llamas", "llamo", "llaman"]
+answer = 0
+en = "What's your name?"
+explain = "Asking 'you' (tú): te llamas."
+
+[[phrases]]
+text = "Hola, me llamo Ana."
+en = "Hi, my name is Ana."
+
+[[phrases]]
+text = "¿Cómo te llamas?"
+en = "What's your name?"
+
+[[phrases]]
+text = "Mucho gusto."
+en = "Nice to meet you."
+
+[[phrases]]
+text = "Buenos días, gracias."
+en = "Good morning, thank you."
+
+[[phrases]]
+text = "Adiós, hasta luego."
+en = "Goodbye, see you later."
+
+[[dialogue]]
+speaker = "Ana"
+text = "¡Hola! Me llamo Ana. ¿Cómo te llamas?"
+en = "Hi! My name is Ana. What's your name?"
+
+[[dialogue]]
+speaker = "Carlos"
+text = "Hola, Ana. Me llamo Carlos."
+en = "Hi, Ana. My name is Carlos."
+
+[[dialogue]]
+speaker = "Ana"
+text = "Mucho gusto, Carlos."
+en = "Nice to meet you, Carlos."
+
+[[dialogue]]
+speaker = "Carlos"
+text = "Mucho gusto. ¡Hasta luego!"
+en = "Nice to meet you. See you later!"

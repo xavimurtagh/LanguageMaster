@@ -471,7 +471,7 @@ export default function ReadPage() {
                 </details>
               )}
 
-              <a className="start-link" href={`/?text=${text.id}`}>
+              <a className="start-link" href={`/talk?text=${text.id}`}>
                 Discuss it with Kai →
               </a>
             </>

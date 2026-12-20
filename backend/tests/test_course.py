@@ -1,0 +1,370 @@
+"""The Learn path: content checks (run on every content edit), the answer
+checker, the lesson generator and the API."""
+
+import re
+import unicodedata
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import main as main_module
+from app.course import answers, content, exercises, kana
+from app.course.answers import check, ja_romaji
+from app.main import app
+from app.tutor.ja_grammar import find_errors
+from tests.conftest import stranger
+
+LANGS = ["es", "ja"]
+ALL_UNITS = [u for lang in LANGS for u in content.units(lang)]
+KATAKANA = re.compile(r"[\u30a0-\u30ff]")  # includes ー
+
+
+def _texts(unit):
+    yield from (w.term for w in unit.words)
+    yield from (w.example for w in unit.words)
+    for g in unit.grammar:
+        yield from (t for t, _ in g.examples)
+        for c in g.practice:
+            yield from (c.sentence.replace("___", o) for o in c.options[c.answer:c.answer + 1])
+    yield from (p.text for p in unit.phrases)
+    yield from (l.text for l in unit.dialogue)
+
+
+# -- content -------------------------------------------------------------------
+
+
+def test_every_unit_loads_with_unique_ids_and_orders():
+    for lang in LANGS:
+        units = content.units(lang)
+        assert units, lang
+        assert len({u.id for u in units}) == len(units)
+        assert [u.order for u in units] == sorted({u.order for u in units})
+        assert all(u.id.startswith(f"{lang}-") for u in units)
+
+
+@pytest.mark.parametrize("unit", ALL_UNITS, ids=lambda u: u.id)
+def test_unit_is_complete(unit):
+    assert len(unit.words) >= 8
+    assert unit.grammar and unit.phrases and len(unit.dialogue) >= 2
+    for w in unit.words:
+        assert w.meaning.strip() and w.example.strip() and w.example_en.strip(), w.term
+    for g in unit.grammar:
+        assert g.practice, g.title
+        for c in g.practice:
+            assert c.sentence.count("___") == 1, c.sentence
+            assert len(set(c.options)) == len(c.options), c.sentence
+    for p in unit.phrases:
+        tokens = content.phrase_tokens(p)
+        assert len(tokens) >= 2, p.text
+        if unit.lang == "ja":
+            # Tiles must rebuild the sentence (ignoring spaces and punctuation).
+            strip = lambda s: re.sub(r"[\s、。？！]", "", s)
+            assert strip("".join(tokens)) == strip(p.text), p.text
+
+
+@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+def test_japanese_units_only_use_kana_already_taught(unit):
+    assert unit.after_kana in kana.SET_IDS
+    known = kana.known_before(unit.after_kana)
+    for text in _texts(unit):
+        chars = re.sub(r"[\s、。？！〜・「」（）()A-Za-z0-9]", "", text)
+        if re.search(r"[\u4e00-\u9fff]", chars):
+            continue  # kanji come with furigana
+        assert kana.readable_with(chars, known), (unit.id, text)
+
+
+@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+def test_japanese_units_pass_the_grammar_rules(unit):
+    for text in _texts(unit):
+        assert not find_errors(text), (unit.id, text)
+
+
+@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+def test_japanese_units_can_be_read_aloud_and_checked(unit):
+    """Every sentence has romaji - needed for typed answers and the reading aid."""
+    for text in _texts(unit):
+        assert ja_romaji(text.replace("〜", "")), (unit.id, text)
+
+
+# Spanish words that are misspelled without their accent.
+_NEEDS_ACCENT = {
+    "esta": "está", "estas": "estás", "como": "cómo", "donde": "dónde", "que": "qué",
+    "tambien": "también", "adios": "adiós", "cafe": "café", "si": "sí", "tu": "tú",
+    "papa": "papá", "mama": "mamá", "senor": "señor", "senora": "señora", "nino": "niño",
+    "manana": "mañana", "anos": "años", "espanol": "español", "cuanto": "cuánto",
+    "cuantos": "cuántos", "aqui": "aquí", "mas": "más", "el": "él",
+}
+_ALWAYS_ACCENTED = {"tambien", "adios", "cafe", "senor", "senora", "nino", "manana", "anos",
+                    "espanol", "aqui"}
+
+
+@pytest.mark.parametrize("unit", content.units("es"), ids=lambda u: u.id)
+def test_spanish_never_drops_accents_that_are_always_needed(unit):
+    for text in _texts(unit):
+        for word in re.findall(r"[a-záéíóúñü]+", text.lower()):
+            assert word not in _ALWAYS_ACCENTED, (unit.id, text, _NEEDS_ACCENT[word])
+
+
+@pytest.mark.parametrize("unit", content.units("es"), ids=lambda u: u.id)
+def test_spanish_questions_and_exclamations_open_properly(unit):
+    for text in _texts(unit):
+        for sentence in re.findall(r"[^.?!]*[?!]", text):
+            mark = "¿" if sentence.endswith("?") else "¡"
+            assert mark in sentence, (unit.id, text)
+
+
+def test_kana_sets_have_words_readable_with_what_was_taught():
+    mnemonics, sets = content.kana_content()
+    assert set(sets) == set(kana.SET_IDS)
+    for set_id in kana.SET_IDS:
+        known = kana.known_before(set_id)
+        meta = sets[set_id]
+        assert meta.intro and len(meta.words) >= 3, set_id
+        for w in meta.words:
+            assert kana.readable_with(w.word, known), (set_id, w.word)
+            assert ja_romaji(w.word), w.word
+    for _sid, _t, _s, chars in kana.SETS[:9] + kana.SETS[11:15]:  # the basic rows
+        for k, _r in chars:
+            if k != "ー":
+                assert mnemonics.get(k), k
+
+
+# -- answer checking -------------------------------------------------------------
+
+
+@pytest.mark.parametrize("answer,accepted,verdict", [
+    ("Estoy bien", ["Estoy bien."], "correct"),
+    ("¿cómo estás?", ["¿Cómo estás?"], "correct"),
+    ("como estas", ["¿Cómo estás?"], "almost"),
+    ("el nino", ["el niño"], "almost"),
+    ("encantdo", ["Encantado"], "almost"),
+    ("hola", ["Adiós"], "wrong"),
+    ("cafe", ["el café", "café"], "almost"),
+    ("", ["Hola"], "wrong"),
+])
+def test_spanish_answers(answer, accepted, verdict):
+    assert check("es", answer, accepted)["verdict"] == verdict
+
+
+def test_spanish_accent_note_names_the_word():
+    result = check("es", "esta bien", ["Está bien."])
+    assert result["verdict"] == "almost" and "está" in result["note"]
+
+
+@pytest.mark.parametrize("answer,accepted,verdict", [
+    ("watashi wa gakusei desu", ["わたしは がくせいです"], "correct"),
+    ("watashiwagakuseidesu", ["わたしは がくせいです"], "correct"),
+    ("わたしは がくせいです。", ["わたしは がくせいです"], "correct"),
+    ("watashi ha gakusei desu", ["わたしは がくせいです"], "almost"),
+    ("gakkō", ["がっこう"], "correct"),
+    ("gakkoo", ["がっこう"], "correct"),
+    ("gakko", ["がっこう"], "almost"),
+    ("sinbun", ["しんぶん"], "correct"),
+    ("shimbun", ["しんぶん"], "correct"),
+    ("koohii o kudasai", ["コーヒーを ください"], "correct"),
+    ("koohii wo kudasai", ["コーヒーを ください"], "almost"),
+    ("konnichiha", ["こんにちは"], "almost"),
+    ("tanaka", ["やまだ"], "wrong"),
+])
+def test_japanese_answers(answer, accepted, verdict):
+    assert check("ja", answer, accepted)["verdict"] == verdict
+
+
+def test_japanese_result_shows_readable_romaji():
+    result = check("ja", "x", ["わたしは がくせいです。"])
+    assert result["romaji"] == "watashi wa gakusei desu."
+
+
+def test_check_needs_something_to_compare_with():
+    with pytest.raises(ValueError):
+        check("es", "hola", [" "])
+
+
+# -- lessons -----------------------------------------------------------------------
+
+
+def _validate(item):
+    assert item["kind"] in {"info", "choose", "tiles", "type", "speak"}
+    if item["kind"] == "choose":
+        texts = [c["text"] for c in item["choices"]]
+        assert len(texts) == len(set(texts)) >= 2, item
+        assert 0 <= item["answer"] < len(texts)
+    if item["kind"] == "tiles":
+        remaining = list(item["tiles"])
+        for t in item["answer"]:
+            remaining.remove(t)  # every answer tile is on offer
+    if item["kind"] == "type":
+        assert item["accepted"]
+        # The expected answer must pass its own check.
+        assert check(item["answer_lang"], item["accepted"][0], item["accepted"])["verdict"] == "correct"
+
+
+@pytest.mark.parametrize("unit", ALL_UNITS, ids=lambda u: u.id)
+def test_every_unit_lesson_generates_valid_exercises(unit):
+    for lesson in exercises.LESSON_IDS:
+        items = exercises.unit_lesson(unit, lesson)
+        assert 5 <= len(items) <= 40, (unit.id, lesson, len(items))
+        assert len({i["id"] for i in items}) == len(items)
+        for item in items:
+            _validate(item)
+
+
+@pytest.mark.parametrize("set_id", kana.SET_IDS)
+def test_every_kana_lesson_generates_valid_exercises(set_id):
+    items = exercises.kana_lesson(set_id)
+    assert items[0]["info"]["type"] == "kana-set"
+    for item in items:
+        _validate(item)
+
+
+def test_lessons_are_deterministic_per_seed():
+    unit = content.unit("es-01")
+    assert exercises.unit_lesson(unit, "words1", 3) == exercises.unit_lesson(unit, "words1", 3)
+    assert exercises.unit_lesson(unit, "words1", 3) != exercises.unit_lesson(unit, "words1", 4)
+
+
+def test_words_lessons_split_the_unit_words():
+    unit = content.unit("es-01")
+    first = {i["term"] for i in exercises.unit_lesson(unit, "words1") if i["kind"] == "info"}
+    second = {i["term"] for i in exercises.unit_lesson(unit, "words2") if i["kind"] == "info"}
+    assert first and second and not first & second
+    assert first | second == {w.term for w in unit.words}
+
+
+def test_course_audio_covers_what_lessons_play():
+    for lang in LANGS:
+        texts = exercises.course_texts(lang)
+        for unit in content.units(lang):
+            for lesson in exercises.LESSON_IDS:
+                for item in exercises.unit_lesson(unit, lesson):
+                    audio = (item.get("prompt") or {}).get("audio")
+                    if audio:
+                        assert audio in texts, (unit.id, lesson, audio)
+    for set_id in kana.SET_IDS:
+        for item in exercises.kana_lesson(set_id):
+            audio = (item.get("prompt") or {}).get("audio")
+            if audio:
+                assert audio in exercises.course_texts("ja"), audio
+
+
+# -- API ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    monkeypatch.setattr(main_module.settings, "providers", "mock")
+    monkeypatch.setattr(main_module.settings, "db_path", str(tmp_path / "learn.db"))
+    monkeypatch.setattr(main_module.settings, "audio_cache_dir", str(tmp_path / "audio"))
+    with TestClient(app) as c:
+        c.get("/api/auth/me")
+        yield c
+
+
+def test_spanish_course_map_recommends_the_first_lesson(client):
+    data = client.get("/api/learn/course?lang=es").json()
+    assert [n["id"] for n in data["path"]][:2] == ["es-01", "es-02"]
+    assert data["recommended"] == {
+        "type": "unit", "id": "es-01", "title": data["path"][0]["title"],
+        "lesson": "words1", "lesson_title": "New words",
+    }
+
+
+def test_japanese_course_starts_with_kana_and_places_units_after_their_kana(client):
+    path = client.get("/api/learn/course?lang=ja").json()["path"]
+    ids = [n["id"] for n in path]
+    assert ids[0] == "h1"
+    assert ids.index("ja-01") == ids.index("h11") + 1
+    assert ids.index("ja-02") > ids.index("k6")
+
+
+def test_unknown_language_and_unit(client):
+    assert client.get("/api/learn/course?lang=xx").status_code == 400
+    assert client.get("/api/learn/unit/es-99").status_code == 404
+    assert client.get("/api/learn/lesson/es-01/nope").status_code == 404
+    assert client.get("/api/learn/kana/h99").status_code == 404
+
+
+def test_lesson_and_completion_flow(client):
+    lesson = client.get("/api/learn/lesson/es-01/words1").json()
+    assert lesson["item"] == "es-01/words1" and lesson["items"]
+    r = client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 18, "total": 20})
+    assert r.json() == {"ok": True, "cards_added": 6, "score": 0.9}
+    # Again: no duplicate cards, but the attempt counts.
+    r = client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 20, "total": 20})
+    assert r.json()["cards_added"] == 0
+    unit = client.get("/api/learn/unit/es-01").json()
+    assert unit["lessons"][0] == {"id": "words1", "title": "New words", "done": True, "best": 1.0}
+    assert unit["done"] == 1
+    course = client.get("/api/learn/course?lang=es").json()
+    assert course["recommended"]["lesson"] == "words2"
+    assert len(client.get("/api/review/due?lang=es").json()["cards"]) == 6
+    progress = client.get("/api/progress?lang=es").json()
+    assert progress["totals"]["lessons"] == 1
+    assert sum(d["lessons"] for d in progress["activity"]) == 2
+
+
+def test_kana_completion_adds_words_and_moves_on(client):
+    r = client.post("/api/learn/complete", json={"item": "kana/h1", "correct": 9, "total": 10})
+    assert r.json()["cards_added"] >= 3
+    rec = client.get("/api/learn/course?lang=ja").json()["recommended"]
+    assert rec == {"type": "kana", "id": "h2", "title": kana.set_by_id("h2")[1]}
+
+
+def test_completion_rejects_unknown_items_and_caps_the_score(client):
+    assert client.post("/api/learn/complete", json={"item": "es-01/x", "correct": 1, "total": 1}).status_code == 404
+    assert client.post("/api/learn/complete", json={"item": "kana/zz", "correct": 1, "total": 1}).status_code == 404
+    r = client.post("/api/learn/complete", json={"item": "es-02/words1", "correct": 50, "total": 10})
+    assert r.json()["score"] == 1.0
+
+
+def test_progress_is_per_learner(client):
+    client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 1, "total": 1})
+    with stranger(client):
+        assert client.get("/api/learn/unit/es-01").json()["done"] == 0
+
+
+def test_check_endpoint(client):
+    r = client.post("/api/learn/check", json={"lang": "ja", "answer": "gakko", "accepted": ["がっこう"]})
+    assert r.json()["verdict"] == "almost"
+    r = client.post("/api/learn/check", json={"lang": "es", "answer": "x", "accepted": []})
+    assert r.status_code == 422
+
+
+def test_course_audio_is_cached_on_disk(client, tmp_path):
+    word = content.units("es")[0].words[0].term
+    r = client.get("/api/audio", params={"lang": "es", "text": word})
+    assert r.status_code == 200 and r.headers["content-type"] == "audio/wav"
+    files = list((tmp_path / "audio").rglob("*.wav"))
+    assert len(files) == 1
+    again = client.get("/api/audio", params={"lang": "es", "text": word})
+    assert again.content == r.content
+    client.get("/api/audio", params={"lang": "es", "text": word, "slow": True})
+    assert len(list((tmp_path / "audio").rglob("*.wav"))) == 2
+
+
+def test_other_audio_is_not_kept(client, tmp_path):
+    r = client.get("/api/audio", params={"lang": "es", "text": "Una frase cualquiera"})
+    assert r.status_code == 200
+    assert not list((tmp_path / "audio").rglob("*.wav"))
+
+
+@pytest.mark.parametrize("answer,expected", [
+    ("よろしくお願いします", "よろしくおねがいします。"),  # typed with an IME: kanji + okurigana
+    ("私は学生です", "わたしは がくせいです。"),
+    ("お茶をください", "おちゃを ください。"),
+])
+def test_japanese_answers_typed_in_kanji(answer, expected):
+    assert check("ja", answer, [expected])["verdict"] == "correct"
+
+
+@pytest.mark.parametrize("text,roma", [
+    ("ありがとうございます。", "arigatou gozaimasu."),
+    ("よろしくおねがいします。", "yoroshiku onegai shimasu."),
+    ("スペインから きました。", "supein kara kimashita."),
+    ("にほんじんですか。", "nihonjin desu ka."),
+    ("ちょっと まって ください", "chotto matte kudasai"),
+    ("きってを ください", "kitte o kudasai"),
+    ("これは ほんじゃ ありません", "kore wa hon ja arimasen"),
+])
+def test_romaji_is_spaced_like_a_textbook(text, roma):
+    assert ja_romaji(text) == roma

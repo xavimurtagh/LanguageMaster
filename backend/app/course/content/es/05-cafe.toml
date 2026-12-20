@@ -1,0 +1,161 @@
+id = "es-05"
+order = 5
+level = "A1"
+title = "En el café"
+title_en = "At the café"
+can_do = "Order food and drink, and ask the price"
+
+[[words]]
+term = "quiero"
+meaning = "I want, I'd like"
+example = "Quiero un café, por favor."
+example_en = "I'd like a coffee, please."
+
+[[words]]
+term = "el café"
+meaning = "the coffee; the café"
+example = "Un café con leche, por favor."
+example_en = "A coffee with milk, please."
+
+[[words]]
+term = "el té"
+meaning = "the tea"
+example = "Quiero un té, por favor."
+example_en = "I'd like a tea, please."
+
+[[words]]
+term = "el agua"
+meaning = "the water"
+example = "Un agua, por favor."
+example_en = "A water, please."
+
+[[words]]
+term = "la leche"
+meaning = "the milk"
+example = "Un café con leche."
+example_en = "A coffee with milk."
+
+[[words]]
+term = "el pan"
+meaning = "the bread"
+example = "Quiero pan con queso."
+example_en = "I'd like bread with cheese."
+
+[[words]]
+term = "con"
+meaning = "with"
+example = "Un té con limón."
+example_en = "A tea with lemon."
+
+[[words]]
+term = "sin"
+meaning = "without"
+example = "Un café sin azúcar."
+example_en = "A coffee without sugar."
+
+[[words]]
+term = "¿cuánto cuesta?"
+meaning = "how much is it?"
+example = "¿Cuánto cuesta el té?"
+example_en = "How much is the tea?"
+
+[[words]]
+term = "la cuenta"
+meaning = "the bill, the check"
+example = "La cuenta, por favor."
+example_en = "The check, please."
+
+[[words]]
+term = "algo más"
+meaning = "something else, anything else"
+example = "¿Algo más?"
+example_en = "Anything else?"
+
+[[words]]
+term = "nada más"
+meaning = "nothing else"
+example = "Nada más, gracias."
+example_en = "Nothing else, thanks."
+
+[[grammar]]
+title = "Quiero + what you want"
+explanation = """
+**Quiero** ("I want") + a thing is the simplest way to order. Add **por favor** to make it \
+polite: *Quiero un café, por favor.* Use **un** with masculine nouns and **una** with feminine \
+ones.
+"""
+examples = [
+  ["Quiero un té.", "I'd like a tea."],
+  ["Quiero una empanada.", "I'd like an empanada."],
+]
+
+[[grammar.practice]]
+sentence = "___ un café con leche, por favor."
+options = ["Quiero", "Quieres"]
+answer = 0
+en = "I'd like a coffee with milk, please."
+explain = "About yourself: quiero."
+
+[[grammar.practice]]
+sentence = "Quiero ___ empanada."
+options = ["una", "un"]
+answer = 0
+en = "I'd like an empanada."
+explain = "empanada is feminine → una."
+
+[[grammar]]
+title = "Con and sin"
+explanation = """
+**con** = with, **sin** = without. *Café con leche* (with milk), *café sin azúcar* (without sugar).
+"""
+examples = [
+  ["Un té con limón.", "A tea with lemon."],
+  ["Agua sin gas.", "Still water (water without gas)."],
+]
+
+[[grammar.practice]]
+sentence = "Un café ___ azúcar, por favor."
+options = ["sin", "con"]
+answer = 0
+en = "A coffee without sugar, please."
+explain = "without → sin."
+
+[[phrases]]
+text = "Quiero un café con leche, por favor."
+en = "I'd like a coffee with milk, please."
+
+[[phrases]]
+text = "¿Cuánto cuesta el té?"
+en = "How much is the tea?"
+
+[[phrases]]
+text = "La cuenta, por favor."
+en = "The check, please."
+
+[[phrases]]
+text = "Nada más, gracias."
+en = "Nothing else, thank you."
+
+[[phrases]]
+text = "Un agua sin gas, por favor."
+en = "A still water, please."
+
+[[dialogue]]
+speaker = "Mesero"
+text = "Buenas tardes. ¿Qué quiere?"
+en = "Good afternoon. What would you like?"
+
+[[dialogue]]
+speaker = "Clienta"
+text = "Quiero un café con leche y pan, por favor."
+en = "I'd like a coffee with milk and bread, please."
+
+[[dialogue]]
+speaker = "Mesero"
+text = "Muy bien. ¿Algo más?"
+en = "Very good. Anything else?"
+
+[[dialogue]]
+speaker = "Clienta"
+text = "Nada más, gracias. ¿Cuánto cuesta?"
+en = "Nothing else, thanks. How much is it?"

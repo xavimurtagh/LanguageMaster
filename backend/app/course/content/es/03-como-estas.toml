@@ -1,0 +1,171 @@
+id = "es-03"
+order = 3
+level = "A1"
+title = "¿Cómo estás?"
+title_en = "How are you?"
+can_do = "Ask how someone is and say how you feel"
+
+[[words]]
+term = "¿cómo estás?"
+meaning = "how are you?"
+example = "Hola, Pablo, ¿cómo estás?"
+example_en = "Hi, Pablo, how are you?"
+
+[[words]]
+term = "estoy"
+meaning = "I am (feeling, location)"
+example = "Estoy bien, gracias."
+example_en = "I'm fine, thanks."
+
+[[words]]
+term = "bien"
+meaning = "well, fine"
+example = "Muy bien, ¿y tú?"
+example_en = "Very well, and you?"
+
+[[words]]
+term = "mal"
+meaning = "bad, badly"
+example = "Estoy un poco mal."
+example_en = "I'm not feeling great."
+
+[[words]]
+term = "muy"
+meaning = "very"
+example = "Estoy muy bien."
+example_en = "I'm very well."
+
+[[words]]
+term = "más o menos"
+meaning = "so-so"
+example = "—¿Cómo estás? —Más o menos."
+example_en = "—How are you? —So-so."
+
+[[words]]
+term = "cansado"
+meaning = "tired (masculine)"
+example = "Estoy cansado hoy."
+example_en = "I'm tired today."
+
+[[words]]
+term = "cansada"
+meaning = "tired (feminine)"
+example = "Ana está cansada."
+example_en = "Ana is tired."
+
+[[words]]
+term = "contento"
+meaning = "happy (masculine)"
+example = "Estoy contento."
+example_en = "I'm happy."
+
+[[words]]
+term = "hoy"
+meaning = "today"
+example = "Hoy estoy muy bien."
+example_en = "Today I'm very well."
+
+[[words]]
+term = "un poco"
+meaning = "a little"
+example = "Estoy un poco cansada."
+example_en = "I'm a little tired."
+
+[[words]]
+term = "¿qué tal?"
+meaning = "how's it going?"
+example = "Hola, ¿qué tal?"
+example_en = "Hi, how's it going?"
+
+[[grammar]]
+title = "Estar: estoy, estás, está"
+explanation = """
+**Estar** is the other "to be" - for how you feel right now, and where you are. \
+**estoy** = I am, **estás** = you are, **está** = he / she is. Note the accents on \
+*estás* and *está*.
+"""
+examples = [
+  ["Estoy cansado.", "I'm tired."],
+  ["¿Cómo estás?", "How are you?"],
+  ["Pablo está contento.", "Pablo is happy."],
+]
+
+[[grammar.practice]]
+sentence = "Hoy ___ muy bien."
+options = ["estoy", "estás", "soy"]
+answer = 0
+en = "Today I'm very well."
+explain = "How you feel now → estar: estoy."
+
+[[grammar.practice]]
+sentence = "¿Cómo ___ tú?"
+options = ["estás", "estoy", "eres"]
+answer = 0
+en = "How are you?"
+explain = "Tú → estás."
+
+[[grammar]]
+title = "Ser or estar?"
+explanation = """
+A first rule of thumb: **ser** for who or what someone *is* (name, origin), **estar** for how \
+they *are* right now (feelings, state). *Soy de Cuba* (origin) but *estoy cansado* (feeling).
+"""
+examples = [
+  ["Soy de Chile y estoy contento.", "I'm from Chile and I'm happy."],
+]
+
+[[grammar.practice]]
+sentence = "Ella ___ de Panamá."
+options = ["es", "está"]
+answer = 0
+en = "She is from Panama."
+explain = "Origin → ser: es."
+
+[[grammar.practice]]
+sentence = "Ella ___ cansada."
+options = ["está", "es"]
+answer = 0
+en = "She is tired."
+explain = "A feeling right now → estar: está."
+
+[[phrases]]
+text = "¿Cómo estás?"
+en = "How are you?"
+
+[[phrases]]
+text = "Estoy muy bien, gracias."
+en = "I'm very well, thank you."
+
+[[phrases]]
+text = "Estoy un poco cansado."
+en = "I'm a little tired."
+accept = ["Estoy un poco cansada."]
+
+[[phrases]]
+text = "Hoy estoy contento."
+en = "Today I'm happy."
+accept = ["Estoy contento hoy.", "Hoy estoy contenta.", "Estoy contenta hoy."]
+
+[[phrases]]
+text = "Más o menos, ¿y tú?"
+en = "So-so, and you?"
+
+[[dialogue]]
+speaker = "Pablo"
+text = "¡Hola, Marta! ¿Cómo estás?"
+en = "Hi, Marta! How are you?"
+
+[[dialogue]]
+speaker = "Marta"
+text = "Estoy bien, pero un poco cansada. ¿Y tú?"
+en = "I'm fine, but a little tired. And you?"
+
+[[dialogue]]
+speaker = "Pablo"
+text = "Muy bien. Hoy estoy contento."
+en = "Very well. Today I'm happy."
+
+[[dialogue]]
+speaker = "Marta"
+text = "¡Qué bien!"
+en = "How nice!"

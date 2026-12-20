@@ -1,0 +1,561 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { api, errorText } from "@/lib/api";
+import { inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
+import { useRecorder } from "@/lib/useRecorder";
+import type { CheckResult, Course, LText, Lesson, LessonItem, PronAssessment } from "@/lib/types";
+
+type Feedback = { ok: boolean; title: string; answer?: string; roma?: string | null; note?: string; audio?: LText; said?: LText };
+
+function Audio({ lang, text, label = "Play" }: { lang: string; text: string; label?: string }) {
+  return (
+    <span className="audio-btns">
+      <button className="icon-btn" aria-label={label} onClick={() => play(lang, text)}>
+        🔊
+      </button>
+      <button className="icon-btn" aria-label={`${label} slowly`} title="Slowly" onClick={() => play(lang, text, true)}>
+        🐢
+      </button>
+    </span>
+  );
+}
+
+function Target({ t, showRoma, big }: { t: LText; showRoma: boolean; big?: boolean }) {
+  if (!t.text) return null;
+  return (
+    <span className={`target${big || t.big ? " big" : ""}`}>
+      <span lang={t.lang === "en" ? "en" : t.lang}>{t.text}</span>
+      {showRoma && t.roma && <span className="romaji">{t.roma}</span>}
+    </span>
+  );
+}
+
+function Md({ text }: { text: string }) {
+  return (
+    <>
+      {inlineMarkdown(text).map((p, i) =>
+        p.b ? <b key={i}>{p.t}</b> : p.i ? <i key={i}>{p.t}</i> : <span key={i}>{p.t}</span>,
+      )}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ info cards
+
+function InfoCard({ item, lang, showRoma }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean }) {
+  const info = item.info;
+  const [shown, setShown] = useState<Set<number>>(new Set());
+  if (info.type === "word") {
+    return (
+      <div className="info-card">
+        <div className="info-kicker">New word</div>
+        <div className="info-term">
+          <span lang={lang}>{info.term}</span>
+          <Audio lang={lang} text={item.prompt?.audio ?? info.term} />
+        </div>
+        {info.roma && <div className="romaji">{info.roma}</div>}
+        <div className="info-meaning">{info.meaning}</div>
+        <div className="info-example">
+          <div>
+            <span lang={lang}>{info.example}</span> <Audio lang={lang} text={info.example} label="Play example" />
+          </div>
+          {showRoma && info.example_roma && <div className="romaji">{info.example_roma}</div>}
+          <div className="dim">{info.example_en}</div>
+        </div>
+      </div>
+    );
+  }
+  if (info.type === "grammar") {
+    return (
+      <div className="info-card">
+        <div className="info-kicker">How it works</div>
+        <h3>{info.title}</h3>
+        <p className="grammar-body">
+          <Md text={info.body} />
+        </p>
+        <ul className="examples">
+          {info.examples.map((ex, i) => (
+            <li key={i}>
+              <Target t={ex} showRoma={showRoma} /> {ex.text && <Audio lang={lang} text={ex.text} />}
+              <div className="dim">{ex.en}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+  if (info.type === "dialogue") {
+    return (
+      <div className="info-card">
+        <div className="info-kicker">Conversation · {info.title}</div>
+        <p className="dim small">Listen to each line. Tap “meaning” only if you need it.</p>
+        <ul className="dialogue">
+          {info.lines.map((l, i) => (
+            <li key={i} className={i % 2 ? "right" : ""}>
+              <span className="speaker">{l.speaker}</span>
+              <div className="bubble">
+                <Target t={l} showRoma={showRoma} /> {l.text && <Audio lang={lang} text={l.text} />}
+                {shown.has(i) ? (
+                  <div className="dim">{l.en}</div>
+                ) : (
+                  <button className="linklike small" onClick={() => setShown(new Set(shown).add(i))}>
+                    meaning
+                  </button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+  if (info.type === "kana-set") {
+    return (
+      <div className="info-card">
+        <div className="info-kicker">{info.script === "hiragana" ? "Hiragana" : "Katakana"}</div>
+        <h3 lang="ja">{info.title}</h3>
+        <p>{info.body}</p>
+        <div className="kana-grid">
+          {info.grid.map((g) => (
+            <button key={g.kana} className="kana-cell" onClick={() => !g.romaji.startsWith("(") && play("ja", g.kana)}>
+              <span lang="ja">{g.kana}</span>
+              <small>{g.romaji}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="info-card center">
+      <div className="info-kicker">New character</div>
+      <div className="kana-hero" lang="ja">
+        {info.kana}
+      </div>
+      <div className="info-meaning">
+        {info.romaji} {item.prompt?.audio && <Audio lang="ja" text={item.prompt.audio} />}
+      </div>
+      {info.mnemonic && <p className="mnemonic">💡 {info.mnemonic}</p>}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ exercises
+
+function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: string; showRoma: boolean }) {
+  const p = item.prompt;
+  if (!p) return null;
+  const listenOnly = !p.text && p.audio;
+  return (
+    <div className="prompt">
+      {listenOnly ? (
+        <div className="listen-big">
+          <button className="play-big" aria-label="Play again" onClick={() => play(p.lang, p.audio!)}>
+            🔊
+          </button>
+          <button className="icon-btn" aria-label="Play slowly" onClick={() => play(p.lang, p.audio!, true)}>
+            🐢
+          </button>
+        </div>
+      ) : (
+        <div className="prompt-text">
+          <Target t={p} showRoma={showRoma && p.lang !== "en"} />
+          {p.audio && p.text && <Audio lang={p.lang === "en" ? lang : p.lang} text={p.audio} />}
+        </div>
+      )}
+      {p.en && item.kind !== "speak" && item.kind !== "type" && <div className="dim">{p.en}</div>}
+    </div>
+  );
+}
+
+function Choose({ item, onAnswer, locked, showRoma }: { item: Extract<LessonItem, { kind: "choose" }>; onAnswer: (ok: boolean, picked: number) => void; locked: number | null; showRoma: boolean }) {
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      const n = Number(e.key);
+      if (locked === null && n >= 1 && n <= item.choices.length) onAnswer(n - 1 === item.answer, n - 1);
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [item, locked, onAnswer]);
+  return (
+    <div className="choices">
+      {item.choices.map((c, i) => {
+        let cls = "choice";
+        if (locked !== null) {
+          if (i === item.answer) cls += " right";
+          else if (i === locked) cls += " wrong";
+        }
+        return (
+          <button key={i} className={cls} disabled={locked !== null} onClick={() => onAnswer(i === item.answer, i)}>
+            <span className="choice-key">{i + 1}</span>
+            <Target t={c} showRoma={showRoma && locked !== null} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Tiles({ item, onCheck, locked }: { item: Extract<LessonItem, { kind: "tiles" }>; onCheck: (ok: boolean) => void; locked: boolean }) {
+  const [picked, setPicked] = useState<number[]>([]);
+  const joiner = item.lang === "ja" ? "" : " ";
+  return (
+    <div className="tiles">
+      <div className="tile-answer" aria-label="Your sentence">
+        {picked.length === 0 && <span className="dim small">Tap the words in order</span>}
+        {picked.map((ti, i) => (
+          <button key={i} className="tile" disabled={locked} lang={item.lang} onClick={() => setPicked(picked.filter((_, j) => j !== i))}>
+            {item.tiles[ti]}
+          </button>
+        ))}
+      </div>
+      <div className="tile-bank">
+        {item.tiles.map((t, ti) => (
+          <button key={ti} className="tile" lang={item.lang} disabled={locked || picked.includes(ti)} onClick={() => setPicked([...picked, ti])}>
+            {t}
+          </button>
+        ))}
+      </div>
+      {!locked && (
+        <button
+          className="primary check-btn"
+          disabled={picked.length === 0}
+          onClick={() => onCheck(picked.map((i) => item.tiles[i]).join(joiner) === item.answer.join(joiner))}
+        >
+          Check
+        </button>
+      )}
+    </div>
+  );
+}
+
+function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, { kind: "type" }>; onResult: (r: CheckResult | null) => void; locked: boolean }) {
+  const [value, setValue] = useState("");
+  const [busy, setBusy] = useState(false);
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => ref.current?.focus(), []);
+  async function submit() {
+    if (!value.trim() || busy) return;
+    setBusy(true);
+    try {
+      const resp = await api("/api/learn/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang: item.answer_lang, answer: value, accepted: item.accepted }),
+      });
+      onResult(resp.ok ? await resp.json() : null);
+    } catch {
+      onResult(null);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <form
+      className="type-it"
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      <input
+        ref={ref}
+        type="text"
+        value={value}
+        disabled={locked}
+        lang={item.answer_lang}
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        placeholder={item.answer_lang === "ja" ? "かな or romaji" : "Type here"}
+        onChange={(e) => setValue(e.target.value)}
+      />
+      {!locked && (
+        <button className="primary check-btn" disabled={!value.trim() || busy}>
+          Check
+        </button>
+      )}
+    </form>
+  );
+}
+
+function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, { kind: "speak" }>; lang: string; showRoma: boolean; onDone: (clear: boolean) => void }) {
+  const [result, setResult] = useState<PronAssessment | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const text = item.prompt?.text ?? "";
+  const onAudio = useCallback(
+    async (audio: ArrayBuffer) => {
+      setBusy(true);
+      setError(null);
+      try {
+        const resp = await api(`/api/pronunciation/assess?${new URLSearchParams({ lang, text })}`, { method: "POST", body: audio });
+        if (!resp.ok) {
+          setError(await errorText(resp));
+          return;
+        }
+        const r: PronAssessment = await resp.json();
+        setResult(r);
+        onDone(r.total > 0 && r.clear === r.total);
+      } catch {
+        setError("Can't reach the server.");
+      } finally {
+        setBusy(false);
+      }
+    },
+    [lang, text, onDone],
+  );
+  const rec = useRecorder(onAudio);
+  return (
+    <div className="speak-it">
+      <div className="prompt-text">
+        <Target t={item.prompt!} showRoma={showRoma || lang === "ja"} big />
+        <Audio lang={lang} text={text} />
+      </div>
+      <div className="dim">{item.prompt?.en}</div>
+      <button
+        className={`record-btn${rec.recording ? " recording" : ""}`}
+        onPointerDown={rec.start}
+        onPointerUp={rec.stop}
+        onPointerLeave={() => rec.recording && rec.stop()}
+        disabled={busy}
+      >
+        {busy ? "Listening…" : rec.recording ? "Release to send" : "🎤 Hold and speak"}
+      </button>
+      {(rec.error || error) && <div className="error small">{rec.error || error}</div>}
+      {result && (
+        <div className="speak-result">
+          {result.words.map((w, i) => (
+            <span key={i} className={`pron-word ${w.status ?? ""}`}>
+              {w.text}
+            </span>
+          ))}
+          <div className="dim small">
+            {result.total ? `${result.clear} of ${result.total} clear` : "Didn't catch that - try again."} · heard: “{result.heard}”
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ the player
+
+export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; onRestart: () => void }) {
+  const lang = lesson.lang;
+  const [queue, setQueue] = useState<LessonItem[]>(lesson.items);
+  const [pos, setPos] = useState(0);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [spoken, setSpoken] = useState(false);
+  const [missed, setMissed] = useState<Set<string>>(new Set());
+  const [finished, setFinished] = useState<{ cards: number; score: number } | null>(null);
+  const [next, setNext] = useState<Course["recommended"]>(null);
+  const [showRoma, setShowRoma] = useState(false);
+
+  const item = queue[pos];
+  const graded = useMemo(() => lesson.items.filter((i) => i.kind !== "info" && i.kind !== "speak").length, [lesson]);
+
+  useEffect(() => {
+    try {
+      setShowRoma(localStorage.getItem("lm_romaji") === "1");
+    } catch {}
+  }, []);
+
+  // Listening prompts play by themselves.
+  useEffect(() => {
+    if (!item) return;
+    const p = item.prompt;
+    if (p?.audio && (!p.text || item.kind === "info")) play(p.lang, p.audio);
+  }, [item]);
+
+  useEffect(() => () => stopAudio(), []);
+
+  function toggleRoma() {
+    setShowRoma(!showRoma);
+    try {
+      localStorage.setItem("lm_romaji", showRoma ? "0" : "1");
+    } catch {}
+  }
+
+  function answered(ok: boolean, fb: Omit<Feedback, "ok" | "title">, title?: string) {
+    const full = (item as { full?: LText }).full;
+    // A right answer still shows the whole sentence once, read aloud: reinforcement.
+    const said = ok && full?.text ? full : undefined;
+    setFeedback({ ok, title: title ?? (ok ? "Correct!" : "Not quite"), said, ...fb });
+    if (!ok) {
+      setMissed((m) => new Set(m).add(item.id));
+      setQueue((q) => [...q, item]); // mistakes come back at the end
+    }
+    if (said?.text) play(said.lang, said.text);
+  }
+
+  async function finish() {
+    const correct = Math.max(0, graded - missed.size);
+    const resp = await api("/api/learn/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ item: lesson.item, correct, total: Math.max(graded, 1) }),
+    }).catch(() => null);
+    const data = resp && resp.ok ? await resp.json() : { cards_added: 0, score: correct / Math.max(graded, 1) };
+    setFinished({ cards: data.cards_added, score: data.score });
+    api(`/api/learn/course?lang=${lang}`)
+      .then((r) => r.json())
+      .then((c: Course) => setNext(c.recommended))
+      .catch(() => undefined);
+  }
+
+  const advance = useCallback(() => {
+    stopAudio();
+    setFeedback(null);
+    setPicked(null);
+    setSpoken(false);
+    if (pos + 1 >= queue.length) finish();
+    else setPos(pos + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pos, queue.length]);
+
+  // Enter continues.
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (e.key !== "Enter" || finished) return;
+      if (feedback || item?.kind === "info") {
+        e.preventDefault();
+        advance();
+      }
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [feedback, item, advance, finished]);
+
+  if (finished) {
+    const pct = Math.round(finished.score * 100);
+    return (
+      <div className="lesson-done">
+        <div className="done-badge">{pct >= 90 ? "🌟" : pct >= 60 ? "✅" : "💪"}</div>
+        <h2>Lesson complete</h2>
+        <p className="done-score">{pct}% right first time</p>
+        {finished.cards > 0 && (
+          <p>
+            {finished.cards} new word{finished.cards === 1 ? "" : "s"} added to your <a href="/review">review deck</a> - you&apos;ll see them again just before you&apos;d forget.
+          </p>
+        )}
+        {missed.size > 0 && pct < 80 && <p className="dim">Tricky one. Doing it again tomorrow helps it stick.</p>}
+        <div className="done-actions">
+          {next && (
+            <a className="button primary" href={lessonHref(next)}>
+              Next: {next.type === "unit" ? next.lesson_title : `Kana ${next.title}`}
+            </a>
+          )}
+          <button onClick={onRestart}>Practise again</button>
+          <a className="button" href="/">
+            Back to course
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  if (!item) return null;
+  const progress = Math.min(pos / queue.length, 1);
+
+  return (
+    <div className="player">
+      <div className="player-top">
+        <a href="/" className="icon-btn" aria-label="Leave lesson">
+          ✕
+        </a>
+        <div className="progress-bar" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
+          <div style={{ width: `${progress * 100}%` }} />
+        </div>
+        {lang === "ja" && (
+          <button className={`chip${showRoma ? " active" : ""}`} onClick={toggleRoma} aria-pressed={showRoma}>
+            romaji
+          </button>
+        )}
+      </div>
+
+      <div className="player-body" key={`${pos}-${item.id}`}>
+        {item.kind === "info" ? (
+          <InfoCard item={item} lang={lang} showRoma={showRoma} />
+        ) : (
+          <>
+            {item.instruction && <h3 className="instruction">{item.instruction}</h3>}
+            {item.kind !== "speak" && <Prompt item={item} lang={lang} showRoma={showRoma} />}
+            {item.kind === "choose" && (
+              <Choose
+                item={item}
+                locked={picked}
+                showRoma={showRoma}
+                onAnswer={(ok, i) => {
+                  setPicked(i);
+                  const right = item.choices[item.answer];
+                  answered(ok, { answer: ok ? undefined : right.text ?? "", roma: right.roma, note: item.explain, audio: item.full });
+                }}
+              />
+            )}
+            {item.kind === "tiles" && (
+              <Tiles
+                item={item}
+                locked={feedback !== null}
+                onCheck={(ok) => answered(ok, { answer: ok ? undefined : item.full?.text ?? "", roma: item.full?.roma, audio: item.full })}
+              />
+            )}
+            {item.kind === "type" && (
+              <TypeIt
+                item={item}
+                locked={feedback !== null}
+                onResult={(r) => {
+                  if (!r) {
+                    setFeedback({ ok: false, title: "Couldn't check that - try again." });
+                    return;
+                  }
+                  const ok = r.verdict !== "wrong";
+                  answered(
+                    ok,
+                    { answer: r.verdict === "correct" ? undefined : r.expected, roma: r.romaji, note: r.note, audio: { text: r.expected, lang: item.answer_lang } },
+                    r.verdict === "almost" ? "Almost!" : undefined,
+                  );
+                }}
+              />
+            )}
+            {item.kind === "speak" && <SpeakIt item={item} lang={lang} showRoma={showRoma} onDone={() => setSpoken(true)} />}
+          </>
+        )}
+      </div>
+
+      <div className={`player-foot${feedback ? (feedback.ok ? " ok" : " bad") : ""}`}>
+        {feedback && (
+          <div className="feedback" role="status">
+            <b>{feedback.title}</b>
+            {feedback.answer && (
+              <div>
+                Answer: <span lang={lang}>{feedback.answer}</span>
+                {feedback.roma && <span className="romaji"> {feedback.roma}</span>}
+                {feedback.audio?.text && <Audio lang={feedback.audio.lang} text={feedback.audio.text} />}
+              </div>
+            )}
+            {feedback.said?.text && (
+              <div>
+                <span lang={feedback.said.lang}>{feedback.said.text}</span>
+                {feedback.said.roma && <span className="romaji"> {feedback.said.roma}</span>}
+              </div>
+            )}
+            {feedback.note && <div className="small">{feedback.note}</div>}
+          </div>
+        )}
+        {(feedback || item.kind === "info") && (
+          <button className="primary" onClick={advance} autoFocus>
+            Continue
+          </button>
+        )}
+        {item.kind === "speak" && !feedback && (
+          <button className={spoken ? "primary" : ""} onClick={advance}>
+            {spoken ? "Continue" : "Skip"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,169 @@
+id = "ja-01"
+order = 1
+level = "A1"
+title = "はじめまして"
+title_en = "Nice to meet you"
+can_do = "Greet people and introduce yourself politely"
+after_kana = "h11"
+
+[[words]]
+term = "こんにちは"
+meaning = "hello, good afternoon"
+example = "こんにちは、やまださん。"
+example_en = "Hello, Mr./Ms. Yamada."
+
+[[words]]
+term = "おはようございます"
+meaning = "good morning (polite)"
+example = "せんせい、おはようございます。"
+example_en = "Good morning, teacher."
+
+[[words]]
+term = "こんばんは"
+meaning = "good evening"
+example = "こんばんは、たなかさん。"
+example_en = "Good evening, Mr./Ms. Tanaka."
+
+[[words]]
+term = "はじめまして"
+meaning = "nice to meet you (said on first meeting)"
+example = "はじめまして、けんです。"
+example_en = "Nice to meet you, I'm Ken."
+
+[[words]]
+term = "わたし"
+meaning = "I, me"
+example = "わたしは ゆみです。"
+example_en = "I'm Yumi."
+
+[[words]]
+term = "です"
+meaning = "is, am, are (polite)"
+example = "がくせいです。"
+example_en = "I'm a student."
+
+[[words]]
+term = "よろしくおねがいします"
+meaning = "pleased to meet you (lit. 'please treat me well')"
+example = "はじめまして。よろしくおねがいします。"
+example_en = "Nice to meet you. Pleased to meet you."
+
+[[words]]
+term = "ありがとうございます"
+meaning = "thank you (polite)"
+example = "どうもありがとうございます。"
+example_en = "Thank you very much."
+
+[[words]]
+term = "すみません"
+meaning = "excuse me; sorry"
+example = "すみません、なまえは？"
+example_en = "Excuse me, your name?"
+
+[[words]]
+term = "さようなら"
+meaning = "goodbye"
+example = "せんせい、さようなら。"
+example_en = "Goodbye, teacher."
+
+[[words]]
+term = "がくせい"
+meaning = "student"
+example = "わたしはがくせいです。"
+example_en = "I'm a student."
+
+[[words]]
+term = "せんせい"
+meaning = "teacher"
+example = "たなかさんはせんせいです。"
+example_en = "Mr./Ms. Tanaka is a teacher."
+
+[[grammar]]
+title = "A は B です - A is B"
+explanation = """
+**は** marks the topic ("as for A…") and is pronounced **wa** when used this way. **です** \
+ends a polite sentence like "is / am / are". *わたしは ゆみです* - "As for me, (I) am Yumi." \
+Once the topic is clear, Japanese drops it: just *ゆみです*.
+"""
+examples = [
+  ["わたしは ゆみです。", "I'm Yumi."],
+  ["たなかさんは せんせいです。", "Mr./Ms. Tanaka is a teacher."],
+]
+
+[[grammar.practice]]
+sentence = "わたし___ けんです。"
+options = ["は", "を", "か"]
+answer = 0
+en = "I'm Ken."
+explain = "The topic marker は (said 'wa')."
+
+[[grammar.practice]]
+sentence = "わたしは がくせい___。"
+options = ["です", "は"]
+answer = 0
+en = "I'm a student."
+explain = "です ends a polite sentence."
+
+[[grammar]]
+title = "さん - polite name suffix"
+explanation = """
+Add **さん** after other people's names: *ゆみさん*, *たなかさん*. Never use it for yourself.
+"""
+examples = [
+  ["こんにちは、ゆみさん。", "Hello, Yumi."],
+]
+
+[[grammar.practice]]
+sentence = "はじめまして。わたしは けん___。"
+options = ["です", "さんです"]
+answer = 0
+en = "Nice to meet you. I'm Ken."
+explain = "Never add さん to your own name."
+
+[[phrases]]
+text = "はじめまして、けんです。"
+en = "Nice to meet you, I'm Ken."
+tokens = ["はじめまして", "けん", "です"]
+accept = ["はじめまして、わたしは けんです。"]
+
+[[phrases]]
+text = "わたしは ゆみです。"
+en = "I'm Yumi."
+tokens = ["わたし", "は", "ゆみ", "です"]
+accept = ["ゆみです。"]
+
+[[phrases]]
+text = "わたしは がくせいです。"
+en = "I'm a student."
+tokens = ["わたし", "は", "がくせい", "です"]
+accept = ["がくせいです。"]
+
+[[phrases]]
+text = "よろしくおねがいします。"
+en = "Pleased to meet you."
+tokens = ["よろしく", "おねがいします"]
+
+[[phrases]]
+text = "ありがとうございます。"
+en = "Thank you."
+tokens = ["ありがとう", "ございます"]
+
+[[dialogue]]
+speaker = "けん"
+text = "こんにちは。はじめまして、けんです。"
+en = "Hello. Nice to meet you, I'm Ken."
+
+[[dialogue]]
+speaker = "ゆみ"
+text = "はじめまして。わたしは ゆみです。"
+en = "Nice to meet you. I'm Yumi."
+
+[[dialogue]]
+speaker = "けん"
+text = "ゆみさんは がくせいですか。"
+en = "Yumi, are you a student?"
+
+[[dialogue]]
+speaker = "ゆみ"
+text = "はい、がくせいです。よろしくおねがいします。"
+en = "Yes, I'm a student. Pleased to meet you."

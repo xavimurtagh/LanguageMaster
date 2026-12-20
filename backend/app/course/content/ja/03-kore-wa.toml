@@ -1,0 +1,165 @@
+id = "ja-03"
+order = 3
+level = "A1"
+title = "これは なんですか"
+title_en = "What is this?"
+can_do = "Ask what things are and name everyday objects"
+after_kana = "k6"
+
+[[words]]
+term = "これ"
+meaning = "this (near me)"
+example = "これは ほんです。"
+example_en = "This is a book."
+
+[[words]]
+term = "それ"
+meaning = "that (near you)"
+example = "それは なんですか。"
+example_en = "What is that?"
+
+[[words]]
+term = "あれ"
+meaning = "that (over there)"
+example = "あれは がっこうです。"
+example_en = "That over there is a school."
+
+[[words]]
+term = "なん"
+meaning = "what (before です)"
+example = "これは なんですか。"
+example_en = "What is this?"
+
+[[words]]
+term = "ほん"
+meaning = "book"
+example = "それは わたしの ほんです。"
+example_en = "That's my book."
+
+[[words]]
+term = "ペン"
+meaning = "pen"
+example = "これは ペンです。"
+example_en = "This is a pen."
+
+[[words]]
+term = "かばん"
+meaning = "bag"
+example = "これは かばんです。"
+example_en = "This is a bag."
+
+[[words]]
+term = "みず"
+meaning = "water"
+example = "みずを ください。"
+example_en = "Water, please."
+
+[[words]]
+term = "おちゃ"
+meaning = "(green) tea"
+example = "おちゃを ください。"
+example_en = "Tea, please."
+
+[[words]]
+term = "の"
+meaning = "'s, of (possession)"
+example = "アナさんの かばんです。"
+example_en = "It's Ana's bag."
+
+[[words]]
+term = "だれ"
+meaning = "who"
+example = "あれは だれですか。"
+example_en = "Who is that?"
+
+[[words]]
+term = "ください"
+meaning = "please give me: (thing) を ください - を marks the thing, said 'o'"
+example = "コーヒーを ください。"
+example_en = "Coffee, please."
+
+[[grammar]]
+title = "これ・それ・あれ"
+explanation = """
+Japanese has three words for "this/that", by distance: **これ** (near me), **それ** (near you), \
+**あれ** (over there, away from both of us). Ask what something is with **なんですか**.
+"""
+examples = [
+  ["これは なんですか。", "What is this?"],
+  ["それは ペンです。", "That's a pen."],
+]
+
+[[grammar.practice]]
+sentence = "(pointing at a building far away) ___は がっこうです。"
+options = ["あれ", "これ"]
+answer = 0
+en = "That (over there) is a school."
+explain = "Far from both speakers → あれ."
+
+[[grammar.practice]]
+sentence = "これは ___ですか。"
+options = ["なん", "だれ"]
+answer = 0
+en = "What is this?"
+explain = "For things → なん. For people → だれ."
+
+[[grammar]]
+title = "の - possession"
+explanation = """
+**の** links two nouns like "'s" or "of": *わたしの ほん* (my book), *アナさんの かばん* (Ana's bag).
+"""
+examples = [
+  ["わたしの ペンです。", "It's my pen."],
+]
+
+[[grammar.practice]]
+sentence = "それは わたし___ かばんです。"
+options = ["の", "は"]
+answer = 0
+en = "That's my bag."
+explain = "わたしの = my."
+
+[[phrases]]
+text = "これは なんですか。"
+en = "What is this?"
+tokens = ["これ", "は", "なん", "です", "か"]
+
+[[phrases]]
+text = "それは ペンです。"
+en = "That is a pen."
+tokens = ["それ", "は", "ペン", "です"]
+
+[[phrases]]
+text = "わたしの ほんです。"
+en = "It's my book."
+tokens = ["わたし", "の", "ほん", "です"]
+
+[[phrases]]
+text = "おちゃを ください。"
+en = "Tea, please."
+tokens = ["おちゃ", "を", "ください"]
+
+[[phrases]]
+text = "あれは だれですか。"
+en = "Who is that?"
+tokens = ["あれ", "は", "だれ", "です", "か"]
+
+[[dialogue]]
+speaker = "ケン"
+text = "アナさん、それは なんですか。"
+en = "Ana, what's that?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "これですか。スペインの おかしです。"
+en = "This? It's a Spanish sweet."
+
+[[dialogue]]
+speaker = "ケン"
+text = "へえ。おいしいですか。"
+en = "Oh. Is it tasty?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "はい、とても おいしいです。どうぞ。"
+en = "Yes, very tasty. Here you go."

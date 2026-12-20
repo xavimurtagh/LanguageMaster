@@ -244,7 +244,10 @@ export default function OnboardingPage() {
               {result.sample_level && ` · your answers: ${result.sample_level}`}
             </p>
             <a href="/" className="start-link">
-              Start talking with Kai →
+              Go to your course →
+            </a>{" "}
+            <a href="/talk" className="start-link" style={{ background: "var(--panel-2)", color: "var(--ink)" }}>
+              Talk with Kai
             </a>
           </>
         )}

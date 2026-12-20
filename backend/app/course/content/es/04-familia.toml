@@ -1,0 +1,162 @@
+id = "es-04"
+order = 4
+level = "A1"
+title = "Mi familia"
+title_en = "My family"
+can_do = "Talk about your family"
+
+[[words]]
+term = "la familia"
+meaning = "the family"
+example = "Mi familia es grande."
+example_en = "My family is big."
+
+[[words]]
+term = "la madre"
+meaning = "the mother"
+example = "Mi madre se llama Rosa."
+example_en = "My mother's name is Rosa."
+
+[[words]]
+term = "el padre"
+meaning = "the father"
+example = "Mi padre es de Ecuador."
+example_en = "My father is from Ecuador."
+
+[[words]]
+term = "el hermano"
+meaning = "the brother"
+example = "Tengo un hermano."
+example_en = "I have a brother."
+
+[[words]]
+term = "la hermana"
+meaning = "the sister"
+example = "Mi hermana está contenta."
+example_en = "My sister is happy."
+
+[[words]]
+term = "el hijo"
+meaning = "the son"
+example = "Su hijo tiene cinco años."
+example_en = "Her son is five years old."
+
+[[words]]
+term = "la hija"
+meaning = "the daughter"
+example = "Tengo una hija."
+example_en = "I have a daughter."
+
+[[words]]
+term = "tengo"
+meaning = "I have"
+example = "Tengo dos hermanas."
+example_en = "I have two sisters."
+
+[[words]]
+term = "tienes"
+meaning = "you have"
+example = "¿Tienes hermanos?"
+example_en = "Do you have siblings?"
+
+[[words]]
+term = "mi"
+meaning = "my"
+example = "Mi madre es profesora."
+example_en = "My mother is a teacher."
+
+[[words]]
+term = "tu"
+meaning = "your (to a friend)"
+example = "¿Cómo se llama tu padre?"
+example_en = "What's your father's name?"
+
+[[words]]
+term = "grande"
+meaning = "big"
+example = "Es una familia grande."
+example_en = "It's a big family."
+
+[[grammar]]
+title = "El / la: every noun has a gender"
+explanation = """
+Every Spanish noun is masculine or feminine. Masculine nouns take **el** ("the") and **un** \
+("a"); feminine nouns take **la** and **una**. Many masculine nouns end in **-o** (*el hermano*) \
+and many feminine ones in **-a** (*la hermana*) - but learn each noun with its article.
+"""
+examples = [
+  ["el padre, la madre", "the father, the mother"],
+  ["un hermano, una hermana", "a brother, a sister"],
+]
+
+[[grammar.practice]]
+sentence = "Tengo ___ hija."
+options = ["una", "un"]
+answer = 0
+en = "I have a daughter."
+explain = "hija is feminine → una."
+
+[[grammar.practice]]
+sentence = "___ padre de Ana es de Cuba."
+options = ["El", "La"]
+answer = 0
+en = "Ana's father is from Cuba."
+explain = "padre is masculine → el."
+
+[[grammar]]
+title = "Tener: tengo, tienes, tiene"
+explanation = """
+**Tener** means "to have": **tengo** = I have, **tienes** = you have, **tiene** = he / she has. \
+To say "brothers and sisters", Spanish uses **hermanos**.
+"""
+examples = [
+  ["Tengo un hermano.", "I have a brother."],
+  ["¿Tienes hermanos?", "Do you have brothers or sisters?"],
+]
+
+[[grammar.practice]]
+sentence = "¿___ hijos?"
+options = ["Tienes", "Tengo"]
+answer = 0
+en = "Do you have children?"
+explain = "Asking 'you' → tienes."
+
+[[phrases]]
+text = "Tengo un hermano y una hermana."
+en = "I have a brother and a sister."
+
+[[phrases]]
+text = "Mi madre se llama Rosa."
+en = "My mother's name is Rosa."
+
+[[phrases]]
+text = "¿Tienes hermanos?"
+en = "Do you have siblings?"
+
+[[phrases]]
+text = "Mi familia es grande."
+en = "My family is big."
+
+[[phrases]]
+text = "Mi padre es de Ecuador."
+en = "My father is from Ecuador."
+
+[[dialogue]]
+speaker = "Sara"
+text = "¿Tienes hermanos?"
+en = "Do you have siblings?"
+
+[[dialogue]]
+speaker = "Diego"
+text = "Sí, tengo dos hermanas. ¿Y tú?"
+en = "Yes, I have two sisters. And you?"
+
+[[dialogue]]
+speaker = "Sara"
+text = "Tengo un hermano. Se llama Luis."
+en = "I have a brother. His name is Luis."
+
+[[dialogue]]
+speaker = "Diego"
+text = "Mi familia es grande: mi padre, mi madre y mis hermanas."
+en = "My family is big: my father, my mother and my sisters."

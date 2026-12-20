@@ -1,0 +1,171 @@
+id = "es-02"
+order = 2
+level = "A1"
+title = "¿De dónde eres?"
+title_en = "Where are you from?"
+can_do = "Say where you are from and ask others"
+
+[[words]]
+term = "soy"
+meaning = "I am"
+example = "Soy de Colombia."
+example_en = "I'm from Colombia."
+
+[[words]]
+term = "eres"
+meaning = "you are"
+example = "¿Eres de México?"
+example_en = "Are you from Mexico?"
+
+[[words]]
+term = "es"
+meaning = "he/she is, it is"
+example = "Ella es de Chile."
+example_en = "She's from Chile."
+
+[[words]]
+term = "de"
+meaning = "from, of"
+example = "Soy de Lima."
+example_en = "I'm from Lima."
+
+[[words]]
+term = "¿de dónde?"
+meaning = "where from?"
+example = "¿De dónde eres?"
+example_en = "Where are you from?"
+
+[[words]]
+term = "sí"
+meaning = "yes"
+example = "Sí, soy de Perú."
+example_en = "Yes, I'm from Peru."
+
+[[words]]
+term = "no"
+meaning = "no, not"
+example = "No, no soy de España."
+example_en = "No, I'm not from Spain."
+
+[[words]]
+term = "y tú"
+meaning = "and you"
+example = "Soy de Chile, ¿y tú?"
+example_en = "I'm from Chile, and you?"
+
+[[words]]
+term = "mexicano"
+meaning = "Mexican (masculine)"
+example = "Pedro es mexicano."
+example_en = "Pedro is Mexican."
+
+[[words]]
+term = "mexicana"
+meaning = "Mexican (feminine)"
+example = "Ana es mexicana."
+example_en = "Ana is Mexican."
+
+[[words]]
+term = "también"
+meaning = "also, too"
+example = "Yo también soy de Bogotá."
+example_en = "I'm from Bogotá too."
+
+[[words]]
+term = "la ciudad"
+meaning = "the city"
+example = "Es una ciudad bonita."
+example_en = "It's a pretty city."
+
+[[grammar]]
+title = "Ser: soy, eres, es"
+explanation = """
+**Ser** ("to be") tells who or what someone is - name, origin, nationality. \
+**soy** = I am, **eres** = you are, **es** = he / she / it is. Spanish usually drops the \
+word for "I" or "you": *Soy de Perú* is enough.
+"""
+examples = [
+  ["Soy de Argentina.", "I'm from Argentina."],
+  ["¿Eres de Bogotá?", "Are you from Bogotá?"],
+  ["Carlos es de Cuba.", "Carlos is from Cuba."],
+]
+
+[[grammar.practice]]
+sentence = "Yo ___ de Guatemala."
+options = ["soy", "eres", "es"]
+answer = 0
+en = "I'm from Guatemala."
+explain = "Yo (I) → soy."
+
+[[grammar.practice]]
+sentence = "¿Tú ___ de Venezuela?"
+options = ["eres", "soy", "es"]
+answer = 0
+en = "Are you from Venezuela?"
+explain = "Tú (you) → eres."
+
+[[grammar.practice]]
+sentence = "María ___ de Uruguay."
+options = ["es", "soy", "eres"]
+answer = 0
+en = "María is from Uruguay."
+explain = "One other person → es."
+
+[[grammar]]
+title = "Mexicano or mexicana?"
+explanation = """
+Nationality words change with the person: **-o** for a man, **-a** for a woman: *Pedro es \
+mexicano*, *Ana es mexicana*. Nationalities are not capitalised in Spanish.
+"""
+examples = [
+  ["Él es colombiano.", "He's Colombian."],
+  ["Ella es colombiana.", "She's Colombian."],
+]
+
+[[grammar.practice]]
+sentence = "Lucía es ___."
+options = ["peruana", "peruano"]
+answer = 0
+en = "Lucía is Peruvian."
+explain = "Lucía is a woman → peruana."
+
+[[phrases]]
+text = "¿De dónde eres?"
+en = "Where are you from?"
+
+[[phrases]]
+text = "Soy de México, ¿y tú?"
+en = "I'm from Mexico, and you?"
+
+[[phrases]]
+text = "Yo también soy de Lima."
+en = "I'm from Lima too."
+accept = ["También soy de Lima."]
+
+[[phrases]]
+text = "No, no soy de España."
+en = "No, I'm not from Spain."
+
+[[phrases]]
+text = "Ella es mexicana."
+en = "She is Mexican."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Hola, soy Lucía. ¿De dónde eres?"
+en = "Hi, I'm Lucía. Where are you from?"
+
+[[dialogue]]
+speaker = "Tom"
+text = "Soy de Canadá. ¿Y tú?"
+en = "I'm from Canada. And you?"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Soy de Perú, de Lima. Es una ciudad bonita."
+en = "I'm from Peru, from Lima. It's a pretty city."
+
+[[dialogue]]
+speaker = "Tom"
+text = "¡Qué bien! Mucho gusto, Lucía."
+en = "How nice! Nice to meet you, Lucía."

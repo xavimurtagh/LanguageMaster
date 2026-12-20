@@ -1,0 +1,281 @@
+# Kana: memory aids and first words. Original mnemonics (not from any published
+# set). Each set's words use only kana taught so far - tests/test_course.py
+# checks this. Reviewers: improve freely; keep each aid one short picture.
+
+[mnemonics]
+"あ" = "An Apple pierced by a cross, with a curly stem: a!"
+"い" = "Two strokes side by side, like two letters 'i' leaning together: i."
+"う" = "A face turned up, mouth open, saying 'oo': u."
+"え" = "An Energetic dancer kicking one leg out: e."
+"お" = "A golfer swinging, with the ball flying: Oh!"
+"か" = "A kite-flyer with a cut string, crying 'Ka!'"
+"き" = "A Key with two teeth: ki."
+"く" = "A bird's beak open, going 'coo': ku."
+"け" = "A keg standing next to its tap: ke."
+"こ" = "Two short sticks, a couple of Cogs: ko."
+"さ" = "A Samurai's sword over a curved shield: sa."
+"し" = "A fishing hook - She caught a fish: shi."
+"す" = "A swing with a loop at the bottom: su."
+"せ" = "A Sail with a mast: se."
+"そ" = "A zigzag road that Sews down the hill: so."
+"た" = "The letters t and a squeezed together: ta."
+"ち" = "A cheerleader with a big chin: chi."
+"つ" = "A wave rolling in - a tsunami: tsu."
+"て" = "A Telescope arm reaching out: te."
+"と" = "A toe with a thorn stuck in it: to."
+"な" = "A knot tied around a cross: na."
+"に" = "A knee next to two lines: ni."
+"ぬ" = "Noodles twisted on chopsticks: nu."
+"ね" = "A cat's tail curling at the end - neko the cat: ne."
+"の" = "A 'No entry' swirl: no."
+"は" = "A post and a happy laughing face: ha!"
+"ひ" = "A wide smile - he he: hi."
+"ふ" = "Mount Fuji with puffs of cloud around it: fu."
+"へ" = "A mountain peak, as in a hill: he."
+"ほ" = "A post next to a ladder - a house's frame: ho."
+"ま" = "A mama tying her apron: ma."
+"み" = "A smiling 21 - me at twenty-one: mi."
+"む" = "A cow with horns saying 'moo': mu."
+"め" = "An eye with a lash - me means eye: me."
+"も" = "A fishhook with more barbs: mo."
+"や" = "A yak with horns: ya."
+"ゆ" = "A fish swimming in a U-turn: yu."
+"よ" = "A yo-yo hanging from a string: yo."
+"ら" = "A rabbit with one ear up: ra."
+"り" = "Two reeds by a river: ri."
+"る" = "A route with a loop at the end: ru."
+"れ" = "A rake leaning on a post: re."
+"ろ" = "A road with no loop at the end (unlike る): ro."
+"わ" = "A wasp with a long curling body: wa."
+"を" = "Someone whoa-ing to stop: o (only used as a particle)."
+"ん" = "A lowercase n written in one stroke: n."
+"ア" = "An axe swinging down: a."
+"イ" = "An easel leaning on a stick: i."
+"ウ" = "う with a hat on, still saying 'oo': u."
+"エ" = "An elevator shaft, top and bottom floor: e."
+"オ" = "An opera singer with arms out: o."
+"カ" = "Like か without its side stroke: ka."
+"キ" = "A key with two cuts, like き without its foot: ki."
+"ク" = "A cook's tall hat seen from the side: ku."
+"ケ" = "A broken K: ke."
+"コ" = "A corner of a box: ko."
+"サ" = "A saddle with two posts: sa."
+"シ" = "Three drops falling down to the right - she's crying: shi."
+"ス" = "A runner's legs mid-stride - swift: su."
+"セ" = "Like せ, with a sharper corner: se."
+"ソ" = "Two strokes falling from the top down to the left - sew: so (compare ン)."
+"タ" = "Like ク with a stroke inside - a tower: ta."
+"チ" = "A cheerleader holding up a sign: chi."
+"ツ" = "Three drops falling from the top - a tsunami: tsu (compare シ)."
+"テ" = "A telephone pole with wires: te."
+"ト" = "A totem pole with one branch: to."
+"ナ" = "A plus sign with a tail - nice: na."
+"ニ" = "Two lines, like に without its stick: ni."
+"ヌ" = "Chopsticks crossed over noodles: nu."
+"ネ" = "A necklace hanging on a hook: ne."
+"ノ" = "A single slash - No!: no."
+"ハ" = "Two lines spreading like laughter - ha!: ha."
+"ヒ" = "A heel kicking out: hi."
+"フ" = "A hook like ふ pared down to one stroke: fu."
+"ヘ" = "The same mountain as へ: he."
+"ホ" = "A cross with legs - a holy cross: ho."
+"マ" = "A mama's apron, folded: ma."
+"ミ" = "Three lines - me, me, me: mi."
+"ム" = "A cow's head with horns: mu."
+"メ" = "An X marking the spot - a mess: me."
+"モ" = "Like も without the hook: mo."
+"ヤ" = "A yak's horn with a crossbar: ya."
+"ユ" = "A U lying on its side: yu."
+"ヨ" = "A sideways E - yo!: yo."
+"ラ" = "A rabbit ear above a hook: ra."
+"リ" = "Two reeds, as in り: ri."
+"ル" = "Two roots growing down: ru."
+"レ" = "A leg kicking up: re."
+"ロ" = "A square road: ro."
+"ワ" = "A wine glass tipped over: wa."
+"ヲ" = "Like ワ with an extra stroke - rarely used: o."
+"ン" = "Two strokes rising from the bottom left - nnn (compare ソ)."
+
+[sets.h1]
+intro = "Five vowels. Every other sound in Japanese is built on them, and each is short and pure."
+words = [
+  { word = "あい", meaning = "love" },
+  { word = "いえ", meaning = "house" },
+  { word = "うえ", meaning = "above, on top" },
+  { word = "あお", meaning = "blue" },
+  { word = "いいえ", meaning = "no" },
+]
+
+[sets.h2]
+intro = "K + the five vowels."
+words = [
+  { word = "かお", meaning = "face" },
+  { word = "あき", meaning = "autumn" },
+  { word = "えき", meaning = "station" },
+  { word = "ここ", meaning = "here" },
+  { word = "あかい", meaning = "red" },
+  { word = "きく", meaning = "to listen" },
+]
+
+[sets.h3]
+intro = "S + the vowels - but notice し is 'shi', not 'si'."
+words = [
+  { word = "すし", meaning = "sushi" },
+  { word = "あさ", meaning = "morning" },
+  { word = "いす", meaning = "chair" },
+  { word = "せかい", meaning = "world" },
+  { word = "おかし", meaning = "sweets, snacks" },
+  { word = "しお", meaning = "salt" },
+]
+
+[sets.h4]
+intro = "T + the vowels - with two surprises: ち is 'chi' and つ is 'tsu'."
+words = [
+  { word = "たこ", meaning = "octopus" },
+  { word = "くつ", meaning = "shoes" },
+  { word = "ちかい", meaning = "near" },
+  { word = "そと", meaning = "outside" },
+  { word = "あつい", meaning = "hot" },
+  { word = "つくえ", meaning = "desk" },
+]
+
+[sets.h5]
+intro = "N + the vowels."
+words = [
+  { word = "なに", meaning = "what" },
+  { word = "いぬ", meaning = "dog" },
+  { word = "ねこ", meaning = "cat" },
+  { word = "さかな", meaning = "fish" },
+  { word = "なつ", meaning = "summer" },
+  { word = "にく", meaning = "meat" },
+]
+
+[sets.h6]
+intro = "H + the vowels - ふ is between 'fu' and 'hu', with soft lips."
+words = [
+  { word = "はな", meaning = "flower; nose" },
+  { word = "ひと", meaning = "person" },
+  { word = "ふね", meaning = "ship" },
+  { word = "ほし", meaning = "star" },
+  { word = "ふたつ", meaning = "two (things)" },
+]
+
+[sets.h7]
+intro = "M + the vowels."
+words = [
+  { word = "まち", meaning = "town" },
+  { word = "みみ", meaning = "ear" },
+  { word = "むし", meaning = "insect" },
+  { word = "もも", meaning = "peach" },
+  { word = "あたま", meaning = "head" },
+  { word = "さしみ", meaning = "sashimi" },
+]
+
+[sets.h8]
+intro = "Y has only three: や ゆ よ. Then わ, を (said 'o', only as a particle) and ん, the only consonant that stands alone."
+words = [
+  { word = "やま", meaning = "mountain" },
+  { word = "ゆき", meaning = "snow" },
+  { word = "よむ", meaning = "to read" },
+  { word = "わたし", meaning = "I, me" },
+  { word = "ほん", meaning = "book" },
+  { word = "にほん", meaning = "Japan" },
+  { word = "みかん", meaning = "mandarin orange" },
+]
+
+[sets.h9]
+intro = "R + the vowels. The Japanese r is a light tap - halfway between r, l and d."
+words = [
+  { word = "さくら", meaning = "cherry blossom" },
+  { word = "そら", meaning = "sky" },
+  { word = "くるま", meaning = "car" },
+  { word = "とり", meaning = "bird" },
+  { word = "よる", meaning = "night" },
+  { word = "はれ", meaning = "sunny weather" },
+]
+
+[sets.h10]
+intro = "Two small marks change the sound: ゛ makes it voiced (か ka → が ga, さ sa → ざ za, た ta → だ da, は ha → ば ba), and ゜ turns は-row into p (ぱ pa)."
+words = [
+  { word = "ごはん", meaning = "rice; a meal" },
+  { word = "かぜ", meaning = "wind; a cold" },
+  { word = "でんわ", meaning = "telephone" },
+  { word = "ぶた", meaning = "pig" },
+  { word = "えんぴつ", meaning = "pencil" },
+  { word = "ひらがな", meaning = "hiragana" },
+]
+
+[sets.h11]
+intro = "A small ゃ ゅ ょ blends with the sound before it: き + ゃ = きゃ kya (one beat). A small っ is a one-beat pause before the next consonant: きって kitte."
+words = [
+  { word = "きって", meaning = "postage stamp" },
+  { word = "がっこう", meaning = "school" },
+  { word = "しゃしん", meaning = "photo" },
+  { word = "きょう", meaning = "today" },
+  { word = "でんしゃ", meaning = "train" },
+  { word = "おちゃ", meaning = "tea" },
+  { word = "ちょっと", meaning = "a little" },
+]
+
+[sets.k1]
+intro = "Katakana writes the same sounds as hiragana, mostly for words from other languages. ー makes a vowel long."
+words = [
+  { word = "ケーキ", meaning = "cake" },
+  { word = "ココア", meaning = "cocoa" },
+  { word = "カカオ", meaning = "cacao" },
+]
+
+[sets.k2]
+intro = "Watch シ (shi) and ツ (tsu): シ's dots fall to the right, ツ's from the top."
+words = [
+  { word = "スキー", meaning = "skiing" },
+  { word = "タクシー", meaning = "taxi" },
+  { word = "テスト", meaning = "test" },
+  { word = "セーター", meaning = "sweater" },
+  { word = "ソース", meaning = "sauce" },
+]
+
+[sets.k3]
+intro = "N and H rows."
+words = [
+  { word = "ネクタイ", meaning = "necktie" },
+  { word = "ノート", meaning = "notebook" },
+  { word = "コーヒー", meaning = "coffee" },
+  { word = "テニス", meaning = "tennis" },
+  { word = "ハート", meaning = "heart (shape)" },
+]
+
+[sets.k4]
+intro = "M, Y, R, W rows and ン. Watch ソ (so) and ン (n): ソ's strokes fall from the top, ン's rise from the bottom."
+words = [
+  { word = "ラーメン", meaning = "ramen" },
+  { word = "ホテル", meaning = "hotel" },
+  { word = "カメラ", meaning = "camera" },
+  { word = "メロン", meaning = "melon" },
+  { word = "トマト", meaning = "tomato" },
+  { word = "ワイン", meaning = "wine" },
+  { word = "アメリカ", meaning = "America" },
+]
+
+[sets.k5]
+intro = "The same ゛ and ゜ marks as hiragana, and a small ッ for a pause."
+words = [
+  { word = "テレビ", meaning = "television" },
+  { word = "パン", meaning = "bread" },
+  { word = "ゲーム", meaning = "game" },
+  { word = "ベッド", meaning = "bed" },
+  { word = "ドア", meaning = "door" },
+  { word = "バス", meaning = "bus" },
+  { word = "ペン", meaning = "pen" },
+]
+
+[sets.k6]
+intro = "Small ャ ュ ョ blend as in hiragana. Katakana also has extra combinations for foreign sounds: ティ ti, ファ fa, ウィ wi."
+words = [
+  { word = "シャツ", meaning = "shirt" },
+  { word = "ジュース", meaning = "juice" },
+  { word = "チョコレート", meaning = "chocolate" },
+  { word = "メニュー", meaning = "menu" },
+  { word = "パーティー", meaning = "party" },
+  { word = "ファイル", meaning = "file" },
+]

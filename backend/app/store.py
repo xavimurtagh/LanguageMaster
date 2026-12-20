@@ -103,6 +103,16 @@ CREATE TABLE IF NOT EXISTS pron_attempts (
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_pron_user ON pron_attempts (user_id, language, id);
+CREATE TABLE IF NOT EXISTS lessons (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    item TEXT NOT NULL,                -- "es-01/words1", "kana/h3"
+    correct INTEGER NOT NULL,
+    total INTEGER NOT NULL,
+    completed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_lessons_user ON lessons (user_id, language, item);
 CREATE INDEX IF NOT EXISTS idx_turns_user ON turns (user_id, language, id);
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards (user_id, language, due);
 CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews (user_id, language, reviewed_at);
@@ -117,7 +127,8 @@ _MIGRATIONS = [
 ]
 
 _USER_TABLES = [
-    "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts"
+    "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts",
+    "lessons",
 ]
 
 FSRS_STATE_REVIEW = 2  # py-fsrs State.Review: the card has graduated from learning
@@ -569,6 +580,32 @@ class Store:
             ),
         }
 
+    # -- course ------------------------------------------------------------
+
+    def complete_lesson(
+        self, user_id: str, language: str, item: str, correct: int, total: int
+    ) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO lessons (user_id, language, item, correct, total, completed_at)
+                   VALUES (?,?,?,?,?,?)""",
+                (user_id, language, item, correct, total, _now_iso()),
+            )
+
+    def lesson_progress(self, user_id: str, language: str) -> dict[str, dict]:
+        """Per lesson: how often it was finished and the best score."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT item, COUNT(*) AS times, MAX(CAST(correct AS REAL) / MAX(total, 1)) AS best,
+                          MAX(completed_at) AS last
+                   FROM lessons WHERE user_id=? AND language=? GROUP BY item""",
+                (user_id, language),
+            ).fetchall()
+        return {
+            r["item"]: {"times": r["times"], "best": round(r["best"], 3), "last": r["last"]}
+            for r in rows
+        }
+
     # -- progress ----------------------------------------------------------
 
     def progress(
@@ -610,6 +647,9 @@ class Store:
                    WHERE user_id=? AND language=? ORDER BY id""",
                 args,
             ).fetchall()
+            lesson_rows = conn.execute(
+                "SELECT item, completed_at FROM lessons WHERE user_id=? AND language=?", args
+            ).fetchall()
             mission_rows = conn.execute(
                 """SELECT scenario, completed_at FROM missions
                    WHERE user_id=? AND language=? ORDER BY id DESC""",
@@ -618,7 +658,7 @@ class Store:
 
         # Activity calendar: one bucket per local day in the window.
         buckets = {
-            window_start + timedelta(days=i): {"turns": 0, "reviews": 0, "texts": 0}
+            window_start + timedelta(days=i): {"turns": 0, "reviews": 0, "texts": 0, "lessons": 0}
             for i in range(days)
         }
         for r in turn_rows:
@@ -633,6 +673,10 @@ class Store:
             d = _local_date(r["created_at"], tz_offset_minutes)
             if d in buckets:
                 buckets[d]["texts"] += 1
+        for r in lesson_rows:
+            d = _local_date(r["completed_at"], tz_offset_minutes)
+            if d in buckets:
+                buckets[d]["lessons"] += 1
         activity = [{"date": d.isoformat(), **c} for d, c in sorted(buckets.items())]
         active = {d for d, c in buckets.items() if any(c.values())}
 
@@ -676,6 +720,7 @@ class Store:
                 "cards_established": established,
                 "cards_due": sum(1 for r in card_rows if r["due"] <= now_iso),
                 "missions": len({r["scenario"] for r in mission_rows}),
+                "lessons": len({r["item"] for r in lesson_rows}),
             },
             "retention": {
                 "reviews": len(review_rows),
@@ -769,7 +814,7 @@ class Store:
 
     def has_learning_data(self, user_id: str) -> bool:
         with self._conn() as conn:
-            for table in ("turns", "cards", "texts", "pron_attempts"):
+            for table in ("turns", "cards", "texts", "pron_attempts", "lessons"):
                 if conn.execute(f"SELECT 1 FROM {table} WHERE user_id=? LIMIT 1", (user_id,)).fetchone():
                     return True
         return False

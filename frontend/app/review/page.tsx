@@ -3,15 +3,17 @@
 import { useEffect, useState } from "react";
 import NavLinks from "@/components/NavLinks";
 import { api } from "@/lib/api";
+import { play } from "@/lib/learn";
 import type { ReviewCard } from "@/lib/types";
-
 
 export default function ReviewPage() {
   const [queue, setQueue] = useState<ReviewCard[] | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [lang, setLang] = useState("es");
 
   useEffect(() => {
     const lang = localStorage.getItem("lm_lang") ?? "es";
+    setLang(lang);
     api(`/api/review/due?lang=${lang}`)
       .then((r) => r.json())
       .then((data) => setQueue(data.cards))
@@ -44,14 +46,21 @@ export default function ReviewPage() {
 
       {queue !== null && !current && (
         <div className="review-done">
-          All done for now — go have a conversation and earn more cards 🎉
+          All done for now 🎉 New words arrive as you finish <a href="/">lessons</a>, read, and talk with Kai.
         </div>
       )}
 
       {current && (
         <div className="review-card">
-          <div className="review-front">{current.term}</div>
-          <div className="review-reading">{current.reading}</div>
+          <div className="review-front">
+            {current.term}{" "}
+            <button className="icon-btn" aria-label="Play" onClick={() => play(lang, current.term.replace("〜", ""))}>
+              🔊
+            </button>
+          </div>
+          {current.reading && current.reading !== current.term && (
+            <div className="review-reading">{current.reading}</div>
+          )}
           {revealed ? (
             <>
               <div className="review-back">
