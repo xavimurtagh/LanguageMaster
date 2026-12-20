@@ -1,0 +1,233 @@
+id = "ja-09"
+order = 9
+level = "A1"
+title = "しゅうまつ"
+title_en = "The weekend"
+can_do = "Say what you did, name the days of the week and invite someone out"
+after_kana = "k6"
+
+[[kanji]]
+char = "月"
+meaning = "moon, month"
+readings = "げつ・がつ (on) / つき (kun)"
+words = ["月曜日 (げつようび)"]
+
+[[kanji]]
+char = "火"
+meaning = "fire"
+readings = "か (on) / ひ (kun)"
+words = ["火曜日 (かようび)"]
+
+[[kanji]]
+char = "水"
+meaning = "water"
+readings = "すい (on) / みず (kun)"
+words = ["水曜日 (すいようび)", "水 (みず)"]
+
+[[kanji]]
+char = "木"
+meaning = "tree, wood"
+readings = "もく (on) / き (kun)"
+words = ["木曜日 (もくようび)"]
+
+[[kanji]]
+char = "土"
+meaning = "earth, soil"
+readings = "ど (on) / つち (kun)"
+words = ["土曜日 (どようび)"]
+
+[[kanji]]
+char = "曜"
+meaning = "day of the week"
+readings = "よう (on)"
+words = ["日曜日 (にちようび)", "何曜日 (なんようび)"]
+
+[[words]]
+term = "月曜日"
+reading = "げつようび"
+meaning = "Monday"
+example = "月曜日に がっこうへ 行きます。"
+example_en = "I go to school on Monday."
+
+[[words]]
+term = "火曜日"
+reading = "かようび"
+meaning = "Tuesday"
+example = "火曜日は がっこうへ 行きませんでした。"
+example_en = "I didn't go to school on Tuesday."
+
+[[words]]
+term = "水曜日"
+reading = "すいようび"
+meaning = "Wednesday"
+example = "水曜日は 七時に おきました。"
+example_en = "On Wednesday I got up at seven."
+
+[[words]]
+term = "木曜日"
+reading = "もくようび"
+meaning = "Thursday"
+example = "木曜日は 十一時に ねました。"
+example_en = "On Thursday I went to bed at eleven."
+
+[[words]]
+term = "金曜日"
+reading = "きんようび"
+meaning = "Friday"
+example = "金曜日に 日本の おちゃを 飲みました。"
+example_en = "On Friday I drank Japanese tea."
+
+[[words]]
+term = "土曜日"
+reading = "どようび"
+meaning = "Saturday"
+example = "土曜日に えいがを みました。"
+example_en = "I saw a movie on Saturday."
+
+[[words]]
+term = "日曜日"
+reading = "にちようび"
+meaning = "Sunday"
+example = "日曜日は 何も しませんでした。"
+example_en = "I didn't do anything on Sunday."
+
+[[words]]
+term = "します"
+meaning = "to do"
+example = "日曜日に テニスを します。"
+example_en = "I play tennis on Sunday."
+
+[[words]]
+term = "しゅうまつ"
+meaning = "weekend"
+example = "しゅうまつは 何を しましたか。"
+example_en = "What did you do on the weekend?"
+
+[[words]]
+term = "きのう"
+meaning = "yesterday"
+example = "きのう、先生と コーヒーを 飲みました。"
+example_en = "Yesterday I had coffee with the teacher."
+
+[[words]]
+term = "いっしょに"
+meaning = "together"
+example = "いっしょに 行きませんか。"
+example_en = "Would you like to go together?"
+
+[[words]]
+term = "えいが"
+meaning = "movie, film"
+example = "いっしょに えいがを みましょう。"
+example_en = "Let's watch a movie together."
+
+[[grammar]]
+title = "〜ました / 〜ませんでした - the polite past"
+explanation = """
+For the past, change **ます** to **ました** (did) and **ません** to **ませんでした** (didn't): \
+*行きます* → *行きました*, *行きません* → *行きませんでした*. For nouns, **です** becomes **でした**: \
+*きのうは 日曜日でした*. Days of the week take **に** (*土曜日に* - on Saturday); **何曜日** (なんようび) asks which day. \
+With **何も** (nothing), the verb is always negative: *何も 食べませんでした*. New verb: **みます** (to watch, to see) - \
+*えいがを みました* (I saw a movie).
+"""
+examples = [
+  ["しゅうまつは 何を しましたか。", "What did you do on the weekend?"],
+  ["土曜日に えいがを みました。", "I saw a movie on Saturday."],
+  ["きのうは 何も 食べませんでした。", "I didn't eat anything yesterday."],
+]
+
+[[grammar.practice]]
+sentence = "きのう、えいがを ___。"
+options = ["みました", "みます"]
+answer = 0
+en = "I saw a movie yesterday."
+explain = "きのう is in the past, so ます becomes ました."
+
+[[grammar.practice]]
+sentence = "日曜日は 何も 食べ___。"
+options = ["ませんでした", "ました"]
+answer = 0
+en = "I didn't eat anything on Sunday."
+explain = "何も (nothing) needs a negative verb: ませんでした."
+
+[[grammar.practice]]
+sentence = "月曜日、火曜日、___、木曜日。"
+options = ["水曜日", "金曜日", "土曜日"]
+answer = 0
+en = "Monday, Tuesday, Wednesday, Thursday."
+explain = "水曜日 (Wednesday) comes between Tuesday and Thursday."
+
+[[grammar]]
+title = "〜ませんか / 〜ましょう - inviting"
+explanation = """
+To invite someone, ask with **〜ませんか** - "won't you…?": *いっしょに 行きませんか* (Would you like to \
+go together?). To say yes, use **〜ましょう** - "let's…": *いいですね。行きましょう。* \
+To say no politely, just say *すみません、ちょっと…* ("sorry, it's a bit…") and let your voice trail off.
+"""
+examples = [
+  ["土曜日に いっしょに えいがを みませんか。", "Would you like to see a movie together on Saturday?"],
+  ["いいですね。みましょう。", "Sounds good. Let's watch one."],
+  ["すみません、土曜日は ちょっと。", "Sorry, Saturday is a bit… (difficult)."],
+]
+
+[[grammar.practice]]
+sentence = "「いっしょに 行きませんか。」「いいですね。行き___。」"
+options = ["ましょう", "ませんでした"]
+answer = 0
+en = "Would you like to go together? — Sounds good. Let's go."
+explain = "Accept an invitation with 〜ましょう (let's…)."
+
+[[grammar.practice]]
+sentence = "日曜日に いっしょに コーヒーを 飲み___か。"
+options = ["ません", "ませんでした"]
+answer = 0
+en = "Would you like to have coffee together on Sunday?"
+explain = "An invitation is 〜ませんか; ませんでした is the past."
+
+[[phrases]]
+text = "しゅうまつは 何を しましたか。"
+en = "What did you do on the weekend?"
+tokens = ["しゅうまつ", "は", "何", "を", "しました", "か"]
+accept = ["しゅうまつに 何を しましたか。"]
+
+[[phrases]]
+text = "土曜日に えいがを みました。"
+en = "I saw a movie on Saturday."
+tokens = ["土曜日", "に", "えいが", "を", "みました"]
+accept = ["土曜日は えいがを みました。", "わたしは 土曜日に えいがを みました。"]
+
+[[phrases]]
+text = "いっしょに 行きませんか。"
+en = "Would you like to go together?"
+tokens = ["いっしょに", "行きません", "か"]
+
+[[phrases]]
+text = "いいですね。行きましょう。"
+en = "Sounds good. Let's go."
+tokens = ["いいです", "ね", "行きましょう"]
+
+[[phrases]]
+text = "きのうは 日曜日でした。"
+en = "Yesterday was Sunday."
+tokens = ["きのう", "は", "日曜日", "でした"]
+accept = ["きのうは にちようびでした。"]
+
+[[dialogue]]
+speaker = "ケン"
+text = "ゆみさん、しゅうまつは 何を しましたか。"
+en = "Yumi, what did you do on the weekend?"
+
+[[dialogue]]
+speaker = "ゆみ"
+text = "土曜日に えいがを みました。"
+en = "I saw a movie on Saturday."
+
+[[dialogue]]
+speaker = "ケン"
+text = "そうですか。日曜日に いっしょに コーヒーを 飲みませんか。"
+en = "I see. Would you like to have coffee together on Sunday?"
+
+[[dialogue]]
+speaker = "ゆみ"
+text = "はい、いいですね。飲みましょう。"
+en = "Yes, sounds good. Let's do that."

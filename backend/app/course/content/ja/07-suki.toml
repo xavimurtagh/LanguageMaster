@@ -1,0 +1,237 @@
+id = "ja-07"
+order = 7
+level = "A1"
+title = "すきな もの"
+title_en = "Things I like"
+can_do = "Describe things and say what you like and dislike"
+after_kana = "k6"
+
+[[kanji]]
+char = "大"
+meaning = "big"
+readings = "だい・たい (on) / おお(きい) (kun)"
+words = ["大きい (おおきい)"]
+
+[[kanji]]
+char = "小"
+meaning = "small"
+readings = "しょう (on) / ちい(さい)・こ (kun)"
+words = ["小さい (ちいさい)"]
+
+[[kanji]]
+char = "高"
+meaning = "high, expensive"
+readings = "こう (on) / たか(い) (kun)"
+words = ["高い (たかい)"]
+
+[[kanji]]
+char = "安"
+meaning = "cheap; calm"
+readings = "あん (on) / やす(い) (kun)"
+words = ["安い (やすい)"]
+
+[[kanji]]
+char = "新"
+meaning = "new"
+readings = "しん (on) / あたら(しい) (kun)"
+words = ["新しい (あたらしい)"]
+
+[[kanji]]
+char = "古"
+meaning = "old (things)"
+readings = "こ (on) / ふる(い) (kun)"
+words = ["古い (ふるい)"]
+
+[[words]]
+term = "大きい"
+reading = "おおきい"
+meaning = "big"
+example = "この かばんは 大きいです。"
+example_en = "This bag is big."
+
+[[words]]
+term = "小さい"
+reading = "ちいさい"
+meaning = "small, little"
+example = "わたしの いぬは 小さいです。"
+example_en = "My dog is small."
+
+[[words]]
+term = "高い"
+reading = "たかい"
+meaning = "expensive; high, tall"
+example = "この ペンは 高いです。"
+example_en = "This pen is expensive."
+
+[[words]]
+term = "安い"
+reading = "やすい"
+meaning = "cheap, inexpensive"
+example = "この パンは 百円です。安いです。"
+example_en = "This bread is 100 yen. It's cheap."
+
+[[words]]
+term = "新しい"
+reading = "あたらしい"
+meaning = "new"
+example = "これは 新しい 本です。"
+example_en = "This is a new book."
+
+[[words]]
+term = "古い"
+reading = "ふるい"
+meaning = "old (for things, not people)"
+example = "わたしの つくえは 古いです。"
+example_en = "My desk is old."
+
+[[words]]
+term = "すき"
+meaning = "liked: Aが すきです = I like A"
+example = "ねこが すきです。"
+example_en = "I like cats."
+
+[[words]]
+term = "きらい"
+meaning = "disliked: Aが きらいです = I dislike A"
+example = "コーヒーが きらいです。"
+example_en = "I dislike coffee."
+
+[[words]]
+term = "おいしい"
+meaning = "tasty, delicious"
+example = "この パンは おいしいです。"
+example_en = "This bread is tasty."
+
+[[words]]
+term = "きれい"
+meaning = "pretty; clean (a な-adjective)"
+example = "アナさんの かばんは きれいです。"
+example_en = "Ana's bag is pretty."
+
+[[words]]
+term = "とても"
+meaning = "very"
+example = "この おちゃは とても おいしいです。"
+example_en = "This tea is very tasty."
+
+[[words]]
+term = "あまり"
+meaning = "not very (with a negative)"
+example = "この 本は あまり 高くないです。"
+example_en = "This book isn't very expensive."
+
+[[grammar]]
+title = "い-adjectives and な-adjectives"
+explanation = """
+Japanese adjectives come in two types. **い-adjectives** end in い: *高い*, *新しい*. For "not", drop い and \
+add **くないです**: *高くないです*. **な-adjectives** add **な** before a noun (*きれいな かばん*) and use \
+**じゃないです** for "not": *きれいじゃないです*. Careful: きれい ends in い, but it is a な-adjective.
+"""
+examples = [
+  ["この かばんは 新しいです。", "This bag is new."],
+  ["この 本は 高くないです。", "This book isn't expensive."],
+  ["これは きれいな かばんです。", "This is a pretty bag."],
+]
+
+[[grammar.practice]]
+sentence = "この パンは 高く___。"
+options = ["ないです", "じゃないです"]
+answer = 0
+en = "This bread isn't expensive."
+explain = "い-adjective: 高い → 高くないです."
+
+[[grammar.practice]]
+sentence = "ケンさんの つくえは きれい___。"
+options = ["じゃないです", "くないです"]
+answer = 0
+en = "Ken's desk isn't clean."
+explain = "きれい is a な-adjective → じゃないです."
+
+[[grammar.practice]]
+sentence = "これは きれい___ ペンです。"
+options = ["な", "の"]
+answer = 0
+en = "This is a pretty pen."
+explain = "な-adjectives take な before a noun."
+
+[[grammar]]
+title = "すき・きらい, とても・あまり"
+explanation = """
+To say you like something, use **(thing)が すきです**; for "dislike", **〜が きらいです**. Use が, not を. \
+Both are な-adjectives: *すきじゃないです* = "I don't like (it)". **とても** (very) goes with positive \
+sentences; **あまり** (not very) only with negative ones: *あまり すきじゃないです*.
+"""
+examples = [
+  ["わたしは ねこが すきです。", "I like cats."],
+  ["コーヒーは あまり すきじゃないです。", "I don't like coffee very much."],
+  ["この おちゃは とても おいしいです。", "This tea is very tasty."],
+]
+
+[[grammar.practice]]
+sentence = "わたしは いぬ___ すきです。"
+options = ["が", "を"]
+answer = 0
+en = "I like dogs."
+explain = "すき takes が."
+
+[[grammar.practice]]
+sentence = "コーヒーは ___ すきじゃないです。"
+options = ["あまり", "とても"]
+answer = 0
+en = "I don't like coffee very much."
+explain = "あまり goes with a negative."
+
+[[grammar.practice]]
+sentence = "この パンは ___ おいしいです。"
+options = ["とても", "あまり"]
+answer = 0
+en = "This bread is very tasty."
+explain = "とても = very, in positive sentences."
+
+[[phrases]]
+text = "ねこが すきです。"
+en = "I like cats."
+tokens = ["ねこ", "が", "すき", "です"]
+accept = ["わたしは ねこが すきです。"]
+
+[[phrases]]
+text = "コーヒーは あまり すきじゃないです。"
+en = "I don't like coffee very much."
+tokens = ["コーヒー", "は", "あまり", "すき", "じゃないです"]
+accept = ["コーヒーが あまり すきじゃないです。", "コーヒーは あまり すきじゃ ありません。"]
+
+[[phrases]]
+text = "この かばんは 高いです。"
+en = "This bag is expensive."
+tokens = ["この", "かばん", "は", "高い", "です"]
+
+[[phrases]]
+text = "この 本は 高くないです。"
+en = "This book isn't expensive."
+tokens = ["この", "本", "は", "高くない", "です"]
+accept = ["この 本は 高く ありません。"]
+
+[[phrases]]
+text = "とても おいしいです。"
+en = "It's very tasty."
+tokens = ["とても", "おいしい", "です"]
+
+[[dialogue]]
+speaker = "ケン"
+text = "アナさんは コーヒーが すきですか。"
+en = "Ana, do you like coffee?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "いいえ、あまり すきじゃないです。おちゃが すきです。"
+en = "No, not very much. I like tea."
+
+[[dialogue]]
+speaker = "ケン"
+text = "これは 日本の おちゃです。どうぞ。"
+en = "This is Japanese tea. Here you go."
+
+[[dialogue]]
+speaker = "アナ"
+text = "ありがとうございます。とても おいしいです。"
+en = "Thank you. It's very tasty."

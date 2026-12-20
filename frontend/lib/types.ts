@@ -277,6 +277,7 @@ export interface LText {
   text: string | null;
   lang: string;
   roma?: string | null;
+  ruby?: RubySeg[]; // furigana, for Japanese with kanji
   audio?: string | null;
   en?: string;
   big?: boolean;
@@ -293,7 +294,8 @@ export interface LessonItemBase {
 }
 
 export type LessonInfo =
-  | { type: "word"; term: string; roma: string | null; meaning: string; example: string; example_roma: string | null; example_en: string }
+  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string }
+  | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
   | { type: "kana-set"; title: string; body: string; script: string; grid: { kana: string; romaji: string }[] }
@@ -302,7 +304,7 @@ export type LessonInfo =
 export type LessonItem =
   | (LessonItemBase & { kind: "info"; info: LessonInfo })
   | (LessonItemBase & { kind: "choose"; choices: LText[]; answer: number })
-  | (LessonItemBase & { kind: "tiles"; tiles: string[]; answer: string[]; lang: string })
+  | (LessonItemBase & { kind: "tiles"; tiles: string[]; tile_ruby?: Record<string, RubySeg[]>; answer: string[]; lang: string })
   | (LessonItemBase & { kind: "type"; accepted: string[]; answer_lang: string })
   | (LessonItemBase & { kind: "speak" });
 

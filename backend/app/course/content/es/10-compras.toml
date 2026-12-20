@@ -1,0 +1,191 @@
+id = "es-10"
+order = 10
+level = "A1"
+title = "De compras"
+title_en = "Shopping"
+can_do = "Shop for clothes, describe colors and ask about prices"
+
+[[words]]
+term = "la camisa"
+meaning = "the shirt"
+example = "Me gusta esta camisa."
+example_en = "I like this shirt."
+
+[[words]]
+term = "los zapatos"
+meaning = "the shoes"
+example = "¿Cuánto cuestan los zapatos?"
+example_en = "How much are the shoes?"
+
+[[words]]
+term = "el vestido"
+meaning = "the dress"
+example = "El vestido es muy bonito."
+example_en = "The dress is very pretty."
+
+[[words]]
+term = "los pantalones"
+meaning = "the pants, the trousers"
+example = "Los pantalones me quedan grandes."
+example_en = "The pants are too big for me."
+
+[[words]]
+term = "¿tiene…?"
+meaning = "do you have…? (polite)"
+example = "¿Tiene esta camisa en blanco?"
+example_en = "Do you have this shirt in white?"
+
+[[words]]
+term = "me queda bien"
+meaning = "it fits me, it suits me"
+example = "Esta camisa me queda bien."
+example_en = "This shirt fits me well."
+
+[[words]]
+term = "rojo"
+meaning = "red"
+example = "Me gusta el vestido rojo."
+example_en = "I like the red dress."
+
+[[words]]
+term = "azul"
+meaning = "blue"
+example = "Quiero los zapatos azules."
+example_en = "I'd like the blue shoes."
+
+[[words]]
+term = "negro"
+meaning = "black"
+example = "Mis zapatos son negros."
+example_en = "My shoes are black."
+
+[[words]]
+term = "blanco"
+meaning = "white"
+example = "Una camisa blanca, por favor."
+example_en = "A white shirt, please."
+
+[[words]]
+term = "barato"
+meaning = "cheap"
+example = "Este vestido es muy barato."
+example_en = "This dress is very cheap."
+
+[[words]]
+term = "caro"
+meaning = "expensive"
+example = "¡Qué caro!"
+example_en = "How expensive!"
+
+[[grammar]]
+title = "Colors and adjectives agree"
+explanation = """
+Adjectives usually go **after** the noun and match it. Words ending in **-o** change to **-a** \
+for feminine nouns and add **-s** for plurals: *el vestido rojo, la camisa roja, los zapatos \
+rojos*. Words ending in **-e** or a consonant, like *grande* or *azul*, are the same for \
+masculine and feminine; their plural adds **-s** after a vowel and **-es** after a consonant: \
+*grandes, azules*.
+"""
+examples = [
+  ["una camisa blanca", "a white shirt"],
+  ["los zapatos negros", "the black shoes"],
+  ["dos vestidos azules", "two blue dresses"],
+]
+
+[[grammar.practice]]
+sentence = "Quiero la camisa ___."
+options = ["negra", "negro", "negras"]
+answer = 0
+en = "I'd like the black shirt."
+explain = "camisa is feminine and singular → negra."
+
+[[grammar.practice]]
+sentence = "Los zapatos son muy ___."
+options = ["caros", "caro", "cara"]
+answer = 0
+en = "The shoes are very expensive."
+explain = "zapatos is masculine and plural → caros."
+
+[[grammar.practice]]
+sentence = "Tengo dos camisas ___."
+options = ["azules", "azul"]
+answer = 0
+en = "I have two blue shirts."
+explain = "Plural, and azul ends in a consonant → azules."
+
+[[grammar]]
+title = "Este, esta, estos, estas"
+explanation = """
+**este** / **esta** = "this", **estos** / **estas** = "these". Like adjectives, they match the \
+noun: **este** vestido, **esta** camisa, **estos** zapatos, **estas** camisas. With plural \
+things the verb is plural too: *¿Cuánto cuestan estos zapatos?*
+"""
+examples = [
+  ["Me gusta este vestido.", "I like this dress."],
+  ["¿Cuánto cuesta esta camisa?", "How much is this shirt?"],
+  ["Estos pantalones me quedan bien.", "These pants fit me well."],
+]
+
+[[grammar.practice]]
+sentence = "¿Cuánto cuesta ___ vestido?"
+options = ["este", "esta", "estos"]
+answer = 0
+en = "How much is this dress?"
+explain = "vestido is masculine and singular → este."
+
+[[grammar.practice]]
+sentence = "___ zapatos son muy baratos."
+options = ["Estos", "Este", "Estas"]
+answer = 0
+en = "These shoes are very cheap."
+explain = "zapatos is masculine and plural → estos."
+
+[[grammar.practice]]
+sentence = "Me gusta ___ camisa roja."
+options = ["esta", "este", "estas"]
+answer = 0
+en = "I like this red shirt."
+explain = "camisa is feminine and singular → esta."
+
+[[phrases]]
+text = "¿Tiene esta camisa en azul?"
+en = "Do you have this shirt in blue?"
+accept = ["¿Tienes esta camisa en azul?", "¿Tiene usted esta camisa en azul?"]
+
+[[phrases]]
+text = "¿Cuánto cuestan estos zapatos?"
+en = "How much are these shoes?"
+
+[[phrases]]
+text = "Me gusta este vestido rojo."
+en = "I like this red dress."
+
+[[phrases]]
+text = "Los pantalones me quedan bien."
+en = "The pants fit me well."
+accept = ["Me quedan bien los pantalones."]
+
+[[phrases]]
+text = "¡Qué caro!"
+en = "How expensive!"
+accept = ["¡Qué cara!"]
+
+[[dialogue]]
+speaker = "Vendedora"
+text = "Buenas tardes. ¿Le gusta esta camisa?"
+en = "Good afternoon. Do you like this shirt?"
+
+[[dialogue]]
+speaker = "Cliente"
+text = "Sí, mucho. ¿Tiene una en negro?"
+en = "Yes, a lot. Do you have one in black?"
+
+[[dialogue]]
+speaker = "Vendedora"
+text = "Sí, en negro y en blanco. Cuesta veinte dólares."
+en = "Yes, in black and in white. It's twenty dollars."
+
+[[dialogue]]
+speaker = "Cliente"
+text = "¡Qué barata! Quiero la camisa negra."
+en = "How cheap! I'd like the black shirt."

@@ -1,0 +1,192 @@
+id = "es-18"
+order = 18
+level = "A2"
+title = "¿Qué estás haciendo?"
+title_en = "What are you doing?"
+can_do = "Say what you are doing right now and talk about calls and messages"
+
+[[words]]
+term = "ahora mismo"
+meaning = "right now"
+example = "Ahora mismo estoy en el trabajo."
+example_en = "Right now I'm at work."
+
+[[words]]
+term = "ver"
+meaning = "to see, to watch"
+example = "¿Quieres ver una película?"
+example_en = "Do you want to watch a movie?"
+
+[[words]]
+term = "la tele"
+meaning = "the TV"
+example = "Mi padre está viendo la tele."
+example_en = "My father is watching TV."
+
+[[words]]
+term = "limpiar"
+meaning = "to clean"
+example = "Los sábados limpio la casa."
+example_en = "On Saturdays I clean the house."
+
+[[words]]
+term = "lavar"
+meaning = "to wash"
+example = "Mi hermano está lavando el carro."
+example_en = "My brother is washing the car."
+
+[[words]]
+term = "dormir"
+meaning = "to sleep"
+example = "El bebé está durmiendo."
+example_en = "The baby is sleeping."
+
+[[words]]
+term = "el celular"
+meaning = "the cell phone"
+example = "¿Dónde está mi celular?"
+example_en = "Where's my cell phone?"
+
+[[words]]
+term = "llamar"
+meaning = "to call (on the phone)"
+example = "Te llamo mañana."
+example_en = "I'll call you tomorrow."
+
+[[words]]
+term = "contestar"
+meaning = "to answer, to reply"
+example = "Siempre contesto los mensajes."
+example_en = "I always reply to messages."
+
+[[words]]
+term = "el mensaje"
+meaning = "the message, the text"
+example = "Tengo un mensaje de mi madre."
+example_en = "I have a message from my mother."
+
+[[words]]
+term = "mandar"
+meaning = "to send"
+example = "Le mandé un mensaje a Pedro."
+example_en = "I sent Pedro a message."
+
+[[words]]
+term = "esperar"
+meaning = "to wait (for)"
+example = "Espero el autobús."
+example_en = "I'm waiting for the bus."
+
+[[grammar]]
+title = "Estoy hablando: estar + -ando / -iendo"
+explanation = """
+To say what is happening right now, use **estar** + the **-ando / -iendo** form of the verb. \
+**-ar** verbs take **-ando** (*hablar* → *hablando*); **-er / -ir** verbs take **-iendo** \
+(*comer* → *comiendo*, *escribir* → *escribiendo*). A few change a little: *leer* → \
+*leyendo*, *dormir* → *durmiendo*.
+"""
+examples = [
+  ["Estoy limpiando la casa.", "I'm cleaning the house."],
+  ["¿Qué estás haciendo?", "What are you doing?"],
+  ["Mi hija está durmiendo.", "My daughter is sleeping."],
+]
+
+[[grammar.practice]]
+sentence = "Ahora mismo estoy ___ la tele."
+options = ["viendo", "veo", "ver"]
+answer = 0
+en = "Right now I'm watching TV."
+explain = "After estar → the -iendo form: viendo."
+
+[[grammar.practice]]
+sentence = "¿Qué ___ haciendo tú?"
+options = ["estás", "estoy", "está"]
+answer = 0
+en = "What are you doing?"
+explain = "Tú → estás."
+
+[[grammar.practice]]
+sentence = "Mi hijo está ___ ahora mismo."
+options = ["durmiendo", "dormiendo", "duerme"]
+answer = 0
+en = "My son is sleeping right now."
+explain = "dormir changes: durmiendo."
+
+[[grammar]]
+title = "Lo, la, los, las"
+explanation = """
+To avoid repeating a noun, use **lo** (masculine), **la** (feminine), **los** and **las** \
+(plural). They mean "it", "him", "her" or "them", and they go **before** the verb: *¿El \
+mensaje? Lo leo.* With *no*, the order is *no* + *lo* + verb: *No la veo.*
+"""
+examples = [
+  ["—¿Ves la tele? —No, no la veo.", "—Are you watching TV? —No, I'm not watching it."],
+  ["—¿Llamas a Pedro? —Sí, lo llamo ahora mismo.", "—Are you calling Pedro? —Yes, I'm calling him right now."],
+  ["—¿Dónde están mis maletas? —Las tengo yo.", "—Where are my suitcases? —I have them."],
+]
+
+[[grammar.practice]]
+sentence = "—¿Tienes el mensaje? —Sí, ___ tengo."
+options = ["lo", "la", "los"]
+answer = 0
+en = "—Do you have the message? —Yes, I have it."
+explain = "el mensaje is masculine and singular → lo."
+
+[[grammar.practice]]
+sentence = "—¿Esperas a Ana? —Sí, ___ espero."
+options = ["la", "lo", "las"]
+answer = 0
+en = "—Are you waiting for Ana? —Yes, I'm waiting for her."
+explain = "Ana is one woman → la."
+
+[[grammar.practice]]
+sentence = "—¿Mandas las fotos? —Sí, ___ mando ahora mismo."
+options = ["las", "la", "los"]
+answer = 0
+en = "—Are you sending the photos? —Yes, I'm sending them right now."
+explain = "las fotos is feminine and plural → las."
+
+[[phrases]]
+text = "¿Qué estás haciendo?"
+en = "What are you doing?"
+accept = ["¿Qué haces?", "¿Qué estás haciendo tú?"]
+
+[[phrases]]
+text = "Estoy viendo la tele."
+en = "I'm watching TV."
+accept = ["Estoy viendo la televisión.", "Estoy mirando la tele.", "Estoy mirando la televisión."]
+
+[[phrases]]
+text = "Te llamo ahora mismo."
+en = "I'll call you right now."
+accept = ["Ahora mismo te llamo.", "Yo te llamo ahora mismo."]
+
+[[phrases]]
+text = "Te estoy esperando en el café."
+en = "I'm waiting for you at the café."
+accept = ["Estoy esperándote en el café."]
+
+[[phrases]]
+text = "Ana no contesta el celular."
+en = "Ana isn't answering her phone."
+accept = ["Ana no contesta su celular.", "Ana no está contestando el celular.", "Ana no está contestando su celular.", "Ana no contesta el teléfono."]
+
+[[dialogue]]
+speaker = "Javier"
+text = "Hola, Paula. ¿Qué estás haciendo?"
+en = "Hi, Paula. What are you doing?"
+
+[[dialogue]]
+speaker = "Paula"
+text = "Estoy limpiando la casa. ¿Y tú?"
+en = "I'm cleaning the house. And you?"
+
+[[dialogue]]
+speaker = "Javier"
+text = "Estoy en el café. ¿Leíste mi mensaje?"
+en = "I'm at the café. Did you read my message?"
+
+[[dialogue]]
+speaker = "Paula"
+text = "No, no lo leí. Lo leo ahora mismo."
+en = "No, I didn't read it. I'll read it right now."

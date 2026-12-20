@@ -18,6 +18,17 @@ class Word(BaseModel):
     meaning: str
     example: str
     example_en: str
+    reading: str | None = None  # Japanese words with kanji: the hiragana reading
+
+
+class Kanji(BaseModel):
+    """A kanji introduced by a unit. From then on it may appear in any text,
+    always shown with furigana."""
+
+    char: str = Field(min_length=1, max_length=1)
+    meaning: str
+    readings: str  # e.g. "にち・に (on) / ひ・び (kun)"
+    words: list[str] = Field(min_length=1)  # words from the course that use it, "日本 (にほん)"
 
 
 class Cloze(BaseModel):
@@ -63,6 +74,7 @@ class Unit(BaseModel):
     title_en: str
     can_do: str
     after_kana: str | None = None  # Japanese: the kana set this unit needs
+    kanji: list[Kanji] = Field(default_factory=list)  # Japanese: kanji this unit introduces
     words: list[Word] = Field(min_length=1)
     grammar: list[Grammar] = Field(default_factory=list)
     phrases: list[Phrase] = Field(default_factory=list)

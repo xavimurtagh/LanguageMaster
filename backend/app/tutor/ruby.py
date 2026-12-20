@@ -37,7 +37,12 @@ _COMPOUNDS = {
     "一晩中": "ひとばんじゅう",
 }
 # Single words where the dictionary's pick is rarer than everyday usage.
-READING_OVERRIDES = {"明日": "あした", "市場": "いちば", "日本": "にほん", "私": "わたし"}
+READING_OVERRIDES = {
+    "明日": "あした", "市場": "いちば", "日本": "にほん", "私": "わたし",
+    # The dictionary prefers いつ ("when"); in learner text 何時 is "what time".
+    "何時": "なんじ",
+    "富士山": "ふじさん",
+}
 # 何 is なに before these particles, なん elsewhere.
 _NANI_BEFORE = {"を", "が", "も", "か", "に"}
 _SPOKEN_PARTICLES = {"は": "わ", "へ": "え", "を": "お"}
@@ -107,7 +112,37 @@ def morphemes(text: str) -> list[Morpheme]:
         ]
 
 
+# Numbers written in kana (さんびゃく円, はっせん円): the dictionary chops them
+# into odd pieces (さん / び / ゃ / く), so a run of number words right before
+# a counter is kept as one word.
+_KANA_DIGIT = "(?:いち|いっ|に|さん|よん|ご|ろく|ろっ|なな|はち|はっ|きゅう|じゅう|じゅっ)"
+_KANA_BIG = "(?:ひゃく|びゃく|ぴゃく|せん|ぜん|まん)"
+_KANA_NUMBER_RE = re.compile(
+    rf"(?:{_KANA_DIGIT}?{_KANA_BIG})+{_KANA_DIGIT}?(?:{_KANA_DIGIT})?(?=円|えん)"
+    rf"|{_KANA_DIGIT}?じゅう{_KANA_DIGIT}?(?=円|えん)"
+)
+
+
 def _tokenize(text: str) -> list[_Unit]:
+    units = _tokenize_raw(text)
+    spans = [(m.start(), m.end()) for m in _KANA_NUMBER_RE.finditer(text)]
+    if not spans:
+        return units
+    out: list[_Unit] = []
+    pos = 0
+    for unit in units:
+        begin, pos = pos, pos + len(unit.surface)
+        span = next((s for s in spans if s[0] <= begin < s[1]), None)
+        if span is None:
+            out.append(unit)
+        elif begin == span[0]:
+            word = text[span[0]:span[1]]
+            out.append(_Unit(word, word, "名詞", fixed=True))
+        # else: inside a span already emitted
+    return out
+
+
+def _tokenize_raw(text: str) -> list[_Unit]:
     with _lock:
         morphemes = [
             (m.begin(), m.end(), m.reading_form(), m.part_of_speech())
@@ -157,6 +192,17 @@ def _merge_numbers(units: list[_Unit]) -> list[_Unit]:
         # the dictionary (十分です = じゅうぶん, "enough"): trust it. Rules apply when
         # the pair was split (十 + 分 -> じゅっぷん) or misread as a name (三本 ミモト).
         trusted_word = m is not None and m.group("counter") is not None and not unit.proper
+        if trusted_word and out and out[-1].surface.endswith("時") and m.group("counter") == "分":
+            trusted_word = False  # 三時十分: minutes, not じゅうぶん "enough"
+        nxt = units[i + 1] if i + 1 < len(units) else None
+        if (
+            m is not None and m.group("counter") is None and nxt is not None
+            and (m2 := _NUM_COUNTER_RE.fullmatch(nxt.surface)) and m2.group("counter")
+            and m2.group("num") != "何" and unit.surface != "何"
+        ):
+            # 四 + 十分 (split oddly by the dictionary): one number, one counter
+            units = units[:i] + [_Unit(unit.surface + nxt.surface, None, "名詞")] + units[i + 2:]
+            continue
         lone_nan = m is not None and m.group("num") == "何" and m.group("counter") is None and not (
             i + 1 < len(units) and units[i + 1].surface in COUNTERS
         )

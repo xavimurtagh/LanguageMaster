@@ -1,0 +1,191 @@
+id = "es-08"
+order = 8
+level = "A1"
+title = "En la ciudad"
+title_en = "In the city"
+can_do = "Ask where places are and give simple directions"
+
+[[words]]
+term = "hay"
+meaning = "there is, there are"
+example = "Hay una farmacia en mi calle."
+example_en = "There's a pharmacy on my street."
+
+[[words]]
+term = "el banco"
+meaning = "the bank"
+example = "Mi padre trabaja en un banco."
+example_en = "My father works at a bank."
+
+[[words]]
+term = "la farmacia"
+meaning = "the pharmacy, the drugstore"
+example = "La farmacia está en la calle Bolívar."
+example_en = "The pharmacy is on Bolívar Street."
+
+[[words]]
+term = "el parque"
+meaning = "the park"
+example = "Leo un libro en el parque."
+example_en = "I'm reading a book in the park."
+
+[[words]]
+term = "el supermercado"
+meaning = "the supermarket"
+example = "El supermercado es muy grande."
+example_en = "The supermarket is very big."
+
+[[words]]
+term = "la calle"
+meaning = "the street"
+example = "Vivo en la calle Juárez."
+example_en = "I live on Juárez Street."
+
+[[words]]
+term = "¿dónde está?"
+meaning = "where is…?"
+example = "¿Dónde está el parque?"
+example_en = "Where's the park?"
+
+[[words]]
+term = "cerca de"
+meaning = "near, close to"
+example = "Vivo cerca de la escuela."
+example_en = "I live near the school."
+
+[[words]]
+term = "lejos de"
+meaning = "far from"
+example = "El trabajo está lejos de mi casa."
+example_en = "Work is far from my house."
+
+[[words]]
+term = "a la derecha"
+meaning = "on the right, to the right"
+example = "El banco está a la derecha."
+example_en = "The bank is on the right."
+
+[[words]]
+term = "a la izquierda"
+meaning = "on the left, to the left"
+example = "La farmacia está a la izquierda del supermercado."
+example_en = "The pharmacy is to the left of the supermarket."
+
+[[words]]
+term = "todo derecho"
+meaning = "straight ahead"
+example = "El parque está todo derecho."
+example_en = "The park is straight ahead."
+
+[[grammar]]
+title = "Hay or está?"
+explanation = """
+**Hay** means "there is / there are" and introduces something new: *Hay un banco en mi calle.* \
+Use **está** (one thing) or **están** (several things) to say where a particular place is: \
+*El banco está cerca.* A quick rule: **hay** + *un / una* or a number, **está** + *el / la*.
+"""
+examples = [
+  ["Hay una farmacia cerca.", "There's a pharmacy nearby."],
+  ["La farmacia está en la calle Lima.", "The pharmacy is on Lima Street."],
+  ["Hay dos parques en mi ciudad.", "There are two parks in my city."],
+]
+
+[[grammar.practice]]
+sentence = "¿___ un supermercado cerca?"
+options = ["Hay", "Está"]
+answer = 0
+en = "Is there a supermarket nearby?"
+explain = "Something new, with un → hay."
+
+[[grammar.practice]]
+sentence = "El parque ___ lejos."
+options = ["está", "hay"]
+answer = 0
+en = "The park is far away."
+explain = "Where a particular place (el parque) is → está."
+
+[[grammar.practice]]
+sentence = "Los bancos ___ en la calle Bolívar."
+options = ["están", "está", "hay"]
+answer = 0
+en = "The banks are on Bolívar Street."
+explain = "Several particular places → están."
+
+[[grammar]]
+title = "¿Dónde está…? Giving directions"
+explanation = """
+Ask **¿Dónde está…?** + the place. Answer with **cerca de** (near), **lejos de** (far from), \
+**a la derecha** (on the right), **a la izquierda** (on the left) or **todo derecho** (straight \
+ahead). **de + el** always becomes **del**: *cerca del parque*.
+"""
+examples = [
+  ["¿Dónde está el banco?", "Where is the bank?"],
+  ["Está cerca del parque.", "It's near the park."],
+  ["La farmacia está a la derecha.", "The pharmacy is on the right."],
+]
+
+[[grammar.practice]]
+sentence = "El banco está cerca ___ parque."
+options = ["del", "de el", "de la"]
+answer = 0
+en = "The bank is near the park."
+explain = "de + el → del (and parque is masculine)."
+
+[[grammar.practice]]
+sentence = "¿Dónde ___ la farmacia?"
+options = ["está", "hay"]
+answer = 0
+en = "Where is the pharmacy?"
+explain = "Where a particular place (la farmacia) is → está."
+
+[[grammar.practice]]
+sentence = "El parque está lejos ___ la escuela."
+options = ["de", "a", "en"]
+answer = 0
+en = "The park is far from the school."
+explain = "far from → lejos de."
+
+[[phrases]]
+text = "¿Dónde está el banco?"
+en = "Where is the bank?"
+accept = ["¿Dónde queda el banco?"]
+
+[[phrases]]
+text = "¿Hay una farmacia cerca?"
+en = "Is there a pharmacy nearby?"
+accept = ["¿Hay una farmacia cerca de aquí?", "¿Hay una farmacia por aquí?"]
+
+[[phrases]]
+text = "Está a la derecha."
+en = "It's on the right."
+accept = ["Es a la derecha.", "Queda a la derecha."]
+
+[[phrases]]
+text = "El parque está lejos de mi casa."
+en = "The park is far from my house."
+accept = ["El parque queda lejos de mi casa."]
+
+[[phrases]]
+text = "El supermercado está cerca del parque."
+en = "The supermarket is near the park."
+accept = ["El supermercado queda cerca del parque."]
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¿Hay una farmacia cerca de tu casa?"
+en = "Is there a pharmacy near your house?"
+
+[[dialogue]]
+speaker = "Mateo"
+text = "Sí, está en mi calle, a la derecha."
+en = "Yes, it's on my street, on the right."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¿Y el supermercado? ¿Está lejos?"
+en = "And the supermarket? Is it far?"
+
+[[dialogue]]
+speaker = "Mateo"
+text = "No, está todo derecho, cerca del parque."
+en = "No, it's straight ahead, near the park."

@@ -67,10 +67,62 @@ def test_japanese_units_only_use_kana_already_taught(unit):
     assert unit.after_kana in kana.SET_IDS
     known = kana.known_before(unit.after_kana)
     for text in _texts(unit):
-        chars = re.sub(r"[\s、。？！〜・「」（）()A-Za-z0-9]", "", text)
-        if re.search(r"[\u4e00-\u9fff]", chars):
-            continue  # kanji come with furigana
+        chars = re.sub(r"[\s、。？！〜・「」（）()A-Za-z0-9\u3400-\u9fff々]", "", text)
         assert kana.readable_with(chars, known), (unit.id, text)
+
+
+_KANJI_RE = re.compile(r"[\u3400-\u9fff々]")
+
+
+def _kanji_known_by(unit) -> set[str]:
+    return {k.char for u in content.units("ja") if u.order <= unit.order for k in u.kanji}
+
+
+def test_each_kanji_is_introduced_once():
+    chars = [k.char for u in content.units("ja") for k in u.kanji]
+    assert len(chars) == len(set(chars)), [c for c in chars if chars.count(c) > 1]
+
+
+@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+def test_japanese_units_only_use_kanji_already_introduced(unit):
+    known = _kanji_known_by(unit) | {"々"}
+    texts = list(_texts(unit)) + [w for k in unit.kanji for w in k.words]
+    for text in texts:
+        unknown = set(_KANJI_RE.findall(text)) - known
+        assert not unknown, (unit.id, text, unknown)
+
+
+@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+def test_new_kanji_are_used_in_the_unit(unit):
+    used = "".join(_texts(unit))
+    for k in unit.kanji:
+        assert k.char in used, (unit.id, k.char)
+        assert all(k.char in w for w in k.words), (unit.id, k.char, k.words)
+
+
+def _engine_reading(text: str) -> str:
+    """The furigana the learner sees, as one hiragana string."""
+    from app.tutor.ruby import annotate, _to_hiragana
+
+    out = []
+    for seg in annotate(text, "ja") or []:
+        out.append(seg["furi"] if seg["furi"] else _to_hiragana(seg["t"]))
+    return re.sub(r"[\s、。？！]", "", "".join(out))
+
+
+@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+def test_kanji_words_have_readings_the_furigana_agrees_with(unit):
+    for w in unit.words:
+        if _KANJI_RE.search(w.term):
+            assert w.reading, (unit.id, w.term, "needs reading =")
+            assert _engine_reading(w.term.replace("〜", "")) == w.reading.replace("〜", ""), (
+                unit.id, w.term, w.reading, _engine_reading(w.term))
+    for k in unit.kanji:
+        for entry in k.words:
+            m = re.fullmatch(r"(.+?)\s*[（(](.+?)[）)]", entry)
+            assert m, (unit.id, entry, 'write words as "日本 (にほん)"')
+            word, reading = m.groups()
+            assert _engine_reading(word) == reading, (unit.id, entry, _engine_reading(word))
 
 
 @pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
@@ -368,3 +420,42 @@ def test_japanese_answers_typed_in_kanji(answer, expected):
 ])
 def test_romaji_is_spaced_like_a_textbook(text, roma):
     assert ja_romaji(text) == roma
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_no_word_is_taught_twice(lang):
+    from app.store import term_key
+
+    keys = [term_key(w.term, lang) for u in content.units(lang) for w in u.words]
+    assert len(keys) == len(set(keys)), sorted({k for k in keys if keys.count(k) > 1})
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_meanings_are_distinct_so_choices_are_fair(lang):
+    meanings = [w.meaning.lower() for u in content.units(lang) for w in u.words]
+    assert len(meanings) == len(set(meanings)), sorted({m for m in meanings if meanings.count(m) > 1})
+
+
+@pytest.mark.parametrize("text,roma", [
+    ("かいしゃを 休みます。", "kaisha o yasumimasu."),        # not "ka isha" (doctor)
+    ("しゅうまつに 何を しましたか。", "shuumatsu ni nani o shimashita ka."),
+    ("よろしくおねがいします。", "yoroshiku onegai shimasu."),
+    ("あしたは 雨だと 思います。", "ashita wa ame da to omoimasu."),
+    ("学生だった。", "gakusei datta."),
+])
+def test_romaji_keeps_course_words_whole(text, roma):
+    assert ja_romaji(text) == roma
+
+
+@pytest.mark.parametrize("answer,accepted,verdict", [
+    ("Tengo 20 años", ["Tengo veinte años."], "correct"),
+    ("Son 35 pesos", ["Son treinta y cinco pesos."], "correct"),
+    ("Vuelvo a casa a las 6", ["Vuelvo a casa a las seis."], "correct"),
+    ("Tengo 21 años", ["Tengo veinte años."], "wrong"),
+])
+def test_spanish_numbers_may_be_typed_as_digits(answer, accepted, verdict):
+    assert check("es", answer, accepted)["verdict"] == verdict
+
+
+def test_mount_fuji_typed_in_kanji():
+    assert check("ja", "富士山に のぼりたいです", ["ふじさんに のぼりたいです。"])["verdict"] == "correct"

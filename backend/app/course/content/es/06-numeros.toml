@@ -1,0 +1,192 @@
+id = "es-06"
+order = 6
+level = "A1"
+title = "Los números y la hora"
+title_en = "Numbers and the time"
+can_do = "Count to 100, tell the time and ask when something happens"
+
+[[words]]
+term = "diez"
+meaning = "ten"
+example = "Mi hijo tiene diez años."
+example_en = "My son is ten years old."
+
+[[words]]
+term = "doce"
+meaning = "twelve"
+example = "El pan cuesta doce pesos."
+example_en = "The bread is twelve pesos."
+
+[[words]]
+term = "quince"
+meaning = "fifteen"
+example = "Mi hermana tiene quince años."
+example_en = "My sister is fifteen."
+
+[[words]]
+term = "veinte"
+meaning = "twenty"
+example = "Son veinte pesos, por favor."
+example_en = "That's twenty pesos, please."
+
+[[words]]
+term = "cincuenta"
+meaning = "fifty"
+example = "El té cuesta cincuenta pesos."
+example_en = "The tea is fifty pesos."
+
+[[words]]
+term = "cien"
+meaning = "one hundred"
+example = "Tengo cien pesos."
+example_en = "I have a hundred pesos."
+
+[[words]]
+term = "¿qué hora es?"
+meaning = "what time is it?"
+example = "—¿Qué hora es? —Es la una."
+example_en = "—What time is it? —It's one o'clock."
+
+[[words]]
+term = "¿a qué hora?"
+meaning = "at what time?"
+example = "¿A qué hora es la clase?"
+example_en = "What time is the class?"
+
+[[words]]
+term = "y media"
+meaning = "half past"
+example = "Son las dos y media."
+example_en = "It's half past two."
+
+[[words]]
+term = "y cuarto"
+meaning = "quarter past"
+example = "Son las ocho y cuarto."
+example_en = "It's quarter past eight."
+
+[[words]]
+term = "de la mañana"
+meaning = "in the morning (with times)"
+example = "Son las siete de la mañana."
+example_en = "It's seven in the morning."
+
+[[words]]
+term = "de la tarde"
+meaning = "in the afternoon (with times)"
+example = "La clase es a las cinco de la tarde."
+example_en = "The class is at five in the afternoon."
+
+[[grammar]]
+title = "Numbers 0-100"
+explanation = """
+**Cero** is 0, and 1-15 each have their own word: *uno, dos, tres, cuatro, cinco, seis, siete, \
+ocho, nueve, diez, once, doce, trece, catorce, quince*. 16-29 are written as one word: \
+*dieciséis, veinte, veintiuno, veintidós*. After that, the tens (*treinta, cuarenta, cincuenta, \
+sesenta, setenta, ochenta, noventa*) are joined to the units with **y**: *treinta y uno*, \
+*noventa y nueve*. Exactly 100 is **cien**.
+"""
+examples = [
+  ["Tengo veinticinco años.", "I'm twenty-five years old."],
+  ["Son cuarenta y cinco pesos.", "That's forty-five pesos."],
+  ["Mi madre tiene sesenta y dos años.", "My mother is sixty-two."],
+]
+
+[[grammar.practice]]
+sentence = "Diez más cinco son ___."
+options = ["quince", "cinco", "cincuenta"]
+answer = 0
+en = "Ten plus five is fifteen."
+explain = "10 + 5 = 15 → quince."
+
+[[grammar.practice]]
+sentence = "Mi padre tiene cuarenta ___ dos años."
+options = ["y", "con", "de"]
+answer = 0
+en = "My father is forty-two."
+explain = "From 31 on, tens and units are joined with y."
+
+[[grammar.practice]]
+sentence = "Son ___ pesos, por favor."
+options = ["cien", "ciento"]
+answer = 0
+en = "That's a hundred pesos, please."
+explain = "Exactly 100 → cien; ciento only comes before another number (ciento diez)."
+
+[[grammar]]
+title = "¿Qué hora es? Es la una / Son las dos"
+explanation = """
+Ask **¿Qué hora es?** For one o'clock say **Es la una**; for every other hour use **Son las** + \
+number: *Son las tres*. Add **y cuarto** (quarter past) or **y media** (half past), and *de la \
+mañana*, *de la tarde* or *de la noche* for the part of the day. To say *when* something \
+happens, use **a la** / **a las**: *¿A qué hora?* - *A las ocho.*
+"""
+examples = [
+  ["Es la una y media.", "It's half past one."],
+  ["Son las nueve de la noche.", "It's nine at night."],
+  ["—¿A qué hora es la clase? —A las diez.", "—What time is the class? —At ten."],
+]
+
+[[grammar.practice]]
+sentence = "___ las cuatro y cuarto."
+options = ["Son", "Es"]
+answer = 0
+en = "It's quarter past four."
+explain = "Any hour except one → son las."
+
+[[grammar.practice]]
+sentence = "Es ___ una de la tarde."
+options = ["la", "las"]
+answer = 0
+en = "It's one in the afternoon."
+explain = "One o'clock is singular: es la una."
+
+[[grammar.practice]]
+sentence = "La clase es ___ las siete."
+options = ["a", "en", "de"]
+answer = 0
+en = "The class is at seven."
+explain = "At a time → a las."
+
+[[phrases]]
+text = "¿Qué hora es?"
+en = "What time is it?"
+accept = ["¿Qué horas son?"]
+
+[[phrases]]
+text = "Son las tres y media."
+en = "It's half past three."
+accept = ["Son las tres y treinta."]
+
+[[phrases]]
+text = "¿A qué hora es la clase?"
+en = "What time is the class?"
+
+[[phrases]]
+text = "Es la una de la tarde."
+en = "It's one in the afternoon."
+
+[[phrases]]
+text = "Tengo veinte años."
+en = "I'm twenty years old."
+accept = ["Yo tengo veinte años."]
+
+[[dialogue]]
+speaker = "Ana"
+text = "Hola, Luis. ¿Qué hora es?"
+en = "Hi, Luis. What time is it?"
+
+[[dialogue]]
+speaker = "Luis"
+text = "Son las diez y cuarto."
+en = "It's quarter past ten."
+
+[[dialogue]]
+speaker = "Ana"
+text = "Gracias. ¿A qué hora es la clase?"
+en = "Thanks. What time is the class?"
+
+[[dialogue]]
+speaker = "Luis"
+text = "Es a las once y media."
+en = "It's at half past eleven."

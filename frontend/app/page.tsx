@@ -6,6 +6,11 @@ import { api } from "@/lib/api";
 import { LANG_NAMES, lessonHref } from "@/lib/learn";
 import type { Course, CourseNode } from "@/lib/types";
 
+const LEVEL_NAMES: Record<string, string> = {
+  A1: "Beginner - everyday basics",
+  A2: "Elementary - past, plans and routines",
+};
+
 function UnitCard({ node, next }: { node: Extract<CourseNode, { type: "unit" }>; next: boolean }) {
   const complete = node.done === node.total;
   return (
@@ -181,13 +186,21 @@ export default function LearnPage() {
             </section>
 
             <div className="course-path">
-              {groupPath(course.path).map((g) =>
-                g.kind === "unit" ? (
-                  <UnitCard key={g.node.id} node={g.node} next={g.node.id === nextNodeId} />
-                ) : (
-                  <KanaRow key={g.nodes[0].id} nodes={g.nodes} nextId={nextNodeId} />
-                ),
-              )}
+              {groupPath(course.path).map((g, i, all) => {
+                if (g.kind === "kana") return <KanaRow key={g.nodes[0].id} nodes={g.nodes} nextId={nextNodeId} />;
+                const prevUnit = all.slice(0, i).reverse().find((x) => x.kind === "unit");
+                const newLevel = !prevUnit || (prevUnit.kind === "unit" && prevUnit.node.level !== g.node.level);
+                return (
+                  <div key={g.node.id} className="path-step">
+                    {newLevel && (
+                      <h2 className="level-head">
+                        {g.node.level} <span>{LEVEL_NAMES[g.node.level] ?? ""}</span>
+                      </h2>
+                    )}
+                    <UnitCard node={g.node} next={g.node.id === nextNodeId} />
+                  </div>
+                );
+              })}
             </div>
           </>
         )}

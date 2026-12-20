@@ -1,0 +1,250 @@
+id = "ja-06"
+order = 6
+level = "A1"
+title = "どこに ありますか"
+title_en = "Where is it?"
+can_do = "Say where things and people are"
+after_kana = "k6"
+
+[[kanji]]
+char = "上"
+meaning = "up, above"
+readings = "じょう (on) / うえ・あ(がる) (kun)"
+words = ["上 (うえ)"]
+
+[[kanji]]
+char = "下"
+meaning = "down, below"
+readings = "か・げ (on) / した・さ(がる) (kun)"
+words = ["下 (した)"]
+
+[[kanji]]
+char = "中"
+meaning = "middle, inside"
+readings = "ちゅう (on) / なか (kun)"
+words = ["中 (なか)"]
+
+[[kanji]]
+char = "前"
+meaning = "front, before"
+readings = "ぜん (on) / まえ (kun)"
+words = ["前 (まえ)"]
+
+[[kanji]]
+char = "後"
+meaning = "back, after"
+readings = "ご・こう (on) / うし(ろ)・あと (kun)"
+words = ["後ろ (うしろ)"]
+
+[[kanji]]
+char = "学"
+meaning = "study, learning"
+readings = "がく (on) / まな(ぶ) (kun)"
+words = ["学生 (がくせい)"]
+
+[[kanji]]
+char = "生"
+meaning = "life, birth"
+readings = "せい (on) / い(きる)・う(まれる) (kun)"
+words = ["学生 (がくせい)", "先生 (せんせい)"]
+
+[[kanji]]
+char = "先"
+meaning = "ahead, earlier"
+readings = "せん (on) / さき (kun)"
+words = ["先生 (せんせい)"]
+
+[[words]]
+term = "あります"
+meaning = "there is, to be (things)"
+example = "かばんに 本が あります。"
+example_en = "There's a book in the bag."
+
+[[words]]
+term = "います"
+meaning = "there is, to be (people, animals)"
+example = "先生は がっこうに います。"
+example_en = "The teacher is at school."
+
+[[words]]
+term = "トイレ"
+meaning = "toilet, restroom"
+example = "トイレは どこに ありますか。"
+example_en = "Where is the restroom?"
+
+[[words]]
+term = "つくえ"
+meaning = "desk"
+example = "これは わたしの つくえです。"
+example_en = "This is my desk."
+
+[[words]]
+term = "ねこ"
+meaning = "cat"
+example = "あ、ねこが います。"
+example_en = "Oh, there's a cat."
+
+[[words]]
+term = "いぬ"
+meaning = "dog"
+example = "たなかさんの いぬは どこに いますか。"
+example_en = "Where is Mr./Ms. Tanaka's dog?"
+
+[[words]]
+term = "上"
+reading = "うえ"
+meaning = "on, above"
+example = "つくえの 上に ペンが あります。"
+example_en = "There's a pen on the desk."
+
+[[words]]
+term = "下"
+reading = "した"
+meaning = "under, below"
+example = "ねこは つくえの 下に います。"
+example_en = "The cat is under the desk."
+
+[[words]]
+term = "中"
+reading = "なか"
+meaning = "in, inside"
+example = "かばんの 中に おちゃが あります。"
+example_en = "There's some tea in the bag."
+
+[[words]]
+term = "前"
+reading = "まえ"
+meaning = "in front of"
+example = "がっこうの 前に います。"
+example_en = "I'm in front of the school."
+
+[[words]]
+term = "後ろ"
+reading = "うしろ"
+meaning = "behind"
+example = "いぬは 先生の 後ろに います。"
+example_en = "The dog is behind the teacher."
+
+[[words]]
+term = "となり"
+meaning = "next to"
+example = "先生の となりに 学生が います。"
+example_en = "There's a student next to the teacher."
+
+[[grammar]]
+title = "あります and います"
+explanation = """
+Both mean "there is" or "(something) is (somewhere)". Use **あります** for things and **います** for people \
+and animals. What is there takes **が**: *本が あります*, *ねこが います*. The place takes **に**: *がっこうに 先生が います*. \
+Ask where something is with **〜は どこに ありますか / いますか**.
+"""
+examples = [
+  ["トイレは どこに ありますか。", "Where is the restroom?"],
+  ["あ、いぬが います。", "Oh, there's a dog."],
+  ["先生は がっこうに います。", "The teacher is at school."],
+]
+
+[[grammar.practice]]
+sentence = "つくえに 本が ___。"
+options = ["あります", "います"]
+answer = 0
+en = "There's a book on the desk."
+explain = "Things → あります."
+
+[[grammar.practice]]
+sentence = "ねこは どこに ___か。"
+options = ["います", "あります"]
+answer = 0
+en = "Where is the cat?"
+explain = "People and animals → います."
+
+[[grammar.practice]]
+sentence = "先生は どこ___ いますか。"
+options = ["に", "を"]
+answer = 0
+en = "Where is the teacher?"
+explain = "The place of あります / います takes に."
+
+[[grammar]]
+title = "Position words: Aの 上に"
+explanation = """
+To say exactly where, use **(thing)の (position)に**: *つくえの 上に* - "on the desk". \
+The positions: **上** (on), **下** (under), **中** (in), **前** (in front of), **後ろ** (behind), \
+**となり** (next to). The order is the reverse of English: *かばんの 中* = "in the bag".
+"""
+examples = [
+  ["ペンは つくえの 上に あります。", "The pen is on the desk."],
+  ["ねこは つくえの 下に います。", "The cat is under the desk."],
+  ["かばんの 中に 本が あります。", "There's a book in the bag."],
+]
+
+[[grammar.practice]]
+sentence = "ねこは つくえ___ 上に います。"
+options = ["の", "に"]
+answer = 0
+en = "The cat is on the desk."
+explain = "Thing + の + position."
+
+[[grammar.practice]]
+sentence = "いぬは 先生の ___に います。"
+options = ["後ろ", "前", "となり"]
+answer = 0
+en = "The dog is behind the teacher."
+explain = "後ろ (うしろ) = behind."
+
+[[grammar.practice]]
+sentence = "本は かばんの 中___ あります。"
+options = ["に", "を"]
+answer = 0
+en = "The book is in the bag."
+explain = "The place takes に."
+
+[[phrases]]
+text = "トイレは どこに ありますか。"
+en = "Where is the restroom?"
+tokens = ["トイレ", "は", "どこ", "に", "あります", "か"]
+accept = ["トイレは どこですか。", "すみません、トイレは どこに ありますか。"]
+
+[[phrases]]
+text = "ねこは つくえの 下に います。"
+en = "The cat is under the desk."
+tokens = ["ねこ", "は", "つくえ", "の", "下", "に", "います"]
+accept = ["つくえの 下に ねこが います。"]
+
+[[phrases]]
+text = "かばんの 中に 本が あります。"
+en = "There's a book in the bag."
+tokens = ["かばん", "の", "中", "に", "本", "が", "あります"]
+accept = ["かばんに 本が あります。", "本は かばんの 中に あります。"]
+
+[[phrases]]
+text = "先生は どこに いますか。"
+en = "Where is the teacher?"
+tokens = ["先生", "は", "どこ", "に", "います", "か"]
+accept = ["先生は どこですか。"]
+
+[[phrases]]
+text = "がっこうの 前に います。"
+en = "I'm in front of the school."
+tokens = ["がっこう", "の", "前", "に", "います"]
+accept = ["わたしは がっこうの 前に います。"]
+
+[[dialogue]]
+speaker = "ケン"
+text = "アナさん、わたしの かばんは どこに ありますか。"
+en = "Ana, where's my bag?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "つくえの 下に あります。"
+en = "It's under the desk."
+
+[[dialogue]]
+speaker = "ケン"
+text = "ありがとうございます。ねこは どこに いますか。"
+en = "Thanks. Where's the cat?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "ケンさんの 後ろに います。"
+en = "It's right behind you, Ken."

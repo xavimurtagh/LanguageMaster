@@ -93,3 +93,29 @@ def test_split_okurigana_unit():
     assert split_okurigana("頑張っ", "がんばっ") == [("頑張", "がんば"), ("っ", None)]
     assert split_okurigana("お茶", "おちゃ") == [("お", None), ("茶", "ちゃ")]
     assert split_okurigana("勉強", "べんきょう") == [("勉強", "べんきょう")]
+
+
+@pytest.mark.parametrize("text,reading", [
+    ("何時ですか", "なんじですか"),            # not いつ
+    ("何時に おきますか", "なんじにおきますか"),
+    ("二時四十分です", "にじよんじゅっぷんです"),  # 四 + 十分 split by the dictionary
+    ("三時十分", "さんじじゅっぷん"),          # minutes after 〜時, not じゅうぶん
+    ("十分です", "じゅうぶんです"),            # "enough" stays
+    ("何時何分ですか", "なんじなんぷんですか"),
+])
+def test_learner_time_readings(text, reading):
+    from app.tutor.ruby import annotate, _to_hiragana
+
+    got = "".join(s["furi"] or _to_hiragana(s["t"]) for s in annotate(text, "ja"))
+    assert got.replace(" ", "") == reading
+
+
+@pytest.mark.parametrize("text,roma", [
+    ("さんびゃく円です", "sanbyaku en desu"),   # kana numbers stay whole
+    ("はっせんごひゃく円", "hassengohyaku en"),
+    ("にじゅう円", "nijuu en"),
+])
+def test_kana_numbers_before_yen(text, roma):
+    from app.course.answers import ja_romaji
+
+    assert ja_romaji(text) == roma

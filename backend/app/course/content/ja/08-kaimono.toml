@@ -1,0 +1,226 @@
+id = "ja-08"
+order = 8
+level = "A1"
+title = "かいもの"
+title_en = "Shopping"
+can_do = "Shop for things: count items, name colors and ask for more"
+after_kana = "k6"
+
+[[kanji]]
+char = "千"
+meaning = "thousand"
+readings = "せん・ぜん (on) / ち (kun)"
+words = ["千 (せん)", "三千 (さんぜん)", "八千円 (はっせんえん)"]
+
+[[kanji]]
+char = "万"
+meaning = "ten thousand"
+readings = "まん (on)"
+words = ["一万 (いちまん)", "一万円 (いちまんえん)"]
+
+[[kanji]]
+char = "白"
+meaning = "white"
+readings = "はく (on) / しろ・しろ(い) (kun)"
+words = ["白い (しろい)"]
+
+[[kanji]]
+char = "金"
+meaning = "gold, money"
+readings = "きん (on) / かね (kun)"
+words = ["お金 (おかね)"]
+
+[[words]]
+term = "一つ"
+reading = "ひとつ"
+meaning = "one (thing)"
+example = "これを 一つ ください。"
+example_en = "One of these, please."
+
+[[words]]
+term = "二つ"
+reading = "ふたつ"
+meaning = "two (things)"
+example = "パンを 二つ ください。"
+example_en = "Two pieces of bread, please."
+
+[[words]]
+term = "三つ"
+reading = "みっつ"
+meaning = "three (things)"
+example = "コーヒーを 三つ おねがいします。"
+example_en = "Three coffees, please."
+
+[[words]]
+term = "四つ"
+reading = "よっつ"
+meaning = "four (things)"
+example = "パンを 四つ 食べます。"
+example_en = "I eat four pieces of bread."
+
+[[words]]
+term = "五つ"
+reading = "いつつ"
+meaning = "five (things)"
+example = "これを 五つ ください。"
+example_en = "Five of these, please."
+
+[[words]]
+term = "いくつ"
+meaning = "how many"
+example = "パンを いくつ 食べますか。"
+example_en = "How many pieces of bread will you eat?"
+
+[[words]]
+term = "白い"
+reading = "しろい"
+meaning = "white"
+example = "白い かばんが すきです。"
+example_en = "I like white bags."
+
+[[words]]
+term = "くろい"
+meaning = "black"
+example = "くろい ねこが います。"
+example_en = "There's a black cat."
+
+[[words]]
+term = "あかい"
+meaning = "red"
+example = "あかい かさは ありますか。"
+example_en = "Do you have a red umbrella?"
+
+[[words]]
+term = "あおい"
+meaning = "blue"
+example = "あおい ペンを ください。"
+example_en = "A blue pen, please."
+
+[[words]]
+term = "かさ"
+meaning = "umbrella"
+example = "わたしの かさは 白いです。"
+example_en = "My umbrella is white."
+
+[[words]]
+term = "お金"
+reading = "おかね"
+meaning = "money"
+example = "すみません、お金が ありません。"
+example_en = "Sorry, I don't have any money."
+
+[[grammar]]
+title = "Counting things: 一つ、二つ…"
+explanation = """
+Most things are counted with special numbers: **一つ ひとつ, 二つ ふたつ, 三つ みっつ, 四つ よっつ, \
+五つ いつつ**, 六つ むっつ, 七つ ななつ, 八つ やっつ, 九つ ここのつ, 十 とお. The number goes after を, \
+right before the verb: *パンを 二つ ください*. Ask "how many?" with **いくつ**.
+"""
+examples = [
+  ["これを 一つ ください。", "One of these, please."],
+  ["パンを 三つ ください。", "Three pieces of bread, please."],
+  ["いくつ ありますか。", "How many are there?"],
+]
+
+[[grammar.practice]]
+sentence = "パンを ___ ください。"
+options = ["二つ", "二"]
+answer = 0
+en = "Two pieces of bread, please."
+explain = "When counting things, say 二つ (ふたつ), not just 二."
+
+[[grammar.practice]]
+sentence = "パンを ___ 食べますか。"
+options = ["いくつ", "なん"]
+answer = 0
+en = "How many pieces of bread will you eat?"
+explain = "いくつ = how many."
+
+[[grammar.practice]]
+sentence = "これ___ 二つ ください。"
+options = ["を", "が"]
+answer = 0
+en = "Two of these, please."
+explain = "The pattern is (thing)を (number) ください."
+
+[[grammar]]
+title = "Colors and も (also)"
+explanation = """
+**白い, くろい, あかい, あおい** are い-adjectives: put them before a noun (*あかい かさ*) or use them \
+with です (*かさは あかいです*). **も** means "also, too" and takes the place of は, が or を: \
+*くろい かさも あります* - "There are black umbrellas too", *わたしも 学生です* - "I'm a student too."
+"""
+examples = [
+  ["あかい かさは ありますか。", "Do you have a red umbrella?"],
+  ["くろい かさも あります。", "We have black umbrellas too."],
+  ["わたしも ねこが すきです。", "I like cats too."],
+]
+
+[[grammar.practice]]
+sentence = "___ かさを ください。"
+options = ["白い", "白"]
+answer = 0
+en = "A white umbrella, please."
+explain = "A color like 白い goes right before the noun."
+
+[[grammar.practice]]
+sentence = "わたしは 学生です。アナさん___ 学生です。"
+options = ["も", "を"]
+answer = 0
+en = "I'm a student. Ana is a student too."
+explain = "も = too, also; it takes the place of は."
+
+[[grammar.practice]]
+sentence = "パンを ください。コーヒー___ ください。"
+options = ["も", "と"]
+answer = 0
+en = "Bread, please. And coffee too, please."
+explain = "も takes the place of を: コーヒーも."
+
+[[phrases]]
+text = "これを 二つ ください。"
+en = "Two of these, please."
+tokens = ["これ", "を", "二つ", "ください"]
+accept = ["これを 二つ おねがいします。"]
+
+[[phrases]]
+text = "あかい かさは ありますか。"
+en = "Do you have a red umbrella?"
+tokens = ["あかい", "かさ", "は", "あります", "か"]
+accept = ["あかい かさが ありますか。"]
+
+[[phrases]]
+text = "ぜんぶで 千五百円です。"
+en = "It's 1,500 yen all together."
+tokens = ["ぜんぶで", "千", "五百", "円", "です"]
+
+[[phrases]]
+text = "わたしも ねこが すきです。"
+en = "I like cats too."
+tokens = ["わたし", "も", "ねこ", "が", "すき", "です"]
+
+[[phrases]]
+text = "お金が ありません。"
+en = "I don't have any money."
+tokens = ["お金", "が", "ありません"]
+accept = ["お金は ありません。"]
+
+[[dialogue]]
+speaker = "てんいん"
+text = "いらっしゃいませ。"
+en = "Welcome!"
+
+[[dialogue]]
+speaker = "アナ"
+text = "すみません、この 白い かばんは いくらですか。"
+en = "Excuse me, how much is this white bag?"
+
+[[dialogue]]
+speaker = "てんいん"
+text = "一万二千円です。あかい かばんも あります。"
+en = "It's 12,000 yen. We have red ones too."
+
+[[dialogue]]
+speaker = "アナ"
+text = "じゃあ、あかい かばんを 一つ ください。"
+en = "Then one red bag, please."

@@ -1,0 +1,191 @@
+id = "es-17"
+order = 17
+level = "A2"
+title = "De viaje"
+title_en = "On a trip"
+can_do = "Compare ways to travel, book a room and say what you prefer"
+
+[[words]]
+term = "el viaje"
+meaning = "the trip, the journey"
+example = "¡Buen viaje!"
+example_en = "Have a good trip!"
+
+[[words]]
+term = "el avión"
+meaning = "the plane"
+example = "El avión sale a las ocho."
+example_en = "The plane leaves at eight."
+
+[[words]]
+term = "el tren"
+meaning = "the train"
+example = "El tren llega a las tres."
+example_en = "The train arrives at three."
+
+[[words]]
+term = "el autobús"
+meaning = "the bus"
+example = "Voy al trabajo en autobús."
+example_en = "I go to work by bus."
+
+[[words]]
+term = "el boleto"
+meaning = "the ticket"
+example = "¿Cuánto cuesta el boleto?"
+example_en = "How much is the ticket?"
+
+[[words]]
+term = "rápido"
+meaning = "fast, quick"
+example = "El tren es muy rápido."
+example_en = "The train is very fast."
+
+[[words]]
+term = "el hotel"
+meaning = "the hotel"
+example = "El hotel está cerca de la playa."
+example_en = "The hotel is near the beach."
+
+[[words]]
+term = "la habitación"
+meaning = "the room (in a hotel or house)"
+example = "La habitación es grande y bonita."
+example_en = "The room is big and nice."
+
+[[words]]
+term = "la maleta"
+meaning = "the suitcase"
+example = "Mi maleta es negra."
+example_en = "My suitcase is black."
+
+[[words]]
+term = "reservar"
+meaning = "to book, to reserve"
+example = "Ayer reservé el hotel."
+example_en = "Yesterday I booked the hotel."
+
+[[words]]
+term = "cómodo"
+meaning = "comfortable"
+example = "El hotel es muy cómodo."
+example_en = "The hotel is very comfortable."
+
+[[words]]
+term = "preferir"
+meaning = "to prefer"
+example = "¿Prefieres la playa o la montaña?"
+example_en = "Do you prefer the beach or the mountains?"
+
+[[grammar]]
+title = "Más … que, menos … que, tan … como"
+explanation = """
+To compare two things, use **más** + adjective + **que** (more … than) or **menos** + \
+adjective + **que** (less … than). To say two things are the same, use **tan** + adjective \
++ **como** (as … as). The adjective still agrees: *La habitación es más cómoda.*
+"""
+examples = [
+  ["El avión es más rápido que el tren.", "The plane is faster than the train."],
+  ["El autobús es menos cómodo que el tren.", "The bus is less comfortable than the train."],
+  ["Lima es tan bonita como Bogotá.", "Lima is as pretty as Bogotá."],
+]
+
+[[grammar.practice]]
+sentence = "El tren es más barato ___ el avión."
+options = ["que", "como", "de"]
+answer = 0
+en = "The train is cheaper than the plane."
+explain = "más … que."
+
+[[grammar.practice]]
+sentence = "El autobús es tan rápido ___ el tren."
+options = ["como", "que"]
+answer = 0
+en = "The bus is as fast as the train."
+explain = "tan … como."
+
+[[grammar.practice]]
+sentence = "El avión es ___ rápido que el autobús."
+options = ["más", "muy"]
+answer = 0
+en = "The plane is faster than the bus."
+explain = "Comparing with que → más."
+
+[[grammar]]
+title = "Mejor, peor and ¿cuál prefieres?"
+explanation = """
+**Bueno** and **malo** have special forms for comparing: **mejor** (better) and **peor** \
+(worse) - not *más bueno*. To ask someone to choose, say **¿Cuál prefieres?** (Which one do \
+you prefer?). *Preferir* changes like *empezar*: *prefiero, prefieres, prefiere*.
+"""
+examples = [
+  ["El tren es mejor que el autobús.", "The train is better than the bus."],
+  ["Este hotel es peor que el otro.", "This hotel is worse than the other one."],
+  ["—¿Cuál prefieres? —Prefiero la habitación azul.", "—Which one do you prefer? —I prefer the blue room."],
+]
+
+[[grammar.practice]]
+sentence = "El tren es ___ que el autobús."
+options = ["mejor", "más mejor"]
+answer = 0
+en = "The train is better than the bus."
+explain = "mejor already means 'better' - no más."
+
+[[grammar.practice]]
+sentence = "¿Cuál ___ tú, el tren o el avión?"
+options = ["prefieres", "prefiero", "preferes"]
+answer = 0
+en = "Which do you prefer, the train or the plane?"
+explain = "preferir: e → ie, and tú → prefieres."
+
+[[grammar.practice]]
+sentence = "El autobús es menos rápido y menos cómodo: es ___ que el tren."
+options = ["peor", "mejor"]
+answer = 0
+en = "The bus is slower and less comfortable: it's worse than the train."
+explain = "Slower and less comfortable → worse: peor."
+
+[[phrases]]
+text = "Quiero reservar una habitación."
+en = "I'd like to book a room."
+accept = ["Quisiera reservar una habitación.", "Me gustaría reservar una habitación.", "Quiero reservar un cuarto."]
+
+[[phrases]]
+text = "¿Cuál prefieres, el tren o el avión?"
+en = "Which do you prefer, the train or the plane?"
+accept = ["¿Qué prefieres, el tren o el avión?"]
+
+[[phrases]]
+text = "El tren es más cómodo que el autobús."
+en = "The train is more comfortable than the bus."
+accept = ["El tren es más cómodo que el bus.", "El tren es más cómodo que el camión."]
+
+[[phrases]]
+text = "Un boleto para Lima, por favor."
+en = "A ticket to Lima, please."
+accept = ["Un boleto a Lima, por favor.", "Quiero un boleto para Lima, por favor."]
+
+[[phrases]]
+text = "El avión es mejor, pero más caro."
+en = "The plane is better, but more expensive."
+accept = ["El avión es mejor, pero es más caro."]
+
+[[dialogue]]
+speaker = "Lucas"
+text = "¿Prefieres ir a Cusco en tren o en avión?"
+en = "Would you rather go to Cusco by train or by plane?"
+
+[[dialogue]]
+speaker = "Elena"
+text = "Prefiero el tren. Es más barato que el avión."
+en = "I prefer the train. It's cheaper than the plane."
+
+[[dialogue]]
+speaker = "Lucas"
+text = "Sí, pero el avión es más rápido."
+en = "Yes, but the plane is faster."
+
+[[dialogue]]
+speaker = "Elena"
+text = "Sí, pero el tren es mucho más cómodo."
+en = "Yes, but the train is much more comfortable."

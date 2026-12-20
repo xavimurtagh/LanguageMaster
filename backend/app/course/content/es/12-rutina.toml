@@ -1,0 +1,199 @@
+id = "es-12"
+order = 12
+level = "A2"
+title = "Mi rutina"
+title_en = "My routine"
+can_do = "Describe your daily routine and say when you do things"
+
+[[words]]
+term = "despertarse"
+meaning = "to wake up"
+example = "Me despierto a las seis."
+example_en = "I wake up at six."
+
+[[words]]
+term = "levantarse"
+meaning = "to get up"
+example = "Mi padre se levanta a las cinco."
+example_en = "My father gets up at five."
+
+[[words]]
+term = "ducharse"
+meaning = "to take a shower"
+example = "Me ducho por la mañana."
+example_en = "I take a shower in the morning."
+
+[[words]]
+term = "lavarse los dientes"
+meaning = "to brush your teeth"
+example = "Me lavo los dientes por la noche."
+example_en = "I brush my teeth at night."
+
+[[words]]
+term = "temprano"
+meaning = "early"
+example = "Mañana me levanto temprano."
+example_en = "Tomorrow I'm getting up early."
+
+[[words]]
+term = "acostarse"
+meaning = "to go to bed"
+example = "Me acuesto a las once."
+example_en = "I go to bed at eleven."
+
+[[words]]
+term = "empezar"
+meaning = "to start, to begin"
+example = "Mi trabajo empieza a las nueve."
+example_en = "My job starts at nine."
+
+[[words]]
+term = "volver"
+meaning = "to come back, to return"
+example = "Vuelvo a casa a las seis."
+example_en = "I come back home at six."
+
+[[words]]
+term = "poder"
+meaning = "can, to be able to"
+example = "Hoy no puedo salir."
+example_en = "I can't go out today."
+
+[[words]]
+term = "primero"
+meaning = "first"
+example = "Primero me levanto y me ducho."
+example_en = "First I get up and take a shower."
+
+[[words]]
+term = "después"
+meaning = "afterwards, after"
+example = "Primero trabajo y después estudio."
+example_en = "First I work and afterwards I study."
+
+[[words]]
+term = "luego"
+meaning = "then, next"
+example = "Como y luego leo un poco."
+example_en = "I eat and then I read a little."
+
+[[grammar]]
+title = "Me levanto, te levantas, se levanta"
+explanation = """
+Some verbs describe something you do to yourself: **levantarse** (to get up), \
+**ducharse** (to shower). The **se** at the end changes with the person and moves in front of \
+the verb: **me** levanto (I), **te** levantas (you), **se** levanta (he / she). The verb \
+itself keeps its normal endings.
+"""
+examples = [
+  ["Me levanto a las siete.", "I get up at seven."],
+  ["¿A qué hora te levantas?", "What time do you get up?"],
+  ["Mi hermana se ducha por la noche.", "My sister showers at night."],
+]
+
+[[grammar.practice]]
+sentence = "Yo ___ despierto a las seis."
+options = ["me", "se"]
+answer = 0
+en = "I wake up at six."
+explain = "Yo → me: me despierto."
+
+[[grammar.practice]]
+sentence = "¿Tú te ___ por la mañana?"
+options = ["duchas", "ducho", "ducha"]
+answer = 0
+en = "Do you take a shower in the morning?"
+explain = "Tú te → duchas."
+
+[[grammar.practice]]
+sentence = "Mi padre se ___ a las cinco."
+options = ["levanta", "levanto", "levantas"]
+answer = 0
+en = "My father gets up at five."
+explain = "One other person (él) → se levanta."
+
+[[grammar]]
+title = "Empiezo, vuelvo, puedo: e → ie, o → ue"
+explanation = """
+In some verbs the vowel in the middle changes in the *yo*, *tú* and *él / ella* forms: \
+**e → ie** (*empezar* → *empiezo*, *despertarse* → *me despierto*) and **o → ue** \
+(*volver* → *vuelvo*, *poder* → *puedo*, *acostarse* → *me acuesto*). The endings stay \
+regular. **Poder** + a verb means "can": *puedo ir*.
+"""
+examples = [
+  ["La clase empieza a las ocho.", "The class starts at eight."],
+  ["¿A qué hora vuelves a casa?", "What time do you come back home?"],
+  ["No puedo, estoy cansada.", "I can't, I'm tired."],
+]
+
+[[grammar.practice]]
+sentence = "Mi trabajo ___ a las nueve."
+options = ["empieza", "empeza", "empiezo"]
+answer = 0
+en = "My job starts at nine."
+explain = "empezar: e → ie, and 'mi trabajo' is 'it' → empieza."
+
+[[grammar.practice]]
+sentence = "Hoy yo ___ a casa temprano."
+options = ["vuelvo", "volvo", "vuelves"]
+answer = 0
+en = "Today I'm coming back home early."
+explain = "volver: o → ue, and yo → vuelvo."
+
+[[grammar.practice]]
+sentence = "Yo no ___ ir hoy, estoy cansado."
+options = ["puedo", "podo", "puedes"]
+answer = 0
+en = "I can't go today, I'm tired."
+explain = "poder: o → ue, and yo → puedo."
+
+[[phrases]]
+text = "Me levanto a las siete."
+en = "I get up at seven."
+accept = ["Yo me levanto a las siete."]
+
+[[phrases]]
+text = "¿A qué hora te acuestas?"
+en = "What time do you go to bed?"
+accept = ["¿A qué hora te acuestas tú?", "¿Tú a qué hora te acuestas?"]
+
+[[phrases]]
+text = "Primero me ducho y luego estudio."
+en = "First I shower, then I study."
+accept = [
+  "Primero me ducho, luego estudio.",
+  "Primero me ducho y después estudio.",
+  "Primero me ducho, después estudio.",
+  "Primero me baño y luego estudio.",
+  "Primero me baño y después estudio.",
+]
+
+[[phrases]]
+text = "Hoy no puedo, estoy cansada."
+en = "I can't today, I'm tired."
+accept = ["Hoy no puedo, estoy cansado.", "No puedo hoy, estoy cansada.", "No puedo hoy, estoy cansado."]
+
+[[phrases]]
+text = "Vuelvo a casa a las seis."
+en = "I come back home at six."
+accept = ["Yo vuelvo a casa a las seis.", "Vuelvo a la casa a las seis.", "Regreso a casa a las seis."]
+
+[[dialogue]]
+speaker = "Sofía"
+text = "Mateo, ¿a qué hora te levantas?"
+en = "Mateo, what time do you get up?"
+
+[[dialogue]]
+speaker = "Mateo"
+text = "Me levanto a las seis y media."
+en = "I get up at six thirty."
+
+[[dialogue]]
+speaker = "Sofía"
+text = "¡Qué temprano! Yo me levanto a las ocho."
+en = "So early! I get up at eight."
+
+[[dialogue]]
+speaker = "Mateo"
+text = "Mi trabajo empieza a las siete y media."
+en = "My job starts at seven thirty."

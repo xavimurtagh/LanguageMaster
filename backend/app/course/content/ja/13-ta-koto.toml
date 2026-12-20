@@ -1,0 +1,217 @@
+id = "ja-13"
+order = 13
+level = "A2"
+title = "〜た ことが ありますか"
+title_en = "Have you ever…?"
+can_do = "Talk about things you have done and places you want to go"
+after_kana = "k6"
+
+[[kanji]]
+char = "山"
+meaning = "mountain"
+readings = "さん (on) / やま (kun)"
+words = ["山 (やま)"]
+
+[[kanji]]
+char = "川"
+meaning = "river"
+readings = "せん (on) / かわ・がわ (kun)"
+words = ["川 (かわ)"]
+
+[[kanji]]
+char = "東"
+meaning = "east"
+readings = "とう (on) / ひがし (kun)"
+words = ["東京 (とうきょう)"]
+
+[[kanji]]
+char = "京"
+meaning = "capital city"
+readings = "きょう・けい (on)"
+words = ["東京 (とうきょう)"]
+
+[[words]]
+term = "東京"
+reading = "とうきょう"
+meaning = "Tokyo"
+example = "友だちは 東京に すんでいます。"
+example_en = "My friend lives in Tokyo."
+
+[[words]]
+term = "山"
+reading = "やま"
+meaning = "mountain"
+example = "日曜日に 山に 行きました。"
+example_en = "I went to the mountains on Sunday."
+
+[[words]]
+term = "川"
+reading = "かわ"
+meaning = "river"
+example = "この 川の 水は きれいです。"
+example_en = "The water in this river is clean."
+
+[[words]]
+term = "うみ"
+meaning = "sea, beach"
+example = "しゅうまつは うみに 行きたいです。"
+example_en = "I want to go to the beach on the weekend."
+
+[[words]]
+term = "おんせん"
+meaning = "hot spring"
+example = "おんせんに 入った ことが あります。"
+example_en = "I've bathed in a hot spring before."
+
+[[words]]
+term = "りょこう"
+meaning = "trip, travel"
+example = "友だちと りょこうに 行きました。"
+example_en = "I went on a trip with a friend."
+
+[[words]]
+term = "のぼります"
+meaning = "to climb"
+example = "ふじさんに のぼりたいです。"
+example_en = "I want to climb Mt Fuji."
+
+[[words]]
+term = "およぎます"
+meaning = "to swim"
+example = "うみで およいだ ことが ありますか。"
+example_en = "Have you ever swum in the sea?"
+
+[[words]]
+term = "はじめて"
+meaning = "for the first time"
+example = "はじめて 日本に 来ました。"
+example_en = "I came to Japan for the first time."
+
+[[words]]
+term = "まだ"
+meaning = "(not) yet, still"
+example = "まだ 東京に 行った ことが ありません。"
+example_en = "I haven't been to Tokyo yet."
+
+[[words]]
+term = "いつか"
+meaning = "someday"
+example = "いつか 日本に すみたいです。"
+example_en = "I want to live in Japan someday."
+
+[[words]]
+term = "ぜひ"
+meaning = "definitely, by all means"
+example = "ぜひ 行きたいです。"
+example_en = "I'd really love to go."
+
+[[grammar]]
+title = "The plain past and 〜た ことが あります"
+explanation = """
+The plain past is the **て-form** with **た** for て (and だ for で): *行って → 行った*, \
+*読んで → 読んだ*, *書いて → 書いた*, *およいで → およいだ*, *来て → 来た*, *して → した*. \
+Its negative is **なかった**: *行かない → 行かなかった*. Plain past + **ことが あります** means \
+"have (ever) done": *東京に 行った ことが あります*. No? Say *いいえ、ありません* or *まだ ありません*.
+"""
+examples = [
+  ["東京に 行った ことが あります。", "I've been to Tokyo."],
+  ["うみで およいだ ことが ありますか。", "Have you ever swum in the sea?"],
+  ["きのうは パーティーに 行かなかった。", "I didn't go to the party yesterday."],
+]
+
+[[grammar.practice]]
+sentence = "ふじさんに ___ ことが あります。"
+options = ["のぼった", "のぼります", "のぼって"]
+answer = 0
+en = "I have climbed Mt Fuji."
+explain = "ことが あります follows the plain past (た-form)."
+
+[[grammar.practice]]
+sentence = "おんせんに ___ ことが ありますか。"
+options = ["入った", "入りた", "入んだ"]
+answer = 0
+en = "Have you ever been in a hot spring?"
+explain = "入って → 入った (said はいった)."
+
+[[grammar.practice]]
+sentence = "きのうは パーティーに 行か___。"
+options = ["なかった", "ないでした"]
+answer = 0
+en = "I didn't go to the party yesterday."
+explain = "The plain past of ない is なかった."
+
+[[grammar]]
+title = "〜たいです - I want to…"
+explanation = """
+To say what you want to do, change **ます** to **たいです**: *行きます → 行きたいです* (I want to go). \
+The negative is **たくないです**: *行きたくないです*. Ask *どこに 行きたいですか* (Where do you want to go?). \
+With friends, drop です: *行きたい*. The place where you do something takes **で**: *うみで およぎたいです*.
+"""
+examples = [
+  ["ふじさんに のぼりたいです。", "I want to climb Mt Fuji."],
+  ["うみで およぎたいです。", "I want to swim in the sea."],
+  ["今日は 何も 食べたくないです。", "I don't want to eat anything today."],
+]
+
+[[grammar.practice]]
+sentence = "いつか 東京に ___。"
+options = ["行きたいです", "行ったたいです", "行くたいです"]
+answer = 0
+en = "I want to go to Tokyo someday."
+explain = "Take ます off 行きます and add たいです."
+
+[[grammar.practice]]
+sentence = "今日は 何も 食べ___。"
+options = ["たくないです", "たいないです", "たいです"]
+answer = 0
+en = "I don't want to eat anything today."
+explain = "With 何も, use the negative: たい → たくないです."
+
+[[phrases]]
+text = "東京に 行った ことが ありますか。"
+en = "Have you ever been to Tokyo?"
+tokens = ["東京", "に", "行った", "こと", "が", "あります", "か"]
+accept = ["東京へ 行った ことが ありますか。"]
+
+[[phrases]]
+text = "いいえ、まだ ありません。"
+en = "No, not yet."
+tokens = ["いいえ", "まだ", "ありません"]
+accept = ["いいえ、まだです。"]
+
+[[phrases]]
+text = "ふじさんに のぼりたいです。"
+en = "I want to climb Mt Fuji."
+tokens = ["ふじさん", "に", "のぼりたいです"]
+accept = ["ふじさんに のぼりたい。"]
+
+[[phrases]]
+text = "おんせんに 入った ことが あります。"
+en = "I've bathed in a hot spring before."
+tokens = ["おんせん", "に", "入った", "こと", "が", "あります"]
+
+[[phrases]]
+text = "ぜひ 行きたいです。"
+en = "I'd really love to go."
+tokens = ["ぜひ", "行きたいです"]
+accept = ["ぜひ 行きたい。"]
+
+[[dialogue]]
+speaker = "たなか"
+text = "アナさんは 東京に 行った ことが ありますか。"
+en = "Ana, have you ever been to Tokyo?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "はい、あります。おんせんにも 入りました。"
+en = "Yes, I have. I bathed in a hot spring there too."
+
+[[dialogue]]
+speaker = "たなか"
+text = "いいですね。ふじさんに のぼった ことが ありますか。"
+en = "Nice. Have you ever climbed Mt Fuji?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "いいえ、まだ ありません。いつか のぼりたいです。"
+en = "No, not yet. I want to climb it someday."

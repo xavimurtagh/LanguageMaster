@@ -1,0 +1,192 @@
+id = "es-13"
+order = 13
+level = "A2"
+title = "Ayer"
+title_en = "Yesterday"
+can_do = "Say what you did yesterday and at other times in the past"
+
+[[words]]
+term = "ayer"
+meaning = "yesterday"
+example = "Ayer trabajé mucho."
+example_en = "Yesterday I worked a lot."
+
+[[words]]
+term = "anoche"
+meaning = "last night"
+example = "Anoche comí en casa de Ana."
+example_en = "Last night I ate at Ana's house."
+
+[[words]]
+term = "la semana pasada"
+meaning = "last week"
+example = "La semana pasada estudié mucho."
+example_en = "Last week I studied a lot."
+
+[[words]]
+term = "el año pasado"
+meaning = "last year"
+example = "El año pasado viví en Lima."
+example_en = "Last year I lived in Lima."
+
+[[words]]
+term = "hace"
+meaning = "ago (hace + a time)"
+example = "Comí hace una hora."
+example_en = "I ate an hour ago."
+
+[[words]]
+term = "llegar"
+meaning = "to arrive"
+example = "Mi hermano llegó ayer de México."
+example_en = "My brother arrived from Mexico yesterday."
+
+[[words]]
+term = "comprar"
+meaning = "to buy"
+example = "Ayer compré pan y leche."
+example_en = "Yesterday I bought bread and milk."
+
+[[words]]
+term = "terminar"
+meaning = "to finish"
+example = "¿Terminaste el trabajo?"
+example_en = "Did you finish the work?"
+
+[[words]]
+term = "conocer"
+meaning = "to meet (for the first time)"
+example = "Ayer conocí a tu hermano."
+example_en = "Yesterday I met your brother."
+
+[[words]]
+term = "escribir"
+meaning = "to write"
+example = "Le escribí un correo a mi madre."
+example_en = "I wrote an email to my mother."
+
+[[words]]
+term = "recibir"
+meaning = "to receive, to get"
+example = "Recibí tu correo, gracias."
+example_en = "I got your email, thanks."
+
+[[words]]
+term = "el correo"
+meaning = "the email"
+example = "¿Leíste mi correo?"
+example_en = "Did you read my email?"
+
+[[grammar]]
+title = "The past of -ar verbs: compré, compraste, compró"
+explanation = """
+To say what you did at a finished time in the past (*ayer*, *anoche*), use the **preterite**. \
+For **-ar** verbs the endings are **-é** (I), **-aste** (you) and **-ó** (he / she): *compré, \
+compraste, compró*. The accent matters: *compro* = I buy, *compró* = he bought. One spelling \
+change: *llegar* → *llegué*.
+"""
+examples = [
+  ["Ayer compré pan.", "Yesterday I bought bread."],
+  ["¿Terminaste el trabajo?", "Did you finish the work?"],
+  ["Mi hermana llegó anoche.", "My sister arrived last night."],
+]
+
+[[grammar.practice]]
+sentence = "Ayer yo ___ mucho."
+options = ["trabajé", "trabajó", "trabajo"]
+answer = 0
+en = "Yesterday I worked a lot."
+explain = "Ayer + yo → trabajé."
+
+[[grammar.practice]]
+sentence = "¿Qué ___ tú ayer?"
+options = ["compraste", "compré", "compró"]
+answer = 0
+en = "What did you buy yesterday?"
+explain = "Tú in the past → -aste: compraste."
+
+[[grammar.practice]]
+sentence = "Anoche Pedro ___ a las once."
+options = ["llegó", "llegué", "llega"]
+answer = 0
+en = "Last night Pedro arrived at eleven."
+explain = "Anoche + él → llegó."
+
+[[grammar]]
+title = "The past of -er / -ir verbs: comí, comiste, comió"
+explanation = """
+**-er** and **-ir** verbs share one set of endings: **-í** (I), **-iste** (you) and **-ió** \
+(he / she). *comer* → *comí, comiste, comió*; *escribir* → *escribí, escribiste, escribió*. \
+With **hace** you say how long ago: *Llegué hace una hora.*
+"""
+examples = [
+  ["Anoche comí en casa.", "Last night I ate at home."],
+  ["¿Recibiste mi correo?", "Did you get my email?"],
+  ["El año pasado Ana vivió en Chile.", "Last year Ana lived in Chile."],
+]
+
+[[grammar.practice]]
+sentence = "Anoche yo ___ un correo."
+options = ["escribí", "escribió", "escribo"]
+answer = 0
+en = "Last night I wrote an email."
+explain = "Anoche + yo → escribí."
+
+[[grammar.practice]]
+sentence = "¿Tú ___ mi correo ayer?"
+options = ["recibiste", "recibí", "recibes"]
+answer = 0
+en = "Did you get my email yesterday?"
+explain = "Tú in the past → -iste: recibiste."
+
+[[grammar.practice]]
+sentence = "El año pasado mi hermano ___ en Lima."
+options = ["vivió", "viví", "vive"]
+answer = 0
+en = "Last year my brother lived in Lima."
+explain = "El año pasado + él → vivió."
+
+[[phrases]]
+text = "Ayer compré pan y leche."
+en = "Yesterday I bought bread and milk."
+accept = ["Compré pan y leche ayer.", "Ayer yo compré pan y leche."]
+
+[[phrases]]
+text = "¿Recibiste mi correo?"
+en = "Did you get my email?"
+accept = ["¿Recibiste mi email?", "¿Tú recibiste mi correo?"]
+
+[[phrases]]
+text = "Llegué hace una hora."
+en = "I arrived an hour ago."
+accept = ["Yo llegué hace una hora."]
+
+[[phrases]]
+text = "Anoche escribí un correo."
+en = "Last night I wrote an email."
+accept = ["Escribí un correo anoche.", "Anoche escribí un email.", "Anoche yo escribí un correo."]
+
+[[phrases]]
+text = "La semana pasada conocí a Ana."
+en = "Last week I met Ana."
+accept = ["Conocí a Ana la semana pasada.", "La semana pasada yo conocí a Ana."]
+
+[[dialogue]]
+speaker = "Marta"
+text = "Hola, Luis. ¿Trabajaste ayer?"
+en = "Hi, Luis. Did you work yesterday?"
+
+[[dialogue]]
+speaker = "Luis"
+text = "Sí, y terminé a las nueve de la noche."
+en = "Yes, and I finished at nine at night."
+
+[[dialogue]]
+speaker = "Marta"
+text = "¡Uf! ¿Y comiste algo?"
+en = "Phew! And did you eat anything?"
+
+[[dialogue]]
+speaker = "Luis"
+text = "Sí, anoche comí pan con queso."
+en = "Yes, last night I ate bread and cheese."

@@ -490,3 +490,10 @@ a.button.primary { background: var(--accent); border-color: var(--accent); color
   .kana-hero { font-size: 4.5rem; }
 }
 .dialogue .bubble .linklike { margin-left: 0.4rem; }
+.level-head { font-size: 1rem; margin: 0.8rem 0 0.6rem; color: var(--accent); }
+.level-head span { color: var(--dim); font-weight: 400; font-size: 0.9rem; margin-left: 0.3rem; }
+.path-step { display: flex; flex-direction: column; }
+.kanji-words { list-style: none; padding: 0; margin: 0.8rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; font-size: 1.1rem; }
+.kanji-words li { background: var(--panel-2); border-radius: 0.5rem; padding: 0.3rem 0.7rem; }
+.player ruby rt { font-size: 0.5em; color: var(--dim); }
+.choice .target.big, .tile ruby rt { line-height: 1; }

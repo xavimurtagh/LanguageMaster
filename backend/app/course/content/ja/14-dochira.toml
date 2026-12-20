@@ -1,0 +1,231 @@
+id = "ja-14"
+order = 14
+level = "A2"
+title = "どちらが いいですか"
+title_en = "Which is better?"
+can_do = "Compare two or more things and talk about the weather"
+after_kana = "k6"
+
+[[kanji]]
+char = "天"
+meaning = "sky, heaven"
+readings = "てん (on) / あま (kun)"
+words = ["天気 (てんき)"]
+
+[[kanji]]
+char = "気"
+meaning = "spirit, air"
+readings = "き・け (on)"
+words = ["天気 (てんき)"]
+
+[[kanji]]
+char = "雨"
+meaning = "rain"
+readings = "う (on) / あめ (kun)"
+words = ["雨 (あめ)"]
+
+[[kanji]]
+char = "電"
+meaning = "electricity"
+readings = "でん (on)"
+words = ["電車 (でんしゃ)"]
+
+[[kanji]]
+char = "車"
+meaning = "vehicle, car"
+readings = "しゃ (on) / くるま (kun)"
+words = ["車 (くるま)", "電車 (でんしゃ)"]
+
+[[words]]
+term = "どちら"
+meaning = "which (of two)"
+example = "コーヒーと おちゃと どちらが いいですか。"
+example_en = "Which would you like, coffee or tea?"
+
+[[words]]
+term = "より"
+meaning = "than"
+example = "電車は バスより はやいです。"
+example_en = "The train is faster than the bus."
+
+[[words]]
+term = "いちばん"
+meaning = "the most, number one"
+example = "日本の 山の 中で ふじさんが いちばん 高いです。"
+example_en = "Mt Fuji is the highest mountain in Japan."
+
+[[words]]
+term = "電車"
+reading = "でんしゃ"
+meaning = "train"
+example = "電車は 九時に 来ます。"
+example_en = "The train comes at nine."
+
+[[words]]
+term = "車"
+reading = "くるま"
+meaning = "car"
+example = "わたしの 車は 古いです。"
+example_en = "My car is old."
+
+[[words]]
+term = "はやい"
+meaning = "fast; early"
+example = "電車の ほうが はやいです。"
+example_en = "The train is faster."
+
+[[words]]
+term = "天気"
+reading = "てんき"
+meaning = "weather"
+example = "今日は いい 天気ですね。"
+example_en = "Nice weather today, isn't it?"
+
+[[words]]
+term = "雨"
+reading = "あめ"
+meaning = "rain"
+example = "あしたは 雨だと 思います。"
+example_en = "I think it'll rain tomorrow."
+
+[[words]]
+term = "なつ"
+meaning = "summer"
+example = "なつは うみに 行きたいです。"
+example_en = "In summer I want to go to the beach."
+
+[[words]]
+term = "ふゆ"
+meaning = "winter"
+example = "ふゆと なつと どちらが すきですか。"
+example_en = "Which do you like better, winter or summer?"
+
+[[words]]
+term = "あつい"
+meaning = "hot (weather)"
+example = "今日は あついですね。"
+example_en = "It's hot today, isn't it?"
+
+[[words]]
+term = "さむい"
+meaning = "cold (weather)"
+example = "東京の ふゆは さむいです。"
+example_en = "Winter in Tokyo is cold."
+
+[[grammar]]
+title = "AとBと どちらが… / Aの ほうが… / より"
+explanation = """
+To ask which of two is more…, say **AとBと どちらが** + adjective + **ですか**. Answer with \
+**Aの ほうが** + adjective: *電車の ほうが はやいです* (The train is faster). **より** means "than" \
+and comes after the thing you compare with: *電車は 車より はやいです*. \
+The adjective itself never changes: *はやい* is both "fast" and "faster".
+"""
+examples = [
+  ["電車と 車と どちらが はやいですか。", "Which is faster, the train or the car?"],
+  ["電車の ほうが はやいです。", "The train is faster."],
+  ["なつは ふゆより あついです。", "Summer is hotter than winter."],
+]
+
+[[grammar.practice]]
+sentence = "なつと ふゆと ___が すきですか。"
+options = ["どちら", "どこ", "だれ"]
+answer = 0
+en = "Which do you like better, summer or winter?"
+explain = "Choosing between two things: どちら."
+
+[[grammar.practice]]
+sentence = "電車___ ほうが はやいです。"
+options = ["の", "が", "は"]
+answer = 0
+en = "The train is faster."
+explain = "The pattern is Aの ほうが…"
+
+[[grammar.practice]]
+sentence = "東京は おおさか___ 大きいです。"
+options = ["より", "から"]
+answer = 0
+en = "Tokyo is bigger than Osaka."
+explain = "より = than, after the thing you compare with."
+
+[[grammar]]
+title = "〜の 中で 〜が いちばん - the most"
+explanation = """
+For three or more, use **〜の 中で** (among…) and **いちばん** (the most): \
+*日本の 山の 中で ふじさんが いちばん 高いです*. Ask with 何, だれ or どこ + **が いちばん**: \
+*スポーツの 中で 何が いちばん すきですか* (Which sport do you like best?).
+"""
+examples = [
+  ["日本の 山の 中で ふじさんが いちばん 高いです。", "Mt Fuji is the highest mountain in Japan."],
+  ["スポーツの 中で 何が いちばん すきですか。", "Which sport do you like best?"],
+  ["テニスが いちばん すきです。", "I like tennis best."],
+]
+
+[[grammar.practice]]
+sentence = "日本の 山の ___ ふじさんが いちばん 高いです。"
+options = ["中で", "より", "ほうが"]
+answer = 0
+en = "Mt Fuji is the highest mountain in Japan."
+explain = "〜の 中で = among…"
+
+[[grammar.practice]]
+sentence = "スポーツの 中で テニスが ___ すきです。"
+options = ["いちばん", "どちら"]
+answer = 0
+en = "Of all sports, I like tennis best."
+explain = "いちばん + adjective = the most…"
+
+[[grammar.practice]]
+sentence = "友だちの 中で ___が いちばん はやいですか。"
+options = ["だれ", "何"]
+answer = 0
+en = "Who is the fastest of your friends?"
+explain = "For people, ask with だれ."
+
+[[phrases]]
+text = "電車と 車と どちらが はやいですか。"
+en = "Which is faster, the train or the car?"
+tokens = ["電車", "と", "車", "と", "どちら", "が", "はやい", "です", "か"]
+accept = ["電車と 車と どちらの ほうが はやいですか。"]
+
+[[phrases]]
+text = "電車の ほうが はやいです。"
+en = "The train is faster."
+tokens = ["電車", "の", "ほう", "が", "はやい", "です"]
+
+[[phrases]]
+text = "今日は いい 天気ですね。"
+en = "Nice weather today, isn't it?"
+tokens = ["今日", "は", "いい", "天気", "です", "ね"]
+accept = ["いい 天気ですね。"]
+
+[[phrases]]
+text = "あしたは 雨だと 思います。"
+en = "I think it'll rain tomorrow."
+tokens = ["あした", "は", "雨", "だ", "と", "思います"]
+accept = ["あしたは 雨だと 思う。"]
+
+[[phrases]]
+text = "なつが いちばん すきです。"
+en = "I like summer best."
+tokens = ["なつ", "が", "いちばん", "すき", "です"]
+accept = ["わたしは なつが いちばん すきです。"]
+
+[[dialogue]]
+speaker = "たなか"
+text = "アナさんは なつと ふゆと どちらが すきですか。"
+en = "Ana, which do you like better, summer or winter?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "ふゆの ほうが すきです。たなかさんは？"
+en = "I like winter better. How about you, Mr./Ms. Tanaka?"
+
+[[dialogue]]
+speaker = "たなか"
+text = "わたしは なつの ほうが すきです。今日は さむいですね。"
+en = "I like summer better. It's cold today, isn't it?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "そうですね。あしたは 雨だと 思います。"
+en = "Yes, it is. I think it'll rain tomorrow."

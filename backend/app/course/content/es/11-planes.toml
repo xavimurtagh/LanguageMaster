@@ -1,0 +1,183 @@
+id = "es-11"
+order = 11
+level = "A2"
+title = "Planes"
+title_en = "Plans"
+can_do = "Talk about your plans for the week and invite a friend out"
+
+[[words]]
+term = "el lunes"
+meaning = "Monday"
+example = "El lunes tengo clase."
+example_en = "I have class on Monday."
+
+[[words]]
+term = "el martes"
+meaning = "Tuesday"
+example = "El martes como con mi madre."
+example_en = "On Tuesday I'm eating with my mother."
+
+[[words]]
+term = "el miércoles"
+meaning = "Wednesday"
+example = "La clase es el miércoles a las seis."
+example_en = "The class is on Wednesday at six."
+
+[[words]]
+term = "el jueves"
+meaning = "Thursday"
+example = "¿Trabajas el jueves?"
+example_en = "Are you working on Thursday?"
+
+[[words]]
+term = "el viernes"
+meaning = "Friday"
+example = "Los viernes bailo salsa."
+example_en = "On Fridays I dance salsa."
+
+[[words]]
+term = "mañana"
+meaning = "tomorrow"
+example = "Mañana voy a cocinar."
+example_en = "Tomorrow I'm going to cook."
+
+[[words]]
+term = "el sábado"
+meaning = "Saturday"
+example = "El sábado voy al parque."
+example_en = "On Saturday I'm going to the park."
+
+[[words]]
+term = "el domingo"
+meaning = "Sunday"
+example = "Mañana es domingo."
+example_en = "Tomorrow is Sunday."
+
+[[words]]
+term = "el fin de semana"
+meaning = "the weekend"
+example = "El fin de semana voy a viajar."
+example_en = "On the weekend I'm going to travel."
+
+[[words]]
+term = "¿quieres…?"
+meaning = "do you want (to)…?"
+example = "¿Quieres bailar?"
+example_en = "Do you want to dance?"
+
+[[words]]
+term = "claro"
+meaning = "of course, sure"
+example = "—¿Vas a estudiar mañana? —¡Claro que sí!"
+example_en = "—Are you going to study tomorrow? —Of course!"
+
+[[words]]
+term = "salir"
+meaning = "to go out"
+example = "Hoy no quiero salir."
+example_en = "I don't want to go out today."
+
+[[grammar]]
+title = "Ir a + verb: talking about plans"
+explanation = """
+To talk about plans, use **ir** ("to go") + **a** + a verb: *Voy a estudiar* ("I'm going to \
+study"). The forms of *ir* are **voy** (I), **vas** (you) and **va** (he / she). To say where \
+you are going, use *ir a* + a place; **a + el** becomes **al**: *Voy al parque.*
+"""
+examples = [
+  ["Mañana voy a trabajar.", "Tomorrow I'm going to work."],
+  ["¿Vas a salir el sábado?", "Are you going out on Saturday?"],
+  ["Ana va a cocinar.", "Ana is going to cook."],
+]
+
+[[grammar.practice]]
+sentence = "Mañana yo ___ a estudiar."
+options = ["voy", "vas", "va"]
+answer = 0
+en = "Tomorrow I'm going to study."
+explain = "Yo (I) → voy."
+
+[[grammar.practice]]
+sentence = "¿Tú ___ a salir el viernes?"
+options = ["vas", "voy", "va"]
+answer = 0
+en = "Are you going out on Friday?"
+explain = "Tú (you) → vas."
+
+[[grammar.practice]]
+sentence = "El domingo voy ___ cocinar."
+options = ["a", "de", "en"]
+answer = 0
+en = "On Sunday I'm going to cook."
+explain = "Plans: ir + a + verb."
+
+[[grammar]]
+title = "El lunes, los lunes"
+explanation = """
+Days of the week are not capitalized. To say "on Monday", just use **el**: *El lunes voy a \
+trabajar* - no word for "on". With **los** it means "every": *Los lunes trabajo* ("On Mondays \
+I work"). Days ending in **-s** stay the same in the plural; *sábado* and *domingo* add **-s**.
+"""
+examples = [
+  ["El viernes voy a salir.", "I'm going out on Friday."],
+  ["Los domingos como con mi familia.", "On Sundays I eat with my family."],
+]
+
+[[grammar.practice]]
+sentence = "___ sábados bailo salsa."
+options = ["Los", "El", "En"]
+answer = 0
+en = "On Saturdays I dance salsa."
+explain = "Every Saturday → los + plural: los sábados."
+
+[[grammar.practice]]
+sentence = "La clase es ___ jueves."
+options = ["el", "en el", "en"]
+answer = 0
+en = "The class is on Thursday."
+explain = "No word for 'on': just el + the day."
+
+[[phrases]]
+text = "¿Quieres salir el sábado?"
+en = "Do you want to go out on Saturday?"
+accept = ["¿Quieres salir este sábado?"]
+
+[[phrases]]
+text = "¡Claro! ¿A qué hora?"
+en = "Sure! What time?"
+accept = ["¡Claro que sí! ¿A qué hora?", "¡Sí, claro! ¿A qué hora?"]
+
+[[phrases]]
+text = "Mañana voy a trabajar."
+en = "Tomorrow I'm going to work."
+accept = ["Voy a trabajar mañana.", "Mañana yo voy a trabajar.", "Yo voy a trabajar mañana."]
+
+[[phrases]]
+text = "El domingo voy a cocinar."
+en = "On Sunday I'm going to cook."
+accept = ["Voy a cocinar el domingo.", "El domingo yo voy a cocinar."]
+
+[[phrases]]
+text = "Los viernes trabajo en casa."
+en = "On Fridays I work at home."
+accept = ["Trabajo en casa los viernes.", "Los viernes yo trabajo en casa."]
+
+[[dialogue]]
+speaker = "Camila"
+text = "Andrés, ¿quieres salir el sábado?"
+en = "Andrés, do you want to go out on Saturday?"
+
+[[dialogue]]
+speaker = "Andrés"
+text = "El sábado voy a trabajar. ¿Y el domingo?"
+en = "On Saturday I'm going to work. How about Sunday?"
+
+[[dialogue]]
+speaker = "Camila"
+text = "¡Claro! ¿Quieres ir al parque a las once?"
+en = "Sure! Do you want to go to the park at eleven?"
+
+[[dialogue]]
+speaker = "Andrés"
+text = "Sí, perfecto. ¡Hasta el domingo!"
+en = "Yes, perfect. See you on Sunday!"

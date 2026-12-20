@@ -1,0 +1,190 @@
+id = "es-07"
+order = 7
+level = "A1"
+title = "Mi día"
+title_en = "My day"
+can_do = "Talk about your everyday life: work, study and home"
+
+[[words]]
+term = "trabajar"
+meaning = "to work"
+example = "Trabajo en una oficina."
+example_en = "I work in an office."
+
+[[words]]
+term = "estudiar"
+meaning = "to study"
+example = "Mi hermana estudia en la universidad."
+example_en = "My sister studies at university."
+
+[[words]]
+term = "hablar"
+meaning = "to speak"
+example = "¿Hablas español?"
+example_en = "Do you speak Spanish?"
+
+[[words]]
+term = "comer"
+meaning = "to eat"
+example = "Como pan con queso."
+example_en = "I eat bread with cheese."
+
+[[words]]
+term = "vivir"
+meaning = "to live"
+example = "Mi familia vive en Quito."
+example_en = "My family lives in Quito."
+
+[[words]]
+term = "leer"
+meaning = "to read"
+example = "Mi madre lee mucho."
+example_en = "My mother reads a lot."
+
+[[words]]
+term = "el trabajo"
+meaning = "work, the job"
+example = "Hoy estoy en el trabajo."
+example_en = "Today I'm at work."
+
+[[words]]
+term = "la escuela"
+meaning = "the school"
+example = "Mi hijo come en la escuela."
+example_en = "My son eats at school."
+
+[[words]]
+term = "la casa"
+meaning = "the house, home"
+example = "Hoy como en casa."
+example_en = "Today I'm eating at home."
+
+[[words]]
+term = "el libro"
+meaning = "the book"
+example = "Leo un libro en español."
+example_en = "I'm reading a book in Spanish."
+
+[[words]]
+term = "el español"
+meaning = "Spanish (the language)"
+example = "Mi profesora de español es de Perú."
+example_en = "My Spanish teacher is from Peru."
+
+[[words]]
+term = "mucho"
+meaning = "a lot, much"
+example = "Trabajas mucho, ¿no?"
+example_en = "You work a lot, don't you?"
+
+[[grammar]]
+title = "-ar verbs: hablo, hablas, habla"
+explanation = """
+Spanish verbs end in **-ar**, **-er** or **-ir**. For **-ar** verbs, drop *-ar* and add **-o** \
+(I), **-as** (you) or **-a** (he / she): *hablar* → *hablo, hablas, habla*. As with *soy* and \
+*estoy*, you usually leave out *yo* and *tú*.
+"""
+examples = [
+  ["Hablo español.", "I speak Spanish."],
+  ["¿Trabajas hoy?", "Are you working today?"],
+  ["Ana estudia en la universidad.", "Ana studies at university."],
+]
+
+[[grammar.practice]]
+sentence = "Yo ___ en una oficina."
+options = ["trabajo", "trabajas", "trabaja"]
+answer = 0
+en = "I work in an office."
+explain = "Yo (I) → -o: trabajo."
+
+[[grammar.practice]]
+sentence = "¿Tú ___ español?"
+options = ["hablas", "hablo", "habla"]
+answer = 0
+en = "Do you speak Spanish?"
+explain = "Tú (you) → -as: hablas."
+
+[[grammar.practice]]
+sentence = "Mi hermana ___ en México."
+options = ["estudia", "estudio", "estudias"]
+answer = 0
+en = "My sister studies in Mexico."
+explain = "One other person → -a: estudia."
+
+[[grammar]]
+title = "-er and -ir verbs: como, comes, come"
+explanation = """
+For **-er** and **-ir** verbs, drop the ending and add **-o** (I), **-es** (you) or **-e** \
+(he / she). *comer* → *como, comes, come*; *vivir* → *vivo, vives, vive*. *leer* works the same \
+way: *leo, lees, lee*.
+"""
+examples = [
+  ["Como en casa.", "I eat at home."],
+  ["¿Dónde vives?", "Where do you live?"],
+  ["Pedro lee un libro.", "Pedro is reading a book."],
+]
+
+[[grammar.practice]]
+sentence = "¿Dónde ___ tú?"
+options = ["vives", "vivo", "vive"]
+answer = 0
+en = "Where do you live?"
+explain = "Tú (you) → -es: vives."
+
+[[grammar.practice]]
+sentence = "Mi padre ___ mucho."
+options = ["lee", "leo", "lees"]
+answer = 0
+en = "My father reads a lot."
+explain = "One other person → -e: lee."
+
+[[grammar.practice]]
+sentence = "Yo ___ pan con queso."
+options = ["como", "comes", "come"]
+answer = 0
+en = "I eat bread with cheese."
+explain = "Yo (I) → -o: como."
+
+[[phrases]]
+text = "Trabajo en una oficina."
+en = "I work in an office."
+accept = ["Yo trabajo en una oficina."]
+
+[[phrases]]
+text = "¿Dónde vives?"
+en = "Where do you live?"
+accept = ["¿Dónde vives tú?", "¿Tú dónde vives?"]
+
+[[phrases]]
+text = "Vivo en Bogotá con mi familia."
+en = "I live in Bogotá with my family."
+accept = ["Yo vivo en Bogotá con mi familia."]
+
+[[phrases]]
+text = "Hablo un poco de español."
+en = "I speak a little Spanish."
+accept = ["Yo hablo un poco de español."]
+
+[[phrases]]
+text = "Mi hermana estudia mucho."
+en = "My sister studies a lot."
+
+[[dialogue]]
+speaker = "Elena"
+text = "¿Trabajas o estudias?"
+en = "Do you work or study?"
+
+[[dialogue]]
+speaker = "Martín"
+text = "Trabajo en una escuela. ¿Y tú?"
+en = "I work at a school. And you?"
+
+[[dialogue]]
+speaker = "Elena"
+text = "Estudio en la universidad y vivo con mi familia."
+en = "I study at university and I live with my family."
+
+[[dialogue]]
+speaker = "Martín"
+text = "¡Qué bien! Yo también vivo con mi familia."
+en = "How nice! I live with my family too."

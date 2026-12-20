@@ -1,10 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { api, errorText } from "@/lib/api";
 import { inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
 import { useRecorder } from "@/lib/useRecorder";
-import type { CheckResult, Course, LText, Lesson, LessonItem, PronAssessment } from "@/lib/types";
+import type { CheckResult, Course, LText, Lesson, LessonItem, PronAssessment, RubySeg } from "@/lib/types";
+
+const FuriganaContext = createContext(true);
 
 type Feedback = { ok: boolean; title: string; answer?: string; roma?: string | null; note?: string; audio?: LText; said?: LText };
 
@@ -21,11 +23,33 @@ function Audio({ lang, text, label = "Play" }: { lang: string; text: string; lab
   );
 }
 
+/** Furigana over kanji; plain text when there is none (or it's switched off). */
+function Furi({ text, ruby }: { text: string; ruby?: RubySeg[] | null }) {
+  const on = useContext(FuriganaContext);
+  if (!ruby || !on) return <>{text}</>;
+  return (
+    <>
+      {ruby.map((seg, i) =>
+        seg.furi ? (
+          <ruby key={i}>
+            {seg.t}
+            <rt>{seg.furi}</rt>
+          </ruby>
+        ) : (
+          <span key={i}>{seg.t}</span>
+        ),
+      )}
+    </>
+  );
+}
+
 function Target({ t, showRoma, big }: { t: LText; showRoma: boolean; big?: boolean }) {
   if (!t.text) return null;
   return (
     <span className={`target${big || t.big ? " big" : ""}`}>
-      <span lang={t.lang === "en" ? "en" : t.lang}>{t.text}</span>
+      <span lang={t.lang === "en" ? "en" : t.lang}>
+        <Furi text={t.text} ruby={t.ruby} />
+      </span>
       {showRoma && t.roma && <span className="romaji">{t.roma}</span>}
     </span>
   );
@@ -51,14 +75,19 @@ function InfoCard({ item, lang, showRoma }: { item: Extract<LessonItem, { kind: 
       <div className="info-card">
         <div className="info-kicker">New word</div>
         <div className="info-term">
-          <span lang={lang}>{info.term}</span>
+          <span lang={lang}>
+            <Furi text={info.term} ruby={info.ruby} />
+          </span>
           <Audio lang={lang} text={item.prompt?.audio ?? info.term} />
         </div>
         {info.roma && <div className="romaji">{info.roma}</div>}
         <div className="info-meaning">{info.meaning}</div>
         <div className="info-example">
           <div>
-            <span lang={lang}>{info.example}</span> <Audio lang={lang} text={info.example} label="Play example" />
+            <span lang={lang}>
+              <Furi text={info.example} ruby={info.example_ruby} />
+            </span>{" "}
+            <Audio lang={lang} text={info.example} label="Play example" />
           </div>
           {showRoma && info.example_roma && <div className="romaji">{info.example_roma}</div>}
           <div className="dim">{info.example_en}</div>
@@ -105,6 +134,25 @@ function InfoCard({ item, lang, showRoma }: { item: Extract<LessonItem, { kind: 
                 )}
               </div>
             </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+  if (info.type === "kanji") {
+    return (
+      <div className="info-card center">
+        <div className="info-kicker">New kanji</div>
+        <div className="kana-hero" lang="ja">
+          {info.kanji}
+        </div>
+        <div className="info-meaning">{info.meaning}</div>
+        <div className="dim small" lang="ja">
+          {info.readings}
+        </div>
+        <ul className="kanji-words" lang="ja">
+          {info.words.map((w) => (
+            <li key={w}>{w}</li>
           ))}
         </ul>
       </div>
@@ -206,14 +254,14 @@ function Tiles({ item, onCheck, locked }: { item: Extract<LessonItem, { kind: "t
         {picked.length === 0 && <span className="dim small">Tap the words in order</span>}
         {picked.map((ti, i) => (
           <button key={i} className="tile" disabled={locked} lang={item.lang} onClick={() => setPicked(picked.filter((_, j) => j !== i))}>
-            {item.tiles[ti]}
+            <Furi text={item.tiles[ti]} ruby={item.tile_ruby?.[item.tiles[ti]]} />
           </button>
         ))}
       </div>
       <div className="tile-bank">
         {item.tiles.map((t, ti) => (
           <button key={ti} className="tile" lang={item.lang} disabled={locked || picked.includes(ti)} onClick={() => setPicked([...picked, ti])}>
-            {t}
+            <Furi text={t} ruby={item.tile_ruby?.[t]} />
           </button>
         ))}
       </div>
@@ -353,6 +401,8 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const [finished, setFinished] = useState<{ cards: number; score: number } | null>(null);
   const [next, setNext] = useState<Course["recommended"]>(null);
   const [showRoma, setShowRoma] = useState(false);
+  const [showFuri, setShowFuri] = useState(true);
+  const hasKanji = useMemo(() => JSON.stringify(lesson.items).includes('"furi":"'), [lesson]);
 
   const item = queue[pos];
   const graded = useMemo(() => lesson.items.filter((i) => i.kind !== "info" && i.kind !== "speak").length, [lesson]);
@@ -360,6 +410,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   useEffect(() => {
     try {
       setShowRoma(localStorage.getItem("lm_romaji") === "1");
+      setShowFuri(localStorage.getItem("lm_furigana") !== "0");
     } catch {}
   }, []);
 
@@ -371,6 +422,13 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   }, [item]);
 
   useEffect(() => () => stopAudio(), []);
+
+  function toggleFuri() {
+    setShowFuri(!showFuri);
+    try {
+      localStorage.setItem("lm_furigana", showFuri ? "0" : "1");
+    } catch {}
+  }
 
   function toggleRoma() {
     setShowRoma(!showRoma);
@@ -461,6 +519,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const progress = Math.min(pos / queue.length, 1);
 
   return (
+    <FuriganaContext.Provider value={showFuri}>
     <div className="player">
       <div className="player-top">
         <a href="/" className="icon-btn" aria-label="Leave lesson">
@@ -469,6 +528,11 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         <div className="progress-bar" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
           <div style={{ width: `${progress * 100}%` }} />
         </div>
+        {lang === "ja" && hasKanji && (
+          <button className={`chip${showFuri ? " active" : ""}`} onClick={toggleFuri} aria-pressed={showFuri}>
+            furigana
+          </button>
+        )}
         {lang === "ja" && (
           <button className={`chip${showRoma ? " active" : ""}`} onClick={toggleRoma} aria-pressed={showRoma}>
             romaji
@@ -538,7 +602,9 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
             )}
             {feedback.said?.text && (
               <div>
-                <span lang={feedback.said.lang}>{feedback.said.text}</span>
+                <span lang={feedback.said.lang}>
+                  <Furi text={feedback.said.text} ruby={feedback.said.ruby} />
+                </span>
                 {feedback.said.roma && <span className="romaji"> {feedback.said.roma}</span>}
               </div>
             )}
@@ -557,5 +623,6 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         )}
       </div>
     </div>
+    </FuriganaContext.Provider>
   );
 }

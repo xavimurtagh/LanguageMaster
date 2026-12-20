@@ -1,0 +1,270 @@
+id = "ja-04"
+order = 4
+level = "A1"
+title = "いくらですか"
+title_en = "How much is it?"
+can_do = "Count up to 10,000 and ask for and understand prices"
+after_kana = "k6"
+
+[[kanji]]
+char = "一"
+meaning = "one"
+readings = "いち・いっ (on) / ひと(つ) (kun)"
+words = ["一 (いち)", "十一 (じゅういち)"]
+
+[[kanji]]
+char = "二"
+meaning = "two"
+readings = "に (on) / ふた(つ) (kun)"
+words = ["二 (に)", "二十 (にじゅう)"]
+
+[[kanji]]
+char = "三"
+meaning = "three"
+readings = "さん (on) / みっ(つ) (kun)"
+words = ["三 (さん)", "三百 (さんびゃく)"]
+
+[[kanji]]
+char = "四"
+meaning = "four"
+readings = "し (on) / よん・よ・よっ(つ) (kun)"
+words = ["四 (よん)", "四百 (よんひゃく)"]
+
+[[kanji]]
+char = "五"
+meaning = "five"
+readings = "ご (on) / いつ(つ) (kun)"
+words = ["五 (ご)", "五百円 (ごひゃくえん)"]
+
+[[kanji]]
+char = "六"
+meaning = "six"
+readings = "ろく・ろっ (on) / むっ(つ) (kun)"
+words = ["六 (ろく)", "六百 (ろっぴゃく)"]
+
+[[kanji]]
+char = "七"
+meaning = "seven"
+readings = "しち (on) / なな (kun)"
+words = ["七 (なな)", "七百 (ななひゃく)"]
+
+[[kanji]]
+char = "八"
+meaning = "eight"
+readings = "はち・はっ (on) / やっ(つ) (kun)"
+words = ["八 (はち)", "八百 (はっぴゃく)"]
+
+[[kanji]]
+char = "九"
+meaning = "nine"
+readings = "きゅう・く (on) / ここの(つ) (kun)"
+words = ["九 (きゅう)", "九百 (きゅうひゃく)"]
+
+[[kanji]]
+char = "十"
+meaning = "ten"
+readings = "じゅう・じゅっ (on) / とお (kun)"
+words = ["十 (じゅう)", "十円 (じゅうえん)"]
+
+[[kanji]]
+char = "百"
+meaning = "hundred"
+readings = "ひゃく・びゃく・ぴゃく (on)"
+words = ["百 (ひゃく)", "三百 (さんびゃく)", "八百 (はっぴゃく)"]
+
+[[kanji]]
+char = "円"
+meaning = "yen; circle"
+readings = "えん (on) / まる(い) (kun)"
+words = ["円 (えん)", "百円 (ひゃくえん)"]
+
+[[words]]
+term = "いくら"
+meaning = "how much (price)"
+example = "これは いくらですか。"
+example_en = "How much is this?"
+
+[[words]]
+term = "〜円"
+reading = "〜えん"
+meaning = "yen (Japanese money)"
+example = "おちゃは 百五十円です。"
+example_en = "The tea is 150 yen."
+
+[[words]]
+term = "百"
+reading = "ひゃく"
+meaning = "hundred"
+example = "ペンは 百円です。"
+example_en = "The pen is 100 yen."
+
+[[words]]
+term = "せん"
+meaning = "thousand"
+example = "かばんは はっせん円です。"
+example_en = "The bag is 8,000 yen."
+
+[[words]]
+term = "まん"
+meaning = "ten thousand (いちまん = 10,000)"
+example = "これは いちまん円です。"
+example_en = "This is 10,000 yen."
+
+[[words]]
+term = "ぜんぶで"
+meaning = "all together, in total"
+example = "ぜんぶで 八百円です。"
+example_en = "It's 800 yen all together."
+
+[[words]]
+term = "いらっしゃいませ"
+meaning = "welcome (said by shop staff)"
+example = "いらっしゃいませ、こんにちは。"
+example_en = "Welcome, hello!"
+
+[[words]]
+term = "この"
+meaning = "this (+ noun): この ペン = this pen"
+example = "この ペンは いくらですか。"
+example_en = "How much is this pen?"
+
+[[words]]
+term = "コーヒー"
+meaning = "coffee"
+example = "コーヒーは 四百円です。"
+example_en = "The coffee is 400 yen."
+
+[[words]]
+term = "パン"
+meaning = "bread"
+example = "この パンは 二百円です。"
+example_en = "This bread is 200 yen."
+
+[[words]]
+term = "と"
+meaning = "and (joins nouns)"
+example = "コーヒーと パンを ください。"
+example_en = "Coffee and bread, please."
+
+[[words]]
+term = "おねがいします"
+meaning = "please (when ordering or asking)"
+example = "おちゃを おねがいします。"
+example_en = "Tea, please."
+
+[[grammar]]
+title = "Numbers up to 10,000"
+explanation = """
+**一 いち, 二 に, 三 さん, 四 よん, 五 ご, 六 ろく, 七 なな, 八 はち, 九 きゅう, 十 じゅう**. \
+Bigger numbers are built in order: *二十* = 2 × 10 (にじゅう), *百五十* = 150 (ひゃくごじゅう). \
+Watch the sound changes: *三百* **さんびゃく**, *六百* **ろっぴゃく**, *八百* **はっぴゃく**, and with **せん** \
+(1,000): **さんぜん**, **はっせん**. 10,000 is **いちまん**, never じゅうせん. (せん and まん have kanji too: \
+they come in unit 8.)
+"""
+examples = [
+  ["一、二、三、四、五", "one, two, three, four, five"],
+  ["六、七、八、九、十", "six, seven, eight, nine, ten"],
+  ["三百円、六百円、八百円", "300 yen, 600 yen, 800 yen"],
+]
+
+[[grammar.practice]]
+sentence = "コーヒーは ___円です。"
+options = ["三百", "三十", "百三"]
+answer = 0
+en = "The coffee is 300 yen."
+explain = "300 = 三百 (さんびゃく): 3 × 100."
+
+[[grammar.practice]]
+sentence = "パンは ___円です。"
+options = ["六百五十", "六十五", "五百六十"]
+answer = 0
+en = "The bread is 650 yen."
+explain = "650 = 六百 (ろっぴゃく) + 五十 (ごじゅう)."
+
+[[grammar.practice]]
+sentence = "これは ___円です。"
+options = ["いちまん", "じゅうせん"]
+answer = 0
+en = "This is 10,000 yen."
+explain = "10,000 has its own word: いちまん."
+
+[[grammar]]
+title = "いくらですか - How much is it?"
+explanation = """
+Ask a price with **(thing)は いくらですか**, and answer with the number + **円**: *三百円です*. \
+To point at a thing, put **この** (this) right before the noun: *この ペン* (this pen). \
+**これ** stands alone: *これは いくらですか*.
+"""
+examples = [
+  ["この パンは いくらですか。", "How much is this bread?"],
+  ["二百五十円です。", "It's 250 yen."],
+  ["ぜんぶで 六百円です。", "It's 600 yen all together."],
+]
+
+[[grammar.practice]]
+sentence = "この ペンは ___ですか。"
+options = ["いくら", "だれ"]
+answer = 0
+en = "How much is this pen?"
+explain = "いくら asks for a price."
+
+[[grammar.practice]]
+sentence = "___ かばんは いくらですか。"
+options = ["この", "これ"]
+answer = 0
+en = "How much is this bag?"
+explain = "Before a noun, use この, not これ."
+
+[[grammar.practice]]
+sentence = "コーヒー___ パンを ください。"
+options = ["と", "を"]
+answer = 0
+en = "Coffee and bread, please."
+explain = "と joins two nouns: A と B."
+
+[[phrases]]
+text = "これは いくらですか。"
+en = "How much is this?"
+tokens = ["これ", "は", "いくら", "です", "か"]
+accept = ["これ、いくらですか。"]
+
+[[phrases]]
+text = "この ペンは いくらですか。"
+en = "How much is this pen?"
+tokens = ["この", "ペン", "は", "いくら", "です", "か"]
+
+[[phrases]]
+text = "三百五十円です。"
+en = "It's 350 yen."
+tokens = ["三百", "五十", "円", "です"]
+
+[[phrases]]
+text = "コーヒーと パンを ください。"
+en = "Coffee and bread, please."
+tokens = ["コーヒー", "と", "パン", "を", "ください"]
+accept = ["コーヒーと パンを おねがいします。"]
+
+[[phrases]]
+text = "ぜんぶで いくらですか。"
+en = "How much is it all together?"
+tokens = ["ぜんぶで", "いくら", "です", "か"]
+
+[[dialogue]]
+speaker = "てんいん"
+text = "いらっしゃいませ。"
+en = "Welcome!"
+
+[[dialogue]]
+speaker = "ケン"
+text = "すみません、この パンは いくらですか。"
+en = "Excuse me, how much is this bread?"
+
+[[dialogue]]
+speaker = "てんいん"
+text = "百八十円です。"
+en = "It's 180 yen."
+
+[[dialogue]]
+speaker = "ケン"
+text = "じゃあ、パンと コーヒーを おねがいします。"
+en = "Then the bread and a coffee, please."

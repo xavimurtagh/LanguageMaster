@@ -24,13 +24,16 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
 四月→しがつ, 市場→いちば), and per-turn latency readouts.
 
 - **Learn path** (`/`, the home page): a structured beginner course that needs no
-  AI model to run. Japanese starts with **hiragana and katakana** (17 short sets,
-  with memory aids, listening and real words built only from kana you've learned),
-  then units; Spanish starts with units. Each unit has five ~5-minute lessons -
+  AI model to run, from first word to **A2**. Japanese starts with **hiragana and
+  katakana** (17 short sets, with memory aids, listening and real words built only
+  from kana you've learned), then 14 units (N5 and the start of N4) that bring in
+  54 kanji a few at a time, always with furigana; Spanish has 18 units
+  (Latin American Spanish: numbers and time through past tenses, routines, the
+  doctor, travel and comparisons). Each unit has five ~5-minute lessons -
   new words, more words, how it works (grammar), phrases, conversation - using six
   exercise types: pick the meaning, pick the word, listen and choose, build the
   sentence from tiles, type it (accents and long vowels get a kind "almost"; Japanese
-  can be typed in kana, kanji or romaji), and say it (checked by the pronunciation
+  can be typed in kana, kanji or romaji; Spanish numbers in words or digits), and say it (checked by the pronunciation
   coach). Mistakes come back at the end of the lesson; finished lessons put their
   words into your review deck. A **Today** box shows the next lesson, words due and
   a nudge to talk with Kai. Audio is made once per sentence and cached, so the
@@ -162,7 +165,9 @@ Japanese) and a short dialogue. Exercises are generated from them by code. Kana
 sets and their memory aids are in `content/ja/kana.toml`. `tests/test_course.py`
 checks every edit: Japanese units may only use kana taught before them
 (`after_kana`), pass the Japanese grammar rules, and have readable romaji; Spanish
-keeps its accents and opening ¿ ¡; every exercise must be answerable.
+keeps its accents and opening ¿ ¡; every exercise must be answerable. Kanji
+must be introduced (`[[kanji]]`) before any text uses them, and the readings you
+write for kanji words must match the furigana the learner sees.
 
 ## The idea in one loop
 1. You talk (voice or text) in your target language.

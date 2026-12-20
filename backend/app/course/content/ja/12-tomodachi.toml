@@ -1,0 +1,218 @@
+id = "ja-12"
+order = 12
+level = "A2"
+title = "友だちと 話す"
+title_en = "Talking with friends"
+can_do = "Chat casually with friends in plain form and say what you think"
+after_kana = "k6"
+
+[[kanji]]
+char = "友"
+meaning = "friend"
+readings = "ゆう (on) / とも (kun)"
+words = ["友だち (ともだち)"]
+
+[[kanji]]
+char = "来"
+meaning = "come"
+readings = "らい (on) / く・き・こ (kun)"
+words = ["来る (くる)", "来ます (きます)", "来ない (こない)"]
+
+[[kanji]]
+char = "今"
+meaning = "now, this (present)"
+readings = "こん (on) / いま (kun)"
+words = ["今 (いま)", "今日 (きょう)"]
+
+[[kanji]]
+char = "思"
+meaning = "think"
+readings = "し (on) / おも (kun)"
+words = ["思う (おもう)", "思います (おもいます)"]
+
+[[words]]
+term = "友だち"
+reading = "ともだち"
+meaning = "friend"
+example = "友だちと えいがを 見ました。"
+example_en = "I saw a movie with a friend."
+
+[[words]]
+term = "うん"
+meaning = "yeah, yes (casual)"
+example = "うん、行く。"
+example_en = "Yeah, I'll go."
+
+[[words]]
+term = "ううん"
+meaning = "nah, no (casual)"
+example = "ううん、今日は 食べない。"
+example_en = "No, I'm not eating today."
+
+[[words]]
+term = "ほんとう"
+meaning = "true; really?"
+example = "ほんとうですか。"
+example_en = "Is that true?"
+
+[[words]]
+term = "ざんねん"
+meaning = "too bad, a pity"
+example = "そうですか。ざんねんです。"
+example_en = "I see. That's too bad."
+
+[[words]]
+term = "またね"
+meaning = "see you! (casual goodbye)"
+example = "うん、またね。"
+example_en = "Yeah, see you!"
+
+[[words]]
+term = "思う"
+reading = "おもう"
+meaning = "to think"
+example = "わたしも そう 思う。"
+example_en = "I think so too."
+
+[[words]]
+term = "来る"
+reading = "くる"
+meaning = "to come"
+example = "ケンも パーティーに 来る？"
+example_en = "Is Ken coming to the party too?"
+
+[[words]]
+term = "今日"
+reading = "きょう"
+meaning = "today"
+example = "今日は 何曜日？"
+example_en = "What day is it today?"
+
+[[words]]
+term = "あした"
+meaning = "tomorrow"
+example = "あしたは 休みだと 思います。"
+example_en = "I think tomorrow is a day off."
+
+[[words]]
+term = "たぶん"
+meaning = "probably, maybe"
+example = "たぶん 来ないと 思う。"
+example_en = "I think they probably won't come."
+
+[[words]]
+term = "パーティー"
+meaning = "party"
+example = "土曜日に パーティーが あります。"
+example_en = "There's a party on Saturday."
+
+[[grammar]]
+title = "The plain form: 行く・行かない"
+explanation = """
+With friends, Japanese drops ます and uses the **plain form**. *る-verbs* change ます to **る** \
+(食べます → *食べる*); other verbs change the sound before ます from *i* to *u* (行きます → *行く*, \
+読みます → *読む*, 話します → *話す*). The negative ends in **ない**: *食べない*, and for other verbs \
+*u* → *a* + ない: *行かない*, *読まない* (かう → *かわない*). Learn by heart: *する・しない*, \
+*来る・来ない* (こない), and ある → just **ない**.
+"""
+examples = [
+  ["今日 来る？", "Are you coming today?"],
+  ["ううん、行かない。", "No, I'm not going."],
+  ["今日は お金が ない。", "I don't have any money today."],
+]
+
+[[grammar.practice]]
+sentence = "ううん、今日は ___。"
+options = ["行かない", "行きない", "行くない"]
+answer = 0
+en = "No, I'm not going today."
+explain = "行く → 行か + ない."
+
+[[grammar.practice]]
+sentence = "今日は お金が ___。"
+options = ["ない", "あらない", "ありない"]
+answer = 0
+en = "I don't have any money today."
+explain = "The plain negative of ある is just ない."
+
+[[grammar.practice]]
+sentence = "「今日 来る？」「ううん、___。」"
+options = ["来ない", "来る"]
+answer = 0
+en = "Are you coming today? — No, I'm not coming."
+explain = "ううん (no) goes with the negative: 来ない (said こない)."
+
+[[grammar]]
+title = "〜と 思います - I think…"
+explanation = """
+To say what you think, put the **plain form** before **と 思います**: *来ると 思います* \
+(I think he'll come), *来ないと 思います* (I don't think he'll come). An い-adjective goes \
+straight in: *高いと 思います*. After a noun, add **だ**: *休みだと 思います*. \
+With friends, just say **と 思う**.
+"""
+examples = [
+  ["ゆみさんも 来ると 思います。", "I think Yumi will come too."],
+  ["日本の 本は 高いと 思います。", "I think Japanese books are expensive."],
+  ["ケンは 来ないと 思う。", "I don't think Ken is coming."],
+]
+
+[[grammar.practice]]
+sentence = "友だちも ___と 思います。"
+options = ["来る", "来ます"]
+answer = 0
+en = "I think my friend will come too."
+explain = "Before と 思います, use the plain form: 来る."
+
+[[grammar.practice]]
+sentence = "たぶん 高い___ 思います。"
+options = ["と", "を", "が"]
+answer = 0
+en = "I think it's probably expensive."
+explain = "What you think is marked with と."
+
+[[phrases]]
+text = "パーティーに 来る？"
+en = "(to a friend) Are you coming to the party?"
+tokens = ["パーティー", "に", "来る"]
+
+[[phrases]]
+text = "うん、行く。"
+en = "Yeah, I'm going."
+tokens = ["うん", "行く"]
+
+[[phrases]]
+text = "ううん、今日は 行かない。"
+en = "Nah, I'm not going today."
+tokens = ["ううん", "今日", "は", "行かない"]
+
+[[phrases]]
+text = "たぶん 来ると 思います。"
+en = "I think they'll probably come."
+tokens = ["たぶん", "来る", "と", "思います"]
+accept = ["たぶん 来ると 思う。", "来ると 思います。"]
+
+[[phrases]]
+text = "ほんとう？ ざんねん！"
+en = "Really? Too bad!"
+tokens = ["ほんとう", "ざんねん"]
+accept = ["ほんとうですか。ざんねんです。"]
+
+[[dialogue]]
+speaker = "ケン"
+text = "ゆみ、土曜日の パーティー、来る？"
+en = "Yumi, are you coming to Saturday's party?"
+
+[[dialogue]]
+speaker = "ゆみ"
+text = "ううん、土曜日は 行かない。"
+en = "No, I'm not going on Saturday."
+
+[[dialogue]]
+speaker = "ケン"
+text = "ほんとう？ ざんねん。アナは 来る？"
+en = "Really? Too bad. Is Ana coming?"
+
+[[dialogue]]
+speaker = "ゆみ"
+text = "うん、アナは 来ると 思う。"
+en = "Yeah, I think Ana's coming."

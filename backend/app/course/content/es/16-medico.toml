@@ -1,0 +1,192 @@
+id = "es-16"
+order = 16
+level = "A2"
+title = "En el consultorio"
+title_en = "At the doctor's"
+can_do = "Say what hurts at the doctor's and understand their advice"
+
+[[words]]
+term = "me duele"
+meaning = "it hurts (me), I have a pain in"
+example = "Me duele un poco."
+example_en = "It hurts a little."
+
+[[words]]
+term = "la cabeza"
+meaning = "the head"
+example = "A Pedro le duele la cabeza."
+example_en = "Pedro has a headache."
+
+[[words]]
+term = "la garganta"
+meaning = "the throat"
+example = "¿Te duele la garganta?"
+example_en = "Does your throat hurt?"
+
+[[words]]
+term = "el estómago"
+meaning = "the stomach"
+example = "Me duele el estómago después de comer."
+example_en = "My stomach hurts after eating."
+
+[[words]]
+term = "la espalda"
+meaning = "the back (of the body)"
+example = "Trabajo con la computadora y me duele la espalda."
+example_en = "I work at the computer and my back hurts."
+
+[[words]]
+term = "la pierna"
+meaning = "the leg"
+example = "Hoy me duelen las piernas."
+example_en = "My legs hurt today."
+
+[[words]]
+term = "el médico"
+meaning = "the doctor"
+example = "Hoy voy al médico."
+example_en = "Today I'm going to the doctor."
+
+[[words]]
+term = "enfermo"
+meaning = "sick, ill"
+example = "Mi hijo está enfermo."
+example_en = "My son is sick."
+
+[[words]]
+term = "la fiebre"
+meaning = "the fever"
+example = "Mi hija tiene fiebre."
+example_en = "My daughter has a fever."
+
+[[words]]
+term = "la tos"
+meaning = "the cough"
+example = "Tengo mucha tos."
+example_en = "I have a bad cough."
+
+[[words]]
+term = "la pastilla"
+meaning = "the pill, the tablet"
+example = "Debe tomar una pastilla por la noche."
+example_en = "You should take a pill at night."
+
+[[words]]
+term = "descansar"
+meaning = "to rest"
+example = "Tienes que descansar."
+example_en = "You have to rest."
+
+[[grammar]]
+title = "Me duele, me duelen"
+explanation = """
+**Doler** (to hurt) works like *gustar*: the part of the body is what "does" the hurting. \
+Say **me duele** + one thing and **me duelen** + more than one. Use *el / la / los / las*, \
+not *mi*: *Me duele la cabeza.* For someone else: **te duele** (you), **le duele** (he / she, \
+polite you).
+"""
+examples = [
+  ["Me duele la espalda.", "My back hurts."],
+  ["Me duelen las piernas.", "My legs hurt."],
+  ["¿Le duele la cabeza?", "Do you have a headache? (polite)"],
+]
+
+[[grammar.practice]]
+sentence = "Me ___ la garganta."
+options = ["duele", "duelen"]
+answer = 0
+en = "My throat hurts."
+explain = "One thing (la garganta) → duele."
+
+[[grammar.practice]]
+sentence = "Me ___ las piernas."
+options = ["duelen", "duele"]
+answer = 0
+en = "My legs hurt."
+explain = "More than one (las piernas) → duelen."
+
+[[grammar.practice]]
+sentence = "A mi madre ___ duele la espalda."
+options = ["le", "me", "te"]
+answer = 0
+en = "My mother's back hurts."
+explain = "For another person (a mi madre) → le duele."
+
+[[grammar]]
+title = "Tener que and deber"
+explanation = """
+**Tener que** + verb means "to have to": *Tengo que descansar.* **Deber** + verb means \
+"should" and sounds like advice: *Debes tomar agua.* The doctor talks to you with **usted**, \
+so you will hear *usted tiene que…* and *usted debe…* - the same forms as for *él / ella*.
+"""
+examples = [
+  ["Tengo que ir al médico.", "I have to go to the doctor."],
+  ["Usted debe descansar tres días.", "You should rest for three days."],
+  ["¿Tienes que trabajar hoy?", "Do you have to work today?"],
+]
+
+[[grammar.practice]]
+sentence = "Tengo ___ tomar una pastilla."
+options = ["que", "de", "a"]
+answer = 0
+en = "I have to take a pill."
+explain = "'Have to' is always tener que."
+
+[[grammar.practice]]
+sentence = "Usted ___ descansar mucho."
+options = ["debe", "debes", "debo"]
+answer = 0
+en = "You should rest a lot."
+explain = "Usted uses the él / ella form: debe."
+
+[[grammar.practice]]
+sentence = "¿Tú ___ ir al médico hoy?"
+options = ["tienes que", "tengo que", "tiene que"]
+answer = 0
+en = "Do you have to go to the doctor today?"
+explain = "Tú → tienes que."
+
+[[phrases]]
+text = "Me duele la cabeza."
+en = "I have a headache."
+accept = ["Tengo dolor de cabeza."]
+
+[[phrases]]
+text = "Tengo fiebre y tos."
+en = "I have a fever and a cough."
+accept = ["Tengo tos y fiebre."]
+
+[[phrases]]
+text = "Tengo que ir al médico."
+en = "I have to go to the doctor."
+accept = ["Tengo que ir al doctor.", "Debo ir al médico.", "Debo ir al doctor."]
+
+[[phrases]]
+text = "Usted debe descansar."
+en = "You should rest. (polite)"
+accept = ["Debe descansar.", "Usted debería descansar.", "Debería descansar."]
+
+[[phrases]]
+text = "¿Le duele la garganta?"
+en = "Does your throat hurt? (polite)"
+accept = ["¿A usted le duele la garganta?"]
+
+[[dialogue]]
+speaker = "Médica"
+text = "Buenos días. ¿Qué le pasa?"
+en = "Good morning. What's the matter?"
+
+[[dialogue]]
+speaker = "Paciente"
+text = "Me duele la cabeza y tengo fiebre."
+en = "I have a headache and a fever."
+
+[[dialogue]]
+speaker = "Médica"
+text = "Usted tiene que descansar y tomar estas pastillas."
+en = "You have to rest and take these pills."
+
+[[dialogue]]
+speaker = "Paciente"
+text = "Gracias, doctora. ¿Puedo trabajar mañana?"
+en = "Thank you, doctor. Can I work tomorrow?"

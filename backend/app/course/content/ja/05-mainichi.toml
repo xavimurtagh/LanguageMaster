@@ -1,0 +1,256 @@
+id = "ja-05"
+order = 5
+level = "A1"
+title = "まいにち"
+title_en = "Every day"
+can_do = "Tell the time and talk about your daily routine"
+after_kana = "k6"
+
+[[kanji]]
+char = "時"
+meaning = "time, hour"
+readings = "じ (on) / とき (kun)"
+words = ["四時 (よじ)", "七時 (しちじ)", "九時 (くじ)"]
+
+[[kanji]]
+char = "分"
+meaning = "minute; part"
+readings = "ふん・ぷん・ぶん (on) / わ(かる) (kun)"
+words = ["五分 (ごふん)", "一分 (いっぷん)", "三十分 (さんじゅっぷん)"]
+
+[[kanji]]
+char = "日"
+meaning = "day, sun"
+readings = "にち・に (on) / ひ・び (kun)"
+words = ["日本 (にほん)", "日本人 (にほんじん)"]
+
+[[kanji]]
+char = "本"
+meaning = "book; origin"
+readings = "ほん (on) / もと (kun)"
+words = ["本 (ほん)", "日本 (にほん)"]
+
+[[kanji]]
+char = "人"
+meaning = "person"
+readings = "じん・にん (on) / ひと (kun)"
+words = ["人 (ひと)", "日本人 (にほんじん)"]
+
+[[kanji]]
+char = "何"
+meaning = "what"
+readings = "なに・なん (kun)"
+words = ["何 (なん)", "何時 (なんじ)"]
+
+[[kanji]]
+char = "食"
+meaning = "eat, food"
+readings = "しょく (on) / た(べる) (kun)"
+words = ["食べます (たべます)"]
+
+[[kanji]]
+char = "飲"
+meaning = "drink"
+readings = "いん (on) / の(む) (kun)"
+words = ["飲みます (のみます)"]
+
+[[kanji]]
+char = "行"
+meaning = "go"
+readings = "こう (on) / い(く) (kun)"
+words = ["行きます (いきます)"]
+
+[[words]]
+term = "何時"
+reading = "なんじ"
+meaning = "what time"
+example = "すみません、何時ですか。"
+example_en = "Excuse me, what time is it?"
+
+[[words]]
+term = "四時"
+reading = "よじ"
+meaning = "four o'clock (時 = o'clock)"
+example = "四時に かえります。"
+example_en = "I go home at four."
+
+[[words]]
+term = "はん"
+meaning = "half past (:30)"
+example = "七時はんです。"
+example_en = "It's half past seven."
+
+[[words]]
+term = "あさ"
+meaning = "morning"
+example = "あさ コーヒーを 飲みます。"
+example_en = "I drink coffee in the morning."
+
+[[words]]
+term = "よる"
+meaning = "evening, night"
+example = "よる 十一時に ねます。"
+example_en = "I go to bed at eleven at night."
+
+[[words]]
+term = "まいにち"
+meaning = "every day"
+example = "まいにち 七時に おきます。"
+example_en = "I get up at seven every day."
+
+[[words]]
+term = "おきます"
+meaning = "to get up, to wake up"
+example = "六時に おきます。"
+example_en = "I get up at six."
+
+[[words]]
+term = "ねます"
+meaning = "to go to bed, to sleep"
+example = "十二時に ねます。"
+example_en = "I go to bed at twelve."
+
+[[words]]
+term = "食べます"
+reading = "たべます"
+meaning = "to eat"
+example = "あさ パンを 食べます。"
+example_en = "I eat bread in the morning."
+
+[[words]]
+term = "飲みます"
+reading = "のみます"
+meaning = "to drink"
+example = "たなかさんは 日本人です。まいにち おちゃを 飲みます。"
+example_en = "Mr./Ms. Tanaka is Japanese. They drink tea every day."
+
+[[words]]
+term = "行きます"
+reading = "いきます"
+meaning = "to go"
+example = "八時に がっこうへ 行きます。"
+example_en = "I go to school at eight."
+
+[[words]]
+term = "かえります"
+meaning = "to go home, to return"
+example = "まいにち 五時に かえります。"
+example_en = "I go home at five every day."
+
+[[grammar]]
+title = "Verbs: 〜ます and 〜ません"
+explanation = """
+Polite verbs end in **ます**: *食べます* - "I eat" or "I will eat". For "not", change ます to **ません**: \
+*食べません*. The verb always comes at the end of the sentence. **を** (said *o*) marks what you eat, \
+drink and so on: *パンを 食べます*.
+"""
+examples = [
+  ["まいにち コーヒーを 飲みます。", "I drink coffee every day."],
+  ["わたしは パンを 食べません。", "I don't eat bread."],
+  ["何を 飲みますか。", "What will you drink?"],
+]
+
+[[grammar.practice]]
+sentence = "いいえ、コーヒーは 飲み___。"
+options = ["ません", "ます"]
+answer = 0
+en = "No, I don't drink coffee."
+explain = "ません is the 'not' form of ます."
+
+[[grammar.practice]]
+sentence = "パン___ 食べます。"
+options = ["を", "へ", "に"]
+answer = 0
+en = "I eat bread."
+explain = "を marks what you eat."
+
+[[grammar.practice]]
+sentence = "何を 食べ___か。"
+options = ["ます", "です"]
+answer = 0
+en = "What will you eat?"
+explain = "A verb question ends in ますか."
+
+[[grammar]]
+title = "Times with に, places with へ"
+explanation = """
+Times: **〜時** (o'clock), **〜分** (minutes, *ふん* or *ぷん*) and **はん** (half past): *七時はん* = 7:30. \
+Watch out: 四時 is *よじ*, 七時 *しちじ*, 九時 *くじ*. "At" a time is **に**: *何時に おきますか* - *六時に おきます*. \
+*まいにち*, *あさ* and *よる* take no に. With 行きます and かえります, the place takes **へ** (said *e*) or **に**: \
+*日本へ 行きます*.
+"""
+examples = [
+  ["九時十五分です。", "It's 9:15."],
+  ["まいにち 七時に おきます。", "I get up at seven every day."],
+  ["八時に がっこうへ 行きます。", "I go to school at eight."],
+]
+
+[[grammar.practice]]
+sentence = "六時___ おきます。"
+options = ["に", "を", "へ"]
+answer = 0
+en = "I get up at six."
+explain = "A clock time takes に."
+
+[[grammar.practice]]
+sentence = "十一時___に ねます。"
+options = ["はん", "十分"]
+answer = 0
+en = "I go to bed at 11:30."
+explain = "はん = half past (:30); 十分 would be 11:10."
+
+[[grammar.practice]]
+sentence = "日本___ 行きます。"
+options = ["へ", "を"]
+answer = 0
+en = "I'm going to Japan."
+explain = "The place you go to takes へ (or に)."
+
+[[phrases]]
+text = "すみません、何時ですか。"
+en = "Excuse me, what time is it?"
+tokens = ["すみません", "何時", "です", "か"]
+accept = ["何時ですか。"]
+
+[[phrases]]
+text = "六時に おきます。"
+en = "I get up at six."
+tokens = ["六時", "に", "おきます"]
+accept = ["わたしは 六時に おきます。"]
+
+[[phrases]]
+text = "まいにち コーヒーを 飲みます。"
+en = "I drink coffee every day."
+tokens = ["まいにち", "コーヒー", "を", "飲みます"]
+accept = ["わたしは まいにち コーヒーを 飲みます。"]
+
+[[phrases]]
+text = "何を 食べますか。"
+en = "What will you eat?"
+tokens = ["何", "を", "食べます", "か"]
+
+[[phrases]]
+text = "日本へ 行きます。"
+en = "I'm going to Japan."
+tokens = ["日本", "へ", "行きます"]
+accept = ["日本に 行きます。", "わたしは 日本へ 行きます。", "わたしは 日本に 行きます。"]
+
+[[dialogue]]
+speaker = "アナ"
+text = "ケンさんは まいにち 何時に おきますか。"
+en = "Ken, what time do you get up every day?"
+
+[[dialogue]]
+speaker = "ケン"
+text = "六時はんに おきます。アナさんは？"
+en = "I get up at 6:30. And you, Ana?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "わたしは 八時に おきます。あさ コーヒーを 飲みますか。"
+en = "I get up at eight. Do you drink coffee in the morning?"
+
+[[dialogue]]
+speaker = "ケン"
+text = "いいえ、飲みません。おちゃを 飲みます。"
+en = "No, I don't. I drink tea."

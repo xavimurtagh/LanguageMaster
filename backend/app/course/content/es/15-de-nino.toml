@@ -1,0 +1,197 @@
+id = "es-15"
+order = 15
+level = "A2"
+title = "Cuando era niño"
+title_en = "When I was a child"
+can_do = "Describe what your life was like when you were a child"
+
+[[words]]
+term = "de niño"
+meaning = "as a child"
+example = "De niño vivía en Cali."
+example_en = "As a child I lived in Cali."
+
+[[words]]
+term = "el pueblo"
+meaning = "the village, the small town"
+example = "Mi padre es de un pueblo cerca de Quito."
+example_en = "My father is from a village near Quito."
+
+[[words]]
+term = "el abuelo"
+meaning = "the grandfather"
+example = "Mi abuelo era profesor."
+example_en = "My grandfather was a teacher."
+
+[[words]]
+term = "la abuela"
+meaning = "the grandmother"
+example = "Mi abuela tenía una casa grande."
+example_en = "My grandmother had a big house."
+
+[[words]]
+term = "el perro"
+meaning = "the dog"
+example = "Mi abuelo tenía un perro negro."
+example_en = "My grandfather had a black dog."
+
+[[words]]
+term = "la bicicleta"
+meaning = "the bicycle"
+example = "Mi hermano tenía una bicicleta roja."
+example_en = "My brother had a red bicycle."
+
+[[words]]
+term = "jugar"
+meaning = "to play (games, sports)"
+example = "De niña jugaba en el parque."
+example_en = "As a girl I used to play in the park."
+
+[[words]]
+term = "cuando"
+meaning = "when (not a question)"
+example = "Cuando era niña, iba a la playa con mis abuelos."
+example_en = "When I was a girl, I used to go to the beach with my grandparents."
+
+[[words]]
+term = "siempre"
+meaning = "always"
+example = "Siempre comía con mis abuelos."
+example_en = "I always ate with my grandparents."
+
+[[words]]
+term = "a veces"
+meaning = "sometimes"
+example = "A veces iba al parque con mi abuelo."
+example_en = "Sometimes I went to the park with my grandfather."
+
+[[words]]
+term = "nunca"
+meaning = "never"
+example = "Mi hermano nunca estudiaba."
+example_en = "My brother never studied."
+
+[[words]]
+term = "todos los días"
+meaning = "every day"
+example = "De niño, jugaba en la calle todos los días."
+example_en = "As a child, I played in the street every day."
+
+[[grammar]]
+title = "The imperfect: jugaba, comía, era, iba"
+explanation = """
+To describe how things *were* or what you *used to* do, use the **imperfect**. **-ar** verbs \
+take **-aba**: *jugaba, jugabas, jugaba*. **-er / -ir** verbs take **-ía**: *comía, vivía*. \
+The *yo* and *él / ella* forms are the same. Two important irregulars: **ser** → *era* and \
+**ir** → *iba*.
+"""
+examples = [
+  ["De niño jugaba con mi perro.", "As a child I used to play with my dog."],
+  ["Mi abuela vivía en un pueblo.", "My grandmother lived in a village."],
+  ["Cuando era niña, iba a la escuela en bicicleta.", "When I was a girl, I went to school by bike."],
+]
+
+[[grammar.practice]]
+sentence = "De niña, yo ___ en Bogotá."
+options = ["vivía", "vivaba", "vivo"]
+answer = 0
+en = "As a girl, I lived in Bogotá."
+explain = "-ir verb in the imperfect → -ía: vivía."
+
+[[grammar.practice]]
+sentence = "De niño, mi casa ___ muy grande."
+options = ["era", "iba", "es"]
+answer = 0
+en = "When I was a child, my house was very big."
+explain = "Describing the past with ser → era."
+
+[[grammar.practice]]
+sentence = "De niño, todos los días ___ a la escuela en bicicleta."
+options = ["iba", "era", "voy"]
+answer = 0
+en = "As a child, I went to school by bike every day."
+explain = "A habit in the past with ir → iba."
+
+[[grammar]]
+title = "Imperfect or preterite?"
+explanation = """
+Use the **imperfect** for the background and for habits (*siempre, todos los días, a \
+veces*): what things were like. Use the **preterite** for one event that happened and \
+finished (*ayer, el sábado pasado, una vez*). They often meet in one sentence: *Cuando era \
+niño, fui a México una vez.* Telling the time in the past is always imperfect: *Era la una.*
+"""
+examples = [
+  ["De niña iba a la playa todos los días.", "As a girl I went to the beach every day."],
+  ["Ayer fui a la playa.", "Yesterday I went to the beach."],
+  ["Vivía en un pueblo cuando conocí a Pedro.", "I was living in a village when I met Pedro."],
+]
+
+[[grammar.practice]]
+sentence = "___ la una cuando llegué a casa."
+options = ["Era", "Fue"]
+answer = 0
+en = "It was one o'clock when I got home."
+explain = "The time is background → imperfect: era (never fue)."
+
+[[grammar.practice]]
+sentence = "El sábado pasado ___ a la playa y nadé mucho."
+options = ["fui", "iba"]
+answer = 0
+en = "Last Saturday I went to the beach and swam a lot."
+explain = "One finished trip on a given day → preterite."
+
+[[grammar.practice]]
+sentence = "Cuando ___ niña, fui a México una vez."
+options = ["era", "fui"]
+answer = 0
+en = "When I was a girl, I went to Mexico once."
+explain = "The background (being a child) → imperfect: era."
+
+[[phrases]]
+text = "De niño vivía en un pueblo."
+en = "As a child I lived in a village."
+accept = [
+  "De niña vivía en un pueblo.",
+  "Cuando era niño, vivía en un pueblo.",
+  "Cuando era niña, vivía en un pueblo.",
+]
+
+[[phrases]]
+text = "Mi abuela cocinaba muy bien."
+en = "My grandmother used to cook very well."
+accept = ["Mi abuela solía cocinar muy bien."]
+
+[[phrases]]
+text = "A veces jugaba con mi perro."
+en = "Sometimes I played with my dog."
+accept = ["A veces yo jugaba con mi perro.", "Jugaba con mi perro a veces."]
+
+[[phrases]]
+text = "Siempre iba a la escuela en bicicleta."
+en = "I always went to school by bike."
+accept = ["Siempre iba en bicicleta a la escuela.", "Yo siempre iba a la escuela en bicicleta."]
+
+[[phrases]]
+text = "Cuando era niña, tenía un perro."
+en = "When I was a girl, I had a dog."
+accept = ["De niña tenía un perro.", "Cuando yo era niña, tenía un perro."]
+
+[[dialogue]]
+speaker = "Valeria"
+text = "Tomás, ¿dónde vivías de niño?"
+en = "Tomás, where did you live as a child?"
+
+[[dialogue]]
+speaker = "Tomás"
+text = "Vivía en un pueblo cerca de Cusco."
+en = "I lived in a village near Cusco."
+
+[[dialogue]]
+speaker = "Valeria"
+text = "¡Qué bonito! ¿Y qué hacías todos los días?"
+en = "How lovely! And what did you do every day?"
+
+[[dialogue]]
+speaker = "Tomás"
+text = "Jugaba al fútbol con mis amigos en la calle."
+en = "I played soccer with my friends in the street."

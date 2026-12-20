@@ -1,0 +1,184 @@
+id = "es-09"
+order = 9
+level = "A1"
+title = "Me gusta"
+title_en = "I like it"
+can_do = "Say what you like and don't like, and agree with others"
+
+[[words]]
+term = "me gusta"
+meaning = "I like (it)"
+example = "Me gusta el café con leche."
+example_en = "I like coffee with milk."
+
+[[words]]
+term = "¿te gusta?"
+meaning = "do you like (it)?"
+example = "¿Te gusta el té?"
+example_en = "Do you like tea?"
+
+[[words]]
+term = "la música"
+meaning = "the music"
+example = "Me gusta mucho la música mexicana."
+example_en = "I really like Mexican music."
+
+[[words]]
+term = "el fútbol"
+meaning = "soccer, football"
+example = "A mi padre le gusta el fútbol."
+example_en = "My father likes soccer."
+
+[[words]]
+term = "la película"
+meaning = "the movie, the film"
+example = "¿Te gusta la película?"
+example_en = "Do you like the movie?"
+
+[[words]]
+term = "el deporte"
+meaning = "the sport"
+example = "El fútbol es mi deporte favorito."
+example_en = "Soccer is my favorite sport."
+
+[[words]]
+term = "bailar"
+meaning = "to dance"
+example = "Me gusta bailar salsa."
+example_en = "I like dancing salsa."
+
+[[words]]
+term = "cocinar"
+meaning = "to cook"
+example = "Mi padre cocina muy bien."
+example_en = "My father cooks very well."
+
+[[words]]
+term = "viajar"
+meaning = "to travel"
+example = "Me gusta viajar con mi familia."
+example_en = "I like traveling with my family."
+
+[[words]]
+term = "cantar"
+meaning = "to sing"
+example = "¿Te gusta cantar?"
+example_en = "Do you like singing?"
+
+[[words]]
+term = "correr"
+meaning = "to run"
+example = "Corro en el parque."
+example_en = "I run in the park."
+
+[[words]]
+term = "tampoco"
+meaning = "not either, neither"
+example = "—No me gusta el fútbol. —A mí tampoco."
+example_en = "—I don't like soccer. —Me neither."
+
+[[grammar]]
+title = "Me gusta, me gustan"
+explanation = """
+**Gustar** works backwards: the thing you like is the subject. Use **gusta** with one thing or \
+a verb, and **gustan** with plural things: *Me gusta el fútbol*, *Me gusta bailar*, *Me gustan \
+las películas*. **me** = to me, **te** = to you, **le** = to him / her. Put **no** before *me* \
+for "don't like": *No me gusta cocinar.*
+"""
+examples = [
+  ["Me gusta cocinar.", "I like cooking."],
+  ["¿Te gustan las películas mexicanas?", "Do you like Mexican movies?"],
+  ["A Pedro le gusta el fútbol.", "Pedro likes soccer."],
+]
+
+[[grammar.practice]]
+sentence = "Me ___ las películas mexicanas."
+options = ["gustan", "gusta"]
+answer = 0
+en = "I like Mexican movies."
+explain = "las películas is plural → gustan."
+
+[[grammar.practice]]
+sentence = "¿Te ___ bailar?"
+options = ["gusta", "gustan"]
+answer = 0
+en = "Do you like dancing?"
+explain = "With a verb → gusta."
+
+[[grammar.practice]]
+sentence = "A mi madre ___ gusta cocinar."
+options = ["le", "me", "te"]
+answer = 0
+en = "My mother likes cooking."
+explain = "To him / her → le."
+
+[[grammar]]
+title = "También and tampoco"
+explanation = """
+To agree with someone, say **también** after a yes sentence and **tampoco** after a no \
+sentence: *—Me gusta viajar. —A mí también.* / *—No me gusta correr. —A mí tampoco.* With \
+*gustar*, these short answers start with **a mí** ("to me").
+"""
+examples = [
+  ["—Me gusta la música. —A mí también.", "—I like music. —Me too."],
+  ["—No me gusta cocinar. —A mí tampoco.", "—I don't like cooking. —Me neither."],
+]
+
+[[grammar.practice]]
+sentence = "—No me gusta correr. —A mí ___."
+options = ["tampoco", "también"]
+answer = 0
+en = "—I don't like running. —Me neither."
+explain = "Agreeing with a no sentence → tampoco."
+
+[[grammar.practice]]
+sentence = "—Me gusta bailar. —A mí ___."
+options = ["también", "tampoco"]
+answer = 0
+en = "—I like dancing. —Me too."
+explain = "Agreeing with a yes sentence → también."
+
+[[phrases]]
+text = "Me gusta mucho la música."
+en = "I like music a lot."
+accept = ["La música me gusta mucho.", "A mí me gusta mucho la música."]
+
+[[phrases]]
+text = "¿Te gusta bailar?"
+en = "Do you like dancing?"
+accept = ["¿A ti te gusta bailar?"]
+
+[[phrases]]
+text = "No me gusta cocinar."
+en = "I don't like cooking."
+accept = ["A mí no me gusta cocinar."]
+
+[[phrases]]
+text = "A mí también."
+en = "Me too."
+accept = ["Yo también."]
+
+[[phrases]]
+text = "Me gustan las películas."
+en = "I like movies."
+accept = ["A mí me gustan las películas."]
+
+[[dialogue]]
+speaker = "Sofía"
+text = "Diego, ¿te gusta el fútbol?"
+en = "Diego, do you like soccer?"
+
+[[dialogue]]
+speaker = "Diego"
+text = "No mucho. Me gusta más la música."
+en = "Not really. I like music more."
+
+[[dialogue]]
+speaker = "Sofía"
+text = "¡A mí también! ¿Te gusta bailar?"
+en = "Me too! Do you like dancing?"
+
+[[dialogue]]
+speaker = "Diego"
+text = "Sí, me gusta mucho bailar salsa."
+en = "Yes, I really like dancing salsa."

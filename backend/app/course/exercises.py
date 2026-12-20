@@ -14,11 +14,13 @@ Exercise kinds the player understands:
 """
 
 import random
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 
 from app.course import content, kana
 from app.course.answers import ja_romaji
+from app.tutor.ruby import annotate
 from app.course.content import Phrase, Unit, Word
 
 LESSONS = [
@@ -46,9 +48,24 @@ def _roma(lang: str, text: str) -> str | None:
     return ja_romaji(text) if lang == "ja" else None
 
 
+_KANJI = re.compile(r"[\u3400-\u9fff々]")
+
+
+def _ruby(lang: str, text: str) -> list[dict] | None:
+    """Furigana segments, only for Japanese text that has kanji."""
+    if lang != "ja" or not _KANJI.search(text):
+        return None
+    return annotate(text, "ja")
+
+
 def _t(lang: str, text: str) -> dict:
-    """A piece of target-language text, with romaji for Japanese."""
-    return {"text": text, "lang": lang, "roma": _roma(lang, text)}
+    """A piece of target-language text, with romaji (and furigana over any
+    kanji) for Japanese."""
+    out = {"text": text, "lang": lang, "roma": _roma(lang, text)}
+    ruby = _ruby(lang, text)
+    if ruby:
+        out["ruby"] = ruby
+    return out
 
 
 def _en(text: str) -> dict:
@@ -101,14 +118,26 @@ def _word_info(ctx: Ctx, w: Word) -> dict:
         "info": {
             "type": "word",
             "term": w.term,
+            "ruby": _ruby(ctx.lang, w.term),
             "roma": _roma(ctx.lang, w.term),
             "meaning": w.meaning,
             "example": w.example,
+            "example_ruby": _ruby(ctx.lang, w.example),
             "example_roma": _roma(ctx.lang, w.example),
             "example_en": w.example_en,
         },
         "prompt": {"audio": _speakable(w.term), "lang": ctx.lang},
         "term": w.term,
+    }
+
+
+def _kanji_info(ctx: Ctx, k) -> dict:
+    return {
+        "id": ctx.next_id("info"),
+        "kind": "info",
+        "skill": "intro",
+        "info": {"type": "kanji", "kanji": k.char, "meaning": k.meaning,
+                 "readings": k.readings, "words": k.words},
     }
 
 
@@ -173,7 +202,19 @@ def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
     half = (len(unit.words) + 1) // 2
     new = unit.words[:half] if part == 1 else unit.words[half:]
     items = [_word_info(ctx, w) for w in new]
+    if part == 1:  # this unit's kanji come first: the words use them
+        items = [_kanji_info(ctx, k) for k in unit.kanji] + items
     drills = _word_drills(ctx, unit, new, typed=2)
+    if part == 2 and unit.kanji:  # and are checked once the words are known
+        meanings = [k.meaning for k in unit.kanji] + [
+            k.meaning for u in content.units(unit.lang) for k in u.kanji
+        ]
+        for k in unit.kanji:
+            drills.append(_choose(
+                ctx, "kanji", "What does this kanji mean?",
+                {"text": k.char, "lang": "ja", "roma": None, "big": True},
+                _en(k.meaning), [_en(m) for m in _pick(ctx, meanings, [k.meaning])],
+            ))
     if part == 2:  # a quick look back at the first half
         terms, meanings = _word_pools(unit)
         for w in ctx.rng.sample(unit.words[:half], min(3, half)):
@@ -201,6 +242,7 @@ def _tiles(ctx: Ctx, phrase: Phrase, unit: Unit, skill="sentence") -> dict:
         "instruction": "Build the sentence",
         "prompt": _en(phrase.en),
         "tiles": tiles,
+        "tile_ruby": {t: r for t in set(tiles) if (r := _ruby(ctx.lang, t))},
         "answer": tokens,
         "full": _t(ctx.lang, phrase.text),
         "lang": ctx.lang,

@@ -321,12 +321,14 @@ The free core is curated content plus deterministic exercises plus cached audio:
 no per-learner model cost, so it can serve many learners from a small server.
 The AI conversation partner becomes the premium tier once people use the app.
 - ✅ **Learn path**: kana course (hiragana + katakana, 17 sets with memory aids),
-  A1 units (Spanish 5, Japanese 3), five lessons per unit, six exercise types,
+  A1–A2 units (Spanish 18, Japanese 14 with 54 kanji and furigana), five lessons per unit, six exercise types,
   kind answer checking (accents, long vowels, particles, kana/kanji/romaji input),
   lesson progress, words flow into the FSRS deck, a Today plan, cached course audio.
-- ⬜ More units to A2 (both languages), verb-conjugation trainers, checkpoints.
+- ✅ Units to A2 in both languages, each proofread by a second pass; content tests
+  for kanji order, readings, duplicates and answerable exercises.
+- ⬜ Verb-conjugation trainers, checkpoints, B1 units, a native-speaker review.
 - ⬜ Better review (audio-first and typed recall), listening lessons, a free
-  graded-reader library, kanji N5–N4, offline/PWA.
+  graded-reader library, dedicated kanji practice (N5–N4), offline/PWA.
 
 ### Phase 2 — Pronunciation & smarter feedback
 - 🟡 **Pronunciation coach**: open phoneme/word scoring (GOP/wav2vec2), framed around

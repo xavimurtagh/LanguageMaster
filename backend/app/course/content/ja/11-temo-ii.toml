@@ -1,0 +1,215 @@
+id = "ja-11"
+order = 11
+level = "A2"
+title = "〜ても いいですか"
+title_en = "May I…?"
+can_do = "Ask for permission, say what is not allowed and talk about where people live"
+after_kana = "k6"
+
+[[kanji]]
+char = "入"
+meaning = "enter"
+readings = "にゅう (on) / はい・い (kun)"
+words = ["入ります (はいります)", "入って (はいって)"]
+
+[[kanji]]
+char = "出"
+meaning = "exit, go out"
+readings = "しゅつ (on) / で・だ (kun)"
+words = ["出ます (でます)"]
+
+[[kanji]]
+char = "休"
+meaning = "rest"
+readings = "きゅう (on) / やす (kun)"
+words = ["休みます (やすみます)", "休み (やすみ)"]
+
+[[words]]
+term = "入ります"
+reading = "はいります"
+meaning = "to enter, to go in"
+example = "入っても いいですか。"
+example_en = "May I come in?"
+
+[[words]]
+term = "出ます"
+reading = "でます"
+meaning = "to leave, to go out"
+example = "八時に かいしゃを 出ます。"
+example_en = "I leave the office at eight."
+
+[[words]]
+term = "すわります"
+meaning = "to sit down"
+example = "すわっても いいですか。"
+example_en = "May I sit down?"
+
+[[words]]
+term = "しゃしん"
+meaning = "photo"
+example = "これは 日本の しゃしんです。"
+example_en = "This is a photo of Japan."
+
+[[words]]
+term = "とります"
+meaning = "to take (a photo)"
+example = "しゃしんを とっても いいですか。"
+example_en = "May I take a photo?"
+
+[[words]]
+term = "どうぞ"
+meaning = "go ahead, please (offering)"
+example = "はい、どうぞ。"
+example_en = "Yes, go ahead."
+
+[[words]]
+term = "休みます"
+reading = "やすみます"
+meaning = "to rest; to take time off"
+example = "金曜日は かいしゃを 休みます。"
+example_en = "I'm taking Friday off work."
+
+[[words]]
+term = "休み"
+reading = "やすみ"
+meaning = "day off, holiday"
+example = "日曜日は 休みです。"
+example_en = "Sunday is my day off."
+
+[[words]]
+term = "かいしゃ"
+meaning = "company, office"
+example = "わたしの かいしゃは 大きいです。"
+example_en = "My company is big."
+
+[[words]]
+term = "すみます"
+meaning = "to live (somewhere)"
+example = "わたしは おおさかに すんでいます。"
+example_en = "I live in Osaka."
+
+[[words]]
+term = "けっこんします"
+meaning = "to get married"
+example = "たなかさんは けっこんしています。"
+example_en = "Mr./Ms. Tanaka is married."
+
+[[words]]
+term = "しります"
+meaning = "to get to know (しっています = know)"
+example = "やまださんを しっていますか。"
+example_en = "Do you know Mr./Ms. Yamada?"
+
+[[grammar]]
+title = "〜ても いいですか / 〜ては いけません"
+explanation = """
+To ask for permission, use the **て-form** + **も いいですか**: *入っても いいですか* (May I come in?). \
+Say yes with *はい、どうぞ*, or no politely with *すみません、ちょっと…*. \
+To say something is not allowed, use the **て-form** + **は いけません**: *入っては いけません* \
+(You must not go in). Here は is said *wa*.
+"""
+examples = [
+  ["すわっても いいですか。", "May I sit down?"],
+  ["はい、どうぞ。", "Yes, go ahead."],
+  ["しゃしんを とっては いけません。", "You must not take photos."],
+]
+
+[[grammar.practice]]
+sentence = "しゃしんを とって___ いいですか。"
+options = ["も", "は"]
+answer = 0
+en = "May I take a photo?"
+explain = "Asking permission: て-form + も いいですか."
+
+[[grammar.practice]]
+sentence = "いぬは 中に 入っては ___。"
+options = ["いけません", "いいですか"]
+answer = 0
+en = "Dogs must not come inside."
+explain = "て-form + は goes with いけません (not allowed)."
+
+[[grammar.practice]]
+sentence = "金曜日に かいしゃを ___ いいですか。"
+options = ["休んでも", "休みても"]
+answer = 0
+en = "May I take Friday off work?"
+explain = "み before ます → んで: 休んで, + も."
+
+[[grammar]]
+title = "〜ています - a lasting state"
+explanation = """
+With some verbs, **〜ています** is not "doing now" but a state that lasts: *すんでいます* (I live), \
+*けっこんしています* (I'm married), *しっています* (I know). The place where you live takes **に**: \
+*おおさかに すんでいます*. Careful: "I don't know" is just **しりません**.
+"""
+examples = [
+  ["どこに すんでいますか。", "Where do you live?"],
+  ["メキシコに すんでいます。", "I live in Mexico."],
+  ["いいえ、しりません。", "No, I don't know (him/her)."],
+]
+
+[[grammar.practice]]
+sentence = "どこに ___か。"
+options = ["すんでいます", "すみています", "すっています"]
+answer = 0
+en = "Where do you live?"
+explain = "み before ます → んで: すんでいます."
+
+[[grammar.practice]]
+sentence = "わたしは メキシコ___ すんでいます。"
+options = ["に", "を"]
+answer = 0
+en = "I live in Mexico."
+explain = "The place where you live takes に."
+
+[[grammar.practice]]
+sentence = "「やまださんを しっていますか。」「いいえ、___。」"
+options = ["しりません", "しっていません"]
+answer = 0
+en = "Do you know Mr./Ms. Yamada? — No, I don't."
+explain = "The negative of しっています is しりません."
+
+[[phrases]]
+text = "入っても いいですか。"
+en = "May I come in?"
+tokens = ["入って", "も", "いいです", "か"]
+
+[[phrases]]
+text = "すわっても いいですか。"
+en = "May I sit down?"
+tokens = ["すわって", "も", "いいです", "か"]
+
+[[phrases]]
+text = "しゃしんを とっても いいですか。"
+en = "May I take a photo?"
+tokens = ["しゃしん", "を", "とって", "も", "いいです", "か"]
+
+[[phrases]]
+text = "はい、どうぞ。"
+en = "Yes, go ahead."
+tokens = ["はい", "どうぞ"]
+
+[[phrases]]
+text = "どこに すんでいますか。"
+en = "Where do you live?"
+tokens = ["どこ", "に", "すんでいます", "か"]
+
+[[dialogue]]
+speaker = "たなか"
+text = "あ、アナさん。どうぞ、入って ください。"
+en = "Ah, Ana. Please come in."
+
+[[dialogue]]
+speaker = "アナ"
+text = "ありがとうございます。すわっても いいですか。"
+en = "Thank you. May I sit down?"
+
+[[dialogue]]
+speaker = "たなか"
+text = "はい、どうぞ。アナさんは いま どこに すんでいますか。"
+en = "Yes, go ahead. Where do you live now, Ana?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "おおさかに すんでいます。かいしゃも おおさかです。"
+en = "I live in Osaka. My company is in Osaka too."

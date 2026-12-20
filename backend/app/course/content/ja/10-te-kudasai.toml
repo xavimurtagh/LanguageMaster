@@ -1,0 +1,217 @@
+id = "ja-10"
+order = 10
+level = "A2"
+title = "ちょっと まって ください"
+title_en = "Just a moment, please"
+can_do = "Ask people to do things and say what someone is doing right now"
+after_kana = "k6"
+
+[[kanji]]
+char = "見"
+meaning = "see, look"
+readings = "けん (on) / み(る) (kun)"
+words = ["見ます (みます)", "見て (みて)"]
+
+[[kanji]]
+char = "書"
+meaning = "write"
+readings = "しょ (on) / か(く) (kun)"
+words = ["書きます (かきます)", "書いて (かいて)"]
+
+[[kanji]]
+char = "読"
+meaning = "read"
+readings = "どく (on) / よ(む) (kun)"
+words = ["読みます (よみます)", "読んで (よんで)"]
+
+[[kanji]]
+char = "話"
+meaning = "talk, speak"
+readings = "わ (on) / はな(す) (kun)"
+words = ["話します (はなします)", "話して (はなして)"]
+
+[[words]]
+term = "見ます"
+reading = "みます"
+meaning = "to see, to look at, to watch"
+example = "まいにち テレビを 見ます。"
+example_en = "I watch TV every day."
+
+[[words]]
+term = "読みます"
+reading = "よみます"
+meaning = "to read"
+example = "日曜日に 本を 読みました。"
+example_en = "I read a book on Sunday."
+
+[[words]]
+term = "書きます"
+reading = "かきます"
+meaning = "to write"
+example = "きのう、メールを 書きました。"
+example_en = "I wrote an email yesterday."
+
+[[words]]
+term = "話します"
+reading = "はなします"
+meaning = "to speak, to talk"
+example = "ゆみさんと 話しました。"
+example_en = "I talked with Yumi."
+
+[[words]]
+term = "ききます"
+meaning = "to listen; to ask"
+example = "まいにち ラジオを ききます。"
+example_en = "I listen to the radio every day."
+
+[[words]]
+term = "まちます"
+meaning = "to wait"
+example = "ゆみさんを まちました。"
+example_en = "I waited for Yumi."
+
+[[words]]
+term = "ちょっと"
+meaning = "a little; just a moment"
+example = "ちょっと まって ください。"
+example_en = "Just a moment, please."
+
+[[words]]
+term = "ゆっくり"
+meaning = "slowly"
+example = "ゆっくり 話して ください。"
+example_en = "Please speak slowly."
+
+[[words]]
+term = "もういちど"
+meaning = "once more, again"
+example = "もういちど 読んで ください。"
+example_en = "Please read it once more."
+
+[[words]]
+term = "いま"
+meaning = "now"
+example = "いま 九時です。"
+example_en = "It's nine o'clock now."
+
+[[words]]
+term = "なまえ"
+meaning = "name"
+example = "なまえを 書いて ください。"
+example_en = "Please write your name."
+
+[[words]]
+term = "メール"
+meaning = "email, message"
+example = "いま、メールを 書いています。"
+example_en = "I'm writing an email now."
+
+[[grammar]]
+title = "て-form + ください - please do"
+explanation = """
+The **て-form** + **ください** asks someone to do something: *まって ください* (please wait). \
+*る-verbs* (食べます, 見ます, おきます, ねます) just change ます to **て**: *見て*. \
+Other verbs follow the sound before ます: **い・ち・り → って** (まちます → *まって*), \
+**み・び・に → んで** (読みます → *読んで*), **き → いて** (書きます → *書いて*; ぎ → *いで*), **し → して** (話します → *話して*). \
+Learn three by heart: *行きます → 行って*, *します → して*, *きます → きて*.
+"""
+examples = [
+  ["ちょっと まって ください。", "Just a moment, please."],
+  ["ゆっくり 話して ください。", "Please speak slowly."],
+  ["なまえを 書いて ください。", "Please write your name."],
+]
+
+[[grammar.practice]]
+sentence = "ちょっと ___ ください。"
+options = ["まって", "まちて", "まんで"]
+answer = 0
+en = "Just a moment, please."
+explain = "ち before ます → って: まちます → まって."
+
+[[grammar.practice]]
+sentence = "ゆっくり ___ ください。"
+options = ["話して", "話しって"]
+answer = 0
+en = "Please speak slowly."
+explain = "し before ます → して: 話します → 話して."
+
+[[grammar.practice]]
+sentence = "月曜日に がっこうへ ___ ください。"
+options = ["行って", "行きて"]
+answer = 0
+en = "Please go to school on Monday."
+explain = "行きます is the exception: 行って (not 行いて, and not 行きて)."
+
+[[grammar]]
+title = "〜ています - doing it right now"
+explanation = """
+The **て-form** + **います** says what someone is doing right now: *読んでいます* - "I'm reading". \
+Ask *いま 何を していますか* - "What are you doing now?" The polite negative is **〜ていません**: \
+*テレビは 見ていません* (I'm not watching TV).
+"""
+examples = [
+  ["いま 何を していますか。", "What are you doing now?"],
+  ["メールを 書いています。", "I'm writing an email."],
+  ["ケンさんは テレビを 見ています。", "Ken is watching TV."],
+]
+
+[[grammar.practice]]
+sentence = "いま、メールを ___。"
+options = ["書いています", "書きています", "書いでいます"]
+answer = 0
+en = "I'm writing an email now."
+explain = "書きます → 書いて, + います."
+
+[[grammar.practice]]
+sentence = "「いま 何を していますか。」「本を ___。」"
+options = ["読んでいます", "読みています", "読んています"]
+answer = 0
+en = "What are you doing now? — I'm reading a book."
+explain = "み before ます → んで: 読んで, + います."
+
+[[phrases]]
+text = "ちょっと まって ください。"
+en = "Just a moment, please."
+tokens = ["ちょっと", "まって", "ください"]
+accept = ["まって ください。"]
+
+[[phrases]]
+text = "ゆっくり 話して ください。"
+en = "Please speak slowly."
+tokens = ["ゆっくり", "話して", "ください"]
+
+[[phrases]]
+text = "もういちど 読んで ください。"
+en = "Please read it once more."
+tokens = ["もういちど", "読んで", "ください"]
+
+[[phrases]]
+text = "なまえを 書いて ください。"
+en = "Please write your name."
+tokens = ["なまえ", "を", "書いて", "ください"]
+
+[[phrases]]
+text = "いま 何を していますか。"
+en = "What are you doing now?"
+tokens = ["いま", "何", "を", "しています", "か"]
+accept = ["何を していますか。"]
+
+[[dialogue]]
+speaker = "たなか"
+text = "アナさん、いま 何を していますか。"
+en = "Ana, what are you doing now?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "日本の 本を 読んでいます。"
+en = "I'm reading a Japanese book."
+
+[[dialogue]]
+speaker = "たなか"
+text = "へえ。本の タイトルは 何ですか。"
+en = "Oh! What's the title of the book?"
+
+[[dialogue]]
+speaker = "アナ"
+text = "すみません、もういちど ゆっくり 話して ください。"
+en = "Sorry, please say that again slowly."

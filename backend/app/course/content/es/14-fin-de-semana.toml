@@ -1,0 +1,191 @@
+id = "es-14"
+order = 14
+level = "A2"
+title = "El fin de semana pasado"
+title_en = "Last weekend"
+can_do = "Say what you did last weekend and how it was"
+
+[[words]]
+term = "la fiesta"
+meaning = "the party"
+example = "La fiesta fue en casa de Ana."
+example_en = "The party was at Ana's house."
+
+[[words]]
+term = "invitar"
+meaning = "to invite"
+example = "Pedro me invitó a su fiesta."
+example_en = "Pedro invited me to his party."
+
+[[words]]
+term = "el concierto"
+meaning = "the concert"
+example = "El concierto empezó a las nueve."
+example_en = "The concert started at nine."
+
+[[words]]
+term = "el museo"
+meaning = "the museum"
+example = "¿Fuiste al museo el sábado?"
+example_en = "Did you go to the museum on Saturday?"
+
+[[words]]
+term = "la playa"
+meaning = "the beach"
+example = "El domingo fui a la playa."
+example_en = "On Sunday I went to the beach."
+
+[[words]]
+term = "la montaña"
+meaning = "the mountain, the mountains"
+example = "Mi hermano fue a la montaña."
+example_en = "My brother went to the mountains."
+
+[[words]]
+term = "nadar"
+meaning = "to swim"
+example = "Nadé mucho en la playa."
+example_en = "I swam a lot at the beach."
+
+[[words]]
+term = "el tiempo"
+meaning = "the weather; time"
+example = "El sábado hizo muy buen tiempo."
+example_en = "On Saturday the weather was very nice."
+
+[[words]]
+term = "todo el día"
+meaning = "all day"
+example = "Estuve en la playa todo el día."
+example_en = "I was at the beach all day."
+
+[[words]]
+term = "divertido"
+meaning = "fun"
+example = "La fiesta fue muy divertida."
+example_en = "The party was a lot of fun."
+
+[[words]]
+term = "aburrido"
+meaning = "boring; bored"
+example = "La película fue un poco aburrida."
+example_en = "The movie was a little boring."
+
+[[words]]
+term = "genial"
+meaning = "great, awesome"
+example = "La playa estuvo genial."
+example_en = "The beach was great."
+
+[[grammar]]
+title = "Fui: the past of ir and ser"
+explanation = """
+**Ir** (to go) and **ser** (to be) have the same past forms: **fui** (I), **fuiste** (you), \
+**fue** (he / she / it). The sentence tells you which one it is: *Fui a la playa* (I went), \
+*La fiesta fue genial* (it was). These forms have no accent.
+"""
+examples = [
+  ["Fui a la playa.", "I went to the beach."],
+  ["¿Fuiste a la fiesta?", "Did you go to the party?"],
+  ["El concierto fue genial.", "The concert was great."],
+]
+
+[[grammar.practice]]
+sentence = "El sábado pasado yo ___ al concierto."
+options = ["fui", "fue", "voy"]
+answer = 0
+en = "Last Saturday I went to the concert."
+explain = "In the past + yo → fui."
+
+[[grammar.practice]]
+sentence = "¿Tú ___ a la playa ayer?"
+options = ["fuiste", "fue", "fui"]
+answer = 0
+en = "Did you go to the beach yesterday?"
+explain = "Tú → fuiste."
+
+[[grammar.practice]]
+sentence = "La fiesta ___ muy divertida."
+options = ["fue", "fui", "fuiste"]
+answer = 0
+en = "The party was a lot of fun."
+explain = "La fiesta is 'it' → fue."
+
+[[grammar]]
+title = "Hice, tuve, estuve"
+explanation = """
+Some common verbs have their own past form, with no accents: **hacer** → *hice, hiciste, \
+hizo*; **tener** → *tuve, tuviste, tuvo*; **estar** → *estuve, estuviste, estuvo*. \
+*¿Qué hiciste?* means "What did you do?". For the weather, say *hizo buen tiempo*.
+"""
+examples = [
+  ["¿Qué hiciste el fin de semana?", "What did you do on the weekend?"],
+  ["Estuve en casa todo el día.", "I was at home all day."],
+  ["Tuve un fin de semana aburrido.", "I had a boring weekend."],
+]
+
+[[grammar.practice]]
+sentence = "¿Qué ___ tú el sábado?"
+options = ["hiciste", "hice", "hizo"]
+answer = 0
+en = "What did you do on Saturday?"
+explain = "Tú → hiciste."
+
+[[grammar.practice]]
+sentence = "Ayer yo ___ en la playa todo el día."
+options = ["estuve", "estuvo", "estoy"]
+answer = 0
+en = "Yesterday I was at the beach all day."
+explain = "Ayer + yo → estuve."
+
+[[grammar.practice]]
+sentence = "La semana pasada Pedro ___ mucho trabajo."
+options = ["tuvo", "tuve", "tiene"]
+answer = 0
+en = "Last week Pedro had a lot of work."
+explain = "In the past + él → tuvo."
+
+[[phrases]]
+text = "¿Qué hiciste el fin de semana?"
+en = "What did you do on the weekend?"
+accept = ["¿Qué hiciste tú el fin de semana?", "¿Qué hiciste en el fin de semana?", "¿Qué hiciste el fin de semana pasado?"]
+
+[[phrases]]
+text = "Fui a la playa con mi familia."
+en = "I went to the beach with my family."
+accept = ["Yo fui a la playa con mi familia."]
+
+[[phrases]]
+text = "¿Qué tal la fiesta?"
+en = "How was the party?"
+accept = ["¿Cómo estuvo la fiesta?", "¿Cómo fue la fiesta?", "¿Qué tal estuvo la fiesta?", "¿Qué tal fue la fiesta?"]
+
+[[phrases]]
+text = "Estuve en casa todo el día."
+en = "I was at home all day."
+accept = ["Estuve todo el día en casa.", "Yo estuve en casa todo el día."]
+
+[[phrases]]
+text = "El concierto fue genial."
+en = "The concert was great."
+accept = ["El concierto estuvo genial."]
+
+[[dialogue]]
+speaker = "Camila"
+text = "¡Hola, Andrés! ¿Qué tal el fin de semana?"
+en = "Hi, Andrés! How was your weekend?"
+
+[[dialogue]]
+speaker = "Andrés"
+text = "Muy bien. Fui a la playa con mi hermano."
+en = "Very good. I went to the beach with my brother."
+
+[[dialogue]]
+speaker = "Camila"
+text = "¡Qué bien! ¿Hizo buen tiempo?"
+en = "How nice! Was the weather good?"
+
+[[dialogue]]
+speaker = "Andrés"
+text = "Sí, hizo muy buen tiempo. ¡Fue genial!"
+en = "Yes, the weather was very good. It was great!"
