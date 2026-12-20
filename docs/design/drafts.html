@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LanguageMaster: UI drafts ("Passport")</title>
+<!-- Draft only. The app will self-host these fonts (next/font), no third-party requests. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF5EA; --card: #FFFDF8; --ink: #1E2A3B; --muted: #5B6676;
+    --sun: #F6C445; --sun-bg: #FCEBC0;
+    --leaf: #2E7D4F; --leaf-bg: #DDEFE2;
+    --tomato: #C8442E; --tomato-text: #BF3F2A; --tomato-bg: #F9DCD4;
+    --indigo: #3B4A9E; --indigo-bg: #E2E5F6;
+    --r: 14px; --line: 2px solid var(--ink);
+    --display: "Fraunces", Georgia, serif;
+    --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E9E2D4; color: var(--ink); font: 16px/1.45 var(--body); }
+  header.doc { max-width: 1180px; margin: 0 auto; padding: 28px 20px 8px; }
+  header.doc h1 { font: 700 30px/1.1 var(--display); margin: 0 0 6px; }
+  header.doc p { margin: 0; color: var(--muted); max-width: 70ch; }
+  .board { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; padding: 20px; max-width: 1240px; margin: 0 auto; }
+  figure { margin: 0; }
+  figcaption { font-weight: 700; margin: 0 0 8px 4px; }
+  figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 14px; max-width: 360px; }
+
+  /* Phone frame */
+  .phone { width: 360px; height: 740px; background: var(--paper); border: 3px solid var(--ink); border-radius: 34px;
+           overflow: hidden; position: relative; display: flex; flex-direction: column;
+           background-image: radial-gradient(rgba(30,42,59,.035) 1px, transparent 1px); background-size: 6px 6px; }
+  .scroll { flex: 1; overflow: hidden; padding: 18px 18px 0; }
+  .ja { font-family: "Noto Sans JP", var(--body); }
+
+  /* Shared parts */
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px;
+         border: var(--line); border-radius: var(--r); font: 700 17px var(--body); cursor: pointer;
+         background: var(--ink); color: var(--paper); box-shadow: 0 4px 0 var(--sun); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sun); }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+  .btn.light { background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: var(--line); background: var(--card); display: grid; place-items: center; flex: none; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); border-top: var(--line); background: var(--card); padding: 6px 4px 14px; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 700; color: var(--muted); position: relative; padding-top: 4px; }
+  .tab svg { width: 24px; height: 24px; }
+  .tab.on { color: var(--ink); }
+  .tab.on::before { content: ""; position: absolute; top: -7px; width: 28px; height: 4px; border-radius: 0 0 4px 4px; background: var(--ink); }
+  .badge { position: absolute; top: 0; right: 14px; background: var(--tomato); color: #fff; font-size: 11px; border-radius: 9px; padding: 0 5px; border: 2px solid var(--card); }
+
+  /* 1. Home */
+  .topline { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .lang-pill { display: inline-flex; align-items: center; gap: 6px; border: var(--line); border-radius: 999px; padding: 6px 12px; font-weight: 700; background: var(--card); }
+  .week { display: flex; gap: 4px; align-items: center; }
+  .week i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); }
+  .week i.done { background: var(--leaf); border-color: var(--leaf); }
+  .today { background: var(--sun-bg); border: var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 5px 0 var(--ink); margin-bottom: 22px; }
+  .today h2 { font: 700 24px/1.15 var(--display); margin: 4px 0 4px; }
+  .today p { margin: 0 0 14px; color: var(--ink); }
+  .trip { position: relative; padding-left: 26px; }
+  .trip::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 0; border-left: 3px dashed var(--ink); opacity: .35; }
+  .postcard { position: relative; background: var(--card); border: var(--line); border-radius: var(--r); padding: 12px 12px 12px 14px; margin-bottom: 14px; display: flex; gap: 12px; align-items: center; }
+  .postcard::before { content: ""; position: absolute; left: -24px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); }
+  .postcard.done::before { background: var(--leaf); border-color: var(--leaf); }
+  .postcard.done { padding-right: 78px; }
+  .postcard.locked { opacity: .55; border-style: dashed; }
+  .art { width: 54px; height: 54px; border-radius: 10px; border: var(--line); display: grid; place-items: center; flex: none; }
+  .postcard h3 { margin: 0; font: 700 18px/1.2 var(--display); }
+  .postcard p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .stamp { position: absolute; right: 10px; top: 50%; transform: translateY(-50%) rotate(-12deg); border: 2.5px solid var(--tomato-text); color: var(--tomato-text);
+           border-radius: 50%; width: 58px; height: 58px; display: grid; place-items: center; text-align: center; font: 700 10px/1.1 var(--body); letter-spacing: .05em; }
+  .meter { height: 8px; border-radius: 4px; background: var(--paper); border: 2px solid var(--ink); margin-top: 8px; overflow: hidden; }
+  .meter b { display: block; height: 100%; background: var(--sun); }
+
+  /* 2-3. Lesson */
+  .lesson-top { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+  .segs { flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+  .segs i { height: 10px; border-radius: 3px; border: 2px solid var(--ink); }
+  .segs i.done { background: var(--leaf); border-color: var(--leaf); }
+  .segs i.now { background: var(--sun); }
+  .prompt { font: 700 38px/1.1 var(--display); margin: 6px 0 4px; display: flex; align-items: center; gap: 12px; }
+  .hint { color: var(--muted); margin: 0 0 22px; }
+  .opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; border: var(--line); border-radius: var(--r); background: var(--card);
+         padding: 0 14px; margin-bottom: 10px; font-size: 17px; box-shadow: 0 3px 0 var(--ink); text-align: left; }
+  .opt kbd { width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--ink); display: grid; place-items: center; font: 700 13px var(--body); flex: none; }
+  .opt.sel { background: var(--sun-bg); box-shadow: 0 3px 0 var(--ink), inset 0 0 0 2px var(--ink); }
+  .dock { padding: 14px 18px 22px; }
+  .sheet { border-top: var(--line); padding: 16px 18px 22px; border-radius: 22px 22px 0 0; }
+  .sheet.good { background: var(--leaf-bg); }
+  .sheet.almost { background: var(--sun-bg); }
+  .sheet h4 { margin: 0 0 4px; font: 700 22px var(--display); display: flex; align-items: center; gap: 8px; }
+  .sheet p { margin: 0 0 14px; }
+  .typed { border: var(--line); border-radius: var(--r); background: var(--card); min-height: 56px; padding: 14px; font-size: 20px; }
+  .typed .diff { background: var(--sun); border-radius: 4px; padding: 0 2px; }
+  .chip { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 10px; margin: 0 6px 6px 0; background: var(--card); font-size: 15px; }
+
+  /* 4. Done */
+  .done-hero { text-align: center; padding-top: 18px; }
+  .big-stamp { margin: 0 auto 14px; width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--tomato-text); color: var(--tomato-text);
+               transform: rotate(-9deg); display: grid; place-items: center; text-align: center; position: relative; }
+  .big-stamp::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 2px dashed var(--tomato-text); }
+  .big-stamp b { font: 700 30px/1 var(--display); display: block; }
+  .big-stamp small { font: 700 11px var(--body); letter-spacing: .12em; }
+  .done-hero h2 { font: 700 28px/1.1 var(--display); margin: 0 0 6px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+  .stat { border: var(--line); border-radius: 12px; background: var(--card); padding: 10px 6px; text-align: center; }
+  .stat b { display: block; font: 700 24px var(--display); }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* 5. Paywall */
+  .plan { border: var(--line); border-radius: var(--r); background: var(--card); padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+  .plan.pick { background: var(--sun-bg); box-shadow: 0 4px 0 var(--ink); }
+  .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink); flex: none; display: grid; place-items: center; }
+  .plan.pick .radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+  .plan b { font-size: 17px; }
+  .plan .price { margin-left: auto; text-align: right; }
+  .save { background: var(--leaf); color: #fff; border-radius: 6px; font-size: 12px; font-weight: 700; padding: 1px 6px; }
+  ul.ticks { list-style: none; padding: 0; margin: 0 0 16px; }
+  ul.ticks li { padding-left: 28px; position: relative; margin-bottom: 4px; }
+  ul.ticks li::before { content: ""; position: absolute; left: 2px; top: 3px; width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--ink); background: var(--leaf-bg); }
+  ul.ticks.have li::before { background: var(--card); }
+  .fine { font-size: 13px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+
+  /* 6. Variant picker */
+  .variant { border: var(--line); border-radius: 18px; background: var(--card); padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 0 var(--ink); }
+  .variant.pick { background: var(--tomato-bg); }
+  .variant h3 { margin: 0 0 2px; font: 700 22px var(--display); display: flex; justify-content: space-between; align-items: center; }
+  .variant dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 10px 0 0; font-size: 15px; }
+  .variant dt { color: var(--muted); }
+  .variant dd { margin: 0; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>Direction: "Passport"</h1>
+  <p>Learning a language as a trip. Units are postcards on an itinerary; a finished unit gets a passport stamp. Ink-navy chrome on warm paper; colour only means something (green right, yellow almost, tomato for stamps and "not yet"). Serif display type with a hyperlegible body. Static drafts: tap targets, sizes and contrast are real, motion is described in docs/UI_OVERHAUL.md.</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-me" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M8 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6c-3 0-4-2-6-5l-1.5-2.5a1.5 1.5 0 0 1 2.5-1.6L8 13"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+</svg>
+
+<main class="board">
+
+  <!-- 1. HOME -->
+  <figure>
+    <figcaption>1 · Learn (home)<span>One obvious next step (Hick). Days practised this week, not a streak to lose. Units as postcards on a trip.</span></figcaption>
+    <div class="phone">
+      <div class="scroll">
+        <div class="topline">
+          <button class="lang-pill" aria-label="Change language: Spanish, Spain">Español · España <span aria-hidden="true">▾</span></button>
+          <div class="week" aria-label="Practised 4 of 7 days this week"><i class="done"></i><i class="done"></i><i></i><i class="done"></i><i class="done"></i><i></i><i></i></div>
+        </div>
+        <section class="today">
+          <div class="label">Up next · 6 min</div>
+          <h2>At the café: ordering</h2>
+          <p>Ask for a coffee and the bill, politely.</p>
+          <button class="btn">Start lesson 3 of 5</button>
+        </section>
+        <div class="label" style="margin-bottom:10px">Your trip · A1</div>
+        <div class="trip">
+          <article class="postcard done">
+            <div class="art" style="background:var(--tomato-bg)"><svg width="30" height="30"><use href="#i-wave"/></svg></div>
+            <div><h3>¡Hola!</h3><p>Greet and introduce yourself</p></div>
+            <div class="stamp" aria-label="Completed">HECHO<br>12 DIC</div>
+          </article>
+          <article class="postcard done">
+            <div class="art" style="background:var(--indigo-bg)"><svg width="30" height="30"><use href="#i-house"/></svg></div>
+            <div><h3>Mi familia</h3><p>Talk about people you love</p></div>
+            <div class="stamp" aria-label="Completed">HECHO<br>15 DIC</div>
+          </article>
+          <article class="postcard">
+            <div class="art" style="background:var(--sun-bg)"><svg width="30" height="30"><use href="#i-cup"/></svg></div>
+            <div style="flex:1"><h3>En la cafetería</h3><p>2 of 5 lessons</p><div class="meter"><b style="width:40%"></b></div></div>
+          </article>
+          <article class="postcard locked" aria-label="Locked until the café unit is done">
+            <div class="art" style="background:var(--leaf-bg)"><svg width="30" height="30"><use href="#i-clock"/></svg></div>
+            <div><h3>Los números</h3><p>Numbers and the time</p></div>
+          </article>
+        </div>
+      </div>
+      <nav class="tabbar" aria-label="Main">
+        <a class="tab on"><svg><use href="#i-map"/></svg>Learn</a>
+        <a class="tab"><svg><use href="#i-cards"/></svg>Review<span class="badge">14</span></a>
+        <a class="tab"><svg><use href="#i-mic"/></svg>Speak</a>
+        <a class="tab"><svg><use href="#i-chat"/></svg>Talk</a>
+        <a class="tab"><svg><use href="#i-me"/></svg>Me</a>
+      </nav>
+    </div>
+  </figure>
+
+  <!-- 2. LESSON: CHOOSE + CORRECT -->
+  <figure>
+    <figcaption>2 · Exercise, answered right<span>Big targets in the thumb zone (Fitts). Number keys on desktop. Feedback in under 100 ms, with icon + word, never colour alone.</span></figcaption>
+    <div class="phone">
+      <div class="scroll">
+        <div class="lesson-top">
+          <button class="icon-btn" aria-label="Leave lesson"><svg width="20" height="20"><use href="#i-x"/></svg></button>
+          <div class="segs" aria-label="Question 5 of 12"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="label">What does this mean?</div>
+        <div class="prompt">la cuenta <button class="icon-btn" aria-label="Play audio"><svg width="22" height="22"><use href="#i-speaker"/></svg></button></div>
+        <p class="hint">Tap to hear it again.</p>
+        <button class="opt"><kbd>1</kbd>the menu</button>
+        <button class="opt sel"><kbd>2</kbd>the bill</button>
+        <button class="opt"><kbd>3</kbd>the waiter</button>
+        <button class="opt"><kbd>4</kbd>a table</button>
+      </div>
+      <div class="sheet good" role="status">
+        <h4><svg width="24" height="24" style="color:var(--leaf)"><use href="#i-check"/></svg>¡Eso es!</h4>
+        <p><b>La cuenta, por favor.</b> The bill, please.</p>
+        <button class="btn">Continue</button>
+      </div>
+    </div>
+  </figure>
+
+  <!-- 3. LESSON: TYPED + ALMOST -->
+  <figure>
+    <figcaption>3 · Typed answer, "almost"<span>Forgiving checking is our edge, so the "almost" state gets its own colour and shows exactly what differs (error recovery, Nielsen #9).</span></figcaption>
+    <div class="phone">
+      <div class="scroll">
+        <div class="lesson-top">
+          <button class="icon-btn" aria-label="Leave lesson"><svg width="20" height="20"><use href="#i-x"/></svg></button>
+          <div class="segs" aria-label="Question 8 of 12"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="label">Write it in Spanish</div>
+        <div class="prompt" style="font-size:28px">A coffee with milk, please.</div>
+        <p class="hint">Accents optional, we'll tell you.</p>
+        <div class="typed" aria-label="Your answer">Un cafe con leche, por favor.</div>
+        <p style="margin-top:12px"><span class="chip">á</span><span class="chip">é</span><span class="chip">í</span><span class="chip">ñ</span><span class="chip">¿</span><span class="chip">¡</span></p>
+      </div>
+      <div class="sheet almost" role="status">
+        <h4><span aria-hidden="true" style="font-family:var(--body)">≈</span> Almost, watch the accent</h4>
+        <p>Un caf<span style="background:var(--sun);border-radius:4px;padding:0 2px">é</span> con leche, por favor.</p>
+        <button class="btn">Continue</button>
+      </div>
+    </div>
+  </figure>
+
+  <!-- 4. LESSON COMPLETE -->
+  <figure>
+    <figcaption>4 · Lesson complete<span>Peak-end rule: the stamp lands with a small thud (motion off if reduced-motion). Shows what you can now say, not a score.</span></figcaption>
+    <div class="phone">
+      <div class="scroll">
+        <div class="done-hero">
+          <div class="big-stamp" role="img" aria-label="Lesson stamp"><div><small>CAFETERÍA</small><b>3/5</b><small>20 · XII · 26</small></div></div>
+          <h2>You can order a coffee now.</h2>
+          <p style="color:var(--muted);margin:0">And ask for the bill without pointing.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>8</b><span>new words</span></div>
+          <div class="stat"><b>6</b><span>minutes</span></div>
+          <div class="stat"><b>10</b><span>first try</span></div>
+        </div>
+        <div class="label" style="margin-bottom:8px">Added to your deck</div>
+        <p><span class="chip">la cuenta</span><span class="chip">un café</span><span class="chip">con leche</span><span class="chip">por favor</span><span class="chip">el camarero</span><span class="chip">+3</span></p>
+      </div>
+      <div class="dock">
+        <button class="btn" style="margin-bottom:10px">Next lesson</button>
+        <button class="btn light">Practise my 2 mistakes</button>
+      </div>
+    </div>
+  </figure>
+
+  <!-- 5. PAYWALL -->
+  <figure>
+    <figcaption>5 · Upgrade (after unit 5)<span>Honest by design: what stays free is listed first, price per month shown, trial reminder promised, "Not now" is easy to find. No countdowns.</span></figcaption>
+    <div class="phone">
+      <div class="scroll">
+        <button class="icon-btn" aria-label="Close" style="margin-bottom:6px"><svg width="20" height="20"><use href="#i-x"/></svg></button>
+        <h2 style="font:700 26px/1.1 var(--display);margin:0 0 4px">Keep travelling with Plus</h2>
+        <p style="margin:0 0 14px;color:var(--muted)">You've finished the free basics. ¡Bien hecho!</p>
+        <div class="label" style="margin-bottom:6px">Always free</div>
+        <ul class="ticks have"><li>Units 1–5, your words and review</li><li>Survival phrasebook with audio</li></ul>
+        <div class="label" style="margin-bottom:6px">Plus adds</div>
+        <ul class="ticks"><li>All units, A1 to A2 (B1 coming)</li><li>Pronunciation coach, unlimited</li><li>Offline lessons, no ads ever</li></ul>
+        <div class="plan pick"><span class="radio"></span><div><b>Yearly</b> <span class="save">Save 33%</span><br><span style="font-size:14px;color:var(--muted)">€3.33 / month</span></div><div class="price"><b>€39.99</b><br><span style="font-size:13px">per year</span></div></div>
+        <div class="plan"><span class="radio"></span><div><b>Monthly</b></div><div class="price"><b>€4.99</b><br><span style="font-size:13px">per month</span></div></div>
+      </div>
+      <div class="dock">
+        <button class="btn">Start 7 free days</button>
+        <p class="fine">We'll remind you 2 days before the trial ends. Cancel in Account, 2 taps.</p>
+        <button class="btn ghost" style="min-height:44px">Not now</button>
+      </div>
+    </div>
+  </figure>
+
+  <!-- 6. VARIANT PICKER -->
+  <figure>
+    <figcaption>6 · Which Spanish?<span>Shown once in onboarding, switchable in Me. Concrete examples beat abstract labels (recognition over recall). No flags: a flag is a country, not a language.</span></figcaption>
+    <div class="phone">
+      <div class="scroll">
+        <div class="label">Step 2 of 3</div>
+        <h2 style="font:700 28px/1.1 var(--display);margin:6px 0 6px">Which Spanish do you want to speak?</h2>
+        <p style="margin:0 0 16px;color:var(--muted)">Both are understood everywhere. Pick the one you'll hear most.</p>
+        <div class="variant pick" role="radio" aria-checked="true">
+          <h3>España <button class="icon-btn" aria-label="Hear a sample from Spain"><svg width="20" height="20"><use href="#i-speaker"/></svg></button></h3>
+          <dl><dt>you all</dt><dd>vosotros</dd><dt>phone</dt><dd>el móvil</dd><dt>car</dt><dd>el coche</dd><dt>"gracias"</dt><dd>gra-θias (lisped c)</dd></dl>
+        </div>
+        <div class="variant" role="radio" aria-checked="false">
+          <h3>Latinoamérica <button class="icon-btn" aria-label="Hear a sample from Latin America"><svg width="20" height="20"><use href="#i-speaker"/></svg></button></h3>
+          <dl><dt>you all</dt><dd>ustedes</dd><dt>phone</dt><dd>el celular</dd><dt>car</dt><dd>el carro, el auto</dd><dt>"gracias"</dt><dd>gra-sias</dd></dl>
+        </div>
+        <p class="fine" style="text-align:left">You can switch later; your words come with you.</p>
+      </div>
+      <div class="dock"><button class="btn">Continue</button></div>
+    </div>
+  </figure>
+
+</main>
+</body>
+</html>
