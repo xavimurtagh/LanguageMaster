@@ -5,6 +5,7 @@ import LessonPlayer from "@/components/LessonPlayer";
 import { api, errorText } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { coursePath, isCourse } from "@/lib/course";
+import { rememberVariant } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
 import type { Lesson } from "@/lib/types";
 
@@ -40,6 +41,7 @@ export default function LessonPage() {
           window.location.replace(coursePath(l.lang, `/learn${window.location.search}`));
           return;
         }
+        if (l.variant !== undefined) rememberVariant(l.lang, l.variant); // unit lessons say which
         setLesson(l);
       })
       .catch((e) => setError(typeof e === "string" ? e : `Can't reach the ${APP_NAME} server.`));

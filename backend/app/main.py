@@ -16,7 +16,7 @@ from app import auth
 from app.auth import current_user, fair_use
 from app.course import api as learn
 from app.config import settings
-from app.languages import LANGUAGES, LEVELS, tts_speed
+from app.languages import LANGUAGES, LEVELS, LanguageConfig, language_config, tts_speed, variant_state, variants
 from app.models import GradeIn, OnboardingIn
 from app.providers import get_providers
 from app.store import Store
@@ -105,6 +105,11 @@ class LevelIn(BaseModel):
     source: Literal["manual", "suggestion"] = "manual"
 
 
+def _cfg(user: str, lang: str) -> LanguageConfig:
+    """The language as this learner studies it: their variant's accent and Kai's notes."""
+    return language_config(lang, app.state.store.get_variant(user, lang))
+
+
 @app.get("/api/profile")
 def profile(user: User, lang: str = "es") -> dict:
     store: Store = app.state.store
@@ -115,7 +120,21 @@ def profile(user: User, lang: str = "es") -> dict:
         "summary": row["summary"] if row else None,
         "onboarded": bool(row and row["onboarded"]),
         "suggested_level": suggest_level(level, store.level_estimates(user, lang)),
+        **variant_state(lang, store.get_variant(user, lang)),
     }
+
+
+class VariantIn(BaseModel):
+    lang: str
+    variant: str
+
+
+@app.put("/api/profile/variant")
+def set_variant(body: VariantIn, user: User) -> dict:
+    if body.variant not in {v.code for v in variants(body.lang)}:
+        raise HTTPException(400, "Unknown variant for that language.")
+    app.state.store.set_variant(user, body.lang, body.variant)
+    return {"ok": True, "variant": body.variant}
 
 
 @app.get("/api/onboarding")
@@ -134,7 +153,7 @@ async def onboarding_submit(body: OnboardingIn, user: User) -> dict:
     if body.lang not in LANGUAGES:
         return {"ok": False, "error": "unknown language"}
     fair_use("onboarding", user)
-    lang_cfg = LANGUAGES[body.lang]
+    lang_cfg = _cfg(user, body.lang)
     _stt, llm, _tts = app.state.providers
     can_do_level = onboarding.level_from_can_do(body.can_do)
     prompts = [p["prompt"] for p in onboarding.PROMPTS[body.lang]]
@@ -189,7 +208,7 @@ async def pronunciation_assess(
         raise HTTPException(400, "Empty or oversized recording.")
     fair_use("assess", user)
     stt, _llm, _tts = app.state.providers
-    result = await pronunciation.assess(audio, text, LANGUAGES[lang], stt, app.state.phonemes)
+    result = await pronunciation.assess(audio, text, _cfg(user, lang), stt, app.state.phonemes)
     if result.total:
         app.state.store.add_pron_attempt(
             user, lang, text, result.clear, result.total, [i["id"] for i in result.issues]
@@ -201,7 +220,7 @@ async def pronunciation_assess(
 def pronunciation_practice(user: User, lang: str = "es") -> dict:
     if lang not in LANGUAGES:
         raise HTTPException(400, "Unknown language.")
-    return pronunciation.practice(app.state.store, user, LANGUAGES[lang], _pron_method(lang))
+    return pronunciation.practice(app.state.store, user, _cfg(user, lang), _pron_method(lang))
 
 
 @app.get("/api/ruby")
@@ -227,7 +246,7 @@ async def speak(body: SpeakIn, user: User) -> Response:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
     _stt, _llm, tts = app.state.providers
     speed = 0.7 if body.slow else tts_speed(body.level)
-    wav = await tts.synthesize(text, LANGUAGES[body.lang], speed)
+    wav = await tts.synthesize(text, _cfg(user, body.lang), speed)
     return Response(content=wav, media_type="audio/wav")
 
 
@@ -316,7 +335,7 @@ def _text_payload(text: dict) -> dict:
 async def _create_text(user: str, lang: str, level: str, kind: str, topic, messages) -> dict:
     fair_use("text", user)
     _stt, llm, _tts = app.state.providers
-    result = await reading.generate(llm, messages, LANGUAGES[lang])
+    result = await reading.generate(llm, messages, _cfg(user, lang))
     if result is None:
         raise HTTPException(502, "Kai couldn't write that one - please try again.")
     content = result.model_dump(exclude={"title"})
@@ -328,9 +347,9 @@ async def _create_text(user: str, lang: str, level: str, kind: str, topic, messa
                 "Write a new one in which every event follows logically."
             )
             retry = [*messages[:-1], {**messages[-1], "content": messages[-1]["content"] + note}]
-            return await reading.generate(llm, retry, LANGUAGES[lang])
+            return await reading.generate(llm, retry, _cfg(user, lang))
 
-        result, report = await proofread.review(llm, LANGUAGES[lang], level, result, rewrite)
+        result, report = await proofread.review(llm, _cfg(user, lang), level, result, rewrite)
         if report.sense_ok is False:
             # Still nonsense after a rewrite: a broken text teaches nothing, so
             # it is never saved or shown (measured: one A1 Japanese draft in four).
@@ -354,7 +373,7 @@ async def reading_story(body: StoryIn, user: User) -> dict:
     )
     profile = store.get_profile(user, body.lang)
     messages = reading.build_story_messages(
-        LANGUAGES[body.lang],
+        _cfg(user, body.lang),
         body.level,
         topic,
         store.practice_terms(user, body.lang),
@@ -369,7 +388,7 @@ async def reading_adapt(body: AdaptIn, user: User) -> dict:
     source = body.text.strip()
     if len(source) < 20:
         raise HTTPException(400, "Paste a little more text (at least a sentence or two).")
-    messages = reading.build_adapt_messages(LANGUAGES[body.lang], body.level, source)
+    messages = reading.build_adapt_messages(_cfg(user, body.lang), body.level, source)
     return await _create_text(user, body.lang, body.level, "adapted", None, messages)
 
 
@@ -397,7 +416,7 @@ async def reading_audio(text_id: int, user: User, p: int = 0) -> Response:
         raise HTTPException(404, "paragraph not found")
     _stt, _llm, tts = app.state.providers
     wav = await tts.synthesize(
-        paragraphs[p], LANGUAGES[text["language"]], tts_speed(text["level"])
+        paragraphs[p], _cfg(user, text["language"]), tts_speed(text["level"])
     )
     return Response(content=wav, media_type="audio/wav")
 
@@ -410,7 +429,7 @@ async def gloss_word(body: GlossIn, user: User) -> dict:
     if not word or len(word) > 60:
         raise HTTPException(400, "pick a single word or short phrase")
     _stt, llm, _tts = app.state.providers
-    result = await reading.gloss(llm, LANGUAGES[body.lang], body.level, word, body.sentence)
+    result = await reading.gloss(llm, _cfg(user, body.lang), body.level, word, body.sentence)
     if result is None:
         raise HTTPException(502, "Couldn't look that up - please try again.")
     return result.model_dump()
@@ -512,7 +531,7 @@ async def conversation_ws(
         await ws.close(code=4000)
         return
     await ws.accept()
-    lang_cfg = LANGUAGES[lang]
+    lang_cfg = _cfg(user, lang)
     scen = SCENARIOS.get(scenario) if scenario else None
     ctx = SessionContext(
         scenario=scen,

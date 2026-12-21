@@ -4,6 +4,14 @@ Goal: a learner of Spanish picks **España** or **Latinoamérica** once (onboard
 `docs/design/drafts.html`) and can switch later without losing progress. Codes: `es-ES` and `es-419`
 (the standard tag for Latin American Spanish).
 
+## Status (Dec 2026)
+
+Steps 1–6 are built and tested: learners pick Spain or Latin America on their first
+visit to `/es` ("Which Spanish?", with a sample to hear) and can switch under
+Me → Progress; progress is shared. The Latin American audio had been in Spain's
+accent (espeak `es` is Castilian) and now uses `es-419`. Words already in a review
+deck stay in the form they were learnt. Left: step 7 (more overrides, native review).
+
 ## Principle: one course, two variants
 
 At A1–A2 the two are about 95% the same. Writing a second course would double content and review work and

@@ -93,10 +93,9 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
 
 ## Next steps, in priority order
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
-2. **Check the Spanish TTS accent** (`SPANISH_VARIANTS.md` step 1): espeak's `es` is Castilian, so Latin American audio may say "graθias" today.
-3. **UI overhaul**, steps 1–6 of `UI_OVERHAUL.md` (tokens and type first).
+2. **UI overhaul**, steps 3–6 of `UI_OVERHAUL.md` (steps 1–2 done).
+3. **Spain variant content**: more `es_ES` overrides and a native review (steps 1–6 done, see `SPANISH_VARIANTS.md`).
 4. **Entitlements and payments** (`BUSINESS_MODEL.md` section 7): plan on the user, 402 on locked units, Paddle webhooks, paywall.
-5. **Spain variant**, steps 1–5 backend, then content and a native review.
 6. **Native-speaker review** of both courses (especially the Japanese and the kana memory aids).
 7. **Better Review**, verb-conjugation trainers, checkpoint quizzes, graded readers (cheap content work).
 8. **Launch** on a cheap CPU server: PWA/offline for Plus. **Later:** ads (phase 2), B1 units, kanji practice, Kai as Pro.

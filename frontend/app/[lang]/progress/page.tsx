@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import NavLinks, { MeLinks } from "@/components/NavLinks";
+import { VariantSetting } from "@/components/VariantChoice";
 import { api, getMe } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import { coursePath } from "@/lib/course";
+import { COURSE_CODES, coursePath } from "@/lib/course";
+import { rememberVariant } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
 import type { ActivityDay, ProgressData, Scenario } from "@/lib/types";
 
@@ -79,6 +81,7 @@ export default function ProgressPage() {
   const [scenarios, setScenarios] = useState<Record<string, Scenario>>({});
   const [hover, setHover] = useState<ActivityDay | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [erased, setErased] = useState(0); // remounts settings after "delete everything"
 
   const load = useCallback((code: string) => {
     const tz = -new Date().getTimezoneOffset();
@@ -106,8 +109,10 @@ export default function ProgressPage() {
     if (!ok) return;
     await api(`/api/account`, { method: "DELETE" });
     localStorage.removeItem("lm_level");
+    for (const code of COURSE_CODES) rememberVariant(code, null);
     await getMe(true); // the account is gone: start a fresh guest session
     load(lang);
+    setErased((n) => n + 1);
   }
 
   // Calendar grid: weeks as rows, Mon..Sun columns; pad the first week.
@@ -367,6 +372,8 @@ export default function ProgressPage() {
                 )}
               </section>
             </div>
+
+            <VariantSetting key={erased} lang={lang} />
 
             <section className="side-box">
               <h2>Journal</h2>

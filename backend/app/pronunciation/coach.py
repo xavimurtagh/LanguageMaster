@@ -164,8 +164,10 @@ def _classify_es(op: str, expected: str | None, heard: str | None, word: str, fi
     return "es_sound"
 
 
-def assess_spanish(text: str, heard_text: str, phones: list[str] | None) -> Assessment:
-    target = sentence_phones(text)
+def assess_spanish(
+    text: str, heard_text: str, phones: list[str] | None, distincion: bool = False
+) -> Assessment:
+    target = sentence_phones(text, distincion)
     words = [w for w, _ in target]
     understood = _understood(words, heard_text)
     results: list[WordResult] = []

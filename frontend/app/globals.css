@@ -644,3 +644,31 @@ a.button {
 .kanji-words li { background: var(--panel-2); border-radius: 0.5rem; padding: 0.3rem 0.7rem; }
 .player ruby rt { font-size: 0.5em; color: var(--dim); }
 .choice .target.big, .tile ruby rt { line-height: 1; }
+
+/* "Which Spanish?": radio cards, each with a sample to hear. The whole card is
+   the radio's label (big target); the listen button sits beside it. */
+.variant-gate {
+  background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius);
+  padding: 1.25rem; max-width: 34rem; margin: 0 auto 1.5rem; display: grid; gap: 0.9rem;
+}
+.variant-gate h2 { margin: 0; font-size: 1.6rem; }
+.variant-gate p { margin: 0; }
+.variant-gate .primary { justify-self: start; }
+.variant-choice { border: 0; margin: 0; padding: 0; display: grid; gap: 0.6rem; min-width: 0; }
+.variant-choice legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
+.variant-choice:disabled { opacity: 0.6; }
+.variant-option {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 0.3rem 0.5rem 0.3rem 0;
+}
+.variant-option.on { border-color: var(--ink); background: var(--sun-bg); }
+.variant-option:has(input:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
+.variant-option label { flex: 1; display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; cursor: pointer; min-height: 44px; }
+.variant-option input { width: 1.2rem; height: 1.2rem; accent-color: var(--ink); flex: none; margin: 0; }
+.variant-option input:focus-visible { outline: none; }
+.variant-text { display: grid; gap: 0.1rem; }
+.variant-text b { font-family: var(--font-display); font-size: 1.1rem; }
+.variant-says { font-size: 0.95rem; }
+.variant-where { font-size: 0.85rem; color: var(--dim); }
+.variant-option .icon-btn { flex: none; min-width: 44px; min-height: 44px; }

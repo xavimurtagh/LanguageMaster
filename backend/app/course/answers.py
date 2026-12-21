@@ -286,11 +286,26 @@ def check_ja(answer: str, accepted: list[str]) -> dict:
     return {"verdict": "wrong", "expected": accepted[0], "note": ""}
 
 
-def check(lang: str, answer: str, accepted: list[str]) -> dict:
+def check(
+    lang: str,
+    answer: str,
+    accepted: list[str],
+    also: list[str] | None = None,
+    here: str | None = None,
+    there: str | None = None,
+) -> dict:
+    """`also`: the other variant's way of saying it (e.g. "el celular" in the Spain
+    course). It is right, so it counts, with a note naming `here` (the learner's
+    region) and `there` (where the answer comes from)."""
     accepted = [a for a in accepted if a.strip()]
     if not accepted:
         raise ValueError("nothing to compare with")
     result = check_ja(answer, accepted) if lang == "ja" else check_es(answer, accepted)
+    other = [a for a in also or [] if a.strip()]
+    if result["verdict"] != "correct" and other and lang == "es":
+        if check_es(answer, other)["verdict"] == "correct":
+            note = f'Also right: that\'s how it\'s said in {there}. In {here} you\'ll usually hear "{accepted[0]}".'
+            result = {"verdict": "correct", "expected": accepted[0], "note": note}
     if lang == "ja":
         result["romaji"] = ja_romaji(result["expected"])
     return result

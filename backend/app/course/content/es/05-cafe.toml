@@ -142,6 +142,7 @@ en = "A still water, please."
 
 [[dialogue]]
 speaker = "Mesero"
+es_ES = { speaker = "Camarero" }
 text = "Buenas tardes. ¿Qué quiere?"
 en = "Good afternoon. What would you like?"
 
@@ -152,6 +153,7 @@ en = "I'd like a coffee with milk and bread, please."
 
 [[dialogue]]
 speaker = "Mesero"
+es_ES = { speaker = "Camarero" }
 text = "Muy bien. ¿Algo más?"
 en = "Very good. Anything else?"
 

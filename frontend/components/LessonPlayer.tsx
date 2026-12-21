@@ -292,7 +292,7 @@ function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, { kind: 
       const resp = await api("/api/learn/check", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang: item.answer_lang, answer: value, accepted: item.accepted }),
+        body: JSON.stringify({ lang: item.answer_lang, answer: value, accepted: item.accepted, also: item.also ?? [] }),
       });
       onResult(resp.ok ? await resp.json() : null);
     } catch {

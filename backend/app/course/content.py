@@ -8,12 +8,47 @@ import tomllib
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+from app.languages import VARIANTS, Variant, find_variant, variants
 
 CONTENT_DIR = Path(__file__).parent / "content"
 
+# Override tables a course file may use, by the variant they belong to.
+_OVERRIDE_KEYS = {v.content_key for vs in VARIANTS.values() for v in vs if v.content_key}
 
-class Word(BaseModel):
+
+class Overridable(BaseModel):
+    """Content that can differ between variants of a language. In the TOML an item
+    carries a table for each variant that says it differently, holding only the
+    fields that change:
+
+        term = "el celular"
+        es_ES = { term = "el móvil", example = "¿Dónde está mi móvil?" }
+
+    `other_forms` is filled in when the course is resolved for one variant: the
+    other variants' way of saying it, accepted from the learner with a note.
+    """
+
+    es_ES: dict | None = Field(default=None, exclude=True)
+    other_forms: list[str] = Field(default_factory=list, exclude=True)
+
+    @model_validator(mode="after")
+    def _overrides_name_real_fields(self):
+        for key in _OVERRIDE_KEYS:
+            table = getattr(self, key)
+            if table is None:
+                continue
+            allowed = set(type(self).model_fields) - _OVERRIDE_KEYS - {"other_forms"}
+            unknown = set(table) - allowed
+            if unknown:
+                raise ValueError(f"{key} overrides unknown fields: {sorted(unknown)}")
+            if not table:
+                raise ValueError(f"{key} is empty")
+        return self
+
+
+class Word(Overridable):
     term: str
     meaning: str
     example: str
@@ -31,7 +66,7 @@ class Kanji(BaseModel):
     words: list[str] = Field(min_length=1)  # words from the course that use it, "日本 (にほん)"
 
 
-class Cloze(BaseModel):
+class Cloze(Overridable):
     sentence: str  # with ___ for the gap
     options: list[str] = Field(min_length=2)
     answer: int
@@ -46,27 +81,27 @@ class Cloze(BaseModel):
         return v
 
 
-class Grammar(BaseModel):
+class Grammar(Overridable):
     title: str
     explanation: str
     examples: list[tuple[str, str]] = Field(default_factory=list)
     practice: list[Cloze] = Field(default_factory=list)
 
 
-class Phrase(BaseModel):
+class Phrase(Overridable):
     text: str
     en: str
     tokens: list[str] | None = None  # tiles; default: words split on spaces
     accept: list[str] = Field(default_factory=list)  # other correct translations
 
 
-class Line(BaseModel):
+class Line(Overridable):
     speaker: str
     text: str
     en: str
 
 
-class Unit(BaseModel):
+class Unit(Overridable):
     id: str
     order: int
     level: str
@@ -79,6 +114,7 @@ class Unit(BaseModel):
     grammar: list[Grammar] = Field(default_factory=list)
     phrases: list[Phrase] = Field(default_factory=list)
     dialogue: list[Line] = Field(default_factory=list)
+    variant: str | None = Field(default=None, exclude=True)  # set when resolved
 
     @property
     def lang(self) -> str:
@@ -96,7 +132,8 @@ class KanaSetContent(BaseModel):
 
 
 @lru_cache(maxsize=None)
-def units(lang: str) -> tuple[Unit, ...]:
+def _authored(lang: str) -> tuple[Unit, ...]:
+    """The course files as written, overrides not applied."""
     folder = CONTENT_DIR / lang
     out = []
     for path in sorted(folder.glob("[0-9]*.toml")):
@@ -106,11 +143,56 @@ def units(lang: str) -> tuple[Unit, ...]:
     return tuple(out)
 
 
-def unit(unit_id: str) -> Unit | None:
+# What a learner might type for an item, used to accept the other variant's words.
+_ANSWER_FIELDS = {"Word": ("term",), "Phrase": ("text", "accept")}
+
+
+def _answers(model: type[BaseModel], data: dict) -> list[str]:
+    out: list[str] = []
+    for field in _ANSWER_FIELDS.get(model.__name__, ()):
+        value = data[field]
+        out.extend(value if isinstance(value, list) else [value])
+    return out
+
+
+def _resolve(item, variant: Variant, others: tuple[Variant, ...]):
+    """`item` as said in `variant`, with nested content resolved too."""
+    if isinstance(item, list):
+        return [_resolve(x, variant, others) for x in item]
+    if not isinstance(item, Overridable):
+        return item
+    fields = {name: _resolve(getattr(item, name), variant, others)
+              for name in type(item).model_fields if name not in _OVERRIDE_KEYS | {"other_forms"}}
+    mine = {**fields, **(getattr(item, variant.content_key) or {} if variant.content_key else {})}
+    other_forms: list[str] = []
+    for other in others:
+        theirs = {**fields, **(getattr(item, other.content_key) or {} if other.content_key else {})}
+        other_forms += [a for a in _answers(type(item), theirs)
+                        if a not in _answers(type(item), mine) and a not in other_forms]
+    # Validated again, so an override can't break a rule (e.g. a gap-fill's answer index).
+    return type(item).model_validate({**mine, "other_forms": other_forms})
+
+
+@lru_cache(maxsize=None)
+def units(lang: str, variant: str | None = None) -> tuple[Unit, ...]:
+    """The course for a language, in the learner's variant (the default if None)."""
+    authored = _authored(lang)
+    v = find_variant(lang, variant)
+    if v is None:  # a language without variants
+        return authored
+    others = tuple(o for o in variants(lang) if o.code != v.code)
+    out = []
+    for u in authored:
+        resolved = _resolve(u, v, others)
+        out.append(resolved.model_copy(update={"variant": v.code}))
+    return tuple(out)
+
+
+def unit(unit_id: str, variant: str | None = None) -> Unit | None:
     lang = unit_id.split("-")[0]
     if not (CONTENT_DIR / lang).is_dir():
         return None
-    return next((u for u in units(lang) if u.id == unit_id), None)
+    return next((u for u in units(lang, variant) if u.id == unit_id), None)
 
 
 @lru_cache(maxsize=1)

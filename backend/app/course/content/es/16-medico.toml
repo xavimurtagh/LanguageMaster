@@ -34,6 +34,7 @@ term = "la espalda"
 meaning = "the back (of the body)"
 example = "Trabajo con la computadora y me duele la espalda."
 example_en = "I work at the computer and my back hurts."
+es_ES = { example = "Trabajo con el ordenador y me duele la espalda." }
 
 [[words]]
 term = "la pierna"

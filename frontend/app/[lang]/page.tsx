@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import NavLinks from "@/components/NavLinks";
+import { VariantGate } from "@/components/VariantChoice";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { coursePath } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
-import { lessonHref } from "@/lib/learn";
+import { lessonHref, rememberVariant } from "@/lib/learn";
 import type { Course, CourseNode } from "@/lib/types";
 
 const LEVEL_NAMES: Record<string, string> = {
@@ -96,20 +97,33 @@ export default function LearnPage() {
   const [course, setCourse] = useState<Course | null>(null);
   const [due, setDue] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [round, setRound] = useState(0); // reloads the course after a choice
 
   useEffect(() => {
+    let live = true; // a slower, older answer must not replace a newer one
     setCourse(null);
     setError(null);
     api(`/api/learn/course?lang=${lang}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setCourse)
-      .catch(() => setError(`Can't reach the ${APP_NAME} server - check your connection.`));
+      .then((c: Course) => {
+        if (!live) return;
+        rememberVariant(lang, c.variant);
+        setCourse(c);
+      })
+      .catch(() => live && setError(`Can't reach the ${APP_NAME} server - check your connection.`));
+    return () => {
+      live = false;
+    };
+  }, [lang, round]);
+
+  useEffect(() => {
     api(`/api/review/due?lang=${lang}&limit=100`)
       .then((r) => r.json())
       .then((d) => setDue(d.cards.length))
       .catch(() => setDue(null));
   }, [lang]);
 
+  const choosing = course !== null && course.variants.length > 0 && !course.variant_chosen;
   const rec = course?.recommended ?? null;
   const started = course?.path.some((n) => n.done > 0) ?? false;
   const nextNodeId = rec?.id;
@@ -128,7 +142,11 @@ export default function LearnPage() {
         {error && <div className="error">{error}</div>}
         {!course && !error && <p className="dim">Loading your course…</p>}
 
-        {course && (
+        {course && choosing && (
+          <VariantGate lang={lang} variants={course.variants} onChosen={() => setRound((n) => n + 1)} />
+        )}
+
+        {course && !choosing && (
           <>
             <section className="today">
               <h2>Today</h2>

@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from app.auth import current_user, fair_use
 from app.config import settings
 from app.course import answers, content, exercises, kana
-from app.languages import LANGUAGES, tts_speed
+from app.languages import LANGUAGES, find_variant, language_config, tts_speed, variant_state, variants
 from app.tutor.ruby import reading_of
 
 router = APIRouter(prefix="/api")
@@ -27,8 +27,17 @@ def _lang(lang: str) -> str:
     return lang
 
 
-def _unit_or_404(unit_id: str) -> content.Unit:
-    unit = content.unit(unit_id)
+def learner_variant(request: Request, user: str, lang: str) -> str | None:
+    """The learner's variant of `lang` (their choice, else the default); None if the
+    language has none."""
+    v = find_variant(lang, request.app.state.store.get_variant(user, lang))
+    return v.code if v else None
+
+
+def _unit_or_404(unit_id: str, request: Request, user: str) -> content.Unit:
+    lang = unit_id.split("-")[0]
+    variant = learner_variant(request, user, lang) if lang in LANGUAGES else None
+    unit = content.unit(unit_id, variant)
     if unit is None:
         raise HTTPException(404, "Unit not found.")
     return unit
@@ -76,10 +85,10 @@ def _kana_node(set_id: str, done: dict) -> dict:
     }
 
 
-def course_path(lang: str, done: dict) -> list[dict]:
+def course_path(lang: str, done: dict, variant: str | None = None) -> list[dict]:
     """The course in learning order. For Japanese the kana sets come first and
     each unit sits right after the kana set it needs."""
-    units = list(content.units(lang))
+    units = list(content.units(lang, variant))
     if lang != "ja":
         return [_unit_node(u, done) for u in units]
     path = []
@@ -105,14 +114,15 @@ def _recommended(path: list[dict]) -> dict | None:
 @router.get("/learn/course")
 def course(request: Request, user: User, lang: str = "es") -> dict:
     _lang(lang)
-    done = request.app.state.store.lesson_progress(user, lang)
-    path = course_path(lang, done)
-    return {"lang": lang, "path": path, "recommended": _recommended(path)}
+    store = request.app.state.store
+    state = variant_state(lang, store.get_variant(user, lang))
+    path = course_path(lang, store.lesson_progress(user, lang), state["variant"])
+    return {"lang": lang, **state, "path": path, "recommended": _recommended(path)}
 
 
 @router.get("/learn/unit/{unit_id}")
 def unit_overview(unit_id: str, request: Request, user: User) -> dict:
-    unit = _unit_or_404(unit_id)
+    unit = _unit_or_404(unit_id, request, user)
     done = request.app.state.store.lesson_progress(user, unit.lang)
     roma = (lambda t: answers.ja_romaji(t)) if unit.lang == "ja" else (lambda t: None)
     return {
@@ -124,13 +134,14 @@ def unit_overview(unit_id: str, request: Request, user: User) -> dict:
 
 
 @router.get("/learn/lesson/{unit_id}/{lesson}")
-def unit_lesson(unit_id: str, lesson: str, user: User, seed: int = 0) -> dict:
-    unit = _unit_or_404(unit_id)
+def unit_lesson(unit_id: str, lesson: str, request: Request, user: User, seed: int = 0) -> dict:
+    unit = _unit_or_404(unit_id, request, user)
     if lesson not in exercises.LESSON_IDS:
         raise HTTPException(404, "Lesson not found.")
     title = dict(exercises.LESSONS)[lesson]
     return {
         "lang": unit.lang,
+        "variant": unit.variant,
         "item": f"{unit.id}/{lesson}",
         "title": title,
         "unit": {"id": unit.id, "title": unit.title, "title_en": unit.title_en},
@@ -155,15 +166,21 @@ class CheckIn(BaseModel):
     lang: str
     answer: str = Field(max_length=MAX_TEXT)
     accepted: list[str] = Field(min_length=1, max_length=10)
+    also: list[str] = Field(default_factory=list, max_length=10)  # the other variant's forms
 
 
 @router.post("/learn/check")
-def check_answer(body: CheckIn, user: User) -> dict:
+def check_answer(body: CheckIn, request: Request, user: User) -> dict:
     _lang(body.lang)
-    if any(len(a) > MAX_TEXT for a in body.accepted):
+    if any(len(a) > MAX_TEXT for a in body.accepted + body.also):
         raise HTTPException(400, "Answer too long.")
+    here = find_variant(body.lang, learner_variant(request, user, body.lang))
+    there = next((v for v in variants(body.lang) if here and v.code != here.code), None)
     try:
-        return answers.check(body.lang, body.answer, body.accepted)
+        return answers.check(
+            body.lang, body.answer, body.accepted, body.also if there else None,
+            here.region if here else None, there.region if there else None,
+        )
     except ValueError:
         raise HTTPException(400, "Nothing to compare with.")
 
@@ -185,7 +202,7 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
         lang = "ja"
         cards = [(w, None, m, "") for w, _r, m in exercises.kana_cards(tail)]
     else:
-        unit = _unit_or_404(head)
+        unit = _unit_or_404(head, request, user)
         if tail not in exercises.LESSON_IDS:
             raise HTTPException(404, "Lesson not found.")
         lang = unit.lang
@@ -205,17 +222,26 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
 _locks: dict[str, asyncio.Lock] = {}
 
 
-def _cache_path(lang: str, text: str, speed: float) -> Path:
-    key = hashlib.sha256(f"{settings.providers}|{lang}|{speed}|{text}".encode()).hexdigest()
+def _cache_path(lang: str, accent: str, text: str, speed: float) -> Path:
+    # Keyed by the accent espeak uses (tts_lang): Japanese and Spain's Spanish ("es")
+    # keep the keys they always had; Latin American Spanish ("es-419") gets its own.
+    key = hashlib.sha256(f"{settings.providers}|{accent}|{speed}|{text}".encode()).hexdigest()
     return Path(settings.audio_cache_dir) / lang / f"{key[:2]}" / f"{key}.wav"
 
 
 @router.get("/audio")
-async def audio(request: Request, user: User, lang: str, text: str, slow: bool = False) -> Response:
+async def audio(
+    request: Request, user: User, lang: str, text: str, slow: bool = False, variant: str | None = None
+) -> Response:
     """Course audio, made once and then served from disk. Text outside the
-    course still works, but counts towards fair use and isn't kept."""
+    course still works, but counts towards fair use and isn't kept. The app puts
+    `variant` in the address so the browser keeps each accent apart; without it,
+    the learner's own variant is used."""
     if lang not in LANGUAGES:
         raise HTTPException(400, "Unknown language.")
+    if variant is not None and variant not in {v.code for v in variants(lang)}:
+        raise HTTPException(400, "Unknown variant.")
+    cfg = language_config(lang, variant or learner_variant(request, user, lang))
     text = text.strip()
     if not text or len(text) > MAX_TEXT:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
@@ -225,16 +251,16 @@ async def audio(request: Request, user: User, lang: str, text: str, slow: bool =
 
     if text not in exercises.course_texts(lang):
         fair_use("speak", user)
-        wav = await tts.synthesize(text, LANGUAGES[lang], speed)
+        wav = await tts.synthesize(text, cfg, speed)
         return Response(content=wav, media_type="audio/wav")
 
-    path = _cache_path(lang, text, speed)
+    path = _cache_path(lang, cfg.tts_lang, text, speed)
     if path.is_file():
         return Response(content=path.read_bytes(), media_type="audio/wav", headers=headers)
     lock = _locks.setdefault(str(path), asyncio.Lock())
     async with lock:  # two learners asking at once synthesize it once
         if not path.is_file():
-            wav = await tts.synthesize(text, LANGUAGES[lang], speed)
+            wav = await tts.synthesize(text, cfg, speed)
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(f".{os.getpid()}.tmp")
             tmp.write_bytes(wav)
