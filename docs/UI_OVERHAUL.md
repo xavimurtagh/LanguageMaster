@@ -25,7 +25,8 @@ Our counter-moves:
   finished unit gets a **passport stamp** with the date. The stamp is the reward; there are no XP numbers.
 - **Typography with character.** *Fraunces* (a soft serif with personality) for headings and the words
   being learnt; *Atkinson Hyperlegible* (designed by the Braille Institute for low-vision readers) for
-  everything else; *Noto Sans JP* for Japanese. All free (OFL) and self-hosted, so no requests to Google.
+  everything else; Japanese uses the device's own Japanese font (Hiragino, Yu Gothic, Noto Sans CJK), which
+  saves megabytes of download. Both web fonts are free (OFL) and self-hosted, so no requests to Google.
 - **Print, not glass.** Warm paper background with a faint dot grain, 2 px ink outlines, **solid offset
   shadows** that move when pressed, like a stamp or a key. No blur, no gradients.
 - **Colour only carries meaning.** Chrome is ink navy on paper. Green = right, sun yellow = almost / up next,

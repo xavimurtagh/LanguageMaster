@@ -6,13 +6,13 @@ import { api, getMe } from "@/lib/api";
 import type { ActivityDay, ProgressData, Scenario } from "@/lib/types";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-// Sequential single hue (reference blue ramp), dark surface: near-zero recedes
-// toward the surface, more activity steps lighter.
+// Sequential single hue (green, from the theme tokens): near-zero recedes
+// toward the paper, more activity steps darker.
 const STEPS = [
-  { min: 1, color: "#0f4a96" },
-  { min: 5, color: "#2370cd" },
-  { min: 15, color: "#519ced" },
-  { min: 30, color: "#9dc8f7" },
+  { min: 1, color: "var(--heat-1)" },
+  { min: 5, color: "var(--heat-2)" },
+  { min: 15, color: "var(--heat-3)" },
+  { min: 30, color: "var(--heat-4)" },
 ];
 const ERROR_NAMES: Record<string, string> = {
   conjugation: "Verb conjugation",
