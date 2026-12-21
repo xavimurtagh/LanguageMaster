@@ -5,7 +5,10 @@ import NavLinks from "@/components/NavLinks";
 import TappableText from "@/components/TappableText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { api } from "@/lib/api";
+import { coursePath } from "@/lib/course";
+import { useCourse } from "@/lib/useCourse";
 import type { Gloss, Profile, Proofread, ReadingSummary, ReadingText, Topics } from "@/lib/types";
+import { APP_NAME } from "@/lib/brand";
 
 const LANG_NAMES: Record<string, string> = { es: "Spanish", ja: "Japanese" };
 
@@ -33,7 +36,7 @@ function sentenceAround(paragraph: string, word: string): string {
 }
 
 export default function ReadPage() {
-  const [lang, setLang] = useState("es");
+  const lang = useCourse();
   const [level, setLevel] = useState("A2");
   const [mode, setMode] = useState<"story" | "adapt">("story");
   const [topic, setTopic] = useState("");
@@ -68,13 +71,12 @@ export default function ReadPage() {
     setAnswers({});
     setGloss(null);
     setInDeck(new Set());
-    history.replaceState(null, "", `/read?id=${id}`);
-  }, []);
+    history.replaceState(null, "", coursePath(lang, `/read?id=${id}`));
+  }, [lang]);
 
   useEffect(() => {
     audioRef.current = new AudioQueue();
-    const code = localStorage.getItem("lm_lang") ?? "es";
-    setLang(code);
+    const code = lang;
     setLevel(localStorage.getItem("lm_level") ?? "A2");
     api(`/api/profile?lang=${code}`)
       .then((r) => r.json())
@@ -89,7 +91,7 @@ export default function ReadPage() {
     const id = new URLSearchParams(window.location.search).get("id");
     if (id) openText(Number(id));
     return () => audioRef.current?.clear();
-  }, [loadLibrary, openText]);
+  }, [loadLibrary, openText, lang]);
 
   // A graded text takes seconds on a GPU but a minute or two on a CPU-only
   // home server; show progress so a long wait doesn't look like a hang.
@@ -126,10 +128,10 @@ export default function ReadPage() {
       setAnswers({});
       setGloss(null);
       setInDeck(new Set());
-      history.replaceState(null, "", `/read?id=${data.id}`);
+      history.replaceState(null, "", coursePath(lang, `/read?id=${data.id}`));
       loadLibrary(lang);
     } catch {
-      setError("Can't reach the LanguageMaster server - check your connection.");
+      setError(`Can't reach the ${APP_NAME} server - check your connection.`);
     } finally {
       setBusy(false);
     }
@@ -187,7 +189,7 @@ export default function ReadPage() {
     <>
       <header className="topbar">
         <h1>
-          LanguageMaster <span>· read with Kai</span>
+          {APP_NAME} <span>· read with Kai</span>
         </h1>
         <span className="muted">
           {LANG_NAMES[lang] ?? lang} · {level}
@@ -471,7 +473,7 @@ export default function ReadPage() {
                 </details>
               )}
 
-              <a className="start-link" href={`/talk?text=${text.id}`}>
+              <a className="start-link" href={coursePath(lang, `/talk?text=${text.id}`)}>
                 Discuss it with Kai →
               </a>
             </>

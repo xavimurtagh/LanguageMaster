@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { api, errorText } from "@/lib/api";
+import { coursePath } from "@/lib/course";
+import { useCourse } from "@/lib/useCourse";
 import { inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
 import { useRecorder } from "@/lib/useRecorder";
 import type { CheckResult, Course, LText, Lesson, LessonItem, PronAssessment, RubySeg } from "@/lib/types";
@@ -392,6 +394,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
 
 export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; onRestart: () => void }) {
   const lang = lesson.lang;
+  const course = useCourse();
   const [queue, setQueue] = useState<LessonItem[]>(lesson.items);
   const [pos, setPos] = useState(0);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -496,18 +499,18 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         <p className="done-score">{pct}% right first time</p>
         {finished.cards > 0 && (
           <p>
-            {finished.cards} new word{finished.cards === 1 ? "" : "s"} added to your <a href="/review">review deck</a> - you&apos;ll see them again just before you&apos;d forget.
+            {finished.cards} new word{finished.cards === 1 ? "" : "s"} added to your <a href={coursePath(course, "/review")}>review deck</a> - you&apos;ll see them again just before you&apos;d forget.
           </p>
         )}
         {missed.size > 0 && pct < 80 && <p className="dim">Tricky one. Doing it again tomorrow helps it stick.</p>}
         <div className="done-actions">
           {next && (
-            <a className="button primary" href={lessonHref(next)}>
+            <a className="button primary" href={lessonHref(course, next)}>
               Next: {next.type === "unit" ? next.lesson_title : `Kana ${next.title}`}
             </a>
           )}
           <button onClick={onRestart}>Practise again</button>
-          <a className="button" href="/">
+          <a className="button" href={coursePath(course)}>
             Back to course
           </a>
         </div>
@@ -522,7 +525,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     <FuriganaContext.Provider value={showFuri}>
     <div className="player">
       <div className="player-top">
-        <a href="/" className="icon-btn" aria-label="Leave lesson">
+        <a href={coursePath(course)} className="icon-btn" aria-label="Leave lesson">
           ✕
         </a>
         <div className="progress-bar" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import NavLinks, { MeLinks } from "@/components/NavLinks";
 import { api, errorText, getMe } from "@/lib/api";
 import type { Me } from "@/lib/types";
+import { APP_NAME } from "@/lib/brand";
 
 export default function AccountPage() {
   const [me, setMe] = useState<Me | null>(null);
@@ -19,7 +20,7 @@ export default function AccountPage() {
   useEffect(() => {
     getMe(true)
       .then(setMe)
-      .catch(() => setError("Can't reach the LanguageMaster server - check your connection."));
+      .catch(() => setError(`Can't reach the ${APP_NAME} server - check your connection.`));
   }, []);
 
   async function register(e: React.FormEvent) {
@@ -83,7 +84,7 @@ export default function AccountPage() {
     <>
       <header className="topbar">
         <h1>
-          LanguageMaster <span>· your account</span>
+          {APP_NAME} <span>· your account</span>
         </h1>
         <NavLinks />
       </header>
@@ -107,7 +108,7 @@ export default function AccountPage() {
               <h2>Save your recovery code</h2>
               <p>
                 This is the <strong>only</strong> way back into your account if you forget your
-                password - there's no email reset, because LanguageMaster doesn't keep your email.
+                password - there's no email reset, because {APP_NAME} doesn't keep your email.
                 It is shown only this once.
               </p>
               <p className="recovery-code" aria-label="Recovery code">
@@ -188,7 +189,7 @@ export default function AccountPage() {
             <div className="privacy account-danger">
               <h3>Your data</h3>
               <p className="muted">
-                What LanguageMaster stores and why: <a href="/privacy">privacy</a>. You can erase
+                What {APP_NAME} stores and why: <a href="/privacy">privacy</a>. You can erase
                 all of it, at any time.
               </p>
               <button className="danger" onClick={deleteAccount}>

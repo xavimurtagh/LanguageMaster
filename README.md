@@ -39,7 +39,7 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   a nudge to talk with Kai. Audio is made once per sentence and cached, so the
   course costs almost nothing to serve. Content is plain TOML that's easy to review
   ([how to add a unit](#adding-course-content)).
-- **Placement onboarding** (`/onboarding`, ~2 min): CEFR can-do self-assessment
+- **Placement onboarding** (`/es/onboarding`, `/ja/onboarding`; ~2 min): CEFR can-do self-assessment
   (one band at a time), three short spoken-or-typed prompts scored by the model,
   combined conservatively; plus goal + interests to seed Kai's memory.
 - **Task-based roleplays**: café, introductions, directions, hotel, doctor, job
@@ -61,7 +61,7 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   and word by word; Japanese beat by beat (long vowels, っ, ん). Practise Kai's own
   sentences from your conversations, your deck examples, or sound drills; recurring
   weak sounds show up on Progress.
-- **Daily topic**: a fresh conversation starter each day on the Talk page (`/talk`).
+- **Daily topic**: a fresh conversation starter each day on the Talk page (`/es/talk`, `/ja/talk`).
 - **Weak-spot focus**: recurring error patterns (≥2×) are fed back into Kai's
   prompt so it creates natural chances to practise them.
 - **Progress & journal** (`/progress`): days practised (no streaks, no guilt),

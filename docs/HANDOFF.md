@@ -4,9 +4,15 @@ Paste this file (or point the new chat at it) to continue. Repo: `xavimurtagh/La
 Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-ktzwk9`) (all work is pushed; no PR is open; don't open one unless asked).
 
 ## Mission and constraints (decided by the owner, don't re-litigate)
-- A web app for learning **Spanish and Japanese**. Language-agnostic core.
+- **Name: Mono** (provisional; a trademark and domain check is still to do). The name lives in one
+  constant, `frontend/lib/brand.ts`. Mono is ものmono, "thing", in Japanese, and in Spain mono means
+  "monkey" and "cute" (¡qué mono!).
+- A web app for learning **Spanish and Japanese, as two separate courses** at their own addresses
+  (`/es/…`, `/ja/…`), each with its own colour, progress and deck. Account, Login and Privacy are shared.
+  Language-agnostic core.
 - **Paid, with a free tier** (Dec 2026 decision, replaces "free + donations"): Free teaches the basics
   (kana, units 1–5, a survival phrasebook); **Plus** unlocks everything; **Pro** adds Kai later.
+  Plans are **per language**, with a bundle for both.
   Later, more content becomes free with ads. Maths and prices: `docs/BUSINESS_MODEL.md`.
 - **Spanish in two variants**: Latin American (`es-419`, today's default) and Spain (`es-ES`).
   Plan: `docs/SPANISH_VARIANTS.md`.
@@ -23,7 +29,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - Typed answers are checked kindly ("almost" for accents, long vowels, particles and typos; kana, kanji or romaji accepted; Spanish digits accepted).
   - Mistakes come back at the end of a lesson; finished lessons add their words to the FSRS deck; a Today box suggests what to do next.
 - **Also built:**
-  - Talk with Kai (`/talk`, voice, needs the LLM)
+  - Talk with Kai (`/es/talk`, `/ja/talk`; voice, needs the LLM)
   - placement, roleplays
   - reading studio with proofreading
   - pronunciation coach (`/speak`)
@@ -45,7 +51,11 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
     - Spanish keeps its accents and ¿¡
     - every exercise is answerable
 - **Frontend** (`frontend/`, Next.js static export):
-  - `app/page.tsx`: course map. `app/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
+  - `app/[lang]/…`: every course page, built once per language (`generateStaticParams` in `app/[lang]/layout.tsx`).
+    Pages get their course from `useCourse()` (`lib/useCourse.ts`) and build links with `coursePath()` (`lib/course.ts`).
+  - `app/page.tsx`: the "which language?" chooser; it sends returning learners to their last course.
+  - `app/[lang]/page.tsx`: course map. `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
+  - `components/NavLinks.tsx`: tab bar, course switcher and the Me sub-links.
   - Check with `npx tsc --noEmit && npm run build`.
 - **Docs:** `README.md`, `docs/PROJECT_PLAN.md` (research and roadmap), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`.
 

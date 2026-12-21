@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import NavLinks, { MeLinks } from "@/components/NavLinks";
 import { api, getMe } from "@/lib/api";
+import { APP_NAME } from "@/lib/brand";
+import { coursePath } from "@/lib/course";
+import { useCourse } from "@/lib/useCourse";
 import type { ActivityDay, ProgressData, Scenario } from "@/lib/types";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -71,7 +74,7 @@ function dayDetail(d: ActivityDay) {
 }
 
 export default function ProgressPage() {
-  const [lang, setLang] = useState("es");
+  const lang = useCourse();
   const [data, setData] = useState<ProgressData | null>(null);
   const [scenarios, setScenarios] = useState<Record<string, Scenario>>({});
   const [hover, setHover] = useState<ActivityDay | null>(null);
@@ -82,7 +85,7 @@ export default function ProgressPage() {
     api(`/api/progress?lang=${code}&tz=${tz}`)
       .then((r) => r.json())
       .then(setData)
-      .catch(() => setError("Can't reach the LanguageMaster server - check your connection."));
+      .catch(() => setError(`Can't reach the ${APP_NAME} server - check your connection.`));
     api(`/api/scenarios?lang=${code}`)
       .then((r) => r.json())
       .then((d) =>
@@ -92,14 +95,12 @@ export default function ProgressPage() {
   }, []);
 
   useEffect(() => {
-    const code = localStorage.getItem("lm_lang") ?? "es";
-    setLang(code);
-    load(code);
-  }, [load]);
+    load(lang);
+  }, [load, lang]);
 
   async function deleteEverything() {
     const ok = window.confirm(
-      "Delete all your LanguageMaster data — conversations, review deck, texts, and " +
+      `Delete all your ${APP_NAME} data — conversations, review deck, texts, and ` +
         "progress — in every language? This can't be undone.",
     );
     if (!ok) return;
@@ -127,20 +128,8 @@ export default function ProgressPage() {
     <>
       <header className="topbar">
         <h1>
-          LanguageMaster <span>· your progress</span>
+          {APP_NAME} <span>· your progress</span>
         </h1>
-        <select
-          value={lang}
-          aria-label="Language"
-          onChange={(e) => {
-            setLang(e.target.value);
-            localStorage.setItem("lm_lang", e.target.value);
-            load(e.target.value);
-          }}
-        >
-          <option value="es">Spanish</option>
-          <option value="ja">Japanese</option>
-        </select>
         <NavLinks />
       </header>
       <MeLinks />
@@ -314,7 +303,7 @@ export default function ProgressPage() {
                 <h2>Sounds to work on</h2>
                 {!data.pronunciation || data.pronunciation.attempts === 0 ? (
                   <p className="muted">
-                    Practise saying a few sentences on the <a href="/speak">Speak</a> page and
+                    Practise saying a few sentences on the <a href={coursePath(lang, "/speak")}>Speak</a> page and
                     the sounds worth working on will show up here.
                   </p>
                 ) : (
@@ -328,7 +317,7 @@ export default function ProgressPage() {
                       {data.pronunciation.issues.map((p) => (
                         <li key={p.id}>
                           <div className="meter-head">
-                            <a href="/speak">{p.title}</a>
+                            <a href={coursePath(lang, "/speak")}>{p.title}</a>
                             <span className="meter-count">{p.count}×</span>
                           </div>
                           <div className="meter-track" aria-hidden="true">
@@ -350,7 +339,7 @@ export default function ProgressPage() {
                 <h2>Your level</h2>
                 {data.level_history.length === 0 ? (
                   <p className="muted">
-                    Take the <a href="/onboarding">placement check</a> to set your level.
+                    Take the <a href={coursePath(lang, "/onboarding")}>placement check</a> to set your level.
                   </p>
                 ) : (
                   <ol className="timeline">

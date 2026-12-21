@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import NavLinks from "@/components/NavLinks";
 import { api, errorText, getMe } from "@/lib/api";
 import type { Me } from "@/lib/types";
+import { APP_NAME } from "@/lib/brand";
 
 export default function LoginPage() {
   const [me, setMe] = useState<Me | null>(null);
@@ -55,7 +56,7 @@ export default function LoginPage() {
     <>
       <header className="topbar">
         <h1>
-          LanguageMaster <span>· sign in</span>
+          {APP_NAME} <span>· sign in</span>
         </h1>
         <NavLinks />
       </header>

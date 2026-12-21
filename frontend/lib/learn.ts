@@ -1,4 +1,5 @@
 import { BACKEND_URL } from "@/lib/config";
+import { type CourseCode, coursePath } from "@/lib/course";
 
 /** Course audio is cached on the server and in the browser, so the same URL
  * for the same sentence matters: always build it here. */
@@ -21,10 +22,12 @@ export function stopAudio(): void {
   current = null;
 }
 
-export const LANG_NAMES: Record<string, string> = { es: "Spanish", ja: "Japanese" };
-
-export function lessonHref(r: { type: "kana"; id: string } | { type: "unit"; id: string; lesson: string }): string {
-  return r.type === "kana" ? `/learn/?kana=${r.id}` : `/learn/?unit=${r.id}&lesson=${r.lesson}`;
+export function lessonHref(
+  lang: CourseCode,
+  r: { type: "kana"; id: string } | { type: "unit"; id: string; lesson: string },
+): string {
+  const q = r.type === "kana" ? `kana=${encodeURIComponent(r.id)}` : `unit=${encodeURIComponent(r.id)}&lesson=${encodeURIComponent(r.lesson)}`;
+  return coursePath(lang, `/learn?${q}`);
 }
 
 /** Tiny, safe markdown for grammar notes: **bold** and *italic* only. */

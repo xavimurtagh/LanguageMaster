@@ -5,8 +5,11 @@ import NavLinks from "@/components/NavLinks";
 import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { api } from "@/lib/api";
+import { coursePath } from "@/lib/course";
+import { useCourse } from "@/lib/useCourse";
 import { useRecorder } from "@/lib/useRecorder";
 import type { Profile, PronAssessment, PronIssue, PronPractice, RubySeg } from "@/lib/types";
+import { APP_NAME } from "@/lib/brand";
 
 const LANG_NAMES: Record<string, string> = { es: "Spanish", ja: "Japanese" };
 const STATUS = {
@@ -33,7 +36,7 @@ async function errorText(resp: Response): Promise<string> {
 }
 
 export default function SpeakPage() {
-  const [lang, setLang] = useState("es");
+  const lang = useCourse();
   const [level, setLevel] = useState("A2");
   const [practice, setPractice] = useState<PronPractice | null>(null);
   const [phrase, setPhrase] = useState("");
@@ -59,15 +62,14 @@ export default function SpeakPage() {
       setPhrase(text);
       setResult(null);
       setError(null);
-      history.replaceState(null, "", `/speak?text=${encodeURIComponent(text)}`);
+      history.replaceState(null, "", coursePath(lang, `/speak?text=${encodeURIComponent(text)}`));
     },
-    [],
+    [lang],
   );
 
   useEffect(() => {
     audioRef.current = new AudioQueue();
-    const code = localStorage.getItem("lm_lang") ?? "es";
-    setLang(code);
+    const code = lang;
     setLevel(localStorage.getItem("lm_level") ?? "A2");
     api(`/api/profile?lang=${code}`)
       .then((r) => r.json())
@@ -77,7 +79,7 @@ export default function SpeakPage() {
     const text = new URLSearchParams(window.location.search).get("text");
     if (text) setPhrase(text);
     return () => audioRef.current?.clear();
-  }, [loadPractice]);
+  }, [loadPractice, lang]);
 
   // Furigana for the sentence being practised.
   useEffect(() => {
@@ -120,7 +122,7 @@ export default function SpeakPage() {
         setResult(await resp.json());
         loadPractice(lang);
       } catch {
-        setError("Can't reach the LanguageMaster server - check your connection.");
+        setError(`Can't reach the ${APP_NAME} server - check your connection.`);
       } finally {
         setBusy(false);
       }
@@ -162,7 +164,7 @@ export default function SpeakPage() {
     <>
       <header className="topbar">
         <h1>
-          LanguageMaster <span>· speak with Kai</span>
+          {APP_NAME} <span>· speak with Kai</span>
         </h1>
         <span className="muted">
           {LANG_NAMES[lang] ?? lang} · {level}

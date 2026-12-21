@@ -18,7 +18,8 @@ change; re-check them on the day you set yours. The calculation is in the append
 | Offline (PWA) | No | Yes | Yes |
 | Kai, the AI conversation partner | 1 taster conversation | No | 300 min a month |
 | Ads | None in phase 1; between lessons in phase 2 | Never | Never |
-| Price | €0 | **€4.99 a month or €39.99 a year** | **€11.99 a month or €79.99 a year** |
+| Price, one language | €0 | **€4.99 a month or €39.99 a year** | **€11.99 a month or €79.99 a year** |
+| Price, both languages | €0 | **€6.99 a month or €54.99 a year** | **€14.99 a month or €99.99 a year** |
 
 Why units 1–5 are free: they are the survival layer (greetings, where you're from, how are you, family,
 café in Spanish; introductions, origin, "what is this", prices, daily verbs in Japanese). That is 25 lessons,
@@ -26,6 +27,11 @@ two to four weeks at a lesson a day: long enough to form a habit and feel real p
 to pay (value before the ask), short enough that the paywall comes while motivation is high.
 The **Survival phrasebook** (about 150 phrases with audio, no exercises) makes the free tier useful to a
 traveller even if they never upgrade, which is good for word of mouth.
+
+**Each language is its own course** (`/es/…` and `/ja/…`, decided Dec 2026), so Plus and Pro are
+bought **per language**, with a bundle for both at about 30% off two single plans. Most people learn
+one language; the bundle catches the few who learn both without a third decision for everyone else
+(the paywall shows "this language" first and "both" as the second option).
 
 Launch with **Free and Plus only**. Two choices are easier than three (Hick's law), and Plus costs almost
 nothing to serve, so every Plus subscriber is profit. Add Pro when Kai is ready and a GPU is justified
@@ -70,7 +76,10 @@ cheaper (about 1.9% + €0.25) but then you register for and file EU VAT (OSS) y
 | Pro monthly | €11.99 | €8.85 | €9.43 | €8.42 |
 | Pro yearly | €79.99 | €5.14 | €5.36 | €4.68 |
 
-Mixing 70% yearly and 30% monthly, an average Plus subscriber brings in about **€2.81 a month**.
+Bundles: Plus for both languages brings in €4.97 a month (monthly) or €3.52 (yearly); Pro for both,
+€6.43 a month on the yearly plan.
+
+Mixing 70% yearly and 30% monthly, an average one-language Plus subscriber brings in about **€2.81 a month**.
 
 **Break-even.** Without Kai, €20 a month of costs needs **8 Plus subscribers**. With one Kai GPU, the GPU
 alone needs about **40 Pro subscribers on yearly plans** (€5.14 − €0.64 worst-case use = €4.50 margin each).
@@ -127,8 +136,9 @@ funding development.
 
 ## 7. What has to be built
 
-1. **Entitlements on the server**: a `plan` field on the user (free, plus, pro, with expiry), and checks in
-   `/api/learn/*` so locked units return 402 with a reason; the frontend never decides on its own.
+1. **Entitlements on the server**: one row per course the user has paid for (course, plan: plus or pro,
+   expiry), and checks in `/api/learn/*` so locked units return 402 with a reason; the frontend never
+   decides on its own. A bundle writes a row for each course.
 2. **Payment webhooks** (Paddle): subscription created, renewed, cancelled, refunded update `plan`. Verify
    signatures; make handlers idempotent.
 3. **Paywall screen** (see `docs/design/drafts.html`, frame 5), shown when a learner opens unit 6, and from

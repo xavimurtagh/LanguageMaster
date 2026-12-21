@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Fraunces } from "next/font/google";
 import "./globals.css";
+import { APP_NAME } from "@/lib/brand";
 
 // Downloaded at build time and served from our own origin: no requests to Google.
 const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-fraunces", display: "swap" });
@@ -12,7 +13,7 @@ const atkinson = Atkinson_Hyperlegible({
 });
 
 export const metadata: Metadata = {
-  title: "LanguageMaster",
+  title: APP_NAME,
   description: "Learn Spanish and Japanese: real grammar, real speaking, kind feedback",
 };
 

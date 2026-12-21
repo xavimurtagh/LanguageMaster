@@ -299,6 +299,48 @@ ruby rt { font-size: 0.55em; color: var(--dim); }
   }
   body:has(.tabbar) { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
 }
+/* ---- courses: each language has its own address and a colour of its own ---- */
+:root { --course: var(--bad); --course-bg: var(--bad-bg); }
+[data-course="es"] { --course: #c8442e; --course-bg: var(--bad-bg); }
+[data-course="ja"] { --course: #3b4a9e; --course-bg: var(--indigo-bg); }
+@media (prefers-color-scheme: dark) {
+  [data-course="es"] { --course: #ff8a75; }
+  [data-course="ja"] { --course: #9fb0ff; }
+}
+.course .topbar { box-shadow: inset 0 5px 0 var(--course); padding-top: calc(0.75rem + 5px); }
+.course-switch { position: relative; }
+.course-switch summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem;
+  padding: 0.35rem 0.9rem; border: 2px solid var(--outline); border-radius: 999px; background: var(--course-bg);
+  font-weight: 700; box-shadow: 0 var(--press) 0 var(--outline);
+}
+.course-switch summary::-webkit-details-marker { display: none; }
+.course-switch ul {
+  position: absolute; z-index: 30; right: 0; top: calc(100% + 0.5rem); min-width: 13rem; max-width: calc(100vw - 2rem); margin: 0; padding: 0.4rem;
+  list-style: none; background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--outline);
+}
+.course-switch a {
+  display: flex; align-items: baseline; gap: 0.5rem; padding: 0.6rem 0.7rem; border-radius: 8px; color: var(--ink);
+  text-decoration: none; font-weight: 700; border-left: 5px solid var(--course);
+}
+.course-switch a:hover { background: var(--sunken); }
+.course-switch a[aria-current="true"] { background: var(--course-bg); }
+.course-switch small { color: var(--dim); font-weight: 400; }
+
+.choose-shell { max-width: 760px; margin: 0 auto; padding: 3rem 1.25rem; }
+.choose-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; margin: 0 0 1.5rem; }
+.choose-shell h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 1.5rem; }
+.choose-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.choose-card {
+  display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem; color: var(--ink); text-decoration: none;
+  background: var(--card); border: 2px solid var(--outline); border-radius: 18px; box-shadow: 0 5px 0 var(--outline);
+  border-top: 10px solid var(--course); transition: transform 60ms, box-shadow 60ms;
+}
+.choose-card:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--outline); }
+.choose-card b { font-size: 1.15rem; }
+.choose-hello { font-family: var(--font-display); font-weight: 700; font-size: 2rem; }
+
 .sublinks { display: flex; flex-wrap: wrap; gap: 0.4rem; max-width: 1100px; margin: 0.9rem auto 0; padding: 0 1rem; }
 .sublinks a {
   padding: 0.35rem 0.8rem; border-radius: 999px; border: 2px solid var(--line); color: var(--ink);
@@ -481,9 +523,6 @@ a.button {
 .audio-btns { display: inline-flex; gap: 0.3rem; vertical-align: middle; margin-left: 0.35rem; }
 
 .learn-main { max-width: 760px; margin: 0 auto; padding: 1rem; }
-.lang-tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-.lang-tabs button { border-radius: 999px; padding: 0.4rem 1rem; }
-.lang-tabs button.active { background: var(--sun-bg); font-weight: 700; box-shadow: 0 var(--press) 0 var(--outline), inset 0 0 0 1px var(--outline); }
 
 .today h2 { font-size: 1.05rem; margin: 0 0 0.6rem; }
 .today-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; }
