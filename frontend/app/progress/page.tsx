@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import NavLinks from "@/components/NavLinks";
+import NavLinks, { MeLinks } from "@/components/NavLinks";
 import { api, getMe } from "@/lib/api";
 import type { ActivityDay, ProgressData, Scenario } from "@/lib/types";
 
@@ -143,6 +143,7 @@ export default function ProgressPage() {
         </select>
         <NavLinks />
       </header>
+      <MeLinks />
 
       <main className="progress-page">
         {error && <p className="error-text">{error}</p>}

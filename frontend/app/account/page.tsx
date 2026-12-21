@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import NavLinks from "@/components/NavLinks";
+import NavLinks, { MeLinks } from "@/components/NavLinks";
 import { api, errorText, getMe } from "@/lib/api";
 import type { Me } from "@/lib/types";
 
@@ -87,6 +87,7 @@ export default function AccountPage() {
         </h1>
         <NavLinks />
       </header>
+      <MeLinks />
       <main className="onboard-shell">
         <section className="onboard-card account-card">
           {error && <p className="error-text" role="alert">{error}</p>}

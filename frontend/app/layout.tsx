@@ -16,7 +16,12 @@ export const metadata: Metadata = {
   description: "Learn Spanish and Japanese: real grammar, real speaking, kind feedback",
 };
 
-export const viewport: Viewport = { themeColor: "#fbf5ea" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbf5ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#141b25" },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -171,6 +171,11 @@ export default function LearnPage() {
                     <span className="today-sub">spaced repetition keeps them</span>
                   </a>
                 )}
+                <a className="today-item" href="/read">
+                  <span className="today-kicker">Read</span>
+                  <b>A short story</b>
+                  <span className="today-sub">tap any word for its meaning</span>
+                </a>
                 <a className="today-item" href="/talk">
                   <span className="today-kicker">Practise</span>
                   <b>Talk with Kai</b>

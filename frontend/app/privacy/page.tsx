@@ -1,4 +1,4 @@
-import NavLinks from "@/components/NavLinks";
+import NavLinks, { MeLinks } from "@/components/NavLinks";
 
 export const metadata = { title: "Privacy - LanguageMaster" };
 
@@ -11,6 +11,7 @@ export default function PrivacyPage() {
         </h1>
         <NavLinks />
       </header>
+      <MeLinks />
       <main className="onboard-shell">
         <article className="onboard-card prose">
           <h2>Privacy, in plain words</h2>

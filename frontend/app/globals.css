@@ -13,10 +13,10 @@
   --outline: var(--ink);     /* borders of things you can press */
   --sun: #f6c445;
   --sun-bg: #fcebc0;
-  --ok: #2e7d4f;             /* 4.6:1 on paper */
+  --ok: #276b43;             /* 5.9:1 on paper, 5.4:1 on --ok-bg */
   --ok-bg: #ddefe2;
   --bad: #c8442e;            /* white on it: 4.9:1 */
-  --bad-ink: #bf3f2a;        /* as text on paper: 4.9:1 */
+  --bad-ink: #ad3824;        /* as text: 5.8:1 on paper, 4.8:1 on --bad-bg */
   --bad-bg: #f9dcd4;
   --link: #3b4a9e;           /* 7.3:1 on paper */
   --indigo-bg: #e2e5f6;
@@ -41,6 +41,31 @@
   --danger: var(--bad);
   --me: var(--indigo-bg);
   --buddy: var(--sunken);
+}
+
+/* Dark mode: the same system, inverted (ink becomes the light colour). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #141b25;
+    --card: #1c2531;
+    --sunken: #232e3c;
+    --ink: #f1eadc;
+    --dim: #a7b1bf;
+    --line: #334154;
+    --outline: #7d8ba0;
+    --sun-bg: #3d3216;
+    --ok: #6fcf97;
+    --ok-bg: #1d3a2a;
+    --bad-ink: #ff8a75;
+    --bad-bg: #42201b;
+    --link: #9fb0ff;
+    --indigo-bg: #262f55;
+    --heat-1: #1f4a33;
+    --heat-2: #2d7049;
+    --heat-3: #4ca36c;
+    --heat-4: #85d3a0;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -250,11 +275,36 @@ ruby rt { font-size: 0.55em; color: var(--dim); }
 .review-done { color: var(--dim); margin-top: 3rem; text-align: center; }
 .review-count { color: var(--dim); font-size: 0.85rem; margin-top: 1rem; }
 
-/* ---- navigation ---- */
-.nav-links { display: flex; gap: 0.9rem; flex-wrap: wrap; }
-.nav-links a { text-decoration: none; color: var(--dim); padding: 0.2rem 0; border-bottom: 2px solid transparent; }
-.nav-links a:hover { color: var(--ink); }
-.nav-links a[aria-current="page"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+/* ---- navigation: labelled tabs; a bottom bar on phones ---- */
+.tabbar { display: flex; gap: 0.25rem; }
+.tabbar a {
+  display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; border-radius: var(--radius);
+  color: var(--dim); text-decoration: none; font-weight: 700; border: 2px solid transparent;
+}
+.tabbar a:hover { color: var(--ink); }
+.tabbar a[aria-current="page"] { color: var(--ink); background: var(--sun-bg); border-color: var(--outline); }
+@media (max-width: 820px) {
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0; background: var(--card); border-top: 2px solid var(--outline);
+    padding: 0.3rem 0.25rem calc(0.4rem + env(safe-area-inset-bottom));
+  }
+  .tabbar a {
+    flex-direction: column; gap: 0.1rem; min-height: 3.4rem; justify-content: center; padding: 0.2rem;
+    font-size: 0.75rem; border: none; position: relative;
+  }
+  .tabbar a[aria-current="page"] { background: none; }
+  .tabbar a[aria-current="page"]::before {
+    content: ""; position: absolute; top: -0.3rem; width: 1.8rem; height: 4px; border-radius: 0 0 4px 4px; background: var(--ink);
+  }
+  body:has(.tabbar) { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+}
+.sublinks { display: flex; flex-wrap: wrap; gap: 0.4rem; max-width: 1100px; margin: 0.9rem auto 0; padding: 0 1rem; }
+.sublinks a {
+  padding: 0.35rem 0.8rem; border-radius: 999px; border: 2px solid var(--line); color: var(--ink);
+  text-decoration: none; font-size: 0.9rem;
+}
+.sublinks a[aria-current="page"] { border-color: var(--outline); background: var(--sun-bg); font-weight: 700; }
 
 .error-text { color: var(--bad-ink); font-size: 0.9rem; }
 button.wide { width: 100%; margin-top: 0.75rem; }
@@ -326,7 +376,7 @@ button.word:hover, button.word:focus-visible { background: var(--sun-bg); outlin
 .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
 .stat { background: var(--panel); border-radius: 0.75rem; padding: 0.9rem 1rem; }
 .stat-label { color: var(--dim); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
-.stat-value { font-size: 2.2rem; font-weight: 600; margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+.stat-value { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
 .stat-sub { color: var(--dim); font-size: 0.85rem; }
 .calendar { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 0.4rem; }
 .cal-row { display: grid; grid-template-columns: repeat(7, 28px); gap: 4px; }
