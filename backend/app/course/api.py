@@ -265,10 +265,14 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
 _locks: dict[str, asyncio.Lock] = {}
 
 
+_VOICE_VERSION = 2
+
+
 def _cache_path(lang: str, accent: str, text: str, speed: float) -> Path:
-    # Keyed by the accent espeak uses (tts_lang): Japanese and Spain's Spanish ("es")
-    # keep the keys they always had; Latin American Spanish ("es-419") gets its own.
-    key = hashlib.sha256(f"{settings.providers}|{accent}|{speed}|{text}".encode()).hexdigest()
+    # Keyed by the accent espeak uses (tts_lang): Spain's Spanish is "es", Latin
+    # American Spanish "es-419".
+    # `_VOICE_VERSION` goes up when the same text is said better, so old audio isn't served.
+    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{accent}|{speed}|{text}".encode()).hexdigest()
     return Path(settings.audio_cache_dir) / lang / f"{key[:2]}" / f"{key}.wav"
 
 

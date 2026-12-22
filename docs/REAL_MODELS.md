@@ -216,6 +216,21 @@ for the particle を (same sound). An assessment takes about 2 s on CPU. A real
 browser microphone recording (Chromium fed the audio as a fake mic) went through
 the whole page: `docs/screenshots/real-06-speak-es.png`, `real-07-speak-ja.png`.
 
+### 12. One-word phrases (unit 1's speaking steps)
+Asking for single words showed three faults that whole sentences had hidden:
+- **The voice.** Lines opening on a vowel got a consonant in front: "hola" was heard as "vola" or "gola"
+  by both recognizers, in every Spanish voice. The app now has the voice say "Bueno." first and cuts that
+  off (`tts_kokoro.py`). `_VOICE_VERSION` in `course/api.py` retires the old cached audio.
+- **The coach.** On two or three words the phoneme recognizer mishears native vowels and adds sounds at
+  the edges. In phrases of up to three words, a word Whisper understood is now marked only for an English
+  r, an l for ll, or a spoken h.
+- **The install.** `av` 19 removed an option that faster-whisper 1.2 passes, so no recording could be
+  opened. `av` is held below 19.
+
+Every line a learner says in unit 1, by native voices with four different names (201 words): **191 clear,
+10 "close", none "not understood"**. A strongly English-accented voice still gets corrected on most words.
+These are synthetic voices; real learners come next (`LEARNER_TEST.md`).
+
 ## Known limitations (still true)
 
 - **8B-model grammar slips.** Kai occasionally makes a learner-level mistake

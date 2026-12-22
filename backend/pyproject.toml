@@ -25,6 +25,7 @@ dev = ["pytest>=8"]
 # Real local models. Not needed for mock mode or tests.
 local = [
     "faster-whisper>=1.0",
+    "av<19",  # faster-whisper 1.2 can't open recordings with av 19 (it dropped an option it passes)
     "kokoro-onnx>=0.6",
     # Japanese TTS: Kokoro's espeak phonemizer can't read Japanese; see
     # app/providers/ja_phonemes.py. pyopenjtalk fetches its dictionary on first use.

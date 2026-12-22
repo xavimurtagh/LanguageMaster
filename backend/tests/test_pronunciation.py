@@ -63,6 +63,23 @@ def test_regional_accents_are_not_penalized():
     assert a.issues == []
 
 
+def test_short_phrases_are_not_nitpicked():
+    """Real recognizer outputs for native voices saying a phrase on its own: understood,
+    but with a vowel misheard or a sound added at the edge."""
+    for text, heard in [("de nada", "d ɨ n a ð ʌ r"), ("mucho gusto", "m u tʃ ʃ ɑ ɡ u s t o"),
+                        ("buenos días", "b e n o s d i a s"), ("hola", "o l a s")]:
+        a = assess_spanish(text, text, heard.split())
+        assert a.clear == a.total and a.issues == [], (text, a.words)
+    # The clear English-speaker habits still show, and so does not being understood.
+    assert assess_spanish("gracias", "gracias", "ɡ ɹ a s i a s".split()).issues[0]["id"] == "es_r"
+    assert assess_spanish("me llamo", "me llamo", "m e l a m o".split()).issues[0]["id"] == "es_ll"
+    assert assess_spanish("de nada", "donado", "d ə n ɛ d ə".split()).clear == 0
+    # In a longer sentence, vowels count as before.
+    long = assess_spanish("Hola, me llamo Ana y soy de aquí.", "hola me llamo ana y soy de aqui",
+                          "o l ə m e ʝ a m o a n a i s o i d e a k i".split())
+    assert by_word(long)["Hola"].status == "close"
+
+
 def test_the_learners_own_name_is_not_judged():
     """ "Me llamo …" is finished with a name the coach can't know: its sounds must not
     count against "llamo", also when the name ends in the same vowel."""
@@ -73,7 +90,9 @@ def test_the_learners_own_name_is_not_judged():
     a = assess_spanish("Hola, me llamo …", "hola me john", "o l a m aɪ dʒ ɑ n".split())
     assert by_word(a)["llamo"].status == "unclear"
     # And without the … extra sounds count, as before.
-    assert assess_spanish("Hola, me llamo", "hola me llamo john pablo", said).clear < 3
+    said = "o l a j o m e ʝ a m o dʒ ɑ n p a b l o".split()
+    assert assess_spanish("Hola, yo me llamo", "hola yo me llamo john pablo", said).clear < 4
+    assert assess_spanish("Hola, yo me llamo …", "hola yo me llamo john pablo", said).clear == 4
 
 
 # --------------------------------------------------------------------------- Japanese

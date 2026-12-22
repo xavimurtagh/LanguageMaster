@@ -1,6 +1,7 @@
 import asyncio
 import threading
 import io
+import re
 import struct
 import wave
 
@@ -17,6 +18,32 @@ def pcm_float_to_wav(samples, sample_rate: int) -> bytes:
         ints = (max(-32768, min(32767, int(s * 32767))) for s in samples)
         w.writeframes(b"".join(struct.pack("<h", i) for i in ints))
     return buf.getvalue()
+
+
+# The Spanish voices need a running start for lines that open on a vowel: without it a
+# consonant appears in front ("hola" as "vola"). So the voice says a word first, pauses,
+# and that part is cut off.
+_LEAD_IN = "Bueno. "
+_OPENS_ON_VOWEL = re.compile(r"\W*h?[aeiouáéíóú]", re.I)
+_FRAME_S = 0.01
+_MIN_PAUSE_S = 0.05  # measured: 0.05-0.14 s, about 0.45 s in at normal speed
+_PAUSE_BY_S = 0.56  # at normal speed; a later pause belongs to the phrase: don't cut there
+
+
+def after_the_pause(samples, sample_rate: int, speed: float = 1.0):
+    """What follows the pause after the lead-in; None if there is no clear one."""
+    frame = int(sample_rate * _FRAME_S)
+    peaks = [max(abs(float(s)) for s in samples[i:i + frame]) for i in range(0, len(samples) - frame + 1, frame)]
+    if not peaks or max(peaks) == 0:
+        return None
+    floor = 0.05 * max(peaks)
+    loud = [i for i, p in enumerate(peaks) if p >= floor]
+    pause, start = next(
+        ((a, b) for a, b in zip(loud, loud[1:]) if b - a - 1 >= round(_MIN_PAUSE_S / _FRAME_S)), (None, None)
+    )
+    if pause is None or pause * _FRAME_S > _PAUSE_BY_S / speed:
+        return None
+    return samples[max(0, start - 3) * frame:]  # keep 30 ms, so the first sound isn't clipped
 
 
 class KokoroTTS:
@@ -54,12 +81,17 @@ class KokoroTTS:
                 return pcm_float_to_wav([], 24000)
         else:
             is_phonemes = False
-        with self._lock:  # one ONNX run at a time; it already uses every core
-            samples, sample_rate = self._kokoro.create(
-                text,
-                voice=lang.tts_voice,
-                speed=speed,
-                lang=lang.tts_lang,
-                is_phonemes=is_phonemes,
-            )
+
+        def say(what: str):
+            with self._lock:  # one ONNX run at a time; it already uses every core
+                return self._kokoro.create(
+                    what, voice=lang.tts_voice, speed=speed, lang=lang.tts_lang, is_phonemes=is_phonemes
+                )
+
+        if lang.code == "es" and _OPENS_ON_VOWEL.match(text):
+            samples, sample_rate = say(f"{_LEAD_IN}{text}" if text[-1:] in ".!?" else f"{_LEAD_IN}{text}.")
+            phrase = after_the_pause(samples, sample_rate, speed)
+            if phrase is not None:
+                return pcm_float_to_wav(phrase, sample_rate)
+        samples, sample_rate = say(text)
         return pcm_float_to_wav(samples, sample_rate)

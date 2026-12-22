@@ -164,6 +164,13 @@ def _classify_es(op: str, expected: str | None, heard: str | None, word: str, fi
     return "es_sound"
 
 
+# In a word or three the recognizer has little to go on: it misheard native voices'
+# vowels and added sounds at the edges (docs/REAL_MODELS.md). There, a word that was
+# understood is only marked for the differences it gets right even so.
+_SHORT_WORDS = 3
+_SURE_WHEN_SHORT = {"es_r", "es_ll", "es_silent_h"}
+
+
 def assess_spanish(
     text: str, heard_text: str, phones: list[str] | None, distincion: bool = False
 ) -> Assessment:
@@ -188,6 +195,8 @@ def assess_spanish(
             first = all(s.op == "ins" for s in wa.steps[:k])
             issues.append(_classify_es(step.op, step.expected, step.heard, w, first))
             sounds.append(f"{step.expected or '∅'}→{step.heard or '∅'}")
+        if len(words) <= _SHORT_WORDS and i in understood:
+            issues = [x for x in issues if x in _SURE_WHEN_SHORT]
         if not issues:
             status = "good"
         elif i in understood:

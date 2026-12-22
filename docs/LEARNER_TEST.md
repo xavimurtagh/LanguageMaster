@@ -1,0 +1,185 @@
+# Learner test: Spanish unit 1
+
+**The question:** after two lessons (about 15 minutes of learning, to be confirmed), can a complete
+beginner greet someone, say their name and ask for the other person's, out loud, without the app?
+And can they still do it the next day?
+
+**You need:** 5 people, one laptop with a microphone and Chrome, a quiet room, 40 minutes each, and
+a 5-minute call the next day.
+
+## Who to ask
+- Adults who have never studied Spanish. "Hola" and "gracias" from TV are fine.
+- People who will be honest with you. Avoid anyone who helped with the app.
+- Different ages and phone habits. At least one who says they are "bad at languages".
+
+## Before the first person
+1. Have the app running with real voices (see *Set-up* below).
+2. Do lessons 1 and 2 yourself on that laptop. The voices are made the first time and kept, so this
+   also makes everything load quickly for your testers.
+3. Ask a Spanish speaker to read the list at the end.
+
+## The session
+Open a **new private window for each person**, so everyone starts from zero.
+
+1. **Say this (1 min).** "We're testing the app, not you. If something is confusing, that's what I
+   need to know. Please think out loud. I can't help while you're using it." Ask if you may take
+   notes. Don't write down their name: call them A, B, C, D, E.
+2. **Before (2 min).** Do the role-play below once. Most will score close to 0. That is the
+   comparison: without it you can't say what the app taught.
+3. **Use the app (20–25 min).** Give them the link and say only: "Please do the first two lessons."
+   Write down the start and end time of each lesson, and every time they stop, sigh, go back, or ask
+   you something. **Don't help.** If they are stuck for a full minute, help and write "stuck".
+4. **Straight after (3 min).** Close the laptop. Do the role-play again.
+5. **Talk (5 min).** Ask:
+   - What did you learn?
+   - Was there a moment you felt lost? Or silly?
+   - What was it like to speak out loud to it?
+   - Did the feedback on your speaking feel fair?
+   - Would you do lesson 3 tomorrow if I didn't ask? Why, or why not?
+6. **Agree a call for tomorrow.** Say "a couple of questions about the app". Don't mention a test, or
+   they'll revise.
+
+## The role-play
+You're a new neighbour. Speak normally and smile. Give the English hint only if they are silent for
+10 seconds.
+
+| | You | They should | Hint |
+|---|---|---|---|
+| 1 | "¡Hola!" | greet you | "Say hi." |
+| 2 | "Me llamo …" (your name). "¿Cómo te llamas?" | say their name with *me llamo* | "Tell me your name in Spanish." |
+| 3 | Look at an imaginary friend beside you | ask *¿cómo te llamas?* | "Ask for his name." |
+| 4 | "Me llamo Carlos." | say *mucho gusto* | "Say it's nice to meet him." |
+| 5 | "¡Adiós!" | say *adiós* or *hasta luego* | "Say goodbye." |
+
+**Score each: 2** = without the hint, a Spanish speaker would understand. **1** = with the hint.
+**0** = not said, or not understandable. Accent and small slips don't matter. Maximum 10.
+
+## The next day
+Call, and do the same role-play without any practice first. Then ask: "Did you use or think of any
+Spanish since yesterday?"
+
+## Score sheet
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| Role-play before (0–10) | | | | | |
+| Lesson 1, minutes | | | | | |
+| Lesson 2, minutes | | | | | |
+| Times stuck, and where | | | | | |
+| Speaking steps skipped | | | | | |
+| Role-play straight after (0–10) | | | | | |
+| Role-play next day (0–10) | | | | | |
+| Would do lesson 3? | | | | | |
+
+## Decide with this (fixed before you start)
+
+| What you see | What it means | Do next |
+|---|---|---|
+| 4 or 5 people score **2 on items 2 and 3 the next day** | It sticks | Convert units 2–5 the same way |
+| High straight after, low the next day | It teaches, but doesn't last | Add spoken recall at the start of the next lesson before converting more |
+| Low straight after | The lesson isn't working | Change unit 1 and test again with new people |
+| 2 or more people stuck in the same place | The screen is at fault, not them | Fix that first, whatever the scores |
+| 2 or more people skip the speaking | They feel watched, or don't trust it | Ask why, and fix that before anything else |
+
+**What five people can't tell you:** whether this is better than another app, or a success rate you
+could advertise. They will show you most of the big problems, which is what you need now.
+
+## Set-up (once, by whoever runs the code)
+Lessons need only the speech models (about 1.2 GB), not the large AI model. The Talk and Read pages
+won't work without that one, so keep testers in Learn. Use the laptop itself: browsers only allow the
+microphone on `localhost` or a secure (https) address, so a phone on the same Wi-Fi won't work.
+Needs Node 20 or newer and **Python 3.11 or 3.12** (the speech parts don't install on 3.13 yet).
+
+```bash
+cd frontend && npm install && npm run build && cd ../backend
+python3.12 -m venv .venv && .venv/bin/pip install -e ".[local]"
+.venv/bin/python scripts/fetch_models.py
+```
+
+Then, each time (the very first start also downloads the speech recogniser, about 500 MB):
+
+```bash
+LM_PROVIDERS=local LM_FRONTEND_DIR=../frontend/out LM_DB_PATH=learner-test.db .venv/bin/uvicorn app.main:app --port 8000
+```
+
+Open <http://localhost:8000/es/> in a private window and allow the microphone. Afterwards, delete
+`learner-test.db`: it holds the testers' progress. Recordings of their voice are never stored.
+
+## For the Spanish speaker
+Read each line as if you heard it in the situation. Mark anything that sounds wrong, stiff or like a
+textbook, and write what you would say. Please say which country you're from.
+
+**Say your name** (Ana has just moved in. Carlos, from next door, opens his door.)
+
+| Spanish | Who says it, and meaning | OK? |
+|---|---|---|
+| ¡Hola! | Ana: Hi! | |
+| Me llamo Ana. ¿Cómo te llamas? | Ana: My name is Ana. What's your name? | |
+| Me llamo Carlos. | Carlos: My name is Carlos. | |
+| ¡Hola! Me llamo Ana. ¿Cómo te llamas? | Ana: Hi! My name is Ana. What's your name? | |
+| Hola, me llamo … | Learner: Hi, my name is (your name). | |
+| ¡Hola! ¿Cómo te llamas? | Learner: Hi! What's your name? | |
+| Me llamo Lucía. | Lucía: My name is Lucía. | |
+
+**Meet someone and say goodbye** (On the stairs, Carlos meets Lucía from upstairs.)
+
+| Spanish | Who says it, and meaning | OK? |
+|---|---|---|
+| ¡Hola! Me llamo Carlos. ¿Cómo te llamas? | Carlos: Hi! My name is Carlos. What's your name? | |
+| Hola, Carlos. Me llamo Lucía. | Lucía: Hi, Carlos. My name is Lucía. | |
+| Mucho gusto, Lucía. | Carlos: Nice to meet you, Lucía. | |
+| Mucho gusto. | Lucía: Nice to meet you. | |
+| ¡Adiós, Lucía! | Carlos: Goodbye, Lucía! | |
+| ¡Hasta luego! | Lucía: See you later! | |
+| ¡Hola! Me llamo Pedro. ¿Cómo te llamas? | Pedro: Hi! My name is Pedro. What's your name? | |
+| Me llamo … | Learner: My name is (your name). | |
+| ¡Mucho gusto! | Pedro: Nice to meet you! | |
+| Hola, me llamo Lucía. | Lucía: Hi, my name is Lucía. | |
+| ¡Adiós! | Lucía: Goodbye! | |
+
+**Order a coffee** (Ana orders at the café. Eva writes a name on every cup.)
+
+| Spanish | Who says it, and meaning | OK? |
+|---|---|---|
+| Hola. Un café, por favor. | Ana: Hi. A coffee, please. | |
+| ¿Cómo te llamas? | Eva: What's your name? | |
+| Me llamo Ana. | Ana: My name is Ana. | |
+| Un café, Ana. | Eva: A coffee, Ana. | |
+| ¡Gracias! | Ana: Thank you! | |
+| De nada. ¡Hasta luego! | Eva: You're welcome. See you later! | |
+| Un café. | Eva: A coffee. | |
+| De nada. | Eva: You're welcome. | |
+
+**Greet people all day** (One day in the building: morning, afternoon and night.)
+
+| Spanish | Who says it, and meaning | OK? |
+|---|---|---|
+| ¡Buenos días, Carlos! | Ana: Good morning, Carlos! | |
+| ¡Buenos días, Ana! | Carlos: Good morning, Ana! | |
+| Buenas tardes, Ana. | Lucía: Good afternoon, Ana. | |
+| Hola, Lucía. ¡Buenas tardes! | Ana: Hi, Lucía. Good afternoon! | |
+| Buenas noches, Ana. | Carlos: Good night, Ana. | |
+| ¡Buenas noches! ¡Hasta luego! | Ana: Good night! See you later! | |
+| ¡Buenos días! | Carlos: Good morning! | |
+| ¡Buenas tardes! | Lucía: Good afternoon! | |
+| ¡Adiós! ¡Hasta luego! | Ana: Goodbye! See you later! | |
+| ¡Buenas noches, Ana! | Learner: Good night, Ana! | |
+
+**Your first conversation** (A language meet-up in the afternoon. Ana doesn't know anyone yet.)
+
+| Spanish | Who says it, and meaning | OK? |
+|---|---|---|
+| ¡Buenas tardes! Me llamo Ana. ¿Cómo te llamas? | Ana: Good afternoon! My name is Ana. What's your name? | |
+| Hola, Ana. Me llamo Pedro. | Pedro: Hi, Ana. My name is Pedro. | |
+| Mucho gusto, Pedro. | Ana: Nice to meet you, Pedro. | |
+| Mucho gusto. ¿Un café? | Pedro: Nice to meet you. A coffee? | |
+| ¡Un café, por favor! | Ana: A coffee, please! | |
+| ¡Gracias, Pedro! | Ana: Thank you, Pedro! | |
+| ¡Hasta luego, Pedro! | Ana: See you later, Pedro! | |
+| ¡Adiós, Ana! | Pedro: Goodbye, Ana! | |
+| ¡Buenas tardes! Me llamo … | Learner: Good afternoon! My name is (your name). | |
+| Mucho gusto. Me llamo Sofía. | Sofía: Nice to meet you. My name is Sofía. | |
+| Mucho gusto, Sofía. | Learner: Nice to meet you, Sofía. | |
+| ¿Un café? | Sofía: A coffee? | |
+| Un café, por favor. | Learner: A coffee, please. | |
+| ¡Gracias, Sofía! | Learner: Thank you, Sofía! | |

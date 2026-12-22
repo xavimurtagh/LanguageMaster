@@ -108,7 +108,8 @@ mixed practice, then a conversation the learner answers aloud from memory. Tests
 only uses words already met, just introduced or glossed, and that speaking starts within six steps.
 In a `reply`, a final `…` stands for the learner's own name; the coach doesn't judge it.
 To convert a unit: write its scenes, drop its `phrases` and `dialogue`. A new cast member or place needs a
-drawing. Not proven yet: no learner has tried it, and a native speaker hasn't read it.
+drawing. Not proven yet: no learner has tried it, and a native speaker hasn't read it. The plan for both is
+`docs/LEARNER_TEST.md`; its result decides whether more units are converted.
 
 ## Next steps, in priority order
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
