@@ -11,6 +11,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
+from app import billing
 from app.auth import current_user, fair_use
 from app.config import settings
 from app.course import answers, content, exercises, kana
@@ -61,7 +62,7 @@ def _stamped_at(firsts: list[str | None]) -> str | None:
     return max(firsts)
 
 
-def _unit_node(unit: content.Unit, done: dict) -> dict:
+def _unit_node(unit: content.Unit, done: dict, plan: str = "plus") -> dict:
     lessons = _lesson_list(unit, done)
     firsts = [(done.get(f"{unit.id}/{l['id']}") or {}).get("first") for l in lessons]
     return {
@@ -77,6 +78,7 @@ def _unit_node(unit: content.Unit, done: dict) -> dict:
         "done": sum(l["done"] for l in lessons),
         "total": len(lessons),
         "stamped_at": _stamped_at(firsts),
+        "locked": billing.unit_locked(unit.id, unit.lang, plan),
     }
 
 
@@ -97,30 +99,34 @@ def _kana_node(set_id: str, done: dict) -> dict:
     }
 
 
-def course_path(lang: str, done: dict, variant: str | None = None) -> list[dict]:
+def course_path(lang: str, done: dict, variant: str | None = None, plan: str = "plus") -> list[dict]:
     """The course in learning order. For Japanese the kana sets come first and
-    each unit sits right after the kana set it needs."""
+    each unit sits right after the kana set it needs. Kana sets are never locked."""
     units = list(content.units(lang, variant))
     if lang != "ja":
-        return [_unit_node(u, done) for u in units]
+        return [_unit_node(u, done, plan) for u in units]
     path = []
     for set_id in kana.SET_IDS:
         path.append(_kana_node(set_id, done))
-        path.extend(_unit_node(u, done) for u in units if u.after_kana == set_id)
+        path.extend(_unit_node(u, done, plan) for u in units if u.after_kana == set_id)
     placed = {n["id"] for n in path}
-    path.extend(_unit_node(u, done) for u in units if u.id not in placed)
+    path.extend(_unit_node(u, done, plan) for u in units if u.id not in placed)
     return path
 
 
 def _recommended(path: list[dict]) -> dict | None:
-    for node in path:
-        if node["done"] < node["total"]:
-            if node["type"] == "kana":
-                return {"type": "kana", "id": node["id"], "title": node["title"]}
-            lesson = next(l for l in node["lessons"] if not l["done"])
-            return {"type": "unit", "id": node["id"], "title": node["title"],
-                    "lesson": lesson["id"], "lesson_title": lesson["title"]}
-    return None
+    """The first unfinished step the learner can open; if every open one is done,
+    the first locked unit (the home page then offers Plus). In Japanese this keeps
+    a free learner on the kana sets that come after a locked unit."""
+    todo = [n for n in path if n["done"] < n["total"]]
+    if not todo:
+        return None
+    node = min(todo, key=lambda n: bool(n.get("locked")))  # min keeps path order on ties
+    if node["type"] == "kana":
+        return {"type": "kana", "id": node["id"], "title": node["title"]}
+    lesson = next(l for l in node["lessons"] if not l["done"])
+    return {"type": "unit", "id": node["id"], "title": node["title"],
+            "lesson": lesson["id"], "lesson_title": lesson["title"], "locked": node["locked"]}
 
 
 @router.get("/learn/course")
@@ -131,11 +137,12 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
         raise HTTPException(400, "tz must be minutes east of UTC")
     store = request.app.state.store
     state = variant_state(lang, store.get_variant(user, lang))
-    path = course_path(lang, store.lesson_progress(user, lang), state["variant"])
+    plan = billing.plan(request, user, lang)
+    path = course_path(lang, store.lesson_progress(user, lang), state["variant"], plan)
     now = datetime.now(timezone.utc)  # one clock for "today" and the week, even at midnight
     today = (now + timedelta(minutes=tz)).date()
     return {
-        "lang": lang, **state, "path": path, "recommended": _recommended(path),
+        "lang": lang, **state, "plan": plan, "path": path, "recommended": _recommended(path),
         # The last 7 local days with any practice, for the week on the home page.
         "today": today.isoformat(),
         "practised": store.practised_days(user, lang, tz, now=now),
@@ -148,7 +155,7 @@ def unit_overview(unit_id: str, request: Request, user: User) -> dict:
     done = request.app.state.store.lesson_progress(user, unit.lang)
     roma = (lambda t: answers.ja_romaji(t)) if unit.lang == "ja" else (lambda t: None)
     return {
-        **_unit_node(unit, done),
+        **_unit_node(unit, done, billing.plan(request, user, unit.lang)),
         "lang": unit.lang,
         "words": [{"term": w.term, "roma": roma(w.term), "meaning": w.meaning} for w in unit.words],
         "grammar": [g.title for g in unit.grammar],
@@ -158,6 +165,7 @@ def unit_overview(unit_id: str, request: Request, user: User) -> dict:
 @router.get("/learn/lesson/{unit_id}/{lesson}")
 def unit_lesson(unit_id: str, lesson: str, request: Request, user: User, seed: int = 0) -> dict:
     unit = _unit_or_404(unit_id, request, user)
+    billing.require_unlocked(request, user, unit.id, unit.lang)
     if lesson not in exercises.LESSON_IDS:
         raise HTTPException(404, "Lesson not found.")
     title = dict(exercises.LESSONS)[lesson]
@@ -225,6 +233,7 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
         cards = [(w, None, m, "") for w, _r, m in exercises.kana_cards(tail)]
     else:
         unit = _unit_or_404(head, request, user)
+        billing.require_unlocked(request, user, unit.id, unit.lang)
         if tail not in exercises.LESSON_IDS:
             raise HTTPException(404, "Lesson not found.")
         lang = unit.lang

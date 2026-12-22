@@ -588,7 +588,11 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
           <h2>That&apos;s them all</h2>
           <p className="done-cando">The ones you missed will come back in Review too.</p>
           <div className="done-actions">
-            {next ? (
+            {next?.type === "unit" && next.locked ? (
+              <a className="button primary" href={coursePath(course, "/plus")}>
+                <span>Next unit: see Plus</span>
+              </a>
+            ) : next ? (
               <a className="button primary" href={lessonHref(course, next)}>
                 <span>Next: {next.type === "unit" ? next.lesson_title : `kana ${next.title}`}</span>
               </a>

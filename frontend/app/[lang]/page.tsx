@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
 import { VariantGate } from "@/components/VariantChoice";
 import { api } from "@/lib/api";
@@ -102,7 +103,7 @@ function Meter({ done, total }: { done: number; total: number }) {
 }
 
 function Postcard({ node, lang, next }: { node: UnitNode; lang: CourseCode; next: boolean }) {
-  const state = node.stamped_at ? " done" : next ? " next" : "";
+  const state = node.stamped_at ? " done" : node.locked ? " locked" : next ? " next" : "";
   return (
     <li className={`postcard${state}`} id={node.id}>
       <div className="postcard-art" aria-hidden="true">
@@ -111,7 +112,7 @@ function Postcard({ node, lang, next }: { node: UnitNode; lang: CourseCode; next
       <div className="postcard-body">
         <span className="postcard-kicker">
           Unit {node.order}
-          {next && <span className="postcard-next"> · up next</span>}
+          {next && !node.locked && <span className="postcard-next"> · up next</span>}
         </span>
         <h3>
           <span lang={lang}>{node.title}</span> <span className="postcard-en">{node.title_en}</span>
@@ -125,7 +126,12 @@ function Postcard({ node, lang, next }: { node: UnitNode; lang: CourseCode; next
             </span>
           </>
         )}
-        {/* Lessons are open where the learner is; folded elsewhere, so the trip stays short. */}
+        {node.locked ? (
+          <a className="postcard-plus" href={coursePath(lang, "/plus")} aria-label={`Unit ${node.order} is in Plus: see Plus`}>
+            <Icon name="lock" size={16} /> Plus
+          </a>
+        ) : (
+        /* Lessons are open where the learner is; folded elsewhere, so the trip stays short. */
         <details className="lessons" open={next || (node.done > 0 && !node.stamped_at)}>
           <summary>{node.stamped_at ? "Practise again" : `${node.total} lessons`}</summary>
           <ul className="lesson-pills" aria-label={`Lessons in ${node.title_en}`}>
@@ -143,6 +149,7 @@ function Postcard({ node, lang, next }: { node: UnitNode; lang: CourseCode; next
             ))}
           </ul>
         </details>
+        )}
       </div>
       {node.stamped_at && <Stamp lang={lang} at={node.stamped_at} />}
     </li>
@@ -253,6 +260,22 @@ function UpNext({ course, lang }: { course: Course; lang: CourseCode }) {
     );
   }
   const node = course.path.find((n) => n.id === rec.id);
+  if (rec.type === "unit" && rec.locked) {
+    // The free basics are done: the next step is Plus. Said plainly, once, here.
+    return (
+      <section className="up-next" aria-labelledby="up-next-title">
+        <span className="label">Free basics complete</span>
+        <h2 id="up-next-title">
+          <span lang={lang}>{rec.title}</span>
+          {node?.type === "unit" && <span className="up-next-en">{node.title_en}</span>}
+        </h2>
+        <p>Your next unit is part of Plus. Everything so far stays free, and Review keeps your words fresh.</p>
+        <a className="button primary up-next-go" href={coursePath(lang, "/plus")}>
+          See Plus
+        </a>
+      </section>
+    );
+  }
   let title = rec.title;
   let sub: string | null = null;
   let detail: string;

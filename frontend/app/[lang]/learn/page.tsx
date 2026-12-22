@@ -34,7 +34,14 @@ export default function LessonPage() {
     // A new shuffle each round, so practising again isn't a memory test of positions.
     const seed = round === 0 ? 0 : Math.floor(Math.random() * 1_000_000);
     api(`${path}?seed=${seed}`)
-      .then(async (r) => (r.ok ? r.json() : Promise.reject(await errorText(r))))
+      .then(async (r) => {
+        // A Plus unit for a free learner: the server says so, the paywall explains.
+        if (r.status === 402) {
+          window.location.replace(coursePath(course, "/plus"));
+          return new Promise<never>(() => undefined);
+        }
+        return r.ok ? r.json() : Promise.reject(await errorText(r));
+      })
       .then((l: Lesson) => {
         // A lesson opened under the other course (an old or hand-typed link): go to its own course.
         if (l.lang !== course && isCourse(l.lang)) {

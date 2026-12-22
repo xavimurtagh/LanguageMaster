@@ -328,7 +328,7 @@ def test_spanish_course_map_recommends_the_first_lesson(client):
     assert [n["id"] for n in data["path"]][:2] == ["es-01", "es-02"]
     assert data["recommended"] == {
         "type": "unit", "id": "es-01", "title": data["path"][0]["title"],
-        "lesson": "words1", "lesson_title": "New words",
+        "lesson": "words1", "lesson_title": "New words", "locked": False,
     }
 
 

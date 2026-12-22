@@ -155,6 +155,7 @@ def test_every_variants_lesson_audio_is_course_audio():
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main_module.settings, "providers", "mock")
     monkeypatch.setattr(main_module.settings, "db_path", str(tmp_path / "variants.db"))
+    monkeypatch.setattr(main_module.settings, "paywall", False)  # later units are Plus
     monkeypatch.setattr(main_module.settings, "audio_cache_dir", str(tmp_path / "audio"))
     with TestClient(app) as c:
         c.get("/api/auth/me")

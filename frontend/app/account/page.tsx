@@ -23,6 +23,13 @@ export default function AccountPage() {
       .catch(() => setError(`Can't reach the ${APP_NAME} server - check your connection.`));
   }, []);
 
+  /** Where to go once the account is saved (e.g. back to the Plus page). Only a
+   * page of this app: a path like "/es/plus/", never another site. */
+  function nextPage(): string | null {
+    const next = new URLSearchParams(window.location.search).get("next");
+    return next && /^\/(es|ja)\/[a-z/]*$/.test(next) ? next : null;
+  }
+
   async function register(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -121,7 +128,15 @@ export default function AccountPage() {
                 <input type="checkbox" checked={saved} onChange={(e) => setSaved(e.target.checked)} />{" "}
                 I&apos;ve saved it somewhere safe (a password manager or on paper)
               </label>
-              <button className="primary" disabled={!saved} onClick={() => setCode(null)}>
+              <button
+                className="primary"
+                disabled={!saved}
+                onClick={() => {
+                  const next = nextPage();
+                  if (next) window.location.assign(next);
+                  else setCode(null);
+                }}
+              >
                 Done
               </button>
             </>

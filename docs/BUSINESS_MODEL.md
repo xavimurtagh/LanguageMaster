@@ -159,3 +159,15 @@ gpu_minutes = 8 * 60 * 24 * 30 * 0.25                                     # 86,4
 kai_cost = lambda minutes: 185 / (gpu_minutes / minutes)                  # €0.64 at 300 min
 ads_per_mau = lambda rpm: 0.35 * 3 * 30 * rpm / 1000                      # DAU/MAU = 0.35
 ```
+
+## Status (Dec 2026)
+
+Built: entitlements per course with 402 on locked units (`backend/app/billing.py`), Paddle Billing
+webhook (signature check, replay window, repeat-safe, out-of-order-safe), the Plus page (`/es/plus/`,
+`/ja/plus/`), locked units on the home page, and "save your progress first" for guests.
+To turn payments on: create the Plus prices in Paddle (7-day trial on the yearly ones), then set
+`LM_PADDLE_CLIENT_TOKEN`, `LM_PADDLE_WEBHOOK_SECRET`, `LM_PADDLE_ENVIRONMENT` and `LM_PADDLE_PRICES`
+(JSON, keys `es/year`, `es/month`, `ja/year`, `ja/month`, `both/year`, `both/month`), and point the
+Paddle notification destination at `/api/billing/paddle`.
+Not built yet: the coach's daily limit on Free, readers locked past the first 3, a trial reminder
+(Paddle has the email; the app doesn't), cancelling from Account (needs Paddle's customer portal API).

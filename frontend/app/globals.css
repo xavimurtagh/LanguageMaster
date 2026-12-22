@@ -780,6 +780,14 @@ a.up-next-go {
 .postcard-en { font-family: var(--font-body); font-size: 0.92rem; font-weight: 400; color: var(--dim); }
 .postcard-cando { margin: 0; font-size: 0.92rem; color: var(--dim); }
 .postcard-count { font-size: 0.8rem; color: var(--dim); }
+/* A Plus unit for a free learner: quieter, with one small way to read about Plus. */
+.postcard.locked { border-style: dashed; }
+.postcard.locked .postcard-art { background: var(--sunken); color: var(--dim); }
+.postcard-plus {
+  justify-self: start; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px;
+  font-weight: 700; color: var(--ink); text-decoration: none;
+}
+.postcard-plus:hover { text-decoration: underline; }
 .meter { height: 10px; border-radius: 5px; background: var(--paper); border: 2px solid var(--outline); overflow: hidden; margin-top: 0.3rem; }
 .meter b { display: block; height: 100%; background: var(--sun); }
 
@@ -819,3 +827,43 @@ a.up-next-go {
 .stamp b { font-size: 0.72rem; letter-spacing: 0.06em; }
 .stamp-ja b { font-size: 1.3rem; letter-spacing: 0; }
 .stamp small { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; }
+
+/* The Plus page: one focused column, the choice in the middle, the button and
+   "Not now" together in the thumb zone. */
+.paywall { max-width: 30rem; margin: 0 auto; padding: 1rem 1rem 2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.paywall-close { align-self: flex-start; width: 44px; height: 44px; display: grid; place-items: center; }
+.paywall h1 { margin: 0; font-size: 2rem; line-height: 1.1; }
+.paywall > p { margin: 0; }
+.paywall h2.label { margin: 0.6rem 0 0; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.ticks li { position: relative; padding-left: 1.7rem; }
+.ticks li::before { /* a drawn tick: plain bullets for what Plus adds, ticks for what you have */
+  content: ""; position: absolute; left: 0.35rem; top: 0.45em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--dim);
+}
+.ticks.have li::before {
+  top: 0.2em; left: 0.2rem; width: 0.45rem; height: 0.8rem; border-radius: 0; background: none;
+  border: solid var(--ok); border-width: 0 3px 3px 0; transform: rotate(45deg);
+}
+.plan-group { border: 0; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.plan-group legend { padding: 0; margin-bottom: 0.4rem; }
+.plan {
+  display: flex; align-items: center; gap: 0.8rem; min-height: 56px; padding: 0.7rem 0.9rem; cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+}
+.plan.pick { border-color: var(--ink); box-shadow: 0 3px 0 var(--outline); }
+.plan input { width: 1.3rem; height: 1.3rem; accent-color: var(--ink); flex: none; margin: 0; }
+.plan > span:not(.plan-price) { flex: 1; display: grid; gap: 0.1rem; }
+.plan small { font-size: 0.88rem; }
+.plan-price { text-align: right; display: grid; }
+.plan-price small { color: var(--dim); }
+.save { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: 0.8rem; }
+.plan:has(input:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
+.paywall-dock { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+.paywall-dock .error-text, .paywall-dock [role="status"] { margin: 0; }
+/* .paywall a.x: links styled as buttons must beat the generic a.button rule. */
+.paywall .paywall-go, .paywall a.paywall-not-now {
+  display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; font-size: 1.1rem; width: 100%;
+}
+.paywall a.paywall-not-now { min-height: 48px; background: none; box-shadow: none; border-color: transparent; }
+.paywall-note { margin: 0; }
+.fine { margin: 0; font-size: 0.85rem; color: var(--dim); text-align: center; }

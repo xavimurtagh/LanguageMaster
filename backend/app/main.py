@@ -12,7 +12,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app import auth
+from app import auth, billing
 from app.auth import current_user, fair_use
 from app.course import api as learn
 from app.config import settings
@@ -87,6 +87,7 @@ app.add_middleware(
 )
 app.include_router(auth.router)
 app.include_router(learn.router)
+app.include_router(billing.router)
 
 
 @app.get("/api/health")

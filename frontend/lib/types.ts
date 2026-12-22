@@ -346,7 +346,7 @@ export interface CourseLesson {
 }
 
 export type CourseNode =
-  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null }
+  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null; locked: boolean }
   | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null };
 
 export interface Course extends VariantState {
@@ -355,10 +355,28 @@ export interface Course extends VariantState {
   /** The learner's local date (YYYY-MM-DD) and their days with any practice in the last 7. */
   today: string;
   practised: string[];
+  plan: Plan;
   recommended:
     | { type: "kana"; id: string; title: string }
-    | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string }
+    | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string; locked: boolean }
     | null;
+}
+
+export type Plan = "free" | "plus";
+
+/** /api/billing/offer: what the paywall needs. */
+export interface Offer {
+  lang: string;
+  plan: Plan;
+  free_units: number;
+  guest: boolean;
+  payments: boolean;
+  paddle?: {
+    environment: "sandbox" | "production";
+    client_token: string;
+    prices: { one: Record<"year" | "month", string>; both?: Record<"year" | "month", string> };
+    custom_data: { user_id: string };
+  };
 }
 
 /** Where a learner stands after finishing a lesson (from /api/learn/complete). */

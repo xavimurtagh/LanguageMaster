@@ -35,6 +35,12 @@ const PATHS = {
   ),
   close: <path d="M6 6l12 12M18 6L6 18" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  lock: (
+    <>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </>
+  ),
   cross: <path d="M7 7l10 10M17 7L7 17" />,
   almost: <path d="M4 13c2.5-3 5-3 8 0s5.5 3 8 0" />,
   me: (

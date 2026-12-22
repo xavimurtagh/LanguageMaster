@@ -92,6 +92,25 @@ CREATE TABLE IF NOT EXISTS sessions (
     expires_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id);
+-- Paid plans, one row per course (a bundle writes one per course). Kept apart from
+-- learning data: "delete my data" leaves a subscription alone; deleting the account
+-- removes it. `ref` is the payment provider's subscription id; `source_at` its
+-- last update time, so webhooks that arrive out of order can't undo a newer state.
+CREATE TABLE IF NOT EXISTS entitlements (
+    user_id TEXT NOT NULL,
+    course TEXT NOT NULL,
+    plan TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    source_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, course)
+);
+-- Webhook deliveries already handled (providers retry and may send twice).
+CREATE TABLE IF NOT EXISTS billing_events (
+    event_id TEXT PRIMARY KEY,
+    received_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS course_settings (
     user_id TEXT NOT NULL,
     language TEXT NOT NULL,
@@ -871,6 +890,7 @@ class Store:
         """Everything: learning data in every language, the account, its sessions."""
         deleted = self.delete_user(user_id)
         with self._conn() as conn:
+            deleted["entitlements"] = conn.execute("DELETE FROM entitlements WHERE user_id=?", (user_id,)).rowcount
             deleted["sessions"] = conn.execute("DELETE FROM sessions WHERE user_id=?", (user_id,)).rowcount
             deleted["users"] = conn.execute("DELETE FROM users WHERE id=?", (user_id,)).rowcount
         return deleted
@@ -890,6 +910,55 @@ class Store:
         for user_id in stale:
             self.delete_account(user_id)
         return len(stale)
+
+    # -- plans ---------------------------------------------------------------
+
+    def plan(self, user_id: str, course: str, now: datetime | None = None) -> str:
+        """"plus" while a paid plan for `course` hasn't expired, else "free"."""
+        at = (now or datetime.now(timezone.utc)).isoformat()
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT plan FROM entitlements WHERE user_id=? AND course=? AND expires_at > ?",
+                (user_id, course, at),
+            ).fetchone()
+        return row["plan"] if row else "free"
+
+    def set_entitlement(
+        self, user_id: str, course: str, plan: str, expires_at: str, ref: str, source_at: str
+    ) -> bool:
+        """Record a plan from the payment provider. Ignored (False) if the stored row
+        came from a newer update of the same subscription, or from another
+        subscription that lasts longer (a late event for an old plan can't cut short
+        a new one)."""
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT ref, source_at, expires_at FROM entitlements WHERE user_id=? AND course=?",
+                (user_id, course),
+            ).fetchone()
+            if row and row["ref"] == ref and row["source_at"] > source_at:
+                return False
+            if row and row["ref"] != ref and row["expires_at"] > expires_at:
+                return False
+            conn.execute(
+                """INSERT INTO entitlements (user_id, course, plan, expires_at, ref, source_at)
+                   VALUES (?, ?, ?, ?, ?, ?)
+                   ON CONFLICT (user_id, course) DO UPDATE SET plan=excluded.plan,
+                   expires_at=excluded.expires_at, ref=excluded.ref, source_at=excluded.source_at""",
+                (user_id, course, plan, expires_at, ref, source_at),
+            )
+        return True
+
+    def billing_event_seen(self, event_id: str) -> bool:
+        with self._conn() as conn:
+            return conn.execute("SELECT 1 FROM billing_events WHERE event_id=?", (event_id,)).fetchone() is not None
+
+    def mark_billing_event(self, event_id: str) -> None:
+        """Called after an event was handled, so a failure part way is retried."""
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT OR IGNORE INTO billing_events (event_id, received_at) VALUES (?, ?)",
+                (event_id, _now_iso()),
+            )
 
     # -- privacy -------------------------------------------------------------
 

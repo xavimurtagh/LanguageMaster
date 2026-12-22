@@ -151,7 +151,11 @@ export default function LessonDone({
       </p>
 
       <div className="done-actions">
-        {next ? (
+        {next?.type === "unit" && next.locked ? (
+          <a className="button primary" href={coursePath(course, "/plus")}>
+            <span>Next unit: see Plus</span>
+          </a>
+        ) : next ? (
           <a className="button primary" href={lessonHref(course, next)}>
             <span>Next: {nextLabel}</span>
           </a>

@@ -50,6 +50,18 @@ class Settings(BaseSettings):
     # language), so lessons cost no speech synthesis after the first learner.
     audio_cache_dir: str = "audio-cache"
 
+    # -- plans & payments (docs/BUSINESS_MODEL.md) ----------------------------
+    # Units after the free ones need Plus for that course. Only in "accounts" mode:
+    # a personal "single" install always has everything.
+    paywall: bool = True
+    # Paddle Billing. Payments are off until the client token, the webhook secret
+    # and the prices are set. `paddle_prices` maps "<course or both>/<month|year>"
+    # to a Paddle price id, e.g. {"es/year": "pri_01h...", "both/month": "pri_01h..."}.
+    paddle_environment: Literal["sandbox", "production"] = "sandbox"
+    paddle_client_token: str = ""
+    paddle_webhook_secret: str = ""
+    paddle_prices: dict[str, str] = {}
+
     # -- accounts & hosting ---------------------------------------------------
     # "accounts": every visitor gets a guest account (optionally named with a
     # password). "single": a personal install with one learner and no login.
