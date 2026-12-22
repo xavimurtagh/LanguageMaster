@@ -27,6 +27,16 @@ const PATHS = {
       <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
     </>
   ),
+  mute: (
+    <>
+      <path d="M4 9h4l5-4v14l-5-4H4z" />
+      <path d="M17 9l5 6M22 9l-5 6" />
+    </>
+  ),
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  cross: <path d="M7 7l10 10M17 7L7 17" />,
+  almost: <path d="M4 13c2.5-3 5-3 8 0s5.5 3 8 0" />,
   me: (
     <>
       <circle cx="12" cy="8" r="4" />

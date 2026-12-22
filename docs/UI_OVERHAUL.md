@@ -88,7 +88,7 @@ at phone and desktop sizes, an axe accessibility scan, and a code review pass, b
    `next/font`; base button, icon button, chip, label, sheet components. Old pages keep working.
 2. **App shell**: tab bar / rail, page header, dark mode.
 3. **Learn home** (done): Up next card, itinerary of postcards, stamps, days-practised dots.
-4. **Lesson player**: exercise layouts, feedback sheets (right, almost, not yet), keyboard support, sounds,
+4. **Lesson player** (done): exercise layouts, feedback sheets (right, almost, not yet), keyboard support, sounds,
    reduced motion.
 5. **Lesson complete**: stamp, can-do sentence, words added, next / practise mistakes.
 6. **Onboarding** (with "Which Spanish?") and **paywall** (with entitlements from `BUSINESS_MODEL.md`).

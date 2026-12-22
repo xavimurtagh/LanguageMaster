@@ -1,25 +1,36 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import Icon from "@/components/Icon";
 import { api, errorText } from "@/lib/api";
 import { coursePath } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
 import { inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
+import { chime, setSoundOn, soundOn } from "@/lib/sfx";
 import { useRecorder } from "@/lib/useRecorder";
 import type { CheckResult, Course, LText, Lesson, LessonItem, PronAssessment, RubySeg } from "@/lib/types";
 
 const FuriganaContext = createContext(true);
 
-type Feedback = { ok: boolean; title: string; answer?: string; roma?: string | null; note?: string; audio?: LText; said?: LText };
+// "error": the answer couldn't be checked (no connection); nothing is counted.
+type Tone = "right" | "almost" | "wrong" | "error";
+type Feedback = { tone: Tone; title: string; answer?: string; roma?: string | null; note?: string; audio?: LText; said?: LText };
+
+const SHEET: Record<Tone, { title: string; icon: "check" | "almost" | "cross" }> = {
+  right: { title: "Right", icon: "check" },
+  almost: { title: "Almost", icon: "almost" },
+  wrong: { title: "Not yet", icon: "cross" },
+  error: { title: "Couldn't check that", icon: "cross" },
+};
 
 function Audio({ lang, text, label = "Play" }: { lang: string; text: string; label?: string }) {
   return (
     <span className="audio-btns">
-      <button className="icon-btn" aria-label={label} onClick={() => play(lang, text)}>
-        🔊
+      <button className="icon-btn" aria-label={label} title="Listen" onClick={() => play(lang, text)}>
+        <Icon name="sound" size={20} />
       </button>
-      <button className="icon-btn" aria-label={`${label} slowly`} title="Slowly" onClick={() => play(lang, text, true)}>
-        🐢
+      <button className="icon-btn slow-btn" aria-label={`${label} slowly`} onClick={() => play(lang, text, true)}>
+        Slow
       </button>
     </span>
   );
@@ -186,7 +197,12 @@ function InfoCard({ item, lang, showRoma }: { item: Extract<LessonItem, { kind: 
       <div className="info-meaning">
         {info.romaji} {item.prompt?.audio && <Audio lang="ja" text={item.prompt.audio} />}
       </div>
-      {info.mnemonic && <p className="mnemonic">💡 {info.mnemonic}</p>}
+      {info.mnemonic && (
+        <p className="mnemonic">
+          <b>Remember it: </b>
+          {info.mnemonic}
+        </p>
+      )}
     </div>
   );
 }
@@ -202,10 +218,10 @@ function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: string; show
       {listenOnly ? (
         <div className="listen-big">
           <button className="play-big" aria-label="Play again" onClick={() => play(p.lang, p.audio!)}>
-            🔊
+            <Icon name="sound" size={36} />
           </button>
-          <button className="icon-btn" aria-label="Play slowly" onClick={() => play(p.lang, p.audio!, true)}>
-            🐢
+          <button className="icon-btn slow-btn" aria-label="Play slowly" onClick={() => play(p.lang, p.audio!, true)}>
+            Slow
           </button>
         </div>
       ) : (
@@ -231,15 +247,18 @@ function Choose({ item, onAnswer, locked, showRoma }: { item: Extract<LessonItem
   return (
     <div className="choices">
       {item.choices.map((c, i) => {
-        let cls = "choice";
-        if (locked !== null) {
-          if (i === item.answer) cls += " right";
-          else if (i === locked) cls += " wrong";
-        }
+        const mark = locked === null ? null : i === item.answer ? "right" : i === locked ? "wrong" : null;
         return (
-          <button key={i} className={cls} disabled={locked !== null} onClick={() => onAnswer(i === item.answer, i)}>
-            <span className="choice-key">{i + 1}</span>
+          <button key={i} className={`choice${mark ? ` ${mark}` : ""}`} disabled={locked !== null} onClick={() => onAnswer(i === item.answer, i)}>
+            <kbd className="choice-key" aria-hidden="true">{i + 1}</kbd>
             <Target t={c} showRoma={showRoma && locked !== null} />
+            {/* Never colour alone: a mark, and words for screen readers. */}
+            {mark && (
+              <span className="choice-mark">
+                <Icon name={mark === "right" ? "check" : "cross"} size={22} />
+                <span className="sr-only">{mark === "right" ? "right answer" : "your answer"}</span>
+              </span>
+            )}
           </button>
         );
       })}
@@ -279,6 +298,10 @@ function Tiles({ item, onCheck, locked }: { item: Extract<LessonItem, { kind: "t
     </div>
   );
 }
+
+// Spanish letters a keyboard may not have. The checker ignores ¿ and ¡, but they are
+// offered anyway: writing them is part of learning Spanish.
+const ES_KEYS = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
 
 function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, { kind: "type" }>; onResult: (r: CheckResult | null) => void; locked: boolean }) {
   const [value, setValue] = useState("");
@@ -321,9 +344,35 @@ function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, { kind: 
         placeholder={item.answer_lang === "ja" ? "かな or romaji" : "Type here"}
         onChange={(e) => setValue(e.target.value)}
       />
+      {item.answer_lang === "es" && !locked && (
+        <div className="accent-keys" role="group" aria-label="Spanish letters">
+          {ES_KEYS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              className="accent-key"
+              lang="es"
+              // Keep the caret in the box: insert where it is, then put it after the letter.
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                const input = ref.current;
+                const start = input?.selectionStart ?? value.length;
+                const end = input?.selectionEnd ?? value.length;
+                setValue(value.slice(0, start) + k + value.slice(end));
+                requestAnimationFrame(() => {
+                  input?.focus();
+                  input?.setSelectionRange(start + k.length, start + k.length);
+                });
+              }}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+      )}
       {!locked && (
         <button className="primary check-btn" disabled={!value.trim() || busy}>
-          Check
+          {busy ? "Checking…" : "Check"}
         </button>
       )}
     </form>
@@ -371,7 +420,8 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
         onPointerLeave={() => rec.recording && rec.stop()}
         disabled={busy}
       >
-        {busy ? "Listening…" : rec.recording ? "Release to send" : "🎤 Hold and speak"}
+        <Icon name="speak" size={22} />
+        {busy ? "Listening…" : rec.recording ? "Release to send" : "Hold and speak"}
       </button>
       {(rec.error || error) && <div className="error small">{rec.error || error}</div>}
       {result && (
@@ -405,6 +455,8 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const [next, setNext] = useState<Course["recommended"]>(null);
   const [showRoma, setShowRoma] = useState(false);
   const [showFuri, setShowFuri] = useState(true);
+  const [sound, setSound] = useState(true);
+  const [answers, setAnswers] = useState(0); // answers given, to ask before leaving
   const hasKanji = useMemo(() => JSON.stringify(lesson.items).includes('"furi":"'), [lesson]);
 
   const item = queue[pos];
@@ -415,6 +467,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
       setShowRoma(localStorage.getItem("lm_romaji") === "1");
       setShowFuri(localStorage.getItem("lm_furigana") !== "0");
     } catch {}
+    setSound(soundOn());
   }, []);
 
   // Listening prompts play by themselves.
@@ -440,11 +493,20 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     } catch {}
   }
 
-  function answered(ok: boolean, fb: Omit<Feedback, "ok" | "title">, title?: string) {
+  function toggleSound() {
+    setSound(!sound);
+    setSoundOn(!sound);
+  }
+
+  /** `tone`: "almost" counts as right (a slip such as a missing accent) but says so. */
+  function answered(tone: "right" | "almost" | "wrong", fb: Omit<Feedback, "tone" | "title">) {
+    const ok = tone !== "wrong";
     const full = (item as { full?: LText }).full;
     // A right answer still shows the whole sentence once, read aloud: reinforcement.
     const said = ok && full?.text ? full : undefined;
-    setFeedback({ ok, title: title ?? (ok ? "Correct!" : "Not quite"), said, ...fb });
+    setFeedback({ tone, title: SHEET[tone].title, said, ...fb });
+    setAnswers((n) => n + 1);
+    chime(tone);
     if (!ok) {
       setMissed((m) => new Set(m).add(item.id));
       setQueue((q) => [...q, item]); // mistakes come back at the end
@@ -481,7 +543,10 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (e.key !== "Enter" || finished) return;
-      if (feedback || item?.kind === "info") {
+      if (feedback?.tone === "error") {
+        e.preventDefault();
+        setFeedback(null); // try the same question again
+      } else if (feedback || item?.kind === "info") {
         e.preventDefault();
         advance();
       }
@@ -519,18 +584,39 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   }
 
   if (!item) return null;
-  const progress = Math.min(pos / queue.length, 1);
 
   return (
     <FuriganaContext.Provider value={showFuri}>
     <div className="player">
       <div className="player-top">
-        <a href={coursePath(course)} className="icon-btn" aria-label="Leave lesson">
-          ✕
+        <a
+          href={coursePath(course)}
+          className="icon-btn"
+          aria-label="Leave lesson"
+          onClick={(e) => {
+            // Leaving is always possible; ask only once there is something to lose.
+            if (answers > 3 && !window.confirm("Leave this lesson? Your answers so far won't be saved.")) e.preventDefault();
+          }}
+        >
+          <Icon name="close" size={22} />
         </a>
-        <div className="progress-bar" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
-          <div style={{ width: `${progress * 100}%` }} />
+        <div
+          className={`segments${queue.length > 16 ? " many" : ""}`}
+          role="progressbar"
+          aria-label="Lesson progress"
+          aria-valuemin={0}
+          aria-valuemax={queue.length}
+          aria-valuenow={pos}
+          aria-valuetext={`Step ${pos + 1} of ${queue.length}`}
+          style={{ gridTemplateColumns: `repeat(${queue.length}, 1fr)` }}
+        >
+          {queue.map((q, i) => (
+            <i key={i} className={i < pos ? "done" : i === pos ? "now" : undefined} />
+          ))}
         </div>
+        <button className="icon-btn" onClick={toggleSound} aria-pressed={sound} aria-label="Answer sounds" title={sound ? "Sounds on" : "Sounds off"}>
+          <Icon name={sound ? "sound" : "mute"} size={20} />
+        </button>
         {lang === "ja" && hasKanji && (
           <button className={`chip${showFuri ? " active" : ""}`} onClick={toggleFuri} aria-pressed={showFuri}>
             furigana
@@ -558,7 +644,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
                 onAnswer={(ok, i) => {
                   setPicked(i);
                   const right = item.choices[item.answer];
-                  answered(ok, { answer: ok ? undefined : right.text ?? "", roma: right.roma, note: item.explain, audio: item.full });
+                  answered(ok ? "right" : "wrong", { answer: ok ? undefined : right.text ?? "", roma: right.roma, note: item.explain, audio: item.full });
                 }}
               />
             )}
@@ -566,7 +652,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
               <Tiles
                 item={item}
                 locked={feedback !== null}
-                onCheck={(ok) => answered(ok, { answer: ok ? undefined : item.full?.text ?? "", roma: item.full?.roma, audio: item.full })}
+                onCheck={(ok) => answered(ok ? "right" : "wrong", { answer: ok ? undefined : item.full?.text ?? "", roma: item.full?.roma, audio: item.full })}
               />
             )}
             {item.kind === "type" && (
@@ -575,15 +661,15 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
                 locked={feedback !== null}
                 onResult={(r) => {
                   if (!r) {
-                    setFeedback({ ok: false, title: "Couldn't check that - try again." });
+                    setFeedback({ tone: "error", title: SHEET.error.title, note: "Check your connection, then try again." });
                     return;
                   }
-                  const ok = r.verdict !== "wrong";
-                  answered(
-                    ok,
-                    { answer: r.verdict === "correct" ? undefined : r.expected, roma: r.romaji, note: r.note, audio: { text: r.expected, lang: item.answer_lang } },
-                    r.verdict === "almost" ? "Almost!" : undefined,
-                  );
+                  answered(r.verdict === "correct" ? "right" : r.verdict === "almost" ? "almost" : "wrong", {
+                    answer: r.verdict === "correct" ? undefined : r.expected,
+                    roma: r.romaji,
+                    note: r.note,
+                    audio: { text: r.expected, lang: item.answer_lang },
+                  });
                 }}
               />
             )}
@@ -592,10 +678,15 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         )}
       </div>
 
-      <div className={`player-foot${feedback ? (feedback.ok ? " ok" : " bad") : ""}`}>
+      <div className={`player-foot${feedback ? ` sheet ${feedback.tone}` : ""}`}>
         {feedback && (
           <div className="feedback" role="status">
-            <b>{feedback.title}</b>
+            <b className="feedback-title">
+              <span className="feedback-icon">
+                <Icon name={SHEET[feedback.tone].icon} size={20} />
+              </span>
+              {feedback.title}
+            </b>
             {feedback.answer && (
               <div>
                 Answer: <span lang={lang}>{feedback.answer}</span>
@@ -614,7 +705,12 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
             {feedback.note && <div className="small">{feedback.note}</div>}
           </div>
         )}
-        {(feedback || item.kind === "info") && (
+        {feedback?.tone === "error" && (
+          <button className="primary" onClick={() => setFeedback(null)} autoFocus>
+            Try again
+          </button>
+        )}
+        {((feedback && feedback.tone !== "error") || item.kind === "info") && (
           <button className="primary" onClick={advance} autoFocus>
             Continue
           </button>
