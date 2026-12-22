@@ -348,6 +348,27 @@ def test_a_finished_unit_is_stamped_once(client):
     assert first_unit()["stamped_at"] == stamped
 
 
+def test_completing_says_where_the_learner_stands(client):
+    lessons = [l["id"] for l in client.get("/api/learn/course?lang=es").json()["path"][0]["lessons"]]
+
+    def finish(lesson):
+        return client.post("/api/learn/complete", json={"item": f"es-01/{lesson}", "correct": 4, "total": 5}).json()["place"]
+
+    first = finish(lessons[0])
+    assert first["done"] == 1 and first["total"] == len(lessons) and first["can_do"]
+    assert first["stamped_now"] is False and first["stamped_at"] is None
+    for lesson in lessons[1:-1]:
+        assert finish(lesson)["stamped_now"] is False
+    last = finish(lessons[-1])
+    assert last["stamped_now"] is True and last["stamped_at"] and last["done"] == last["total"]
+    again = finish(lessons[0])  # practising again: the stamp is not new
+    assert again["stamped_now"] is False and again["stamped_at"] == last["stamped_at"]
+    kana_first = client.post("/api/learn/complete", json={"item": "kana/h1", "correct": 5, "total": 5}).json()["place"]
+    kana_again = client.post("/api/learn/complete", json={"item": "kana/h1", "correct": 5, "total": 5}).json()["place"]
+    assert kana_first["stamped_now"] is True and kana_again["stamped_now"] is False
+    assert kana_first["can_do"] is None
+
+
 def test_kana_sets_are_stamped_when_done(client):
     client.post("/api/learn/complete", json={"item": "kana/h1", "correct": 5, "total": 5})
     path = client.get("/api/learn/course?lang=ja").json()["path"]
@@ -382,7 +403,7 @@ def test_lesson_and_completion_flow(client):
     lesson = client.get("/api/learn/lesson/es-01/words1").json()
     assert lesson["item"] == "es-01/words1" and lesson["items"]
     r = client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 18, "total": 20})
-    assert r.json() == {"ok": True, "cards_added": 6, "score": 0.9}
+    assert {k: v for k, v in r.json().items() if k != "place"} == {"ok": True, "cards_added": 6, "score": 0.9}
     # Again: no duplicate cards, but the attempt counts.
     r = client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 20, "total": 20})
     assert r.json()["cards_added"] == 0

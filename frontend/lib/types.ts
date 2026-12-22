@@ -360,3 +360,13 @@ export interface Course extends VariantState {
     | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string }
     | null;
 }
+
+/** Where a learner stands after finishing a lesson (from /api/learn/complete). */
+export interface LessonPlace {
+  done: number;
+  total: number;
+  can_do: string | null;
+  /** This lesson finished the unit (or kana set) for the first time. */
+  stamped_now: boolean;
+  stamped_at: string | null;
+}

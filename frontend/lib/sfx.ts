@@ -38,7 +38,7 @@ function note(at: number, freq: number, length: number, type: OscillatorType, vo
 }
 
 /** The sound for a verdict, if sounds are on and the browser can make them. */
-export function chime(kind: "right" | "almost" | "wrong"): void {
+export function chime(kind: "right" | "almost" | "wrong" | "stamp"): void {
   if (!soundOn() || typeof window === "undefined" || !("AudioContext" in window)) return;
   try {
     ctx ??= new AudioContext();
@@ -47,6 +47,10 @@ export function chime(kind: "right" | "almost" | "wrong"): void {
     if (kind === "right") {
       note(t, 659, 0.12, "sine", 0.12);
       note(t + 0.08, 988, 0.16, "sine", 0.1);
+    } else if (kind === "stamp") {
+      // The end of a lesson: a low, warm thud, like a stamp landing.
+      note(t, 147, 0.28, "sine", 0.18);
+      note(t + 0.02, 294, 0.2, "sine", 0.06);
     } else if (kind === "almost") {
       note(t, 587, 0.18, "sine", 0.1);
     } else {

@@ -234,9 +234,21 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
                 reading = None  # all kana already: nothing to add
             cards.append((w.term, reading, w.meaning, w.example))
     correct = min(body.correct, body.total)
+    before = store.lesson_progress(user, lang)
     store.complete_lesson(user, lang, body.item, correct, body.total)
+    after = store.lesson_progress(user, lang)
     added = sum(store.add_card(user, lang, t, r, m, e) for t, r, m, e in cards)
-    return {"ok": True, "cards_added": added, "score": round(correct / body.total, 3)}
+    # Where the learner stands now, for the end-of-lesson screen. `stamped_now`: this
+    # lesson finished the unit (or kana set) for the first time, so the stamp is new.
+    if head == "kana":
+        place = {"done": 1, "total": 1, "can_do": None,
+                 "stamped_now": body.item not in before, "stamped_at": after[body.item]["first"]}
+    else:
+        was, now = _unit_node(unit, before), _unit_node(unit, after)
+        place = {"done": now["done"], "total": now["total"], "can_do": unit.can_do,
+                 "stamped_now": was["stamped_at"] is None and now["stamped_at"] is not None,
+                 "stamped_at": now["stamped_at"]}
+    return {"ok": True, "cards_added": added, "score": round(correct / body.total, 3), "place": place}
 
 
 # -- audio -------------------------------------------------------------------

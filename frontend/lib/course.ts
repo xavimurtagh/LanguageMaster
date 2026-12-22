@@ -1,7 +1,8 @@
 /** Each language is its own course, at its own address: /es/..., /ja/... */
 export const COURSES = {
-  es: { name: "Spanish", native: "Español" },
-  ja: { name: "Japanese", native: "日本語" },
+  // `stamp`: the word on a finished unit's passport stamp, in the language itself.
+  es: { name: "Spanish", native: "Español", stamp: "HECHO" },
+  ja: { name: "Japanese", native: "日本語", stamp: "済" },
 } as const;
 
 export type CourseCode = keyof typeof COURSES;

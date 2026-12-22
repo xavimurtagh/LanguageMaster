@@ -2,13 +2,14 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
+import LessonDone from "@/components/LessonDone";
 import { api, errorText } from "@/lib/api";
 import { coursePath } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
 import { inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
 import { chime, setSoundOn, soundOn } from "@/lib/sfx";
 import { useRecorder } from "@/lib/useRecorder";
-import type { CheckResult, Course, LText, Lesson, LessonItem, PronAssessment, RubySeg } from "@/lib/types";
+import type { CheckResult, Course, LText, Lesson, LessonItem, LessonPlace, PronAssessment, RubySeg } from "@/lib/types";
 
 const FuriganaContext = createContext(true);
 
@@ -451,7 +452,10 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const [picked, setPicked] = useState<number | null>(null);
   const [spoken, setSpoken] = useState(false);
   const [missed, setMissed] = useState<Set<string>>(new Set());
-  const [finished, setFinished] = useState<{ cards: number; score: number } | null>(null);
+  const [finished, setFinished] = useState<{ cards: number; right: number; place: LessonPlace | null; missed: LessonItem[] } | null>(null);
+  // Practising the ones missed: a short extra round, not recorded as the lesson again.
+  const [practising, setPractising] = useState(false);
+  const [practiceDone, setPracticeDone] = useState(false);
   const [next, setNext] = useState<Course["recommended"]>(null);
   const [showRoma, setShowRoma] = useState(false);
   const [showFuri, setShowFuri] = useState(true);
@@ -515,18 +519,40 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   }
 
   async function finish() {
+    if (practising) {
+      setPracticeDone(true);
+      return;
+    }
     const correct = Math.max(0, graded - missed.size);
     const resp = await api("/api/learn/complete", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ item: lesson.item, correct, total: Math.max(graded, 1) }),
     }).catch(() => null);
-    const data = resp && resp.ok ? await resp.json() : { cards_added: 0, score: correct / Math.max(graded, 1) };
-    setFinished({ cards: data.cards_added, score: data.score });
+    const data = resp && resp.ok ? await resp.json() : null;
+    setFinished({
+      cards: data?.cards_added ?? 0,
+      right: correct,
+      place: data?.place ?? null,
+      missed: lesson.items.filter((i) => missed.has(i.id)),
+    });
     api(`/api/learn/course?lang=${lang}`)
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((c: Course) => setNext(c.recommended))
       .catch(() => undefined);
+  }
+
+  function practiseMissed() {
+    if (!finished?.missed.length) return;
+    setQueue(finished.missed);
+    setPos(0);
+    setMissed(new Set());
+    setFeedback(null);
+    setPicked(null);
+    setSpoken(false);
+    setAnswers(0);
+    setPractising(true);
+    setPracticeDone(false);
   }
 
   const advance = useCallback(() => {
@@ -542,7 +568,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   // Enter continues.
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (e.key !== "Enter" || finished) return;
+      if (e.key !== "Enter" || (finished && !practising) || practiceDone) return;
       if (feedback?.tone === "error") {
         e.preventDefault();
         setFeedback(null); // try the same question again
@@ -553,33 +579,46 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [feedback, item, advance, finished]);
+  }, [feedback, item, advance, finished, practising, practiceDone]);
 
-  if (finished) {
-    const pct = Math.round(finished.score * 100);
-    return (
-      <div className="lesson-done">
-        <div className="done-badge">{pct >= 90 ? "🌟" : pct >= 60 ? "✅" : "💪"}</div>
-        <h2>Lesson complete</h2>
-        <p className="done-score">{pct}% right first time</p>
-        {finished.cards > 0 && (
-          <p>
-            {finished.cards} new word{finished.cards === 1 ? "" : "s"} added to your <a href={coursePath(course, "/review")}>review deck</a> - you&apos;ll see them again just before you&apos;d forget.
-          </p>
-        )}
-        {missed.size > 0 && pct < 80 && <p className="dim">Tricky one. Doing it again tomorrow helps it stick.</p>}
-        <div className="done-actions">
+  if (finished && (!practising || practiceDone)) {
+    if (practiceDone) {
+      return (
+        <div className="lesson-done">
+          <h2>That&apos;s them all</h2>
+          <p className="done-cando">The ones you missed will come back in Review too.</p>
+          <div className="done-actions">
+            {next ? (
+              <a className="button primary" href={lessonHref(course, next)}>
+                <span>Next: {next.type === "unit" ? next.lesson_title : `kana ${next.title}`}</span>
+              </a>
+            ) : (
+              <a className="button primary" href={coursePath(course)}>
+                Back to your trip
+              </a>
+            )}
+          </div>
           {next && (
-            <a className="button primary" href={lessonHref(course, next)}>
-              Next: {next.type === "unit" ? next.lesson_title : `Kana ${next.title}`}
-            </a>
+            <p className="done-more">
+              <a href={coursePath(course)}>Back to your trip</a>
+            </p>
           )}
-          <button onClick={onRestart}>Practise again</button>
-          <a className="button" href={coursePath(course)}>
-            Back to course
-          </a>
         </div>
-      </div>
+      );
+    }
+    return (
+      <LessonDone
+        lesson={lesson}
+        course={course}
+        place={finished.place}
+        cards={finished.cards}
+        rightFirstTime={finished.right}
+        graded={graded}
+        missed={finished.missed.length}
+        next={next}
+        onPractiseMissed={practiseMissed}
+        onRestart={onRestart}
+      />
     );
   }
 
