@@ -138,8 +138,8 @@ class RateLimiter:
 limiter = RateLimiter()
 
 DAY = 86400
-# (limit, window seconds). Generous for real learning; there to keep a free,
-# donation-funded service affordable and to stop abuse.
+# (limit, window seconds). Generous for real learning; there to keep
+# the service affordable and to stop abuse.
 LIMITS = {
     "guest": (30, 3600),  # new guest accounts per IP per hour
     "login": (10, 900),  # sign-in / recovery attempts per IP and per username
@@ -170,8 +170,7 @@ def fair_use(bucket: str, key: str) -> None:
             429,
             _MESSAGES.get(
                 bucket,
-                "You've reached today's fair-use limit for this - it resets tomorrow. "
-                "LanguageMaster is free and donation-funded; limits keep it free for everyone.",
+                "You've reached today's fair-use limit for this - it resets tomorrow.",
             ),
         )
 

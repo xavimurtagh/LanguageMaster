@@ -489,10 +489,7 @@ def delete_account(user: User, response: Response) -> dict:
     return {"ok": True, "deleted": deleted}
 
 
-_TURN_LIMIT = (
-    "You've reached today's fair-use limit for conversation - it resets tomorrow. "
-    "LanguageMaster is free and donation-funded; limits keep it free for everyone."
-)
+_TURN_LIMIT = "You've reached today's fair-use limit for conversation - it resets tomorrow."
 
 
 def _turn_allowed(user: str) -> bool:

@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import HoldToTalk from "@/components/HoldToTalk";
+import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
 import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
@@ -24,6 +26,9 @@ import { useRecorder } from "@/lib/useRecorder";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
+/** Topics are written to fit mid-sentence ("your job, studies..."); as a title they need a capital. */
+const asTitle = (topic: string) => topic.charAt(0).toUpperCase() + topic.slice(1);
+
 interface Progress {
   goals_met: number[];
   total: number;
@@ -37,9 +42,10 @@ export default function ConversationPage() {
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [scenarioId, setScenarioId] = useState("");
+  const [topic, setTopic] = useState<string | null>(null);
   const [activeScenario, setActiveScenario] = useState<Scenario | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
-  const [connected, setConnected] = useState(false);
+  const [started, setStarted] = useState(false); // in a conversation, or still choosing one
   const [ready, setReady] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [corrections, setCorrections] = useState<Correction[]>([]);
@@ -49,11 +55,13 @@ export default function ConversationPage() {
   const [showFurigana, setShowFurigana] = useState(true);
   const [showRomaji, setShowRomaji] = useState(false);
   const [draft, setDraft] = useState("");
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [discussion, setDiscussion] = useState<{ id: number; title: string } | null>(null);
   const [topics, setTopics] = useState<Topics | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
   const audioRef = useRef<AudioQueue | null>(null);
+  const logRef = useRef<HTMLDivElement>(null);
 
   const recorder = useRecorder((audio) => {
     const ws = wsRef.current;
@@ -69,7 +77,7 @@ export default function ConversationPage() {
     api(`/api/health`)
       .then((r) => r.json())
       .then(setHealth)
-      .catch(() => addSys(`Can't reach the ${APP_NAME} server - check your connection (or that the backend is running).`));
+      .catch(() => setLoadError(`Can't reach the ${APP_NAME} server - check your connection and reload.`));
     const tz = -new Date().getTimezoneOffset();
     api(`/api/topics?tz=${tz}`)
       .then((r) => r.json())
@@ -90,8 +98,17 @@ export default function ConversationPage() {
         })
         .catch(() => {});
     }
-    return () => wsRef.current?.close();
+    return () => {
+      wsRef.current?.close();
+      audioRef.current?.clear();
+    };
   }, [lang]);
+
+  // The newest message stays in view.
+  useEffect(() => {
+    const el = logRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages]);
 
   // Per-language profile (placement level) and scenario list.
   useEffect(() => {
@@ -146,7 +163,7 @@ export default function ConversationPage() {
           if (msg.complete && !prev?.complete) {
             setMessages((m) => [
               ...m,
-              { role: "sys", text: "🎉 Mission complete! Keep chatting or pick a new scene." },
+              { role: "sys", text: "Mission complete. Keep chatting, or end here and pick a new scene." },
             ]);
           }
           return msg;
@@ -171,7 +188,11 @@ export default function ConversationPage() {
       wsRef.current?.close();
       audioRef.current?.clear();
       audioRef.current = new AudioQueue();
+      setStarted(true);
       setMessages([]);
+      setCorrections([]);
+      setVocab([]);
+      setTiming(null);
       setReady(false);
       setSuggestedLevel(null);
       setProgress(null);
@@ -184,20 +205,11 @@ export default function ConversationPage() {
       if (opts.topic) params.set("topic", opts.topic);
       const ws = new WebSocket(wsUrl(`/ws?${params}`));
       ws.binaryType = "arraybuffer";
-      ws.onopen = () => {
-        setConnected(true);
-        const mode = scenarioChoice
-          ? ` - roleplay: ${scenarioChoice}`
-          : opts.textId != null
-            ? " - discussing what you read"
-            : opts.topic
-              ? ` - topic: ${opts.topic}`
-              : " - free chat";
-        addSys(`Connected - ${langChoice} at ${levelChoice}${mode}`);
-      };
+      wsRef.current = ws;
       ws.onclose = () => {
-        setConnected(false);
+        if (wsRef.current !== ws) return; // replaced by a newer conversation, or ended here
         setReady(false);
+        addSys("The connection closed. End this chat and start again to carry on.");
       };
       ws.onmessage = (ev) => {
         if (ev.data instanceof ArrayBuffer) {
@@ -206,10 +218,25 @@ export default function ConversationPage() {
         }
         handleMessage(JSON.parse(ev.data) as ServerMessage);
       };
-      wsRef.current = ws;
     },
     [handleMessage, scenarios],
   );
+
+  function endChat() {
+    const ws = wsRef.current;
+    wsRef.current = null;
+    ws?.close();
+    audioRef.current?.clear();
+    setStarted(false);
+    setReady(false);
+    setSuggestedLevel(null);
+  }
+
+  function begin(scenario: string, opts: { textId?: number; topic?: string } = {}) {
+    setScenarioId(scenario);
+    setTopic(opts.topic ?? null);
+    connect(lang, level, scenario, opts);
+  }
 
   function sendText() {
     const text = draft.trim();
@@ -228,11 +255,12 @@ export default function ConversationPage() {
       body: JSON.stringify({ lang, level: suggestedLevel, source: "suggestion" }),
     });
     setLevel(suggestedLevel);
-    connect(lang, suggestedLevel, scenarioId, discussionOpts());
+    restartAt(suggestedLevel);
   }
 
-  function discussionOpts() {
-    return discussion && !scenarioId ? { textId: discussion.id } : {};
+  /** The same conversation again, at another level. */
+  function restartAt(at: string) {
+    connect(lang, at, scenarioId, topic ? { topic } : discussion && !scenarioId ? { textId: discussion.id } : {});
   }
 
   const isJa = lang === "ja";
@@ -248,220 +276,242 @@ export default function ConversationPage() {
       )}
       <header className="topbar">
         <h1>
-          {APP_NAME} <span>· talk to Kai</span>
+          {APP_NAME} <span>· talk</span>
         </h1>
-        <select value={level} onChange={(e) => setLevel(e.target.value)}>
-          {(health?.levels ?? LEVELS).map((l) => (
-            <option key={l} value={l}>
-              {l}
-            </option>
-          ))}
-        </select>
-        <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)}>
-          <option value="">💬 Free chat</option>
-          {scenarios.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.emoji} {s.title}
-              {aboveLevel(s) ? ` (stretch: ${s.min_level}+)` : ""}
-            </option>
-          ))}
-        </select>
-        <button
-          className="primary"
-          onClick={() => connect(lang, level, scenarioId, discussionOpts())}
-        >
-          {connected ? "Restart" : "Start"}
-        </button>
         <NavLinks />
       </header>
 
-      {discussion && (
-        <div className="suggestion-banner">
-          <span>
-            📖 Talking about <b>{discussion.title}</b>
-            {scenarioId && " (pick “Free chat” to discuss it)"}
-          </span>
-          <button
-            onClick={() => {
-              setDiscussion(null);
-              history.replaceState(null, "", coursePath(lang, "/talk"));
-            }}
-          >
-            Back to free chat
-          </button>
-        </div>
-      )}
-
-      {suggestedLevel && (
-        <div className="suggestion-banner">
-          <span>Kai thinks {suggestedLevel} would fit you better than {level}.</span>
-          <button className="primary" onClick={acceptSuggestedLevel}>
-            Switch to {suggestedLevel}
-          </button>
-          <button onClick={() => setSuggestedLevel(null)}>Not now</button>
-        </div>
-      )}
-
-      <main className="layout">
-        <section className="chat">
-          <div className="log">
-            {messages.length === 0 && (
-              <>
-                {onboarded === false && (
-                  <div className="placement-card">
-                    New to {health?.languages[lang] ?? "this language"}? Take the{" "}
-                    <a href={coursePath(lang, "/onboarding")}>2-minute placement check</a> so Kai starts at
-                    the right level and knows what you like to talk about.
-                  </div>
-                )}
-                {topics && !discussion && (
-                  <div className="topic-card">
-                    <div className="muted">Today&apos;s conversation topic</div>
-                    <div className="topic-name">{topics.daily}</div>
-                    <button
-                      className="primary"
-                      onClick={() => {
-                        setScenarioId("");
-                        connect(lang, level, "", { topic: topics.daily });
-                      }}
-                    >
-                      Talk about it
-                    </button>
-                  </div>
-                )}
-                <div className="msg sys">
-                  {discussion
-                    ? "Press Start to talk with Kai about what you read."
-                    : "…or pick free chat or a roleplay scene, then press Start."}
-                </div>
-              </>
+      {!started ? (
+        <main className="page-narrow talk-setup">
+          {loadError && (
+            <p className="error-text" role="alert">
+              {loadError}
+            </p>
+          )}
+          <section className="up-next" aria-labelledby="talk-title">
+            <span className="label">{discussion ? "You read this" : topics ? "Today's topic" : "Conversation"}</span>
+            <h2 id="talk-title">{discussion?.title ?? (topics ? asTitle(topics.daily) : "Talk with Kai")}</h2>
+            <p>
+              Kai is an AI partner who talks at your level. Say it however you can: corrections come after, not in the
+              middle.
+            </p>
+            {discussion ? (
+              <button className="primary up-next-go" onClick={() => begin("", { textId: discussion.id })}>
+                Talk about it
+              </button>
+            ) : (
+              <button className="primary up-next-go" onClick={() => begin("", topics ? { topic: topics.daily } : {})}>
+                Start talking
+              </button>
             )}
-            {messages.map((m, i) => (
-              <div key={i} className={`msg ${m.role}`}>
-                <RubyText
-                  text={m.text}
-                  ruby={m.ruby}
-                  showFurigana={showFurigana}
-                  showRomaji={showRomaji}
-                />
-                {m.role === "buddy" && !m.streaming && m.text.length <= 200 && (
-                  <a className="practise-link" href={coursePath(lang, `/speak?text=${encodeURIComponent(m.text)}`)}>
-                    🎯 Practise saying this
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="controls">
-            <button
-              className={recorder.recording ? "talk-recording" : ""}
-              disabled={!ready}
-              onPointerDown={(e) => {
-                e.preventDefault();
-                recorder.start();
-              }}
-              onPointerUp={recorder.stop}
-              onPointerLeave={recorder.stop}
-              title="Hold to talk"
-            >
-              🎙 Hold to talk
-            </button>
-            <input
-              type="text"
-              placeholder="…or type here"
-              value={draft}
-              disabled={!ready}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") sendText();
-              }}
-            />
-            <button disabled={!ready} onClick={sendText}>
-              Send
-            </button>
-          </div>
-          {recorder.error && <div className="timing">{recorder.error}</div>}
-          <div className="timing">
-            {timing?.total_ms != null && (
-              <>
-                ⚡ {timing.stt_ms != null && `STT ${timing.stt_ms}ms · `}
-                first token {timing.first_token_ms}ms · first audio{" "}
-                {timing.first_audio_ms ?? "–"}ms · total {timing.total_ms}ms
-              </>
+            {discussion ? (
+              <button
+                className="linklike"
+                onClick={() => {
+                  setDiscussion(null);
+                  history.replaceState(null, "", coursePath(lang, "/talk"));
+                }}
+              >
+                Something else instead
+              </button>
+            ) : (
+              topics && (
+                <button className="linklike" onClick={() => begin("")}>
+                  No topic, just chat
+                </button>
+              )
+            )}
+          </section>
+
+          <div className="talk-level">
+            <label htmlFor="talk-level">Kai&apos;s level</label>
+            <select id="talk-level" value={level} onChange={(e) => setLevel(e.target.value)}>
+              {(health?.levels ?? LEVELS).map((l) => (
+                <option key={l} value={l}>
+                  {l}
+                </option>
+              ))}
+            </select>
+            {onboarded === false && (
+              <span className="muted">
+                Not sure? <a href={coursePath(lang, "/onboarding")}>Find your level</a> (2 min)
+              </span>
             )}
           </div>
-        </section>
 
-        <aside>
-          {activeScenario && (
-            <div className="side-box mission">
-              <h2>
-                {activeScenario.emoji} Your mission
+          {scenarios.length > 0 && (
+            <section aria-labelledby="scenes-title">
+              <h2 id="scenes-title" className="label">
+                Or play a scene
               </h2>
-              <div className="scene">
-                {activeScenario.setting} You are {activeScenario.learner_role}.
-              </div>
-              <ul>
-                {activeScenario.goals.map((g, i) => {
-                  const done = progress?.goals_met.includes(i);
-                  return (
-                    <li key={i} className={done ? "done" : ""}>
-                      {done ? "✅" : "⬜"} {g}
-                    </li>
-                  );
-                })}
+              <ul className="scene-list">
+                {scenarios.map((sc) => (
+                  <li key={sc.id}>
+                    <button onClick={() => begin(sc.id)}>
+                      <b>{sc.title}</b>
+                      <span>{sc.goals[0]}</span>
+                      {aboveLevel(sc) && <small>A stretch: best from {sc.min_level}</small>}
+                    </button>
+                  </li>
+                ))}
               </ul>
-              {progress?.complete && (
-                <div className="mission-complete">Mission complete! 🎉</div>
+            </section>
+          )}
+        </main>
+      ) : (
+        <main className="layout talk-layout">
+          <section className="chat" aria-label="Conversation">
+            <div className="chat-head">
+              <h2>{activeScenario?.title ?? (topic ? asTitle(topic) : (discussion?.title ?? "Free chat"))}</h2>
+              <button onClick={endChat}>End</button>
+            </div>
+
+            {suggestedLevel && (
+              <div className="suggestion" role="status">
+                <span>
+                  {suggestedLevel} might suit you better than {level}.
+                </span>
+                <button onClick={acceptSuggestedLevel}>Start again at {suggestedLevel}</button>
+                <button className="linklike" onClick={() => setSuggestedLevel(null)}>
+                  Not now
+                </button>
+              </div>
+            )}
+
+            {activeScenario && (
+              <details className="mission" open>
+                <summary>
+                  Your mission
+                  <span>
+                    {progress?.goals_met.length ?? 0} of {activeScenario.goals.length}
+                  </span>
+                </summary>
+                <p className="muted">
+                  {activeScenario.setting} You are {activeScenario.learner_role}.
+                </p>
+                <ul>
+                  {activeScenario.goals.map((g, i) => {
+                    const met = progress?.goals_met.includes(i) ?? false;
+                    return (
+                      <li key={i} className={met ? "done" : undefined}>
+                        <span className="mission-box" aria-hidden="true">
+                          {met && <Icon name="check" size={14} />}
+                        </span>
+                        {g}
+                        {met && <span className="sr-only"> (done)</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            )}
+
+            <div className="log" ref={logRef} aria-live="polite">
+              {messages.length === 0 && <div className="msg sys">Kai is getting ready…</div>}
+              {messages.map((m, i) => (
+                <div key={i} className={`msg ${m.role}`} lang={m.role === "sys" ? undefined : lang}>
+                  <RubyText text={m.text} ruby={m.ruby} showFurigana={showFurigana} showRomaji={showRomaji} />
+                  {m.role === "buddy" && !m.streaming && m.text.length <= 200 && (
+                    <a
+                      className="practise-link"
+                      lang="en"
+                      href={coursePath(lang, `/speak?text=${encodeURIComponent(m.text)}`)}
+                    >
+                      Practise saying this
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="talk-controls">
+              <HoldToTalk recorder={recorder} disabled={!ready} label="Hold to talk" />
+              {recorder.error && (
+                <p className="error-text" role="alert">
+                  {recorder.error}
+                </p>
+              )}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  sendText();
+                }}
+              >
+                <input
+                  type="text"
+                  aria-label="Type to Kai"
+                  placeholder="…or type"
+                  lang={lang}
+                  value={draft}
+                  disabled={!ready}
+                  onChange={(e) => setDraft(e.target.value)}
+                />
+                <button type="submit" disabled={!ready || !draft.trim()}>
+                  Send
+                </button>
+              </form>
+              {isJa && (
+                <div className="toggles">
+                  <label>
+                    <input type="checkbox" checked={showFurigana} onChange={(e) => setShowFurigana(e.target.checked)} />
+                    Furigana
+                  </label>
+                  <label>
+                    <input type="checkbox" checked={showRomaji} onChange={(e) => setShowRomaji(e.target.checked)} />
+                    Romaji
+                  </label>
+                </div>
+              )}
+              {/* For whoever runs the server; learners never see mock mode. */}
+              {health?.mode === "mock" && timing?.total_ms != null && (
+                <div className="timing">
+                  {timing.stt_ms != null && `STT ${timing.stt_ms} ms · `}first token {timing.first_token_ms} ms · first
+                  audio {timing.first_audio_ms ?? "–"} ms · total {timing.total_ms} ms
+                </div>
               )}
             </div>
-          )}
-          {isJa && (
-            <div className="side-box toggles">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={showFurigana}
-                  onChange={(e) => setShowFurigana(e.target.checked)}
-                />
-                Furigana
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={showRomaji}
-                  onChange={(e) => setShowRomaji(e.target.checked)}
-                />
-                Romaji
-              </label>
+          </section>
+
+          <aside>
+            <div className="side-box">
+              <h2>Say it better</h2>
+              {corrections.length === 0 ? (
+                <p className="muted">Corrections collect here while you talk.</p>
+              ) : (
+                <ul className="corrections">
+                  {corrections.map((c, i) => (
+                    <li key={i}>
+                      <span className="corr-original" lang={lang}>
+                        {c.original}
+                      </span>
+                      <span className="corr-fixed" lang={lang}>
+                        {c.corrected}
+                      </span>
+                      <span className="corr-why">{c.explanation}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-          )}
-          <div className="side-box">
-            <h2>Corrections</h2>
-            <ul>
-              {corrections.map((c, i) => (
-                <li key={i}>
-                  <span className="corr-original">{c.original}</span> →{" "}
-                  <span className="corr-fixed">{c.corrected}</span>
-                  <br />
-                  <span className="corr-why">{c.explanation}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="side-box">
-            <h2>New vocab → your deck</h2>
-            <ul>
-              {vocab.map((v, i) => (
-                <li key={i}>
-                  {v.term}
-                  {v.reading ? ` (${v.reading})` : ""} — {v.meaning_en}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-      </main>
+            {vocab.length > 0 && (
+              <div className="side-box">
+                <h2>Added to Review</h2>
+                <ul className="word-list">
+                  {vocab.map((v, i) => (
+                    <li key={i}>
+                      <b lang={lang}>
+                        {v.term}
+                        {v.reading ? ` (${v.reading})` : ""}
+                      </b>{" "}
+                      {v.meaning_en}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </aside>
+        </main>
+      )}
     </>
   );
 }

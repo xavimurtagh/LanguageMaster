@@ -170,9 +170,8 @@ export default function PlusPage() {
           </ul>
           <h2 className="label">Plus adds</h2>
           <ul className="ticks">
-            <li>Every unit, A1 to A2 (B1 on the way)</li>
-            <li>Unlimited pronunciation coach</li>
-            <li>Every graded reader</li>
+            <li>Every {name} unit, A1 to A2: {offer.total_units} instead of {offer.free_units}</li>
+            <li>New units as they&apos;re added</li>
             <li>No ads, ever</li>
           </ul>
 

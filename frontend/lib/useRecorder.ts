@@ -10,10 +10,19 @@ export function useRecorder(onAudio: (audio: ArrayBuffer) => void) {
   const onAudioRef = useRef(onAudio);
   onAudioRef.current = onAudio;
 
+  // Is the button still held? Opening the microphone takes a moment (or a permission
+  // prompt): if it was let go meanwhile, recording must not start.
+  const heldRef = useRef(false);
+
   const start = useCallback(async () => {
-    if (recorderRef.current?.state === "recording") return;
+    if (heldRef.current || recorderRef.current?.state === "recording") return;
+    heldRef.current = true;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!heldRef.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       const chunks: Blob[] = [];
       const recorder = new MediaRecorder(stream, { mimeType: "audio/webm" });
       recorder.ondataavailable = (e) => chunks.push(e.data);
@@ -27,11 +36,13 @@ export function useRecorder(onAudio: (audio: ArrayBuffer) => void) {
       setError(null);
       setRecording(true);
     } catch {
+      heldRef.current = false;
       setError("Microphone unavailable - check browser permissions.");
     }
   }, []);
 
   const stop = useCallback(() => {
+    heldRef.current = false;
     const recorder = recorderRef.current;
     if (recorder && recorder.state !== "inactive") recorder.stop();
     setRecording(false);

@@ -169,5 +169,6 @@ To turn payments on: create the Plus prices in Paddle (7-day trial on the yearly
 `LM_PADDLE_CLIENT_TOKEN`, `LM_PADDLE_WEBHOOK_SECRET`, `LM_PADDLE_ENVIRONMENT` and `LM_PADDLE_PRICES`
 (JSON, keys `es/year`, `es/month`, `ja/year`, `ja/month`, `both/year`, `both/month`), and point the
 Paddle notification destination at `/api/billing/paddle`.
-Not built yet: the coach's daily limit on Free, readers locked past the first 3, a trial reminder
+Not built yet: the Survival phrasebook, any library of graded readers (so the Plus page doesn't mention
+readers), the coach's daily limit on Free (until then "unlimited" isn't a Plus benefit), offline, a trial reminder
 (Paddle has the email; the app doesn't), cancelling from Account (needs Paddle's customer portal API).

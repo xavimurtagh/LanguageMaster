@@ -41,6 +41,12 @@ const PATHS = {
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </>
   ),
+  slow: (
+    <>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l3 2M9 2h6" />
+    </>
+  ),
   cross: <path d="M7 7l10 10M17 7L7 17" />,
   almost: <path d="M4 13c2.5-3 5-3 8 0s5.5 3 8 0" />,
   me: (

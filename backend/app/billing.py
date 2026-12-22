@@ -90,6 +90,7 @@ def offer(request: Request, user: User, lang: str = "es") -> dict:
         "lang": lang,
         "plan": plan(request, user, lang),
         "free_units": FREE_UNITS,
+        "total_units": len(content.units(lang)),
         "guest": settings.auth_mode == "accounts" and record.get("username") is None,
         "payments": payments_on(lang),
     }

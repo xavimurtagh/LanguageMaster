@@ -193,7 +193,7 @@ def test_a_signature_from_a_rotated_secret_is_accepted():
 
 def test_the_offer_asks_guests_to_save_their_progress_first(client):
     offer = client.get("/api/billing/offer", params={"lang": "es"}).json()
-    assert offer["guest"] is True and offer["payments"] is True and offer["free_units"] == 5
+    assert offer["guest"] is True and offer["payments"] is True and offer["free_units"] == 5 and offer["total_units"] == len(content.units("es"))
     assert offer["paddle"]["prices"] == {"one": {"year": "pri_es_y", "month": "pri_es_m"},
                                          "both": {"year": "pri_both_y", "month": "pri_both_m"}}
     assert offer["paddle"]["custom_data"] == {"user_id": uid(client)}

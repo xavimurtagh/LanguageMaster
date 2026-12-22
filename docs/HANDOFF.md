@@ -91,9 +91,16 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - don't delete the DB under a running server
 - **The sandbox:** model files live in the session scratchpad (gone in a new session); Docker builds needed a proxy-aware Dockerfile; ghcr.io is blocked.
 
+## How well the course teaches today (audit, Dec 2026)
+Measured from the generated lessons, not from the plan:
+- **Speaking starts late:** the first "say it" step is step 64 of Spanish and 66 of Japanese (lesson 4). About 4% of steps are speaking (54 of 1,387; 42 of 1,207).
+- **Very little input:** each unit's only connected text is a 3–4 line dialogue, in the last lesson. There is no story, listening library or set of graded readers; the Read page generates texts and needs the LLM.
+- **Words come first, alone, with English:** lessons 1–2 are word cards and translation choices before any scene.
+- **Talk and Speak default to A2**, also for someone who has just finished lesson 1.
+
 ## Next steps, in priority order
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
-2. **UI overhaul**, step 7 of `UI_OVERHAUL.md` (restyle Review, Speak, Talk, Me; steps 1–6 done), and turning on Paddle (see BUSINESS_MODEL.md, Status).
+2. **UI overhaul**, step 8 of `UI_OVERHAUL.md` (unit illustrations; steps 1–7 done), and turning on Paddle (see BUSINESS_MODEL.md, Status).
 3. **Spain variant content**: more `es_ES` overrides and a native review (steps 1–6 done, see `SPANISH_VARIANTS.md`).
 4. **Entitlements and payments** (`BUSINESS_MODEL.md` section 7): plan on the user, 402 on locked units, Paddle webhooks, paywall.
 6. **Native-speaker review** of both courses (especially the Japanese and the kana memory aids).

@@ -369,6 +369,7 @@ export interface Offer {
   lang: string;
   plan: Plan;
   free_units: number;
+  total_units: number;
   guest: boolean;
   payments: boolean;
   paddle?: {

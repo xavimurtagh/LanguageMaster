@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import NavLinks, { MeLinks } from "@/components/NavLinks";
+import Stamp from "@/components/Stamp";
 import { VariantSetting } from "@/components/VariantChoice";
 import { api, getMe } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import { COURSE_CODES, coursePath } from "@/lib/course";
+import { COURSE_CODES, type CourseCode, coursePath } from "@/lib/course";
 import { rememberVariant } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
-import type { ActivityDay, ProgressData, Scenario } from "@/lib/types";
+import type { ActivityDay, Course, ProgressData, Scenario } from "@/lib/types";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 // Sequential single hue (green, from the theme tokens): near-zero recedes
@@ -75,9 +76,40 @@ function dayDetail(d: ActivityDay) {
   return parts.length ? parts.join(", ") : "no practice";
 }
 
+/** The stamps so far: what the learner has finished, before any number. */
+function Passport({ course, lang }: { course: Course; lang: CourseCode }) {
+  const units = course.path.filter((n) => n.type === "unit");
+  const stamped = units.filter((n) => n.stamped_at);
+  return (
+    <section className="passport" aria-labelledby="passport-title">
+      <h2 id="passport-title">Your passport</h2>
+      {stamped.length === 0 ? (
+        <p>
+          Finish a unit and its stamp goes here. <a href={coursePath(lang)}>Go to your next lesson</a>
+        </p>
+      ) : (
+        <>
+          <p>
+            {stamped.length} of {units.length} units stamped
+          </p>
+          <ul className="passport-stamps">
+            {stamped.map((n) => (
+              <li key={n.id}>
+                <Stamp lang={lang} at={n.stamped_at as string} />
+                <span lang={lang}>{n.title}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}
+
 export default function ProgressPage() {
   const lang = useCourse();
   const [data, setData] = useState<ProgressData | null>(null);
+  const [course, setCourse] = useState<Course | null>(null);
   const [scenarios, setScenarios] = useState<Record<string, Scenario>>({});
   const [hover, setHover] = useState<ActivityDay | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -86,9 +118,13 @@ export default function ProgressPage() {
   const load = useCallback((code: string) => {
     const tz = -new Date().getTimezoneOffset();
     api(`/api/progress?lang=${code}&tz=${tz}`)
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setData)
       .catch(() => setError(`Can't reach the ${APP_NAME} server - check your connection.`));
+    api(`/api/learn/course?lang=${code}&tz=${tz}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setCourse)
+      .catch(() => setCourse(null)); // the stamps are left out; the rest still shows
     api(`/api/scenarios?lang=${code}`)
       .then((r) => r.json())
       .then((d) =>
@@ -133,7 +169,7 @@ export default function ProgressPage() {
     <>
       <header className="topbar">
         <h1>
-          {APP_NAME} <span>· your progress</span>
+          {APP_NAME} <span>· me</span>
         </h1>
         <NavLinks />
       </header>
@@ -143,51 +179,49 @@ export default function ProgressPage() {
         {error && <p className="error-text">{error}</p>}
         {data && t && (
           <>
+            {course && <Passport course={course} lang={lang} />}
+
             <section className="kpi-row" aria-label="Summary">
               <div className="stat">
-                <div className="stat-label">Days practiced</div>
+                <div className="stat-label">Days practised</div>
                 <div className="stat-value">{data.days_active_7}</div>
                 <div className="stat-sub">this week · {data.days_active_30} in the last 30</div>
               </div>
               <div className="stat">
-                <div className="stat-label">Conversations</div>
-                <div className="stat-value">{t.sessions}</div>
-                <div className="stat-sub">{plural(t.turns, "thing")} said</div>
-              </div>
-              <div className="stat">
-                <div className="stat-label">Words in your deck</div>
+                <div className="stat-label">Your words</div>
                 <div className="stat-value">{t.cards}</div>
                 <div className="stat-sub">
-                  {t.cards_established} well learned · {t.cards_due} due now
+                  {t.cards_established} well learned
+                  {t.cards_due > 0 && (
+                    <>
+                      {" "}
+                      · <a href={coursePath(lang, "/review")}>{t.cards_due} to review</a>
+                    </>
+                  )}
                 </div>
               </div>
               <div className="stat">
-                <div className="stat-label">Recall</div>
+                <div className="stat-label">Remembered</div>
                 <div className="stat-value">{rate == null ? "–" : `${Math.round(rate * 100)}%`}</div>
                 <div className="stat-sub">
                   {rate != null
-                    ? `${data.retention.recalled} of ${reviews} reviews remembered`
-                    : reviews
-                      ? `${plural(reviews, "review")} so far — shown after ${MIN_REVIEWS_FOR_RATE}`
-                      : "review some cards to see this"}
+                    ? `${data.retention.recalled} of ${reviews} reviews`
+                    : `shown after ${MIN_REVIEWS_FOR_RATE} reviews (${reviews} so far)`}
                 </div>
               </div>
               <div className="stat">
-                <div className="stat-label">Roleplay missions</div>
-                <div className="stat-value">{t.missions}</div>
-                <div className="stat-sub">different scenes completed</div>
-              </div>
-              <div className="stat">
-                <div className="stat-label">Texts read</div>
-                <div className="stat-value">{t.texts}</div>
-                <div className="stat-sub">stories & adapted texts</div>
+                <div className="stat-label">Things said</div>
+                <div className="stat-value">{t.turns}</div>
+                <div className="stat-sub">
+                  in {plural(t.sessions, "conversation")} · {plural(t.texts, "text")} read
+                </div>
               </div>
             </section>
 
             <section className="side-box">
               <h2>Last 5 weeks</h2>
               <p className="muted">
-                No streaks here — practice when life allows. Every conversation counts.
+                No streaks: practise when life allows.
               </p>
               <div className="calendar" role="grid" aria-label="Practice calendar">
                 <div className="cal-row cal-head" role="row">
@@ -211,6 +245,7 @@ export default function ProgressPage() {
                           onMouseLeave={() => setHover(null)}
                           onFocus={() => setHover(d)}
                           onBlur={() => setHover(null)}
+                          onClick={() => setHover(d)}
                         />
                       ) : (
                         <span key={di} className="cal-pad" />
@@ -226,7 +261,7 @@ export default function ProgressPage() {
                       <b>{fmtDay(hover.date)}</b> — {dayDetail(hover)}
                     </>
                   ) : (
-                    <span className="muted">Hover or tab through the days for details.</span>
+                    <span className="muted">Tap a day to see what you did.</span>
                   )}
                 </div>
                 <div className="cal-legend" aria-hidden="true">
@@ -271,7 +306,7 @@ export default function ProgressPage() {
                 <h2>What to work on</h2>
                 {data.focus.length === 0 ? (
                   <p className="muted">
-                    Patterns in your mistakes will show up here after a few conversations.
+                    <a href={coursePath(lang, "/talk")}>Talk</a> a few times and patterns in your mistakes show up here.
                   </p>
                 ) : (
                   <>
@@ -364,7 +399,7 @@ export default function ProgressPage() {
                     <div className="chips">
                       {[...new Set(data.missions.map((m) => m.scenario))].map((id) => (
                         <span key={id} className="chip static">
-                          {scenarios[id]?.emoji} {scenarios[id]?.title ?? id}
+                          {scenarios[id]?.title ?? id}
                         </span>
                       ))}
                     </div>
@@ -375,18 +410,14 @@ export default function ProgressPage() {
 
             <VariantSetting key={erased} lang={lang} />
 
-            <section className="side-box">
-              <h2>Journal</h2>
-              {data.journal.length === 0 ? (
-                <p className="muted">Your conversations will be listed here.</p>
-              ) : (
+            {data.journal.length > 0 && (
+              <section className="side-box">
+                <h2>Journal</h2>
                 <ul className="journal">
                   {data.journal.map((j) => (
                     <li key={j.session_id}>
                       <span className="journal-kind">
-                        {j.scenario
-                          ? `${scenarios[j.scenario]?.emoji ?? "🎭"} ${scenarios[j.scenario]?.title ?? j.scenario}`
-                          : "💬 Free chat"}
+                        {j.scenario ? (scenarios[j.scenario]?.title ?? j.scenario) : "Free chat"}
                       </span>
                       <span className="muted">{fmtWhen(j.started_at)}</span>
                       <span className="muted">
@@ -395,8 +426,8 @@ export default function ProgressPage() {
                     </li>
                   ))}
                 </ul>
-              )}
-            </section>
+              </section>
+            )}
 
             <section className="side-box privacy">
               <h2>Your data</h2>
