@@ -346,12 +346,15 @@ export interface CourseLesson {
 }
 
 export type CourseNode =
-  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number }
-  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null };
+  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null }
+  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null };
 
 export interface Course extends VariantState {
   lang: string;
   path: CourseNode[];
+  /** The learner's local date (YYYY-MM-DD) and their days with any practice in the last 7. */
+  today: string;
+  practised: string[];
   recommended:
     | { type: "kana"; id: string; title: string }
     | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string }

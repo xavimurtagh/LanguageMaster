@@ -332,6 +332,37 @@ def test_spanish_course_map_recommends_the_first_lesson(client):
     }
 
 
+def test_a_finished_unit_is_stamped_once(client):
+    def first_unit():
+        return client.get("/api/learn/course?lang=es").json()["path"][0]
+
+    lessons = [l["id"] for l in first_unit()["lessons"]]
+    for lesson in lessons[:-1]:
+        client.post("/api/learn/complete", json={"item": f"es-01/{lesson}", "correct": 5, "total": 5})
+    assert first_unit()["stamped_at"] is None
+    client.post("/api/learn/complete", json={"item": f"es-01/{lessons[-1]}", "correct": 5, "total": 5})
+    stamped = first_unit()["stamped_at"]
+    assert stamped is not None
+    # Practising again later doesn't move the stamp.
+    client.post("/api/learn/complete", json={"item": f"es-01/{lessons[0]}", "correct": 5, "total": 5})
+    assert first_unit()["stamped_at"] == stamped
+
+
+def test_kana_sets_are_stamped_when_done(client):
+    client.post("/api/learn/complete", json={"item": "kana/h1", "correct": 5, "total": 5})
+    path = client.get("/api/learn/course?lang=ja").json()["path"]
+    assert path[0]["stamped_at"] is not None and path[1]["stamped_at"] is None
+
+
+def test_course_shows_the_days_practised_this_week(client):
+    data = client.get("/api/learn/course?lang=es&tz=60").json()
+    assert data["practised"] == [] and len(data["today"]) == 10
+    client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 5, "total": 5})
+    data = client.get("/api/learn/course?lang=es&tz=60").json()
+    assert data["practised"] == [data["today"]]
+    assert client.get("/api/learn/course?lang=es&tz=9999").status_code == 400
+
+
 def test_japanese_course_starts_with_kana_and_places_units_after_their_kana(client):
     path = client.get("/api/learn/course?lang=ja").json()["path"]
     ids = [n["id"] for n in path]

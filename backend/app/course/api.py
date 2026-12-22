@@ -4,6 +4,7 @@ and cached audio for course content."""
 import asyncio
 import hashlib
 import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated
 
@@ -52,8 +53,17 @@ def _lesson_list(unit: content.Unit, done: dict) -> list[dict]:
     return out
 
 
+def _stamped_at(firsts: list[str | None]) -> str | None:
+    """When a unit (or kana set) was finished: the moment its last lesson was first
+    done, so practising it again later doesn't move the stamp. None if unfinished."""
+    if not firsts or None in firsts:
+        return None
+    return max(firsts)
+
+
 def _unit_node(unit: content.Unit, done: dict) -> dict:
     lessons = _lesson_list(unit, done)
+    firsts = [(done.get(f"{unit.id}/{l['id']}") or {}).get("first") for l in lessons]
     return {
         "type": "unit",
         "id": unit.id,
@@ -66,6 +76,7 @@ def _unit_node(unit: content.Unit, done: dict) -> dict:
         "lessons": lessons,
         "done": sum(l["done"] for l in lessons),
         "total": len(lessons),
+        "stamped_at": _stamped_at(firsts),
     }
 
 
@@ -82,6 +93,7 @@ def _kana_node(set_id: str, done: dict) -> dict:
         "done": 1 if p else 0,
         "total": 1,
         "best": p["best"] if p else None,
+        "stamped_at": p["first"] if p else None,
     }
 
 
@@ -112,12 +124,22 @@ def _recommended(path: list[dict]) -> dict | None:
 
 
 @router.get("/learn/course")
-def course(request: Request, user: User, lang: str = "es") -> dict:
+def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
+    """`tz`: the learner's minutes east of UTC, so "practised" uses their days."""
     _lang(lang)
+    if not -14 * 60 <= tz <= 14 * 60:
+        raise HTTPException(400, "tz must be minutes east of UTC")
     store = request.app.state.store
     state = variant_state(lang, store.get_variant(user, lang))
     path = course_path(lang, store.lesson_progress(user, lang), state["variant"])
-    return {"lang": lang, **state, "path": path, "recommended": _recommended(path)}
+    now = datetime.now(timezone.utc)  # one clock for "today" and the week, even at midnight
+    today = (now + timedelta(minutes=tz)).date()
+    return {
+        "lang": lang, **state, "path": path, "recommended": _recommended(path),
+        # The last 7 local days with any practice, for the week on the home page.
+        "today": today.isoformat(),
+        "practised": store.practised_days(user, lang, tz, now=now),
+    }
 
 
 @router.get("/learn/unit/{unit_id}")
