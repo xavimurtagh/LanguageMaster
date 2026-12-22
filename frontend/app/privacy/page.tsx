@@ -1,22 +1,24 @@
-import NavLinks from "@/components/NavLinks";
+import NavLinks, { MeLinks } from "@/components/NavLinks";
+import { APP_NAME } from "@/lib/brand";
 
-export const metadata = { title: "Privacy - LanguageMaster" };
+export const metadata = { title: `Privacy - ${APP_NAME}` };
 
 export default function PrivacyPage() {
   return (
     <>
       <header className="topbar">
         <h1>
-          LanguageMaster <span>· privacy</span>
+          {APP_NAME} <span>· privacy</span>
         </h1>
         <NavLinks />
       </header>
+      <MeLinks />
       <main className="onboard-shell">
         <article className="onboard-card prose">
           <h2>Privacy, in plain words</h2>
           <p>
-            LanguageMaster is free and funded by donations. It doesn&apos;t sell data, show
-            tracking ads, or use analytics cookies.
+            {APP_NAME} doesn&apos;t sell data, show tracking ads, or use analytics
+            cookies.
           </p>
 
           <h3>What we store</h3>

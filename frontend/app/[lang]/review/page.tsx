@@ -3,22 +3,23 @@
 import { useEffect, useState } from "react";
 import NavLinks from "@/components/NavLinks";
 import { api } from "@/lib/api";
+import { coursePath } from "@/lib/course";
+import { useCourse } from "@/lib/useCourse";
 import { play } from "@/lib/learn";
 import type { ReviewCard } from "@/lib/types";
+import { APP_NAME } from "@/lib/brand";
 
 export default function ReviewPage() {
   const [queue, setQueue] = useState<ReviewCard[] | null>(null);
   const [revealed, setRevealed] = useState(false);
-  const [lang, setLang] = useState("es");
+  const lang = useCourse();
 
   useEffect(() => {
-    const lang = localStorage.getItem("lm_lang") ?? "es";
-    setLang(lang);
     api(`/api/review/due?lang=${lang}`)
       .then((r) => r.json())
       .then((data) => setQueue(data.cards))
       .catch(() => setQueue([]));
-  }, []);
+  }, [lang]);
 
   const current = queue?.[0];
 
@@ -37,7 +38,7 @@ export default function ReviewPage() {
     <div className="review-shell">
       <header className="topbar" style={{ width: "100%" }}>
         <h1>
-          LanguageMaster <span>· review</span>
+          {APP_NAME} <span>· review</span>
         </h1>
         <NavLinks />
       </header>
@@ -46,7 +47,7 @@ export default function ReviewPage() {
 
       {queue !== null && !current && (
         <div className="review-done">
-          All done for now 🎉 New words arrive as you finish <a href="/">lessons</a>, read, and talk with Kai.
+          All done for now 🎉 New words arrive as you finish <a href={coursePath(lang)}>lessons</a>, read, and talk with Kai.
         </div>
       )}
 

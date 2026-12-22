@@ -17,11 +17,12 @@ async def assess(
 ) -> Assessment:
     heard = await stt.transcribe(audio, lang.stt_code)
     if lang.code == "es":
+        distincion = lang.variant == "es-ES"  # Spain: θ in "gracias"; either is accepted
         phones = None
         if recognizer is not None:
-            hint = [p for _w, ps in sentence_phones(text) for p in ps]
+            hint = [p for _w, ps in sentence_phones(text, distincion) for p in ps]
             phones = await recognizer.recognize(audio, hint)
-        return assess_spanish(text, heard, phones)
+        return assess_spanish(text, heard, phones, distincion)
     return assess_japanese(text, heard)
 
 

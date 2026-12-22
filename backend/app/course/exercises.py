@@ -22,6 +22,7 @@ from app.course import content, kana
 from app.course.answers import ja_romaji
 from app.tutor.ruby import annotate
 from app.course.content import Phrase, Unit, Word
+from app.languages import variants as lang_variants
 
 LESSONS = [
     ("words1", "New words"),
@@ -105,7 +106,8 @@ def _pick(ctx: Ctx, pool: list, exclude, k: int = 3) -> list:
 
 def _word_pools(unit: Unit) -> tuple[list[str], list[str]]:
     """Distractor pools for terms and meanings: this unit first, then the rest."""
-    others = [w for u in content.units(unit.lang) if u.id != unit.id for w in u.words]
+    # Same variant as the unit, so a question never offers both "el móvil" and "el celular".
+    others = [w for u in content.units(unit.lang, unit.variant) if u.id != unit.id for w in u.words]
     words = list(unit.words) + others
     return [w.term for w in words], [w.meaning for w in words]
 
@@ -180,10 +182,17 @@ def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int) -> list[di
             "instruction": _type_instruction(lang),
             "prompt": _en(w.meaning),
             "accepted": [w.term] + _article_free(lang, w.term),
+            **_also(lang, w.other_forms),
             "answer_lang": lang,
             "term": w.term,
         })
     return out
+
+
+def _also(lang: str, other_forms: list[str]) -> dict:
+    """The other variant's way of saying it: accepted, with a note (see answers.check)."""
+    forms = [f for o in other_forms for f in [o, *_article_free(lang, o)]]
+    return {"also": forms} if forms else {}
 
 
 def _article_free(lang: str, term: str) -> list[str]:
@@ -207,7 +216,7 @@ def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
     drills = _word_drills(ctx, unit, new, typed=2)
     if part == 2 and unit.kanji:  # and are checked once the words are known
         meanings = [k.meaning for k in unit.kanji] + [
-            k.meaning for u in content.units(unit.lang) for k in u.kanji
+            k.meaning for u in content.units(unit.lang, unit.variant) for k in u.kanji
         ]
         for k in unit.kanji:
             drills.append(_choose(
@@ -318,6 +327,7 @@ def _phrases_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
             "instruction": _type_instruction(ctx.lang),
             "prompt": _en(p.en),
             "accepted": [p.text, *p.accept],
+            **_also(ctx.lang, p.other_forms),
             "answer_lang": ctx.lang,
         })
     for p in ctx.rng.sample(phrases, min(2, len(phrases))):
@@ -505,7 +515,8 @@ def course_texts(lang: str) -> frozenset[str]:
     """Every string the course may ask to hear. Only these are cached on disk,
     so audio for the whole course is made once and then served for free."""
     out: set[str] = set()
-    for u in content.units(lang):
+    variants = [v.code for v in lang_variants(lang)] or [None]
+    for u in (u for v in variants for u in content.units(lang, v)):
         for w in u.words:
             out.update({_speakable(w.term), w.example})
         for g in u.grammar:

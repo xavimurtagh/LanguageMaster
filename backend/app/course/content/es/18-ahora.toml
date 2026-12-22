@@ -34,6 +34,7 @@ term = "lavar"
 meaning = "to wash"
 example = "Mi hermano está lavando el carro."
 example_en = "My brother is washing the car."
+es_ES = { example = "Mi hermano está lavando el coche." }
 
 [[words]]
 term = "dormir"
@@ -46,6 +47,7 @@ term = "el celular"
 meaning = "the cell phone"
 example = "¿Dónde está mi celular?"
 example_en = "Where's my cell phone?"
+es_ES = { term = "el móvil", meaning = "the mobile phone", example = "¿Dónde está mi móvil?", example_en = "Where's my mobile?" }
 
 [[words]]
 term = "llamar"
@@ -170,6 +172,7 @@ accept = ["Estoy esperándote en el café."]
 text = "Ana no contesta el celular."
 en = "Ana isn't answering her phone."
 accept = ["Ana no contesta su celular.", "Ana no está contestando el celular.", "Ana no está contestando su celular.", "Ana no contesta el teléfono."]
+es_ES = { text = "Ana no contesta el móvil.", accept = ["Ana no contesta su móvil.", "Ana no está contestando el móvil.", "Ana no está contestando su móvil.", "Ana no contesta el teléfono."] }
 
 [[dialogue]]
 speaker = "Javier"

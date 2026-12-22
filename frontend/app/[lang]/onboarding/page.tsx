@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
+import { APP_NAME } from "@/lib/brand";
+import { coursePath } from "@/lib/course";
+import { useCourse } from "@/lib/useCourse";
 import type { OnboardingInfo, OnboardingResult } from "@/lib/types";
 import { useRecorder } from "@/lib/useRecorder";
 
@@ -9,11 +12,11 @@ const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 const PASS = 2; // statements per band needed to climb (matches backend)
 const JLPT: Record<string, string> = { A1: "N5", A2: "N4", B1: "N3", B2: "N2", C1: "N1" };
 
-type Step = "language" | "cando" | "speak" | "goals" | "result";
+type Step = "loading" | "cando" | "speak" | "goals" | "result";
 
 export default function OnboardingPage() {
-  const [step, setStep] = useState<Step>("language");
-  const [lang, setLang] = useState("es");
+  const [step, setStep] = useState<Step>("loading");
+  const lang = useCourse();
   const [info, setInfo] = useState<OnboardingInfo | null>(null);
   const [bandIdx, setBandIdx] = useState(0);
   const [checked, setChecked] = useState<Set<string>>(new Set());
@@ -42,18 +45,17 @@ export default function OnboardingPage() {
     }
   });
 
-  useEffect(() => {
-    setLang(localStorage.getItem("lm_lang") ?? "es");
-  }, []);
+  const [loadError, setLoadError] = useState(false);
 
-  async function chooseLanguage(code: string) {
-    setLang(code);
-    const data = await api(`/api/onboarding?lang=${code}`).then((r) =>
-      r.json(),
-    );
-    setInfo(data);
-    setStep("cando");
-  }
+  useEffect(() => {
+    api(`/api/onboarding?lang=${lang}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data: OnboardingInfo) => {
+        setInfo(data);
+        setStep("cando");
+      })
+      .catch(() => setLoadError(true));
+  }, [lang]);
 
   const band = LEVELS[bandIdx];
   const bandItems = info?.can_do.filter((c) => c.level === band) ?? [];
@@ -88,7 +90,6 @@ export default function OnboardingPage() {
         }),
       }).then((r) => r.json());
       setResult(res);
-      localStorage.setItem("lm_lang", lang);
       localStorage.setItem("lm_level", res.level);
       setStep("result");
     } finally {
@@ -100,25 +101,20 @@ export default function OnboardingPage() {
     <div className="onboard-shell">
       <header className="topbar" style={{ width: "100%" }}>
         <h1>
-          LanguageMaster <span>· placement check (about 2 minutes)</span>
+          {APP_NAME} <span>· placement check (about 2 minutes)</span>
         </h1>
-        <a href="/">Skip →</a>
+        <a href={coursePath(lang)}>Skip →</a>
       </header>
 
       <div className="onboard-card">
-        {step === "language" && (
-          <>
-            <h2>What would you like to learn?</h2>
-            <div className="choice-grid">
-              <button className="choice" onClick={() => chooseLanguage("es")}>
-                🇪🇸 Spanish <small>Español</small>
-              </button>
-              <button className="choice" onClick={() => chooseLanguage("ja")}>
-                🇯🇵 Japanese <small>日本語</small>
-              </button>
-            </div>
-          </>
-        )}
+        {step === "loading" &&
+          (loadError ? (
+            <p className="error-text" role="alert">
+              Can&apos;t reach the {APP_NAME} server - check your connection and reload.
+            </p>
+          ) : (
+            <p className="muted">Loading…</p>
+          ))}
 
         {step === "cando" && (
           <>
@@ -243,10 +239,10 @@ export default function OnboardingPage() {
               Self-assessment: {result.can_do_level}
               {result.sample_level && ` · your answers: ${result.sample_level}`}
             </p>
-            <a href="/" className="start-link">
+            <a href={coursePath(lang)} className="start-link">
               Go to your course →
             </a>{" "}
-            <a href="/talk" className="start-link" style={{ background: "var(--panel-2)", color: "var(--ink)" }}>
+            <a href={coursePath(lang, "/talk")} className="start-link" style={{ background: "var(--panel-2)", color: "var(--ink)" }}>
               Talk with Kai
             </a>
           </>

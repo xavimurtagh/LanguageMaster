@@ -10,12 +10,23 @@ from fastapi.testclient import TestClient
 from app import main as main_module
 from app.course import answers, content, exercises, kana
 from app.course.answers import check, ja_romaji
+from app.languages import variants
 from app.main import app
 from app.tutor.ja_grammar import find_errors
 from tests.conftest import stranger
 
 LANGS = ["es", "ja"]
-ALL_UNITS = [u for lang in LANGS for u in content.units(lang)]
+# Every course as a learner can get it: one per variant where a language has them.
+COURSES = [(lang, v.code) for lang in LANGS for v in variants(lang)] + [
+    (lang, None) for lang in LANGS if not variants(lang)
+]
+ALL_UNITS = [u for lang, v in COURSES for u in content.units(lang, v)]
+SPANISH = [u for u in ALL_UNITS if u.lang == "es"]
+
+
+def _uid(u):
+    return f"{u.id}@{u.variant}" if u.variant else u.id
+
 KATAKANA = re.compile(r"[\u30a0-\u30ff]")  # includes ー
 
 
@@ -34,15 +45,15 @@ def _texts(unit):
 
 
 def test_every_unit_loads_with_unique_ids_and_orders():
-    for lang in LANGS:
-        units = content.units(lang)
-        assert units, lang
+    for lang, v in COURSES:
+        units = content.units(lang, v)
+        assert units, (lang, v)
         assert len({u.id for u in units}) == len(units)
         assert [u.order for u in units] == sorted({u.order for u in units})
         assert all(u.id.startswith(f"{lang}-") for u in units)
 
 
-@pytest.mark.parametrize("unit", ALL_UNITS, ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", ALL_UNITS, ids=_uid)
 def test_unit_is_complete(unit):
     assert len(unit.words) >= 8
     assert unit.grammar and unit.phrases and len(unit.dialogue) >= 2
@@ -62,7 +73,7 @@ def test_unit_is_complete(unit):
             assert strip("".join(tokens)) == strip(p.text), p.text
 
 
-@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", content.units("ja"), ids=_uid)
 def test_japanese_units_only_use_kana_already_taught(unit):
     assert unit.after_kana in kana.SET_IDS
     known = kana.known_before(unit.after_kana)
@@ -83,7 +94,7 @@ def test_each_kanji_is_introduced_once():
     assert len(chars) == len(set(chars)), [c for c in chars if chars.count(c) > 1]
 
 
-@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", content.units("ja"), ids=_uid)
 def test_japanese_units_only_use_kanji_already_introduced(unit):
     known = _kanji_known_by(unit) | {"々"}
     texts = list(_texts(unit)) + [w for k in unit.kanji for w in k.words]
@@ -92,7 +103,7 @@ def test_japanese_units_only_use_kanji_already_introduced(unit):
         assert not unknown, (unit.id, text, unknown)
 
 
-@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", content.units("ja"), ids=_uid)
 def test_new_kanji_are_used_in_the_unit(unit):
     used = "".join(_texts(unit))
     for k in unit.kanji:
@@ -110,7 +121,7 @@ def _engine_reading(text: str) -> str:
     return re.sub(r"[\s、。？！]", "", "".join(out))
 
 
-@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", content.units("ja"), ids=_uid)
 def test_kanji_words_have_readings_the_furigana_agrees_with(unit):
     for w in unit.words:
         if _KANJI_RE.search(w.term):
@@ -125,13 +136,13 @@ def test_kanji_words_have_readings_the_furigana_agrees_with(unit):
             assert _engine_reading(word) == reading, (unit.id, entry, _engine_reading(word))
 
 
-@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", content.units("ja"), ids=_uid)
 def test_japanese_units_pass_the_grammar_rules(unit):
     for text in _texts(unit):
         assert not find_errors(text), (unit.id, text)
 
 
-@pytest.mark.parametrize("unit", content.units("ja"), ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", content.units("ja"), ids=_uid)
 def test_japanese_units_can_be_read_aloud_and_checked(unit):
     """Every sentence has romaji - needed for typed answers and the reading aid."""
     for text in _texts(unit):
@@ -150,14 +161,14 @@ _ALWAYS_ACCENTED = {"tambien", "adios", "cafe", "senor", "senora", "nino", "mana
                     "espanol", "aqui"}
 
 
-@pytest.mark.parametrize("unit", content.units("es"), ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", SPANISH, ids=_uid)
 def test_spanish_never_drops_accents_that_are_always_needed(unit):
     for text in _texts(unit):
         for word in re.findall(r"[a-záéíóúñü]+", text.lower()):
             assert word not in _ALWAYS_ACCENTED, (unit.id, text, _NEEDS_ACCENT[word])
 
 
-@pytest.mark.parametrize("unit", content.units("es"), ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", SPANISH, ids=_uid)
 def test_spanish_questions_and_exclamations_open_properly(unit):
     for text in _texts(unit):
         for sentence in re.findall(r"[^.?!]*[?!]", text):
@@ -251,7 +262,7 @@ def _validate(item):
         assert check(item["answer_lang"], item["accepted"][0], item["accepted"])["verdict"] == "correct"
 
 
-@pytest.mark.parametrize("unit", ALL_UNITS, ids=lambda u: u.id)
+@pytest.mark.parametrize("unit", ALL_UNITS, ids=_uid)
 def test_every_unit_lesson_generates_valid_exercises(unit):
     for lesson in exercises.LESSON_IDS:
         items = exercises.unit_lesson(unit, lesson)
@@ -284,9 +295,9 @@ def test_words_lessons_split_the_unit_words():
 
 
 def test_course_audio_covers_what_lessons_play():
-    for lang in LANGS:
+    for lang, v in COURSES:
         texts = exercises.course_texts(lang)
-        for unit in content.units(lang):
+        for unit in content.units(lang, v):
             for lesson in exercises.LESSON_IDS:
                 for item in exercises.unit_lesson(unit, lesson):
                     audio = (item.get("prompt") or {}).get("audio")
@@ -319,6 +330,37 @@ def test_spanish_course_map_recommends_the_first_lesson(client):
         "type": "unit", "id": "es-01", "title": data["path"][0]["title"],
         "lesson": "words1", "lesson_title": "New words",
     }
+
+
+def test_a_finished_unit_is_stamped_once(client):
+    def first_unit():
+        return client.get("/api/learn/course?lang=es").json()["path"][0]
+
+    lessons = [l["id"] for l in first_unit()["lessons"]]
+    for lesson in lessons[:-1]:
+        client.post("/api/learn/complete", json={"item": f"es-01/{lesson}", "correct": 5, "total": 5})
+    assert first_unit()["stamped_at"] is None
+    client.post("/api/learn/complete", json={"item": f"es-01/{lessons[-1]}", "correct": 5, "total": 5})
+    stamped = first_unit()["stamped_at"]
+    assert stamped is not None
+    # Practising again later doesn't move the stamp.
+    client.post("/api/learn/complete", json={"item": f"es-01/{lessons[0]}", "correct": 5, "total": 5})
+    assert first_unit()["stamped_at"] == stamped
+
+
+def test_kana_sets_are_stamped_when_done(client):
+    client.post("/api/learn/complete", json={"item": "kana/h1", "correct": 5, "total": 5})
+    path = client.get("/api/learn/course?lang=ja").json()["path"]
+    assert path[0]["stamped_at"] is not None and path[1]["stamped_at"] is None
+
+
+def test_course_shows_the_days_practised_this_week(client):
+    data = client.get("/api/learn/course?lang=es&tz=60").json()
+    assert data["practised"] == [] and len(data["today"]) == 10
+    client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 5, "total": 5})
+    data = client.get("/api/learn/course?lang=es&tz=60").json()
+    assert data["practised"] == [data["today"]]
+    assert client.get("/api/learn/course?lang=es&tz=9999").status_code == 400
 
 
 def test_japanese_course_starts_with_kana_and_places_units_after_their_kana(client):
@@ -422,17 +464,17 @@ def test_romaji_is_spaced_like_a_textbook(text, roma):
     assert ja_romaji(text) == roma
 
 
-@pytest.mark.parametrize("lang", LANGS)
-def test_no_word_is_taught_twice(lang):
+@pytest.mark.parametrize("lang,variant", COURSES)
+def test_no_word_is_taught_twice(lang, variant):
     from app.store import term_key
 
-    keys = [term_key(w.term, lang) for u in content.units(lang) for w in u.words]
+    keys = [term_key(w.term, lang) for u in content.units(lang, variant) for w in u.words]
     assert len(keys) == len(set(keys)), sorted({k for k in keys if keys.count(k) > 1})
 
 
-@pytest.mark.parametrize("lang", LANGS)
-def test_meanings_are_distinct_so_choices_are_fair(lang):
-    meanings = [w.meaning.lower() for u in content.units(lang) for w in u.words]
+@pytest.mark.parametrize("lang,variant", COURSES)
+def test_meanings_are_distinct_so_choices_are_fair(lang, variant):
+    meanings = [w.meaning.lower() for u in content.units(lang, variant) for w in u.words]
     assert len(meanings) == len(set(meanings)), sorted({m for m in meanings if meanings.count(m) > 1})
 
 

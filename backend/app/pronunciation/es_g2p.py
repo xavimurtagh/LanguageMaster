@@ -1,4 +1,4 @@
-"""Spanish spelling -> expected sounds, Latin American norms.
+"""Spanish spelling -> expected sounds: Latin American norms, or Spain's with `distincion`.
 
 Spanish spelling is regular enough for rules, and rules let us choose the norm:
 espeak's Spanish is Castilian (θ for z/ce/ci, ʎ for ll), which would mark a
@@ -22,7 +22,8 @@ def words(text: str) -> list[str]:
     return _WORD.findall(unicodedata.normalize("NFC", text))
 
 
-def word_phones(word: str) -> list[str]:
+def word_phones(word: str, distincion: bool = False) -> list[str]:
+    """`distincion`: Spain's θ for z and for c before e / i (Latin America says s)."""
     w = unicodedata.normalize("NFC", word.lower())
     has_diaeresis = "ü" in w
     w = w.translate(_STRIP_ACCENTS)
@@ -58,13 +59,13 @@ def word_phones(word: str) -> list[str]:
             i += 2
             continue
         if c == "c":
-            out.append("s" if nxt() in ("e", "i") else "k")
+            out.append(("θ" if distincion else "s") if nxt() in ("e", "i") else "k")
         elif c == "g":
             out.append("x" if nxt() in ("e", "i") else "ɡ")
         elif c == "j":
             out.append("x")
         elif c == "z":
-            out.append("s")
+            out.append("θ" if distincion else "s")
         elif c == "h":
             pass  # silent
         elif c == "v":
@@ -89,6 +90,6 @@ def word_phones(word: str) -> list[str]:
     return out
 
 
-def sentence_phones(text: str) -> list[tuple[str, list[str]]]:
+def sentence_phones(text: str, distincion: bool = False) -> list[tuple[str, list[str]]]:
     """[(word, phones)] for each word that has at least one sound."""
-    return [(w, p) for w in words(text) if (p := word_phones(w))]
+    return [(w, p) for w in words(text) if (p := word_phones(w, distincion))]

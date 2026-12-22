@@ -34,6 +34,7 @@ term = "el boleto"
 meaning = "the ticket"
 example = "¿Cuánto cuesta el boleto?"
 example_en = "How much is the ticket?"
+es_ES = { term = "el billete", example = "¿Cuánto cuesta el billete?" }
 
 [[words]]
 term = "rápido"
@@ -159,11 +160,14 @@ accept = ["¿Qué prefieres, el tren o el avión?"]
 text = "El tren es más cómodo que el autobús."
 en = "The train is more comfortable than the bus."
 accept = ["El tren es más cómodo que el bus.", "El tren es más cómodo que el camión."]
+# In Spain a camión is a lorry, not a bus.
+es_ES = { accept = ["El tren es más cómodo que el bus."] }
 
 [[phrases]]
 text = "Un boleto para Lima, por favor."
 en = "A ticket to Lima, please."
 accept = ["Un boleto a Lima, por favor.", "Quiero un boleto para Lima, por favor."]
+es_ES = { text = "Un billete para Lima, por favor.", accept = ["Un billete a Lima, por favor.", "Quiero un billete para Lima, por favor."] }
 
 [[phrases]]
 text = "El avión es mejor, pero más caro."

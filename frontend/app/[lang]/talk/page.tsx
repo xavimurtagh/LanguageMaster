@@ -5,6 +5,9 @@ import NavLinks from "@/components/NavLinks";
 import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { api } from "@/lib/api";
+import { APP_NAME } from "@/lib/brand";
+import { coursePath, isCourse } from "@/lib/course";
+import { useCourse } from "@/lib/useCourse";
 import { wsUrl } from "@/lib/config";
 import type {
   ChatMessage,
@@ -29,7 +32,7 @@ interface Progress {
 
 export default function ConversationPage() {
   const [health, setHealth] = useState<Health | null>(null);
-  const [lang, setLang] = useState("es");
+  const lang = useCourse();
   const [level, setLevel] = useState("A2");
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
@@ -62,12 +65,11 @@ export default function ConversationPage() {
   }
 
   useEffect(() => {
-    setLang(localStorage.getItem("lm_lang") ?? "es");
     setLevel(localStorage.getItem("lm_level") ?? "A2");
     api(`/api/health`)
       .then((r) => r.json())
       .then(setHealth)
-      .catch(() => addSys("Can't reach the LanguageMaster server - check your connection (or that the backend is running)."));
+      .catch(() => addSys(`Can't reach the ${APP_NAME} server - check your connection (or that the backend is running).`));
     const tz = -new Date().getTimezoneOffset();
     api(`/api/topics?tz=${tz}`)
       .then((r) => r.json())
@@ -79,13 +81,17 @@ export default function ConversationPage() {
         .then((r) => (r.ok ? r.json() : null))
         .then((t) => {
           if (!t) return;
+          // A text from another course can't be discussed here; open it in its own.
+          if (t.language !== lang && isCourse(t.language)) {
+            window.location.replace(coursePath(t.language, `/talk?text=${t.id}`));
+            return;
+          }
           setDiscussion({ id: t.id, title: t.title });
-          setLang(t.language);
         })
         .catch(() => {});
     }
     return () => wsRef.current?.close();
-  }, []);
+  }, [lang]);
 
   // Per-language profile (placement level) and scenario list.
   useEffect(() => {
@@ -170,7 +176,6 @@ export default function ConversationPage() {
       setSuggestedLevel(null);
       setProgress(null);
       setActiveScenario(scenarios.find((s) => s.id === scenarioChoice) ?? null);
-      localStorage.setItem("lm_lang", langChoice);
       localStorage.setItem("lm_level", levelChoice);
 
       const params = new URLSearchParams({ lang: langChoice, level: levelChoice });
@@ -243,17 +248,8 @@ export default function ConversationPage() {
       )}
       <header className="topbar">
         <h1>
-          LanguageMaster <span>· talk to Kai</span>
+          {APP_NAME} <span>· talk to Kai</span>
         </h1>
-        <select value={lang} onChange={(e) => setLang(e.target.value)}>
-          {Object.entries(health?.languages ?? { es: "Spanish", ja: "Japanese" }).map(
-            ([code, name]) => (
-              <option key={code} value={code}>
-                {name}
-              </option>
-            ),
-          )}
-        </select>
         <select value={level} onChange={(e) => setLevel(e.target.value)}>
           {(health?.levels ?? LEVELS).map((l) => (
             <option key={l} value={l}>
@@ -288,7 +284,7 @@ export default function ConversationPage() {
           <button
             onClick={() => {
               setDiscussion(null);
-              history.replaceState(null, "", "/talk");
+              history.replaceState(null, "", coursePath(lang, "/talk"));
             }}
           >
             Back to free chat
@@ -314,7 +310,7 @@ export default function ConversationPage() {
                 {onboarded === false && (
                   <div className="placement-card">
                     New to {health?.languages[lang] ?? "this language"}? Take the{" "}
-                    <a href="/onboarding">2-minute placement check</a> so Kai starts at
+                    <a href={coursePath(lang, "/onboarding")}>2-minute placement check</a> so Kai starts at
                     the right level and knows what you like to talk about.
                   </div>
                 )}
@@ -349,7 +345,7 @@ export default function ConversationPage() {
                   showRomaji={showRomaji}
                 />
                 {m.role === "buddy" && !m.streaming && m.text.length <= 200 && (
-                  <a className="practise-link" href={`/speak?text=${encodeURIComponent(m.text)}`}>
+                  <a className="practise-link" href={coursePath(lang, `/speak?text=${encodeURIComponent(m.text)}`)}>
                     🎯 Practise saying this
                   </a>
                 )}

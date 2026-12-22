@@ -59,3 +59,22 @@ def test_a_card_can_only_be_graded_by_its_owner(store):
     card_id = store.due_cards("u1", "es")[0]["id"]
     assert store.grade_card(card_id, rating=3, user_id="intruder") is None
     assert store.due_cards("u1", "es")[0]["id"] == card_id  # untouched
+
+
+def test_practised_days_are_the_learners_local_days(store):
+    def lesson(user, lang, at):
+        with store._conn() as conn:
+            conn.execute(
+                "INSERT INTO lessons (user_id, language, item, correct, total, completed_at) VALUES (?,?,?,?,?,?)",
+                (user, lang, "es-01/words1", 1, 1, at),
+            )
+
+    now = datetime(2026, 12, 21, 10, 0, tzinfo=timezone.utc)
+    lesson("u1", "es", "2026-12-20T23:30:00+00:00")  # late evening in London, next day in Madrid
+    lesson("u1", "es", "2026-12-20T08:00:00+00:00")  # same day twice counts once
+    lesson("u1", "es", "2026-12-10T08:00:00+00:00")  # older than a week
+    lesson("u1", "ja", "2026-12-19T08:00:00+00:00")  # another course
+    lesson("u2", "es", "2026-12-18T08:00:00+00:00")  # another learner
+    assert store.practised_days("u1", "es", 0, now=now) == ["2026-12-20"]
+    assert store.practised_days("u1", "es", 60, now=now) == ["2026-12-20", "2026-12-21"]
+    assert store.practised_days("u3", "es", 0, now=now) == []

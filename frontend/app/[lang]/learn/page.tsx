@@ -3,13 +3,18 @@
 import { useEffect, useState } from "react";
 import LessonPlayer from "@/components/LessonPlayer";
 import { api, errorText } from "@/lib/api";
+import { APP_NAME } from "@/lib/brand";
+import { coursePath, isCourse } from "@/lib/course";
+import { rememberVariant } from "@/lib/learn";
+import { useCourse } from "@/lib/useCourse";
 import type { Lesson } from "@/lib/types";
 
-/** One lesson: /learn/?unit=es-01&lesson=words1 or /learn/?kana=h1 */
+/** One lesson: /es/learn/?unit=es-01&lesson=words1 or /ja/learn/?kana=h1 */
 export default function LessonPage() {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [round, setRound] = useState(0);
+  const course = useCourse();
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -30,16 +35,24 @@ export default function LessonPage() {
     const seed = round === 0 ? 0 : Math.floor(Math.random() * 1_000_000);
     api(`${path}?seed=${seed}`)
       .then(async (r) => (r.ok ? r.json() : Promise.reject(await errorText(r))))
-      .then(setLesson)
-      .catch((e) => setError(typeof e === "string" ? e : "Can't reach the LanguageMaster server."));
-  }, [round]);
+      .then((l: Lesson) => {
+        // A lesson opened under the other course (an old or hand-typed link): go to its own course.
+        if (l.lang !== course && isCourse(l.lang)) {
+          window.location.replace(coursePath(l.lang, `/learn${window.location.search}`));
+          return;
+        }
+        if (l.variant !== undefined) rememberVariant(l.lang, l.variant); // unit lessons say which
+        setLesson(l);
+      })
+      .catch((e) => setError(typeof e === "string" ? e : `Can't reach the ${APP_NAME} server.`));
+  }, [round, course]);
 
   return (
     <div className="lesson-shell">
       {error && (
         <div className="lesson-done">
           <p className="error">{error}</p>
-          <a className="button" href="/">
+          <a className="button" href={coursePath(course)}>
             Back to course
           </a>
         </div>

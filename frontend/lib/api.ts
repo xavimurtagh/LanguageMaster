@@ -19,7 +19,7 @@ export function getMe(refresh = false): Promise<Me> {
   return session;
 }
 
-/** fetch() for the LanguageMaster API: same session cookie, session first. */
+/** fetch() for our API: same session cookie, session first. */
 export async function api(path: string, init: RequestInit = {}): Promise<Response> {
   try {
     await getMe();

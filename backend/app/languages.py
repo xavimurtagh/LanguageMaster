@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 @dataclass(frozen=True)
@@ -11,6 +11,7 @@ class LanguageConfig:
     tts_lang: str
     prompt_addendum: str
     level_note: str  # shown in UI next to CEFR levels
+    variant: str | None = None  # e.g. "es-419" or "es-ES"; None for languages without variants
 
 
 LANGUAGES: dict[str, LanguageConfig] = {
@@ -20,7 +21,8 @@ LANGUAGES: dict[str, LanguageConfig] = {
         native_name="Español",
         stt_code="es",
         tts_voice="ef_dora",
-        tts_lang="es",
+        # espeak's plain "es" is Castilian (graθias); "es-419" says grasias.
+        tts_lang="es-419",
         prompt_addendum=(
             # A worked example, not a rule: Qwen3-8B ignored "never use vosotros"
             # (5/6 replies said "comprasteis"); with this example, 0/6.
@@ -30,6 +32,7 @@ LANGUAGES: dict[str, LanguageConfig] = {
             "high-frequency vocabulary."
         ),
         level_note="CEFR",
+        variant="es-419",
     ),
     "ja": LanguageConfig(
         code="ja",
@@ -60,3 +63,69 @@ TTS_SPEED_BY_LEVEL = {"A1": 0.8, "A2": 0.85, "B1": 0.9, "B2": 0.95, "C1": 1.0}
 
 def tts_speed(level: str) -> float:
     return TTS_SPEED_BY_LEVEL.get(level, 1.0)
+
+
+@dataclass(frozen=True)
+class Variant:
+    code: str  # BCP 47, e.g. "es-ES"
+    region: str  # "Spain", shown to learners
+    content_key: str | None  # the override table in course TOML ("es_ES"); None = the base text
+    tts_lang: str
+    prompt_addendum: str
+
+
+# A language's variants share one course, one deck and one progress record; the
+# learner picks one and can switch. The first is the default and the base text.
+VARIANTS: dict[str, tuple[Variant, ...]] = {
+    "es": (
+        Variant("es-419", "Latin America", None, "es-419", LANGUAGES["es"].prompt_addendum),
+        Variant(
+            "es-ES",
+            "Spain",
+            "es_ES",
+            "es",
+            # A worked example, as for Latin American Spanish: rules alone don't hold.
+            "Use the Spanish of Spain: tú for one person, vosotros for several friends, "
+            "usted / ustedes to be formal. Use Spain's words (el móvil, el coche, el ordenador, "
+            "el billete, vale) and the present perfect for today. Example - learner: "
+            '"Hoy fui al cine con mis amigos." You: "¡Qué bien! ¿Y qué película habéis visto?" '
+            "(habéis visto, not vieron). Prefer high-frequency vocabulary.",
+        ),
+    ),
+}
+
+
+def variants(lang: str) -> tuple[Variant, ...]:
+    return VARIANTS.get(lang, ())
+
+
+def default_variant(lang: str) -> str | None:
+    vs = variants(lang)
+    return vs[0].code if vs else None
+
+
+def find_variant(lang: str, code: str | None) -> Variant | None:
+    """The variant with this code, the default if code is None or unknown, or
+    None for a language without variants."""
+    vs = variants(lang)
+    return next((v for v in vs if v.code == code), vs[0] if vs else None)
+
+
+def variant_state(lang: str, chosen: str | None) -> dict:
+    """What the app shows about a learner's variant of `lang`: the one in use, whether
+    they picked it themselves, and the choices (all empty for a language without)."""
+    current = find_variant(lang, chosen)
+    return {
+        "variant": current.code if current else None,
+        "variant_chosen": current is not None and chosen == current.code,
+        "variants": [{"code": v.code, "region": v.region} for v in variants(lang)],
+    }
+
+
+def language_config(lang: str, variant: str | None = None) -> LanguageConfig:
+    """LANGUAGES[lang] in the learner's variant: its accent and Kai's instructions."""
+    base = LANGUAGES[lang]
+    v = find_variant(lang, variant)
+    if v is None:
+        return base
+    return replace(base, variant=v.code, tts_lang=v.tts_lang, prompt_addendum=v.prompt_addendum)

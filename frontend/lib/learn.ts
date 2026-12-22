@@ -1,18 +1,44 @@
 import { BACKEND_URL } from "@/lib/config";
+import { type CourseCode, coursePath } from "@/lib/course";
+
+const variantKey = (lang: string) => `lm_variant_${lang}`;
+
+/** The learner's variant of `lang` as the server last told us (course, lesson or
+ * setting), kept so every audio address carries the right accent. */
+export function rememberVariant(lang: string, variant: string | null | undefined): void {
+  try {
+    if (variant) localStorage.setItem(variantKey(lang), variant);
+    else localStorage.removeItem(variantKey(lang));
+  } catch {
+    // Storage off (private mode): the server falls back to the learner's own variant.
+  }
+}
+
+function knownVariant(lang: string): string | null {
+  try {
+    return localStorage.getItem(variantKey(lang));
+  } catch {
+    return null;
+  }
+}
 
 /** Course audio is cached on the server and in the browser, so the same URL
- * for the same sentence matters: always build it here. */
-export function audioUrl(lang: string, text: string, slow = false): string {
+ * for the same sentence matters: always build it here. The variant is part of
+ * it, so switching accent never plays the old one from the browser's cache. */
+export function audioUrl(lang: string, text: string, slow = false, variant?: string): string {
   const params = new URLSearchParams({ lang, text });
   if (slow) params.set("slow", "true");
+  const v = variant ?? knownVariant(lang);
+  if (v) params.set("variant", v);
   return `${BACKEND_URL}/api/audio?${params}`;
 }
 
 let current: HTMLAudioElement | null = null;
 
-export function play(lang: string, text: string, slow = false): void {
+/** `variant` only to play another accent than the learner's (the sample in the picker). */
+export function play(lang: string, text: string, slow = false, variant?: string): void {
   current?.pause();
-  current = new Audio(audioUrl(lang, text, slow));
+  current = new Audio(audioUrl(lang, text, slow, variant));
   current.play().catch(() => undefined); // autoplay blocked until the first tap: fine
 }
 
@@ -21,10 +47,12 @@ export function stopAudio(): void {
   current = null;
 }
 
-export const LANG_NAMES: Record<string, string> = { es: "Spanish", ja: "Japanese" };
-
-export function lessonHref(r: { type: "kana"; id: string } | { type: "unit"; id: string; lesson: string }): string {
-  return r.type === "kana" ? `/learn/?kana=${r.id}` : `/learn/?unit=${r.id}&lesson=${r.lesson}`;
+export function lessonHref(
+  lang: CourseCode,
+  r: { type: "kana"; id: string } | { type: "unit"; id: string; lesson: string },
+): string {
+  const q = r.type === "kana" ? `kana=${encodeURIComponent(r.id)}` : `unit=${encodeURIComponent(r.id)}&lesson=${encodeURIComponent(r.lesson)}`;
+  return coursePath(lang, `/learn?${q}`);
 }
 
 /** Tiny, safe markdown for grammar notes: **bold** and *italic* only. */

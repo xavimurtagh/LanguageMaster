@@ -92,7 +92,20 @@ export interface Health {
   levels: string[];
 }
 
-export interface Profile {
+/** A regional form of a language, e.g. the Spanish of Spain ("es-ES"). */
+export interface Variant {
+  code: string;
+  region: string;
+}
+
+/** The learner's variant of a course; all empty for a language without variants. */
+export interface VariantState {
+  variant: string | null;
+  variant_chosen: boolean;
+  variants: Variant[];
+}
+
+export interface Profile extends VariantState {
   level: string;
   summary: string | null;
   onboarded: boolean;
@@ -305,11 +318,13 @@ export type LessonItem =
   | (LessonItemBase & { kind: "info"; info: LessonInfo })
   | (LessonItemBase & { kind: "choose"; choices: LText[]; answer: number })
   | (LessonItemBase & { kind: "tiles"; tiles: string[]; tile_ruby?: Record<string, RubySeg[]>; answer: string[]; lang: string })
-  | (LessonItemBase & { kind: "type"; accepted: string[]; answer_lang: string })
+  // `also`: the other variant's way of saying it, right but answered with a note.
+  | (LessonItemBase & { kind: "type"; accepted: string[]; also?: string[]; answer_lang: string })
   | (LessonItemBase & { kind: "speak" });
 
 export interface Lesson {
   lang: string;
+  variant?: string | null;
   item: string;
   title: string;
   unit?: { id: string; title: string; title_en: string };
@@ -331,12 +346,15 @@ export interface CourseLesson {
 }
 
 export type CourseNode =
-  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number }
-  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null };
+  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null }
+  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null };
 
-export interface Course {
+export interface Course extends VariantState {
   lang: string;
   path: CourseNode[];
+  /** The learner's local date (YYYY-MM-DD) and their days with any practice in the last 7. */
+  today: string;
+  practised: string[];
   recommended:
     | { type: "kana"; id: string; title: string }
     | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string }

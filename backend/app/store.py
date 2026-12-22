@@ -92,6 +92,13 @@ CREATE TABLE IF NOT EXISTS sessions (
     expires_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id);
+CREATE TABLE IF NOT EXISTS course_settings (
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    variant TEXT,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, language)
+);
 CREATE TABLE IF NOT EXISTS pron_attempts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id TEXT NOT NULL,
@@ -128,7 +135,7 @@ _MIGRATIONS = [
 
 _USER_TABLES = [
     "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts",
-    "lessons",
+    "lessons", "course_settings",
 ]
 
 FSRS_STATE_REVIEW = 2  # py-fsrs State.Review: the card has graduated from learning
@@ -226,6 +233,25 @@ class Store:
             )
             if current is None or current["level"] != level:
                 self._log_level(conn, user_id, language, level, source)
+
+    def get_variant(self, user_id: str, language: str) -> str | None:
+        """The learner's chosen variant (e.g. "es-ES"), or None if they haven't chosen."""
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT variant FROM course_settings WHERE user_id=? AND language=?",
+                (user_id, language),
+            ).fetchone()
+        return row["variant"] if row else None
+
+    def set_variant(self, user_id: str, language: str, variant: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO course_settings (user_id, language, variant, updated_at)
+                   VALUES (?,?,?,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET
+                     variant=excluded.variant, updated_at=excluded.updated_at""",
+                (user_id, language, variant, _now_iso()),
+            )
 
     def update_summary(self, user_id: str, language: str, summary: str) -> None:
         with self._conn() as conn:
@@ -593,18 +619,40 @@ class Store:
             )
 
     def lesson_progress(self, user_id: str, language: str) -> dict[str, dict]:
-        """Per lesson: how often it was finished and the best score."""
+        """Per lesson: how often it was finished, the best score, and when it was
+        first and last finished."""
         with self._conn() as conn:
             rows = conn.execute(
                 """SELECT item, COUNT(*) AS times, MAX(CAST(correct AS REAL) / MAX(total, 1)) AS best,
-                          MAX(completed_at) AS last
+                          MIN(completed_at) AS first, MAX(completed_at) AS last
                    FROM lessons WHERE user_id=? AND language=? GROUP BY item""",
                 (user_id, language),
             ).fetchall()
         return {
-            r["item"]: {"times": r["times"], "best": round(r["best"], 3), "last": r["last"]}
+            r["item"]: {"times": r["times"], "best": round(r["best"], 3), "first": r["first"], "last": r["last"]}
             for r in rows
         }
+
+    def practised_days(
+        self, user_id: str, language: str, tz_offset_minutes: int = 0, days: int = 7,
+        now: datetime | None = None,
+    ) -> list[str]:
+        """The learner's local dates (ISO, oldest first) among the last `days` with
+        any practice: a lesson, a review, a conversation turn or a text."""
+        now = now or datetime.now(timezone.utc)
+        today = (now + timedelta(minutes=tz_offset_minutes)).date()
+        start = today - timedelta(days=days - 1)
+        since_iso = (now - timedelta(days=days + 1)).isoformat()
+        stamps: list[str] = []
+        with self._conn() as conn:
+            for table, column in (("lessons", "completed_at"), ("reviews", "reviewed_at"),
+                                  ("turns", "created_at"), ("texts", "created_at")):
+                stamps += [r[0] for r in conn.execute(
+                    f"SELECT {column} FROM {table} WHERE user_id=? AND language=? AND {column}>=?",
+                    (user_id, language, since_iso),
+                )]
+        local = {_local_date(s, tz_offset_minutes) for s in stamps}
+        return sorted(d.isoformat() for d in local if start <= d <= today)
 
     # -- progress ----------------------------------------------------------
 
