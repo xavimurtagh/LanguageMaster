@@ -118,6 +118,7 @@ export default function OnboardingPage() {
 
         {step === "cando" && (
           <>
+            <span className="label">Step 1 of 3</span>
             <h2>Which of these can you do?</h2>
             <p className="muted">
               Tick what's true today — be honest, starting a little easy is better
@@ -135,7 +136,7 @@ export default function OnboardingPage() {
             ))}
             <div className="onboard-nav">
               <span className="muted">
-                Step {bandIdx + 1} of up to {LEVELS.length}
+                Set {bandIdx + 1} of up to {LEVELS.length}
               </span>
               <button className="primary" onClick={nextBand}>
                 Next
@@ -146,6 +147,7 @@ export default function OnboardingPage() {
 
         {step === "speak" && info && (
           <>
+            <span className="label">Step 2 of 3</span>
             <h2>A few quick questions</h2>
             <p className="muted">
               Answer out loud or type — a few words is fine, and skipping is fine
@@ -193,6 +195,7 @@ export default function OnboardingPage() {
 
         {step === "goals" && info && (
           <>
+            <span className="label">Step 3 of 3</span>
             <h2>Why are you learning?</h2>
             <div className="choice-grid">
               {Object.entries(info.goals).map(([key, label]) => (

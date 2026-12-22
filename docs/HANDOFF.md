@@ -93,7 +93,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
 
 ## Next steps, in priority order
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
-2. **UI overhaul**, step 6 of `UI_OVERHAUL.md` (onboarding and paywall; steps 1–5 done).
+2. **UI overhaul**, step 7 of `UI_OVERHAUL.md` (restyle Review, Speak, Talk, Me; steps 1–6 done), and turning on Paddle (see BUSINESS_MODEL.md, Status).
 3. **Spain variant content**: more `es_ES` overrides and a native review (steps 1–6 done, see `SPANISH_VARIANTS.md`).
 4. **Entitlements and payments** (`BUSINESS_MODEL.md` section 7): plan on the user, 402 on locked units, Paddle webhooks, paywall.
 6. **Native-speaker review** of both courses (especially the Japanese and the kana memory aids).

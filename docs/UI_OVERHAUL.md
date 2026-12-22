@@ -91,7 +91,7 @@ at phone and desktop sizes, an axe accessibility scan, and a code review pass, b
 4. **Lesson player** (done): exercise layouts, feedback sheets (right, almost, not yet), keyboard support, sounds,
    reduced motion.
 5. **Lesson complete** (done): stamp, can-do sentence, words added, next / practise mistakes.
-6. **Onboarding** (with "Which Spanish?") and **paywall** (with entitlements from `BUSINESS_MODEL.md`).
+6. **Onboarding** (done) (with "Which Spanish?") and **paywall** (with entitlements from `BUSINESS_MODEL.md`).
 7. **Review, Speak, Talk, Me** restyled with the same parts.
 8. Illustrations for every unit (simple line drawings, one per unit).
 
