@@ -63,6 +63,19 @@ def test_regional_accents_are_not_penalized():
     assert a.issues == []
 
 
+def test_the_learners_own_name_is_not_judged():
+    """ "Me llamo …" is finished with a name the coach can't know: its sounds must not
+    count against "llamo", also when the name ends in the same vowel."""
+    said = "o l a m e ʝ a m o dʒ ɑ n p a b l o".split()
+    a = assess_spanish("Hola, me llamo …", "hola me llamo john pablo", said)
+    assert [(w.text, w.status) for w in a.words] == [("Hola", "good"), ("me", "good"), ("llamo", "good")]
+    # What is asked for is still judged, name or not.
+    a = assess_spanish("Hola, me llamo …", "hola me john", "o l a m aɪ dʒ ɑ n".split())
+    assert by_word(a)["llamo"].status == "unclear"
+    # And without the … extra sounds count, as before.
+    assert assess_spanish("Hola, me llamo", "hola me llamo john pablo", said).clear < 3
+
+
 # --------------------------------------------------------------------------- Japanese
 
 

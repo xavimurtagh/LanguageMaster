@@ -77,10 +77,14 @@ def edit_align(
     heard: list[str],
     sub_cost,
     same,
+    open_end: bool = False,
 ) -> list[tuple[str, int | None, int | None]]:
     """Optimal weighted alignment. Returns [(op, expected_index, heard_index)] with
     op in ok/sub/del/ins. Unlike difflib's greedy matching, this stays sensible
-    when the heard sequence is very different (heavily accented speech)."""
+    when the heard sequence is very different (heavily accented speech).
+
+    `open_end`: the speaker goes on after the expected text (their own name), so
+    whatever follows the best match is ignored instead of counted as extra sounds."""
     n, m = len(expected), len(heard)
     cost = [[0.0] * (m + 1) for _ in range(n + 1)]
     back = [[""] * (m + 1) for _ in range(n + 1)]
@@ -100,6 +104,8 @@ def edit_align(
             )
     out: list[tuple[str, int | None, int | None]] = []
     i, j = n, m
+    if open_end:
+        j = min(range(m + 1), key=lambda k: cost[n][k])  # the earliest best ending
     while i > 0 or j > 0:
         move = back[i][j]
         if move == "diag":
@@ -116,13 +122,15 @@ def edit_align(
     return out
 
 
-def align(expected_words: list[list[str]], heard: list[str]) -> list[WordAlignment]:
+def align(
+    expected_words: list[list[str]], heard: list[str], open_end: bool = False
+) -> list[WordAlignment]:
     """expected_words: phones per word. heard: the recognizer's flat phone list.
     Returns one WordAlignment per expected word; insertions go to the word on
     their left (or the first word, at the very start)."""
     exp: list[tuple[str, int]] = [(p, wi) for wi, ps in enumerate(expected_words) for p in ps]
     steps: list[Step] = []
-    for op, ei, hi in edit_align([p for p, _ in exp], heard, _sub_cost_es, same_es):
+    for op, ei, hi in edit_align([p for p, _ in exp], heard, _sub_cost_es, same_es, open_end):
         e, wi = exp[ei] if ei is not None else (None, -1)
         steps.append(Step(op, e, heard[hi] if hi is not None else None, wi))
 

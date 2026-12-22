@@ -683,11 +683,37 @@ a.button {
 .accent-keys { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
 .accent-key { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.15rem; background: var(--card); }
 .speak-it { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
-.record-btn {
-  display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; min-height: 56px; padding: 0.8rem 1.5rem;
-  border-radius: 999px; touch-action: none; user-select: none; -webkit-user-select: none;
+.say-goal { margin: 0.4rem 0 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
+.show-how { min-height: 44px; }
+.said { display: flex; align-items: flex-end; gap: 0.7rem; width: 100%; }
+.said-bubble {
+  display: grid; gap: 0.1rem; min-width: 0; padding: 0.6rem 0.9rem; font-size: 1.15rem;
+  background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius) var(--radius) var(--radius) 0;
 }
-.record-btn.recording { background: var(--danger); border-color: var(--danger); color: #fff; }
+.said-bubble .speaker, .scene-lines .speaker { font-size: 0.8rem; font-weight: 700; color: var(--dim); }
+.portrait { flex: none; width: 4.25rem; height: 4.25rem; border: 2px solid var(--outline); border-radius: 50%; background: #f6c445; }
+
+/* A scene: a printed picture, then the conversation line by line as it is heard.
+   The picture keeps its own colours in dark mode, like a print would. */
+.scene { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.scene h3 { margin: 0; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; }
+.scene p { margin: 0; }
+.scene-art { display: block; width: 100%; height: auto; border: 2px solid var(--outline); border-radius: var(--radius); }
+.scene-play { width: 100%; min-height: 54px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.scene-read { justify-self: center; min-height: 44px; }
+.scene-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.scene-lines li { display: grid; justify-items: start; }
+.scene-lines li.right { justify-items: end; }
+.scene-lines .bubble {
+  max-width: 90%; padding: 0.5rem 0.8rem; font-size: 1.1rem; background: var(--card); border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.scene-lines li.now .bubble { border-color: var(--outline); background: var(--sun-bg); }
+.scene-lines .bubble-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
+.bubble-tools { display: inline-flex; align-items: center; gap: 0.6rem; }
+.scene-lines .bubble .linklike { min-height: 44px; }
+.scene-lines .bubble .icon-btn { min-width: 44px; min-height: 44px; }
+.scene-gloss { padding-left: 0.8rem; border-left: 4px solid var(--sun); }
 .speak-result { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .speak-result .dim { flex-basis: 100%; }
 .player-foot {

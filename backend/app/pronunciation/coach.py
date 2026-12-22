@@ -167,6 +167,9 @@ def _classify_es(op: str, expected: str | None, heard: str | None, word: str, fi
 def assess_spanish(
     text: str, heard_text: str, phones: list[str] | None, distincion: bool = False
 ) -> Assessment:
+    """A text ending in … ("Me llamo …") is finished by the learner with words of
+    their own; those are not judged."""
+    open_end = text.rstrip().endswith("…")
     target = sentence_phones(text, distincion)
     words = [w for w, _ in target]
     understood = _understood(words, heard_text)
@@ -176,7 +179,7 @@ def assess_spanish(
             results.append(WordResult(w, "good" if i in understood else "unclear"))
         return Assessment("es", text, heard_text, "words", results, _summarize(results))
 
-    alignment = align([p for _, p in target], collapse_held(phones))
+    alignment = align([p for _, p in target], collapse_held(phones), open_end)
     for i, (w, wa) in enumerate(zip(words, alignment)):
         issues, sounds = [], []
         for k, step in enumerate(wa.steps):

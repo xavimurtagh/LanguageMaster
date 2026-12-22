@@ -7,16 +7,18 @@ export default function HoldToTalk({
   label,
   busy = false,
   disabled = false,
+  quiet = false,
 }: {
   recorder: ReturnType<typeof useRecorder>;
   label: string;
   busy?: boolean;
   disabled?: boolean;
+  quiet?: boolean; // another button is the main one now
 }) {
   const isTalkKey = (key: string) => key === " " || key === "Enter";
   return (
     <button
-      className={`primary hold-btn${recorder.recording ? " talk-recording" : ""}`}
+      className={`${quiet ? "" : "primary "}hold-btn${recorder.recording ? " talk-recording" : ""}`}
       disabled={busy || disabled}
       onPointerDown={(e) => {
         e.preventDefault();

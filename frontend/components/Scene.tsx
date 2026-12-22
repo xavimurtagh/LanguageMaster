@@ -1,0 +1,319 @@
+"use client";
+
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import Icon from "@/components/Icon";
+import { play, playThrough, stopAudio } from "@/lib/learn";
+import type { DayTime, LessonInfo, SceneArtName, SceneLine } from "@/lib/types";
+
+type SceneInfo = Extract<LessonInfo, { type: "scene" }>;
+
+const INK = "#1e2a3b";
+const PAPER = "#fffdf8";
+const SUN = "#f6c445";
+const RED = "#c8442e";
+const GREEN = "#2e7d4f";
+const INDIGO = "#3b4a9e";
+
+type Look = { skin: string; hair: string; top: string; style: "bob" | "short" | "curls" | "bun"; beard?: boolean; glasses?: boolean; apron?: boolean };
+
+/** The people of the course: always drawn the same, so they become familiar. */
+const CAST: Record<string, Look> = {
+  Ana: { skin: "#e9b48c", hair: "#5a2d1c", top: RED, style: "bob" },
+  Carlos: { skin: "#c98d62", hair: INK, top: GREEN, style: "short", beard: true },
+  Lucía: { skin: "#a86c46", hair: INK, top: INDIGO, style: "curls" },
+  Eva: { skin: "#f1c9a5", hair: "#b5652b", top: PAPER, style: "bun", apron: true },
+  Pedro: { skin: "#e3aa7d", hair: "#8d8a86", top: SUN, style: "short", glasses: true },
+  Sofía: { skin: "#d29a6e", hair: "#2f2320", top: "#8cc5a0", style: "bun", glasses: true },
+};
+const SOMEONE: Look = { skin: "#d29a6e", hair: INK, top: SUN, style: "short" };
+
+/** Head and shoulders, 100 wide, feet of the drawing at y = 120. */
+function Person({ name, talking = false, flip = false }: { name: string; talking?: boolean; flip?: boolean }) {
+  const p = CAST[name] ?? SOMEONE;
+  return (
+    <g transform={flip ? "translate(100 0) scale(-1 1)" : undefined} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+      {p.style === "bob" && <path d="M22 78V42a28 28 0 0 1 56 0v36z" fill={p.hair} />}
+      {p.style === "curls" && (
+        <path d="M24 74a13 13 0 0 1-4-23 14 14 0 0 1 8-24 17 17 0 0 1 22-13 17 17 0 0 1 22 13 14 14 0 0 1 8 24 13 13 0 0 1-4 23z" fill={p.hair} />
+      )}
+      {p.style === "bun" && <circle cx="42" cy="11" r="10" fill={p.hair} />}
+      <path d="M8 121c0-24 18-34 42-34s42 10 42 34z" fill={p.top} />
+      {p.apron && <path d="M32 121V92l8 8h20l8-8v29z" fill={GREEN} />}
+      <path d="M41 74v15a9 9 0 0 0 18 0V74z" fill={p.skin} />
+      <path d="M29 45a21 23 0 0 1 42 0v11a21 23 0 0 1-42 0z" fill={p.skin} />
+      {p.beard && <path d="M29 54c4 6 9 7 12 6 6-3 12-3 18 0 3 1 8 0 12-6v3a21 22 0 0 1-42 0z" fill={p.hair} />}
+      {p.style === "bob" && <path d="M29 47c12 0 24-5 30-15 2 7 6 12 12 15v-4a21 23 0 0 0-42 0z" fill={p.hair} />}
+      {p.style === "short" && <path d="M27 48c-2-20 8-30 24-30 15 0 24 9 22 30-3-3-4-8-5-12-12 2-25 1-35-1-1 5-2 9-6 13z" fill={p.hair} />}
+      {p.style === "curls" && <path d="M29 46c3-9 9-13 21-13s18 4 21 13v-5a21 21 0 0 0-42 0z" fill={p.hair} />}
+      {p.style === "bun" && <path d="M28 47c0-19 9-27 22-27s22 8 22 27c-6-3-11-8-13-14-7 7-18 12-31 14z" fill={p.hair} />}
+      <g fill={INK} stroke="none">
+        <circle cx="43" cy="51" r="2.6" />
+        <circle cx="60" cy="51" r="2.6" />
+      </g>
+      {p.glasses && (
+        <g fill="none" strokeWidth="2">
+          <circle cx="42" cy="51" r="7" />
+          <circle cx="61" cy="51" r="7" />
+          <path d="M49 50h5" />
+        </g>
+      )}
+      {talking ? <ellipse cx="52" cy="65" rx="5" ry="4.5" fill={p.beard ? PAPER : RED} /> : <path d="M46 64c4 4 8 4 12 0" fill="none" stroke={p.beard ? PAPER : INK} />}
+    </g>
+  );
+}
+
+export function Portrait({ name }: { name: string }) {
+  return (
+    <svg className="portrait" viewBox="2 4 96 96" aria-hidden="true">
+      <Person name={name} />
+    </svg>
+  );
+}
+
+const SKY: Record<DayTime, string> = { morning: "#fcebc0", afternoon: "#cfe3ee", night: "#26304f" };
+
+function Sky({ time }: { time: DayTime }) {
+  return (
+    <>
+      <rect width="400" height="190" fill={SKY[time]} />
+      {time === "morning" && <circle cx="200" cy="112" r="30" fill={SUN} stroke={INK} strokeWidth="2.5" />}
+      {time === "afternoon" && <circle cx="200" cy="36" r="20" fill={SUN} stroke={INK} strokeWidth="2.5" />}
+      {time === "night" && (
+        <g fill={PAPER}>
+          <path d="M208 20a22 22 0 1 0 16 36 24 24 0 0 1-16-36z" fill={SUN} />
+          <circle cx="60" cy="24" r="2" />
+          <circle cx="120" cy="44" r="2" />
+          <circle cx="292" cy="22" r="2" />
+          <circle cx="350" cy="40" r="2" />
+        </g>
+      )}
+    </>
+  );
+}
+
+function Backdrop({ art, time }: { art: SceneArtName; time: DayTime }) {
+  const night = time === "night";
+  const s = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: "round" as const };
+  if (art === "doorstep")
+    return (
+      <>
+        <rect width="400" height="190" fill="#f0d9b8" />
+        <g {...s}>
+          <path d="M44 190V38h96v152z" fill={INDIGO} />
+          <path d="M260 190V38h96v152z" fill={RED} />
+          <path d="M60 54h64v40H60zM276 54h64v40h-64z" fill="none" />
+          <rect x="180" y="58" width="40" height="28" rx="4" fill={PAPER} />
+          <path d="M150 190v-34h40v34M170 156c-14-6-16-22-8-28 8 4 12 14 8 28zm0 0c2-16 10-24 20-22 2 10-6 20-20 22z" fill={GREEN} />
+          <path d="M150 156h40l-5 34h-30z" fill="#d98a4e" />
+        </g>
+        <path d="M188 68h24M188 76h16" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+      </>
+    );
+  if (art === "street")
+    return (
+      <>
+        <rect width="400" height="190" fill="#dfe6d3" />
+        <g {...s}>
+          <path d="M0 190v-22h70v-22h70v-22h70v-22h70V80h70V58h50v132z" fill="#e6b98f" />
+          <path d="M20 118 390 4" fill="none" stroke={RED} strokeWidth="7" />
+          <path d="M20 118 390 4" fill="none" strokeWidth="1.5" />
+          <rect x="80" y="20" width="44" height="54" fill="#cfe3ee" />
+          <path d="M102 20v54M80 47h44" />
+        </g>
+      </>
+    );
+  if (art === "cafe")
+    return (
+      <>
+        <rect width="400" height="190" fill="#f3dcc0" />
+        <g {...s}>
+          <path d="M0 0h400v24H0z" fill={RED} />
+          <path d="M0 24h50a25 14 0 0 1-50 0zM100 24h50a25 14 0 0 1-50 0zM200 24h50a25 14 0 0 1-50 0zM300 24h50a25 14 0 0 1-50 0z" fill={RED} />
+          <path d="M50 24h50a25 14 0 0 1-50 0zM150 24h50a25 14 0 0 1-50 0zM250 24h50a25 14 0 0 1-50 0zM350 24h50a25 14 0 0 1-50 0z" fill={PAPER} />
+          <path d="M150 74h100" />
+          <path d="M160 74V56h16v18zM184 74V50h14v24zM208 74V58h20v16z" fill={INDIGO} />
+        </g>
+      </>
+    );
+  if (art === "party")
+    return (
+      <>
+        <rect width="400" height="190" fill="#dcdff0" />
+        <path d="M0 14c60 30 140 30 200 6 60 24 140 24 200-6" fill="none" stroke={INK} strokeWidth="2.5" />
+        <g {...s}>
+          <path d="M40 27l24 6-14 20zM100 35l24 0-12 22zM280 34l24 1-13 21zM340 32l22-6-8 24z" fill={RED} />
+          <path d="M70 33l24 2-13 21zM160 32l22-6-8 24zM220 27l22 5-14 20zM310 35l24-3-10 22z" fill={SUN} />
+        </g>
+      </>
+    );
+  return (
+    <>
+      <Sky time={time} />
+      <g {...s} fill={night ? "#3a4570" : "#e6b98f"}>
+        <path d="M0 190v-78h44V84h52v106zM304 190V96h44v28h52v66z" />
+        <path d="M96 190v-40h208v40z" />
+      </g>
+      <g fill={night ? SUN : PAPER} stroke={INK} strokeWidth="2">
+        <path d="M12 126h14v16H12zM58 100h14v16H58zM320 110h14v16h-14zM370 138h14v16h-14z" />
+      </g>
+    </>
+  );
+}
+
+/** What stands in front of the people: the counter, the table. */
+function Front({ art }: { art: SceneArtName }) {
+  if (art !== "cafe" && art !== "party") return null;
+  return (
+    <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+      <rect x="-4" y="168" width="408" height="30" fill={art === "cafe" ? "#a8643a" : PAPER} />
+      <path d="M186 146h28l-3 22h-22z" fill={PAPER} />
+      <path d="M214 150c10 0 10 12-2 12" fill="none" />
+      <path d="M194 138c-4-5 4-7 0-13M206 138c-4-5 4-7 0-13" fill="none" strokeLinecap="round" />
+    </g>
+  );
+}
+
+/** Whoever opens the scene stays on the left, in the picture and in the text. */
+const isRight = (lines: SceneLine[], speaker: string) => speaker !== lines[0].speaker;
+
+/** Who is in the picture: the two people of the moment (`time` separates moments). */
+function pair(lines: SceneLine[], at: number): string[] {
+  const time = lines[at].time;
+  const here = [...new Set(lines.filter((l) => l.time === time).map((l) => l.speaker))].slice(0, 2);
+  return here.sort((a, b) => Number(isRight(lines, a)) - Number(isRight(lines, b)));
+}
+
+export function SceneArt({ scene, at, talking }: { scene: SceneInfo; at: number; talking: boolean }) {
+  const [left, right] = pair(scene.lines, at);
+  const speaker = talking ? scene.lines[at].speaker : null;
+  const time = scene.lines[at].time;
+  return (
+    <svg className="scene-art" viewBox="0 0 400 190" role="img" aria-label={`${left}${right ? ` and ${right}` : ""}${time ? `, ${time === "night" ? "at night" : `in the ${time}`}` : ""}`}>
+      <Backdrop art={scene.art} time={time ?? "afternoon"} />
+      <g transform="translate(58 46) scale(1.2)">
+        <Person name={left} talking={speaker === left} />
+      </g>
+      {right && (
+        <g transform="translate(222 46) scale(1.2)">
+          <Person name={right} talking={speaker === right} flip />
+        </g>
+      )}
+      <Front art={scene.art} />
+    </svg>
+  );
+}
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Listen first: the scene plays and each line appears as it is said. The English is
+ * there for every line, but only when asked for. */
+export function SceneCard({
+  scene,
+  lang,
+  onHeard,
+  renderLine,
+}: {
+  scene: SceneInfo;
+  lang: string;
+  onHeard: () => void;
+  renderLine: (line: SceneLine) => ReactNode;
+}) {
+  const [at, setAt] = useState<number | null>(null); // the line being played
+  const [seen, setSeen] = useState(0); // how many lines are on the page
+  const [english, setEnglish] = useState<Set<number>>(new Set());
+  const run = useRef(0); // the newest playing wins; leaving the card ends it
+  const nowRef = useRef<HTMLLIElement>(null);
+  const all = scene.lines.length;
+
+  useEffect(
+    () => () => {
+      run.current += 1;
+      stopAudio();
+    },
+    [],
+  );
+  useEffect(() => {
+    nowRef.current?.scrollIntoView({ block: "nearest" });
+  }, [at]);
+
+  async function playAll() {
+    const mine = ++run.current;
+    for (let i = 0; i < all; i++) {
+      setAt(i);
+      setSeen((n) => Math.max(n, i + 1));
+      const heard = await playThrough(lang, scene.lines[i].text ?? "");
+      if (run.current !== mine) return;
+      await wait(heard ? 350 : 1500); // without sound, leave time to read
+      if (run.current !== mine) return;
+    }
+    setAt(null);
+    onHeard();
+  }
+
+  function stop() {
+    run.current += 1;
+    stopAudio();
+    setAt(null);
+  }
+
+  function readInstead() {
+    stop();
+    setSeen(all);
+    onHeard();
+  }
+
+  return (
+    <div className="scene">
+      <h3>{scene.title}</h3>
+      <SceneArt scene={scene} at={at ?? Math.max(0, seen - 1)} talking={at !== null} />
+      <p>{scene.setting}</p>
+      {scene.glossed.map((g) => (
+        <p key={g.text} className="scene-gloss">
+          <b lang={lang}>{g.text}</b> {g.en}
+        </p>
+      ))}
+      {seen > 0 && (
+        <ol className="scene-lines">
+          {scene.lines.slice(0, seen).map((l, i) => (
+            <li key={i} ref={i === at ? nowRef : undefined} className={`${isRight(scene.lines, l.speaker) ? "right" : ""}${i === at ? " now" : ""}`}>
+              <span className="speaker">{l.speaker}</span>
+              <div className="bubble">
+                <div className="bubble-row">
+                  {renderLine(l)}
+                  <span className="bubble-tools">
+                    {at === null && (
+                      <button className="icon-btn" aria-label={`Hear ${l.speaker} again`} onClick={() => play(lang, l.text ?? "")}>
+                        <Icon name="sound" size={18} />
+                      </button>
+                    )}
+                    {!english.has(i) && (
+                      <button className="linklike small" onClick={() => setEnglish(new Set(english).add(i))}>
+                        meaning
+                      </button>
+                    )}
+                  </span>
+                </div>
+                {english.has(i) && <div className="dim">{l.en}</div>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      {at !== null ? (
+        <button className="scene-play" onClick={stop}>
+          Stop
+        </button>
+      ) : (
+        <button className={`scene-play${seen < all ? " primary" : ""}`} onClick={playAll}>
+          <Icon name="sound" size={22} />
+          {seen === 0 ? "Play the scene" : seen < all ? "Play from the start" : "Play it again"}
+        </button>
+      )}
+      {seen < all && at === null && (
+        <button className="linklike scene-read" onClick={readInstead}>
+          Read it without sound
+        </button>
+      )}
+    </div>
+  );
+}

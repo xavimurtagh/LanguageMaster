@@ -103,42 +103,404 @@ answer = 0
 en = "What's your name?"
 explain = "Asking 'you' (tú): te llamas."
 
-[[phrases]]
-text = "Hola, me llamo Ana."
-en = "Hi, my name is Ana."
+# The lessons, told as five short scenes with the same people. Each one may use only
+# words already met, the words it introduces, and what is `glossed` (tests check it).
+# In `reply`, a final … is where the learner says their own name.
 
-[[phrases]]
-text = "¿Cómo te llamas?"
-en = "What's your name?"
+[[scenes]]
+lesson = "words1"
+title = "Say your name"
+setting = "Ana has just moved in. Carlos, from next door, opens his door."
+art = "doorstep"
+words = ["hola", "me llamo", "¿cómo te llamas?"]
 
-[[phrases]]
-text = "Mucho gusto."
-en = "Nice to meet you."
+[[scenes.lines]]
+speaker = "Ana"
+text = "¡Hola!"
+en = "Hi!"
 
-[[phrases]]
-text = "Buenos días, gracias."
-en = "Good morning, thank you."
+[[scenes.lines]]
+speaker = "Carlos"
+text = "¡Hola!"
+en = "Hi!"
 
-[[phrases]]
-text = "Adiós, hasta luego."
-en = "Goodbye, see you later."
+[[scenes.lines]]
+speaker = "Ana"
+text = "Me llamo Ana. ¿Cómo te llamas?"
+en = "My name is Ana. What's your name?"
 
-[[dialogue]]
+[[scenes.lines]]
+speaker = "Carlos"
+text = "Me llamo Carlos."
+en = "My name is Carlos."
+
+[[scenes.checks]]
+question = "What are Ana and Carlos doing?"
+options = ["Meeting for the first time", "Saying goodbye", "Ordering a coffee"]
+answer = 0
+line = 2
+
+[[scenes.checks]]
+question = "What does Carlos tell Ana?"
+options = ["His name", "Where he works", "That he is tired"]
+answer = 0
+line = 3
+
+[[scenes.exchange]]
 speaker = "Ana"
 text = "¡Hola! Me llamo Ana. ¿Cómo te llamas?"
 en = "Hi! My name is Ana. What's your name?"
+say = "Hi, my name is (your name)."
+reply = "Hola, me llamo …"
 
-[[dialogue]]
+[[scenes.exchange]]
+speaker = "Lucía"
+text = "¡Hola!"
+en = "Hi!"
+say = "Hi! What's your name?"
+reply = "¡Hola! ¿Cómo te llamas?"
+after = "Me llamo Lucía."
+after_en = "My name is Lucía."
+
+[[scenes]]
+lesson = "words2"
+title = "Meet someone and say goodbye"
+setting = "On the stairs, Carlos meets Lucía from upstairs."
+art = "street"
+words = ["mucho gusto", "adiós", "hasta luego"]
+
+[[scenes.lines]]
 speaker = "Carlos"
-text = "Hola, Ana. Me llamo Carlos."
-en = "Hi, Ana. My name is Carlos."
+text = "¡Hola! Me llamo Carlos. ¿Cómo te llamas?"
+en = "Hi! My name is Carlos. What's your name?"
 
-[[dialogue]]
+[[scenes.lines]]
+speaker = "Lucía"
+text = "Hola, Carlos. Me llamo Lucía."
+en = "Hi, Carlos. My name is Lucía."
+
+[[scenes.lines]]
+speaker = "Carlos"
+text = "Mucho gusto, Lucía."
+en = "Nice to meet you, Lucía."
+
+[[scenes.lines]]
+speaker = "Lucía"
+text = "Mucho gusto."
+en = "Nice to meet you."
+
+[[scenes.lines]]
+speaker = "Carlos"
+text = "¡Adiós, Lucía!"
+en = "Goodbye, Lucía!"
+
+[[scenes.lines]]
+speaker = "Lucía"
+text = "¡Hasta luego!"
+en = "See you later!"
+
+[[scenes.checks]]
+question = "Carlos has just heard Lucía's name. What does he say next?"
+options = ["That it's nice to meet her", "That he's sorry", "That he doesn't understand"]
+answer = 0
+line = 2
+
+[[scenes.checks]]
+question = "How does the scene end?"
+options = ["They say goodbye", "They have a coffee", "Lucía asks his name again"]
+answer = 0
+line = 4
+
+[[scenes.exchange]]
+speaker = "Pedro"
+text = "¡Hola! Me llamo Pedro. ¿Cómo te llamas?"
+en = "Hi! My name is Pedro. What's your name?"
+say = "My name is (your name)."
+reply = "Me llamo …"
+after = "¡Mucho gusto!"
+after_en = "Nice to meet you!"
+
+[[scenes.exchange]]
+speaker = "Lucía"
+text = "Hola, me llamo Lucía."
+en = "Hi, my name is Lucía."
+say = "Nice to meet you, Lucía."
+reply = "Mucho gusto, Lucía."
+after = "Mucho gusto."
+after_en = "Nice to meet you."
+
+[[scenes.exchange]]
+speaker = "Lucía"
+text = "¡Adiós!"
+en = "Goodbye!"
+say = "See you later!"
+reply = "¡Hasta luego!"
+
+[[scenes]]
+lesson = "grammar"
+title = "Order a coffee"
+setting = "Ana orders at the café. Eva writes a name on every cup."
+art = "cafe"
+words = ["por favor", "gracias", "de nada"]
+glossed = [["un café", "a coffee"]]
+grammar = true
+
+[[scenes.lines]]
+speaker = "Eva"
+text = "¡Hola!"
+en = "Hi!"
+
+[[scenes.lines]]
 speaker = "Ana"
-text = "Mucho gusto, Carlos."
-en = "Nice to meet you, Carlos."
+text = "Hola. Un café, por favor."
+en = "Hi. A coffee, please."
 
-[[dialogue]]
+[[scenes.lines]]
+speaker = "Eva"
+text = "¿Cómo te llamas?"
+en = "What's your name?"
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "Me llamo Ana."
+en = "My name is Ana."
+
+[[scenes.lines]]
+speaker = "Eva"
+text = "Un café, Ana."
+en = "A coffee, Ana."
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¡Gracias!"
+en = "Thank you!"
+
+[[scenes.lines]]
+speaker = "Eva"
+text = "De nada. ¡Hasta luego!"
+en = "You're welcome. See you later!"
+
+[[scenes.checks]]
+question = "What does Ana want?"
+options = ["A coffee", "A table", "The bill"]
+answer = 0
+line = 1
+
+[[scenes.checks]]
+question = "Why does Eva ask Ana's name?"
+options = ["To write it on the cup", "Because they are old friends", "To book a table"]
+answer = 0
+line = 2
+
+[[scenes.exchange]]
+speaker = "Eva"
+text = "¡Hola!"
+en = "Hi!"
+say = "Hi. A coffee, please."
+reply = "Hola. Un café, por favor."
+
+[[scenes.exchange]]
+speaker = "Eva"
+text = "¿Cómo te llamas?"
+en = "What's your name?"
+say = "My name is (your name)."
+reply = "Me llamo …"
+
+[[scenes.exchange]]
+speaker = "Eva"
+text = "Un café."
+en = "A coffee."
+say = "Thank you!"
+reply = "¡Gracias!"
+after = "De nada."
+after_en = "You're welcome."
+
+[[scenes.exchange]]
 speaker = "Carlos"
-text = "Mucho gusto. ¡Hasta luego!"
-en = "Nice to meet you. See you later!"
+text = "¡Gracias!"
+en = "Thank you!"
+say = "You're welcome."
+reply = "De nada."
+
+[[scenes]]
+lesson = "phrases"
+title = "Greet people all day"
+setting = "One day in the building: morning, afternoon and night."
+art = "day"
+words = ["buenos días", "buenas tardes", "buenas noches"]
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¡Buenos días, Carlos!"
+en = "Good morning, Carlos!"
+time = "morning"
+
+[[scenes.lines]]
+speaker = "Carlos"
+text = "¡Buenos días, Ana!"
+en = "Good morning, Ana!"
+time = "morning"
+
+[[scenes.lines]]
+speaker = "Lucía"
+text = "Buenas tardes, Ana."
+en = "Good afternoon, Ana."
+time = "afternoon"
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "Hola, Lucía. ¡Buenas tardes!"
+en = "Hi, Lucía. Good afternoon!"
+time = "afternoon"
+
+[[scenes.lines]]
+speaker = "Carlos"
+text = "Buenas noches, Ana."
+en = "Good night, Ana."
+time = "night"
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¡Buenas noches! ¡Hasta luego!"
+en = "Good night! See you later!"
+time = "night"
+
+[[scenes.checks]]
+question = "When does Ana meet Lucía?"
+options = ["In the afternoon", "In the morning", "At night"]
+answer = 0
+line = 2
+
+[[scenes.checks]]
+question = "Who says good night to Ana?"
+options = ["Carlos", "Lucía", "Eva"]
+answer = 0
+line = 4
+
+[[scenes.exchange]]
+speaker = "Carlos"
+text = "¡Buenos días!"
+en = "Good morning!"
+say = "Good morning, Carlos!"
+reply = "¡Buenos días, Carlos!"
+
+[[scenes.exchange]]
+speaker = "Lucía"
+text = "¡Buenas tardes!"
+en = "Good afternoon!"
+say = "Hi, Lucía. Good afternoon!"
+reply = "Hola, Lucía. ¡Buenas tardes!"
+
+[[scenes.exchange]]
+speaker = "Ana"
+text = "¡Adiós! ¡Hasta luego!"
+en = "Goodbye! See you later!"
+say = "Good night, Ana!"
+reply = "¡Buenas noches, Ana!"
+
+[[scenes]]
+lesson = "dialogue"
+title = "Your first conversation"
+setting = "A language meet-up in the afternoon. Ana doesn't know anyone yet."
+art = "party"
+words = []
+glossed = [["un café", "a coffee"]]
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¡Buenas tardes! Me llamo Ana. ¿Cómo te llamas?"
+en = "Good afternoon! My name is Ana. What's your name?"
+
+[[scenes.lines]]
+speaker = "Pedro"
+text = "Hola, Ana. Me llamo Pedro."
+en = "Hi, Ana. My name is Pedro."
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "Mucho gusto, Pedro."
+en = "Nice to meet you, Pedro."
+
+[[scenes.lines]]
+speaker = "Pedro"
+text = "Mucho gusto. ¿Un café?"
+en = "Nice to meet you. A coffee?"
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¡Un café, por favor!"
+en = "A coffee, please!"
+
+[[scenes.lines]]
+speaker = "Pedro"
+text = "Un café, Ana."
+en = "A coffee, Ana."
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¡Gracias, Pedro!"
+en = "Thank you, Pedro!"
+
+[[scenes.lines]]
+speaker = "Pedro"
+text = "De nada."
+en = "You're welcome."
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¡Hasta luego, Pedro!"
+en = "See you later, Pedro!"
+
+[[scenes.lines]]
+speaker = "Pedro"
+text = "¡Adiós, Ana!"
+en = "Goodbye, Ana!"
+
+[[scenes.checks]]
+question = "What does Pedro offer Ana?"
+options = ["A coffee", "A seat", "His phone number"]
+answer = 0
+line = 3
+
+[[scenes.checks]]
+question = "Did Ana and Pedro know each other before?"
+options = ["No, they ask each other's names", "Yes, they are old friends", "Yes, they are neighbours"]
+answer = 0
+line = 0
+
+[[scenes.exchange]]
+speaker = "Sofía"
+text = "¡Buenas tardes!"
+en = "Good afternoon!"
+say = "Good afternoon! My name is (your name)."
+reply = "¡Buenas tardes! Me llamo …"
+
+[[scenes.exchange]]
+speaker = "Sofía"
+text = "Mucho gusto. Me llamo Sofía."
+en = "Nice to meet you. My name is Sofía."
+say = "Nice to meet you, Sofía."
+reply = "Mucho gusto, Sofía."
+
+[[scenes.exchange]]
+speaker = "Sofía"
+text = "¿Un café?"
+en = "A coffee?"
+say = "A coffee, please."
+reply = "Un café, por favor."
+
+[[scenes.exchange]]
+speaker = "Sofía"
+text = "Un café."
+en = "A coffee."
+say = "Thank you, Sofía!"
+reply = "¡Gracias, Sofía!"
+after = "De nada."
+after_en = "You're welcome."
+
+[[scenes.exchange]]
+speaker = "Sofía"
+text = "¡Adiós!"
+en = "Goodbye!"
+say = "See you later!"
+reply = "¡Hasta luego!"

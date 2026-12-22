@@ -14,7 +14,7 @@ function stampDate(d: Date): string {
   return `${d.getDate()} · ${ROMAN[d.getMonth()]} · ${String(d.getFullYear()).slice(-2)}`;
 }
 
-type Sayable = { text: string; en: string; lang: string };
+type Sayable = { text: string; en: string; lang: string; audio?: string | null };
 
 /** What the lesson taught, as things the learner can now say (up to six). */
 export function sayables(items: LessonItem[], lang: string): Sayable[] {
@@ -26,6 +26,8 @@ export function sayables(items: LessonItem[], lang: string): Sayable[] {
       out.push(s);
     }
   };
+  // What was said in a conversation comes first: that is what the lesson was for.
+  for (const it of items) if (it.kind === "speak" && it.cue && it.prompt?.text) add({ text: it.prompt.text, en: it.prompt.en ?? "", lang, audio: it.prompt.audio });
   for (const it of items) {
     if (it.kind === "info" && it.info.type === "word") add({ text: it.info.term, en: it.info.meaning, lang });
     else if (it.kind === "info" && it.info.type === "kana") add({ text: it.info.kana, en: it.info.romaji, lang: "ja" });
@@ -125,7 +127,7 @@ export default function LessonDone({
           <ul>
             {say.map((s) => (
               <li key={s.text}>
-                <button className="icon-btn" aria-label={`Listen: ${s.text}`} onClick={() => play(s.lang, s.text)}>
+                <button className="icon-btn" aria-label={`Listen: ${s.text}`} onClick={() => play(s.lang, s.audio ?? s.text)}>
                   <Icon name="sound" size={18} />
                 </button>
                 <span>

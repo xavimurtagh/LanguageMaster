@@ -93,10 +93,22 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
 
 ## How well the course teaches today (audit, Dec 2026)
 Measured from the generated lessons, not from the plan:
+- **Spanish unit 1 is rebuilt as a trial** (see *Scenes* below); the other 31 units are as described here.
 - **Speaking starts late:** the first "say it" step is step 64 of Spanish and 66 of Japanese (lesson 4). About 4% of steps are speaking (54 of 1,387; 42 of 1,207).
 - **Very little input:** each unit's only connected text is a 3–4 line dialogue, in the last lesson. There is no story, listening library or set of graded readers; the Read page generates texts and needs the LLM.
 - **Words come first, alone, with English:** lessons 1–2 are word cards and translation choices before any scene.
 - **Talk and Speak default to A2**, also for someone who has just finished lesson 1.
+
+### Scenes: the story-first lesson format
+A unit's TOML may carry five `[[scenes]]`, one per lesson id (`words1` … `dialogue`; ids are kept so
+progress and stamps survive). Example: `content/es/01-hola.toml`; model: `Scene` in `content.py`;
+lessons: `_scene_lesson` in `exercises.py`; screen: `components/Scene.tsx` (drawings, recurring cast).
+Each lesson: hear the scene, two questions on what happened, each new word seen, said and heard,
+mixed practice, then a conversation the learner answers aloud from memory. Tests require that a scene
+only uses words already met, just introduced or glossed, and that speaking starts within six steps.
+In a `reply`, a final `…` stands for the learner's own name; the coach doesn't judge it.
+To convert a unit: write its scenes, drop its `phrases` and `dialogue`. A new cast member or place needs a
+drawing. Not proven yet: no learner has tried it, and a native speaker hasn't read it.
 
 ## Next steps, in priority order
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).

@@ -42,6 +42,20 @@ export function play(lang: string, text: string, slow = false, variant?: string)
   current.play().catch(() => undefined); // autoplay blocked until the first tap: fine
 }
 
+/** Like play, but says when it's over. Resolves true if it was heard to the end, false if
+ * it couldn't play or something else took over. */
+export function playThrough(lang: string, text: string): Promise<boolean> {
+  current?.pause();
+  const audio = new Audio(audioUrl(lang, text));
+  current = audio;
+  return new Promise((resolve) => {
+    audio.onended = () => resolve(true);
+    audio.onerror = () => resolve(false);
+    audio.onpause = () => !audio.ended && resolve(false);
+    audio.play().catch(() => resolve(false));
+  });
+}
+
 export function stopAudio(): void {
   current?.pause();
   current = null;

@@ -47,7 +47,7 @@ def _unit_or_404(unit_id: str, request: Request, user: str) -> content.Unit:
 
 def _lesson_list(unit: content.Unit, done: dict) -> list[dict]:
     out = []
-    for lesson_id, title in exercises.LESSONS:
+    for lesson_id, title in exercises.lessons(unit):
         p = done.get(f"{unit.id}/{lesson_id}")
         out.append({"id": lesson_id, "title": title, "done": p is not None,
                     "best": p["best"] if p else None})
@@ -168,7 +168,7 @@ def unit_lesson(unit_id: str, lesson: str, request: Request, user: User, seed: i
     billing.require_unlocked(request, user, unit.id, unit.lang)
     if lesson not in exercises.LESSON_IDS:
         raise HTTPException(404, "Lesson not found.")
-    title = dict(exercises.LESSONS)[lesson]
+    title = dict(exercises.lessons(unit))[lesson]
     return {
         "lang": unit.lang,
         "variant": unit.variant,

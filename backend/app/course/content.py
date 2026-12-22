@@ -7,6 +7,7 @@ course costs nothing to run beyond serving files and cached audio.
 import tomllib
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -101,6 +102,60 @@ class Line(Overridable):
     en: str
 
 
+class SceneLine(Line):
+    time: Literal["morning", "afternoon", "night"] | None = None  # changes the picture
+
+
+class SceneCheck(BaseModel):
+    """Did the learner follow the scene? Asked in English, answered from meaning."""
+
+    question: str
+    options: list[str] = Field(min_length=2)
+    answer: int
+    line: int = Field(ge=0)  # the line that holds the answer, to hear again
+
+    @model_validator(mode="after")
+    def _answer_in_range(self):
+        if not 0 <= self.answer < len(self.options):
+            raise ValueError("answer index out of range")
+        return self
+
+
+class Turn(Overridable):
+    """One turn of the learner's own conversation at the end of a lesson."""
+
+    speaker: str
+    text: str  # what they say to the learner
+    en: str
+    say: str  # what the learner should say, in English
+    reply: str  # and in the language; a final … stands for the learner's own name
+    after: str | None = None  # what they say back
+    after_en: str | None = None
+
+
+class Scene(Overridable):
+    """A lesson told as a story: listen first, then its words, then a conversation
+    of your own. A unit either has one scene for every lesson, or none (its lessons
+    are then generated from words, phrases and dialogue)."""
+
+    lesson: str
+    title: str  # what the learner will be able to do
+    setting: str
+    art: Literal["doorstep", "street", "cafe", "day", "party"]
+    words: list[str] = Field(default_factory=list)  # terms of the unit it introduces
+    glossed: list[tuple[str, str]] = Field(default_factory=list)  # guessable extras
+    grammar: bool = False  # the unit's grammar notes are taught here
+    lines: list[SceneLine] = Field(min_length=2)
+    checks: list[SceneCheck] = Field(min_length=1)
+    exchange: list[Turn] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _checks_point_at_lines(self):
+        if any(c.line >= len(self.lines) for c in self.checks):
+            raise ValueError("a check points at a line that doesn't exist")
+        return self
+
+
 class Unit(Overridable):
     id: str
     order: int
@@ -114,6 +169,7 @@ class Unit(Overridable):
     grammar: list[Grammar] = Field(default_factory=list)
     phrases: list[Phrase] = Field(default_factory=list)
     dialogue: list[Line] = Field(default_factory=list)
+    scenes: list[Scene] = Field(default_factory=list)
     variant: str | None = Field(default=None, exclude=True)  # set when resolved
 
     @property

@@ -306,11 +306,16 @@ export interface LessonItemBase {
   full?: LText;
 }
 
+export type DayTime = "morning" | "afternoon" | "night";
+export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party";
+export type SceneLine = LText & { speaker: string; en: string; time: DayTime | null };
+
 export type LessonInfo =
   | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string }
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
+  | { type: "scene"; title: string; setting: string; art: SceneArtName; lines: SceneLine[]; glossed: { text: string; en: string }[] }
   | { type: "kana-set"; title: string; body: string; script: string; grid: { kana: string; romaji: string }[] }
   | { type: "kana"; kana: string; romaji: string; mnemonic: string };
 
@@ -320,7 +325,8 @@ export type LessonItem =
   | (LessonItemBase & { kind: "tiles"; tiles: string[]; tile_ruby?: Record<string, RubySeg[]>; answer: string[]; lang: string })
   // `also`: the other variant's way of saying it, right but answered with a note.
   | (LessonItemBase & { kind: "type"; accepted: string[]; also?: string[]; answer_lang: string })
-  | (LessonItemBase & { kind: "speak" });
+  // `cue`: someone speaks to the learner, whose turn it is; `after` is what they say back.
+  | (LessonItemBase & { kind: "speak"; cue?: LText & { speaker: string }; after?: LText });
 
 export interface Lesson {
   lang: string;

@@ -39,6 +39,10 @@ def _texts(unit):
             yield from (c.sentence.replace("___", o) for o in c.options[c.answer:c.answer + 1])
     yield from (p.text for p in unit.phrases)
     yield from (l.text for l in unit.dialogue)
+    for s in unit.scenes:
+        yield from (l.text for l in s.lines)
+        for t in s.exchange:
+            yield from (x for x in (t.text, exercises.own_words(t.reply), t.after) if x)
 
 
 # -- content -------------------------------------------------------------------
@@ -56,7 +60,8 @@ def test_every_unit_loads_with_unique_ids_and_orders():
 @pytest.mark.parametrize("unit", ALL_UNITS, ids=_uid)
 def test_unit_is_complete(unit):
     assert len(unit.words) >= 8
-    assert unit.grammar and unit.phrases and len(unit.dialogue) >= 2
+    assert unit.grammar
+    assert unit.scenes or (unit.phrases and len(unit.dialogue) >= 2)
     for w in unit.words:
         assert w.meaning.strip() and w.example.strip() and w.example_en.strip(), w.term
     for g in unit.grammar:
@@ -287,11 +292,77 @@ def test_lessons_are_deterministic_per_seed():
 
 
 def test_words_lessons_split_the_unit_words():
-    unit = content.unit("es-01")
+    unit = content.unit("es-02")
     first = {i["term"] for i in exercises.unit_lesson(unit, "words1") if i["kind"] == "info"}
     second = {i["term"] for i in exercises.unit_lesson(unit, "words2") if i["kind"] == "info"}
     assert first and second and not first & second
     assert first | second == {w.term for w in unit.words}
+
+
+# -- scenes: lessons told as a story ----------------------------------------------
+
+SCENE_UNITS = [u for u in ALL_UNITS if u.scenes]
+
+
+def _es_words(text: str) -> set[str]:
+    return set(re.findall(r"[a-záéíóúñü]+", text.lower()))
+
+
+def test_some_unit_is_told_in_scenes():
+    assert {u.id for u in SCENE_UNITS} >= {"es-01"}
+
+
+@pytest.mark.parametrize("unit", SCENE_UNITS, ids=_uid)
+def test_scenes_cover_every_lesson_and_teach_each_word_once(unit):
+    assert [s.lesson for s in unit.scenes] == exercises.LESSON_IDS
+    taught = [w for s in unit.scenes for w in s.words]
+    assert sorted(taught) == sorted(w.term for w in unit.words)
+    in_deck = [w.term for l in exercises.LESSON_IDS for w in exercises.lesson_terms(unit, l)]
+    assert sorted(in_deck) == sorted(taught)
+    assert sum(s.grammar for s in unit.scenes) == 1  # the grammar is taught, once
+
+
+@pytest.mark.parametrize("unit", [u for u in SCENE_UNITS if u.lang == "es"], ids=_uid)
+def test_scenes_only_use_words_the_learner_has_met(unit):
+    """What makes a scene comprehensible: nothing in it is unexplained."""
+    earlier = [u for u in content.units("es", unit.variant) if u.order < unit.order]
+    known = {x for u in earlier for w in u.words for x in _es_words(w.term)}
+    people = {p for s in unit.scenes for p in [l.speaker for l in s.lines] + [t.speaker for t in s.exchange]}
+    known |= {x for p in people for x in _es_words(p)}
+    for s in unit.scenes:
+        known |= {x for w in s.words for x in _es_words(w)}
+        extra = {x for t, _en in s.glossed for x in _es_words(t)}
+        said = [l.text for l in s.lines] + [x for t in s.exchange for x in (t.text, t.reply, t.after) if x]
+        for text in said:
+            assert _es_words(text) <= known | extra, (unit.id, s.lesson, text)
+        for w in s.words:  # and each new word is heard in the scene before it is taught
+            assert any(w.lower() in l.text.lower() for l in s.lines), (s.lesson, w)
+
+
+@pytest.mark.parametrize("unit", SCENE_UNITS, ids=_uid)
+def test_scene_lessons_listen_first_speak_early_and_end_in_conversation(unit):
+    for scene in unit.scenes:
+        items = exercises.unit_lesson(unit, scene.lesson)
+        assert items[0]["info"]["type"] == "scene"
+        assert items[1]["instruction"] == "What happened?"
+        turns = items[-len(scene.exchange):]
+        assert all(i["kind"] == "speak" and i["cue"]["text"] for i in turns)
+        if scene.words:
+            first = next(n for n, i in enumerate(items) if i["kind"] == "speak")
+            assert first < 6, scene.lesson
+
+
+def test_a_name_is_left_for_the_learner():
+    turn = exercises.unit_lesson(content.unit("es-01"), "words1")[-2]
+    assert turn["prompt"]["text"] == "Hola, me llamo …" and turn["prompt"]["audio"] == "Hola, me llamo"
+
+
+def test_a_scene_with_a_wrong_pointer_is_refused():
+    good = content.unit("es-01").scenes[0].model_dump()
+    content.Scene.model_validate(good)
+    for bad in ({"line": 99}, {"answer": 9}):
+        with pytest.raises(ValueError):
+            content.Scene.model_validate({**good, "checks": [{**good["checks"][0], **bad}]})
 
 
 def test_course_audio_covers_what_lessons_play():
@@ -300,8 +371,11 @@ def test_course_audio_covers_what_lessons_play():
         for unit in content.units(lang, v):
             for lesson in exercises.LESSON_IDS:
                 for item in exercises.unit_lesson(unit, lesson):
-                    audio = (item.get("prompt") or {}).get("audio")
-                    if audio:
+                    heard = [(item.get(k) or {}).get("audio") for k in ("prompt", "cue")]
+                    heard.append((item.get("after") or {}).get("text"))
+                    if item["kind"] == "info" and item["info"]["type"] == "scene":
+                        heard += [l["text"] for l in item["info"]["lines"]]
+                    for audio in filter(None, heard):
                         assert audio in texts, (unit.id, lesson, audio)
     for set_id in kana.SET_IDS:
         for item in exercises.kana_lesson(set_id):
@@ -328,7 +402,7 @@ def test_spanish_course_map_recommends_the_first_lesson(client):
     assert [n["id"] for n in data["path"]][:2] == ["es-01", "es-02"]
     assert data["recommended"] == {
         "type": "unit", "id": "es-01", "title": data["path"][0]["title"],
-        "lesson": "words1", "lesson_title": "New words", "locked": False,
+        "lesson": "words1", "lesson_title": "Say your name", "locked": False,
     }
 
 
@@ -403,16 +477,16 @@ def test_lesson_and_completion_flow(client):
     lesson = client.get("/api/learn/lesson/es-01/words1").json()
     assert lesson["item"] == "es-01/words1" and lesson["items"]
     r = client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 18, "total": 20})
-    assert {k: v for k, v in r.json().items() if k != "place"} == {"ok": True, "cards_added": 6, "score": 0.9}
+    assert {k: v for k, v in r.json().items() if k != "place"} == {"ok": True, "cards_added": 3, "score": 0.9}
     # Again: no duplicate cards, but the attempt counts.
     r = client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 20, "total": 20})
     assert r.json()["cards_added"] == 0
     unit = client.get("/api/learn/unit/es-01").json()
-    assert unit["lessons"][0] == {"id": "words1", "title": "New words", "done": True, "best": 1.0}
+    assert unit["lessons"][0] == {"id": "words1", "title": "Say your name", "done": True, "best": 1.0}
     assert unit["done"] == 1
     course = client.get("/api/learn/course?lang=es").json()
     assert course["recommended"]["lesson"] == "words2"
-    assert len(client.get("/api/review/due?lang=es").json()["cards"]) == 6
+    assert len(client.get("/api/review/due?lang=es").json()["cards"]) == 3
     progress = client.get("/api/progress?lang=es").json()
     assert progress["totals"]["lessons"] == 1
     assert sum(d["lessons"] for d in progress["activity"]) == 2
