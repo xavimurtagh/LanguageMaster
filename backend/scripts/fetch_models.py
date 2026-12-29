@@ -11,6 +11,7 @@ checksum is right. A file cut short by an earlier version of this script is repa
 import hashlib
 import http.client
 import os
+import shutil
 import ssl
 import sys
 import time
@@ -83,6 +84,14 @@ def receive(url: str, part: Path) -> None:
                 out.write(chunk)
 
 
+def starts_with(whole: Path, start: Path) -> bool:
+    with open(whole, "rb") as w, open(start, "rb") as s:
+        while chunk := s.read(1 << 20):
+            if w.read(len(chunk)) != chunk:
+                return False
+    return True
+
+
 def checksum(path: Path) -> str:
     with open(path, "rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
@@ -95,9 +104,13 @@ def fetch(model: Model) -> None:
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_suffix(dest.suffix + ".part")
+    # A short file is almost always a download that was cut off, but it could be
+    # someone's own model, so it is only thrown away once that is certain.
+    old = dest.with_suffix(dest.suffix + ".old")
     if have:
         print(f"{name} is incomplete; fetching the rest", flush=True)
-        dest.replace(part)
+        dest.replace(old)
+        shutil.copyfile(old, part)
     print(f"downloading {name} ({max(1, size >> 20)} MB) ...", flush=True)
 
     failures = damaged = 0
@@ -114,6 +127,11 @@ def fetch(model: Model) -> None:
             if checksum(part) == sha256:
                 part.replace(dest)
                 print("  ok", flush=True)
+                if old.exists():
+                    if starts_with(dest, old):
+                        old.unlink()
+                    else:
+                        print(f"  the file that was there before is kept as {old.name}", flush=True)
                 return
             part.unlink()  # not the right file: start it again
             damaged += 1

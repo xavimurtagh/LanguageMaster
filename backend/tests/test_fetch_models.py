@@ -62,6 +62,16 @@ def test_repairs_a_file_that_was_cut_short(server, tmp_path):
     dest.write_bytes(BODY[:4000])
     fetch_models.fetch(model(server, dest))
     assert dest.read_bytes() == BODY and server.asked == ["bytes=4000-"]
+    assert [p.name for p in tmp_path.iterdir()] == ["m.onnx"]
+
+
+def test_never_deletes_someones_own_smaller_model(server, tmp_path):
+    dest = tmp_path / "m.onnx"
+    dest.write_bytes(b"my own model")
+    server.per_request = 3000
+    fetch_models.fetch(model(server, dest))
+    assert dest.read_bytes() == BODY
+    assert (tmp_path / "m.onnx.old").read_bytes() == b"my own model"
 
 
 def test_starts_again_when_the_first_part_is_damaged(server, tmp_path):
