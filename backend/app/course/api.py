@@ -174,7 +174,7 @@ def unit_lesson(unit_id: str, lesson: str, request: Request, user: User, seed: i
         "variant": unit.variant,
         "item": f"{unit.id}/{lesson}",
         "title": title,
-        "unit": {"id": unit.id, "title": unit.title, "title_en": unit.title_en},
+        "unit": {"id": unit.id, "order": unit.order, "title": unit.title, "title_en": unit.title_en},
         "items": exercises.unit_lesson(unit, lesson, seed),
     }
 

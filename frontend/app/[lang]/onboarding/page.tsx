@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useKai } from "@/lib/useKai";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import { coursePath } from "@/lib/course";
+import { COURSES, coursePath } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
 import type { OnboardingInfo, OnboardingResult } from "@/lib/types";
 import { useRecorder } from "@/lib/useRecorder";
@@ -236,7 +236,7 @@ export default function OnboardingPage() {
             )}
             <p>
               {kai.later
-                ? `Every unit is open to look at: scroll your trip to the units marked ${result.level} and start with the first one that isn't easy.`
+                ? `Every unit is open to look at: scroll ${COURSES[lang].way} to ${result.level} and start with the first unit that isn't easy.`
                 : "Kai will speak at your level, a small step above, so it stays understandable but stretching. You can change your level any time, and Kai will suggest moving up when your conversations show you're ready."}
             </p>
             <p className="muted">

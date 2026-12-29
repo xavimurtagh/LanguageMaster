@@ -14,9 +14,16 @@ export function rememberVariant(lang: string, variant: string | null | undefined
   } catch {
     // Storage off (private mode): the server falls back to the learner's own variant.
   }
+  showVariant(variant);
 }
 
-function knownVariant(lang: string): string | null {
+/** Tells the styles which Spanish it is: Spain's look has tiles, Latin America's cut paper. */
+export function showVariant(variant: string | null | undefined): void {
+  if (variant) document.documentElement.dataset.variant = variant;
+  else delete document.documentElement.dataset.variant;
+}
+
+export function knownVariant(lang: string): string | null {
   try {
     return localStorage.getItem(variantKey(lang));
   } catch {

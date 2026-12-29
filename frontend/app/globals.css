@@ -365,7 +365,6 @@ ruby rt { font-size: 0.55em; color: var(--dim); }
   [data-course="es"] { --course: #ff8a75; }
   [data-course="ja"] { --course: #9fb0ff; }
 }
-.course .topbar { box-shadow: inset 0 5px 0 var(--course); padding-top: calc(0.75rem + 5px); }
 .course-switch { position: relative; }
 .course-switch summary {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem;
@@ -492,10 +491,9 @@ button.word:hover, button.word:focus-visible { background: var(--sun-bg); outlin
 .passport h2 { margin: 0; font-size: 1.6rem; }
 .passport p { margin: 0.2rem 0 0; }
 .passport-stamps { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 1rem 0.6rem; }
-.passport-stamps li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; font-size: 0.85rem; line-height: 1.2; }
-.passport-stamps .stamp { position: relative; top: auto; right: auto; }
-.passport-stamps li:nth-child(3n + 2) .stamp { transform: rotate(7deg); } /* stamped by hand, not by a grid */
-.passport-stamps li:nth-child(3n) .stamp { transform: rotate(-4deg); }
+.passport-stamps li { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; font-size: 0.85rem; line-height: 1.2; }
+.passport-stamps .keepsake svg { width: 3.8rem; height: 3.8rem; }
+.passport-stamps li:nth-child(3n + 2) .keepsake-ja svg { transform: rotate(7deg); } /* stamped by hand, not by a grid */
 /* Numbers sit on the page as one ruled strip, not as a wall of boxes. */
 .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
 .stat { border: 0; border-top: 2px solid var(--outline); padding: 0.6rem 0 0; }
@@ -645,7 +643,7 @@ a.button {
 /* the lesson player: segmented progress, big answers, and a verdict sheet that
    slides up from the bottom (right = green, almost = sun, not yet = tomato,
    each with an icon and a word too). */
-.lesson-shell { max-width: 680px; margin: 0 auto; padding: 0.75rem 1rem 0; min-height: 100vh; display: flex; flex-direction: column; }
+.lesson-shell { max-width: 680px; margin: 0 auto; padding: 0.75rem 1rem 0; min-height: calc(100vh - 16px); display: flex; flex-direction: column; }
 .lesson-title { font-size: 0.8rem; color: var(--dim); text-align: center; margin-bottom: 0.4rem; }
 .player { display: flex; flex-direction: column; flex: 1; }
 .player-top { display: flex; align-items: center; gap: 0.6rem; }
@@ -780,24 +778,10 @@ a.button {
 .kana-hero { font-size: 6rem; line-height: 1.2; }
 .mnemonic { background: var(--panel-2); border-radius: 0.6rem; padding: 0.7rem 0.9rem; text-align: left; }
 
-/* The end of a lesson: a big passport stamp that lands (scale and settle), what
+/* The end of a lesson: the tile or the stamp lands (scale and settle), what
    you can say now, and one primary next step. */
 .lesson-done { text-align: center; padding: 2.5rem 0 3rem; display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
 .lesson-done h2 { margin: 0.4rem 0 0; font-size: 1.9rem; }
-.big-stamp {
-  position: relative; width: 11rem; height: 11rem; border-radius: 50%; border: 4px solid var(--bad-ink); color: var(--bad-ink);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 1.4rem;
-  transform: rotate(-10deg); animation: stamp-land 260ms cubic-bezier(0.2, 1.4, 0.4, 1);
-}
-.big-stamp::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 2px dashed var(--bad-ink); }
-.big-stamp small { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.big-stamp b { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; }
-.big-stamp.whole b { font-size: 1.8rem; letter-spacing: 0.04em; }
-.big-stamp.new { background: var(--bad-bg); }
-@keyframes stamp-land {
-  from { transform: rotate(-4deg) scale(1.5); opacity: 0; }
-  70% { transform: rotate(-11deg) scale(0.96); opacity: 1; }
-}
 .done-cando { margin: 0; max-width: 30rem; font-size: 1.1rem; }
 .done-say { width: 100%; max-width: 30rem; text-align: left; margin-top: 0.6rem; }
 .done-say h3 { margin: 0 0 0.4rem; }
@@ -853,15 +837,15 @@ a.button {
 .variant-where { font-size: 0.85rem; color: var(--dim); }
 .variant-option .icon-btn { flex: none; min-width: 44px; min-height: 44px; }
 
-/* -- Learn home: "Up next", the week, and the trip of postcards ------------------- */
+/* -- Learn home: "Up next", the week, and the way through the course -------------- */
 .label {
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim);
 }
-.home-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 0.25rem 0 1rem; }
+.home-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin: 0.25rem 0 1rem; }
 .home-course { font-size: 1rem; color: var(--dim); }
 .home-course b { font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); }
 
-.week { display: flex; gap: 0.35rem; }
+.week { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .week-day { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; font-size: 0.7rem; font-weight: 700; color: var(--dim); width: 1.1rem; }
 .week-day i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--outline); }
 .week-day.done i { background: var(--ok); border-color: var(--ok); }
@@ -873,8 +857,9 @@ a.button {
   background: var(--sun-bg); border: 2px solid var(--outline); border-radius: 18px; padding: 1.1rem 1.1rem 1.2rem;
   box-shadow: 0 5px 0 var(--outline); margin-bottom: 1.1rem; display: grid; gap: 0.35rem;
 }
-.up-next h2 { margin: 0.1rem 0 0; font-size: 1.7rem; line-height: 1.15; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
-.up-next-en { font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--dim); }
+.up-next h2 { margin: 0; font-size: 1.9rem; line-height: 1.1; }
+.up-next-en { display: block; font-family: var(--font-body); font-size: 1rem; font-weight: 400; letter-spacing: 0; margin-top: 0.2rem; }
+.up-next-kicker { font-size: 0.92rem; }
 .up-next p { margin: 0; }
 .up-next-lesson { font-weight: 700; font-size: 0.92rem; }
 a.up-next-go {
@@ -883,7 +868,7 @@ a.up-next-go {
 }
 @media (min-width: 821px) { a.up-next-go { justify-self: start; min-width: 14rem; } }
 
-.side-trips { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem; margin-bottom: 0.8rem; }
+.side-trips { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: 0.6rem; margin-bottom: 0.8rem; }
 .side-trips a {
   display: grid; gap: 0.1rem; padding: 0.7rem 0.9rem; min-height: 44px; border-radius: var(--radius);
   background: var(--card); border: 2px solid var(--line); color: var(--ink); text-decoration: none;
@@ -893,56 +878,12 @@ a.up-next-go {
 .home-hint { margin: 0 0 0.5rem; }
 
 .leg { margin-top: 1.6rem; }
-.leg-head { margin: 0 0 0.8rem; font-family: var(--font-body); }
-.leg-head span { font-weight: 400; text-transform: none; letter-spacing: 0; }
-.trip { list-style: none; margin: 0 0 2rem; padding: 0 0 0 1.75rem; position: relative; display: grid; gap: 0.9rem; }
-.trip::before {
-  content: ""; position: absolute; left: 0.55rem; top: 0.5rem; bottom: 0.5rem;
-  border-left: 3px dashed var(--outline); opacity: 0.35;
-}
-.postcard {
-  position: relative; display: flex; gap: 0.9rem; align-items: flex-start;
-  background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius); padding: 0.9rem;
-}
-.postcard::before { /* its stop on the itinerary line */
-  content: ""; position: absolute; left: calc(-1.75rem + 0.15rem); top: 1.45rem; width: 14px; height: 14px;
-  border-radius: 50%; background: var(--paper); border: 3px solid var(--outline);
-}
-.postcard.done::before { background: var(--ok); border-color: var(--ok); }
-.postcard.next { box-shadow: 0 4px 0 var(--outline); }
-.postcard.next::before { background: var(--sun); }
-.postcard-art {
-  flex: none; width: 3.4rem; height: 3.4rem; border-radius: 10px; border: 2px solid var(--outline);
-  background: var(--course-bg); display: grid; place-items: center;
-  font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--ink);
-}
-.postcard-art.kana { font-family: var(--font-body); }
-.postcard-body { flex: 1; min-width: 0; display: grid; gap: 0.25rem; }
-.postcard.done .postcard-body { padding-right: 4.2rem; } /* room for the stamp */
-.postcard-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
-.postcard-next { color: var(--ink); }
-.postcard h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
-.postcard-en { font-family: var(--font-body); font-size: 0.92rem; font-weight: 400; color: var(--dim); }
-.postcard-cando { margin: 0; font-size: 0.92rem; color: var(--dim); }
-.postcard-count { font-size: 0.8rem; color: var(--dim); }
-/* A Plus unit for a free learner: quieter, with one small way to read about Plus. */
-.postcard.locked { border-style: dashed; }
-.postcard.locked .postcard-art { background: var(--sunken); color: var(--dim); }
-.postcard-plus {
-  justify-self: start; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px;
-  font-weight: 700; color: var(--ink); text-decoration: none;
-}
-.postcard-plus:hover { text-decoration: underline; }
+.leg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 0 0 0.8rem; color: var(--dim); }
+.leg-head h2 { margin: 0; font-size: 1.4rem; color: var(--ink); }
+.leg-head p { flex-basis: 100%; margin: 0; font-size: 0.9rem; }
 .meter { height: 10px; border-radius: 5px; background: var(--paper); border: 2px solid var(--outline); overflow: hidden; margin-top: 0.3rem; }
 .meter b { display: block; height: 100%; background: var(--sun); }
 
-.lessons summary {
-  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; cursor: pointer;
-  font-weight: 700; font-size: 0.9rem; color: var(--link); list-style: none;
-}
-.lessons summary::-webkit-details-marker { display: none; }
-.lessons summary::before { content: "▸"; transition: transform 120ms; }
-.lessons[open] summary::before { transform: rotate(90deg); }
 .lesson-pills { list-style: none; padding: 0; margin: 0 0 0.1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .lesson-pill {
   display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0.3rem 0.85rem; border-radius: 999px;
@@ -961,17 +902,6 @@ a.up-next-go {
 .kana-tile.next { border-color: var(--outline); background: var(--sun-bg); }
 .kana-chars { font-size: 1.1rem; white-space: nowrap; }
 .kana-label { font-size: 0.72rem; color: var(--dim); }
-
-/* A passport stamp: tomato ink, a double ring, slightly askew. */
-.stamp {
-  position: absolute; top: 0.7rem; right: 0.7rem; width: 4rem; height: 4rem; border-radius: 50%;
-  border: 3px solid var(--bad-ink); color: var(--bad-ink); transform: rotate(-12deg);
-  display: grid; place-content: center; text-align: center; line-height: 1.05;
-}
-.stamp::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1.5px dashed var(--bad-ink); }
-.stamp b { font-size: 0.72rem; letter-spacing: 0.06em; }
-.stamp-ja b { font-size: 1.3rem; letter-spacing: 0; }
-.stamp small { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; }
 
 /* The Plus page: one focused column, the choice in the middle, the button and
    "Not now" together in the thumb zone. */
@@ -1041,3 +971,211 @@ a.up-next-go {
 .panel-keep { justify-self: start; min-height: 44px; }
 .review-front.line { font-size: clamp(1.4rem, 6vw, 1.9rem); margin-top: 0.8rem; }
 @media (prefers-reduced-motion: reduce) { .story-card:hover, .story-card:active { transform: none; } }
+
+/* ================================================================== the two looks
+   A street for Spanish, a railway line for Japanese (docs/design/worlds.html). Only the
+   surroundings differ: every button is in the same place and does the same in both. */
+:root {
+  --azulejo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg transform='translate%280 0%29'%3E%3Crect width='40' height='40' fill='%23fdf8ea' stroke='%23c9d2e4'/%3E%3Cpath d='M20 2c5 8 10 13 18 18-8 5-13 10-18 18-5-8-10-13-18-18 8-5 13-10 18-18z' fill='%232450a4'/%3E%3Cpath d='M20 12l8 8-8 8-8-8z' fill='%23fdf8ea'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23e9a92c'/%3E%3Cpath d='M0 0h9a9 9 0 0 1-9 9zM40 0h-9a9 9 0 0 0 9 9zM0 40h9a9 9 0 0 0-9-9zM40 40h-9a9 9 0 0 1 9-9z' fill='%23e9a92c'/%3E%3C/g%3E%3Cg transform='translate%2840 0%29'%3E%3Crect width='40' height='40' fill='%23fdf8ea' stroke='%23c9d2e4'/%3E%3Cpath d='M0 0a20 20 0 0 1 20 20A20 20 0 0 1 0 40zM40 0a20 20 0 0 0-20 20 20 20 0 0 0 20 20z' fill='%232450a4'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23e9a92c'/%3E%3C/g%3E%3Cg transform='translate%280 40%29'%3E%3Crect width='40' height='40' fill='%23fdf8ea' stroke='%23c9d2e4'/%3E%3Cpath d='M0 0a20 20 0 0 1 20 20A20 20 0 0 1 0 40zM40 0a20 20 0 0 0-20 20 20 20 0 0 0 20 20z' fill='%232450a4'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23e9a92c'/%3E%3C/g%3E%3Cg transform='translate%2840 40%29'%3E%3Crect width='40' height='40' fill='%23fdf8ea' stroke='%23c9d2e4'/%3E%3Cpath d='M20 2c5 8 10 13 18 18-8 5-13 10-18 18-5-8-10-13-18-18 8-5 13-10 18-18z' fill='%232450a4'/%3E%3Cpath d='M20 12l8 8-8 8-8-8z' fill='%23fdf8ea'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23e9a92c'/%3E%3Cpath d='M0 0h9a9 9 0 0 1-9 9zM40 0h-9a9 9 0 0 0 9 9zM0 40h9a9 9 0 0 0-9-9zM40 40h-9a9 9 0 0 1 9-9z' fill='%23e9a92c'/%3E%3C/g%3E%3C/svg%3E");
+  --papel-picado: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='36' viewBox='0 0 160 36'%3E%3Cpath d='M0 3h160' stroke='%231e2a3b' stroke-width='2'/%3E%3Cpath fill='%23d6336c' fill-rule='evenodd' d='M2 3h36v25l-4.5 6-4.5-6-4.5 6-4.5-6-4.5 6-4.5-6-4.5 6-4.5-6zM20 9l6 7-6 7-6-7zM7 9h4v4h-4zM29 9h4v4h-4zM7 20h4v4h-4zM29 20h4v4h-4z'/%3E%3Cpath fill='%23e8901a' fill-rule='evenodd' d='M42 3h36v25l-4.5 6-4.5-6-4.5 6-4.5-6-4.5 6-4.5-6-4.5 6-4.5-6zM60 9l6 7-6 7-6-7zM47 9h4v4h-4zM69 9h4v4h-4zM47 20h4v4h-4zM69 20h4v4h-4z'/%3E%3Cpath fill='%231f8a70' fill-rule='evenodd' d='M82 3h36v25l-4.5 6-4.5-6-4.5 6-4.5-6-4.5 6-4.5-6-4.5 6-4.5-6zM100 9l6 7-6 7-6-7zM87 9h4v4h-4zM109 9h4v4h-4zM87 20h4v4h-4zM109 20h4v4h-4z'/%3E%3Cpath fill='%233b4a9e' fill-rule='evenodd' d='M122 3h36v25l-4.5 6-4.5-6-4.5 6-4.5-6-4.5 6-4.5-6-4.5 6-4.5-6zM140 9l6 7-6 7-6-7zM127 9h4v4h-4zM149 9h4v4h-4zM127 20h4v4h-4zM149 20h4v4h-4z'/%3E%3C/svg%3E");
+  --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cg fill='%232f4284' stroke='%23dfe4f3' stroke-width='1.6'%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='0' cy='0' r='4.6' fill='none'/%3E%3C/g%3E%3Cg fill='%232f4284' stroke='%23dfe4f3' stroke-width='1.6'%3E%3Ccircle cx='18' cy='0' r='9'/%3E%3Ccircle cx='18' cy='0' r='4.6' fill='none'/%3E%3C/g%3E%3Cg fill='%232f4284' stroke='%23dfe4f3' stroke-width='1.6'%3E%3Ccircle cx='9' cy='9' r='9'/%3E%3Ccircle cx='9' cy='9' r='4.6' fill='none'/%3E%3C/g%3E%3Cg fill='%232f4284' stroke='%23dfe4f3' stroke-width='1.6'%3E%3Ccircle cx='-9' cy='9' r='9'/%3E%3Ccircle cx='-9' cy='9' r='4.6' fill='none'/%3E%3C/g%3E%3Cg fill='%232f4284' stroke='%23dfe4f3' stroke-width='1.6'%3E%3Ccircle cx='27' cy='9' r='9'/%3E%3Ccircle cx='27' cy='9' r='4.6' fill='none'/%3E%3C/g%3E%3Cg fill='%232f4284' stroke='%23dfe4f3' stroke-width='1.6'%3E%3Ccircle cx='0' cy='18' r='9'/%3E%3Ccircle cx='0' cy='18' r='4.6' fill='none'/%3E%3C/g%3E%3Cg fill='%232f4284' stroke='%23dfe4f3' stroke-width='1.6'%3E%3Ccircle cx='18' cy='18' r='9'/%3E%3Ccircle cx='18' cy='18' r='4.6' fill='none'/%3E%3C/g%3E%3Cg fill='%232f4284' stroke='%23dfe4f3' stroke-width='1.6'%3E%3Ccircle cx='9' cy='27' r='9'/%3E%3Ccircle cx='9' cy='27' r='4.6' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Paper by day, and at night a night sky rather than grey. */
+:root:has(.course[data-course="ja"]) { --paper: #f4f0e5; --sunken: #ebe5d6; }
+:root:has(.course[data-course="es"]) {
+  --wall-0: #fdf6e6; --wall-1: #efb35a; --wall-2: #f4d9c4; --wall-3: #f8e3a8; --wall-4: #df8059; --wall-5: #dbe5d2;
+  --pavement: #b9a688; --glass: #cfe3ee; --lit: #ffd66b; --lit-door: #fff0bf;
+}
+/* Latin America: stronger walls. */
+:root[data-variant="es-419"]:has(.course[data-course="es"]) {
+  --wall-0: #f6c445; --wall-1: #e58ba0; --wall-2: #7fc4b5; --wall-3: #f29d5c; --wall-4: #9fb8e6; --wall-5: #fdf6e6;
+}
+.course[data-course="ja"] {
+  --sky-1: #5d83b5; --sky-2: #e6e8dd; --sky-3: #f3cfae; --sky-disc: #d9452b; --hill-1: #93abb9; --hill-2: #5d7f8c;
+  --roof: #33496b; --windows: #f6e7c0; --train-glass: #a9c6d8; --ticket: #c93c22; --ticket-ink: #fff;
+  --rail: #26356f; --rail-gap: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:has(.course[data-course="es"]) {
+    --paper: #151b42; --card: #1f2757; --sunken: #2a3369; --ink: #f6ead2; --dim: #bcc0de; --line: #3d478a; --outline: #929bd2;
+    --sun-bg: #4a3d20; --link: #b3c0ff;
+    --wall-0: #5a4a78; --wall-1: #8a4b52; --wall-2: #3f5688; --wall-3: #a0673f; --wall-4: #4a6a72; --wall-5: #77456a;
+    --pavement: #2b3360; --glass: #ffd66b; --lit-door: #ffe9a8;
+  }
+  :root[data-variant="es-419"]:has(.course[data-course="es"]) {
+    --wall-0: #8a6a2f; --wall-1: #87405f; --wall-2: #2f6b66; --wall-3: #9a5638; --wall-4: #41559a; --wall-5: #5a4a78;
+  }
+  :root:has(.course[data-course="ja"]) {
+    --paper: #121a38; --card: #1a2449; --sunken: #25315f; --ink: #eef0fa; --dim: #b3bbd8; --line: #38467f; --outline: #8a97cf;
+    --sun-bg: #453a1f; --link: #b3c0ff;
+  }
+  .course[data-course="ja"] {
+    --sky-1: #0b1130; --sky-2: #2c3a7a; --sky-3: #52478a; --sky-disc: #fbeec1; --hill-1: #232f66; --hill-2: #1a2450;
+    --roof: #0f1738; --windows: #ffd66b; --train-glass: #ffe9a8; --ticket: #fff3d6; --ticket-ink: #1e2a3b; --rail-gap: #8fa0e8;
+  }
+}
+.svg-display { font-family: var(--font-display); }
+
+/* The pattern along the top of every page. */
+.course::before { content: ""; display: block; height: 16px; background: var(--card) 0 0 / 32px 32px repeat; }
+.course[data-course="es"]::before { background-image: var(--azulejo); }
+.course[data-course="ja"]::before { background-image: var(--seigaiha); background-size: 16px 16px; }
+:root[data-variant="es-419"] .course[data-course="es"]::before { background-image: var(--papel-picado); background-size: 71px 16px; background-repeat: repeat-x; }
+
+/* Progress through a lesson: tiles, or stops. */
+[data-course="es"] .segments i { border-radius: 1px; }
+[data-course="ja"] .segments i { border-radius: 999px; }
+
+/* -- up next ---------------------------------------------------------------------- */
+.up-next.wall, .up-next.platform { padding: 0; overflow: hidden; border-radius: 14px; }
+.up-next.wall {
+  position: relative; min-height: 15.5rem; color: #1e2a3b;
+  background: linear-gradient(122deg, #fbd384 58%, #f2b04a 58.2%);
+}
+.wall-text { position: relative; z-index: 1; display: grid; gap: 0.45rem; align-content: center; justify-items: start; padding: 1.1rem 9.9rem 1.2rem 1.1rem; }
+.door-art { position: absolute; right: 0; bottom: 0; height: 13rem; width: auto; }
+.only-night { display: none; }
+.up-next.wall a.up-next-go { background: #1e2a3b; border-color: #1e2a3b; color: #fffaf0; box-shadow: 0 var(--press) 0 #c8442e; padding-inline: 1.8rem; min-width: 9rem; }
+/* Little room (a small phone, large text): the door goes under the words. */
+.up-next.wall { container-type: inline-size; grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 19rem) {
+  .up-next .wall-text { padding: 1.1rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+  .up-next.wall a.up-next-go { min-width: 0; padding-inline: 0.8rem; }
+  .up-next .door-art { position: static; display: block; height: 10rem; margin: 0 0.6rem 0 auto; }
+}
+.up-next.platform { background: var(--card); grid-template-columns: minmax(0, 1fr); }
+.platform-view { position: relative; padding: 1.6rem 1.1rem 7.2rem; border-bottom: 2px solid #1e2a3b; }
+.platform-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.platform-text { display: grid; gap: 0.35rem; padding: 0.9rem 1.1rem 1.2rem; }
+.up-next.platform a.up-next-go { /* a ticket, with its punched hole */
+  position: relative; width: 100%; max-width: 22rem; background: var(--ticket); color: var(--ticket-ink); border-color: #1e2a3b; box-shadow: 0 var(--press) 0 #1e2a3b;
+  border-radius: 5px; padding-left: 3.4rem;
+}
+.up-next.platform a.up-next-go::before { content: ""; position: absolute; left: 1rem; width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 2px solid #1e2a3b; }
+.up-next.platform a.up-next-go::after { content: ""; position: absolute; left: 2.7rem; top: 0; bottom: 0; border-left: 2px dashed currentColor; }
+@media (min-width: 640px) {
+  .wall-text { padding: 1.5rem 13rem 1.5rem 1.6rem; }
+  .door-art { right: 2.5rem; height: 14.5rem; }
+  .platform-view { padding-left: 1.6rem; }
+  .platform-text { padding-inline: 1.6rem; }
+}
+@media (prefers-color-scheme: dark) {
+  .only-night { display: inline; }
+  .up-next.wall { background: #3f5688; color: #fff6e0; }
+  .up-next.wall a.up-next-go { background: #fff0cf; color: #1e2a3b; }
+}
+
+/* A station sign: white in the day and lit at night, so its colours never change. */
+.big-sign, .sign { background: #fffefa; color: #1e2a3b; border: 2px solid #1e2a3b; border-radius: 4px; }
+.sign-mark {
+  flex: none; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 6px; background: #fff;
+  border: 3px solid #26356f; font-weight: 700; font-size: 1.05rem; line-height: 1;
+}
+.big-sign { position: relative; width: min(17rem, 82%); padding: 1rem 0 0; text-align: center; }
+.big-sign .sign-mark { position: absolute; left: -0.6rem; top: -0.7rem; }
+.big-sign h2 { padding: 0 1rem 0.6rem; }
+/* Japanese titles have spaces between phrases: break there, not inside a word. */
+.big-sign h2, .big-sign-ends, .sign-name b, .big-stamp span, .passport-stamps [lang="ja"] { word-break: keep-all; overflow-wrap: anywhere; }
+.big-sign .up-next-en { color: #4a5263; }
+.big-sign > i, .sign::after { /* the line's colour, and where this station is on it */
+  content: ""; display: block; height: 11px; background: linear-gradient(90deg, #26356f calc(50% - 9px), #c93c22 0 calc(50% + 9px), #26356f 0);
+}
+.big-sign-ends { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.2rem 0.6rem 0.3rem; font-size: 0.78rem; color: #4a5263; min-height: 1.6rem; }
+
+/* -- the street ------------------------------------------------------------------- */
+.street { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: row dense;
+  grid-template-columns: repeat(auto-fill, minmax(max(33%, 5.8rem), 1fr)); /* three side by side, fewer when the text is large */
+  row-gap: 0.9rem; }
+@media (min-width: 640px) { .street { grid-template-columns: repeat(auto-fill, minmax(max(19.9%, 5.8rem), 1fr)); } }
+.street > li { display: contents; }
+.home {
+  display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; min-width: 0; text-align: center;
+  background: none; border: 0; border-radius: 6px; box-shadow: none; color: var(--ink);
+}
+.home:active:not(:disabled) { transform: none; box-shadow: none; }
+.home:hover .home-name { text-decoration: underline; text-underline-offset: 0.2em; }
+.house { display: block; width: calc(100% + 1px); height: auto; /* no gap in the pavement */ }
+.home-name { padding: 0.4rem 0.25rem 0; font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; line-height: 1.15; overflow-wrap: anywhere; }
+.home-state { padding: 0.15rem 0.25rem 0.2rem; font-size: 0.8rem; line-height: 1.2; color: var(--dim); }
+.home.next .home-state { align-self: center; margin-top: 0.25rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--sun); color: #1e2a3b; font-weight: 700; }
+.home.locked .house { filter: saturate(0.55); opacity: 0.82; }
+.home[aria-expanded="true"] .home-name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+
+/* -- the line --------------------------------------------------------------------- */
+.rail { list-style: none; margin: 0; padding: 0 0 0 2.7rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.rail::before, .rail::after { content: ""; position: absolute; top: 0; bottom: 0; }
+.rail::before { left: 0.7rem; width: 13px; background: var(--rail); border-radius: 7px; }
+.rail::after { left: calc(0.7rem + 5px); width: 3px; background: repeating-linear-gradient(var(--rail-gap) 0 12px, transparent 12px 21px); }
+.stop { position: relative; }
+.stop::before { /* the stop on the line; the marks sit over the track */
+  content: ""; position: absolute; z-index: 1; left: calc(-2rem - 5px); top: 1.4rem; width: 23px; height: 23px; border-radius: 50%;
+  background: #fff; border: 3px solid #1e2a3b;
+}
+.stop.done::before { background: #d9452b; }
+.stop.locked::before { background: var(--sunken); }
+.train-front { position: absolute; z-index: 2; left: -2.6rem; top: 0.9rem; width: 2.2rem; height: auto; }
+.sign { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; width: 100%; padding: 0.7rem 0.8rem calc(0.7rem + 9px); text-align: left; box-shadow: none; min-height: 4.5rem; }
+.sign::after { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; }
+.stop.next .sign { box-shadow: 0 0 0 4px var(--sun); }
+.stop.locked .sign { background: #e9e6de; }
+.stop.locked .sign::after { background: linear-gradient(90deg, #a9aebb calc(50% - 9px), #858b9a 0 calc(50% + 9px), #a9aebb 0); }
+.sign-name { flex: 1 1 5rem; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.sign-name b { font-size: 1.2rem; line-height: 1.2; }
+.sign-name span, .sign-state { font-size: 0.88rem; color: #4a5263; }
+.sign-state { flex: none; font-weight: 700; }
+.sign:hover .sign-name b { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* -- under a house or a station ---------------------------------------------------- */
+.unit-detail { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; padding: 0.9rem 1rem 1rem; background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius); }
+.stop .unit-detail { margin-top: 0.5rem; }
+.unit-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem; }
+.unit-detail h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+.unit-detail p { margin: 0.2rem 0 0; color: var(--dim); }
+.unit-en { font-family: var(--font-body); font-size: 0.95rem; font-weight: 400; color: var(--dim); letter-spacing: 0; }
+.unit-plus { justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 700; color: var(--ink); }
+
+/* -- what a finished unit leaves you ------------------------------------------------ */
+.keepsake { flex: none; display: grid; justify-items: center; gap: 0.1rem; }
+.keepsake svg { width: 2.9rem; height: 2.9rem; }
+.keepsake small { font-size: 0.72rem; font-weight: 700; }
+.keepsake-ja { color: var(--bad-ink); }
+.keepsake-ja svg { transform: rotate(-9deg); }
+.sign .keepsake-ja { color: #b93419; }
+.sign .keepsake { margin: -0.3rem 0; }
+
+.big-keepsake { width: 100%; padding: 1.8rem 1rem; display: grid; place-items: center; border: 2px solid #1e2a3b; border-radius: 14px; background: var(--azulejo) 50% 50% / 76px 76px; }
+.big-keepsake-ja { background: var(--seigaiha) 50% 50% / 18px 18px; }
+:root[data-variant="es-419"] .big-keepsake-es { background: var(--papel-picado) 50% 0 / 160px 36px repeat-x, #f6c445; padding-top: 3.4rem; }
+@media (prefers-color-scheme: dark) { :root[data-variant="es-419"] .big-keepsake-es { background-color: var(--wall-1); } }
+.big-tile, .big-stamp { animation: land 260ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+.big-tile {
+  width: 11.5rem; min-height: 11.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 1rem 1.2rem;
+  background: #fdf8ea; border: 3px solid #1e2a3b; outline: 5px solid #2450a4; outline-offset: -14px; color: #2450a4; font-family: var(--font-display); font-weight: 700;
+}
+.big-tile b { font-size: 5.5rem; line-height: 0.95; }
+.big-tile svg { width: 4.5rem; height: 4.5rem; }
+.big-tile span { color: #b93419; font-size: 1.05rem; line-height: 1.15; max-width: 8.2rem; overflow-wrap: anywhere; }
+.big-stamp { /* vermilion ink on the page of a stamp book */
+  position: relative; width: 13rem; height: 13rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; padding: 2.2rem 1.8rem;
+  background: #fffdf4; border: 2px solid #1e2a3b; color: #b93419; font-weight: 700;
+}
+.big-stamp::before, .big-stamp::after { content: ""; position: absolute; inset: 0.8rem; border: 5px solid #c93c22; border-radius: 50%; }
+.big-stamp::after { inset: 1.5rem; border-width: 1.5px; }
+.big-stamp > * { transform: rotate(-7deg); }
+.big-stamp span { font-size: 0.95rem; line-height: 1.15; max-width: 7.5rem; }
+.big-stamp svg { width: 4rem; height: 4rem; }
+.big-stamp b { font-size: 3.4rem; line-height: 1.1; }
+@keyframes land { from { transform: scale(1.35); opacity: 0; } 70% { transform: scale(0.97); opacity: 1; } }
+
+.steps-done { display: flex; align-items: center; justify-content: center; width: 100%; padding: 1rem 0; }
+.steps-done i { width: 3.4rem; height: 3.4rem; background: #fdf8ea; border: 2px solid #1e2a3b; }
+.steps-es i + i { border-left: 0; }
+.steps-es i.done { background: var(--azulejo) 0 0 / 200% 200%; }
+.steps-es i.done:nth-child(even) { background-position: 100% 0; }
+:root[data-variant="es-419"] .steps-es i:not(.done) { opacity: 0.55; }
+.steps-ja { position: relative; gap: 1.6rem; }
+.steps-ja::before { content: ""; position: absolute; width: min(18rem, 90%); height: 12px; border-radius: 6px; background: var(--rail); }
+.steps-ja i { position: relative; width: 1.9rem; height: 1.9rem; border-radius: 50%; border-width: 3px; background: #fff; }
+.steps-ja i.done { background: #d9452b; }
+.steps-done i.last { animation: land 260ms cubic-bezier(0.2, 1.4, 0.4, 1); }

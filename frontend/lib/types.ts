@@ -343,7 +343,7 @@ export interface Lesson {
   variant?: string | null;
   item: string;
   title: string;
-  unit?: { id: string; title: string; title_en: string };
+  unit?: { id: string; order: number; title: string; title_en: string };
   story?: { title_en: string };
   items: LessonItem[];
 }

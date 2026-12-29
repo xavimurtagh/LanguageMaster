@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
 import { RomajiGate } from "@/components/RomajiChoice";
-import Stamp from "@/components/Stamp";
+import RailLine, { Platform } from "@/components/RailLine";
+import Street, { Door } from "@/components/Street";
+import { type Group, type KanaNode, spotOf } from "@/components/UnitDetail";
 import { VariantGate } from "@/components/VariantChoice";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
@@ -14,9 +16,6 @@ import { useCourse } from "@/lib/useCourse";
 import { useKai } from "@/lib/useKai";
 import { lessonHref, rememberVariant } from "@/lib/learn";
 import type { Course, CourseNode } from "@/lib/types";
-
-type UnitNode = Extract<CourseNode, { type: "unit" }>;
-type KanaNode = Extract<CourseNode, { type: "kana" }>;
 
 const LEVEL_NAMES: Record<string, string> = {
   A1: "Beginner: everyday basics",
@@ -69,137 +68,9 @@ function Week({ today, practised }: { today: string; practised: string[] }) {
   );
 }
 
-// -- the trip ----------------------------------------------------------------------
+// -- the way through the course ----------------------------------------------------
 
-function Meter({ done, total }: { done: number; total: number }) {
-  return (
-    <div
-      className="meter"
-      role="progressbar"
-      aria-label="Lessons done"
-      aria-valuemin={0}
-      aria-valuemax={total}
-      aria-valuenow={done}
-      aria-valuetext={`${done} of ${total} lessons`}
-    >
-      <b style={{ width: `${(100 * done) / total}%` }} />
-    </div>
-  );
-}
-
-function Postcard({ node, lang, next }: { node: UnitNode; lang: CourseCode; next: boolean }) {
-  const state = node.stamped_at ? " done" : node.locked ? " locked" : next ? " next" : "";
-  return (
-    <li className={`postcard${state}`} id={node.id}>
-      <div className="postcard-art" aria-hidden="true">
-        {node.order}
-      </div>
-      <div className="postcard-body">
-        <span className="postcard-kicker">
-          Unit {node.order}
-          {next && !node.locked && <span className="postcard-next"> · up next</span>}
-        </span>
-        <h3>
-          <span lang={lang}>{node.title}</span> <span className="postcard-en">{node.title_en}</span>
-        </h3>
-        <p className="postcard-cando">{node.can_do}</p>
-        {!node.stamped_at && node.done > 0 && (
-          <>
-            <Meter done={node.done} total={node.total} />
-            <span className="postcard-count">
-              {node.done} of {node.total} lessons
-            </span>
-          </>
-        )}
-        {node.locked ? (
-          <a className="postcard-plus" href={coursePath(lang, "/plus")} aria-label={`Unit ${node.order} is in Plus: see Plus`}>
-            <Icon name="lock" size={16} /> Plus
-          </a>
-        ) : (
-        /* Lessons are open where the learner is; folded elsewhere, so the trip stays short. */
-        <details className="lessons" open={next || (node.done > 0 && !node.stamped_at)}>
-          <summary>{node.stamped_at ? "Practise again" : `${node.total} lessons`}</summary>
-          <ul className="lesson-pills" aria-label={`Lessons in ${node.title_en}`}>
-            {node.lessons.map((l) => (
-              <li key={l.id}>
-                <a
-                  className={`lesson-pill${l.done ? " done" : ""}`}
-                  href={lessonHref(lang, { type: "unit", id: node.id, lesson: l.id })}
-                  title={l.best !== null ? `Best: ${Math.round(l.best * 100)}%` : undefined}
-                >
-                  {l.done && <span aria-label="done">✓</span>}
-                  {l.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-        )}
-      </div>
-      {node.stamped_at && <Stamp lang={lang} at={node.stamped_at} />}
-    </li>
-  );
-}
-
-function KanaPostcard({ nodes, nextId }: { nodes: KanaNode[]; nextId?: string }) {
-  const script = nodes[0].script;
-  const done = nodes.filter((n) => n.done).length;
-  const finished = done === nodes.length;
-  // The script's stamp: the day its last set was finished.
-  const stamped = finished ? nodes.reduce((m, n) => (n.stamped_at && n.stamped_at > m ? n.stamped_at : m), "") : "";
-  const next = nodes.some((n) => n.id === nextId);
-  return (
-    <li className={`postcard${finished ? " done" : next ? " next" : ""}`}>
-      <div className="postcard-art kana" aria-hidden="true" lang="ja">
-        {script === "hiragana" ? "あ" : "ア"}
-      </div>
-      <div className="postcard-body">
-        <span className="postcard-kicker">
-          {script === "hiragana" ? "Script 1" : "Script 2"}
-          {next && <span className="postcard-next"> · up next</span>}
-        </span>
-        <h3>
-          <span lang="ja">{script === "hiragana" ? "ひらがな" : "カタカナ"}</span>{" "}
-          <span className="postcard-en">{script === "hiragana" ? "Hiragana" : "Katakana"}</span>
-        </h3>
-        <p className="postcard-cando">
-          {script === "hiragana" ? "Read the sounds of Japanese." : "Read borrowed words and names."}
-        </p>
-        {!finished && (
-          <>
-            <Meter done={done} total={nodes.length} />
-            <span className="postcard-count">
-              {done} of {nodes.length} sets
-            </span>
-          </>
-        )}
-        <ul className="kana-tiles" aria-label={`${script === "hiragana" ? "Hiragana" : "Katakana"} sets`}>
-          {nodes.map((n) => (
-            <li key={n.id}>
-              <a
-                href={lessonHref("ja", { type: "kana", id: n.id })}
-                className={`kana-tile${n.done ? " done" : ""}${n.id === nextId ? " next" : ""}`}
-                aria-label={`${n.title}${n.done ? ", done" : `, ${n.count} new`}`}
-              >
-                <span className="kana-chars" lang="ja">
-                  {n.chars.slice(0, n.chars[0].length > 1 ? 1 : 3).join("")}
-                </span>
-                <span className="kana-label" aria-hidden="true">
-                  {n.done ? "✓" : `${n.count} new`}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {stamped && <Stamp lang="ja" at={stamped} />}
-    </li>
-  );
-}
-
-type Group = { kind: "unit"; node: UnitNode } | { kind: "kana"; nodes: KanaNode[] };
-
-/** Consecutive kana sets of one script share one postcard. */
+/** Consecutive kana sets of one script share one stop. */
 function groupPath(path: CourseNode[]): Group[] {
   const out: Group[] = [];
   for (const node of path) {
@@ -212,7 +83,7 @@ function groupPath(path: CourseNode[]): Group[] {
   return out;
 }
 
-/** Postcards by level: the kana come before the first unit, so they join its level. */
+/** Places by level: the kana come before the first unit, so they join its level. */
 function legs(path: CourseNode[]): { level: string; groups: Group[] }[] {
   const out: { level: string; groups: Group[] }[] = [];
   let pending: Group[] = [];
@@ -232,64 +103,118 @@ function legs(path: CourseNode[]): { level: string; groups: Group[] }[] {
 
 // -- up next -----------------------------------------------------------------------
 
-function UpNext({ course, lang }: { course: Course; lang: CourseCode }) {
+interface Next {
+  kicker: string;
+  title: string;
+  titleLang?: string;
+  en: string | null;
+  text: string;
+  lesson: string;
+  mark: string | null;
+  go: { href: string; label: string } | null;
+  before?: string;
+  after?: string;
+}
+
+/** What to do now, in words; the two looks draw it differently. */
+function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
   const rec = course.recommended;
-  const started = course.path.some((n) => n.done > 0);
-  if (!rec) {
-    return (
-      <section className="up-next" aria-labelledby="up-next-title">
-        <span className="label">Trip complete</span>
-        <h2 id="up-next-title">Every unit is stamped.</h2>
-        <p>More units are on the way. Keep your words fresh in Review, and read the stories again.</p>
-      </section>
-    );
-  }
+  const done = lang === "es" ? "Every door is open." : "Every station is stamped.";
+  if (!rec)
+    return {
+      kicker: "All done", title: done, en: null, lesson: "", mark: null, go: null,
+      text: "More units are on the way. Keep your words fresh in Review, and read the stories again.",
+    };
   const node = course.path.find((n) => n.id === rec.id);
+  const here = groups.findIndex((g) => (g.kind === "unit" ? g.node.id === rec.id : g.nodes.some((n) => n.id === rec.id)));
+  const spot = groups[here] && spotOf(groups[here]);
+  const base = {
+    title: rec.title, titleLang: lang, mark: spot?.mark ?? null,
+    before: groups[here - 1] && spotOf(groups[here - 1]).title,
+    after: groups[here + 1] && spotOf(groups[here + 1]).title,
+  };
   if (rec.type === "unit" && rec.locked) {
     // The free basics are done: the next step is Plus. Said plainly, once, here.
-    return (
-      <section className="up-next" aria-labelledby="up-next-title">
-        <span className="label">Free basics complete</span>
-        <h2 id="up-next-title">
-          <span lang={lang}>{rec.title}</span>
-          {node?.type === "unit" && <span className="up-next-en">{node.title_en}</span>}
-        </h2>
-        <p>Your next unit is part of Plus. Everything so far stays free, and Review keeps your words fresh.</p>
-        <a className="button primary up-next-go" href={coursePath(lang, "/plus")}>
-          See Plus
-        </a>
-      </section>
-    );
+    return {
+      ...base, kicker: "Free basics complete", en: node?.type === "unit" ? node.title_en : null, lesson: "",
+      text: "Your next unit is part of Plus. Everything so far stays free, and Review keeps your words fresh.",
+      go: { href: coursePath(lang, "/plus"), label: "See Plus" },
+    };
   }
-  let title = rec.title;
-  let sub: string | null = null;
-  let detail: string;
-  let lessonOf = "";
+  const go = { href: lessonHref(lang, rec), label: lang === "es" ? "Knock" : "Get on" };
+  const kicker = lang === "es" ? "Next door · 5 min" : "Next train · 5 min";
   if (rec.type === "unit" && node?.type === "unit") {
     const index = node.lessons.findIndex((l) => l.id === rec.lesson);
-    sub = node.title_en;
-    detail = `You'll be able to: ${node.can_do.charAt(0).toLowerCase()}${node.can_do.slice(1)}`;
-    lessonOf = `Lesson ${index + 1} of ${node.lessons.length} · ${rec.lesson_title}`;
-  } else if (node?.type === "kana") {
-    const sets = course.path.filter((n): n is KanaNode => n.type === "kana" && n.script === node.script);
-    sub = node.script === "hiragana" ? "Hiragana" : "Katakana";
-    detail = `${node.count} new characters, with words you can already read.`;
-    lessonOf = `Set ${sets.findIndex((n) => n.id === node.id) + 1} of ${sets.length}`;
-  } else {
-    detail = "";
+    return {
+      ...base, kicker, go, en: node.title_en, text: node.can_do,
+      lesson: `Lesson ${index + 1} of ${node.lessons.length}: ${rec.lesson_title}`,
+    };
   }
+  if (node?.type === "kana") {
+    const sets = course.path.filter((n): n is KanaNode => n.type === "kana" && n.script === node.script);
+    return {
+      ...base, kicker, go, en: node.script === "hiragana" ? "Hiragana" : "Katakana",
+      text: `${node.count} new characters, with words you can already read.`,
+      lesson: `Set ${sets.findIndex((n) => n.id === node.id) + 1} of ${sets.length}`,
+    };
+  }
+  return { ...base, kicker, go, en: null, text: "", lesson: "" };
+}
+
+function UpNext({ course, lang, groups }: { course: Course; lang: CourseCode; groups: Group[] }) {
+  const n = nextUp(course, lang, groups);
+  const title = (
+    <h2 id="up-next-title">
+      <span lang={n.titleLang}>{n.title}</span>
+      {n.en && <span className="up-next-en">{n.en}</span>}
+    </h2>
+  );
+  const rest = (
+    <>
+      {n.text && <p>{n.text}</p>}
+      {n.lesson && <span className="up-next-lesson">{n.lesson}</span>}
+      {n.go && (
+        <a className="button primary up-next-go" href={n.go.href}>
+          {n.go.label}
+        </a>
+      )}
+    </>
+  );
+  if (lang === "ja")
+    return (
+      <section className="up-next platform" aria-labelledby="up-next-title">
+        <div className="platform-view">
+          <Platform />
+          <div className="big-sign">
+            {n.mark && (
+              <span className="sign-mark" lang="ja" aria-hidden="true">
+                {n.mark}
+              </span>
+            )}
+            {title}
+            <i aria-hidden="true" />
+            {(n.before || n.after) && (
+              <span className="big-sign-ends" lang="ja" aria-hidden="true">
+                <span>{n.before}</span>
+                <span>{n.after && `${n.after} ▸`}</span>
+              </span>
+            )}
+          </div>
+        </div>
+        <div className="platform-text">
+          <span className="up-next-kicker">{n.kicker}</span>
+          {rest}
+        </div>
+      </section>
+    );
   return (
-    <section className="up-next" aria-labelledby="up-next-title">
-      <span className="label">Up next · about 5 min</span>
-      <h2 id="up-next-title">
-        <span lang={lang}>{title}</span>
-        {sub && <span className="up-next-en">{sub}</span>}
-      </h2>
-      {detail && <p>{detail}</p>}
-      <span className="up-next-lesson">{lessonOf}</span>
-      <a className="button primary up-next-go" href={lessonHref(lang, rec)}>
-        {started ? "Continue" : "Start"}
-      </a>
+    <section className="up-next wall" aria-labelledby="up-next-title">
+      <div className="wall-text">
+        <span className="up-next-kicker">{n.kicker}</span>
+        {title}
+        {rest}
+      </div>
+      <Door n={n.mark ? Number(n.mark) : null} />
     </section>
   );
 }
@@ -338,6 +263,7 @@ export default function LearnPage() {
   const choosing = course !== null && course.variants.length > 0 && !course.variant_chosen;
   const started = course?.path.some((n) => n.done > 0) ?? false;
   const askRomaji = lang === "ja" && course !== null && !started && romaji === null;
+  const way = course ? legs(course.path) : [];
   const region = course?.variants.find((v) => v.code === course.variant)?.region;
 
   return (
@@ -369,7 +295,7 @@ export default function LearnPage() {
               <Week today={course.today} practised={course.practised} />
             </div>
 
-            <UpNext course={course} lang={lang} />
+            <UpNext course={course} lang={lang} groups={way.flatMap((l) => l.groups)} />
 
             <nav className="side-trips" aria-label="More practice">
               {due !== null && due > 0 && (
@@ -394,28 +320,30 @@ export default function LearnPage() {
 
             {!started && (
               <p className="dim small home-hint">
-                Not a beginner? Every unit is open: jump in anywhere, or{" "}
+                Not a beginner? Start at any unit that suits you, or{" "}
                 <a href={coursePath(lang, "/onboarding")}>take the placement</a> to find your level.
               </p>
             )}
 
-            {legs(course.path).map((leg) => (
-              <section key={leg.level || "kana"} className="leg" aria-labelledby={`leg-${leg.level || "kana"}`}>
-                <h2 className="label leg-head" id={`leg-${leg.level || "kana"}`}>
-                  Your trip{leg.level && ` · ${leg.level}`}
-                  {LEVEL_NAMES[leg.level] && <span> · {LEVEL_NAMES[leg.level]}</span>}
-                </h2>
-                <ol className="trip">
-                  {leg.groups.map((g) =>
-                    g.kind === "kana" ? (
-                      <KanaPostcard key={g.nodes[0].id} nodes={g.nodes} nextId={course.recommended?.id} />
-                    ) : (
-                      <Postcard key={g.node.id} node={g.node} lang={lang} next={g.node.id === course.recommended?.id} />
-                    ),
-                  )}
-                </ol>
-              </section>
-            ))}
+            {way.map((leg) => {
+              const spots = leg.groups.map((g) => spotOf(g));
+              const open = spots.filter((x) => x.at).length;
+              const Way = lang === "es" ? Street : RailLine;
+              return (
+                <section key={leg.level || "kana"} className="leg" aria-labelledby={`leg-${leg.level || "kana"}`}>
+                  <div className="leg-head">
+                    <h2 id={`leg-${leg.level || "kana"}`}>
+                      {lang === "es" ? `Calle ${leg.level}` : `${leg.level} Line`}
+                    </h2>
+                    <span>
+                      {open} of {spots.length} {lang === "es" ? "homes open" : "stations stamped"}
+                    </span>
+                    {LEVEL_NAMES[leg.level] && <p>{LEVEL_NAMES[leg.level]}</p>}
+                  </div>
+                  <Way groups={leg.groups} nextId={course.recommended?.id} />
+                </section>
+              );
+            })}
           </>
         )}
       </main>

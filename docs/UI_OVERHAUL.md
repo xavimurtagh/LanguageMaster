@@ -93,10 +93,12 @@ at phone and desktop sizes, an axe accessibility scan, and a code review pass, b
 5. **Lesson complete** (done): stamp, can-do sentence, words added, next / practise mistakes.
 6. **Onboarding** (done) (with "Which Spanish?") and **paywall** (with entitlements from `BUSINESS_MODEL.md`).
 7. **Review, Speak, Talk, Me** (done) restyled with the same parts.
-8. Illustrations for every unit (simple line drawings, one per unit).
+8. **Illustrations** (done): one line drawing per unit (`Motif.tsx`), behind the shutters or in the station stamp.
+9. **A look per language** (done, drafts in `design/worlds.html`): the postcards and passport stamps became a street
+   with house numbers for Spanish (tiles for Spain, cut paper for Latin America) and a railway line with station
+   signs and stamps for Japanese. Dark mode is night there. The parts, sizes and places of buttons are shared.
 
 ## Open questions for the owner
 
-- Keep "Passport" as the concept, or try a second direction for comparison?
 - Sound on by default?
 - Should Kai have a visible character (an illustrated travel companion), or stay a voice?

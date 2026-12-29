@@ -59,7 +59,9 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - `app/[lang]/…`: every course page, built once per language (`generateStaticParams` in `app/[lang]/layout.tsx`).
     Pages get their course from `useCourse()` (`lib/useCourse.ts`) and build links with `coursePath()` (`lib/course.ts`).
   - `app/page.tsx`: the "which language?" chooser; it sends returning learners to their last course.
-  - `app/[lang]/page.tsx`: course map. `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
+  - `app/[lang]/page.tsx`: course map, drawn as a street for Spanish (`Street.tsx`) and a railway line for Japanese
+    (`RailLine.tsx`); `Keepsake.tsx` is the house number or station stamp, `Motif.tsx` the drawing per unit.
+  `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
   - `components/NavLinks.tsx`: tab bar, course switcher and the Me sub-links.
   - Check with `npx tsc --noEmit && npm run build`.
 - **Docs:** `README.md`, `docs/PROJECT_PLAN.md` (research and roadmap), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.
@@ -118,9 +120,8 @@ drawing. Not proven yet: no learner has tried it, and a native speaker hasn't re
 
 ## Next steps, in priority order
 **Read `docs/ROADMAP.md` first: it is newer than this list and sets the order.**
-Waiting for the owner: the two looks in `design/worlds.html` (a street for Spanish, a train line for Japanese).
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
-2. **UI overhaul**, step 8 of `UI_OVERHAUL.md` (unit illustrations; steps 1–7 done), and turning on Paddle (see BUSINESS_MODEL.md, Status).
+2. **UI overhaul**, done (steps 1–9 of `UI_OVERHAUL.md`), and turning on Paddle (see BUSINESS_MODEL.md, Status).
 3. **Spain variant content**: more `es_ES` overrides and a native review (steps 1–6 done, see `SPANISH_VARIANTS.md`).
 4. **Entitlements and payments** (`BUSINESS_MODEL.md` section 7): plan on the user, 402 on locked units, Paddle webhooks, paywall.
 6. **Native-speaker review** of both courses (especially the Japanese and the kana memory aids).

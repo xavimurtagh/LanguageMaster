@@ -6,7 +6,7 @@ import Icon from "@/components/Icon";
 import { Portrait, SceneArt, SceneCard } from "@/components/Scene";
 import LessonDone from "@/components/LessonDone";
 import { api, errorText } from "@/lib/api";
-import { coursePath } from "@/lib/course";
+import { COURSES, coursePath } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
 import { autoPlay, autoPlayAll, inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
@@ -708,13 +708,13 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
               </a>
             ) : (
               <a className="button primary" href={coursePath(course)}>
-                Back to your trip
+                Back to {COURSES[course].way}
               </a>
             )}
           </div>
           {next && (
             <p className="done-more">
-              <a href={coursePath(course)}>Back to your trip</a>
+              <a href={coursePath(course)}>Back to {COURSES[course].way}</a>
             </p>
           )}
         </div>

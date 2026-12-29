@@ -64,11 +64,10 @@ Word counts are planning targets: published figures per level disagree.
 - Each unit: written, checked by a second pass, checked by a native speaker, recorded, tested with learners.
 
 ## 6. Make it a pleasure to look at
-1. **An illustration on every postcard**, one hand and one palette, instead of a number in a box.
-   Commission an illustrator (32 pieces) rather than generate them: it is the surest way not to look AI-made.
-2. **The cast everywhere:** Ana, Carlos and Lucía on postcards, in reviews and at the end of lessons.
-3. **Dark mode as night, not grey:** a warm night sky and lit windows, not flat navy panels.
-4. **One surprise per unit:** a collectable stamp designed for that place.
+Done: a street for Spanish and a railway line for Japanese, a drawing per unit, a house number or station stamp to
+keep, and dark mode as night with lit windows. Left:
+1. **An illustrator** to redraw the 32 unit drawings in one hand (`Motif.tsx`): the surest way not to look AI-made.
+2. **The cast everywhere:** Ana, Carlos and Lucía wait at the door now; next, in reviews and at the end of lessons.
 Test it like the lessons: show five people the home screen for five seconds and ask what they remember.
 
 ## 7. Easier than Anki, deeper than Duolingo
@@ -86,5 +85,5 @@ hearts; anything you hear can be kept; a wrong answer always ends with the right
 See `ADD_A_LANGUAGE.md`. Not before Spanish reaches B1.
 
 ## Order
-Learner test → placement and goals → scenes for units 2–5 → the two
-looks (`design/worlds.html`) → more stories → Anki import → rest of A2 → paid launch → B1 Spanish.
+Learner test → placement and goals → scenes for units 2–5 → more
+stories → Anki import → rest of A2 → paid launch → B1 Spanish.

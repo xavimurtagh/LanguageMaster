@@ -25,7 +25,7 @@ guide will show.
    check the sounds learners must copy with the phoneme model. Then ask a native speaker whether they would
    copy it. This is what we got wrong with Spain: the voice said "grasias".
 2. **Register it.** `backend/app/languages.py` (names, voices, accent, variants) and
-   `frontend/lib/course.ts` (`COURSES`: name, stamp word). The pages at `/xx/` build themselves from that.
+   `frontend/lib/course.ts` (`COURSES`: name, what the way through the course is called). The pages at `/xx/` build themselves from that.
 3. **Its rules.**
    - Typed answers: `course/answers.py`. Anything that isn't Japanese goes through `check_es` today, so add
      a checker for the language's own accents and contractions.
@@ -40,7 +40,10 @@ guide will show.
    before they're taught, gap-fills with two right answers, and lines without sound.
 6. **Its look** (`docs/design/worlds.html`). Ask: *how does a street there name and number itself?* Spain has
    tile numbers, Japan has station signs. That gives the map, the stamp and the pattern. Buttons and their places
-   never change, so a learner of two languages doesn't relearn the app.
+   never change, so a learner of two languages doesn't relearn the app. In code: one component for the map and its
+   "up next" picture (`Street.tsx`, `RailLine.tsx`), chosen in `app/[lang]/page.tsx`; the keepsake in `Keepsake.tsx`;
+   a drawing per unit in `Motif.tsx`; the pattern and the day and night colours at the end of `globals.css`.
+   What a unit opens (`UnitDetail.tsx`) is shared.
 7. **A native speaker** reads every line and hears every voice before anyone pays.
 
 ## What it costs

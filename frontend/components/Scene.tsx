@@ -37,7 +37,7 @@ Object.assign(CAST, {
 const SOMEONE: Look = { skin: "#d29a6e", hair: INK, top: SUN, style: "short" };
 
 /** Head and shoulders, 100 wide, feet of the drawing at y = 120. */
-function Person({ name, talking = false, flip = false }: { name: string; talking?: boolean; flip?: boolean }) {
+export function Person({ name, talking = false, flip = false }: { name: string; talking?: boolean; flip?: boolean }) {
   const p = CAST[name] ?? SOMEONE;
   return (
     <g transform={flip ? "translate(100 0) scale(-1 1)" : undefined} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">

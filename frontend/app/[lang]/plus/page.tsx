@@ -136,7 +136,7 @@ export default function PlusPage() {
 
   return (
     <main className="paywall">
-      <a className="icon-btn paywall-close" href={coursePath(lang)} aria-label="Close, back to your trip">
+      <a className="icon-btn paywall-close" href={coursePath(lang)} aria-label={`Close, back to ${COURSES[lang].way}`}>
         <Icon name="close" size={20} />
       </a>
 
@@ -153,14 +153,14 @@ export default function PlusPage() {
           <h1>You have Plus for {name}</h1>
           <p className="dim">Every unit is open. Thank you for supporting a small app.</p>
           <a className="button primary paywall-go" href={coursePath(lang)}>
-            Back to your trip
+            Back to {COURSES[lang].way}
           </a>
         </>
       ) : (
         <>
           <h1>Keep travelling with Plus</h1>
           <p className="dim">
-            Units 1–{offer.free_units} teach the basics, and they stay free. Plus opens the rest of the {name} trip.
+            Units 1–{offer.free_units} teach the basics, and they stay free. Plus opens the rest of {COURSES[lang].way}.
           </p>
 
           <h2 className="label">Always free</h2>

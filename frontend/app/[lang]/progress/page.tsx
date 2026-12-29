@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import NavLinks, { MeLinks } from "@/components/NavLinks";
 import { RomajiSetting } from "@/components/RomajiChoice";
-import Stamp from "@/components/Stamp";
+import { Keepsake } from "@/components/Keepsake";
 import { VariantSetting } from "@/components/VariantChoice";
 import VoiceSetting from "@/components/VoiceSetting";
 import { useKai } from "@/lib/useKai";
 import { api, getMe } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import { COURSE_CODES, type CourseCode, coursePath } from "@/lib/course";
+import { COURSE_CODES, COURSES, type CourseCode, coursePath } from "@/lib/course";
 import { rememberVariant } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
 import type { ActivityDay, Course, ProgressData, Scenario } from "@/lib/types";
@@ -85,20 +85,20 @@ function Passport({ course, lang }: { course: Course; lang: CourseCode }) {
   const stamped = units.filter((n) => n.stamped_at);
   return (
     <section className="passport" aria-labelledby="passport-title">
-      <h2 id="passport-title">Your passport</h2>
+      <h2 id="passport-title">{COURSES[lang].kept}</h2>
       {stamped.length === 0 ? (
         <p>
-          Finish a unit and its stamp goes here. <a href={coursePath(lang)}>Go to your next lesson</a>
+          Finish a unit and {lang === "es" ? "its number" : "its stamp"} goes here. <a href={coursePath(lang)}>Go to your next lesson</a>
         </p>
       ) : (
         <>
           <p>
-            {stamped.length} of {units.length} units stamped
+            {stamped.length} of {units.length} units finished
           </p>
           <ul className="passport-stamps">
             {stamped.map((n) => (
               <li key={n.id}>
-                <Stamp lang={lang} at={n.stamped_at as string} />
+                <Keepsake lang={lang} place={{ unit: n.order }} at={n.stamped_at as string} />
                 <span lang={lang}>{n.title}</span>
               </li>
             ))}

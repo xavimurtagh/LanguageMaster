@@ -6,7 +6,7 @@ import { SceneArt } from "@/components/Scene";
 import NavLinks from "@/components/NavLinks";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import { coursePath } from "@/lib/course";
+import { COURSES, coursePath } from "@/lib/course";
 import { autoPlay, play, stopAudio } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
 import type { ReviewCard } from "@/lib/types";
@@ -144,7 +144,7 @@ export default function ReviewPage() {
               Keep going
             </button>
             <a className="button big-btn" href={coursePath(lang)}>
-              Back to your trip
+              Back to {COURSES[lang].way}
             </a>
           </section>
         )}

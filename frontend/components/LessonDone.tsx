@@ -4,15 +4,9 @@ import { useEffect } from "react";
 import Icon from "@/components/Icon";
 import { COURSES, type CourseCode, coursePath } from "@/lib/course";
 import { lessonHref, play } from "@/lib/learn";
+import { BigKeepsake, type Place } from "@/components/Keepsake";
 import { chime } from "@/lib/sfx";
 import type { Course, Lesson, LessonItem, LessonPlace } from "@/lib/types";
-
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-
-/** "22 · XII · 26": a passport-stamp date, the same in every language. */
-function stampDate(d: Date): string {
-  return `${d.getDate()} · ${ROMAN[d.getMonth()]} · ${String(d.getFullYear()).slice(-2)}`;
-}
 
 type Sayable = { text: string; en: string; lang: string; audio?: string | null };
 
@@ -41,7 +35,7 @@ function lowerFirst(s: string): string {
   return s.charAt(0).toLowerCase() + s.slice(1);
 }
 
-/** The end of a lesson (peak-end rule): a stamp, what you can say now, and one clear next step.
+/** The end of a lesson (peak-end rule): a keepsake, what you can say now, and one clear next step.
  * No percentage up front: what was learnt matters more than the score. */
 export default function LessonDone({
   lesson,
@@ -73,7 +67,13 @@ export default function LessonDone({
   const say = sayables(lesson.items, lesson.lang);
   // No place: the lesson couldn't be saved, so claim nothing about the unit.
   const whole = place !== null && place.done >= place.total; // finished (now or before)
-  const centre = !place ? "✓" : whole ? COURSES[course].stamp : `${place.done}/${place.total}`;
+  const kana = lesson.item.startsWith("kana/");
+  const spot: Place = lesson.unit ? { unit: lesson.unit.order } : kana ? { kana: lesson.items.flatMap((i) => (i.kind === "info" && i.info.type === "kana" ? [i.info.kana] : []))[0] ?? "あ" } : { story: true };
+  const headline = story
+    ? "The end"
+    : stamped && lesson.unit
+      ? course === "es" ? "That number is yours" : `Station ${lesson.unit.order}, stamped`
+      : stamped ? "Set complete" : "Lesson complete";
   // After the last lesson of a unit, "Next" is in another unit: say which.
   const nextLabel = !next ? null : next.type === "kana" ? (
     <>
@@ -89,23 +89,14 @@ export default function LessonDone({
 
   return (
     <div className="lesson-done">
-      <div
-        className={`big-stamp${whole ? " whole" : ""}${stamped ? " new" : ""}`}
-        role="img"
-        aria-label={
-          stamped
-            ? `Stamp: ${lesson.unit?.title_en ?? where} complete`
-            : place
-              ? `Stamp: lesson ${place.done} of ${place.total} done`
-              : "Stamp: lesson done"
-        }
-      >
-        <small lang={lesson.lang}>{where}</small>
-        <b lang={whole ? course : undefined}>{centre}</b>
-        <small>{stampDate(new Date())}</small>
-      </div>
+      {place && (
+        <BigKeepsake
+          lang={course} place={spot} title={where} done={place.done} total={place.total} whole={whole}
+          date={new Date(place.stamped_at ?? Date.now())}
+        />
+      )}
 
-      <h2>{story ? "The end" : stamped ? (lesson.unit ? "Unit complete" : "Set complete") : "Lesson complete"}</h2>
+      <h2>{headline}</h2>
       {!place && (
         <p className="error-text" role="alert">
           Your progress couldn&apos;t be saved - check your connection, then do this lesson again.
@@ -164,7 +155,7 @@ export default function LessonDone({
           </a>
         ) : (
           <a className="button primary" href={coursePath(course)}>
-            Back to your trip
+            Back to {COURSES[course].way}
           </a>
         )}
         {missed > 0 && (
@@ -174,7 +165,7 @@ export default function LessonDone({
         )}
       </div>
       <p className="done-more">
-        {story ? <a href={coursePath(course, "/read")}>More stories</a> : next && <a href={coursePath(course)}>Back to your trip</a>}
+        {story ? <a href={coursePath(course, "/read")}>More stories</a> : next && <a href={coursePath(course)}>Back to {COURSES[course].way}</a>}
         {(story || next) && " · "}
         <button className="linklike" onClick={onRestart}>
           {story ? "Read it again" : "Do this lesson again"}

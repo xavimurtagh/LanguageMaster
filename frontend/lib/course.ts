@@ -1,8 +1,9 @@
 /** Each language is its own course, at its own address: /es/..., /ja/... */
 export const COURSES = {
-  // `stamp`: the word on a finished unit's passport stamp, in the language itself.
-  es: { name: "Spanish", native: "Español", stamp: "HECHO" },
-  ja: { name: "Japanese", native: "日本語", stamp: "済" },
+  // Each course has a look taken from how its places number and name themselves (docs/ADD_A_LANGUAGE.md):
+  // `way` is the learner's way through it, `kept` what a finished unit leaves them.
+  es: { name: "Spanish", native: "Español", way: "your street", kept: "Your house numbers" },
+  ja: { name: "Japanese", native: "日本語", way: "the line", kept: "Your station stamps" },
 } as const;
 
 export type CourseCode = keyof typeof COURSES;
