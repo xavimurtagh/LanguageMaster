@@ -90,15 +90,17 @@ large AI model, so the Talk and Read pages won't work: keep testers in Learn. Us
 because a phone on the same Wi-Fi isn't allowed to use its microphone this way.
 
 **1. Install the tools**
-- [Python 3.12](https://www.python.org/downloads/) (3.11 also works; 3.13 and newer aren't tested
-  with the voices). On Windows, take the *Windows installer (64-bit)*, even on an ARM laptop.
+- [Python 3.12.10](https://www.python.org/downloads/release/python-31210/), from the *Files* list at
+  the bottom of that page. Not the newest Python: the front page offers later versions, which aren't
+  tested with the voices. On Windows, take *Windows installer (64-bit)*, even on an ARM laptop.
 - [Node.js](https://nodejs.org), version 20 or newer.
 - Chrome.
 - Windows only: Microsoft's
   [Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 
-**2. Get the code.** On GitHub, open the branch `project/bold-galileo-egd90k`, then *Code* →
-*Download ZIP*. Unzip it somewhere short, such as `C:\mono` or your home folder.
+**2. Get the code.** [Download the ZIP](https://github.com/xavimurtagh/LanguageMaster/archive/refs/heads/project/bold-galileo-egd90k.zip)
+and unzip it into `C:\mono` on Windows (long folder names can break the install) or your home folder
+on a Mac.
 
 **3. Install the app (once).** Open Command Prompt on Windows (not PowerShell, which may block
 `npm`) or Terminal on a Mac, and go to the unzipped folder, the one that contains `backend` and
