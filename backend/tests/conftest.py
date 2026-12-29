@@ -1,4 +1,8 @@
+import os
+
 import pytest
+
+os.environ.setdefault("LM_KAI", "true")  # Kai is off unless asked for; most tests are about Kai
 
 from app import auth
 

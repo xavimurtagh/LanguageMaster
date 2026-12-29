@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { play, playThrough, stopAudio } from "@/lib/learn";
-import type { DayTime, LessonInfo, SceneArtName, SceneLine } from "@/lib/types";
+import type { DayTime, LessonInfo, Picture, SceneArtName, SceneLine } from "@/lib/types";
 
 type SceneInfo = Extract<LessonInfo, { type: "scene" }>;
 
@@ -25,6 +25,15 @@ const CAST: Record<string, Look> = {
   Pedro: { skin: "#e3aa7d", hair: "#8d8a86", top: SUN, style: "short", glasses: true },
   Sofía: { skin: "#d29a6e", hair: "#2f2320", top: "#8cc5a0", style: "bun", glasses: true },
 };
+const KEN: Look = { skin: "#eabf95", hair: INK, top: INDIGO, style: "short" };
+Object.assign(CAST, {
+  けん: KEN,
+  ケン: KEN,
+  ゆみ: { skin: "#f2cda8", hair: "#2f2320", top: "#e8a0a0", style: "bob" },
+  アナ: CAST.Ana, // the same Ana, on her trip to Japan
+  たなか: { skin: "#e6b88e", hair: "#8d8a86", top: GREEN, style: "short", glasses: true },
+  てんいん: { skin: "#eabf95", hair: INK, top: SUN, style: "bun", apron: true },
+} satisfies Record<string, Look>);
 const SOMEONE: Look = { skin: "#d29a6e", hair: INK, top: SUN, style: "short" };
 
 /** Head and shoulders, 100 wide, feet of the drawing at y = 120. */
@@ -146,6 +155,70 @@ function Backdrop({ art, time }: { art: SceneArtName; time: DayTime }) {
         </g>
       </>
     );
+  if (art === "station")
+    return (
+      <>
+        <rect width="400" height="190" fill="#f6dfae" />
+        {/* An iron roof, a train at the platform, and the suitcase it is all about. */}
+        <g {...s}>
+          <path d="M0 0h400v22l-50 20-50-20-50 20-50-20-50 20-50-20-50 20L0 22z" fill={GREEN} />
+          <path d="M96 40v66M296 40v66" strokeWidth="6" />
+          <path d="M0 72h400v84H0z" fill={RED} />
+          <path d="M0 122h400v12H0z" fill={PAPER} />
+          <path d="M14 84h52v30H14zM86 84h52v30H86zM262 84h52v30h-52zM334 84h52v30h-52z" fill="#cfe3ee" />
+          <path d="M168 80h64v76h-64zM200 80v76" fill="#a83824" />
+          <circle cx="200" cy="46" r="17" fill={PAPER} />
+          <path d="M200 36v10l7 4" fill="none" strokeLinecap="round" />
+          <path d="M0 156h400v34H0z" fill="#c9b48e" />
+          <path d="M184 132v-10h32v10" fill="none" strokeWidth="4" />
+          <rect x="172" y="132" width="56" height="46" rx="5" fill={INDIGO} />
+          <path d="M186 132v46M214 132v46" />
+        </g>
+      </>
+    );
+  if (art === "school")
+    return (
+      <>
+        <Sky time={time} />
+        {/* The school behind its gate, with the clock every Japanese school has, and a cherry tree. */}
+        <g {...s}>
+          <path d="M70 190V74h96V48h68v26h96v116z" fill="#efe6d2" />
+          <circle cx="200" cy="66" r="11" fill={PAPER} />
+          <path d="M200 60v6l4 3" fill="none" />
+          <path d="M84 90h66v18H84zM250 90h66v18h-66zM84 124h66v18H84zM250 124h66v18h-66z" fill="#a9c6d8" />
+          <path d="M106 90v18M128 90v18M272 90v18M294 90v18M106 124v18M128 124v18M272 124v18M294 124v18" />
+          <path d="M180 190v-54h40v54zM200 136v54" fill={INDIGO} />
+          <path d="M16 190V96h14v94zM30 128 44 112" fill="#6d4630" />
+          <path d="M-8 92c-6-22 10-36 24-34 6-18 34-18 40 0 18-2 24 20 12 32-8 12-26 10-32 4-12 10-36 10-44-2z" fill="#f2b8bd" />
+          <path d="M366 190v-60h26v60z" fill="#b8b2a4" />
+        </g>
+        <g fill="#f2b8bd">
+          <circle cx="92" cy="60" r="3" />
+          <circle cx="120" cy="34" r="3" />
+          <circle cx="74" cy="118" r="3" />
+          <circle cx="262" cy="42" r="3" />
+        </g>
+      </>
+    );
+  if (art === "konbini")
+    return (
+      <>
+        <rect width="400" height="190" fill="#1f2a4a" />
+        {/* The one bright window on a dark street. */}
+        <g {...s}>
+          <path d="M22 36h356v154H22z" fill="#fff3c9" />
+          <path d="M14 14h372v30H14z" fill={PAPER} />
+          <path d="M14 24h372v7H14z" fill={GREEN} />
+          <path d="M14 34h372v5H14z" fill={RED} />
+          <path d="M34 62h110v76H34zM256 62h110v76H256z" fill="#dff0ea" />
+          <path d="M34 88h110M34 114h110M256 88h110M256 114h110" />
+          <path d="M42 88V72h9v16zM56 88V72h9v16zM92 88V68h12v20zM264 88V70h11v18zM306 88V72h9v16zM320 88V72h9v16z" fill={GREEN} />
+          <path d="M72 88V74h14v14zM110 88V74h16v14zM282 88V74h16v14zM336 88V70h12v18zM264 114v-14h20v14zM42 114v-13h18v13z" fill={RED} />
+          <path d="M68 114v-14h12v14zM88 114v-14h20v14zM292 114v-16h10v16zM310 114v-12h22v12z" fill={SUN} />
+          <path d="M156 62h88v128h-88zM200 62v128" fill="#cfe3ee" />
+        </g>
+      </>
+    );
   return (
     <>
       <Sky time={time} />
@@ -162,6 +235,14 @@ function Backdrop({ art, time }: { art: SceneArtName; time: DayTime }) {
 
 /** What stands in front of the people: the counter, the table. */
 function Front({ art }: { art: SceneArtName }) {
+  if (art === "konbini")
+    return (
+      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+        <rect x="-4" y="164" width="408" height="34" fill={PAPER} />
+        <path d="M-4 174h408" stroke={GREEN} strokeWidth="6" />
+        <path d="M184 164v-15a16 9 0 0 1 32 0v15z" fill="#d98a4e" />
+      </g>
+    );
   if (art !== "cafe" && art !== "party") return null;
   return (
     <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
@@ -183,22 +264,26 @@ function pair(lines: SceneLine[], at: number): string[] {
   return here.sort((a, b) => Number(isRight(lines, a)) - Number(isRight(lines, b)));
 }
 
-export function SceneArt({ scene, at, talking }: { scene: SceneInfo; at: number; talking: boolean }) {
-  const [left, right] = pair(scene.lines, at);
-  const speaker = talking ? scene.lines[at].speaker : null;
-  const time = scene.lines[at].time;
+const pictureAt = (scene: SceneInfo, at: number): Picture => ({
+  art: scene.art, time: scene.lines[at].time, who: pair(scene.lines, at), speaker: scene.lines[at].speaker,
+});
+
+/** One picture. `talking` moves the speaker's mouth. */
+export function SceneArt({ picture, talking = false }: { picture: Picture; talking?: boolean }) {
+  const { art, time, who, speaker } = picture;
+  const [left, right] = who;
   return (
     <svg className="scene-art" viewBox="0 0 400 190" role="img" aria-label={`${left}${right ? ` and ${right}` : ""}${time ? `, ${time === "night" ? "at night" : `in the ${time}`}` : ""}`}>
-      <Backdrop art={scene.art} time={time ?? "afternoon"} />
+      <Backdrop art={art} time={time ?? "afternoon"} />
       <g transform="translate(58 46) scale(1.2)">
-        <Person name={left} talking={speaker === left} />
+        <Person name={left} talking={talking && speaker === left} />
       </g>
       {right && (
         <g transform="translate(222 46) scale(1.2)">
-          <Person name={right} talking={speaker === right} flip />
+          <Person name={right} talking={talking && speaker === right} flip />
         </g>
       )}
-      <Front art={scene.art} />
+      <Front art={art} />
     </svg>
   );
 }
@@ -241,7 +326,7 @@ export function SceneCard({
     for (let i = 0; i < all; i++) {
       setAt(i);
       setSeen((n) => Math.max(n, i + 1));
-      const heard = await playThrough(lang, scene.lines[i].text ?? "");
+      const heard = await playThrough(lang, scene.lines[i].text ?? "", { voice: scene.lines[i].voice });
       if (run.current !== mine) return;
       await wait(heard ? 350 : 1500); // without sound, leave time to read
       if (run.current !== mine) return;
@@ -265,7 +350,7 @@ export function SceneCard({
   return (
     <div className="scene">
       <h3>{scene.title}</h3>
-      <SceneArt scene={scene} at={at ?? Math.max(0, seen - 1)} talking={at !== null} />
+      <SceneArt picture={pictureAt(scene, at ?? Math.max(0, seen - 1))} talking={at !== null} />
       <p>{scene.setting}</p>
       {scene.glossed.map((g) => (
         <p key={g.text} className="scene-gloss">
@@ -282,7 +367,7 @@ export function SceneCard({
                   {renderLine(l)}
                   <span className="bubble-tools">
                     {at === null && (
-                      <button className="icon-btn" aria-label={`Hear ${l.speaker} again`} onClick={() => play(lang, l.text ?? "")}>
+                      <button className="icon-btn" aria-label={`Hear ${l.speaker} again`} onClick={() => play(lang, l.text ?? "", { voice: l.voice })}>
                         <Icon name="sound" size={18} />
                       </button>
                     )}

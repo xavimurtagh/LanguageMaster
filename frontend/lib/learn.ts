@@ -1,5 +1,7 @@
 import { BACKEND_URL } from "@/lib/config";
 import { type CourseCode, coursePath } from "@/lib/course";
+import { soundOn } from "@/lib/sfx";
+import type { Voice } from "@/lib/types";
 
 const variantKey = (lang: string) => `lm_variant_${lang}`;
 
@@ -22,31 +24,51 @@ function knownVariant(lang: string): string | null {
   }
 }
 
+const voiceKey = (lang: string) => `lm_voice_${lang}`;
+
+/** The voice picked for a course in this browser; null: the course's own. */
+export function pickedVoice(lang: string): Voice | null {
+  try {
+    const v = localStorage.getItem(voiceKey(lang));
+    return v === "f" || v === "m" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function pickVoice(lang: string, voice: Voice): void {
+  try {
+    localStorage.setItem(voiceKey(lang), voice);
+  } catch {} // private mode: the course's own voice
+}
+
+type Said = { slow?: boolean; variant?: string; voice?: Voice };
+
 /** Course audio is cached on the server and in the browser, so the same URL
- * for the same sentence matters: always build it here. The variant is part of
- * it, so switching accent never plays the old one from the browser's cache. */
-export function audioUrl(lang: string, text: string, slow = false, variant?: string): string {
-  const params = new URLSearchParams({ lang, text });
+ * for the same sentence matters: always build it here. Variant and voice are part of
+ * it, so switching never plays the old one from the browser's cache. */
+export function audioUrl(lang: string, text: string, { slow, variant, voice }: Said = {}): string {
+  const params = new URLSearchParams({ lang, text: text.replace(/〜/g, "") });
   if (slow) params.set("slow", "true");
   const v = variant ?? knownVariant(lang);
   if (v) params.set("variant", v);
+  const who = voice ?? pickedVoice(lang);
+  if (who) params.set("voice", who);
   return `${BACKEND_URL}/api/audio?${params}`;
 }
 
 let current: HTMLAudioElement | null = null;
 
-/** `variant` only to play another accent than the learner's (the sample in the picker). */
-export function play(lang: string, text: string, slow = false, variant?: string): void {
-  current?.pause();
-  current = new Audio(audioUrl(lang, text, slow, variant));
-  current.play().catch(() => undefined); // autoplay blocked until the first tap: fine
+/** `variant` and `voice` only to play another accent or person than the learner's own. */
+export function play(lang: string, text: string, how: Said = {}): void {
+  void playThrough(lang, text, how);
 }
 
 /** Like play, but says when it's over. Resolves true if it was heard to the end, false if
- * it couldn't play or something else took over. */
-export function playThrough(lang: string, text: string): Promise<boolean> {
+ * it couldn't play (a browser allows no sound before the first tap) or something else took over. */
+export function playThrough(lang: string, text: string, how: Said = {}): Promise<boolean> {
   current?.pause();
-  const audio = new Audio(audioUrl(lang, text));
+  const audio = new Audio(audioUrl(lang, text, how));
   current = audio;
   return new Promise((resolve) => {
     audio.onended = () => resolve(true);
@@ -54,6 +76,22 @@ export function playThrough(lang: string, text: string): Promise<boolean> {
     audio.onpause = () => !audio.ended && resolve(false);
     audio.play().catch(() => resolve(false));
   });
+}
+
+/** Sound that comes by itself, not from a tap: only while the lesson's sound is on. */
+export function autoPlay(lang: string, text: string, how: Said = {}): void {
+  if (soundOn()) play(lang, text, how);
+}
+
+/** Several lines one after the other; stops when anything else plays. */
+export async function autoPlayAll(lang: string, lines: { text: string; voice?: Voice }[]): Promise<void> {
+  if (!soundOn()) return;
+  for (const l of lines) {
+    if (!(await playThrough(lang, l.text, { voice: l.voice }))) return;
+    const mine = current;
+    await new Promise((r) => setTimeout(r, 350));
+    if (current !== mine) return;
+  }
 }
 
 export function stopAudio(): void {

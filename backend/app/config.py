@@ -9,6 +9,10 @@ class Settings(BaseSettings):
     # "mock" runs with no models installed; "local" uses the real providers below.
     providers: str = "mock"
 
+    # Kai (Talk, and stories written on request) needs a language model on a fast graphics
+    # card. Off: the app says Kai comes later and everything else works.
+    kai: bool = False
+
     # Any OpenAI-compatible chat endpoint: Ollama (default), vLLM, Groq, OpenRouter...
     llm_base_url: str = "http://localhost:11434/v1"
     llm_api_key: str = ""
@@ -40,6 +44,10 @@ class Settings(BaseSettings):
     # Kokoro ONNX assets (download once; see README)
     kokoro_model_path: str = "models/kokoro-v1.0.onnx"
     kokoro_voices_path: str = "models/voices-v1.0.bin"
+
+    # The voices of Spain (Piper; needs the .onnx.json next to it). Without them, Spain's
+    # Spanish is spoken by the Latin American voices.
+    spain_voice_path: str = "models/es_ES-sharvard-medium.onnx"
 
     # Pronunciation coach: int8 ONNX phoneme recognizer (model.onnx + vocab.json).
     # Without it, Spanish feedback is word-level only. See docs/REAL_MODELS.md.

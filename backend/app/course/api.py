@@ -15,7 +15,7 @@ from app import billing
 from app.auth import current_user, fair_use
 from app.config import settings
 from app.course import answers, content, exercises, kana
-from app.languages import LANGUAGES, find_variant, language_config, tts_speed, variant_state, variants
+from app.languages import LANGUAGES, LanguageConfig, Voice, find_variant, language_config, tts_speed, variant_state, variants
 from app.tutor.ruby import reading_of
 
 router = APIRouter(prefix="/api")
@@ -192,6 +192,48 @@ def kana_lesson(set_id: str, user: User, seed: int = 0) -> dict:
     }
 
 
+def _story_or_404(story_id: str, request: Request, user: str) -> content.Story:
+    lang = story_id.split("-")[0]
+    variant = learner_variant(request, user, lang) if lang in LANGUAGES else None
+    story = next((s for s in content.stories(lang, variant) if s.id == story_id), None) if lang in LANGUAGES else None
+    if story is None:
+        raise HTTPException(404, "Story not found.")
+    return story
+
+
+@router.get("/learn/stories")
+def stories(request: Request, user: User, lang: str = "es") -> dict:
+    _lang(lang)
+    variant = learner_variant(request, user, lang)
+    done = request.app.state.store.lesson_progress(user, lang)
+    plan = billing.plan(request, user, lang)
+    out = []
+    for s in content.stories(lang, variant):
+        unit = _unit_node(content.story_unit(s), done, plan)
+        out.append({
+            "id": s.id, "title": s.title, "title_en": s.title_en, "about": s.about,
+            "picture": exercises.panel_picture(s, 0), "done": f"story/{s.id}" in done,
+            "unit": {"id": unit["id"], "order": unit["order"], "title": unit["title"],
+                     "finished": unit["stamped_at"] is not None},
+            "locked": unit["locked"],
+        })
+    return {"lang": lang, "variant": variant, "stories": out}
+
+
+@router.get("/learn/story/{story_id}")
+def story(story_id: str, request: Request, user: User, seed: int = 0) -> dict:
+    s = _story_or_404(story_id, request, user)
+    billing.require_unlocked(request, user, content.story_unit(s).id, s.lang)
+    return {
+        "lang": s.lang,
+        "variant": s.variant,
+        "item": f"story/{s.id}",
+        "title": s.title,
+        "story": {"title_en": s.title_en},
+        "items": exercises.story_items(s, seed),
+    }
+
+
 class CheckIn(BaseModel):
     lang: str
     answer: str = Field(max_length=MAX_TEXT)
@@ -216,7 +258,7 @@ def check_answer(body: CheckIn, request: Request, user: User) -> dict:
 
 
 class CompleteIn(BaseModel):
-    item: str  # "es-01/words1" or "kana/h3"
+    item: str  # "es-01/words1", "kana/h3" or "story/es-s1"
     correct: int = Field(ge=0)
     total: int = Field(ge=1, le=500)
 
@@ -231,6 +273,10 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
             raise HTTPException(404, "Kana set not found.")
         lang = "ja"
         cards = [(w, None, m, "") for w, _r, m in exercises.kana_cards(tail)]
+    elif head == "story":
+        s = _story_or_404(tail, request, user)
+        lang = s.lang
+        billing.require_unlocked(request, user, content.story_unit(s).id, lang)
     else:
         unit = _unit_or_404(head, request, user)
         billing.require_unlocked(request, user, unit.id, unit.lang)
@@ -249,7 +295,7 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
     added = sum(store.add_card(user, lang, t, r, m, e) for t, r, m, e in cards)
     # Where the learner stands now, for the end-of-lesson screen. `stamped_now`: this
     # lesson finished the unit (or kana set) for the first time, so the stamp is new.
-    if head == "kana":
+    if head in ("kana", "story"):
         place = {"done": 1, "total": 1, "can_do": None,
                  "stamped_now": body.item not in before, "stamped_at": after[body.item]["first"]}
     else:
@@ -265,20 +311,19 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
 _locks: dict[str, asyncio.Lock] = {}
 
 
-_VOICE_VERSION = 3
+_VOICE_VERSION = 4
 
 
-def _cache_path(lang: str, accent: str, text: str, speed: float) -> Path:
-    # Keyed by the accent espeak uses (tts_lang): Spain's Spanish is "es", Latin
-    # American Spanish "es-419".
+def _cache_path(cfg: LanguageConfig, text: str, speed: float) -> Path:
     # `_VOICE_VERSION` goes up when the same text is said better, so old audio isn't served.
-    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{accent}|{speed}|{text}".encode()).hexdigest()
-    return Path(settings.audio_cache_dir) / lang / f"{key[:2]}" / f"{key}.wav"
+    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{cfg.tts_lang}|{cfg.tts_voice}|{speed}|{text}".encode()).hexdigest()
+    return Path(settings.audio_cache_dir) / cfg.code / f"{key[:2]}" / f"{key}.wav"
 
 
 @router.get("/audio")
 async def audio(
-    request: Request, user: User, lang: str, text: str, slow: bool = False, variant: str | None = None
+    request: Request, user: User, lang: str, text: str, slow: bool = False, variant: str | None = None,
+    voice: Voice | None = None,
 ) -> Response:
     """Course audio, made once and then served from disk. Text outside the
     course still works, but counts towards fair use and isn't kept. The app puts
@@ -288,7 +333,7 @@ async def audio(
         raise HTTPException(400, "Unknown language.")
     if variant is not None and variant not in {v.code for v in variants(lang)}:
         raise HTTPException(400, "Unknown variant.")
-    cfg = language_config(lang, variant or learner_variant(request, user, lang))
+    cfg = language_config(lang, variant or learner_variant(request, user, lang), voice)
     text = text.strip()
     if not text or len(text) > MAX_TEXT:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
@@ -301,7 +346,7 @@ async def audio(
         wav = await tts.synthesize(text, cfg, speed)
         return Response(content=wav, media_type="audio/wav")
 
-    path = _cache_path(lang, cfg.tts_lang, text, speed)
+    path = _cache_path(cfg, text, speed)
     if path.is_file():
         return Response(content=path.read_bytes(), media_type="audio/wav", headers=headers)
     lock = _locks.setdefault(str(path), asyncio.Lock())

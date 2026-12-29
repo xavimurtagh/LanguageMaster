@@ -69,6 +69,7 @@ export default function LessonDone({
   useEffect(() => chime("stamp"), []);
   const stamped = place?.stamped_now ?? false;
   const where = lesson.unit?.title ?? lesson.title;
+  const story = lesson.story;
   const say = sayables(lesson.items, lesson.lang);
   // No place: the lesson couldn't be saved, so claim nothing about the unit.
   const whole = place !== null && place.done >= place.total; // finished (now or before)
@@ -104,7 +105,7 @@ export default function LessonDone({
         <small>{stampDate(new Date())}</small>
       </div>
 
-      <h2>{stamped ? (lesson.unit ? "Unit complete" : "Set complete") : "Lesson complete"}</h2>
+      <h2>{story ? "The end" : stamped ? (lesson.unit ? "Unit complete" : "Set complete") : "Lesson complete"}</h2>
       {!place && (
         <p className="error-text" role="alert">
           Your progress couldn&apos;t be saved - check your connection, then do this lesson again.
@@ -122,7 +123,7 @@ export default function LessonDone({
       {say.length > 0 && (
         <section className="done-say" aria-labelledby="done-say-title">
           <h3 id="done-say-title" className="label">
-            {lesson.unit ? "You can say" : "You can read"}
+            {lesson.unit || story ? "You can say" : "You can read"}
           </h3>
           <ul>
             {say.map((s) => (
@@ -173,10 +174,10 @@ export default function LessonDone({
         )}
       </div>
       <p className="done-more">
-        {next && <a href={coursePath(course)}>Back to your trip</a>}
-        {next && " · "}
+        {story ? <a href={coursePath(course, "/read")}>More stories</a> : next && <a href={coursePath(course)}>Back to your trip</a>}
+        {(story || next) && " · "}
         <button className="linklike" onClick={onRestart}>
-          Do this lesson again
+          {story ? "Read it again" : "Do this lesson again"}
         </button>
       </p>
     </div>

@@ -1012,3 +1012,32 @@ a.up-next-go {
 .paywall a.paywall-not-now { min-height: 48px; background: none; box-shadow: none; border-color: transparent; }
 .paywall-note { margin: 0; }
 .fine { margin: 0; font-size: 0.85rem; color: var(--dim); text-align: center; }
+
+/* -- Stories: a shelf of pictures, then one picture and one line at a time ---------- */
+.shelf-page { max-width: 62rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+.shelf-page h2 { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.15; margin: 0 0 0.4rem; }
+.shelf-page > p { max-width: 38rem; margin: 0 0 1.3rem; }
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); }
+.shelf li { display: grid; }
+.story-card {
+  display: grid; grid-template-rows: auto 1fr; color: var(--ink); text-decoration: none; background: var(--card);
+  border: 2px solid var(--outline); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 var(--outline);
+}
+.story-card:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--outline); }
+.story-card:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--outline); }
+.story-card .scene-art { border: 0; border-bottom: 2px solid var(--outline); border-radius: 0; }
+.story-card.locked { border-style: dashed; box-shadow: none; }
+.story-card.locked .scene-art { filter: grayscale(0.85); }
+.story-text { display: grid; gap: 0.15rem; padding: 0.8rem 1rem 1rem; align-content: start; }
+.story-text b { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.15; }
+.story-lock { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; margin-top: 0.4rem; }
+.side-trips a.later { border-style: dashed; }
+.panel { display: grid; gap: 1rem; }
+.panel-line { display: grid; gap: 0.55rem; justify-items: start; }
+.panel-line .speaker { font-size: 0.85rem; font-weight: 700; color: var(--dim); }
+.panel-says { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 5.5vw, 1.9rem); line-height: 1.25; }
+.panel-says .romaji { font-family: var(--font-body); font-weight: 400; }
+.panel-line .linklike { min-height: 44px; }
+.panel-keep { justify-self: start; min-height: 44px; }
+.review-front.line { font-size: clamp(1.4rem, 6vw, 1.9rem); margin-top: 0.8rem; }
+@media (prefers-reduced-motion: reduce) { .story-card:hover, .story-card:active { transform: none; } }

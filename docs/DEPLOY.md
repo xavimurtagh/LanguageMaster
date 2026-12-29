@@ -50,6 +50,7 @@ matter for hosting:
 | Setting | Compose default | Meaning |
 |---|---|---|
 | `LM_AUTH_MODE` | `accounts` | `accounts`: guests + optional username/password. `single`: one learner, no login (personal install). |
+| `LM_KAI` | `false` | Talk with Kai and stories Kai writes. Off, the app says Kai comes later. |
 | `LM_COOKIE_SECURE` | `true` | Session cookie over HTTPS only. |
 | `LM_TRUST_PROXY` | `true` | Client IP from Caddy's `X-Forwarded-For` (used only for in-memory rate limits). |
 | `LM_FAIR_USE` | `true` | Daily per-learner limits (`app/auth.py` → `LIMITS`). |

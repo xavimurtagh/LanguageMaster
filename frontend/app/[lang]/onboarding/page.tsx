@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useKai } from "@/lib/useKai";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { coursePath } from "@/lib/course";
@@ -15,6 +16,7 @@ const JLPT: Record<string, string> = { A1: "N5", A2: "N4", B1: "N3", B2: "N2", C
 type Step = "loading" | "cando" | "speak" | "goals" | "result";
 
 export default function OnboardingPage() {
+  const kai = useKai();
   const [step, setStep] = useState<Step>("loading");
   const lang = useCourse();
   const [info, setInfo] = useState<OnboardingInfo | null>(null);
@@ -72,7 +74,7 @@ export default function OnboardingPage() {
   function nextBand() {
     const passed = bandItems.filter((c) => checked.has(c.id)).length >= PASS;
     if (passed && bandIdx < LEVELS.length - 1) setBandIdx(bandIdx + 1);
-    else setStep("speak");
+    else setStep(kai.later ? "goals" : "speak"); // the spoken answers are for Kai to read
   }
 
   async function submit() {
@@ -118,7 +120,7 @@ export default function OnboardingPage() {
 
         {step === "cando" && (
           <>
-            <span className="label">Step 1 of 3</span>
+            <span className="label">Step 1 of {kai.later ? 2 : 3}</span>
             <h2>Which of these can you do?</h2>
             <p className="muted">
               Tick what's true today — be honest, starting a little easy is better
@@ -195,7 +197,7 @@ export default function OnboardingPage() {
 
         {step === "goals" && info && (
           <>
-            <span className="label">Step 3 of 3</span>
+            <span className="label">{kai.later ? "Step 2 of 2" : "Step 3 of 3"}</span>
             <h2>Why are you learning?</h2>
             <div className="choice-grid">
               {Object.entries(info.goals).map(([key, label]) => (
@@ -218,7 +220,7 @@ export default function OnboardingPage() {
               onChange={(e) => setInterests(e.target.value)}
             />
             <div className="onboard-nav">
-              <span className="muted">Kai will use this to make chats about you.</span>
+              <span className="muted">{kai.later ? "Kept for when Kai joins the app." : "Kai will use this to make chats about you."}</span>
               <button className="primary" disabled={busy} onClick={submit}>
                 {busy ? "Working…" : "Finish"}
               </button>
@@ -233,10 +235,9 @@ export default function OnboardingPage() {
               <p className="muted">That's roughly JLPT {JLPT[result.level]}.</p>
             )}
             <p>
-              Kai will speak at your level, a small step above, so it stays
-              understandable but stretching. You can change your level any time,
-              and Kai will suggest moving up when your conversations show you're
-              ready.
+              {kai.later
+                ? `Every unit is open to look at: scroll your trip to the units marked ${result.level} and start with the first one that isn't easy.`
+                : "Kai will speak at your level, a small step above, so it stays understandable but stretching. You can change your level any time, and Kai will suggest moving up when your conversations show you're ready."}
             </p>
             <p className="muted">
               Self-assessment: {result.can_do_level}
@@ -245,9 +246,11 @@ export default function OnboardingPage() {
             <a href={coursePath(lang)} className="start-link">
               Go to your course →
             </a>{" "}
-            <a href={coursePath(lang, "/talk")} className="start-link" style={{ background: "var(--panel-2)", color: "var(--ink)" }}>
-              Talk with Kai
-            </a>
+            {!kai.later && (
+              <a href={coursePath(lang, "/talk")} className="start-link" style={{ background: "var(--panel-2)", color: "var(--ink)" }}>
+                Talk with Kai
+              </a>
+            )}
           </>
         )}
       </div>

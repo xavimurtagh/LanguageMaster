@@ -1,0 +1,83 @@
+id = "ja-s2"
+after = 4
+title = "ぜんぶで いくらですか"
+title_en = "How much is it altogether?"
+about = "Late at night, a bright little shop, and a small surprise."
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+text = "いらっしゃいませ。"
+en = "Welcome."
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "アナ"
+text = "すみません、この パンは いくらですか。"
+en = "Excuse me, how much is this bread?"
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+text = "百円です。"
+en = "It's 100 yen."
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "アナ"
+text = "パンと コーヒーを ください。"
+en = "Bread and a coffee, please."
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+text = "ぜんぶで 三百円です。"
+en = "It's 300 yen altogether."
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "アナ"
+text = "はい。すみません、それは なんですか。"
+en = "Here you are. Excuse me, what's that?"
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+text = "おちゃです。プレゼントです。どうぞ。"
+en = "It's tea. It's a present. Here you go."
+glossed = [["プレゼント", "a present"], ["どうぞ", "here you go"]]
+
+[[questions]]
+text = "パンは いくらですか。"
+en = "How much is the bread?"
+options = ["百円です", "三百円です", "五百円です"]
+panel = 2
+
+[[questions]]
+text = "プレゼントは なんですか。"
+en = "What is the present?"
+options = ["おちゃです", "パンです", "みずです"]
+panel = 6
+
+[turn]
+speaker = "てんいん"
+text = "いらっしゃいませ。"
+en = "Welcome."
+say = "Excuse me, how much is this?"
+reply = "すみません、これは いくらですか。"
+after = "二百円です。"
+after_en = "It's 200 yen."

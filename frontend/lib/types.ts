@@ -99,10 +99,14 @@ export interface Variant {
 }
 
 /** The learner's variant of a course; all empty for a language without variants. */
+export type Voice = "f" | "m";
+
 export interface VariantState {
   variant: string | null;
   variant_chosen: boolean;
   variants: Variant[];
+  /** The voice this course uses until the learner picks one. */
+  voice: Voice;
 }
 
 export interface Profile extends VariantState {
@@ -119,6 +123,8 @@ export interface ReviewCard {
   meaning_en: string;
   example: string;
   due: string;
+  /** A line kept from a story comes back with its picture. */
+  picture: (Picture & { voice: Voice }) | null;
 }
 
 export interface GlossItem {
@@ -294,6 +300,7 @@ export interface LText {
   audio?: string | null;
   en?: string;
   big?: boolean;
+  voice?: Voice; // who says it, in a scene or story
 }
 
 export interface LessonItemBase {
@@ -307,7 +314,9 @@ export interface LessonItemBase {
 }
 
 export type DayTime = "morning" | "afternoon" | "night";
-export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party";
+export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini";
+/** One picture: a place and one or two people, `speaker` being the one who talks. */
+export type Picture = { art: SceneArtName; time: DayTime | null; who: string[]; speaker: string };
 export type SceneLine = LText & { speaker: string; en: string; time: DayTime | null };
 
 export type LessonInfo =
@@ -316,6 +325,7 @@ export type LessonInfo =
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
   | { type: "scene"; title: string; setting: string; art: SceneArtName; lines: SceneLine[]; glossed: { text: string; en: string }[] }
+  | { type: "panel"; picture: Picture; voice: Voice; line: LText & { en: string }; glossed: { text: string; en: string }[] }
   | { type: "kana-set"; title: string; body: string; script: string; grid: { kana: string; romaji: string }[] }
   | { type: "kana"; kana: string; romaji: string; mnemonic: string };
 
@@ -334,7 +344,19 @@ export interface Lesson {
   item: string;
   title: string;
   unit?: { id: string; title: string; title_en: string };
+  story?: { title_en: string };
   items: LessonItem[];
+}
+
+export interface StoryShelfItem {
+  id: string;
+  title: string;
+  title_en: string;
+  about: string;
+  picture: Picture;
+  done: boolean;
+  unit: { id: string; order: number; title: string; finished: boolean };
+  locked: boolean;
 }
 
 export interface CheckResult {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { stopAudio } from "@/lib/learn";
 
 /** Hold-to-talk recording. Calls onAudio with the finished webm clip. */
 export function useRecorder(onAudio: (audio: ArrayBuffer) => void) {
@@ -17,6 +18,7 @@ export function useRecorder(onAudio: (audio: ArrayBuffer) => void) {
   const start = useCallback(async () => {
     if (heldRef.current || recorderRef.current?.state === "recording") return;
     heldRef.current = true;
+    stopAudio(); // or the microphone hears the app's own voice
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!heldRef.current) {

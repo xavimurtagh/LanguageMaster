@@ -1,0 +1,83 @@
+id = "ja-s1"
+after = 1
+title = "せんせいですか"
+title_en = "Are you the teacher?"
+about = "First day at school. Ken wants to be polite."
+
+[[panels]]
+art = "school"
+time = "morning"
+who = ["けん", "ゆみ"]
+speaker = "けん"
+text = "おはようございます。"
+en = "Good morning."
+
+[[panels]]
+art = "school"
+time = "morning"
+who = ["けん", "ゆみ"]
+speaker = "ゆみ"
+text = "おはようございます。"
+en = "Good morning."
+
+[[panels]]
+art = "school"
+time = "morning"
+who = ["けん", "ゆみ"]
+speaker = "けん"
+text = "はじめまして。けんです。"
+en = "Nice to meet you. I'm Ken."
+
+[[panels]]
+art = "school"
+time = "morning"
+who = ["けん", "ゆみ"]
+speaker = "ゆみ"
+text = "はじめまして。わたしは ゆみです。"
+en = "Nice to meet you. I'm Yumi."
+
+[[panels]]
+art = "school"
+time = "morning"
+who = ["けん", "ゆみ"]
+speaker = "けん"
+text = "ゆみさんは せんせいですか。"
+en = "Are you a teacher, Yumi?"
+
+[[panels]]
+art = "school"
+time = "morning"
+who = ["けん", "ゆみ"]
+speaker = "ゆみ"
+text = "いいえ、わたしは がくせいです。"
+en = "No, I'm a student."
+glossed = [["いいえ", "no"]]
+
+[[panels]]
+art = "school"
+time = "morning"
+who = ["けん", "ゆみ"]
+speaker = "けん"
+text = "すみません。よろしくおねがいします。"
+en = "Sorry. I look forward to getting to know you."
+
+[[questions]]
+text = "ゆみさんは せんせいですか。"
+en = "Is Yumi a teacher?"
+options = ["いいえ、がくせいです", "はい、せんせいです"]
+panel = 5
+
+[[questions]]
+text = "これは あさですか、よるですか。"
+en = "Is it morning or night?"
+options = ["あさです", "よるです"]
+panel = 0
+
+[turn]
+speaker = "ゆみ"
+text = "はじめまして。ゆみです。"
+en = "Nice to meet you. I'm Yumi."
+say = "Nice to meet you. I look forward to getting to know you."
+reply = "はじめまして。よろしくおねがいします。"
+after = "よろしくおねがいします。"
+after_en = "You too."

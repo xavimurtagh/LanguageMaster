@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
+import { SceneArt } from "@/components/Scene";
 import NavLinks from "@/components/NavLinks";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { coursePath } from "@/lib/course";
-import { play } from "@/lib/learn";
+import { autoPlay, play, stopAudio } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
 import type { ReviewCard } from "@/lib/types";
 
@@ -76,6 +77,16 @@ export default function ReviewPage() {
     },
     [current, busy, queue, load],
   );
+
+  // Hear the word with the question, and its example with the answer.
+  useEffect(() => {
+    if (current) autoPlay(lang, current.term, { voice: current.picture?.voice });
+  }, [current, lang]);
+  useEffect(() => {
+    if (revealed && current?.example) autoPlay(lang, current.example);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [revealed]);
+  useEffect(() => () => stopAudio(), []);
 
   // Keep the keyboard in the card: to the answer when it opens, back to the button after.
   useEffect(() => {
@@ -166,12 +177,13 @@ export default function ReviewPage() {
             </div>
             <section className="review-card" key={current.id}>
               <span className="label">{revealed ? "Did you know it?" : "Say what it means, then check"}</span>
-              <div className="review-front">
+              {current.picture && <SceneArt picture={current.picture} />}
+              <div className={`review-front${current.picture ? " line" : ""}`}>
                 <span lang={lang}>{current.term}</span>
                 <button
                   className="icon-btn"
                   aria-label={`Listen: ${current.term}`}
-                  onClick={() => play(lang, current.term.replace("〜", ""))}
+                  onClick={() => play(lang, current.term, { voice: current.picture?.voice })}
                 >
                   <Icon name="sound" size={20} />
                 </button>

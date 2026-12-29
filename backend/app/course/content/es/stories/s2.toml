@@ -1,0 +1,85 @@
+id = "es-s2"
+after = 3
+title = "La maleta azul"
+title_en = "The blue suitcase"
+about = "Two strangers, one platform, two very similar suitcases."
+
+[[panels]]
+art = "station"
+who = ["Carlos", "Sofía"]
+speaker = "Carlos"
+text = "¡Hola! ¿De dónde eres?"
+en = "Hi! Where are you from?"
+
+[[panels]]
+art = "station"
+who = ["Carlos", "Sofía"]
+speaker = "Sofía"
+text = "Soy de Perú. ¿Y tú?"
+en = "I'm from Peru. And you?"
+
+[[panels]]
+art = "station"
+who = ["Carlos", "Sofía"]
+speaker = "Carlos"
+text = "Soy de México. ¿Cómo estás?"
+en = "I'm from Mexico. How are you?"
+
+[[panels]]
+art = "station"
+who = ["Carlos", "Sofía"]
+speaker = "Sofía"
+text = "Estoy muy cansada. Mi maleta es muy grande."
+en = "I'm very tired. My suitcase is very big."
+glossed = [["mi maleta", "my suitcase"], ["grande", "big"]]
+
+[[panels]]
+art = "station"
+who = ["Carlos", "Sofía"]
+speaker = "Carlos"
+text = "¿Tu maleta? ¡No! ¡Es mi maleta!"
+en = "Your suitcase? No! It's my suitcase!"
+glossed = [["tu", "your"]]
+
+[[panels]]
+art = "station"
+who = ["Carlos", "Sofía"]
+speaker = "Sofía"
+text = "¡Ay, perdón! Mi maleta también es azul."
+en = "Oh, sorry! My suitcase is blue too."
+glossed = [["¡ay, perdón!", "oh, sorry!"], ["azul", "blue"]]
+
+[[panels]]
+art = "station"
+who = ["Carlos", "Sofía"]
+speaker = "Carlos"
+text = "Mucho gusto. Me llamo Carlos. ¿Un café?"
+en = "Nice to meet you. My name is Carlos. A coffee?"
+glossed = [["un café", "a coffee"]]
+
+[[questions]]
+text = "¿De dónde es Sofía?"
+en = "Where is Sofía from?"
+options = ["De Perú", "De México", "De España"]
+panel = 1
+
+[[questions]]
+text = "¿Cómo está Sofía?"
+en = "How is Sofía?"
+options = ["Cansada", "Contenta", "Muy bien"]
+panel = 3
+
+[[questions]]
+text = "¿De quién es la maleta grande?"
+en = "Whose is the big suitcase?"
+options = ["Es de Carlos", "Es de Sofía", "Es de Ana"]
+panel = 4
+
+[turn]
+speaker = "Carlos"
+text = "¿Y tú? ¿De dónde eres?"
+en = "And you? Where are you from?"
+say = "I'm from … (your country)"
+reply = "Soy de …"
+after = "¡Qué bien!"
+after_en = "That's great!"

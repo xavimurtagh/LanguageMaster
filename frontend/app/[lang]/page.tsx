@@ -11,6 +11,7 @@ import { APP_NAME } from "@/lib/brand";
 import { COURSES, type CourseCode, coursePath } from "@/lib/course";
 import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
+import { useKai } from "@/lib/useKai";
 import { lessonHref, rememberVariant } from "@/lib/learn";
 import type { Course, CourseNode } from "@/lib/types";
 
@@ -239,7 +240,7 @@ function UpNext({ course, lang }: { course: Course; lang: CourseCode }) {
       <section className="up-next" aria-labelledby="up-next-title">
         <span className="label">Trip complete</span>
         <h2 id="up-next-title">Every unit is stamped.</h2>
-        <p>More units are on the way. Keep your words fresh in Review, and talk with Kai.</p>
+        <p>More units are on the way. Keep your words fresh in Review, and read the stories again.</p>
       </section>
     );
   }
@@ -333,6 +334,7 @@ export default function LearnPage() {
   }, [lang]);
 
   const [romaji, setRomaji] = useRomaji();
+  const kai = useKai();
   const choosing = course !== null && course.variants.length > 0 && !course.variant_chosen;
   const started = course?.path.some((n) => n.done > 0) ?? false;
   const askRomaji = lang === "ja" && course !== null && !started && romaji === null;
@@ -379,12 +381,14 @@ export default function LearnPage() {
                 </a>
               )}
               <a href={coursePath(lang, "/read")}>
-                <b>Read</b>
-                <span>a story written for you</span>
+                <b>Stories</b>
+                <span>look, listen, answer</span>
               </a>
-              <a href={coursePath(lang, "/talk")}>
-                <b>Talk</b>
-                <span>with Kai, out loud</span>
+              <a className={kai.later ? "later" : undefined} href={coursePath(lang, "/talk")}>
+                <b>
+                  Talk {kai.later && <Icon name="lock" size={15} />}
+                </b>
+                <span>{kai.later ? "with Kai: comes later" : "with Kai, out loud"}</span>
               </a>
             </nav>
 

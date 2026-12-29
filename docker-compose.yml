@@ -12,6 +12,7 @@ services:
     environment:
       LM_LLM_BASE_URL: http://llm:8080/v1
       LM_LLM_MODEL: qwen3:8b
+      LM_KAI: ${LM_KAI:-false}   # Talk and written stories
       LM_STT_MODEL: ${LM_STT_MODEL:-small}
       LM_AUTH_MODE: ${LM_AUTH_MODE:-accounts}
       LM_COOKIE_SECURE: ${LM_COOKIE_SECURE:-true}

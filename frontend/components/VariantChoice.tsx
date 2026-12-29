@@ -59,7 +59,7 @@ export function VariantChoice({
             className="icon-btn"
             aria-label={`Hear \u201c${SAMPLE}\u201d as said in ${v.region}`}
             title="Listen"
-            onClick={() => play(lang, SAMPLE, false, v.code)}
+            onClick={() => play(lang, SAMPLE, { variant: v.code })}
           >
             <Icon name="sound" size={20} />
           </button>
@@ -155,7 +155,7 @@ export function VariantSetting({ lang }: { lang: string }) {
     }
     setProfile({ ...profile, variant: code, variant_chosen: true });
     const region = profile.variants.find((v) => v.code === code)?.region ?? code;
-    setStatus(`Saved. Lessons, audio and Kai now use the Spanish of ${region}.`);
+    setStatus(`Saved. Lessons and audio now use the Spanish of ${region}.`);
   }
 
   return (
@@ -167,7 +167,7 @@ export function VariantSetting({ lang }: { lang: string }) {
         value={profile.variant}
         onChange={change}
         disabled={busy}
-        legend="Lessons, audio and Kai use the Spanish of"
+        legend="Lessons and audio use the Spanish of"
       />
       <p className="muted small" role="status">
         {status || "Switching keeps your progress. Words already in your review deck stay as you learnt them."}

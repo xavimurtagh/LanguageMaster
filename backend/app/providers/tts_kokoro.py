@@ -1,12 +1,16 @@
 import asyncio
-import threading
 import io
+import logging
 import re
 import struct
+import threading
 import wave
+from dataclasses import replace
 
 from app.config import Settings
-from app.languages import LanguageConfig
+from app.languages import LANGUAGES, LanguageConfig
+
+log = logging.getLogger("uvicorn.error")  # shown in the window the app runs in
 
 
 def pcm_float_to_wav(samples, sample_rate: int) -> bytes:
@@ -55,6 +59,13 @@ class KokoroTTS:
 
         self._kokoro = Kokoro(settings.kokoro_model_path, settings.kokoro_voices_path)
         self._lock = threading.Lock()
+        self._spain = None
+        try:
+            from app.providers.tts_piper import PiperTTS
+
+            self._spain = PiperTTS(settings.spain_voice_path)
+        except Exception as e:  # not downloaded: Spain's Spanish still works, with the wrong accent
+            log.warning("The voices of Spain aren't there (%s). Run scripts/fetch_models.py.", e)
         self._warm_up_japanese()
 
     @staticmethod
@@ -69,6 +80,10 @@ class KokoroTTS:
             pass  # Japanese extras not installed; Spanish still works
 
     async def synthesize(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
+        if lang.tts_voice.startswith("piper:"):
+            if self._spain is not None:
+                return await self._spain.synthesize(text, lang, speed)
+            lang = replace(lang, tts_voices=LANGUAGES[lang.code].tts_voices)
         return await asyncio.to_thread(self._synthesize_sync, text, lang, speed)
 
     def _synthesize_sync(self, text: str, lang: LanguageConfig, speed: float) -> bytes:

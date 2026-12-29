@@ -9,7 +9,7 @@ import { rememberVariant } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
 import type { Lesson } from "@/lib/types";
 
-/** One lesson: /es/learn/?unit=es-01&lesson=words1 or /ja/learn/?kana=h1 */
+/** One lesson: /es/learn/?unit=es-01&lesson=words1 /ja/learn/?kana=h1 or /es/learn/?story=es-s1 */
 export default function LessonPage() {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -19,10 +19,13 @@ export default function LessonPage() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const kana = q.get("kana");
+    const story = q.get("story");
     const unit = q.get("unit");
     const name = q.get("lesson");
     const path = kana
       ? `/api/learn/kana/${encodeURIComponent(kana)}`
+      : story
+        ? `/api/learn/story/${encodeURIComponent(story)}`
       : unit && name
         ? `/api/learn/lesson/${encodeURIComponent(unit)}/${encodeURIComponent(name)}`
         : null;
@@ -68,7 +71,7 @@ export default function LessonPage() {
       {lesson && (
         <>
           <div className="lesson-title">
-            {lesson.unit ? `${lesson.unit.title} · ` : "Kana · "}
+            {lesson.story ? "Story · " : lesson.unit ? `${lesson.unit.title} · ` : "Kana · "}
             {lesson.title}
           </div>
           <LessonPlayer key={round} lesson={lesson} onRestart={() => setRound(round + 1)} />

@@ -231,6 +231,17 @@ Every line a learner says in unit 1, by native voices with four different names 
 10 "close", none "not understood"**. A strongly English-accented voice still gets corrected on most words.
 These are synthetic voices; real learners come next (`LEARNER_TEST.md`).
 
+### 13. The voices of Spain, and a woman and a man everywhere
+Kokoro can't say Castilian *z/ce/ci*, so Spain uses Piper's `es_ES-sharvard-medium` (two speakers, 77 MB; Sharvard
+corpus, University of Edinburgh, CC BY 3.0, credited on the privacy page). It runs on the onnxruntime we already have.
+With the noise setting lowered to 0.2, on 26 short lines, the phoneme model heard θ **24 of 25 times from the man
+and 16 of 25 from the woman**, so the man is the default. All of this is measured by machines; a person from Spain
+should still judge it.
+
+Story lines, each read by its own speaker and written down by Whisper: Spain **18 of 20** the same, Japanese **13 of 14**,
+Latin America 11 of 16 (four of the five misses are only accents). The new men's voices on 26 ordinary course
+lines: Latin American 20, Japanese 22; very short words alone ("vivir", すわります) are the weak spot.
+
 ## Known limitations (still true)
 
 - **8B-model grammar slips.** Kai occasionally makes a learner-level mistake

@@ -5,6 +5,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
 from urllib.parse import urlparse
+from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
@@ -16,8 +17,9 @@ from pydantic import BaseModel
 from app import auth, billing
 from app.auth import current_user, fair_use
 from app.course import api as learn
+from app.course import exercises
 from app.config import settings
-from app.languages import LANGUAGES, LEVELS, LanguageConfig, language_config, tts_speed, variant_state, variants
+from app.languages import LANGUAGES, LEVELS, LanguageConfig, Voice, language_config, tts_speed, variant_state, variants
 from app.models import GradeIn, OnboardingIn
 from app.providers import get_providers
 from app.store import Store
@@ -104,11 +106,20 @@ def health() -> dict:
 KAI_AWAY = "Kai isn't available right now. Lessons, Review and Speak all work without Kai."
 
 
+KAI_LATER = "Kai isn't ready yet. Lessons, Stories, Review and Speak are."
+
+
+async def _why_no_kai(llm) -> str | None:
+    if not settings.kai:
+        return KAI_LATER
+    return None if await llm.available() else KAI_AWAY
+
+
 @app.get("/api/kai")
 async def kai() -> dict:
     """Whether Kai (the language model behind Talk and stories) can answer now."""
     _stt, llm, _tts = app.state.providers
-    return {"available": await llm.available()}
+    return {"available": await _why_no_kai(llm) is None, "later": not settings.kai}
 
 
 class LevelIn(BaseModel):
@@ -169,7 +180,7 @@ async def onboarding_submit(body: OnboardingIn, user: User) -> dict:
     _stt, llm, _tts = app.state.providers
     can_do_level = onboarding.level_from_can_do(body.can_do)
     prompts = [p["prompt"] for p in onboarding.PROMPTS[body.lang]]
-    sample_level = await onboarding.estimate_from_samples(
+    sample_level = None if await _why_no_kai(llm) else await onboarding.estimate_from_samples(
         llm, lang_cfg, prompts, body.answers
     )
     level = onboarding.combine_levels(can_do_level, sample_level)
@@ -246,6 +257,7 @@ class SpeakIn(BaseModel):
     lang: str = "es"
     level: str = "A2"
     slow: bool = False
+    voice: Voice | None = None
 
 
 @app.post("/api/speak")
@@ -258,7 +270,7 @@ async def speak(body: SpeakIn, user: User) -> Response:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
     _stt, _llm, tts = app.state.providers
     speed = 0.7 if body.slow else tts_speed(body.level)
-    wav = await tts.synthesize(text, _cfg(user, body.lang), speed)
+    wav = await tts.synthesize(text, replace(_cfg(user, body.lang), voice=body.voice), speed)
     return Response(content=wav, media_type="audio/wav")
 
 
@@ -277,7 +289,9 @@ def set_level(body: LevelIn, user: User) -> dict:
 
 @app.get("/api/review/due")
 def review_due(user: User, lang: str = "es", limit: int = 20) -> dict:
-    return {"cards": app.state.store.due_cards(user, lang, limit=limit)}
+    pictures = exercises.pictures(lang) if lang in LANGUAGES else {}
+    cards = app.state.store.due_cards(user, lang, limit=limit)
+    return {"cards": [{**c, "picture": pictures.get(c["term"])} for c in cards]}
 
 
 @app.post("/api/review/grade")
@@ -346,8 +360,8 @@ def _text_payload(text: dict) -> dict:
 
 async def _create_text(user: str, lang: str, level: str, kind: str, topic, messages) -> dict:
     _stt, llm, _tts = app.state.providers
-    if not await llm.available():
-        raise HTTPException(503, KAI_AWAY)
+    if problem := await _why_no_kai(llm):
+        raise HTTPException(503, problem)
     fair_use("text", user)
     result = await reading.generate(llm, messages, _cfg(user, lang))
     if result is None:
@@ -552,8 +566,8 @@ async def conversation_ws(
     )
     goals_done: set[int] = set()
     stt, llm, tts = app.state.providers
-    if not await llm.available():
-        await ws.send_json({"type": "error", "message": KAI_AWAY})
+    if problem := await _why_no_kai(llm):
+        await ws.send_json({"type": "error", "message": problem})
         await ws.close()
         return
     store.upsert_profile(user, lang, level)

@@ -28,6 +28,11 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - Exercise types: choose (meaning, word, listening, gap-fill), tiles, type, speak.
   - Typed answers are checked kindly ("almost" for accents, long vowels, particles and typos; kana, kanji or romaji accepted; Spanish digits accepted).
   - Mistakes come back at the end of a lesson; finished lessons add their words to the FSRS deck; a Today box suggests what to do next.
+- **Picture stories** (Stories tab): `content/<lang>/stories/*.toml`, one picture and one line at a time, then questions and
+  a turn to speak. A kept line becomes a review card with its picture. Drawings: `components/Scene.tsx`.
+- **Everything with a sound plays it** (`autoPlay` in `lib/learn.ts`); the sound button in a lesson stops that.
+  Each course has a woman's and a man's voice (`VoiceSetting.tsx`, `tts_voices` in `languages.py`).
+- **Kai is locked** unless `LM_KAI=true`: the Talk page says it comes later, and Kai's own stories are hidden.
 - **Also built:**
   - Talk with Kai (`/es/talk`, `/ja/talk`; voice, needs the LLM)
   - placement, roleplays
@@ -57,7 +62,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - `app/[lang]/page.tsx`: course map. `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
   - `components/NavLinks.tsx`: tab bar, course switcher and the Me sub-links.
   - Check with `npx tsc --noEmit && npm run build`.
-- **Docs:** `README.md`, `docs/PROJECT_PLAN.md` (research and roadmap), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`.
+- **Docs:** `README.md`, `docs/PROJECT_PLAN.md` (research and roadmap), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.
 
 ## How to add content (the cheap, high-value work)
 - Copy an existing unit TOML. Each unit has:
@@ -113,6 +118,7 @@ drawing. Not proven yet: no learner has tried it, and a native speaker hasn't re
 
 ## Next steps, in priority order
 **Read `docs/ROADMAP.md` first: it is newer than this list and sets the order.**
+Waiting for the owner: the two looks in `design/worlds.html` (a street for Spanish, a train line for Japanese).
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
 2. **UI overhaul**, step 8 of `UI_OVERHAUL.md` (unit illustrations; steps 1–7 done), and turning on Paddle (see BUSINESS_MODEL.md, Status).
 3. **Spain variant content**: more `es_ES` overrides and a native review (steps 1–6 done, see `SPANISH_VARIANTS.md`).

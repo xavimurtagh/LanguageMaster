@@ -29,11 +29,11 @@ def away(client):
 
 
 def test_says_when_kai_is_there(client):
-    assert client.get("/api/kai").json() == {"available": True}
+    assert client.get("/api/kai").json() == {"available": True, "later": False}
 
 
 def test_story_and_talk_say_kai_is_away(away):
-    assert away.get("/api/kai").json() == {"available": False}
+    assert away.get("/api/kai").json() == {"available": False, "later": False}
     r = away.post("/api/reading/story", json={"lang": "es", "level": "A1", "topic": "music"})
     assert (r.status_code, r.json()["detail"]) == (503, KAI_AWAY)
     with away.websocket_connect("/ws?lang=es&level=A1") as ws:

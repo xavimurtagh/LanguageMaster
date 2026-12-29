@@ -5,6 +5,8 @@ import NavLinks, { MeLinks } from "@/components/NavLinks";
 import { RomajiSetting } from "@/components/RomajiChoice";
 import Stamp from "@/components/Stamp";
 import { VariantSetting } from "@/components/VariantChoice";
+import VoiceSetting from "@/components/VoiceSetting";
+import { useKai } from "@/lib/useKai";
 import { api, getMe } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { COURSE_CODES, type CourseCode, coursePath } from "@/lib/course";
@@ -114,6 +116,7 @@ export default function ProgressPage() {
   const [scenarios, setScenarios] = useState<Record<string, Scenario>>({});
   const [hover, setHover] = useState<ActivityDay | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const kai = useKai();
   const [erased, setErased] = useState(0); // remounts settings after "delete everything"
 
   const load = useCallback((code: string) => {
@@ -307,7 +310,7 @@ export default function ProgressPage() {
                 <h2>What to work on</h2>
                 {data.focus.length === 0 ? (
                   <p className="muted">
-                    <a href={coursePath(lang, "/talk")}>Talk</a> a few times and patterns in your mistakes show up here.
+                    {kai.later ? "Patterns in what you say show up here once you can talk with Kai." : <><a href={coursePath(lang, "/talk")}>Talk</a> a few times and patterns in your mistakes show up here.</>}
                   </p>
                 ) : (
                   <>
@@ -410,6 +413,7 @@ export default function ProgressPage() {
             </div>
 
             <VariantSetting key={erased} lang={lang} />
+            <VoiceSetting key={`voice-${lang}`} lang={lang} />
             {lang === "ja" && <RomajiSetting />}
 
             {data.journal.length > 0 && (

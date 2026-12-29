@@ -20,6 +20,7 @@ const PATHS = {
       <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
     </>
   ),
+  story: <path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14" />,
   talk: <path d="M4 5h16v11H9l-5 4z" />,
   sound: (
     <>

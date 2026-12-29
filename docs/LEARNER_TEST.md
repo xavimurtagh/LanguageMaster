@@ -85,8 +85,8 @@ Spanish since yesterday?"
 could advertise. They will show you most of the big problems, which is what you need now.
 
 ## Set-up
-Allow an hour, most of it waiting for downloads (about 1.2 GB, plus the tools). You don't need Kai's
-AI model for the test, so Talk and Read say "Kai is away": keep testers in Learn. Use the laptop itself,
+Allow an hour, most of it waiting for downloads (about 1.3 GB, plus the tools). Kai is switched
+off, so nothing here needs a graphics card or CUDA. Use the laptop itself,
 because a phone on the same Wi-Fi isn't allowed to use its microphone this way.
 
 **1. Install the tools**
@@ -154,11 +154,12 @@ use it. You should hear every line, and the coach should answer within a few sec
 their voice are never stored.
 
 **To update to a newer version**, download the ZIP again and unzip it into the same place, choosing
-*Replace the files*. That keeps the downloaded voices. Then run `npm run build` in `frontend`, the
+*Replace the files*. That keeps the downloaded voices (a new one is fetched on the next start). Then run `npm run build` in `frontend`, the
 `pip install` line in `backend`, and start it as usual.
 
-**Kai on this laptop (optional).** Talk and stories need an AI model: a download of about 5 GB, and a
-graphics card with 6–8 GB of memory if you want quick answers. Install [Ollama](https://ollama.com/download),
+**Kai on this laptop (optional, off by default).** Talk needs an AI model: a download of about 5 GB, and a
+graphics card with 6–8 GB of memory if you want quick answers. To see it, run `set LM_KAI=true` in the same
+window before you start the app (Mac or Linux: `export LM_KAI=true`). Install [Ollama](https://ollama.com/download),
 then run `ollama pull qwen3:8b` once. Leave Ollama running and restart the app. Without such a card it works,
 but slowly: a story can take minutes.
 

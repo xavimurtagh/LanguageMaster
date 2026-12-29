@@ -53,7 +53,6 @@ def main() -> int:
 
     print(f"\nStarting. When it says 'startup complete', open http://localhost:{PORT}/es/ in a private window.")
     print("The first start also downloads the speech recogniser (about 500 MB), so give it a few minutes.")
-    print("Kai (Talk and stories) also needs an AI model: see 'Kai on this laptop' in docs/LEARNER_TEST.md.")
     print("Keep this window open. Ctrl+C stops the app.\n", flush=True)
     sys.path.insert(0, str(BACKEND))
     uvicorn.run("app.main:app", host="127.0.0.1", port=PORT, log_level="info", access_log=False)

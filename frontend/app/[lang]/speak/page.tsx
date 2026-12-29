@@ -8,6 +8,7 @@ import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { api } from "@/lib/api";
 import { coursePath } from "@/lib/course";
+import { pickedVoice } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { useRecorder } from "@/lib/useRecorder";
@@ -107,7 +108,7 @@ export default function SpeakPage() {
       const resp = await api(`/api/speak`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: phrase, lang, level, slow }),
+        body: JSON.stringify({ text: phrase, lang, level, slow, voice: pickedVoice(lang) }),
       });
       if (resp.ok) audioRef.current?.enqueue(await resp.arrayBuffer());
       else setError(await errorText(resp));

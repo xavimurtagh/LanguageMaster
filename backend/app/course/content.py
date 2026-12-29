@@ -177,6 +177,55 @@ class Unit(Overridable):
         return self.id.split("-")[0]
 
 
+Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini"]
+
+
+class Panel(Line):
+    """One moment of a story: a picture and what someone says in it."""
+
+    art: Art
+    time: Literal["morning", "afternoon", "night"] | None = None
+    who: list[str] = Field(min_length=1, max_length=2)  # in the picture, left to right
+    glossed: list[tuple[str, str]] = Field(default_factory=list)  # words not taught yet
+
+    @model_validator(mode="after")
+    def _speaker_is_in_the_picture(self):
+        if self.speaker not in self.who:
+            raise ValueError(f"{self.speaker} speaks but isn't in the picture")
+        return self
+
+
+class StoryQuestion(Overridable):
+    text: str  # asked in the language, with the English under it
+    en: str
+    options: list[str] = Field(min_length=2)  # the first is right; they are shuffled when shown
+    panel: int = Field(ge=0)  # the moment that answers it
+
+
+class Story(Overridable):
+    """A picture story told with the words of the units up to `after`, then asked about."""
+
+    id: str
+    after: int  # the order of the unit it follows
+    title: str
+    title_en: str
+    about: str  # one line that makes you want to know
+    panels: list[Panel] = Field(min_length=3)
+    questions: list[StoryQuestion] = Field(min_length=2)
+    turn: Turn  # the learner joins in
+    variant: str | None = Field(default=None, exclude=True)  # set when resolved
+
+    @property
+    def lang(self) -> str:
+        return self.id.split("-")[0]
+
+    @model_validator(mode="after")
+    def _questions_point_at_panels(self):
+        if any(q.panel >= len(self.panels) for q in self.questions):
+            raise ValueError("a question points at a panel that doesn't exist")
+        return self
+
+
 class KanaWord(BaseModel):
     word: str
     meaning: str
@@ -249,6 +298,26 @@ def unit(unit_id: str, variant: str | None = None) -> Unit | None:
     if not (CONTENT_DIR / lang).is_dir():
         return None
     return next((u for u in units(lang, variant) if u.id == unit_id), None)
+
+
+@lru_cache(maxsize=None)
+def stories(lang: str, variant: str | None = None) -> tuple[Story, ...]:
+    """The picture stories of a course, in the order of the units they follow."""
+    out = []
+    v = find_variant(lang, variant)
+    others = tuple(o for o in variants(lang) if v and o.code != v.code)
+    for path in (CONTENT_DIR / lang / "stories").glob("*.toml"):
+        with open(path, "rb") as f:
+            s = Story.model_validate(tomllib.load(f))
+        if v:
+            s = _resolve(s, v, others).model_copy(update={"variant": v.code})
+        out.append(s)
+    return tuple(sorted(out, key=lambda s: s.after))
+
+
+def story_unit(story: Story) -> Unit:
+    """The unit whose words a story needs."""
+    return next(u for u in units(story.lang, story.variant) if u.order == story.after)
 
 
 @lru_cache(maxsize=1)

@@ -39,7 +39,7 @@ local = ["languagemaster-backend[speech]"]  # the older name
 include = ["app*"]
 
 [tool.setuptools.package-data]
-"app.course" = ["content/*/*.toml"]  # the course itself
+"app.course" = ["content/*/*.toml", "content/*/stories/*.toml"]  # the course itself
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

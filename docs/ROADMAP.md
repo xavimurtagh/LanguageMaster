@@ -7,16 +7,17 @@ step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 - **Course size:** 18 Spanish units teach 216 words; 14 Japanese units teach 168 words plus kana and 54 kanji.
   That is a good start on A1–A2, not a road to fluency.
 - **Only Spanish unit 1** has the story-first format. The learner test decides whether the rest follow.
-- **The Spain voice isn't from Spain.** Kokoro's Spanish voice is given Castilian sounds but says
-  "grasias", "sumo", "Saragosa" (checked with the phoneme model). It can't make the Spanish *th*.
+- **Picture stories:** 3 Spanish, 2 Japanese. Enough to try the idea, not enough to live on.
+- **Kai is locked** ("comes later"): too slow without a strong graphics card. Stories with questions take that
+  place. Unlock with `LM_KAI=true`; ask learners first whether they miss free conversation.
 - **Placement** relies on ticking statements plus Kai's reading of three answers; without Kai it is only
   the ticks, and its result doesn't move you in the course. **Goals** are asked, but only Kai uses them.
 - **Looks:** distinctive type and colour, but no pictures outside unit 1.
 
 ## 1. A voice worth copying
-1. **Now:** pick one of four free voices recorded in Spain (`design/spain-voices.html`; Piper models whose
-   data is CC0, public domain or CC BY). Use it for every Spain line; keep Kokoro for Latin America.
-   Swap test: every *z/ce/ci* line must come back from the phoneme model with θ.
+1. **Done:** Spain has its own two voices, from Spain; every course has a woman and a man to choose from (Me).
+   In scenes and stories each person keeps their own. The Spain woman sometimes turns *z* into *s*, so the man
+   is the default.
 2. **Before charging:** a native speaker from Spain records the course. It is 703 lines, about 2,700
    words. Get a written licence for app use, and a second voice (one woman, one man) for dialogues.
    Computer voices stay for Kai and for text made on the spot. The same for Japanese (758 lines).
@@ -40,9 +41,12 @@ A card is a moment, not a word: a picture, a voice and a line on the front; mean
   ~325 MB on the server, and a phone fetches only the day's 20 cards (~1.3 MB).
 - **Rights are.** Clips from films and shows need permission in a paid app; "fair use" is weakest for
   commercial products. Ask a lawyer before using any.
-- **So, in this order:** (a) cards from our own scenes and cast, a running mini-series people want to follow;
-  (b) **import your own Anki deck**, media included, private to that learner; (c) paste subtitles in Read and
-  save lines as cards; (d) footage licensed for commercial use, or deals with small creators.
+- **So, in this order:** (a) **done:** a picture and a line from our own stories, kept with one tap and
+  reviewed with its picture; (b) **import your own Anki deck**, media included, private to that learner;
+  (c) short clips we film or license; (d) deals with small creators.
+- **Public-domain films:** possible, but as an extra for B1 and up. Old films have old speech and poor sound, the
+  status differs by country, and a restored or subtitled copy can have new rights. "It's on the Internet
+  Archive" is no proof. Each clip needs its film, year, country and copy checked and written down.
 
 ## 5. The course, level by level
 Word counts are planning targets: published figures per level disagree.
@@ -67,6 +71,20 @@ Word counts are planning targets: published figures per level disagree.
 4. **One surprise per unit:** a collectable stamp designed for that place.
 Test it like the lessons: show five people the home screen for five seconds and ask what they remember.
 
+## 7. Easier than Anki, deeper than Duolingo
+| | What people like | Where they get stuck | What we do |
+|---|---|---|---|
+| Anki | remembers at the right moment; your own cards | you build and tune everything yourself | the same kind of schedule, no settings; one tap keeps a line with picture and voice |
+| Duolingo | starts in seconds; feels like a game | many taps, little speaking or explaining | every step is heard; short, real grammar notes; you speak from lesson 1 (Spanish unit 1 and stories so far; the rest still starts too late) |
+| Both | | words and sentences without a situation | people, places and a story you can follow |
+
+Rules to keep: one obvious button on the home screen; five minutes is a full lesson; no lost streaks or
+hearts; anything you hear can be kept; a wrong answer always ends with the right one, said aloud.
+**Prove it, don't claim it:** in the learner test, ask people a day and a week later what they can still say.
+
+## 8. More languages
+See `ADD_A_LANGUAGE.md`. Not before Spanish reaches B1.
+
 ## Order
-Voice → learner test → placement and goals → scenes for units 2–5 → pictures → moment cards and Anki
-import → rest of A2 → paid launch → B1 Spanish.
+Learner test → placement and goals → scenes for units 2–5 → the two
+looks (`design/worlds.html`) → more stories → Anki import → rest of A2 → paid launch → B1 Spanish.

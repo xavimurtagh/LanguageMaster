@@ -24,7 +24,18 @@ from app.course import content, kana
 from app.course.answers import ja_romaji
 from app.tutor.ruby import annotate
 from app.course.content import Phrase, Scene, Turn, Unit, Word
+from app.course.content import Story
 from app.languages import variants as lang_variants
+
+# Whose lines a man reads; everyone else's are read by a woman. The names are characters of the course.
+_MEN = frozenset((
+    "Andrés", "Camarero", "Carlos", "Cliente", "Diego", "Javier", "Lucas", "Luis", "Martín", "Mateo",
+    "Mesero", "Pablo", "Paciente", "Pedro", "Tom", "Tomás", "けん", "ケン", "たなか",
+))
+
+
+def voice_of(speaker: str) -> str:
+    return "m" if speaker in _MEN else "f"
 
 LESSONS = [
     ("words1", "New words"),
@@ -368,7 +379,8 @@ def _dialogue_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
         "info": {
             "type": "dialogue",
             "title": unit.title_en,
-            "lines": [{"speaker": l.speaker, **_t(ctx.lang, l.text), "en": l.en} for l in lines],
+            "lines": [{"speaker": l.speaker, "voice": voice_of(l.speaker), **_t(ctx.lang, l.text), "en": l.en}
+                      for l in lines],
         },
     }]
     ens = [l.en for l in lines] + [p.en for p in unit.phrases]
@@ -422,7 +434,8 @@ def _scene_info(ctx: Ctx, scene: Scene) -> dict:
             "title": scene.title,
             "setting": scene.setting,
             "art": scene.art,
-            "lines": [{"speaker": l.speaker, "time": l.time, **_t(ctx.lang, l.text), "en": l.en}
+            "lines": [{"speaker": l.speaker, "voice": voice_of(l.speaker), "time": l.time,
+                       **_t(ctx.lang, l.text), "en": l.en}
                       for l in scene.lines],
             "glossed": [{"text": t, "en": en} for t, en in scene.glossed],
         },
@@ -442,7 +455,8 @@ def _turn(ctx: Ctx, turn: Turn) -> dict:
         "skill": "conversation",
         "instruction": f"Your turn: talk to {turn.speaker}",
         "prompt": {**_t(ctx.lang, turn.reply), "audio": own_words(turn.reply), "en": turn.say},
-        "cue": {**_t(ctx.lang, turn.text), "speaker": turn.speaker, "audio": turn.text, "en": turn.en},
+        "cue": {**_t(ctx.lang, turn.text), "speaker": turn.speaker, "voice": voice_of(turn.speaker),
+                "audio": turn.text, "en": turn.en},
         **({"after": after} if after else {}),
     }
 
@@ -499,6 +513,47 @@ def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
     out.extend(_type_word(ctx, w) for w in pair[1:])
     out.extend(_turn(ctx, t) for t in scene.exchange)
     return out
+
+
+# -- picture stories ---------------------------------------------------------
+
+
+def panel_picture(story: Story, i: int) -> dict:
+    p = story.panels[i]
+    return {"art": p.art, "time": p.time, "who": p.who, "speaker": p.speaker}
+
+
+def story_items(story: Story, seed: int = 0) -> list[dict]:
+    """The story moment by moment, then questions about it, then a turn of your own."""
+    ctx = Ctx(story.lang, random.Random(f"{story.id}:{seed}"))
+    out = [{
+        "id": ctx.next_id("info"),
+        "kind": "info",
+        "skill": "story",
+        "info": {
+            "type": "panel", "picture": panel_picture(story, i), "voice": voice_of(p.speaker),
+            "line": {**_t(ctx.lang, p.text), "en": p.en},
+            "glossed": [{"text": t, "en": en} for t, en in p.glossed],
+        },
+        "prompt": {"audio": p.text, "lang": ctx.lang, "voice": voice_of(p.speaker)},
+    } for i, p in enumerate(story.panels)]
+    for q in story.questions:
+        said = story.panels[q.panel]
+        out.append(_choose(
+            ctx, "listening", "What happened?", {**_t(ctx.lang, q.text), "audio": q.text, "en": q.en},
+            _t(ctx.lang, q.options[0]), [_t(ctx.lang, o) for o in q.options[1:]],
+            full={**_t(ctx.lang, said.text), "voice": voice_of(said.speaker)},
+        ))
+    out.append(_turn(ctx, story.turn))
+    return out
+
+
+@lru_cache(maxsize=None)
+def pictures(lang: str) -> dict[str, dict]:
+    """The picture that goes with a line kept from a story, for its review card."""
+    vs = [v.code for v in lang_variants(lang)] or [None]
+    return {p.text: {**panel_picture(s, i), "voice": voice_of(p.speaker)}
+            for v in reversed(vs) for s in content.stories(lang, v) for i, p in enumerate(s.panels)}
 
 
 _BUILDERS = {
@@ -639,6 +694,21 @@ def kana_cards(set_id: str) -> list[tuple[str, str, str]]:
 # -- audio whitelist ---------------------------------------------------------
 
 
+def _turn_texts(t: Turn) -> set[str]:
+    return {t.text, own_words(t.reply)} | ({t.after} if t.after else set())
+
+
+def _answers_read_aloud(u: Unit) -> set[str]:
+    """What the player says when an answer is given: the whole sentence, or a tile."""
+    out = {c.sentence.replace("___", c.options[c.answer]) for g in u.grammar for c in g.practice}
+    out.update(t for p in u.phrases for t in content.phrase_tokens(p))
+    lines = [l.text for l in u.dialogue] + [l.text for s in u.scenes for l in s.lines]
+    for text in lines:
+        out.update(_line_tokens(Ctx(u.lang, random.Random()), text)
+                   or content.phrase_tokens(Phrase(text=text, en="")))
+    return out
+
+
 @lru_cache(maxsize=None)
 def course_texts(lang: str) -> frozenset[str]:
     """Every string the course may ask to hear. Only these are cached on disk,
@@ -657,7 +727,13 @@ def course_texts(lang: str) -> frozenset[str]:
         for s in u.scenes:
             out.update(l.text for l in s.lines)
             for t in s.exchange:
-                out.update({t.text, own_words(t.reply)} | ({t.after} if t.after else set()))
+                out |= _turn_texts(t)
+        out |= _answers_read_aloud(u)
+    for s in (s for v in variants for s in content.stories(lang, v)):
+        out.update(p.text for p in s.panels)
+        for q in s.questions:
+            out.update({q.text, *q.options})
+        out |= _turn_texts(s.turn)
     if lang == "ja":
         _mn, sets = content.kana_content()
         for s in kana.SETS:

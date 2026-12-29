@@ -1,6 +1,7 @@
 """Download the speech models LanguageMaster needs (idempotent).
 
   Kokoro TTS (~340 MB)          -> $LM_KOKORO_MODEL_PATH, $LM_KOKORO_VOICES_PATH
+  voices of Spain (~75 MB)      -> $LM_SPAIN_VOICE_PATH
   phoneme recognizer (~355 MB)  -> $LM_PHONEME_MODEL_DIR (Spanish pronunciation coach)
 
 Whisper downloads itself into $HF_HOME on first start. A connection that drops
@@ -25,6 +26,10 @@ PHONEMES = (
     "https://huggingface.co/KraZho/wav2vec2-xlsr-53-espeak-cv-ft-ONNX-int8/resolve/"
     "65a4450e0c663fd15a8e288660246ee8cd3890ab"
 )
+SPAIN = (
+    "https://huggingface.co/rhasspy/piper-voices/resolve/b35e8d70c72a6e090b48d2886a80bce91d8a9593/"
+    "es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx"
+)
 TRIES = 5  # in a row without receiving anything
 
 
@@ -40,11 +45,16 @@ def targets() -> list[Model]:
     kokoro = Path(os.environ.get("LM_KOKORO_MODEL_PATH", "models/kokoro-v1.0.onnx"))
     voices = Path(os.environ.get("LM_KOKORO_VOICES_PATH", "models/voices-v1.0.bin"))
     phon = Path(os.environ.get("LM_PHONEME_MODEL_DIR", "models/phoneme"))
+    spain = Path(os.environ.get("LM_SPAIN_VOICE_PATH", "models/es_ES-sharvard-medium.onnx"))
     return [
         Model(f"{KOKORO}/kokoro-v1.0.onnx", kokoro, "kokoro-v1.0.onnx", 325532387,
               "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5"),
         Model(f"{KOKORO}/voices-v1.0.bin", voices, "voices-v1.0.bin", 28214398,
               "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"),
+        Model(SPAIN, spain, "es_ES-sharvard-medium.onnx", 76753841,
+              "234dc4cf0fdb53ccb76b9b2c4d7ef1330364762674c1b78c1b62d8608c528a54"),
+        Model(f"{SPAIN}.json", spain.with_name(f"{spain.name}.json"), "es_ES-sharvard-medium.onnx.json", 6160,
+              "c3d92a576c2fb5ac5120c9feeb6dd09e6577a564e20c75b91981ee1ceb441a90"),
         Model(f"{PHONEMES}/onnx/model_quantized.onnx", phon / "model.onnx", "model.onnx", 355377040,
               "4a37c09cf848075f9d35e7b9e28418615a1514066009000b5bca9e338313c7bf"),
         Model(f"{PHONEMES}/vocab.json", phon / "vocab.json", "vocab.json", 4637,

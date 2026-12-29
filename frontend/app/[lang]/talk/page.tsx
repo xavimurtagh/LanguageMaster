@@ -57,7 +57,7 @@ export default function ConversationPage() {
   const [suggestedLevel, setSuggestedLevel] = useState<string | null>(null);
   const [showFurigana, setShowFurigana] = useState(true);
   const [showRomaji, setShowRomaji] = useRomaji();
-  const kaiThere = useKai();
+  const { there: kaiThere, later: kaiLater } = useKai();
   const [draft, setDraft] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discussion, setDiscussion] = useState<{ id: number; title: string } | null>(null);
@@ -287,7 +287,7 @@ export default function ConversationPage() {
 
       {!started && kaiThere === false ? (
         <main className="page-narrow">
-          <KaiAway lang={lang} what="Talking needs Kai to answer you." />
+          <KaiAway lang={lang} what="Talking needs Kai to answer you." later={kaiLater} />
         </main>
       ) : !started ? (
         <main className="page-narrow talk-setup">
