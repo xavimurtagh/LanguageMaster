@@ -281,7 +281,7 @@ These are synthetic voices; real learners come next (`LEARNER_TEST.md`).
 llama-server -hf Qwen/Qwen3-8B-GGUF:Q4_K_M --alias qwen3:8b -np 2 -c 12288 -lm none --port 8080
 
 cd backend
-.venv/bin/pip install -e ".[local]"          # faster-whisper, kokoro-onnx, misaki[ja], pyopenjtalk
+.venv/bin/pip install -e ".[local]"          # faster-whisper, kokoro-onnx, misaki[ja], pyopenjtalk (Spanish only: ".[speech]")
 export LM_LLM_BASE_URL=http://localhost:8080/v1 LM_LLM_MODEL=qwen3:8b
 export LM_KOKORO_MODEL_PATH=models/kokoro-v1.0.onnx LM_KOKORO_VOICES_PATH=models/voices-v1.0.bin
 

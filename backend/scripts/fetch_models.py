@@ -8,6 +8,7 @@ Whisper downloads itself into $HF_HOME on first start. Files are written to a
 """
 
 import os
+import ssl
 import sys
 import urllib.request
 from pathlib import Path
@@ -26,6 +27,19 @@ def targets() -> list[tuple[str, Path]]:
     ]
 
 
+def tls() -> ssl.SSLContext:
+    """The system's certificates plus certifi's: Python from python.org on a Mac
+    has none of its own until "Install Certificates" is run."""
+    context = ssl.create_default_context()
+    try:
+        import certifi
+
+        context.load_verify_locations(certifi.where())
+    except ImportError:
+        pass
+    return context
+
+
 def fetch(url: str, dest: Path) -> None:
     if dest.exists() and dest.stat().st_size > 0:
         return
@@ -33,7 +47,7 @@ def fetch(url: str, dest: Path) -> None:
     part = dest.with_suffix(dest.suffix + ".part")
     print(f"downloading {dest.name} ...", flush=True)
     req = urllib.request.Request(url, headers={"User-Agent": "languagemaster-fetch-models"})
-    with urllib.request.urlopen(req, timeout=60) as resp, open(part, "wb") as out:
+    with urllib.request.urlopen(req, timeout=60, context=tls()) as resp, open(part, "wb") as out:
         while chunk := resp.read(1 << 20):
             out.write(chunk)
     part.rename(dest)

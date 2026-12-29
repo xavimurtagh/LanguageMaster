@@ -22,7 +22,9 @@ class OnnxPhonemeRecognizer:
         import onnxruntime as ort  # lazy: [local] extra
 
         d = Path(model_dir)
-        self._vocab = {i: tok for tok, i in json.loads((d / "vocab.json").read_text()).items()}
+        # utf-8 said out loud: Windows would otherwise read the IPA symbols wrongly.
+        vocab = json.loads((d / "vocab.json").read_text(encoding="utf-8"))
+        self._vocab = {i: tok for tok, i in vocab.items()}
         self._session = ort.InferenceSession(str(d / "model.onnx"), providers=["CPUExecutionProvider"])
         self._input = self._session.get_inputs()[0].name
 

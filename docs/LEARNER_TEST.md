@@ -84,26 +84,74 @@ Spanish since yesterday?"
 **What five people can't tell you:** whether this is better than another app, or a success rate you
 could advertise. They will show you most of the big problems, which is what you need now.
 
-## Set-up (once, by whoever runs the code)
-Lessons need only the speech models (about 1.2 GB), not the large AI model. The Talk and Read pages
-won't work without that one, so keep testers in Learn. Use the laptop itself: browsers only allow the
-microphone on `localhost` or a secure (https) address, so a phone on the same Wi-Fi won't work.
-Needs Node 20 or newer and **Python 3.11 or 3.12** (the speech parts don't install on 3.13 yet).
+## Set-up
+Allow an hour, most of it waiting for downloads (about 1.2 GB, plus the tools). You don't need the
+large AI model, so the Talk and Read pages won't work: keep testers in Learn. Use the laptop itself,
+because a phone on the same Wi-Fi isn't allowed to use its microphone this way.
 
-```bash
-cd frontend && npm install && npm run build && cd ../backend
-python3.12 -m venv .venv && .venv/bin/pip install -e ".[local]"
-.venv/bin/python scripts/fetch_models.py
+**1. Install the tools**
+- [Python 3.12](https://www.python.org/downloads/) (3.11 also works; 3.13 and newer aren't tested
+  with the voices). On Windows, take the *Windows installer (64-bit)*, even on an ARM laptop.
+- [Node.js](https://nodejs.org), version 20 or newer.
+- Chrome.
+- Windows only: Microsoft's
+  [Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+
+**2. Get the code.** On GitHub, open the branch `project/bold-galileo-egd90k`, then *Code* →
+*Download ZIP*. Unzip it somewhere short, such as `C:\mono` or your home folder.
+
+**3. Install the app (once).** Open Command Prompt on Windows (not PowerShell, which may block
+`npm`) or Terminal on a Mac, and go to the unzipped folder, the one that contains `backend` and
+`frontend`. Run these one at a time.
+
+Windows:
+
+```bat
+cd frontend
+npm install
+npm run build
+cd ..\backend
+py -3.12 -m venv .venv
+.venv\Scripts\pip install -e ".[speech]"
 ```
 
-Then, each time (the very first start also downloads the speech recogniser, about 500 MB):
+Mac or Linux:
 
 ```bash
-LM_PROVIDERS=local LM_FRONTEND_DIR=../frontend/out LM_DB_PATH=learner-test.db .venv/bin/uvicorn app.main:app --port 8000
+cd frontend
+npm install
+npm run build
+cd ../backend
+python3.12 -m venv .venv
+.venv/bin/pip install -e ".[speech]"
 ```
 
-Open <http://localhost:8000/es/> in a private window and allow the microphone. Afterwards, delete
-`learner-test.db`: it holds the testers' progress. Recordings of their voice are never stored.
+**4. Start it (each time)**, from the `backend` folder. The first start downloads the voices and the
+speech recogniser, so it takes a while.
+
+Windows:
+
+```bat
+.venv\Scripts\python scripts\learner_test.py
+```
+
+Mac or Linux:
+
+```bash
+.venv/bin/python scripts/learner_test.py
+```
+
+When it says "startup complete", open <http://localhost:8000/es/> in a private window and allow the
+microphone. Keep the other window open; Ctrl+C stops the app. If something is missing, it says what.
+
+**5. Check it before anyone arrives.** Do lessons 1 and 2 out loud, on battery and charger as you'll
+use it. You should hear every line, and the coach should answer within a few seconds.
+
+**6. Afterwards**, delete `backend/learner-test.db`: it holds the testers' progress. Recordings of
+their voice are never stored.
+
+These steps were run from start to finish on Linux only. For Windows and Mac we checked that every
+part has a ready-made version, but nobody has run them there yet, so do this a few days early.
 
 ## For the Spanish speaker
 Read each line as if you heard it in the situation. Mark anything that sounds wrong, stiff or like a

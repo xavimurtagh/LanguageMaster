@@ -1,5 +1,6 @@
 import asyncio
 import json
+import mimetypes
 import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
@@ -648,6 +649,10 @@ async def conversation_ws(
 # Production serves the built frontend (Next.js static export) from here, so the
 # pages, API and WebSocket share one origin and the session cookie just works.
 if settings.frontend_dir:
+    # Python takes file types from the Windows registry, which often calls .js plain
+    # text; with "nosniff" the browser then refuses to run the page.
+    mimetypes.add_type("text/javascript", ".js")
+    mimetypes.add_type("text/css", ".css")
     app.mount("/", StaticFiles(directory=settings.frontend_dir, html=True), name="frontend")
 else:
 
