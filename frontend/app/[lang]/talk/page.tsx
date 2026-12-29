@@ -4,12 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
+import KaiAway from "@/components/KaiAway";
 import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { coursePath, isCourse } from "@/lib/course";
+import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
+import { useKai } from "@/lib/useKai";
 import { wsUrl } from "@/lib/config";
 import type {
   ChatMessage,
@@ -53,7 +56,8 @@ export default function ConversationPage() {
   const [timing, setTiming] = useState<Timing | null>(null);
   const [suggestedLevel, setSuggestedLevel] = useState<string | null>(null);
   const [showFurigana, setShowFurigana] = useState(true);
-  const [showRomaji, setShowRomaji] = useState(false);
+  const [showRomaji, setShowRomaji] = useRomaji();
+  const kaiThere = useKai();
   const [draft, setDraft] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discussion, setDiscussion] = useState<{ id: number; title: string } | null>(null);
@@ -281,7 +285,11 @@ export default function ConversationPage() {
         <NavLinks />
       </header>
 
-      {!started ? (
+      {!started && kaiThere === false ? (
+        <main className="page-narrow">
+          <KaiAway lang={lang} what="Talking needs Kai to answer you." />
+        </main>
+      ) : !started ? (
         <main className="page-narrow talk-setup">
           {loadError && (
             <p className="error-text" role="alert">
@@ -292,8 +300,8 @@ export default function ConversationPage() {
             <span className="label">{discussion ? "You read this" : topics ? "Today's topic" : "Conversation"}</span>
             <h2 id="talk-title">{discussion?.title ?? (topics ? asTitle(topics.daily) : "Talk with Kai")}</h2>
             <p>
-              Kai is an AI partner who talks at your level. Say it however you can: corrections come after, not in the
-              middle.
+              Kai is your language partner and talks at your level. Say it however you can: corrections come after, not
+              in the middle. Kai isn&apos;t a real person, so there&apos;s nobody to feel shy in front of.
             </p>
             {discussion ? (
               <button className="primary up-next-go" onClick={() => begin("", { textId: discussion.id })}>
@@ -410,7 +418,7 @@ export default function ConversationPage() {
               {messages.length === 0 && <div className="msg sys">Kai is getting ready…</div>}
               {messages.map((m, i) => (
                 <div key={i} className={`msg ${m.role}`} lang={m.role === "sys" ? undefined : lang}>
-                  <RubyText text={m.text} ruby={m.ruby} showFurigana={showFurigana} showRomaji={showRomaji} />
+                  <RubyText text={m.text} ruby={m.ruby} showFurigana={showFurigana} showRomaji={!!showRomaji} />
                   {m.role === "buddy" && !m.streaming && m.text.length <= 200 && (
                     <a
                       className="practise-link"
@@ -457,7 +465,7 @@ export default function ConversationPage() {
                     Furigana
                   </label>
                   <label>
-                    <input type="checkbox" checked={showRomaji} onChange={(e) => setShowRomaji(e.target.checked)} />
+                    <input type="checkbox" checked={!!showRomaji} onChange={(e) => setShowRomaji(e.target.checked)} />
                     Romaji
                   </label>
                 </div>

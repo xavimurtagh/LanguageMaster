@@ -101,6 +101,16 @@ def health() -> dict:
     }
 
 
+KAI_AWAY = "Kai isn't available right now. Lessons, Review and Speak all work without Kai."
+
+
+@app.get("/api/kai")
+async def kai() -> dict:
+    """Whether Kai (the language model behind Talk and stories) can answer now."""
+    _stt, llm, _tts = app.state.providers
+    return {"available": await llm.available()}
+
+
 class LevelIn(BaseModel):
     lang: str
     level: str
@@ -335,8 +345,10 @@ def _text_payload(text: dict) -> dict:
 
 
 async def _create_text(user: str, lang: str, level: str, kind: str, topic, messages) -> dict:
-    fair_use("text", user)
     _stt, llm, _tts = app.state.providers
+    if not await llm.available():
+        raise HTTPException(503, KAI_AWAY)
+    fair_use("text", user)
     result = await reading.generate(llm, messages, _cfg(user, lang))
     if result is None:
         raise HTTPException(502, "Kai couldn't write that one - please try again.")
@@ -540,6 +552,10 @@ async def conversation_ws(
     )
     goals_done: set[int] = set()
     stt, llm, tts = app.state.providers
+    if not await llm.available():
+        await ws.send_json({"type": "error", "message": KAI_AWAY})
+        await ws.close()
+        return
     store.upsert_profile(user, lang, level)
 
     common = dict(

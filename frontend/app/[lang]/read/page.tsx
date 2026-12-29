@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import KaiAway from "@/components/KaiAway";
 import NavLinks from "@/components/NavLinks";
 import TappableText from "@/components/TappableText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { api } from "@/lib/api";
 import { coursePath } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
+import { useKai } from "@/lib/useKai";
 import type { Gloss, Profile, Proofread, ReadingSummary, ReadingText, Topics } from "@/lib/types";
 import { APP_NAME } from "@/lib/brand";
 
@@ -37,6 +39,7 @@ function sentenceAround(paragraph: string, word: string): string {
 
 export default function ReadPage() {
   const lang = useCourse();
+  const kaiThere = useKai();
   const [level, setLevel] = useState("A2");
   const [mode, setMode] = useState<"story" | "adapt">("story");
   const [topic, setTopic] = useState("");
@@ -199,7 +202,8 @@ export default function ReadPage() {
 
       <main className="read-layout">
         <aside>
-          <div className="side-box">
+          {kaiThere === false && <KaiAway lang={lang} what="New stories need Kai to write them." />}
+          {kaiThere !== false && <div className="side-box">
             <div className="tabs" role="tablist">
               <button
                 role="tab"
@@ -207,7 +211,7 @@ export default function ReadPage() {
                 className={mode === "story" ? "tab active" : "tab"}
                 onClick={() => setMode("story")}
               >
-                Story for me
+                New story
               </button>
               <button
                 role="tab"
@@ -215,20 +219,27 @@ export default function ReadPage() {
                 className={mode === "adapt" ? "tab active" : "tab"}
                 onClick={() => setMode("adapt")}
               >
-                Bring a text
+                My own text
               </button>
             </div>
 
             {mode === "story" ? (
               <>
-                <p className="muted">
-                  A short story at your level that reuses words from your review deck.
-                </p>
+                <h2 className="read-how-title">A story written for you</h2>
+                <ol className="read-how">
+                  <li>Pick a topic below, or type your own.</li>
+                  <li>Kai writes a short story about it, at your level, using words you&apos;ve been learning.</li>
+                  <li>Read it or listen. Tap any word to see what it means and save it to Review.</li>
+                </ol>
+                <label htmlFor="story-topic" className="read-topic-label">
+                  What should it be about?
+                </label>
                 <input
+                  id="story-topic"
                   type="text"
                   style={{ width: "100%" }}
                   maxLength={100}
-                  placeholder={topics ? `Topic (today: ${topics.daily})` : "Topic"}
+                  placeholder={topics ? `e.g. ${topics.daily}` : "e.g. a trip to the beach"}
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                 />
@@ -242,9 +253,10 @@ export default function ReadPage() {
               </>
             ) : (
               <>
+                <h2 className="read-how-title">Something you already like</h2>
                 <p className="muted">
-                  Paste an article, subtitles, or lyrics in any language — Kai retells it
-                  at your level.
+                  Paste an article, song lyrics or subtitles, in any language. Kai retells it in simple{" "}
+                  {LANG_NAMES[lang] ?? "words"} you can read.
                 </p>
                 <textarea
                   className="source-input"
@@ -261,19 +273,20 @@ export default function ReadPage() {
                 ? `Kai is writing… ${elapsed}s`
                 : mode === "story"
                   ? "Write my story"
-                  : "Adapt it"}
+                  : "Make it readable for me"}
             </button>
+            {!busy && !error && <p className="muted">Takes a minute or two. Kai checks it before you see it.</p>}
             {busy && elapsed >= 10 && (
               <p className="muted" role="status">
                 Kai writes the text, then proofreads it. That takes a while — up to a
                 couple of minutes if Kai runs on a computer without a graphics card.
               </p>
             )}
-            {error && <p className="error-text">{error}</p>}
-          </div>
+            {error && <p className="error-text" role="alert">{error}</p>}
+          </div>}
 
           <div className="side-box">
-            <h2>Your library</h2>
+            <h2>Your stories</h2>
             {library.length === 0 && <p className="muted">Nothing yet.</p>}
             <ul className="library">
               {library.map((t) => (
@@ -293,14 +306,13 @@ export default function ReadPage() {
           </div>
         </aside>
 
-        <section className="reader">
+        {(text || kaiThere !== false) && <section className="reader">
           {!text && (
             <div className="reader-empty">
-              <h2>Read something you can (almost) fully understand.</h2>
+              <h2>Your story opens here</h2>
               <p className="muted">
-                Comfortable reading — nearly every word familiar — is where vocabulary
-                grows fastest. Pick a topic or bring your own text, then tap any word you
-                don&apos;t know.
+                Reading where you already know nearly every word is one of the best ways to pick up the rest. Tap
+                any word you don&apos;t know.
               </p>
             </div>
           )}
@@ -478,7 +490,7 @@ export default function ReadPage() {
               </a>
             </>
           )}
-        </section>
+        </section>}
       </main>
     </>
   );

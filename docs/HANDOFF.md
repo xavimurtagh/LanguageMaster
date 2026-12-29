@@ -112,6 +112,7 @@ drawing. Not proven yet: no learner has tried it, and a native speaker hasn't re
 `docs/LEARNER_TEST.md`; its result decides whether more units are converted.
 
 ## Next steps, in priority order
+**Read `docs/ROADMAP.md` first: it is newer than this list and sets the order.**
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
 2. **UI overhaul**, step 8 of `UI_OVERHAUL.md` (unit illustrations; steps 1–7 done), and turning on Paddle (see BUSINESS_MODEL.md, Status).
 3. **Spain variant content**: more `es_ES` overrides and a native review (steps 1–6 done, see `SPANISH_VARIANTS.md`).

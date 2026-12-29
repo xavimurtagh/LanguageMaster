@@ -1,11 +1,14 @@
 import json
 import re
+import time
 from collections.abc import AsyncIterator
 
 import httpx
 
 from app.config import Settings
 from app.providers.base import TEMP_CHAT, Message
+
+AVAILABLE_FOR_S = 15  # how long an answer to "is the model there?" is kept
 
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
 
@@ -91,6 +94,22 @@ class OpenAICompatLLM:
         if settings.llm_api_key:
             headers["Authorization"] = f"Bearer {settings.llm_api_key}"
         self._client = httpx.AsyncClient(headers=headers, timeout=settings.llm_timeout_s)
+        self._seen: tuple[float, bool] | None = None  # when we last looked, and the answer
+
+    async def available(self) -> bool:
+        """Whether a model server answers at all. Lessons, review and pronunciation don't
+        need one, so the app also runs without; it should then say so, not fail."""
+        now = time.monotonic()
+        if self._seen is None or now - self._seen[0] > AVAILABLE_FOR_S:
+            try:
+                resp = await self._client.get(f"{self._base_url}/models", timeout=2)
+                up = resp.status_code < 500
+            except httpx.ReadTimeout:
+                up = True  # it took the call: busy, not gone
+            except httpx.HTTPError:
+                up = False
+            self._seen = (now, up)
+        return self._seen[1]
 
     def _prepare(self, messages: list[Message]) -> list[Message]:
         return with_thinking_disabled(messages) if self._no_think else messages

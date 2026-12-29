@@ -9,6 +9,7 @@ import { api, errorText } from "@/lib/api";
 import { coursePath } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
 import { inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
+import { useRomaji } from "@/lib/romaji";
 import { chime, setSoundOn, soundOn } from "@/lib/sfx";
 import { useRecorder } from "@/lib/useRecorder";
 import type { CheckResult, Course, LText, Lesson, LessonItem, LessonPlace, PronAssessment, RubySeg } from "@/lib/types";
@@ -99,7 +100,7 @@ function InfoCard({ item, lang, showRoma, onHeard }: { item: Extract<LessonItem,
           </span>
           <Audio lang={lang} text={item.prompt?.audio ?? info.term} />
         </div>
-        {info.roma && <div className="romaji">{info.roma}</div>}
+        {showRoma && info.roma && <div className="romaji">{info.roma}</div>}
         <div className="info-meaning">{info.meaning}</div>
         <div className="info-example">
           <div>
@@ -432,7 +433,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
       {cue && <p className="say-goal">{item.prompt?.en}</p>}
       {shown ? (
         <div className="prompt-text">
-          <Target t={item.prompt!} showRoma={showRoma || lang === "ja"} big={!cue} />
+          <Target t={item.prompt!} showRoma={showRoma} big={!cue} />
           <Audio lang={lang} text={item.prompt?.audio ?? text} />
         </div>
       ) : (
@@ -493,7 +494,8 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const [practising, setPractising] = useState(false);
   const [practiceDone, setPracticeDone] = useState(false);
   const [next, setNext] = useState<Course["recommended"]>(null);
-  const [showRoma, setShowRoma] = useState(false);
+  const [romaji, setRomaji] = useRomaji();
+  const showRoma = !!romaji;
   const [showFuri, setShowFuri] = useState(true);
   const [sound, setSound] = useState(true);
   const [answers, setAnswers] = useState(0); // answers given, to ask before leaving
@@ -505,7 +507,6 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
 
   useEffect(() => {
     try {
-      setShowRoma(localStorage.getItem("lm_romaji") === "1");
       setShowFuri(localStorage.getItem("lm_furigana") !== "0");
     } catch {}
     setSound(soundOn());
@@ -526,13 +527,6 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     setShowFuri(!showFuri);
     try {
       localStorage.setItem("lm_furigana", showFuri ? "0" : "1");
-    } catch {}
-  }
-
-  function toggleRoma() {
-    setShowRoma(!showRoma);
-    try {
-      localStorage.setItem("lm_romaji", showRoma ? "0" : "1");
     } catch {}
   }
 
@@ -705,8 +699,8 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
           </button>
         )}
         {lang === "ja" && (
-          <button className={`chip${showRoma ? " active" : ""}`} onClick={toggleRoma} aria-pressed={showRoma}>
-            romaji
+          <button className={`chip${showRoma ? " active" : ""}`} onClick={() => setRomaji(!showRoma)} aria-pressed={showRoma}>
+            romaji {showRoma ? "on" : "off"}
           </button>
         )}
       </div>

@@ -438,6 +438,22 @@ button.wide { width: 100%; margin-top: 0.75rem; }
 
 .reader { background: var(--panel); border-radius: 0.75rem; padding: 1.25rem 1.5rem; min-height: 60vh; }
 .reader .side-box { background: var(--panel-2); margin-top: 1.25rem; }
+.side-box .read-how-title {
+  font-family: var(--font-display); font-size: 1.25rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0.9rem 0 0.4rem;
+}
+.side-box .read-how { list-style: none; counter-reset: how; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.55rem; }
+.side-box .read-how li { counter-increment: how; display: grid; grid-template-columns: 1.7rem 1fr; gap: 0.6rem; margin: 0; font-size: 0.98rem; }
+.read-how li::before {
+  content: counter(how); display: grid; place-items: center; width: 1.7rem; height: 1.7rem;
+  border: 2px solid var(--outline); border-radius: 999px; background: var(--sun-bg); font-weight: 700; font-size: 0.9rem;
+}
+.read-topic-label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+.kai-away {
+  background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-bottom: 1rem;
+}
+.kai-away h2 { margin: 0 0 0.4rem; font-size: 1.4rem; }
+.kai-away p { margin: 0 0 0.9rem; }
+.kai-away p:last-child { margin: 0; }
 .reader-empty { max-width: 520px; margin: 4rem auto; text-align: center; }
 .reader-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
 .reader-title { margin: 0 0 0.2rem; font-size: 1.5rem; }

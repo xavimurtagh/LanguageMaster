@@ -191,6 +191,9 @@ class MockLLM:
         for chunk in self.REPLY_CHUNKS[lang]:
             yield chunk
 
+    async def available(self) -> bool:
+        return True
+
     async def complete(
         self, messages: list[Message], json_mode: bool = False, temperature: float | None = None
     ) -> str:

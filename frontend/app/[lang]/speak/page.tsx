@@ -8,6 +8,7 @@ import RubyText from "@/components/RubyText";
 import { AudioQueue } from "@/lib/audioQueue";
 import { api } from "@/lib/api";
 import { coursePath } from "@/lib/course";
+import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { useRecorder } from "@/lib/useRecorder";
 import type { Profile, PronAssessment, PronIssue, PronPractice, RubySeg } from "@/lib/types";
@@ -47,6 +48,7 @@ export default function SpeakPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showFurigana, setShowFurigana] = useState(true);
+  const [showRomaji, setShowRomaji] = useRomaji();
   const audioRef = useRef<AudioQueue | null>(null);
   const phraseRef = useRef<HTMLHeadingElement>(null);
   const isJa = lang === "ja";
@@ -187,7 +189,7 @@ export default function SpeakPage() {
             <>
               <span className="label">Say this</span>
               <h2 className="speak-phrase" lang={lang} ref={phraseRef} tabIndex={-1}>
-                <RubyText text={phrase} ruby={ruby} showFurigana={showFurigana} showRomaji={false} />
+                <RubyText text={phrase} ruby={ruby} showFurigana={showFurigana} showRomaji={!!showRomaji} />
               </h2>
               <div className="speak-listen">
                 <button onClick={() => listen(false)}>
@@ -197,10 +199,16 @@ export default function SpeakPage() {
                   <Icon name="slow" size={20} /> Slower
                 </button>
                 {isJa && (
-                  <label className="muted">
-                    <input type="checkbox" checked={showFurigana} onChange={(e) => setShowFurigana(e.target.checked)} />{" "}
-                    Furigana
-                  </label>
+                  <>
+                    <label className="muted">
+                      <input type="checkbox" checked={showFurigana} onChange={(e) => setShowFurigana(e.target.checked)} />{" "}
+                      Furigana
+                    </label>
+                    <label className="muted">
+                      <input type="checkbox" checked={!!showRomaji} onChange={(e) => setShowRomaji(e.target.checked)} />{" "}
+                      Romaji
+                    </label>
+                  </>
                 )}
               </div>
               <HoldToTalk recorder={recorder} busy={busy} label="Hold and say it" />

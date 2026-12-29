@@ -9,7 +9,9 @@ Goal: a learner of Spanish picks **España** or **Latinoamérica** once (onboard
 Steps 1–6 are built and tested: learners pick Spain or Latin America on their first
 visit to `/es` ("Which Spanish?", with a sample to hear) and can switch under
 Me → Progress; progress is shared. The Latin American audio had been in Spain's
-accent (espeak `es` is Castilian) and now uses `es-419`. Words already in a review
+accent (espeak `es` is Castilian) and now uses `es-419`. **Correction (Dec 2026):** the Spain
+audio is *not* Castilian: Kokoro's voice is given θ but says s ("grasias"). A voice recorded in
+Spain is needed; see `ROADMAP.md`, step 1. Words already in a review
 deck stay in the form they were learnt. Left: step 7 (more overrides, native review).
 
 ## Principle: one course, two variants

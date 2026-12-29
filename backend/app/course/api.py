@@ -265,7 +265,7 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
 _locks: dict[str, asyncio.Lock] = {}
 
 
-_VOICE_VERSION = 2
+_VOICE_VERSION = 3
 
 
 def _cache_path(lang: str, accent: str, text: str, speed: float) -> Path:

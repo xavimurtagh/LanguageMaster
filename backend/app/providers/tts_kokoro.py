@@ -48,10 +48,10 @@ def after_the_pause(samples, sample_rate: int, speed: float = 1.0):
 
 class KokoroTTS:
     """Kokoro-82M via ONNX: CPU-viable, Apache-2.0, speaks Spanish and Japanese.
-    Requires the [local] extra plus the two model files (see README)."""
+    Requires the [speech] extra plus the two model files (see README)."""
 
     def __init__(self, settings: Settings) -> None:
-        from kokoro_onnx import Kokoro  # lazy: heavy import, [local] extra
+        from kokoro_onnx import Kokoro  # lazy: heavy import, [speech] extra
 
         self._kokoro = Kokoro(settings.kokoro_model_path, settings.kokoro_voices_path)
         self._lock = threading.Lock()

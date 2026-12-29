@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tomllib
@@ -13,10 +14,12 @@ sys.path.insert(0, str(BACKEND / "scripts"))
 import learner_test  # noqa: E402
 
 
-def test_spanish_speech_needs_no_compiler():
+def test_speech_needs_no_compiler():
     extras = tomllib.loads((BACKEND / "pyproject.toml").read_text(encoding="utf-8"))["project"]["optional-dependencies"]
-    assert not [d for d in extras["speech"] if "openjtalk" in d or "misaki" in d]
-    assert "languagemaster-backend[speech]" in extras["local"]
+    # pyopenjtalk has no Windows or Mac build; misaki refuses Python 3.13 and newer.
+    assert not [d for d in extras["speech"] if re.match(r"pyopenjtalk(?!-plus)|misaki", d)]
+    assert any(d.startswith("pyopenjtalk-plus") for d in extras["speech"])
+    assert extras["local"] == ["languagemaster-backend[speech]"]
 
 
 def test_says_what_is_missing(tmp_path, monkeypatch):

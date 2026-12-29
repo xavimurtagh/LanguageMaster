@@ -19,7 +19,7 @@ _SPECIAL = {"<pad>", "<s>", "</s>", "<unk>"}
 
 class OnnxPhonemeRecognizer:
     def __init__(self, model_dir: str) -> None:
-        import onnxruntime as ort  # lazy: [local] extra
+        import onnxruntime as ort  # lazy: [speech] extra
 
         d = Path(model_dir)
         # utf-8 said out loud: Windows would otherwise read the IPA symbols wrongly.

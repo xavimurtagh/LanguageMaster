@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import NavLinks, { MeLinks } from "@/components/NavLinks";
+import { RomajiSetting } from "@/components/RomajiChoice";
 import Stamp from "@/components/Stamp";
 import { VariantSetting } from "@/components/VariantChoice";
 import { api, getMe } from "@/lib/api";
@@ -409,6 +410,7 @@ export default function ProgressPage() {
             </div>
 
             <VariantSetting key={erased} lang={lang} />
+            {lang === "ja" && <RomajiSetting />}
 
             {data.journal.length > 0 && (
               <section className="side-box">

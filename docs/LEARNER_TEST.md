@@ -85,8 +85,8 @@ Spanish since yesterday?"
 could advertise. They will show you most of the big problems, which is what you need now.
 
 ## Set-up
-Allow an hour, most of it waiting for downloads (about 1.2 GB, plus the tools). You don't need the
-large AI model, so the Talk and Read pages won't work: keep testers in Learn. Use the laptop itself,
+Allow an hour, most of it waiting for downloads (about 1.2 GB, plus the tools). You don't need Kai's
+AI model for the test, so Talk and Read say "Kai is away": keep testers in Learn. Use the laptop itself,
 because a phone on the same Wi-Fi isn't allowed to use its microphone this way.
 
 **1. Install the tools**
@@ -153,8 +153,17 @@ use it. You should hear every line, and the coach should answer within a few sec
 **6. Afterwards**, delete `backend/learner-test.db`: it holds the testers' progress. Recordings of
 their voice are never stored.
 
-These steps were run from start to finish on Linux only. For Windows and Mac we checked that every
-part has a ready-made version, but nobody has run them there yet, so do this a few days early.
+**To update to a newer version**, download the ZIP again and unzip it into the same place, choosing
+*Replace the files*. That keeps the downloaded voices. Then run `npm run build` in `frontend`, the
+`pip install` line in `backend`, and start it as usual.
+
+**Kai on this laptop (optional).** Talk and stories need an AI model: a download of about 5 GB, and a
+graphics card with 6–8 GB of memory if you want quick answers. Install [Ollama](https://ollama.com/download),
+then run `ollama pull qwen3:8b` once. Leave Ollama running and restart the app. Without such a card it works,
+but slowly: a story can take minutes.
+
+These steps have been run on Linux from start to finish, and on one Windows laptop with Python 3.14.
+Nobody has tried a Mac yet.
 
 ## For the Spanish speaker
 Read each line as if you heard it in the situation. Mark anything that sounds wrong, stiff or like a

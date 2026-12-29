@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
+import { RomajiGate } from "@/components/RomajiChoice";
 import Stamp from "@/components/Stamp";
 import { VariantGate } from "@/components/VariantChoice";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { COURSES, type CourseCode, coursePath } from "@/lib/course";
+import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { lessonHref, rememberVariant } from "@/lib/learn";
 import type { Course, CourseNode } from "@/lib/types";
@@ -330,8 +332,10 @@ export default function LearnPage() {
     };
   }, [lang]);
 
+  const [romaji, setRomaji] = useRomaji();
   const choosing = course !== null && course.variants.length > 0 && !course.variant_chosen;
   const started = course?.path.some((n) => n.done > 0) ?? false;
+  const askRomaji = lang === "ja" && course !== null && !started && romaji === null;
   const region = course?.variants.find((v) => v.code === course.variant)?.region;
 
   return (
@@ -351,7 +355,9 @@ export default function LearnPage() {
           <VariantGate lang={lang} variants={course.variants} onChosen={() => setRound((n) => n + 1)} />
         )}
 
-        {course && !choosing && (
+        {course && askRomaji && <RomajiGate onChosen={setRomaji} />}
+
+        {course && !choosing && !askRomaji && (
           <>
             <div className="home-top">
               <span className="home-course">
@@ -374,7 +380,7 @@ export default function LearnPage() {
               )}
               <a href={coursePath(lang, "/read")}>
                 <b>Read</b>
-                <span>a short story</span>
+                <span>a story written for you</span>
               </a>
               <a href={coursePath(lang, "/talk")}>
                 <b>Talk</b>
