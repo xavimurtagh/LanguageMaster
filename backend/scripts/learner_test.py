@@ -40,6 +40,8 @@ def main() -> int:
 
     os.chdir(BACKEND)  # models, the test database and saved voices live here
     os.environ.update(LM_PROVIDERS="local", LM_FRONTEND_DIR=str(site), LM_DB_PATH="learner-test.db")
+    # Windows only, harmless, and alarming to read.
+    os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
     import fetch_models  # beside this file
 

@@ -91,8 +91,8 @@ because a phone on the same Wi-Fi isn't allowed to use its microphone this way.
 
 **1. Install the tools**
 - [Python 3.12.10](https://www.python.org/downloads/release/python-31210/), from the *Files* list at
-  the bottom of that page. Not the newest Python: the front page offers later versions, which aren't
-  tested with the voices. On Windows, take *Windows installer (64-bit)*, even on an ARM laptop.
+  the bottom of that page. If you already have 3.11 to 3.14, that works too: use its number in the
+  `-m venv` line below. On Windows, take *Windows installer (64-bit)*, even on an ARM laptop.
 - [Node.js](https://nodejs.org), version 20 or newer.
 - Chrome.
 - Windows only: Microsoft's
@@ -145,6 +145,7 @@ Mac or Linux:
 
 When it says "startup complete", open <http://localhost:8000/es/> in a private window and allow the
 microphone. Keep the other window open; Ctrl+C stops the app. If something is missing, it says what.
+If a download is interrupted, start it again and it carries on where it stopped.
 
 **5. Check it before anyone arrives.** Do lessons 1 and 2 out loud, on battery and charger as you'll
 use it. You should hear every line, and the coach should answer within a few seconds.
