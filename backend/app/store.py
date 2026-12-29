@@ -138,6 +138,13 @@ CREATE TABLE IF NOT EXISTS lessons (
     total INTEGER NOT NULL,
     completed_at TEXT NOT NULL
 );
+-- Units and kana sets the learner knew already, by the placement test (or their own word).
+CREATE TABLE IF NOT EXISTS known_items (
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    item TEXT NOT NULL,                -- "es-01", "h3"
+    PRIMARY KEY (user_id, language, item)
+);
 CREATE INDEX IF NOT EXISTS idx_lessons_user ON lessons (user_id, language, item);
 CREATE INDEX IF NOT EXISTS idx_turns_user ON turns (user_id, language, id);
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards (user_id, language, due);
@@ -154,7 +161,7 @@ _MIGRATIONS = [
 
 _USER_TABLES = [
     "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts",
-    "lessons", "course_settings",
+    "lessons", "course_settings", "known_items",
 ]
 
 FSRS_STATE_REVIEW = 2  # py-fsrs State.Review: the card has graduated from learning
@@ -281,16 +288,18 @@ class Store:
             )
 
     def complete_onboarding(
-        self, user_id: str, language: str, level: str, summary: str | None
+        self, user_id: str, language: str, level: str, summary: str | None = None
     ) -> None:
-        """Onboarding (or a redo) is authoritative: it replaces level and summary."""
+        """The placement test (or a redo) decides the level. What is known about the
+        learner stays, unless there is a new `summary`."""
         with self._conn() as conn:
             conn.execute(
                 """INSERT INTO profiles (user_id, language, level, summary, onboarded,
                                          updated_at)
                    VALUES (?,?,?,?,1,?)
                    ON CONFLICT(user_id, language) DO UPDATE SET
-                     level=excluded.level, summary=excluded.summary, onboarded=1,
+                     level=excluded.level,
+                     summary=COALESCE(excluded.summary, profiles.summary), onboarded=1,
                      updated_at=excluded.updated_at""",
                 (user_id, language, level, summary, _now_iso()),
             )
@@ -652,6 +661,23 @@ class Store:
             for r in rows
         }
 
+    def known_items(self, user_id: str, language: str) -> set[str]:
+        """Units and kana sets the learner knew before taking them here."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT item FROM known_items WHERE user_id=? AND language=?", (user_id, language)
+            ).fetchall()
+        return {r["item"] for r in rows}
+
+    def set_known_items(self, user_id: str, language: str, items: list[str]) -> None:
+        """Replaces them: the last placement counts."""
+        with self._conn() as conn:
+            conn.execute("DELETE FROM known_items WHERE user_id=? AND language=?", (user_id, language))
+            conn.executemany(
+                "INSERT INTO known_items (user_id, language, item) VALUES (?,?,?)",
+                [(user_id, language, i) for i in dict.fromkeys(items)],
+            )
+
     def practised_days(
         self, user_id: str, language: str, tz_offset_minutes: int = 0, days: int = 7,
         now: datetime | None = None,
@@ -881,7 +907,7 @@ class Store:
 
     def has_learning_data(self, user_id: str) -> bool:
         with self._conn() as conn:
-            for table in ("turns", "cards", "texts", "pron_attempts", "lessons"):
+            for table in ("turns", "cards", "texts", "pron_attempts", "lessons", "known_items"):
                 if conn.execute(f"SELECT 1 FROM {table} WHERE user_id=? LIMIT 1", (user_id,)).fetchone():
                     return True
         return False

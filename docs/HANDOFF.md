@@ -22,7 +22,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   screenshots of touched screens, and a code-review pass before each commit.
 - Be **frugal with credits**: no fan-out of many agents; do small, verified steps.
 
-## Where it stands (all working, 702 backend tests passing)
+## Where it stands (all working, 889 backend tests passing)
 - **Learn path** (`/`, home): 17 kana sets, then **18 Spanish and 14 Japanese units, A1 to A2**, with 54 kanji shown with furigana.
   - Each unit has 5 lessons: words ×2, grammar, phrases, conversation.
   - Exercise types: choose (meaning, word, listening, gap-fill), tiles, type, speak.
@@ -35,7 +35,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
 - **Kai is locked** unless `LM_KAI=true`: the Talk page says it comes later, and Kai's own stories are hidden.
 - **Also built:**
   - Talk with Kai (`/es/talk`, `/ja/talk`; voice, needs the LLM)
-  - placement, roleplays
+  - placement test (`/onboarding`; no AI), roleplays (with Kai)
   - reading studio with proofreading
   - pronunciation coach (`/speak`)
   - review, progress
@@ -48,6 +48,8 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - `app/course/content.py`: the schema. `exercises.py`: lessons are generated from it, deterministic per seed.
   - `app/course/answers.py`: the answer checker and romaji spacing (`ja_romaji`).
   - `app/course/api.py`: `/api/learn/*` and `/api/audio`, which caches TTS on disk for course text only.
+  - `app/course/placement.py`: the placement test. It keeps nothing between questions: the answers so far lead to the
+    next one. `PUT /api/learn/known` saves the result (table `known_items`); known is not finished, so no stamp.
   - `app/tutor/ruby.py`: the furigana engine (Sudachi). Fix misreadings with `READING_OVERRIDES` or the number rules there.
   - `tests/test_course.py`: content guardrails:
     - kana and kanji only after they've been taught
@@ -61,7 +63,8 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - `app/page.tsx`: the "which language?" chooser; it sends returning learners to their last course.
   - `app/[lang]/page.tsx`: course map, drawn as a street for Spanish (`Street.tsx`) and a railway line for Japanese
     (`RailLine.tsx`); `Keepsake.tsx` is the house number or station stamp, `Motif.tsx` the drawing per unit.
-  `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
+    `UpNext.tsx` is the card with the one thing to do now, here and after the placement test.
+  - `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
   - `components/NavLinks.tsx`: tab bar, course switcher and the Me sub-links.
   - Check with `npx tsc --noEmit && npm run build`.
 - **Docs:** `README.md`, `docs/PROJECT_PLAN.md` (research and roadmap), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.

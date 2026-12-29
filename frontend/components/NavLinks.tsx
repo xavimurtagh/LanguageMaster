@@ -113,7 +113,7 @@ export function MeLinks() {
   const section = sectionOf(usePathname());
   const links = [
     { href: coursePath(lang, "/progress"), section: "/progress", label: "Progress" },
-    { href: coursePath(lang, "/onboarding"), section: "/onboarding", label: "Placement" },
+    { href: coursePath(lang, "/onboarding"), section: "/onboarding", label: "Where to start" },
     { href: "/account/", section: "/account", label: "Account" },
     { href: "/privacy/", section: "/privacy", label: "Privacy" },
   ];

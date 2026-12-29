@@ -24,8 +24,6 @@ class TurnAnalysis(BaseModel):
 
 class OnboardingIn(BaseModel):
     lang: str
-    can_do: list[str] = Field(default_factory=list)
-    answers: list[str] = Field(default_factory=list)
     goal: str | None = None
     interests: str = ""
 

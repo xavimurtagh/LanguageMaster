@@ -4,18 +4,19 @@ import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
 import { RomajiGate } from "@/components/RomajiChoice";
-import RailLine, { Platform } from "@/components/RailLine";
-import Street, { Door } from "@/components/Street";
-import { type Group, type KanaNode, spotOf } from "@/components/UnitDetail";
+import RailLine from "@/components/RailLine";
+import Street from "@/components/Street";
+import { spotOf } from "@/components/UnitDetail";
+import UpNext, { legs } from "@/components/UpNext";
 import { VariantGate } from "@/components/VariantChoice";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import { COURSES, type CourseCode, coursePath } from "@/lib/course";
+import { COURSES, coursePath } from "@/lib/course";
 import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { useKai } from "@/lib/useKai";
-import { lessonHref, rememberVariant } from "@/lib/learn";
-import type { Course, CourseNode } from "@/lib/types";
+import { rememberVariant } from "@/lib/learn";
+import type { Course } from "@/lib/types";
 
 const LEVEL_NAMES: Record<string, string> = {
   A1: "Beginner: everyday basics",
@@ -68,157 +69,6 @@ function Week({ today, practised }: { today: string; practised: string[] }) {
   );
 }
 
-// -- the way through the course ----------------------------------------------------
-
-/** Consecutive kana sets of one script share one stop. */
-function groupPath(path: CourseNode[]): Group[] {
-  const out: Group[] = [];
-  for (const node of path) {
-    const last = out[out.length - 1];
-    if (node.type === "kana") {
-      if (last?.kind === "kana" && last.nodes[0].script === node.script) last.nodes.push(node);
-      else out.push({ kind: "kana", nodes: [node] });
-    } else out.push({ kind: "unit", node });
-  }
-  return out;
-}
-
-/** Places by level: the kana come before the first unit, so they join its level. */
-function legs(path: CourseNode[]): { level: string; groups: Group[] }[] {
-  const out: { level: string; groups: Group[] }[] = [];
-  let pending: Group[] = [];
-  for (const g of groupPath(path)) {
-    if (g.kind === "kana") {
-      (out.length ? out[out.length - 1].groups : pending).push(g);
-      continue;
-    }
-    if (out.length === 0 || out[out.length - 1].level !== g.node.level) out.push({ level: g.node.level, groups: [] });
-    const leg = out[out.length - 1];
-    leg.groups.push(...pending, g);
-    pending = [];
-  }
-  if (pending.length) out.push({ level: "", groups: pending });
-  return out;
-}
-
-// -- up next -----------------------------------------------------------------------
-
-interface Next {
-  kicker: string;
-  title: string;
-  titleLang?: string;
-  en: string | null;
-  text: string;
-  lesson: string;
-  mark: string | null;
-  go: { href: string; label: string } | null;
-  before?: string;
-  after?: string;
-}
-
-/** What to do now, in words; the two looks draw it differently. */
-function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
-  const rec = course.recommended;
-  const done = lang === "es" ? "Every door is open." : "Every station is stamped.";
-  if (!rec)
-    return {
-      kicker: "All done", title: done, en: null, lesson: "", mark: null, go: null,
-      text: "More units are on the way. Keep your words fresh in Review, and read the stories again.",
-    };
-  const node = course.path.find((n) => n.id === rec.id);
-  const here = groups.findIndex((g) => (g.kind === "unit" ? g.node.id === rec.id : g.nodes.some((n) => n.id === rec.id)));
-  const spot = groups[here] && spotOf(groups[here]);
-  const base = {
-    title: rec.title, titleLang: lang, mark: spot?.mark ?? null,
-    before: groups[here - 1] && spotOf(groups[here - 1]).title,
-    after: groups[here + 1] && spotOf(groups[here + 1]).title,
-  };
-  if (rec.type === "unit" && rec.locked) {
-    // The free basics are done: the next step is Plus. Said plainly, once, here.
-    return {
-      ...base, kicker: "Free basics complete", en: node?.type === "unit" ? node.title_en : null, lesson: "",
-      text: "Your next unit is part of Plus. Everything so far stays free, and Review keeps your words fresh.",
-      go: { href: coursePath(lang, "/plus"), label: "See Plus" },
-    };
-  }
-  const go = { href: lessonHref(lang, rec), label: lang === "es" ? "Knock" : "Get on" };
-  const kicker = lang === "es" ? "Next door · 5 min" : "Next train · 5 min";
-  if (rec.type === "unit" && node?.type === "unit") {
-    const index = node.lessons.findIndex((l) => l.id === rec.lesson);
-    return {
-      ...base, kicker, go, en: node.title_en, text: node.can_do,
-      lesson: `Lesson ${index + 1} of ${node.lessons.length}: ${rec.lesson_title}`,
-    };
-  }
-  if (node?.type === "kana") {
-    const sets = course.path.filter((n): n is KanaNode => n.type === "kana" && n.script === node.script);
-    return {
-      ...base, kicker, go, en: node.script === "hiragana" ? "Hiragana" : "Katakana",
-      text: `${node.count} new characters, with words you can already read.`,
-      lesson: `Set ${sets.findIndex((n) => n.id === node.id) + 1} of ${sets.length}`,
-    };
-  }
-  return { ...base, kicker, go, en: null, text: "", lesson: "" };
-}
-
-function UpNext({ course, lang, groups }: { course: Course; lang: CourseCode; groups: Group[] }) {
-  const n = nextUp(course, lang, groups);
-  const title = (
-    <h2 id="up-next-title">
-      <span lang={n.titleLang}>{n.title}</span>
-      {n.en && <span className="up-next-en">{n.en}</span>}
-    </h2>
-  );
-  const rest = (
-    <>
-      {n.text && <p>{n.text}</p>}
-      {n.lesson && <span className="up-next-lesson">{n.lesson}</span>}
-      {n.go && (
-        <a className="button primary up-next-go" href={n.go.href}>
-          {n.go.label}
-        </a>
-      )}
-    </>
-  );
-  if (lang === "ja")
-    return (
-      <section className="up-next platform" aria-labelledby="up-next-title">
-        <div className="platform-view">
-          <Platform />
-          <div className="big-sign">
-            {n.mark && (
-              <span className="sign-mark" lang="ja" aria-hidden="true">
-                {n.mark}
-              </span>
-            )}
-            {title}
-            <i aria-hidden="true" />
-            {(n.before || n.after) && (
-              <span className="big-sign-ends" lang="ja" aria-hidden="true">
-                <span>{n.before}</span>
-                <span>{n.after && `${n.after} ▸`}</span>
-              </span>
-            )}
-          </div>
-        </div>
-        <div className="platform-text">
-          <span className="up-next-kicker">{n.kicker}</span>
-          {rest}
-        </div>
-      </section>
-    );
-  return (
-    <section className="up-next wall" aria-labelledby="up-next-title">
-      <div className="wall-text">
-        <span className="up-next-kicker">{n.kicker}</span>
-        {title}
-        {rest}
-      </div>
-      <Door n={n.mark ? Number(n.mark) : null} />
-    </section>
-  );
-}
-
 // -- the page ----------------------------------------------------------------------
 
 export default function LearnPage() {
@@ -261,7 +111,7 @@ export default function LearnPage() {
   const [romaji, setRomaji] = useRomaji();
   const kai = useKai();
   const choosing = course !== null && course.variants.length > 0 && !course.variant_chosen;
-  const started = course?.path.some((n) => n.done > 0) ?? false;
+  const started = course?.path.some((n) => n.done > 0 || n.known) ?? false;
   const askRomaji = lang === "ja" && course !== null && !started && romaji === null;
   const way = course ? legs(course.path) : [];
   const region = course?.variants.find((v) => v.code === course.variant)?.region;
@@ -295,9 +145,15 @@ export default function LearnPage() {
               <Week today={course.today} practised={course.practised} />
             </div>
 
-            <UpNext course={course} lang={lang} groups={way.flatMap((l) => l.groups)} />
+            <UpNext course={course} lang={lang} />
 
             <nav className="side-trips" aria-label="More practice">
+              {!started && (
+                <a href={coursePath(lang, "/onboarding")}>
+                  <b>Not a beginner?</b>
+                  <span>find where to start</span>
+                </a>
+              )}
               {due !== null && due > 0 && (
                 <a href={coursePath(lang, "/review")}>
                   <b>Review</b>
@@ -318,16 +174,10 @@ export default function LearnPage() {
               </a>
             </nav>
 
-            {!started && (
-              <p className="dim small home-hint">
-                Not a beginner? Start at any unit that suits you, or{" "}
-                <a href={coursePath(lang, "/onboarding")}>take the placement</a> to find your level.
-              </p>
-            )}
-
             {way.map((leg) => {
               const spots = leg.groups.map((g) => spotOf(g));
               const open = spots.filter((x) => x.at).length;
+              const known = spots.filter((x) => x.known).length;
               const Way = lang === "es" ? Street : RailLine;
               return (
                 <section key={leg.level || "kana"} className="leg" aria-labelledby={`leg-${leg.level || "kana"}`}>
@@ -337,6 +187,7 @@ export default function LearnPage() {
                     </h2>
                     <span>
                       {open} of {spots.length} {lang === "es" ? "homes open" : "stations stamped"}
+                      {known > 0 && `, ${known} known`}
                     </span>
                     {LEVEL_NAMES[leg.level] && <p>{LEVEL_NAMES[leg.level]}</p>}
                   </div>

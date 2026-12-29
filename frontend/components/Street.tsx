@@ -31,7 +31,8 @@ function House({ n, spot }: { n: number; spot: Spot }) {
   const roof = [0, 1, 2, 1, 2, 0][(n - 1) % 6];
   const top = 22;
   const lit = spot.at !== null;
-  const open = lit || (spot.next && !spot.locked);
+  const seen = lit || spot.known; // shutters open; the flowers are for finishing it
+  const open = seen || (spot.next && !spot.locked);
   return (
     <svg className="house" viewBox="0 0 104 172" aria-hidden="true">
       <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round">
@@ -46,9 +47,9 @@ function House({ n, spot }: { n: number; spot: Spot }) {
       <g stroke={INK} strokeWidth="2">
         {open ? (
           <>
-            <rect x="35" y="34" width="34" height="38" fill={lit ? "var(--glass)" : "var(--lit)"} />
+            <rect x="35" y="34" width="34" height="38" fill={seen ? "var(--glass)" : "var(--lit)"} />
             <path d="M35 34h-11v38h11zM69 34h11v38h-11z" fill={trim} />
-            {lit ? (
+            {seen ? (
               <g color={INK}>
                 <Motif name={motifOf("es", n)} x={40} y={36} size={24} />
               </g>
@@ -68,8 +69,8 @@ function House({ n, spot }: { n: number; spot: Spot }) {
       {lit && <Pot x={61} y={64} flower="#e58ba0" />}
       <path d="M24 74h56v4H24z" fill={INK} />
       <path d="M26 78v11M34 78v11M42 78v11M52 78v11M62 78v11M70 78v11M78 78v11M25 89h54" stroke={INK} strokeWidth="1.7" />
-      <path d="M64 160v-32a13 13 0 0 1 26 0v32z" fill={open && !lit ? "var(--lit)" : trim} stroke={INK} strokeWidth="2.2" />
-      {open && !lit ? (
+      <path d="M64 160v-32a13 13 0 0 1 26 0v32z" fill={open && !seen ? "var(--lit)" : trim} stroke={INK} strokeWidth="2.2" />
+      {open && !seen ? (
         <path d="M64 160v-32q0-6 4-10l-12 6v36z" fill={trim} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       ) : (
         <>
@@ -96,7 +97,7 @@ export default function Street({ groups, nextId }: { groups: Group[]; nextId?: s
         return (
           <li key={s.id} id={s.id}>
             <button
-              className={`home${s.at ? " done" : ""}${s.next ? " next" : ""}${s.locked ? " locked" : ""}`}
+              className={`home${s.at ? " done" : ""}${s.next ? " next" : ""}${s.locked && !s.known ? " locked" : ""}`}
               aria-expanded={on} aria-controls={on ? `${s.id}-detail` : undefined} aria-label={spokenSpot(s, "Unit")}
               onClick={() => setOpen(on ? null : s.id)}
             >
@@ -105,7 +106,9 @@ export default function Street({ groups, nextId }: { groups: Group[]; nextId?: s
                 {s.title}
               </span>
               <span className="home-state">
-                {s.locked ? (
+                {s.known ? (
+                  "Known"
+                ) : s.locked ? (
                   <>
                     <Icon name="lock" size={13} /> Plus
                   </>

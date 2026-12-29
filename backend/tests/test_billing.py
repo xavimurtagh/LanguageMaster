@@ -97,9 +97,9 @@ def test_the_next_step_can_be_a_locked_unit(client):
 def test_an_open_step_comes_before_a_locked_unit_even_later_in_the_path(client):
     from app.course.api import _recommended
 
-    locked = {"type": "unit", "id": "ja-06", "title": "t", "done": 0, "total": 5, "locked": True,
+    locked = {"type": "unit", "id": "ja-06", "title": "t", "done": 0, "total": 5, "locked": True, "known": False,
               "lessons": [{"id": "words1", "title": "New words", "done": False}]}
-    kana_set = {"type": "kana", "id": "k9", "title": "ら", "done": 0, "total": 1}
+    kana_set = {"type": "kana", "id": "k9", "title": "ら", "done": 0, "total": 1, "known": False}
     assert _recommended([locked, kana_set])["id"] == "k9"
     assert _recommended([locked])["locked"] is True
     assert _recommended([]) is None

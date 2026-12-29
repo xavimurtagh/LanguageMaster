@@ -33,7 +33,7 @@ guide will show.
      Until then the coach can compare words only, as it does when the sound model is missing.
    - Script: a new writing system needs its own first lessons (see `content/ja/kana.toml`) and reading help.
    - Small lists: accent keys in `LessonPlayer.tsx`, the sample line in `VoiceSetting.tsx`, `_ARTICLES` in
-     `store.py`, the "can you do this?" questions in `tutor/onboarding.py`, and `_MEN` in `exercises.py`.
+     `store.py`, and `_MEN` in `exercises.py`. A new script also needs its own stages in `course/placement.py`.
 4. **Content.** `content/xx/NN-name.toml`, written in that language, not translated from Spanish: people
    greet, order and joke differently. A first release is 5 free units, 5 paid ones and 3 stories.
 5. **Tests.** Add the code to the language lists in `test_course.py` and `test_stories.py`. They catch words used

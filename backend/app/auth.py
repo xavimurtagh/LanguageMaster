@@ -149,8 +149,6 @@ LIMITS = {
     "turn": (600, DAY),  # conversation turns
     "assess": (400, DAY),  # pronunciation attempts
     "speak": (800, DAY),
-    "transcribe": (400, DAY),
-    "onboarding": (20, DAY),
 }
 
 _MESSAGES = {

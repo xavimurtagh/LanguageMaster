@@ -59,26 +59,6 @@ export interface Scenario {
   goals: string[];
 }
 
-export interface CanDoItem {
-  id: string;
-  level: string;
-  text: string;
-}
-
-export interface OnboardingInfo {
-  can_do: CanDoItem[];
-  prompts: { prompt: string; hint: string }[];
-  goals: Record<string, string>;
-}
-
-export interface OnboardingResult {
-  ok: boolean;
-  level: string;
-  can_do_level: string;
-  sample_level: string | null;
-  summary: string | null;
-}
-
 export interface ChatMessage {
   role: "me" | "buddy" | "sys";
   text: string;
@@ -374,8 +354,8 @@ export interface CourseLesson {
 }
 
 export type CourseNode =
-  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null; locked: boolean }
-  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null };
+  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null; locked: boolean; known: boolean }
+  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null; known: boolean };
 
 export interface Course extends VariantState {
   lang: string;
@@ -416,4 +396,12 @@ export interface LessonPlace {
   /** This lesson finished the unit (or kana set) for the first time. */
   stamped_now: boolean;
   stamped_at: string | null;
+}
+
+/** One step of the placement test: a question, or what the learner already knows. */
+export interface PlacementStep {
+  item: LessonItem | null;
+  asked: number;
+  most: number;
+  known: string[] | null;
 }

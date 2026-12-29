@@ -105,7 +105,6 @@ class MockLLM:
             }
         ),
     }
-    PLACEMENT_JSON = json.dumps({"level_estimate": "B1"})
     STORIES = {
         "es": json.dumps(
             {
@@ -199,8 +198,6 @@ class MockLLM:
     ) -> str:
         if json_mode:
             system = messages[0]["content"] if messages else ""
-            if "placement examiner" in system:
-                return self.PLACEMENT_JSON
             if "graded-reader author" in system:
                 return self.STORIES[self._lang(messages)]
             if "bilingual dictionary" in system:

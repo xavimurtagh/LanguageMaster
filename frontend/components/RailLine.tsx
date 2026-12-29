@@ -30,7 +30,7 @@ export default function RailLine({ groups, nextId }: { groups: Group[]; nextId?:
         const s = spotOf(g, nextId);
         const on = open === s.id;
         return (
-          <li key={s.id} id={s.id} className={`stop${s.at ? " done" : ""}${s.next ? " next" : ""}${s.locked ? " locked" : ""}`}>
+          <li key={s.id} id={s.id} className={`stop${s.at ? " done" : ""}${s.next ? " next" : ""}${s.known ? " known" : s.locked ? " locked" : ""}`}>
             {s.next && !s.locked && <TrainFront />}
             <button
               className="sign" aria-expanded={on} aria-controls={on ? `${s.id}-detail` : undefined}
@@ -45,6 +45,8 @@ export default function RailLine({ groups, nextId }: { groups: Group[]; nextId?:
               </span>
               {s.at ? (
                 <Keepsake lang="ja" place={g.kind === "unit" ? { unit: g.node.order } : { kana: s.mark }} at={s.at} />
+              ) : s.known ? (
+                <span className="sign-state">Known</span>
               ) : s.locked ? (
                 <span className="sign-state">
                   <Icon name="lock" size={13} /> Plus

@@ -85,7 +85,7 @@ At the server's default temperature the same sentence was graded differently on
 each run ("yo sabo / la problema": caught once, missed once). The model also
 "corrected" sentences into themselves ("fui → fui", *no error*), and it put words
 the learner had used perfectly ("casa", "ayer") into their review deck. Fixes:
-- temperature 0.2 for grading, glosses and placement (0.7 to 0.8 for chat and stories);
+- temperature 0.2 for grading and glosses (0.7 to 0.8 for chat and stories);
 - code drops no-op corrections, and whole-sentence corrections that only repeat the specific ones;
 - code drops vocabulary the learner used correctly (it appears in what they said and no correction touches it);
 - **two worked examples per language** in the analysis prompt, one with an error and one correct with empty lists.

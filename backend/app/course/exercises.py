@@ -23,7 +23,7 @@ from functools import lru_cache
 from app.course import content, kana
 from app.course.answers import ja_romaji
 from app.tutor.ruby import annotate
-from app.course.content import Phrase, Scene, Turn, Unit, Word
+from app.course.content import Cloze, Line, Phrase, Scene, Turn, Unit, Word
 from app.course.content import Story
 from app.languages import variants as lang_variants
 
@@ -196,7 +196,7 @@ def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int) -> list[di
     # Typing comes last: recall is hardest once the words are familiar.
     typeable = [w for w in words if not w.term.startswith("〜")]
     for w in ctx.rng.sample(typeable, min(typed, len(typeable))):
-        out.append(_type_word(ctx, w))
+        out.append(type_word(ctx, w))
     return out
 
 
@@ -212,6 +212,10 @@ def _article_free(lang: str, term: str) -> list[str]:
         return []
     first, _, rest = term.partition(" ")
     return [rest] if first.lower() in {"el", "la", "los", "las", "un", "una"} and rest else []
+
+
+def accepted_words(lang: str, w: Word) -> list[str]:
+    return [w.term, *_article_free(lang, w.term)]
 
 
 def _type_instruction(lang: str) -> str:
@@ -249,7 +253,7 @@ def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
 # -- sentences ---------------------------------------------------------------
 
 
-def _tiles(ctx: Ctx, phrase: Phrase, pool: list[Phrase], skill="sentence") -> dict:
+def build_sentence(ctx: Ctx, phrase: Phrase, pool: list[Phrase], skill="sentence") -> dict:
     tokens = content.phrase_tokens(phrase)
     others = [t for p in pool if p is not phrase for t in content.phrase_tokens(p)]
     extra = _pick(ctx, others, tokens, k=2 if len(tokens) < 6 else 3)
@@ -269,14 +273,14 @@ def _tiles(ctx: Ctx, phrase: Phrase, pool: list[Phrase], skill="sentence") -> di
     }
 
 
-def _type_word(ctx: Ctx, w: Word) -> dict:
+def type_word(ctx: Ctx, w: Word) -> dict:
     return {
         "id": ctx.next_id("type"),
         "kind": "type",
         "skill": "recall",
         "instruction": _type_instruction(ctx.lang),
         "prompt": _en(w.meaning),
-        "accepted": [w.term] + _article_free(ctx.lang, w.term),
+        "accepted": accepted_words(ctx.lang, w),
         **_also(ctx.lang, w.other_forms),
         "answer_lang": ctx.lang,
         "term": w.term,
@@ -305,6 +309,27 @@ def _speak(ctx: Ctx, text: str, en: str) -> dict:
     }
 
 
+def gap(ctx: Ctx, c: Cloze) -> dict:
+    return _choose(
+        ctx, "grammar", "Fill the gap",
+        {**_t(ctx.lang, c.sentence), "en": c.en},
+        _t(ctx.lang, c.options[c.answer]),
+        [_t(ctx.lang, o) for i, o in enumerate(c.options) if i != c.answer],
+        explain=c.explain,
+        full=_t(ctx.lang, c.sentence.replace("___", c.options[c.answer])),
+    )
+
+
+def listen_line(ctx: Ctx, line: Phrase | Line, ens: list[str], instruction: str) -> dict:
+    """Hear a line, pick its meaning among `ens`."""
+    return _choose(
+        ctx, "listening", instruction,
+        {"text": None, "lang": ctx.lang, "audio": line.text, "roma": None},
+        _en(line.en), [_en(e) for e in _pick(ctx, ens, [line.en])],
+        full=_t(ctx.lang, line.text),
+    )
+
+
 def _grammar_notes(ctx: Ctx, unit: Unit) -> list[dict]:
     """Each grammar point, explained and then practised."""
     out = []
@@ -324,14 +349,7 @@ def _grammar_notes(ctx: Ctx, unit: Unit) -> list[dict]:
         })
         practice = []
         for c in g.practice:
-            practice.append(_choose(
-                ctx, "grammar", "Fill the gap",
-                {**_t(ctx.lang, c.sentence), "en": c.en},
-                _t(ctx.lang, c.options[c.answer]),
-                [_t(ctx.lang, o) for i, o in enumerate(c.options) if i != c.answer],
-                explain=c.explain,
-                full=_t(ctx.lang, c.sentence.replace("___", c.options[c.answer])),
-            ))
+            practice.append(gap(ctx, c))
         ctx.rng.shuffle(practice)
         out.extend(practice)
     return out
@@ -340,7 +358,7 @@ def _grammar_notes(ctx: Ctx, unit: Unit) -> list[dict]:
 def _grammar_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
     out = _grammar_notes(ctx, unit)
     for p in ctx.rng.sample(unit.phrases, min(2, len(unit.phrases))):
-        out.append(_tiles(ctx, p, unit.phrases))
+        out.append(build_sentence(ctx, p, unit.phrases))
     return out
 
 
@@ -348,7 +366,7 @@ def _phrases_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
     phrases = list(unit.phrases)
     out = []
     for p in phrases:
-        out.append(_tiles(ctx, p, unit.phrases))
+        out.append(build_sentence(ctx, p, unit.phrases))
     ctx.rng.shuffle(out)
     dictation = ctx.rng.sample(phrases, min(2, len(phrases)))
     for p in dictation:
@@ -387,12 +405,7 @@ def _dialogue_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
     drills = []
     for i, line in enumerate(lines):
         if i % 2 == 0:
-            drills.append(_choose(
-                ctx, "listening", f"Listen: what does {line.speaker} say?",
-                {"text": None, "lang": ctx.lang, "audio": line.text, "roma": None},
-                _en(line.en), [_en(e) for e in _pick(ctx, ens, [line.en])],
-                full=_t(ctx.lang, line.text),
-            ))
+            drills.append(listen_line(ctx, line, ens, f"Listen: what does {line.speaker} say?"))
         else:
             drills.append(_choose(
                 ctx, "reading", "What does this mean?",
@@ -403,7 +416,7 @@ def _dialogue_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
     # Answer for yourself: the reply lines become tiles and speaking practice.
     replies = [l for i, l in enumerate(lines) if i % 2 == 1] or list(lines)
     for line in replies[:2]:
-        out.append(_tiles(ctx, Phrase(text=line.text, en=line.en, tokens=_line_tokens(ctx, line.text)), unit.phrases))
+        out.append(build_sentence(ctx, Phrase(text=line.text, en=line.en, tokens=_line_tokens(ctx, line.text)), unit.phrases))
     out.append(_speak(ctx, replies[0].text, replies[0].en))
     return out
 
@@ -502,7 +515,7 @@ def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
               for w in ctx.rng.sample(before, min(3 if new else 5, len(before)))]
     lines = [Phrase(text=l.text, en=l.en, tokens=_line_tokens(ctx, l.text)) for l in scene.lines]
     sentences = [p for p in lines if len(content.phrase_tokens(p)) >= 3]
-    mixed += [_tiles(ctx, p, lines) for p in ctx.rng.sample(sentences, min(2, len(sentences)))]
+    mixed += [build_sentence(ctx, p, lines) for p in ctx.rng.sample(sentences, min(2, len(sentences)))]
     ctx.rng.shuffle(mixed)
     out.extend(mixed)
 
@@ -510,7 +523,7 @@ def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
     pair = ctx.rng.sample(typed, min(2, len(typed)))
     if pair:
         out.append(_dictation(ctx, pair[0].term, pair[0].meaning))
-    out.extend(_type_word(ctx, w) for w in pair[1:])
+    out.extend(type_word(ctx, w) for w in pair[1:])
     out.extend(_turn(ctx, t) for t in scene.exchange)
     return out
 

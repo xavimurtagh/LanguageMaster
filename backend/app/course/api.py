@@ -4,9 +4,10 @@ and cached audio for course content."""
 import asyncio
 import hashlib
 import os
+from collections.abc import Collection
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
@@ -14,7 +15,7 @@ from pydantic import BaseModel, Field
 from app import billing
 from app.auth import current_user, fair_use
 from app.config import settings
-from app.course import answers, content, exercises, kana
+from app.course import answers, content, exercises, kana, placement
 from app.languages import LANGUAGES, LanguageConfig, Voice, find_variant, language_config, tts_speed, variant_state, variants
 from app.tutor.ruby import reading_of
 
@@ -62,7 +63,7 @@ def _stamped_at(firsts: list[str | None]) -> str | None:
     return max(firsts)
 
 
-def _unit_node(unit: content.Unit, done: dict, plan: str = "plus") -> dict:
+def _unit_node(unit: content.Unit, done: dict, plan: str = "plus", known: Collection[str] = ()) -> dict:
     lessons = _lesson_list(unit, done)
     firsts = [(done.get(f"{unit.id}/{l['id']}") or {}).get("first") for l in lessons]
     return {
@@ -79,10 +80,11 @@ def _unit_node(unit: content.Unit, done: dict, plan: str = "plus") -> dict:
         "total": len(lessons),
         "stamped_at": _stamped_at(firsts),
         "locked": billing.unit_locked(unit.id, unit.lang, plan),
+        "known": unit.id in known,
     }
 
 
-def _kana_node(set_id: str, done: dict) -> dict:
+def _kana_node(set_id: str, done: dict, known: Collection[str] = ()) -> dict:
     _sid, title, script, chars = kana.set_by_id(set_id)
     p = done.get(f"kana/{set_id}")
     return {
@@ -96,29 +98,33 @@ def _kana_node(set_id: str, done: dict) -> dict:
         "total": 1,
         "best": p["best"] if p else None,
         "stamped_at": p["first"] if p else None,
+        "known": set_id in known,
     }
 
 
-def course_path(lang: str, done: dict, variant: str | None = None, plan: str = "plus") -> list[dict]:
+def course_path(
+    lang: str, done: dict, variant: str | None = None, plan: str = "plus", known: Collection[str] = (),
+) -> list[dict]:
     """The course in learning order. For Japanese the kana sets come first and
     each unit sits right after the kana set it needs. Kana sets are never locked."""
     units = list(content.units(lang, variant))
     if lang != "ja":
-        return [_unit_node(u, done, plan) for u in units]
+        return [_unit_node(u, done, plan, known) for u in units]
     path = []
     for set_id in kana.SET_IDS:
-        path.append(_kana_node(set_id, done))
-        path.extend(_unit_node(u, done, plan) for u in units if u.after_kana == set_id)
+        path.append(_kana_node(set_id, done, known))
+        path.extend(_unit_node(u, done, plan, known) for u in units if u.after_kana == set_id)
     placed = {n["id"] for n in path}
-    path.extend(_unit_node(u, done, plan) for u in units if u.id not in placed)
+    path.extend(_unit_node(u, done, plan, known) for u in units if u.id not in placed)
     return path
 
 
 def _recommended(path: list[dict]) -> dict | None:
     """The first unfinished step the learner can open; if every open one is done,
     the first locked unit (the home page then offers Plus). In Japanese this keeps
-    a free learner on the kana sets that come after a locked unit."""
-    todo = [n for n in path if n["done"] < n["total"]]
+    a free learner on the kana sets that come after a locked unit. What the learner
+    knew already is passed over, though it stays open."""
+    todo = [n for n in path if n["done"] < n["total"] and not n["known"]]
     if not todo:
         return None
     node = min(todo, key=lambda n: bool(n.get("locked")))  # min keeps path order on ties
@@ -138,7 +144,8 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
     store = request.app.state.store
     state = variant_state(lang, store.get_variant(user, lang))
     plan = billing.plan(request, user, lang)
-    path = course_path(lang, store.lesson_progress(user, lang), state["variant"], plan)
+    path = course_path(lang, store.lesson_progress(user, lang), state["variant"], plan,
+                       store.known_items(user, lang))
     now = datetime.now(timezone.utc)  # one clock for "today" and the week, even at midnight
     today = (now + timedelta(minutes=tz)).date()
     return {
@@ -155,7 +162,8 @@ def unit_overview(unit_id: str, request: Request, user: User) -> dict:
     done = request.app.state.store.lesson_progress(user, unit.lang)
     roma = (lambda t: answers.ja_romaji(t)) if unit.lang == "ja" else (lambda t: None)
     return {
-        **_unit_node(unit, done, billing.plan(request, user, unit.lang)),
+        **_unit_node(unit, done, billing.plan(request, user, unit.lang),
+                     request.app.state.store.known_items(user, unit.lang)),
         "lang": unit.lang,
         "words": [{"term": w.term, "roma": roma(w.term), "meaning": w.meaning} for w in unit.words],
         "grammar": [g.title for g in unit.grammar],
@@ -206,15 +214,16 @@ def stories(request: Request, user: User, lang: str = "es") -> dict:
     _lang(lang)
     variant = learner_variant(request, user, lang)
     done = request.app.state.store.lesson_progress(user, lang)
+    known = request.app.state.store.known_items(user, lang)
     plan = billing.plan(request, user, lang)
     out = []
     for s in content.stories(lang, variant):
-        unit = _unit_node(content.story_unit(s), done, plan)
+        unit = _unit_node(content.story_unit(s), done, plan, known)
         out.append({
             "id": s.id, "title": s.title, "title_en": s.title_en, "about": s.about,
             "picture": exercises.panel_picture(s, 0), "done": f"story/{s.id}" in done,
             "unit": {"id": unit["id"], "order": unit["order"], "title": unit["title"],
-                     "finished": unit["stamped_at"] is not None},
+                     "finished": unit["stamped_at"] is not None or unit["known"]},
             "locked": unit["locked"],
         })
     return {"lang": lang, "variant": variant, "stories": out}
@@ -304,6 +313,47 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
                  "stamped_now": was["stamped_at"] is None and now["stamped_at"] is not None,
                  "stamped_at": now["stamped_at"]}
     return {"ok": True, "cards_added": added, "score": round(correct / body.total, 3), "place": place}
+
+
+# -- where to start -----------------------------------------------------------
+
+
+class PlacementIn(BaseModel):
+    lang: str
+    seed: int = Field(ge=0, lt=2**31)
+    background: Literal["some", "chat"]
+    answers: list[bool] = Field(default_factory=list, max_length=40)  # so far, in order
+
+
+@router.post("/learn/placement")
+def placement_step(body: PlacementIn, request: Request, user: User) -> dict:
+    """The next question of the placement test, or, once it is sure enough, what the
+    learner already knows. Finding it out changes nothing: PUT /learn/known does."""
+    _lang(body.lang)
+    step = placement.step(body.lang, learner_variant(request, user, body.lang), body.seed,
+                          body.background, body.answers)
+    return {"item": step.item, "asked": step.asked, "most": step.most,
+            "known": None if step.item else step.known}
+
+
+class KnownIn(BaseModel):
+    lang: str
+    known: list[str] = Field(max_length=200)  # units and kana sets; empty: start from the beginning
+
+
+@router.put("/learn/known")
+def set_known(body: KnownIn, request: Request, user: User) -> dict:
+    """What the learner knew before this course: it is passed over, never locked away or
+    counted as finished. Also sets the level they are spoken to at."""
+    _lang(body.lang)
+    known = set(body.known)
+    if known - {n["id"] for n in course_path(body.lang, {})}:
+        raise HTTPException(400, "Unknown unit or kana set.")
+    store = request.app.state.store
+    store.set_known_items(user, body.lang, sorted(known))
+    level = placement.level_of(body.lang, body.known)
+    store.complete_onboarding(user, body.lang, level)
+    return {"ok": True, "level": level}
 
 
 # -- audio -------------------------------------------------------------------

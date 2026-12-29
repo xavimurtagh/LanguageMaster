@@ -32,7 +32,7 @@ const ERROR_NAMES: Record<string, string> = {
   politeness: "Politeness level",
 };
 const LEVEL_SOURCES: Record<string, string> = {
-  placement: "placement check",
+  placement: "placement test",
   manual: "you chose it",
   suggestion: "you accepted Kai's suggestion",
 };
@@ -383,7 +383,7 @@ export default function ProgressPage() {
                 <h2>Your level</h2>
                 {data.level_history.length === 0 ? (
                   <p className="muted">
-                    Take the <a href={coursePath(lang, "/onboarding")}>placement check</a> to set your level.
+                    Take the <a href={coursePath(lang, "/onboarding")}>placement test</a> to find it.
                   </p>
                 ) : (
                   <ol className="timeline">

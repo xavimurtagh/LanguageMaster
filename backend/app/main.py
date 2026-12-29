@@ -164,48 +164,19 @@ def set_variant(body: VariantIn, user: User) -> dict:
 def onboarding_info(lang: str = "es") -> dict:
     if lang not in LANGUAGES:
         return {"error": "unknown language"}
-    return {
-        "can_do": onboarding.can_do_items(),
-        "prompts": onboarding.PROMPTS[lang],
-        "goals": onboarding.GOALS,
-    }
+    return {"goals": onboarding.GOALS}
 
 
 @app.post("/api/onboarding")
-async def onboarding_submit(body: OnboardingIn, user: User) -> dict:
+def onboarding_submit(body: OnboardingIn, user: User) -> dict:
+    """What Kai should know about the learner; the level comes from the placement test."""
     if body.lang not in LANGUAGES:
         return {"ok": False, "error": "unknown language"}
-    fair_use("onboarding", user)
-    lang_cfg = _cfg(user, body.lang)
-    _stt, llm, _tts = app.state.providers
-    can_do_level = onboarding.level_from_can_do(body.can_do)
-    prompts = [p["prompt"] for p in onboarding.PROMPTS[body.lang]]
-    sample_level = None if await _why_no_kai(llm) else await onboarding.estimate_from_samples(
-        llm, lang_cfg, prompts, body.answers
-    )
-    level = onboarding.combine_levels(can_do_level, sample_level)
     summary = onboarding.seed_summary(body.goal, body.interests)
-    app.state.store.complete_onboarding(user, body.lang, level, summary)
-    return {
-        "ok": True,
-        "level": level,
-        "can_do_level": can_do_level,
-        "sample_level": sample_level,
-        "summary": summary,
-    }
-
-
-@app.post("/api/transcribe")
-async def transcribe(request: Request, user: User, lang: str = "es") -> dict:
-    if lang not in LANGUAGES:
-        return {"ok": False, "error": "unknown language"}
-    fair_use("transcribe", user)
-    audio = await request.body()
-    if not audio or len(audio) > MAX_AUDIO_BYTES:
-        return {"ok": False, "error": "empty or oversized audio"}
-    stt, _llm, _tts = app.state.providers
-    text = await stt.transcribe(audio, LANGUAGES[lang].stt_code)
-    return {"ok": True, "text": text}
+    if summary:
+        level = (app.state.store.get_profile(user, body.lang) or {}).get("level", "A1")
+        app.state.store.upsert_profile(user, body.lang, level, summary)
+    return {"ok": True, "summary": summary}
 
 
 # -- pronunciation coach -----------------------------------------------------

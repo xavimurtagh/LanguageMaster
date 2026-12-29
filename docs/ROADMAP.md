@@ -10,8 +10,7 @@ step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 - **Picture stories:** 3 Spanish, 2 Japanese. Enough to try the idea, not enough to live on.
 - **Kai is locked** ("comes later"): too slow without a strong graphics card. Stories with questions take that
   place. Unlock with `LM_KAI=true`; ask learners first whether they miss free conversation.
-- **Placement** relies on ticking statements plus Kai's reading of three answers; without Kai it is only
-  the ticks, and its result doesn't move you in the course. **Goals** are asked, but only Kai uses them.
+- **Goals** are asked only when Kai is on, and only Kai uses them.
 - **Looks:** distinctive type and colour, but no pictures outside unit 1.
 
 ## 1. A voice worth copying
@@ -24,10 +23,15 @@ step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 3. **Shadowing mode** in Speak: hear a line, say it *with* the voice, then hear both one after the other.
 
 ## 2. Start where you belong
-A placement check that works without Kai: about 12 questions, harder after a right answer and easier after
-a wrong one, drawn from the units themselves (understand a line you hear, fill a gap, say something).
-It opens the course at the first unit you'd struggle with and marks the earlier ones "tested out".
-Limit: it can only place people within the course we have, so advanced learners need step 5.
+**Done:** a placement test without AI: up to 12 questions (Japanese adds up to 8 on kana), harder after a right
+answer and easier after a wrong one, drawn from the units themselves: understand a line you hear, fill a gap,
+build a sentence, recall a word. The course starts at the first unit you'd struggle with; earlier ones say "Known".
+The learner can start one unit earlier, start over or retake it.
+- **Checked only with simulated learners** (`tests/test_placement.py`): most land within two units. How often each
+  kind of question is guessed or slipped on is an estimate; tune it once real learners have taken it.
+- **It doesn't test speaking.** It can only place people within the course we have, so advanced learners need step 5.
+- **Open question for the owner:** a free learner placed past unit 5 meets Plus before any lesson. Give them
+  their first unit free?
 
 ## 3. Your reason for learning
 Ask once, in the first minute, before level: a trip, family or partner, work, an exam, shows and music.
@@ -85,5 +89,5 @@ hearts; anything you hear can be kept; a wrong answer always ends with the right
 See `ADD_A_LANGUAGE.md`. Not before Spanish reaches B1.
 
 ## Order
-Learner test → placement and goals → scenes for units 2–5 → more
+Learner test → goals → scenes for units 2–5 → more
 stories → Anki import → rest of A2 → paid launch → B1 Spanish.

@@ -342,7 +342,7 @@ export default function ConversationPage() {
             </select>
             {onboarded === false && (
               <span className="muted">
-                Not sure? <a href={coursePath(lang, "/onboarding")}>Find your level</a> (2 min)
+                Not sure? <a href={coursePath(lang, "/onboarding")}>Find your level</a> (4 min)
               </span>
             )}
           </div>

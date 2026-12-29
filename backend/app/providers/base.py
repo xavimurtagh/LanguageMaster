@@ -8,7 +8,7 @@ Message = dict[str, str]  # {"role": "system"|"user"|"assistant", "content": str
 # Sampling temperature by task. Grading and lookups must be consistent run to run
 # (at the server default a model can miss "yo sabo" one call and catch it the next);
 # conversation and stories should vary.
-TEMP_PRECISE = 0.2  # analysis, placement, glosses
+TEMP_PRECISE = 0.2  # analysis, glosses
 TEMP_SUMMARY = 0.3  # learner-profile memory
 TEMP_CHAT = 0.7  # conversation (Qwen3's recommended non-thinking setting)
 TEMP_CREATIVE = 0.8  # graded stories and adaptations

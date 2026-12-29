@@ -14,7 +14,7 @@ import { chime, setSoundOn, soundOn } from "@/lib/sfx";
 import { useRecorder } from "@/lib/useRecorder";
 import type { CheckResult, Course, LText, Lesson, LessonInfo, LessonItem, LessonPlace, PronAssessment, RubySeg, Voice } from "@/lib/types";
 
-const FuriganaContext = createContext(true);
+export const FuriganaContext = createContext(true);
 
 // "error": the answer couldn't be checked (no connection); nothing is counted.
 type Tone = "right" | "almost" | "wrong" | "error";
@@ -273,7 +273,7 @@ function InfoCard({ item, lang, showRoma, onHeard }: { item: Extract<LessonItem,
 
 // ------------------------------------------------------------------ exercises
 
-function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: string; showRoma: boolean }) {
+export function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: string; showRoma: boolean }) {
   const p = item.prompt;
   if (!p) return null;
   const listenOnly = !p.text && p.audio;
@@ -299,7 +299,7 @@ function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: string; show
   );
 }
 
-function Choose({ item, onAnswer, locked, showRoma }: { item: Extract<LessonItem, { kind: "choose" }>; onAnswer: (ok: boolean, picked: number) => void; locked: number | null; showRoma: boolean }) {
+export function Choose({ item, onAnswer, locked, showRoma }: { item: Extract<LessonItem, { kind: "choose" }>; onAnswer: (ok: boolean, picked: number) => void; locked: number | null; showRoma: boolean }) {
   useEffect(() => {
     function key(e: KeyboardEvent) {
       const n = Number(e.key);
@@ -330,7 +330,7 @@ function Choose({ item, onAnswer, locked, showRoma }: { item: Extract<LessonItem
   );
 }
 
-function Tiles({ item, onCheck, locked }: { item: Extract<LessonItem, { kind: "tiles" }>; onCheck: (ok: boolean) => void; locked: boolean }) {
+export function Tiles({ item, onCheck, locked }: { item: Extract<LessonItem, { kind: "tiles" }>; onCheck: (ok: boolean) => void; locked: boolean }) {
   const [picked, setPicked] = useState<number[]>([]);
   const joiner = item.lang === "ja" ? "" : " ";
   return (
@@ -373,7 +373,7 @@ function Tiles({ item, onCheck, locked }: { item: Extract<LessonItem, { kind: "t
 // offered anyway: writing them is part of learning Spanish.
 const ES_KEYS = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
 
-function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, { kind: "type" }>; onResult: (r: CheckResult | null) => void; locked: boolean }) {
+export function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, { kind: "type" }>; onResult: (r: CheckResult | null) => void; locked: boolean }) {
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
