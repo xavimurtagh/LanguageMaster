@@ -9,7 +9,7 @@ import { rememberVariant } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
 import type { Lesson } from "@/lib/types";
 
-/** One lesson: /es/learn/?unit=es-01&lesson=words1 /ja/learn/?kana=h1 or /es/learn/?story=es-s1 */
+/** One lesson: /es/learn/?unit=es-01&lesson=words1 /ja/learn/?kana=h1 /es/learn/?story=es-s1 or /es/learn/?then=es-01 */
 export default function LessonPage() {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -20,12 +20,15 @@ export default function LessonPage() {
     const q = new URLSearchParams(window.location.search);
     const kana = q.get("kana");
     const story = q.get("story");
+    const then = q.get("then");
     const unit = q.get("unit");
     const name = q.get("lesson");
     const path = kana
       ? `/api/learn/kana/${encodeURIComponent(kana)}`
       : story
         ? `/api/learn/story/${encodeURIComponent(story)}`
+      : then
+        ? `/api/learn/then/${encodeURIComponent(then)}`
       : unit && name
         ? `/api/learn/lesson/${encodeURIComponent(unit)}/${encodeURIComponent(name)}`
         : null;

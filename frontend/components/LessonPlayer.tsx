@@ -5,11 +5,13 @@ import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
 import Mission from "@/components/Mission";
 import { Portrait, SceneArt, SceneCard } from "@/components/Scene";
-import LessonDone from "@/components/LessonDone";
+import LessonDone, { NextStep } from "@/components/LessonDone";
+import Replay from "@/components/Replay";
+import ThenNow from "@/components/ThenNow";
 import { api, errorText } from "@/lib/api";
 import { COURSES, coursePath, isCourse } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
-import { autoPlay, autoPlayAll, inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
+import { autoPlay, autoPlayAll, inlineMarkdown, play, stopAudio } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
 import { chime, setSoundOn, soundOn } from "@/lib/sfx";
 import { useRecorder } from "@/lib/useRecorder";
@@ -141,11 +143,11 @@ function PanelCard({ info, lang, showRoma }: { info: Extract<LessonInfo, { type:
   );
 }
 
-function InfoCard({ item, lang, showRoma, guessed, onHeard, onAsk }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean; guessed: boolean; onHeard: () => void; onAsk: (term: string) => void }) {
+function InfoCard({ item, lang, showRoma, guessed, onHeard, onAsk, onHelp }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean; guessed: boolean; onHeard: () => void; onAsk: (term: string) => void; onHelp: (line: number) => void }) {
   const info = item.info;
   const [shown, setShown] = useState<Set<number>>(new Set());
   if (info.type === "scene") {
-    return <SceneCard scene={info} lang={lang} onHeard={onHeard} onAsk={onAsk} renderLine={(l) => <Target t={l} showRoma={showRoma} />} />;
+    return <SceneCard scene={info} lang={lang} onHeard={onHeard} onAsk={onAsk} onHelp={onHelp} renderLine={(l) => <Target t={l} showRoma={showRoma} />} />;
   }
   if (info.type === "panel") return <PanelCard info={info} lang={lang} showRoma={showRoma} />;
   if (info.type === "word") {
@@ -282,7 +284,7 @@ export function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: strin
     <div className="prompt">
       {listenOnly ? (
         <div className="listen-big">
-          <button className="play-big" aria-label="Play again" onClick={() => play(p.lang, p.audio!, { voice: p.voice, by: p.by })}>
+          <button className="play-big" aria-label="Play again" onClick={() => play(p.lang, p.audio!, { voice: p.voice, by: p.by, fast: p.fast })}>
             <Icon name="sound" size={36} />
           </button>
           <button className="icon-btn slow-btn" aria-label="Play slowly" onClick={() => play(p.lang, p.audio!, { slow: true, voice: p.voice, by: p.by })}>
@@ -608,11 +610,12 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const [picked, setPicked] = useState<number | null>(null);
   const [spoken, setSpoken] = useState(false);
   const [missed, setMissed] = useState<Set<string>>(new Set());
-  const [finished, setFinished] = useState<{ cards: number; right: number; place: LessonPlace | null; missed: LessonItem[] } | null>(null);
+  const [finished, setFinished] = useState<{ cards: number; right: number; place: LessonPlace | null; missed: LessonItem[]; helped: Set<number> } | null>(null);
   // Practising the ones missed: a short extra round, not recorded as the lesson again.
   const [practising, setPractising] = useState(false);
   const [practiceDone, setPracticeDone] = useState(false);
   const [next, setNext] = useState<Course["recommended"]>(null);
+  const [then, setThen] = useState<Course["then"]>(null);
   const [romaji, setRomaji] = useRomaji();
   const showRoma = !!romaji;
   const [showFuri, setShowFuri] = useState(true);
@@ -646,11 +649,19 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     else if (item.kind === "info" && item.info.type === "word" && p?.audio)
       void autoPlayAll(lang, [{ text: p.audio, voice: p.voice, by: p.by }, { text: item.info.example, voice: item.info.example_voice }]);
     else if (item.kind === "speak" && item.cue?.audio) autoPlay(item.cue.lang, item.cue.audio, { voice: item.cue.voice });
-    else if (p?.audio && !(item.kind === "speak" && item.recall)) autoPlay(p.lang === "en" ? lang : p.lang, p.audio, { voice: p.voice, by: p.by });
+    else if (p?.audio && !(item.kind === "speak" && item.recall)) autoPlay(p.lang === "en" ? lang : p.lang, p.audio, { voice: p.voice, by: p.by, fast: p.fast });
   }, [item, lang]);
 
   useEffect(() => () => stopAudio(), []);
   const onSpoken = useCallback(() => setSpoken(true), []);
+  // Lines of the lesson's scene they needed explained; it only counts once the scene was heard or read.
+  const helped = useRef(new Set<number>());
+  const sceneMet = useRef(false);
+  const onHelp = useCallback((line: number) => void helped.current.add(line), []);
+  const onScene = useCallback(() => {
+    sceneMet.current = true;
+    setSpoken(true);
+  }, []);
 
   function toggleFuri() {
     setShowFuri(!showFuri);
@@ -692,6 +703,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     chime(tone);
     if (!ok) {
       setMissed((m) => new Set(m).add(item.id));
+      if (item.kind === "choose" && item.line !== undefined) onHelp(item.line);
       // Mistakes come back at the end. A lucky guess took the word's card away: teach it now.
       const card = practising ? undefined : lesson.items.find((i) => i.kind === "info" && i.term && i.term === item.term);
       setQueue((q) => (card && !q.includes(card) ? [...q.slice(0, pos + 1), card, ...q.slice(pos + 1), item] : [...q, item]));
@@ -737,7 +749,10 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
       method: "POST",
       headers: { "Content-Type": "application/json" },
       // A lesson of nothing but speaking has no right or wrong: done is done.
-      body: JSON.stringify({ item: lesson.item, correct: graded ? correct : 1, total: Math.max(graded, 1) }),
+      body: JSON.stringify({
+        item: lesson.item, correct: graded ? correct : 1, total: Math.max(graded, 1),
+        helped: sceneMet.current ? helped.current.size : null,
+      }),
     }).catch(() => null);
     const data = resp && resp.ok ? await resp.json() : null;
     setFinished({
@@ -745,10 +760,14 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
       right: correct,
       place: data?.place ?? null,
       missed: lesson.items.filter((i) => missed.has(i.id)),
+      helped: new Set(helped.current),
     });
     api(`/api/learn/course?lang=${lang}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((c: Course) => setNext(c.recommended))
+      .then((c: Course) => {
+        setNext(c.recommended);
+        setThen(c.then);
+      })
       .catch(() => undefined);
   }
 
@@ -801,19 +820,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
           <h2>That&apos;s them all</h2>
           <p className="done-cando">The ones you missed will come back in Review too.</p>
           <div className="done-actions">
-            {next?.type === "unit" && next.locked ? (
-              <a className="button primary" href={coursePath(course, "/plus")}>
-                <span>Next unit: see Plus</span>
-              </a>
-            ) : next ? (
-              <a className="button primary" href={lessonHref(course, next)}>
-                <span>Next: {next.type === "unit" ? next.lesson_title : `kana ${next.title}`}</span>
-              </a>
-            ) : (
-              <a className="button primary" href={coursePath(course)}>
-                Back to {COURSES[course].way}
-              </a>
-            )}
+            <NextStep course={course} unit={lesson.unit?.id} next={next} />
           </div>
           {next && (
             <p className="done-more">
@@ -823,6 +830,17 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         </div>
       );
     }
+    if (lesson.then)
+      return (
+        <ThenNow
+          lesson={lesson}
+          course={course}
+          helped={finished.helped}
+          saved={finished.place !== null}
+          nextStep={<NextStep course={course} next={next} />}
+          onRestart={onRestart}
+        />
+      );
     return (
       <LessonDone
         lesson={lesson}
@@ -833,6 +851,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         graded={graded}
         missed={finished.missed.length}
         next={next}
+        then={then}
         onPractiseMissed={practiseMissed}
         onRestart={onRestart}
       />
@@ -887,11 +906,11 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
 
       <div className="player-body" key={`${pos}-${item.id}`}>
         {item.kind === "info" ? (
-          <InfoCard item={item} lang={lang} showRoma={showRoma} guessed={guessed} onHeard={onSpoken} onAsk={onAsk} />
+          <InfoCard item={item} lang={lang} showRoma={showRoma} guessed={guessed} onHeard={onScene} onAsk={onAsk} onHelp={onHelp} />
         ) : (
           <>
             {item.instruction && <h3 className="instruction">{item.instruction}</h3>}
-            {item.kind !== "speak" && item.kind !== "mission" && <Prompt item={item} lang={lang} showRoma={showRoma} />}
+            {item.kind !== "speak" && item.kind !== "mission" && item.kind !== "replay" && <Prompt item={item} lang={lang} showRoma={showRoma} />}
             {item.kind === "choose" && (
               <Choose
                 item={item}
@@ -930,6 +949,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
                 }}
               />
             )}
+            {item.kind === "replay" && <Replay item={item} lang={lang} onHelp={onHelp} onHeard={onScene} />}
             {item.kind === "mission" && <Mission item={item} lang={lang} skip={skipTurn} onStart={() => setOnMission(true)} onDone={onSpoken} />}
             {item.kind === "speak" && <SpeakIt item={item} lang={lang} showRoma={showRoma} onDone={onSpoken} />}
           </>
@@ -982,6 +1002,16 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         {!feedback && (item.kind === "choose" || item.kind === "tiles" || item.kind === "type") && (
           <button onClick={dontKnow}>I don&apos;t know</button>
         )}
+        {item.kind === "replay" &&
+          (spoken ? (
+            <button className="primary" onClick={advance} autoFocus>
+              Continue
+            </button>
+          ) : (
+            <a className="button" href={coursePath(course)}>
+              Come back later
+            </a>
+          ))}
         {item.kind === "mission" && (
           <button className={spoken ? "primary" : ""} onClick={spoken || !onMission ? advance : () => skipTurn.current()}>
             {spoken ? "Continue" : onMission ? "Skip this turn" : "Skip the mission"}

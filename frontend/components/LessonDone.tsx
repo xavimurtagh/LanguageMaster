@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Icon from "@/components/Icon";
 import { COURSES, type CourseCode, coursePath } from "@/lib/course";
-import { lessonHref, play } from "@/lib/learn";
+import { lessonHref, play, thenHref } from "@/lib/learn";
 import { BigKeepsake, type Place } from "@/components/Keepsake";
 import { chime } from "@/lib/sfx";
 import type { Course, Lesson, LessonItem, LessonPlace } from "@/lib/types";
@@ -35,6 +35,46 @@ function lowerFirst(s: string): string {
   return s.charAt(0).toLowerCase() + s.slice(1);
 }
 
+/** Where to go from here, as the main button (`second`: something else comes first). */
+export function NextStep({ course, unit, next, second = false }: {
+  course: CourseCode;
+  unit?: string; // the unit just worked on: after its last lesson, "Next" is in another one, so say which
+  next: Course["recommended"];
+  second?: boolean;
+}) {
+  const look = `button${second ? "" : " primary"}`;
+  if (!next)
+    return (
+      <a className={look} href={coursePath(course)}>
+        Back to {COURSES[course].way}
+      </a>
+    );
+  if (next.type === "unit" && next.locked)
+    return (
+      <a className={look} href={coursePath(course, "/plus")}>
+        <span>Next unit: see Plus</span>
+      </a>
+    );
+  return (
+    <a className={look} href={lessonHref(course, next)}>
+      <span>
+        Next:{" "}
+        {next.type === "kana" ? (
+          <>
+            kana <span lang="ja">{next.title}</span>
+          </>
+        ) : next.id === unit ? (
+          next.lesson_title
+        ) : (
+          <>
+            <span lang={course}>{next.title}</span> · {next.lesson_title}
+          </>
+        )}
+      </span>
+    </a>
+  );
+}
+
 /** The end of a lesson (peak-end rule): a keepsake, what you can say now, and one clear next step.
  * No percentage up front: what was learnt matters more than the score. */
 export default function LessonDone({
@@ -46,6 +86,7 @@ export default function LessonDone({
   graded,
   missed,
   next,
+  then,
   onPractiseMissed,
   onRestart,
 }: {
@@ -57,6 +98,7 @@ export default function LessonDone({
   graded: number;
   missed: number;
   next: Course["recommended"];
+  then: Course["then"];
   onPractiseMissed: () => void;
   onRestart: () => void;
 }) {
@@ -74,18 +116,8 @@ export default function LessonDone({
     : stamped && lesson.unit
       ? course === "es" ? "That number is yours" : `Station ${lesson.unit.order}, stamped`
       : stamped ? "Set complete" : "Lesson complete";
-  // After the last lesson of a unit, "Next" is in another unit: say which.
-  const nextLabel = !next ? null : next.type === "kana" ? (
-    <>
-      kana <span lang="ja">{next.title}</span>
-    </>
-  ) : next.id === lesson.unit?.id ? (
-    next.lesson_title
-  ) : (
-    <>
-      <span lang={course}>{next.title}</span> · {next.lesson_title}
-    </>
-  );
+  // This unit opened Then and now: that comes first, while it's fresh.
+  const replay = then && !then.done && whole && then.after === lesson.unit?.id ? then : null;
 
   return (
     <div className="lesson-done">
@@ -145,19 +177,13 @@ export default function LessonDone({
       </p>
 
       <div className="done-actions">
-        {next?.type === "unit" && next.locked ? (
-          <a className="button primary" href={coursePath(course, "/plus")}>
-            <span>Next unit: see Plus</span>
-          </a>
-        ) : next ? (
-          <a className="button primary" href={lessonHref(course, next)}>
-            <span>Next: {nextLabel}</span>
-          </a>
-        ) : (
-          <a className="button primary" href={coursePath(course)}>
-            Back to {COURSES[course].way}
+        {replay && (
+          <a className="button primary then-offer" href={thenHref(course, replay.unit)}>
+            <span>Hear your first unit again</span>
+            <small>Full speed, no text. See how far you&apos;ve come.</small>
           </a>
         )}
+        <NextStep course={course} unit={lesson.unit?.id} next={next} second={replay !== null} />
         {missed > 0 && (
           <button onClick={onPractiseMissed}>
             Practise the {missed} you missed

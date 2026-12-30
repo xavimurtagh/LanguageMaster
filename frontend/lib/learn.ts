@@ -49,15 +49,16 @@ export function pickVoice(lang: string, voice: Voice): void {
   } catch {} // private mode: the course's own voice
 }
 
-/** `voice`: the person who says it. `by`: who reads it, unless the learner has picked a voice to copy. */
-type Said = { slow?: boolean; variant?: string; voice?: Voice; by?: Voice };
+/** `fast`: natural speed, not a beginner's. `voice`: the person who says it. `by`: who reads it, unless the learner has picked a voice to copy. */
+type Said = { slow?: boolean; fast?: boolean; variant?: string; voice?: Voice; by?: Voice };
 
 /** Course audio is cached on the server and in the browser, so the same URL
  * for the same sentence matters: always build it here. Variant and voice are part of
  * it, so switching never plays the old one from the browser's cache. */
-export function audioUrl(lang: string, text: string, { slow, variant, voice, by }: Said = {}): string {
+export function audioUrl(lang: string, text: string, { slow, fast, variant, voice, by }: Said = {}): string {
   const params = new URLSearchParams({ lang, text: text.replace(/〜/g, "") });
   if (slow) params.set("slow", "true");
+  if (fast) params.set("fast", "true");
   const v = variant ?? knownVariant(lang);
   if (v) params.set("variant", v);
   const who = voice ?? pickedVoice(lang) ?? by;
@@ -134,6 +135,8 @@ export function lessonHref(
   const q = r.type === "kana" ? `kana=${encodeURIComponent(r.id)}` : `unit=${encodeURIComponent(r.id)}&lesson=${encodeURIComponent(r.lesson)}`;
   return coursePath(lang, `/learn?${q}`);
 }
+
+export const thenHref = (lang: CourseCode, unit: string): string => coursePath(lang, `/learn?then=${encodeURIComponent(unit)}`);
 
 /** Tiny, safe markdown for grammar notes: **bold** and *italic* only. */
 export function inlineMarkdown(text: string): { t: string; b?: boolean; i?: boolean }[] {

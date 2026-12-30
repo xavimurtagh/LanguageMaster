@@ -139,6 +139,13 @@ def _recommended(path: list[dict]) -> dict | None:
             "lesson": lesson["id"], "lesson_title": lesson["title"], "locked": node["locked"]}
 
 
+def _can_replay(unit_id: str, path: list[dict]) -> bool:
+    """Then and now: for who finished both units here. Someone placed past the first has no "then"."""
+    nodes = {n["id"]: n for n in path}
+    both = [nodes.get(unit_id), nodes.get(exercises.REPLAYS.get(unit_id))]
+    return all(n and n["stamped_at"] and not n["locked"] for n in both)
+
+
 @router.get("/learn/course")
 def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
     """`tz`: the learner's minutes east of UTC, so "practised" uses their days."""
@@ -151,6 +158,7 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
     done, known = store.lesson_progress(user, lang), store.known_items(user, lang)
     path = course_path(lang, done, state["variant"], access, known)
     goal = store.get_goal(user, lang)
+    replay = next((u for u in reversed(exercises.REPLAYS) if _can_replay(u, path)), None)
     now = datetime.now(timezone.utc)  # one clock for "today" and the week, even at midnight
     today = (now + timedelta(minutes=tz)).date()
     return {
@@ -158,6 +166,8 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
         # The free unit of a learner placed past the free ones.
         "gift": {"unit": access.gift, "used": access.gift_used} if access.gift else None,
         "goal": _goal(lang, goal, state["variant"], done, access, known) if goal else None,
+        # The early unit they can hear again at full speed, and the unit that opened it.
+        "then": {"unit": replay, "after": exercises.REPLAYS[replay], "done": f"then/{replay}" in done} if replay else None,
         # The last 7 local days with any practice, for the week on the home page.
         "today": today.isoformat(),
         "practised": store.practised_days(user, lang, tz, now=now),
@@ -192,6 +202,40 @@ def unit_lesson(unit_id: str, lesson: str, request: Request, user: User, seed: i
         "title": title,
         "unit": {"id": unit.id, "order": unit.order, "title": unit.title, "title_en": unit.title_en},
         "items": exercises.unit_lesson(unit, lesson, seed),
+    }
+
+
+def _replay_unit(unit_id: str, request: Request, user: str) -> content.Unit:
+    unit = _unit_or_404(unit_id, request, user)
+    if unit_id not in exercises.REPLAYS:
+        raise HTTPException(404, "There is nothing to hear again here.")
+    billing.require_unlocked(request, user, unit.id, unit.lang)
+    path = course_path(unit.lang, request.app.state.store.lesson_progress(user, unit.lang), unit.variant,
+                       billing.access(request, user, unit.lang))
+    if not _can_replay(unit_id, path):
+        after = _unit_or_404(exercises.REPLAYS[unit_id], request, user)
+        raise HTTPException(403, f"This opens once you have finished units {unit.order} and {after.order}.")
+    return unit
+
+
+@router.get("/learn/then/{unit_id}")
+def then_and_now(unit_id: str, request: Request, user: User, seed: int = 0) -> dict:
+    """An early unit again, at full speed and without its text. `then`: the first time, as it
+    was counted; `helped` is null when it wasn't (never a guess)."""
+    unit = _replay_unit(unit_id, request, user)
+    store = request.app.state.store
+    done, first = store.lesson_progress(user, unit.lang), store.first_helped(user, unit.lang)
+    counts = [(first.get(f"{unit.id}/{s.lesson}"), len(s.lines)) for s in unit.scenes]
+    known = all(n is not None for n, _ in counts)
+    return {
+        "lang": unit.lang,
+        "variant": unit.variant,
+        "item": f"then/{unit.id}",
+        "title": "Then and now",
+        "unit": {"id": unit.id, "order": unit.order, "title": unit.title, "title_en": unit.title_en},
+        "then": {"at": done[f"{unit.id}/{unit.scenes[0].lesson}"]["first"], "lines": sum(n for _, n in counts),
+                 "helped": sum(min(n, most) for n, most in counts) if known else None},
+        "items": exercises.replay_items(unit, seed),
     }
 
 
@@ -322,9 +366,10 @@ async def mission_turn(unit_id: str, turn_id: str, request: Request, user: User,
 
 
 class CompleteIn(BaseModel):
-    item: str  # "es-01/words1", "kana/h3" or "story/es-s1"
+    item: str  # "es-01/words1", "kana/h3", "story/es-s1" or "then/es-01"
     correct: int = Field(ge=0)
     total: int = Field(ge=1, le=500)
+    helped: int | None = Field(None, ge=0, le=500)  # lines of the scene they needed explained
 
 
 @router.post("/learn/complete")
@@ -342,6 +387,9 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
         lang = s.lang
         unit = content.story_unit(s)
         billing.require_unlocked(request, user, unit.id, lang)
+    elif head == "then":
+        unit = _replay_unit(tail, request, user)
+        lang = unit.lang
     else:
         unit = _unit_or_404(head, request, user)
         billing.require_unlocked(request, user, unit.id, unit.lang)
@@ -355,14 +403,14 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
             cards.append((w.term, reading, w.meaning, w.example))
     correct = min(body.correct, body.total)
     before = store.lesson_progress(user, lang)
-    store.complete_lesson(user, lang, body.item, correct, body.total)
+    store.complete_lesson(user, lang, body.item, correct, body.total, body.helped)
     after = store.lesson_progress(user, lang)
-    if head != "kana":
+    if head not in ("kana", "then"):
         billing.use_gift(request, user, unit.id, lang)
     added = sum(store.add_card(user, lang, t, r, m, e) for t, r, m, e in cards)
     # Where the learner stands now, for the end-of-lesson screen. `stamped_now`: this
     # lesson finished the unit (or kana set) for the first time, so the stamp is new.
-    if head in ("kana", "story"):
+    if head in ("kana", "story", "then"):
         place = {"done": 1, "total": 1, "can_do": None,
                  "stamped_now": body.item not in before, "stamped_at": after[body.item]["first"]}
     else:
@@ -431,9 +479,9 @@ def _cache_path(cfg: LanguageConfig, text: str, speed: float) -> Path:
 @router.get("/audio")
 async def audio(
     request: Request, user: User, lang: str, text: str, slow: bool = False, variant: str | None = None,
-    voice: CastVoice | None = None,
+    voice: CastVoice | None = None, fast: bool = False,
 ) -> Response:
-    """Course audio, made once and then served from disk. Text outside the
+    """Course audio (`fast`: at natural speed, not a beginner's), made once and then served from disk. Text outside the
     course still works, but counts towards fair use and isn't kept. The app puts
     `variant` in the address so the browser keeps each accent apart; without it,
     the learner's own variant is used."""
@@ -445,7 +493,7 @@ async def audio(
     text = text.strip()
     if not text or len(text) > MAX_TEXT:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
-    speed = 0.7 if slow else tts_speed("A1")
+    speed = 0.7 if slow else 1.0 if fast else tts_speed("A1")
     _stt, _llm, tts = request.app.state.providers
     headers = {"Cache-Control": "private, max-age=604800"}
 

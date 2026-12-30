@@ -139,7 +139,8 @@ CREATE TABLE IF NOT EXISTS lessons (
     item TEXT NOT NULL,                -- "es-01/words1", "kana/h3"
     correct INTEGER NOT NULL,
     total INTEGER NOT NULL,
-    completed_at TEXT NOT NULL
+    completed_at TEXT NOT NULL,
+    helped INTEGER                     -- lines of its scene they needed explained; NULL: no scene, or not known
 );
 -- Units and kana sets the learner knew already, by the placement test (or their own word).
 CREATE TABLE IF NOT EXISTS known_items (
@@ -175,6 +176,7 @@ _MIGRATIONS = [
     "ALTER TABLE cards ADD COLUMN sound TEXT",
     "ALTER TABLE cards ADD COLUMN feed TEXT",  # "new" or "known", until its first review here
     "ALTER TABLE cards ADD COLUMN let_in_at TEXT",
+    "ALTER TABLE lessons ADD COLUMN helped INTEGER",
 ]
 
 _USER_TABLES = [
@@ -803,14 +805,24 @@ class Store:
     # -- course ------------------------------------------------------------
 
     def complete_lesson(
-        self, user_id: str, language: str, item: str, correct: int, total: int
+        self, user_id: str, language: str, item: str, correct: int, total: int, helped: int | None = None
     ) -> None:
         with self._conn() as conn:
             conn.execute(
-                """INSERT INTO lessons (user_id, language, item, correct, total, completed_at)
-                   VALUES (?,?,?,?,?,?)""",
-                (user_id, language, item, correct, total, _now_iso()),
+                """INSERT INTO lessons (user_id, language, item, correct, total, completed_at, helped)
+                   VALUES (?,?,?,?,?,?,?)""",
+                (user_id, language, item, correct, total, _now_iso(), helped),
             )
+
+    def first_helped(self, user_id: str, language: str) -> dict[str, int | None]:
+        """Per lesson: how many lines of its scene they needed explained the first time."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT item, helped FROM lessons WHERE id IN
+                   (SELECT MIN(id) FROM lessons WHERE user_id=? AND language=? GROUP BY item)""",
+                (user_id, language),
+            ).fetchall()
+        return {r["item"]: r["helped"] for r in rows}
 
     def lesson_progress(self, user_id: str, language: str) -> dict[str, dict]:
         """Per lesson: how often it was finished, the best score, and when it was

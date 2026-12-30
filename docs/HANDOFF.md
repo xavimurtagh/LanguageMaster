@@ -130,6 +130,11 @@ the next one from what was said (`need`, `never`; "=té" keeps the accent). Test
 we show works, and that only known or glossed words are used. Spanish only so far: the tappable text has no furigana.
 Before naming a new relative, search the stories: Diego is Ana's boss, Luis is Sofía's father, Mateo is Ana's brother.
 
+**Then and now** (`/es/learn/?then=es-01`): `exercises.REPLAYS` says which unit is heard again and which one opens it;
+the replayed unit needs scenes. `Replay.tsx` plays it, `ThenNow.tsx` ends it. `lessons.helped` keeps how many lines of a
+scene were explained (the "meaning" link or a tapped word), sent by `LessonPlayer` only if the scene was heard or read; the first
+time counts (`store.first_helped`). Null means not counted: never show a number for it.
+
 **Anki import** (`/es/anki`, `/ja/anki`): `app/anki.py` reads the file (current and older format; treat it as hostile),
 `app/decks.py` guesses the fields and serves the endpoints, `app/card_media.py` keeps pictures and sounds, and
 `Store.let_in` brings waiting cards into review (10 new and 20 known a day, fewer if the last ones weren't reviewed).

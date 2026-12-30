@@ -470,6 +470,11 @@ def own_words(text: str) -> str:
     return text.rstrip("… ")
 
 
+def _scene_lines(ctx: Ctx, scene: Scene) -> list[dict]:
+    return [{"speaker": l.speaker, "voice": voice_of(l.speaker), "time": l.time, **_t(ctx.lang, l.text), "en": l.en}
+            for l in scene.lines]
+
+
 def _scene_info(ctx: Ctx, scene: Scene) -> dict:
     return {
         "id": ctx.next_id("info"),
@@ -480,9 +485,7 @@ def _scene_info(ctx: Ctx, scene: Scene) -> dict:
             "title": scene.title,
             "setting": scene.setting,
             "art": scene.art,
-            "lines": [{"speaker": l.speaker, "voice": voice_of(l.speaker), "time": l.time,
-                       **_t(ctx.lang, l.text), "en": l.en}
-                      for l in scene.lines],
+            "lines": _scene_lines(ctx, scene),
             "glossed": [{"text": t, "en": en} for t, en in scene.glossed],
         },
     }
@@ -787,6 +790,39 @@ def _give_voices(items: list[dict], unit: Unit) -> None:
         if "example" in info:
             said = info["example"]
             info["example_voice"] = lines.get(said) or speaker_of(said)
+
+
+# -- then and now: an early unit again, at full speed and without its text ------
+
+REPLAYS = {"es-01": "es-05"}  # the unit heard again: the unit that opens it
+
+
+def replay_items(unit: Unit, seed: int = 0) -> list[dict]:
+    """All of a unit's scenes in one go, then three of its lines to understand by ear. `line`
+    counts through the whole unit, so a wrong answer marks the line it was about."""
+    ctx = Ctx(unit.lang, random.Random(f"replay:{unit.id}:{seed}"))
+    scenes = [{"setting": s.setting, "art": s.art, "lines": _scene_lines(ctx, s)} for s in unit.scenes]
+    lines = [l for s in scenes for l in s["lines"]]
+    meanings = list(dict.fromkeys(l["en"] for l in lines))
+
+    def words(text: str) -> set[str]:
+        return set(re.findall(r"\w+", text.lower()))
+
+    def question(scene: dict) -> dict:
+        said = max(scene["lines"], key=lambda l: len(l["text"].split()))
+        # The other choices are like it, so one word caught isn't enough, but never by a single word.
+        near = sorted((m for m in meanings if len(words(m) ^ words(said["en"])) > 1), key=lambda m: -len(words(m) & words(said["en"])))
+        return _choose(
+            ctx, "listening", "What did you hear?",
+            {"text": None, "lang": ctx.lang, "audio": said["text"], "roma": None, "voice": said["voice"], "fast": True},
+            _en(said["en"]), [_en(m) for m in near[:3]],
+            full={**_t(ctx.lang, said["text"]), "voice": said["voice"]},
+            line=next(i for i, l in enumerate(lines) if l is said),
+        )
+
+    asked = sorted(ctx.rng.sample(range(len(scenes)), min(3, len(scenes))))
+    return [{"id": ctx.next_id("replay"), "kind": "replay", "skill": "listening", "scenes": scenes},
+            *(question(scenes[i]) for i in asked)]
 
 
 def _scene_of(unit: Unit, lesson: str) -> Scene | None:

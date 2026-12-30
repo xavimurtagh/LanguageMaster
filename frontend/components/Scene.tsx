@@ -419,7 +419,7 @@ function pair(lines: SceneLine[], at: number): string[] {
   return here.sort((a, b) => Number(isRight(lines, a)) - Number(isRight(lines, b)));
 }
 
-const pictureAt = (scene: SceneInfo, at: number): Picture => ({
+export const pictureAt = (scene: Pick<SceneInfo, "art" | "lines">, at: number): Picture => ({
   art: scene.art, time: scene.lines[at].time, who: pair(scene.lines, at), speaker: scene.lines[at].speaker,
 });
 
@@ -452,12 +452,14 @@ export function SceneCard({
   lang,
   onHeard,
   onAsk,
+  onHelp,
   renderLine,
 }: {
   scene: SceneInfo;
   lang: string;
   onHeard: () => void;
   onAsk: (term: string) => void; // a new word they needed explained
+  onHelp: (line: number) => void; // a line, or a word in it, they needed explained
   renderLine: (line: SceneLine) => ReactNode;
 }) {
   const [at, setAt] = useState<number | null>(null); // the line being played
@@ -535,6 +537,7 @@ export function SceneCard({
                             aria-expanded={asked.has(`${i}:${k}`)}
                             onClick={() => {
                               setAsked(new Set(asked).add(`${i}:${k}`));
+                              onHelp(i);
                               if (p.term) onAsk(p.term);
                               play(lang, p.t, { voice: l.voice });
                             }}
@@ -556,7 +559,10 @@ export function SceneCard({
                       </button>
                     )}
                     {!english.has(i) && (
-                      <button className="linklike small" onClick={() => setEnglish(new Set(english).add(i))}>
+                      <button className="linklike small" onClick={() => {
+                        onHelp(i);
+                        setEnglish(new Set(english).add(i));
+                      }}>
                         meaning
                       </button>
                     )}

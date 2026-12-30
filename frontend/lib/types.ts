@@ -307,6 +307,7 @@ export interface LText {
   big?: boolean;
   voice?: Voice; // who says it, in a scene or story
   by?: Voice; // who reads it, unless the learner has picked a voice
+  fast?: boolean; // heard at natural speed
 }
 
 export interface LessonItemBase {
@@ -352,6 +353,7 @@ export type LessonItem =
       enough?: boolean; // one right answer and the word needs no more questions
       guess?: boolean; // not taught yet: its card follows, and is dropped if the guess is right
       context?: LText; // the sentence it was met in
+      line?: number; // in a replay: the line it asks about
     })
   | (LessonItemBase & { kind: "tiles"; tiles: string[]; tile_ruby?: Record<string, RubySeg[]>; answer: string[]; lang: string })
   // `also`: the other variant's way of saying it, right but answered with a note.
@@ -359,6 +361,10 @@ export type LessonItem =
   // `cue`: someone speaks to the learner, whose turn it is; `after` is what they say back.
   // `recall`: said from memory, about `pictures`; the words show only when asked for.
   | (LessonItemBase & { kind: "speak"; cue?: LText & { speaker: string }; after?: LText; recall?: boolean; pictures?: Picture[] })
+  | (LessonItemBase & {
+      kind: "replay"; // an early unit again, in one go
+      scenes: { setting: string; art: SceneArtName; lines: SceneLine[] }[];
+    })
   | (LessonItemBase & {
       kind: "mission";
       unit: string;
@@ -378,6 +384,8 @@ export interface Lesson {
   title: string;
   unit?: { id: string; order: number; title: string; title_en: string };
   story?: { title_en: string };
+  /** Then and now: the first time. `helped`: lines they needed explained, null if that wasn't counted. */
+  then?: { at: string; lines: number; helped: number | null };
   items: LessonItem[];
 }
 
@@ -431,6 +439,8 @@ export interface Course extends VariantState {
   plan: Plan;
   /** Placed past the free units: the one more they get free. Once used, it no longer moves. */
   gift: { unit: string; used: boolean } | null;
+  /** An early unit to hear again at full speed, opened by finishing the unit `after`. */
+  then: { unit: string; after: string; done: boolean } | null;
   /** Null until they say why they are learning. */
   goal: Goal | null;
   recommended:

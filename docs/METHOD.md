@@ -60,7 +60,11 @@ situation*. Each stage takes one kind of help away.
    *Known limits:* with computer voices as learners, 79 of 84 spoken answers led the mission the right way; one-word
    answers and "té" are misheard most, so the app asks for a whole sentence, and typing or skipping always works. The
    Spanish has not been read by a native speaker.
-3. **Then and now**, using unit 1's scenes after unit 5.
+3. **Done: Then and now**, Spanish only. After unit 5, all 33 lines of unit 1 play in one go (about a minute) at full
+   speed, without text. "What was that?" stops and explains a line; three questions by ear follow. The end shows both
+   numbers, counted the same way: lines explained. The first time is counted from this version on, so whoever
+   did unit 1 earlier sees no "then" number, and whoever was placed past unit 1 isn't offered it. Full speed was checked with
+   computer ears: 32 of 33 lines understood in each accent. Japanese needs scenes in its unit 1 first.
 4. Test with 5 people who know a little Spanish (or have done units 1–4). Half do unit 5 first, half do unit 6, which
    still has the old form; then they swap. **Keep it if** at least 4 of 5 prefer unit 5 *and* they can say at
    least as much of it the next day without help. Otherwise change it before converting more units.

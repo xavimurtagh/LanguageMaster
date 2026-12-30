@@ -543,6 +543,62 @@ def test_completing_says_where_the_learner_stands(client):
     assert kana_first["can_do"] is None
 
 
+def _finish(client, unit, helped=(None,) * 5):
+    for (lesson, _), n in zip(exercises.LESSONS, helped):
+        r = client.post("/api/learn/complete", json={"item": f"{unit}/{lesson}", "correct": 1, "total": 1, "helped": n})
+        assert r.status_code == 200
+
+
+def test_then_and_now_opens_after_both_units(client):
+    def offered():
+        return client.get("/api/learn/course?lang=es").json()["then"]
+
+    _finish(client, "es-05")
+    assert offered() is None  # placed past unit 1: there is no "then"
+    assert client.get("/api/learn/then/es-01").status_code == 403
+    assert client.post("/api/learn/complete", json={"item": "then/es-01", "correct": 1, "total": 1}).status_code == 403
+    assert client.get("/api/learn/then/es-02").status_code == 404
+    _finish(client, "es-01")
+    assert offered() == {"unit": "es-01", "after": "es-05", "done": False}
+    r = client.post("/api/learn/complete", json={"item": "then/es-01", "correct": 3, "total": 3, "helped": 1}).json()
+    assert r["cards_added"] == 0 and r["place"]["stamped_now"]
+    assert offered()["done"] is True
+    assert client.get("/api/learn/course?lang=ja").json()["then"] is None
+
+
+def test_then_is_what_was_counted_the_first_time(client):
+    _finish(client, "es-05")
+    _finish(client, "es-01", (3, 2, 0, 1, 99))
+    _finish(client, "es-01", (0, 0, 0, 0, 0))  # done again later: "then" doesn't get better
+    then = client.get("/api/learn/then/es-01").json()["then"]
+    assert then["lines"] == 33 and then["helped"] == 3 + 2 + 0 + 1 + 10  # never more than the scene has
+    assert then["at"]
+
+
+def test_then_is_not_guessed(client):
+    _finish(client, "es-05")
+    _finish(client, "es-01", (3, 2, None, 1, 0))  # one scene skipped, or done before we counted
+    _finish(client, "es-01", (0, 0, 0, 0, 0))
+    assert client.get("/api/learn/then/es-01").json()["then"]["helped"] is None
+
+
+@pytest.mark.parametrize("variant", ["es-ES", "es-419"])
+def test_then_and_now_plays_the_whole_unit(variant):
+    for unit_id, after in exercises.REPLAYS.items():
+        unit = content.unit(unit_id, variant)
+        assert unit.scenes and content.unit(after, variant).order > unit.order
+        for seed in range(8):
+            replay, *questions = exercises.replay_items(unit, seed)
+            lines = [l for s in replay["scenes"] for l in s["lines"]]
+            assert [l["text"] for l in lines] == [l.text for s in unit.scenes for l in s.lines]
+            assert len(questions) == 3
+            for q in questions:
+                right = q["choices"][q["answer"]]["text"]
+                assert lines[q["line"]]["text"] == q["prompt"]["audio"] and lines[q["line"]]["en"] == right
+                assert q["prompt"]["fast"] and q["prompt"]["text"] is None
+                assert len({c["text"] for c in q["choices"]}) == 4
+
+
 def test_kana_sets_are_stamped_when_done(client):
     client.post("/api/learn/complete", json={"item": "kana/h1", "correct": 5, "total": 5})
     path = client.get("/api/learn/course?lang=ja").json()["path"]
@@ -628,7 +684,8 @@ def test_course_audio_is_cached_on_disk(client, tmp_path):
     again = client.get("/api/audio", params={"lang": "es", "text": word})
     assert again.content == r.content
     client.get("/api/audio", params={"lang": "es", "text": word, "slow": True})
-    assert len(list((tmp_path / "audio").rglob("*.wav"))) == 2
+    client.get("/api/audio", params={"lang": "es", "text": word, "fast": True})
+    assert len(list((tmp_path / "audio").rglob("*.wav"))) == 3
 
 
 def test_other_audio_is_not_kept(client, tmp_path):

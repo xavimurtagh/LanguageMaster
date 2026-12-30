@@ -16,7 +16,7 @@ import { COURSES, coursePath } from "@/lib/course";
 import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { useKai } from "@/lib/useKai";
-import { rememberVariant } from "@/lib/learn";
+import { rememberVariant, thenHref } from "@/lib/learn";
 import type { Course } from "@/lib/types";
 
 const LEVEL_NAMES: Record<string, string> = {
@@ -161,6 +161,12 @@ export default function LearnPage() {
                   <span>
                     {due} word{due === 1 ? "" : "s"} due
                   </span>
+                </a>
+              )}
+              {course.then && (
+                <a href={thenHref(lang, course.then.unit)}>
+                  <b>Then and now</b>
+                  <span>{course.then.done ? "your first unit, once more" : "hear how far you've come"}</span>
                 </a>
               )}
               <a href={coursePath(lang, "/read")}>
