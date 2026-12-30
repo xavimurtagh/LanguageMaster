@@ -49,7 +49,8 @@ A card is a moment, not a word: a picture, a voice and a line on the front; mean
 - **Rights are.** Clips from films and shows need permission in a paid app; "fair use" is weakest for
   commercial products. Ask a lawyer before using any.
 - **So, in this order:** (a) **done:** a picture and a line from our own stories, kept with one tap and
-  reviewed with its picture; (b) **import your own Anki deck**, media included, private to that learner;
+  reviewed with its picture; (b) **done: import your own Anki deck**, pictures, sound
+  and progress included, private to that learner, a few cards a day (`backend/app/anki.py`, `decks.py`);
   (c) short clips we film or license; (d) deals with small creators.
 - **Public-domain films:** possible, but as an extra for B1 and up. Old films have old speech and poor sound, the
   status differs by country, and a restored or subtitled copy can have new rights. "It's on the Internet
@@ -93,4 +94,4 @@ See `ADD_A_LANGUAGE.md`. Not before Spanish reaches B1.
 
 ## Order
 Learner test → scenes for units 2–5 → more
-stories → Anki import → rest of A2 → paid launch → B1 Spanish.
+stories → rest of A2 → paid launch → B1 Spanish.

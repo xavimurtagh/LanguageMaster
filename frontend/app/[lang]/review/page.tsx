@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
+import { AnkiAtRest } from "@/components/Anki";
 import { SceneArt } from "@/components/Scene";
 import NavLinks from "@/components/NavLinks";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { COURSES, coursePath } from "@/lib/course";
-import { autoPlay, play, stopAudio } from "@/lib/learn";
+import { autoPlay, deckFile, playCard, stopAudio } from "@/lib/learn";
+import { soundOn } from "@/lib/sfx";
 import { useCourse } from "@/lib/useCourse";
 import type { ReviewCard } from "@/lib/types";
 
@@ -80,7 +82,7 @@ export default function ReviewPage() {
 
   // Hear the word with the question, and its example with the answer.
   useEffect(() => {
-    if (current) autoPlay(lang, current.term, { voice: current.picture?.voice });
+    if (current && soundOn()) playCard(lang, current);
   }, [current, lang]);
   useEffect(() => {
     if (revealed && current?.example) autoPlay(lang, current.example);
@@ -157,6 +159,13 @@ export default function ReviewPage() {
             <a className="button primary big-btn" href={coursePath(lang)}>
               Go to your next lesson
             </a>
+            <AnkiAtRest
+              lang={lang}
+              onMore={() => {
+                setDone(0);
+                return load();
+              }}
+            />
           </section>
         )}
 
@@ -183,7 +192,7 @@ export default function ReviewPage() {
                 <button
                   className="icon-btn"
                   aria-label={`Listen: ${current.term}`}
-                  onClick={() => play(lang, current.term, { voice: current.picture?.voice })}
+                  onClick={() => playCard(lang, current)}
                 >
                   <Icon name="sound" size={20} />
                 </button>
@@ -197,6 +206,8 @@ export default function ReviewPage() {
                 <div className="review-back" ref={answerRef} tabIndex={-1}>
                   <b>{current.meaning_en}</b>
                   {current.example && <p lang={lang}>{current.example}</p>}
+                  {/* With the answer, not the question: in many decks the picture gives the word away. */}
+                  {current.image && <img className="deck-picture" src={deckFile(current.image)} alt="From your deck" />}
                 </div>
               )}
             </section>

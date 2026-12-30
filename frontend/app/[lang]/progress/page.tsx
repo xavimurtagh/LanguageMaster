@@ -416,6 +416,11 @@ export default function ProgressPage() {
             <GoalSetting key={`goal-${lang}-${erased}`} lang={lang} />
             <VariantSetting key={erased} lang={lang} />
             <VoiceSetting key={`voice-${lang}`} lang={lang} />
+            <section className="side-box">
+              <h2>Your Anki decks</h2>
+              <p>Cards you made or found in Anki can be reviewed here too.</p>
+              <a href={coursePath(lang, "/anki")}>Bring or remove a deck</a>
+            </section>
             {lang === "ja" && <RomajiSetting />}
 
             {data.journal.length > 0 && (

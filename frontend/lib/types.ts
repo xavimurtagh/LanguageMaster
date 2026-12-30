@@ -105,6 +105,30 @@ export interface ReviewCard {
   due: string;
   /** A line kept from a story comes back with its picture. */
   picture: (Picture & { voice: Voice }) | null;
+  /** Files that came with a card from the learner's own Anki deck. */
+  image: string | null;
+  sound: string | null;
+}
+
+export type CardPart = "term" | "reading" | "meaning" | "example";
+
+/** One kind of card in an uploaded Anki deck, and our guess at which field is what. */
+export interface AnkiKind {
+  id: string;
+  name: string;
+  count: number;
+  fields: { name: string; samples: { text: string; reading: string }[] }[];
+  guess: Record<CardPart, number | null>;
+  pictures: boolean;
+  sounds: boolean;
+  started: number;
+}
+
+export interface AnkiDeck {
+  id: number;
+  name: string;
+  cards: number;
+  waiting: number;
 }
 
 export interface GlossItem {

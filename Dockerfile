@@ -37,6 +37,7 @@ ENV LM_PROVIDERS=local \
     LM_FRONTEND_DIR=/app/frontend \
     LM_DB_PATH=/data/languagemaster.db \
     LM_AUDIO_CACHE_DIR=/data/audio-cache \
+    LM_MEDIA_DIR=/data/card-media \
     LM_KOKORO_MODEL_PATH=/models/kokoro-v1.0.onnx \
     LM_KOKORO_VOICES_PATH=/models/voices-v1.0.bin \
     LM_SPAIN_VOICE_PATH=/models/es_ES-sharvard-medium.onnx \

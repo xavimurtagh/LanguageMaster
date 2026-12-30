@@ -14,7 +14,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app import auth, billing
+from app import auth, billing, decks
 from app.auth import current_user, fair_use
 from app.course import api as learn
 from app.course import exercises
@@ -47,6 +47,7 @@ async def _lifespan(app: FastAPI):
     app.state.analysis_gate = asyncio.Semaphore(max(1, settings.analysis_concurrency))
     if settings.auth_mode == "accounts":
         app.state.store.purge_stale_guests(settings.guest_retention_days)
+    decks.clear_uploads()
     yield
 
 
@@ -91,6 +92,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(learn.router)
 app.include_router(billing.router)
+app.include_router(decks.router)
 
 
 @app.get("/api/health")
@@ -254,6 +256,7 @@ def set_level(body: LevelIn, user: User) -> dict:
 @app.get("/api/review/due")
 def review_due(user: User, lang: str = "es", limit: int = 20) -> dict:
     pictures = exercises.pictures(lang) if lang in LANGUAGES else {}
+    app.state.store.let_in(user, lang)
     cards = app.state.store.due_cards(user, lang, limit=limit)
     return {"cards": [{**c, "picture": pictures.get(c["term"])} for c in cards]}
 

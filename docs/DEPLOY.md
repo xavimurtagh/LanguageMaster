@@ -21,7 +21,8 @@ Measured on a 4-vCPU, 15 GB RAM VM with no GPU (`docs/REAL_MODELS.md`):
   can; generation speed is mostly memory bandwidth.
 - **A public site**: a GPU server. llama.cpp works on a GPU too (use the CUDA image,
   below); for many concurrent learners, vLLM batches better.
-- **Disk**: ~15 GB (models ~6 GB, images ~4 GB, data grows slowly: text only, no audio).
+- **Disk**: ~15 GB (models ~6 GB, images ~4 GB, data grows slowly, except for learners' own
+  Anki pictures and sounds: up to `LM_ANKI_MEDIA_MB` each, in `/data/card-media`; `backup_db.py` doesn't copy those).
 
 ## 2. First deploy
 
@@ -53,6 +54,7 @@ matter for hosting:
 | `LM_KAI` | `false` | Talk with Kai and stories Kai writes. Off, the app says Kai comes later. |
 | `LM_COOKIE_SECURE` | `true` | Session cookie over HTTPS only. |
 | `LM_TRUST_PROXY` | `true` | Client IP from Caddy's `X-Forwarded-For` (used only for in-memory rate limits). |
+| `LM_ANKI_UPLOAD_MB`, `LM_ANKI_MEDIA_MB` | `300`, `300` | The biggest Anki deck file, and the pictures and sounds kept per learner. |
 | `LM_FAIR_USE` | `true` | Daily per-learner limits (`app/auth.py` → `LIMITS`). |
 | `LM_GUEST_RETENTION_DAYS` | `180` | Unused guest accounts are deleted with their data. |
 | `LM_ANALYSIS_CONCURRENCY` | `1` | Background analyses at once. The LLM needs this + 1 slots (`-np`). |

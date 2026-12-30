@@ -149,6 +149,8 @@ LIMITS = {
     "turn": (600, DAY),  # conversation turns
     "assess": (400, DAY),  # pronunciation attempts
     "speak": (800, DAY),
+    "import": (10, DAY),  # Anki decks uploaded per learner, and
+    "import_ip": (20, 3600),  # per network and hour, as a new guest costs nothing
 }
 
 _MESSAGES = {

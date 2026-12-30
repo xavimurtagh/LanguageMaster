@@ -1,7 +1,7 @@
 import { BACKEND_URL } from "@/lib/config";
 import { type CourseCode, coursePath } from "@/lib/course";
 import { soundOn } from "@/lib/sfx";
-import type { Voice } from "@/lib/types";
+import type { ReviewCard, Voice } from "@/lib/types";
 
 const variantKey = (lang: string) => `lm_variant_${lang}`;
 
@@ -74,8 +74,12 @@ export function play(lang: string, text: string, how: Said = {}): void {
 /** Like play, but says when it's over. Resolves true if it was heard to the end, false if
  * it couldn't play (a browser allows no sound before the first tap) or something else took over. */
 export function playThrough(lang: string, text: string, how: Said = {}): Promise<boolean> {
+  return playUrl(audioUrl(lang, text, how));
+}
+
+function playUrl(url: string): Promise<boolean> {
   current?.pause();
-  const audio = new Audio(audioUrl(lang, text, how));
+  const audio = new Audio(url);
   current = audio;
   return new Promise((resolve) => {
     audio.onended = () => resolve(true);
@@ -83,6 +87,22 @@ export function playThrough(lang: string, text: string, how: Said = {}): Promise
     audio.onpause = () => !audio.ended && resolve(false);
     audio.play().catch(() => resolve(false));
   });
+}
+
+/** A file from the learner's own Anki deck: its picture or its sound. */
+export function deckFile(name: string): string {
+  return `${BACKEND_URL}/api/anki/media/${name}`;
+}
+
+/** The front of a review card: the deck's own sound if it has one, otherwise our voice. */
+export async function playCard(lang: string, card: ReviewCard): Promise<void> {
+  if (card.sound) {
+    const mine = playUrl(deckFile(card.sound));
+    const audio = current;
+    // A sound this browser can't play (some decks have odd ones) shouldn't leave the card silent.
+    if ((await mine) || current !== audio || !audio?.error) return;
+  }
+  play(lang, card.term, { voice: card.picture?.voice });
 }
 
 /** Sound that comes by itself, not from a tap: only while the lesson's sound is on. */

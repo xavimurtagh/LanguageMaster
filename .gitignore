@@ -13,3 +13,4 @@ models/
 *.tsbuildinfo
 frontend/out/
 audio-cache/
+card-media/

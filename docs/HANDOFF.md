@@ -122,6 +122,11 @@ To convert a unit: write its scenes, drop its `phrases` and `dialogue`. A new ca
 drawing. Not proven yet: no learner has tried it, and a native speaker hasn't read it. The plan for both is
 `docs/LEARNER_TEST.md`; its result decides whether more units are converted.
 
+**Anki import** (`/es/anki`, `/ja/anki`): `app/anki.py` reads the file (current and older format; treat it as hostile),
+`app/decks.py` guesses the fields and serves the endpoints, `app/card_media.py` keeps pictures and sounds, and
+`Store.let_in` brings waiting cards into review (10 new and 20 known a day, fewer if the last ones weren't reviewed).
+The test decks were exported by Anki itself. Not in yet: Anki's text export, choosing the sound field.
+
 ## Next steps, in priority order
 **Read `docs/ROADMAP.md` first: it is newer than this list and sets the order.**
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).

@@ -1208,3 +1208,35 @@ a.up-next-go {
 .place .up-next { margin-bottom: 0; }
 .place-kai { display: grid; gap: 0.8rem; padding-top: 1rem; border-top: 2px solid var(--line); }
 .place-kai input { width: 100%; }
+
+/* ---- bringing an Anki deck ---- */
+.deck-page h2 { margin: 0; font-size: 2rem; line-height: 1.1; }
+.deck-page h2:focus { outline: none; } /* focused by code; not a control */
+.deck-how { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.5rem; }
+.deck-how li::marker { font-family: var(--font-display); font-weight: 700; }
+.deck-kind { display: grid; gap: 0.5rem; justify-items: start; min-width: 0; }
+.deck-on { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; cursor: pointer; overflow-wrap: anywhere; }
+.deck-on input { width: 1.3rem; height: 1.3rem; flex: none; margin: 0; accent-color: var(--ink); }
+.deck-sample {
+  width: 100%; display: grid; gap: 0.35rem; padding: 1.1rem 1.25rem; overflow-wrap: anywhere;
+  background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius);
+}
+.deck-term { font-family: var(--font-display); font-size: clamp(1.4rem, 6vw, 1.9rem); line-height: 1.2; }
+.deck-meaning { border-top: 2px dashed var(--line); margin-top: 0.35rem; padding-top: 0.6rem; font-size: 1.1rem; }
+.deck-kind .linklike, .deck-kind summary { min-height: 44px; }
+.deck-kind details { width: 100%; }
+.deck-kind summary { display: list-item; padding: 0.6rem 0; cursor: pointer; }
+.deck-fields { display: grid; gap: 0.75rem; }
+.deck-fields label { display: grid; gap: 0.25rem; font-weight: 700; min-width: 0; }
+.deck-fields select { width: 100%; min-width: 0; min-height: 44px; font-weight: 400; }
+.deck-list { display: grid; gap: 0.75rem; margin-top: 0.75rem; padding-top: 1rem; border-top: 2px solid var(--line); }
+.deck-list h3, .deck-list p { margin: 0; }
+.deck-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.deck-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.deck-list li span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.deck-list li button { min-height: 44px; }
+.deck-list small { color: var(--dim); font-size: 0.9rem; }
+.deck-left { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+.deck-picture { display: block; max-width: 100%; max-height: 16rem; margin-top: 0.8rem; border-radius: var(--radius); }
+.anki-rest { margin-top: 0.75rem; padding-top: 1rem; border-top: 2px solid var(--line); }
+.anki-rest p { margin: 0 0 0.8rem; font-size: 1rem; }

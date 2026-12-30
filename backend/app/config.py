@@ -57,6 +57,10 @@ class Settings(BaseSettings):
     # Spoken audio for course content is made once and kept here (a few MB per
     # language), so lessons cost no speech synthesis after the first learner.
     audio_cache_dir: str = "audio-cache"
+    # Pictures and sounds from learners' own Anki decks, a private folder for each learner.
+    media_dir: str = "card-media"
+    anki_upload_mb: int = 300  # the biggest deck file
+    anki_media_mb: int = 300  # kept per learner; past it, cards come without picture and sound
 
     # -- plans & payments (docs/BUSINESS_MODEL.md) ----------------------------
     # Units after the free ones need Plus for that course. Only in "accounts" mode:

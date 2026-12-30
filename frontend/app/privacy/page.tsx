@@ -37,6 +37,10 @@ export default function PrivacyPage() {
               <strong>A session cookie</strong> that keeps you signed in. It is the only cookie,
               and it is needed for the app to work.
             </li>
+            <li>
+              <strong>Anki decks you bring:</strong> their words, pictures and sounds, for you alone. The deck
+              file itself is deleted as soon as its cards are added, or after a few hours if you don&apos;t add them.
+            </li>
             <li>The date you last used the app, so unused guest accounts can be removed.</li>
           </ul>
 
