@@ -13,11 +13,12 @@ import re
 from functools import lru_cache
 import unicodedata
 
-from app.tutor.ruby import annotate, morphemes
+from app.tutor.ruby import _romaji, annotate, morphemes
 
 _PUNCT_RE = re.compile(r"[^\w\s]", re.UNICODE)
 _KANA_KANJI_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fffー]")
 _KANJI_RE = re.compile(r"[\u3400-\u9fff々]")
+_KANA_ONLY_RE = re.compile(r"^[ぁ-ゖ]+$")
 
 
 def _levenshtein(a: str, b: str, cap: int = 2) -> int:
@@ -159,7 +160,7 @@ def _word_starts(text: str) -> set[int]:
             starts.add(m.begin)
         elif m.pos == "助詞" and not (m.surface in ("て", "で") and (prev_pos == "動詞" or prev_surface == "ない")):
             starts.add(m.begin)
-        elif m.surface in _OWN_WORD:
+        elif m.surface in _OWN_WORD and not (m.surface == "だ" and prev_pos == "動詞"):  # およいだ
             starts.add(m.begin)
         if m.pos != "空白":
             prev_pos, prev_surface = m.pos, m.surface
@@ -177,17 +178,20 @@ def _course_kana_words() -> tuple[str, ...]:
     words |= {w.word for s in sets.values() for w in s.words}
     # Words a story explains, but not its set phrases (そうですか).
     words |= {t for s in content.stories("ja") for p in s.panels for t, _ in p.glossed if "です" not in t}
-    kana_only = (w for w in words if len(w) >= 3 and not _KANJI_RE.search(w) and " " not in w)
+    words.add("どうも")
+    kana_only = (w for w in words if len(w) >= 2 and not _KANJI_RE.search(w) and " " not in w)
     return tuple(sorted(kana_only, key=len, reverse=True))
 
 
 # Inside a course phrase, the only breaks textbooks write: arigatou | gozaimasu,
 # yoroshiku | onegai | shimasu, sou | desu, hajimemashite (none).
 _PHRASE_BREAKS = ("です", "ござい", "します", "しました", "しません", "しまして", "ください", "おねがい")
+_ASKS_RE = re.compile(r"(?:です|ます|ました)か$")  # dou shimashita | ka
 
 
 def _own_starts(word: str) -> frozenset[int]:
-    return frozenset(p for p in range(1, len(word)) if word.startswith(_PHRASE_BREAKS, p))
+    asks = {len(word) - 1} if _ASKS_RE.search(word) else set()
+    return frozenset(asks | {p for p in range(1, len(word)) if word.startswith(_PHRASE_BREAKS, p)})
 
 
 def _known_word_breaks(text: str) -> tuple[set[int], set[int]]:
@@ -198,6 +202,10 @@ def _known_word_breaks(text: str) -> tuple[set[int], set[int]]:
     for word in _course_kana_words():
         start = text.find(word)
         while start != -1:
+            # Two kana turn up inside longer words, so they count only where a phrase starts.
+            if len(word) == 2 and start and text[start - 1] not in " 、。「":
+                start = text.find(word, start + 1)
+                continue
             own = _own_starts(word)
             forbid.update(start + p for p in range(1, len(word)) if p not in own)
             force.update(start + p for p in own)
@@ -242,6 +250,9 @@ def ja_romaji(text: str, spelled_particles: bool = False) -> str | None:
             if words:
                 words[-1] += roma
             continue
+        inside = sorted(p - begin for p in force if begin < p < offset)
+        if inside and _KANA_ONLY_RE.match(t) and _romaji(t) == roma:  # おはよう|ございます is one dictionary word
+            roma = " ".join(_romaji(t[a:b]) for a, b in zip([0, *inside], [*inside, len(t)]))
         if words and begin not in starts and not words[-1][-1:] in ".,?!":
             words[-1] += roma
         else:
@@ -253,6 +264,68 @@ def _ja_given(answer: str) -> str:
     if _KANA_KANJI_RE.search(answer):
         return _canon(ja_romaji(answer) or "")
     return _canon(answer)
+
+
+# -- a slip, or another word? One letter or one long vowel can be the whole
+# difference: ううん (no) and うん (yes), これ and それ, は and が.
+
+_PARTICLES = frozenset({"wa", "ga", "o", "ni", "de", "to", "mo", "no", "e", "ka"})
+_MORE_WORDS = ("これ", "それ", "あれ", "この", "その", "あの", "ここ", "そこ", "あそこ",
+               "おばさん", "おばあさん", "おじさん", "おじいさん")
+_TE = {"い": "って", "ち": "って", "り": "って", "み": "んで", "び": "んで", "に": "んで",
+       "き": "いて", "ぎ": "いで", "し": "して"}
+
+
+def _verb_forms(masu: str) -> list[str]:
+    """The forms the course teaches of a ます verb (kana): のみます -> のみました, のんで…
+    The type of verb isn't known, so a few don't exist; nobody types those."""
+    stem = masu[:-2]
+    te = [stem + "て"] + ([stem[:-1] + _TE[stem[-1]]] if stem[-1:] in _TE else [])
+    ta = [t[:-1] + ("だ" if t.endswith("で") else "た") for t in te]
+    return [stem + e for e in ("ました", "ません", "ましょう", "たい")] + te + ta
+
+
+@lru_cache(maxsize=1)
+def _course_words() -> dict[str, frozenset[str]]:
+    """Every Japanese word the course teaches, as compared (_canon), with the
+    words that are right in its place: those aren't "another word"."""
+    from app.course import content
+    from app.tutor.ruby import reading_of
+
+    groups = [[w.term.replace("〜", ""), *w.accept] for u in content.units("ja") for w in u.words]
+    _mn, sets = content.kana_content()
+    groups += [[w.word] for s in sets.values() for w in s.words] + [[w] for w in _MORE_WORDS]
+    out: dict[str, set[str]] = {}
+    for group in groups:
+        same = {_canon(ja_romaji(w) or "") for w in group} - {""}
+        for w in same:
+            out.setdefault(w, set()).update(same)
+        for w in group:
+            kana = reading_of(w) or ""
+            if len(kana) > 3 and kana.endswith("ます"):
+                for form in _verb_forms(kana):
+                    out.setdefault(_canon(ja_romaji(form) or ""), set())
+    out.pop("", None)
+    return {w: frozenset(same) for w, same in out.items() if w not in _PARTICLES}
+
+
+def _another_word(given: str, expected: str) -> str | None:
+    """The word that was said instead, if `given` is the expected sentence with one
+    word (or particle) changed into a different real one."""
+    words = [_canon(w) for w in (ja_romaji(expected) or "").split()]
+    known = _course_words()
+    for i, word in enumerate(words):
+        before, after = "".join(words[:i]), "".join(words[i + 1:])
+        if not (given.startswith(before) and given.endswith(after)):
+            continue
+        said = given[len(before):len(given) - len(after)]
+        if said == word:
+            continue
+        if (word in _PARTICLES and said in _PARTICLES) or (
+            word not in _PARTICLES and said in known and said not in known.get(word, ())
+        ):
+            return said
+    return None
 
 
 def check_ja(answer: str, accepted: list[str]) -> dict:
@@ -275,6 +348,10 @@ def check_ja(answer: str, accepted: list[str]) -> dict:
                 "expected": a,
                 "note": "As particles, は is said 'wa', を 'o' and へ 'e'.",
             }
+    for a, spoken, _ in targets:
+        close = _collapse_long(given) == _collapse_long(spoken) or _levenshtein(given, spoken, 1) <= 1
+        if close and (said := _another_word(given, a)):
+            return {"verdict": "wrong", "expected": a, "note": f"Close, but \"{said}\" is a different word."}
     for a, spoken, _ in targets:
         if _collapse_long(given) == _collapse_long(spoken):
             return {

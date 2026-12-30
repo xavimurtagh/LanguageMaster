@@ -170,3 +170,8 @@ en = "I'm from Spain. Are you Japanese, Mr./Ms. Tanaka?"
 speaker = "たなか"
 text = "はい、そうです。"
 en = "Yes, that's right."
+
+[[dialogue]]
+speaker = "アナ"
+text = "そうですか。よろしくおねがいします。"
+en = "I see. Pleased to meet you."

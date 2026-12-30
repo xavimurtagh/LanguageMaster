@@ -10,8 +10,8 @@ art = "home"
 who = ["おかあさん", "ケン"]
 speaker = "ケン"
 text = "おかあさん、アナさんです。"
-en = "Mum, this is Ana."
-glossed = [["おかあさん", "Mum; mother"]]
+en = "Mom, this is Ana."
+glossed = [["おかあさん", "Mom; mother"]]
 
 [[panels]]
 art = "home"
@@ -63,7 +63,7 @@ art = "home"
 who = ["おかあさん", "ケン"]
 speaker = "ケン"
 text = "おかあさん！"
-en = "Mum!"
+en = "Mom!"
 
 [[questions]]
 text = "おかあさんは だれの おかあさんですか。"

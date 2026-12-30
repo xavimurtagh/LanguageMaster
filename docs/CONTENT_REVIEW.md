@@ -4,7 +4,7 @@ The prompt for a separate chat that checks every line. A separate chat is better
 doesn't know what was meant, so it reads what is there. **Use one chat per language.** Start a new Claude Code chat on this
 repository and send:
 
-> Read docs/CONTENT_REVIEW.md on branch project/bold-galileo-egd90k and do what it says below the line, for Spanish.
+> Merge the newest branch (docs/HANDOFF.md names it) into yours, then read docs/CONTENT_REVIEW.md and do what it says below the line, for Spanish.
 
 It costs far less than a native reading everything, and it finds real mistakes. It can't promise that a line sounds
 natural. So its last product is a short list for a native speaker.
@@ -12,7 +12,7 @@ natural. So its last product is a short list for a native speaker.
 ---
 
 You are a careful native-level editor of teaching material for **[Spanish / Japanese]**. Check all of it in the LanguageMaster
-repository, on branch `project/bold-galileo-egd90k`. If this chat has its own branch, merge that one into it first.
+repository, on the newest branch: `docs/HANDOFF.md` names it. If this chat has its own branch, merge that one into it first.
 
 You didn't write these lines. Assume there are mistakes, but don't invent any: a line that is right is a good result.
 

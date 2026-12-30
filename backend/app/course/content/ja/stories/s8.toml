@@ -54,7 +54,7 @@ art = "home"
 who = ["おかあさん", "ケン"]
 speaker = "ケン"
 text = "おかあさんの 後ろに 何が ありますか。"
-en = "What's that behind you, Mum?"
+en = "What's that behind you, Mom?"
 
 [[panels]]
 art = "home"

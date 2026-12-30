@@ -42,8 +42,8 @@ Rules without a link are Claude's own knowledge of standard grammar, not looked 
 
 1. **Too few accepted answers.** By far the most common. Japanese drops what is clear, and a learner who did so was marked wrong.
    Someone who typed *taberu* for "to eat" was wrong too.
-2. **Furigana on a piece of a sentence.** 何, 中 and 十分 have several readings, and the app reads each tile, option and gap sentence
-   without its neighbours. The cases in the course are worked around; the cause is in the shared code (part 4).
+2. **Furigana on a piece of a sentence.** 何, 中 and 十分 have several readings, and the app read each tile, option and gap sentence
+   without its neighbours. Both the cases in the course and the cause are fixed (part 4).
 3. **Memory hooks chosen by spelling, not by sound** (*house*, *hill*, the letter *i*).
 
 ## 2. For a native speaker
@@ -93,16 +93,14 @@ About 20 minutes. For each line: would you say it there? If not, what would you 
 - **Not certain:** two web searches, on あれは だれですか and on サービスです, settled nothing, so those lines went to part 2 unchanged.
 - `docs/METHOD_TEST.md` and `docs/LEARNER_TEST.md` contain no Japanese.
 
-## 4. For the shared code and the other docs (not changed here)
+## 4. The shared code and the other docs (fixed afterwards)
 
-1. **Yes passes for no.** `answers.py` forgives long vowels, so *un* (yes) counts as "almost" for *ううん* (no), and the other way round. Long vowels
-   that make another word should be wrong.
-2. **Another word passes as a typo.** One letter off counts as "almost": それは なんですか for これは なんですか, わたしが for わたしは. In Japanese
-   that letter is often the thing being tested. Particles and これ / それ / あれ should be excepted.
-3. **Furigana without context.** `exercises.py` reads tiles, options and gap sentences piece by piece. Reading the full sentence and cutting it up
-   would fix 何, 中, 上 and 十分 for good. A test could compare the pieces with the whole, as was done by hand here.
-4. **Romaji spacing.** "dou mo arigatou", "ka sa" (かさ), "oyoi da", "ni mo" (にも), "dou shimashitaka", but "arigatou gozaimasu" next to "ohayougozaimasu".
-5. **British and American English** are mixed: the units say *movie* and *color*, the stories *film* and *Mum*.
-6. **`docs/HANDOFF.md`** says that every dialogue has 4 lines, the learner's being 2 and 4. ja-02 has 3.
-7. **`docs/CONTENT_REVIEW.md` and `docs/HANDOFF.md`** name an older branch than the one with the newest work.
-8. **The tests didn't start** in this session until `backports.zstd` was installed: it is in `pyproject.toml`, but was missing from the environment.
+1. **Yes passed for no.** *un* for *ううん* is now wrong, and the learner reads why. The same goes for any long vowel that makes another word of the course.
+2. **Another word passed as a typo.** これ / それ, は / が, 飲んで / 読んで and the like are now wrong. A slip that isn't a word (*gakuse*) is still "almost".
+   A word the checker doesn't know still passes as a slip.
+3. **Furigana without context.** Tiles, options and gap sentences are now read as in the full sentence, and a test compares the two.
+4. **Romaji spacing.** Fixed: *doumo arigatou*, *ohayou gozaimasu*, *kasa*, *oyoida*, *dou shimashita ka*. *ni mo* was right: textbooks write it apart.
+5. **British and American English.** The Japanese stories now say *movie* and *Mom*, like the units. Spanish story 11 still says *film* twice.
+6. **ja-02** had a dialogue of three lines; it now has a fourth: そうですか。よろしくおねがいします。
+7. **Branch names** in `HANDOFF.md` and `CONTENT_REVIEW.md` are up to date. The download link in `LEARNER_TEST.md` still points to the older branch.
+8. **The missing `backports.zstd`** was no fault: the session installs its packages before the newest branch is merged in.

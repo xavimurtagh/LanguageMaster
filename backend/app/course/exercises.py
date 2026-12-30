@@ -93,6 +93,29 @@ def _ruby(lang: str, text: str) -> list[dict] | None:
     return annotate(text, "ja")
 
 
+def _part(lang: str, whole: str, begin: int, end: int) -> dict:
+    """A piece of a sentence, read as it is read there: 何 is なに in 何を食べますか and
+    なん in 何ですか, and nothing but the sentence can tell."""
+    text = whole[begin:end]
+    alone = _t(lang, text)
+    if "ruby" not in alone:
+        return alone
+    cut, at = [], 0
+    for seg in annotate(whole, lang) or []:
+        start, at = at, at + len(seg["t"])
+        if at <= begin or start >= end:
+            continue
+        if start < begin or at > end:
+            if seg["furi"]:
+                return alone  # one reading runs across the edge: it can't be divided
+            seg = {**seg, "t": whole[max(start, begin):min(at, end)]}
+        cut.append(seg)
+    said = lambda segs: "".join(s["furi"] or s["t"] for s in segs)
+    if said(cut) == said(alone["ruby"]):
+        return alone
+    return {**alone, "ruby": cut, "roma": _roma(lang, said(cut))}
+
+
 def _t(lang: str, text: str) -> dict:
     """A piece of target-language text, with romaji (and furigana over any
     kanji) for Japanese."""
@@ -287,12 +310,30 @@ def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
 # -- sentences ---------------------------------------------------------------
 
 
+def _tile_ruby(lang: str, phrase: Phrase) -> dict[str, list[dict]]:
+    """Furigana for a phrase's tiles, as they are read in the phrase."""
+    out, at = {}, 0
+    for t in content.phrase_tokens(phrase):
+        begin = phrase.text.find(t, at)
+        if begin < 0:
+            ruby = _ruby(lang, t)
+        else:
+            at = begin + len(t)
+            ruby = _part(lang, phrase.text, begin, at).get("ruby")
+        if ruby:
+            out.setdefault(t, ruby)
+    return out
+
+
 def build_sentence(ctx: Ctx, phrase: Phrase, pool: list[Phrase], skill="sentence") -> dict:
     tokens = content.phrase_tokens(phrase)
     others = [t for p in pool if p is not phrase for t in content.phrase_tokens(p)]
     extra = _pick(ctx, others, tokens, k=2 if len(tokens) < 6 else 3)
     tiles = tokens + extra
     ctx.rng.shuffle(tiles)
+    ruby: dict[str, list[dict]] = {}
+    for p in (phrase, *pool):  # this phrase's own reading comes first
+        ruby = {**_tile_ruby(ctx.lang, p), **ruby}
     return {
         "id": ctx.next_id("tiles"),
         "kind": "tiles",
@@ -300,7 +341,7 @@ def build_sentence(ctx: Ctx, phrase: Phrase, pool: list[Phrase], skill="sentence
         "instruction": "Build the sentence",
         "prompt": _en(phrase.en),
         "tiles": tiles,
-        "tile_ruby": {t: r for t in set(tiles) if (r := _ruby(ctx.lang, t))},
+        "tile_ruby": {t: ruby[t] for t in set(tiles) if t in ruby},
         "answer": tokens,
         "full": _t(ctx.lang, phrase.text),
         "lang": ctx.lang,
@@ -343,12 +384,30 @@ def _speak(ctx: Ctx, text: str, en: str) -> dict:
     }
 
 
+def _gap_text(lang: str, c: Cloze) -> dict:
+    """The sentence with its gap, each side read as in the full sentence."""
+    out = _t(lang, c.sentence)
+    if "ruby" not in out:
+        return out
+    before, after = c.sentence.split("___")
+    whole = before + c.options[c.answer] + after
+    sides = [_part(lang, whole, 0, len(before)), _part(lang, whole, len(whole) - len(after), len(whole))]
+    ruby = [s for side in sides for s in (*side.get("ruby", [{"t": side["text"], "furi": None, "roma": None}]),
+                                          {"t": "___", "furi": None, "roma": None})][:-1]
+    said = lambda segs: "".join(s["furi"] or s["t"] for s in segs)
+    if said(ruby) == said(out["ruby"]):
+        return out
+    return {**out, "ruby": ruby, "roma": _roma(lang, said(ruby))}
+
+
 def gap(ctx: Ctx, c: Cloze) -> dict:
+    at = c.sentence.index("___")
+    options = [_part(ctx.lang, c.sentence.replace("___", o), at, at + len(o)) for o in c.options]
     return _choose(
         ctx, "grammar", "Fill the gap",
-        {**_t(ctx.lang, c.sentence), "en": c.en},
-        _t(ctx.lang, c.options[c.answer]),
-        [_t(ctx.lang, o) for i, o in enumerate(c.options) if i != c.answer],
+        {**_gap_text(ctx.lang, c), "en": c.en},
+        options[c.answer],
+        [o for i, o in enumerate(options) if i != c.answer],
         explain=c.explain,
         full=_t(ctx.lang, c.sentence.replace("___", c.options[c.answer])),
     )

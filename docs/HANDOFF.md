@@ -1,7 +1,8 @@
 # LanguageMaster: handoff for a new session
 
 Read this first in a new chat, then the two or three docs it names for your task. Repo: `xavimurtagh/LanguageMaster`.
-**All work is on branch `project/bold-galileo-egd90k`.** If your chat has a branch of its own, merge that one into it first,
+**The newest work is on two branches** (30 Dec 2026): `project/cool-ramanujan-17igmr` (the Japanese review and the answer checker; it
+includes everything up to Spanish unit 19) and `project/wonderful-turing-k6hea3` (Spanish, may have moved on). Merge both into yours first,
 and tell the owner which branch holds the newest work. No pull request unless asked. Last updated 30 Dec 2026.
 
 ## Now

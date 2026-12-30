@@ -1,6 +1,7 @@
 """The Learn path: content checks (run on every content edit), the answer
 checker, the lesson generator and the API."""
 
+import random
 import re
 import unicodedata
 
@@ -237,6 +238,17 @@ def test_spanish_accent_note_names_the_word():
     ("koohii wo kudasai", ["コーヒーを ください"], "almost"),
     ("konnichiha", ["こんにちは"], "almost"),
     ("tanaka", ["やまだ"], "wrong"),
+    # One letter away, but another word
+    ("un", ["ううん"], "wrong"),
+    ("ううん、行く", ["うん、行く。"], "wrong"),
+    ("sore wa nan desu ka", ["これは なんですか。"], "wrong"),
+    ("watashi ga gakusei desu", ["わたしは がくせいです。"], "wrong"),
+    ("mou ichido nonde kudasai", ["もういちど 読んで ください。"], "wrong"),
+    ("yomimashita", ["飲みました"], "wrong"),
+    # Still only a slip
+    ("ie, supeinjin desu", ["いいえ、スペインじんです。"], "almost"),
+    ("gakuse desu", ["がくせいです。"], "almost"),
+    ("kohi o kudasai", ["コーヒーを ください"], "almost"),
 ])
 def test_japanese_answers(answer, accepted, verdict):
     assert check("ja", answer, accepted)["verdict"] == verdict
@@ -714,6 +726,49 @@ def test_japanese_answers_typed_in_kanji(answer, expected):
 ])
 def test_romaji_is_spaced_like_a_textbook(text, roma):
     assert ja_romaji(text) == roma
+
+
+@pytest.mark.parametrize("text,roma", [
+    ("どうも ありがとうございます。", "doumo arigatou gozaimasu."),
+    ("おはようございます。", "ohayou gozaimasu."),
+    ("かさ", "kasa"),
+    ("うみで およいだ ことが ありますか。", "umi de oyoida koto ga arimasu ka."),
+    ("どうしましたか。", "dou shimashita ka."),
+    ("いま 何を していますか。", "ima nani o shite imasu ka."),
+])
+def test_romaji_spacing_of_short_words_and_set_phrases(text, roma):
+    assert ja_romaji(text) == roma
+
+
+def _said(piece: dict) -> str:
+    text = "".join(s["furi"] or s["t"] for s in piece["ruby"]) if piece.get("ruby") else piece["text"]
+    return re.sub(r"[\s、。？！「」]", "", text)
+
+
+def test_furigana_of_a_piece_is_the_one_it_has_in_the_sentence():
+    """何, 中, 上 and 十分 are read differently on their own."""
+    from app.course.content import Cloze, Phrase
+    from app.course.exercises import Ctx, build_sentence, gap
+
+    def ctx():
+        return Ctx("ja", random.Random(0))
+
+    item = gap(ctx(), Cloze(sentence="本は かばんの 中___ あります。", options=["に", "を"], answer=0, en="x", explain="x"))
+    assert _said(item["prompt"]) == "ほんはかばんのなか___あります"
+    assert "naka" in item["prompt"]["roma"]
+    item = gap(ctx(), Cloze(sentence="___が いちばん はやいですか。", options=["だれ", "何"], answer=0, en="x", explain="x"))
+    assert {_said(c) for c in item["choices"]} == {"だれ", "なに"}
+    assert "nani" in {c["roma"] for c in item["choices"]}
+    phrase = Phrase(text="何を 食べますか。", en="x", tokens=["何", "を", "食べます", "か"])
+    item = build_sentence(ctx(), phrase, [phrase])
+    assert item["tile_ruby"]["何"][0]["furi"] == "なに"
+
+    for unit in content.units("ja"):
+        for g in unit.grammar:
+            for c in g.practice:
+                item = gap(ctx(), c)
+                right = item["choices"][item["answer"]]
+                assert _said(item["prompt"]).replace("___", _said(right)) == _said(item["full"]), c.sentence
 
 
 @pytest.mark.parametrize("lang,variant", COURSES)
