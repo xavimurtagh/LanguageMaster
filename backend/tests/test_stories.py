@@ -25,7 +25,7 @@ def _said(s):
 
 
 def test_both_courses_have_stories():
-    assert {s.id for s in STORIES} == {*(f"es-s{n}" for n in range(1, 8)), *(f"ja-s{n}" for n in range(1, 7))}
+    assert {s.id for s in STORIES} == {*(f"es-s{n}" for n in range(1, 12)), *(f"ja-s{n}" for n in range(1, 11))}
 
 
 @pytest.mark.parametrize("s", [s for s in STORIES if s.lang == "es"], ids=_sid)

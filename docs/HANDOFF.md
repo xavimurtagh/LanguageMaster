@@ -22,7 +22,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   screenshots of touched screens, and a code-review pass before each commit.
 - Be **frugal with credits**: no fan-out of many agents; do small, verified steps.
 
-## Where it stands (all working, 930 backend tests passing)
+## Where it stands (all working, 954 backend tests passing)
 - **Learn path** (`/`, home): 17 kana sets, then **18 Spanish and 14 Japanese units, A1 to A2**, with 54 kanji shown with furigana.
   - Each unit has 5 lessons: words ×2, grammar, phrases, conversation.
   - Exercise types: choose (meaning, word, listening, gap-fill), tiles, type, speak.

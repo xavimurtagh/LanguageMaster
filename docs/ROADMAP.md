@@ -7,7 +7,7 @@ step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 - **Course size:** 18 Spanish units teach 216 words; 14 Japanese units teach 168 words plus kana and 54 kanji.
   That is a good start on A1–A2, not a road to fluency.
 - **Only Spanish unit 1** has the story-first format. The learner test decides whether the rest follow.
-- **Picture stories:** 7 Spanish, 6 Japanese. Enough to try the idea, not enough to live on. The newest 8 (one per
+- **Picture stories:** 11 Spanish, 10 Japanese. Enough to try the idea, not enough to live on. The newest 16 (two per
   goal and language) haven't been read by a native speaker.
 - **Kai is locked** ("comes later"): too slow without a strong graphics card. Stories with questions take that
   place. Unlock with `LM_KAI=true`; ask learners first whether they miss free conversation.
@@ -20,7 +20,7 @@ step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 2. **Before charging:** a native speaker from Spain records the course. It is 703 lines, about 2,700
    words. Get a written licence for app use, and a second voice (one woman, one man) for dialogues.
    Computer voices stay for Kai and for text made on the spot. The same for Japanese (758 lines). The goal stories
-   add 83 Spanish and 67 Japanese lines to that.
+   add 165 Spanish and 149 Japanese lines to that.
 3. **Shadowing mode** in Speak: hear a line, say it *with* the voice, then hear both one after the other.
 
 ## 2. Start where you belong
@@ -35,12 +35,11 @@ The learner can start one unit earlier, start over or retake it.
 
 ## 3. Your reason for learning
 **Done, first version:** the home page asks once, under the next lesson: a trip, family or a partner, work, shows and
-music, or just curious (`course/goals.py`). It then shows a **side trip** (a picture story for that goal, inside the free
-units) and the units that will help most. Changeable in Me; Kai uses it too when switched on.
+music, or just curious (`course/goals.py`). It then shows a **side trip** (a picture story for that goal: the first
+inside the free units, the second after units 7–10, in Plus) and the units that will help most. Changeable in Me; Kai uses it too when switched on.
 - **The order of units stays the same for everyone.** Checked: from unit 7 on, each Spanish unit reuses words from almost
   every unit before it (9 to 27 of them), and grammar builds the same way. Reordering would break lessons.
-- **Next:** a second side trip per goal after unit 10, then one after 15, so the goal keeps paying off (and gives Plus
-  something each learner wants).
+- **Next:** a third side trip per goal, in the A2 units (after 13–15), so the goal keeps paying off.
 - **Exams** (DELE, JLPT) aren't offered as a goal until the course has exam practice and reaches those levels.
 
 ## 4. Moment cards: the Anki idea, without the copyright problem

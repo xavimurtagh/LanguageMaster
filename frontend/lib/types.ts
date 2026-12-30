@@ -294,7 +294,7 @@ export interface LessonItemBase {
 }
 
 export type DayTime = "morning" | "afternoon" | "night";
-export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert";
+export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert" | "cinema";
 /** One picture: a place and one or two people, `speaker` being the one who talks. */
 export type Picture = { art: SceneArtName; time: DayTime | null; who: string[]; speaker: string };
 export type SceneLine = LText & { speaker: string; en: string; time: DayTime | null };

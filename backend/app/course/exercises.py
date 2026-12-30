@@ -30,7 +30,7 @@ from app.languages import variants as lang_variants
 # Whose lines a man reads; everyone else's are read by a woman. The names are characters of the course.
 _MEN = frozenset((
     "Andrés", "Camarero", "Carlos", "Cliente", "Diego", "Javier", "Lucas", "Luis", "Martín", "Mateo",
-    "Mesero", "Pablo", "Paciente", "Pedro", "Tom", "Tomás", "けん", "ケン", "たなか",
+    "Mesero", "Pablo", "Paciente", "Pedro", "Tom", "Tomás", "けん", "ケン", "たなか", "えきいん",
 ))
 
 

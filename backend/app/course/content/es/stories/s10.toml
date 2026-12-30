@@ -1,0 +1,95 @@
+id = "es-s10"
+after = 7
+goal = "work"
+title = "¡La reunión!"
+title_en = "The meeting!"
+about = "Ana gives the best talk of her life. There is one small problem."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Ana"
+text = "Diego, ¿qué hora es?"
+en = "Diego, what time is it?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Diego"
+text = "Son las diez y media. ¡La reunión!"
+en = "It's half past ten. The meeting!"
+glossed = [["la reunión", "the meeting"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Ana"
+text = "¡Ay! Buenos días. Soy Ana y trabajo en una oficina."
+en = "Oh! Good morning. I'm Ana and I work in an office."
+glossed = [["¡ay!", "oh!"], ["una oficina", "an office"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Ana"
+text = "Hablo español y estudio japonés. Leo mucho."
+en = "I speak Spanish and I study Japanese. I read a lot."
+glossed = [["hablo", "I speak"], ["estudio", "I study"], ["japonés", "Japanese (the language)"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Diego"
+text = "Ana… ¡no hay sonido!"
+en = "Ana… there's no sound!"
+glossed = [["no hay sonido", "there's no sound"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Ana"
+text = "¿No? ¿Y ahora?"
+en = "No? And now?"
+glossed = [["ahora", "now"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Diego"
+text = "Ahora sí. Pero son las once. ¡Hasta luego!"
+en = "Now, yes. But it's eleven o'clock. See you later!"
+glossed = [["ahora sí", "now it works"], ["pero", "but"], ["son las once", "it's eleven o'clock"]]
+
+[[questions]]
+text = "¿A qué hora es la reunión?"
+en = "What time is the meeting?"
+options = ["A las diez y media", "A las once", "A las doce"]
+panel = 1
+
+[[questions]]
+text = "¿Qué estudia Ana?"
+en = "What does Ana study?"
+options = ["Japonés", "Español", "Música"]
+panel = 3
+
+[[questions]]
+text = "¿Qué problema hay?"
+en = "What's the problem?"
+options = ["No hay sonido", "No hay reunión", "No hay café"]
+panel = 4
+
+[turn]
+speaker = "Diego"
+text = "¡Hola! ¿Dónde trabajas?"
+en = "Hi! Where do you work?"
+say = "I work in an office."
+reply = "Trabajo en una oficina."
+after = "¡Qué bien! Yo también."
+after_en = "Great! Me too."

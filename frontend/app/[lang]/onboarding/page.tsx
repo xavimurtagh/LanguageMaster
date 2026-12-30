@@ -43,7 +43,9 @@ export default function PlacementPage() {
   const [step, setStep] = useState<PlacementStep | null>(null);
   const [course, setCourse] = useState<Course | null>(null); // the result, once saved
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  // The buttons are in the page before its code is: off until they work, or a quick tap is lost.
+  const [busy, setBusy] = useState(true);
+  useEffect(() => setBusy(false), []);
   const seed = useRef(0);
   const retry = useRef<() => void>(() => undefined);
 

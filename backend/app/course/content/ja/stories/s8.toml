@@ -1,0 +1,91 @@
+id = "ja-s8"
+after = 7
+goal = "family"
+title = "おいしい おかし"
+title_en = "Delicious sweets"
+about = "Ana brings sweets from Spain. Ken comes home a little too late."
+
+[[panels]]
+art = "home"
+who = ["おかあさん", "アナ"]
+speaker = "アナ"
+text = "スペインの おかしです。どうぞ。"
+en = "These are sweets from Spain. Here you are."
+glossed = [["おかし", "sweets, snacks"], ["どうぞ", "here you are; go ahead"]]
+
+[[panels]]
+art = "home"
+who = ["おかあさん", "アナ"]
+speaker = "おかあさん"
+text = "ありがとうございます。とても おいしいです！"
+en = "Thank you. They're delicious!"
+
+[[panels]]
+art = "home"
+who = ["おかあさん", "アナ"]
+speaker = "アナ"
+text = "ケンさんは おかしが すきですか。"
+en = "Does Ken like sweets?"
+
+[[panels]]
+art = "home"
+who = ["おかあさん", "アナ"]
+speaker = "おかあさん"
+text = "いいえ、あまり すきじゃないです。"
+en = "No, not very much."
+
+[[panels]]
+art = "home"
+who = ["おかあさん", "ケン"]
+speaker = "ケン"
+text = "ただいま！あ、おかしですか。とても すきです！"
+en = "I'm home! Oh, are those sweets? I love them!"
+glossed = [["ただいま", "I'm home"]]
+
+[[panels]]
+art = "home"
+who = ["おかあさん", "ケン"]
+speaker = "おかあさん"
+text = "いいえ、おかしは ありません。"
+en = "No, there are no sweets."
+
+[[panels]]
+art = "home"
+who = ["おかあさん", "ケン"]
+speaker = "ケン"
+text = "おかあさんの 後ろに 何が ありますか。"
+en = "What's that behind you, Mum?"
+
+[[panels]]
+art = "home"
+who = ["おかあさん", "ケン"]
+speaker = "おかあさん"
+text = "これは 本です。とても おいしい 本です！"
+en = "It's a book. A very tasty book!"
+
+[[questions]]
+text = "これは どこの おかしですか。"
+en = "Where are the sweets from?"
+options = ["スペインの おかしです", "日本の おかしです", "アメリカの おかしです"]
+panel = 0
+
+[[questions]]
+text = "ケンさんは おかしが すきですか。"
+en = "Does Ken like sweets?"
+options = ["はい、とても すきです", "いいえ、あまり すきじゃないです", "いいえ、きらいです"]
+panel = 4
+
+[[questions]]
+text = "おかあさんの 後ろに 何が ありますか。"
+en = "What is behind Ken's mother?"
+options = ["おかしが あります", "本が あります", "かばんが あります"]
+panel = 7
+
+[turn]
+speaker = "おかあさん"
+text = "おかしは すきですか。どうぞ。"
+en = "Do you like sweets? Go ahead."
+say = "Yes, I like them a lot. Thank you."
+reply = "はい、とても すきです。ありがとうございます。"
+after = "どうぞ、どうぞ。"
+after_en = "Please, go ahead."

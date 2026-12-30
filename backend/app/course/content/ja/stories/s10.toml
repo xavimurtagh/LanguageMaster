@@ -1,0 +1,97 @@
+id = "ja-s10"
+after = 9
+goal = "media"
+title = "ねこの えいが"
+title_en = "The cat film"
+about = "Ana likes cats. Yumi knows just the film."
+
+[[panels]]
+art = "cafe"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+text = "アナさん、ねこが すきですか。"
+en = "Ana, do you like cats?"
+
+[[panels]]
+art = "cafe"
+who = ["ゆみ", "アナ"]
+speaker = "アナ"
+text = "はい、とても すきです。"
+en = "Yes, I love them."
+
+[[panels]]
+art = "cafe"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+text = "土曜日に いっしょに ねこの えいがを みませんか。"
+en = "Shall we watch a cat film together on Saturday?"
+
+[[panels]]
+art = "cafe"
+who = ["ゆみ", "アナ"]
+speaker = "アナ"
+text = "いいですね。みましょう！"
+en = "That sounds nice. Let's!"
+glossed = [["いいですね", "that sounds nice"]]
+
+[[panels]]
+art = "cinema"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "アナ"
+text = "とても 大きい ねこですね。"
+en = "That's a very big cat, isn't it?"
+glossed = [["ね", "isn't it?"]]
+
+[[panels]]
+art = "cinema"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+text = "はい。いま、いえの 上に います。"
+en = "Yes. Now it's on top of the house."
+glossed = [["いま", "now"], ["いえ", "house"]]
+
+[[panels]]
+art = "cinema"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "アナ"
+text = "ゆみさん、これは こわい えいがですか。"
+en = "Yumi, is this a scary film?"
+glossed = [["こわい", "scary"]]
+
+[[panels]]
+art = "cinema"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+text = "はい！あ、アナさんの 後ろに います！"
+en = "Yes! Oh, it's behind you!"
+
+[[questions]]
+text = "何曜日に えいがを みますか。"
+en = "What day do they watch the film?"
+options = ["土曜日に みます", "日曜日に みます", "金曜日に みます"]
+panel = 2
+
+[[questions]]
+text = "ねこは 小さいですか。"
+en = "Is the cat small?"
+options = ["いいえ、大きいです", "はい、小さいです", "はい、とても 小さいです"]
+panel = 4
+
+[[questions]]
+text = "どんな えいがですか。"
+en = "What kind of film is it?"
+options = ["こわい えいがです", "スペインの えいがです", "いぬの えいがです"]
+panel = 6
+
+[turn]
+speaker = "ゆみ"
+text = "日曜日に いっしょに えいがを みませんか。"
+en = "Shall we watch a film together on Sunday?"
+say = "That sounds nice. Let's watch it."
+reply = "いいですね。みましょう。"
+after = "日曜日に、いっしょに！"
+after_en = "Sunday, together!"

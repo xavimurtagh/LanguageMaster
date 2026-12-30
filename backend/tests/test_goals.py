@@ -21,6 +21,7 @@ def test_every_goal_has_something_behind_it(lang, goal):
     assert set(ids) & billing.free_unit_ids(lang), "something to start with before Plus"
     trips = [s for s in content.stories(lang) if s.goal == goal]
     assert trips and any(s.after <= billing.FREE_UNITS for s in trips), "a side trip in the free units"
+    assert any(s.after > billing.FREE_UNITS for s in trips), "and one further on"
 
 
 def test_kai_can_name_every_goal():
@@ -46,8 +47,8 @@ def test_choosing_a_goal(client):
     chosen = client.put("/api/learn/goal", json={"lang": "es", "goal": "travel"}).json()
     after = course(client)
     assert after["goal"] == chosen and chosen["id"] == "travel"
-    assert [s["id"] for s in chosen["stories"]] == ["es-s4"] and "es-05" in chosen["units"]
-    assert not chosen["stories"][0]["locked"]
+    assert [s["id"] for s in chosen["stories"]] == ["es-s4", "es-s8"] and "es-05" in chosen["units"]
+    assert [s["locked"] for s in chosen["stories"]] == [False, True]
     assert after["path"] == before["path"] and after["recommended"] == before["recommended"]
     assert course(client, "ja")["goal"] is None
     shelf = client.get("/api/learn/stories?lang=es").json()

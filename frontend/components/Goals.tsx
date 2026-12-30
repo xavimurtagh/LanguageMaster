@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
-import StoryCard from "@/components/StoryCard";
+import StoryCard, { storyHref, storyState } from "@/components/StoryCard";
 import { api } from "@/lib/api";
 import { COURSES, type CourseCode, coursePath } from "@/lib/course";
 import { GOALS, saveGoal } from "@/lib/goals";
@@ -66,6 +66,9 @@ export default function GoalSection({ course, lang }: { course: Course; lang: Co
   const units = goal.units
     .map((id) => course.path.find((n) => n.id === id))
     .filter((n): n is Extract<CourseNode, { type: "unit" }> => n?.type === "unit");
+  // The next side trip gets the picture; the others wait in a list below it.
+  const next = goal.stories.find((s) => !s.done) ?? goal.stories.at(-1);
+  const others = goal.stories.filter((s) => s !== next);
   return (
     <section className="goal" aria-labelledby="goal-title" ref={answer} tabIndex={-1}>
       <div className="goal-head">
@@ -73,9 +76,31 @@ export default function GoalSection({ course, lang }: { course: Course; lang: Co
         <a href={coursePath(lang, "/progress#goal")}>Change</a>
       </div>
       <div className="goal-body">
-        {goal.stories.map((s) => (
-          <StoryCard key={s.id} story={s} lang={lang} tag="Side trip" />
-        ))}
+        {next && (
+          <div>
+            <StoryCard story={next} lang={lang} tag="Side trip" />
+            {others.length > 0 && (
+              <ul className="goal-units goal-trips" aria-label="Other side trips">
+                {others.map((s) => (
+                  <li key={s.id}>
+                    <a href={storyHref(s, lang)}>
+                      <span className="goal-mark" aria-hidden="true">
+                        <Icon name={s.done ? "check" : s.locked ? "lock" : "story"} size={16} />
+                      </span>
+                      <span>
+                        <b lang={lang}>{s.title}</b>
+                        <small>
+                          {storyState(s)}
+                          {s.locked && " · Plus"}
+                        </small>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
         <div>
           <h3>Units that will help you most</h3>
           <ul className="goal-units">

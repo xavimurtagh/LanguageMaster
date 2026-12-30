@@ -178,7 +178,7 @@ class Unit(Overridable):
         return self.id.split("-")[0]
 
 
-Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini", "hotel", "home", "office", "concert"]
+Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini", "hotel", "home", "office", "concert", "cinema"]
 
 
 class Panel(Line):

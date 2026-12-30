@@ -37,6 +37,7 @@ Object.assign(CAST, {
   たなか: { skin: "#e6b88e", hair: "#8d8a86", top: GREEN, style: "short", glasses: true },
   フロント: { skin: "#f0c9a2", hair: INK, top: INDIGO, style: "bun" },
   おかあさん: { skin: "#efc79f", hair: "#8d8a86", top: "#8cc5a0", style: "bun" },
+  えきいん: { skin: "#e6b88e", hair: INK, top: "#4d6a8f", style: "short" },
   てんいん: { skin: "#eabf95", hair: INK, top: SUN, style: "bun", apron: true },
 } satisfies Record<string, Look>);
 const SOMEONE: Look = { skin: "#d29a6e", hair: INK, top: SUN, style: "short" };
@@ -329,6 +330,27 @@ function Backdrop({ art, time }: { art: SceneArtName; time: DayTime }) {
         </g>
       </>
     );
+  if (art === "cinema")
+    return (
+      <>
+        <rect width="400" height="190" fill="#3a1f33" />
+        {/* Seen from the screen: the projector's beam, and the rows behind them. */}
+        <path d="M194 26-30 190h460L206 26z" fill="#f7e3a6" opacity="0.22" />
+        <g {...s}>
+          <path d="M0 0h34c4 40-4 80-20 112H0zM400 0h-34c-4 40 4 80 20 112h14z" fill={RED} />
+          <path d="M170 12h60v26h-60z" fill="#6d4630" />
+          <circle cx="200" cy="25" r="8" fill={SUN} />
+          {[62, 108, 154, 200, 246, 292, 338].map((x) => (
+            <path key={x} d={`M${x - 19} 104V84a10 10 0 0 1 10-10h18a10 10 0 0 1 10 10v20z`} fill="#8e2f2a" />
+          ))}
+          <circle cx="62" cy="68" r="12" fill={INK} />
+          <circle cx="338" cy="68" r="12" fill={INK} />
+          {[38, 92, 146, 200, 254, 308, 362].map((x) => (
+            <path key={x} d={`M${x - 23} 150v-28a12 12 0 0 1 12-12h22a12 12 0 0 1 12 12v28z`} fill={RED} />
+          ))}
+        </g>
+      </>
+    );
   return (
     <>
       <Sky time={time} />
@@ -359,6 +381,15 @@ function Front({ art }: { art: SceneArtName }) {
         <rect x="-4" y="164" width="408" height="34" fill="#6d4630" />
         <path d="M184 164a16 16 0 0 1 32 0z" fill={SUN} />
         <path d="M178 164h44M200 148v-5" strokeLinecap="round" />
+      </g>
+    );
+  if (art === "cinema")
+    return (
+      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+        <path d="M180 150a9 9 0 0 1 8-13 10 10 0 0 1 14-5 10 10 0 0 1 13 8 8 8 0 0 1 5 10z" fill="#fbe7a8" />
+        <path d="M176 150h48l-6 44h-36z" fill={PAPER} />
+        <path d="M188 150l3 44M200 150v44M212 150l-3 44" stroke={RED} strokeWidth="6" />
+        <path d="M176 150h48l-6 44h-36z" fill="none" />
       </g>
     );
   if (art !== "cafe" && art !== "party") return null;
