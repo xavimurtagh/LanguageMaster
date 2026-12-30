@@ -4,7 +4,7 @@
 do they remember at least as much of it the next day?
 
 **You need:** 5 people, the laptop, a quiet room, and three days in a row for each person: about 50 minutes,
-about 60 minutes, and a 5-minute video call. The minutes are an estimate; your rehearsal will show the real ones.
+about 60 minutes, and a 10-minute video call. The minutes are an estimate; your rehearsal will show the real ones.
 
 ## Who to ask
 People who know **a little** Spanish. Complete beginners can't follow unit 5, and good speakers learn nothing from it.
@@ -14,7 +14,7 @@ Check by phone. They fit if they can answer at least 3 of these 4, however slowl
 A message you can send:
 
 > Hi! I'm building an app for learning Spanish and I need honest people to try it. It takes about 50 minutes one
-> day, an hour the next, and a 5-minute video call the day after. You only need a little Spanish. I'm testing the
+> day, an hour the next, and a 10-minute video call the day after. You only need a little Spanish. I'm testing the
 > app, not you. Are you in?
 
 ## Before the first person
@@ -63,6 +63,13 @@ the right place, and times every lesson for you.
 ### Day 3
 
 By video, without practice: day 2's role-play. This is its "next day" score. Hold the cards up to the camera.
+
+Then three questions about something else: people who know a bit but are stuck. Write down their words, and don't
+mention what we plan to build.
+
+- "When did you last speak Spanish with someone? What happened?"
+- "What have you tried since school, and why did you stop?"
+- "Have you ever paid for anything to learn a language? What, and was it worth it?"
 
 ## The role-plays
 Speak normally. Give the hint only after 10 seconds of silence.
