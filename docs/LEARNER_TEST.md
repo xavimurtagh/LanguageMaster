@@ -19,14 +19,20 @@ a 5-minute call the next day.
 3. Ask a Spanish speaker to read the list at the end.
 
 ## The session
-Open a **new private window for each person**, so everyone starts from zero.
+**Between people, close every private window, then open a new one.** While one is still open, the next
+person carries on where the last one stopped. You know it worked when the app asks "Which Spanish?".
+
+**Answer "Which Spanish?" yourself, before you hand over the laptop,** and pick the same one for all five:
+the one your Spanish speaker (below) speaks. The rest is theirs. The home page also has a placement test,
+stories and "What are you learning Spanish for?". Don't explain them. If someone wanders off, write down
+where they went, and after a minute say: "Please do the first lesson."
 
 1. **Say this (1 min).** "We're testing the app, not you. If something is confusing, that's what I
    need to know. Please think out loud. I can't help while you're using it." Ask if you may take
    notes. Don't write down their name: call them A, B, C, D, E.
 2. **Before (2 min).** Do the role-play below once. Most will score close to 0. That is the
    comparison: without it you can't say what the app taught.
-3. **Use the app (20–25 min).** Give them the link and say only: "Please do the first two lessons."
+3. **Use the app (20–25 min).** Give them the laptop and say only: "Please do the first two lessons."
    Write down the start and end time of each lesson, and every time they stop, sigh, go back, or ask
    you something. **Don't help.** If they are stuck for a full minute, help and write "stuck".
 4. **Straight after (3 min).** Close the laptop. Do the role-play again.
@@ -150,7 +156,8 @@ If a download is interrupted, start it again and it carries on where it stopped.
 **5. Check it before anyone arrives.** Do lessons 1 and 2 out loud, on battery and charger as you'll
 use it. You should hear every line, and the coach should answer within a few seconds.
 
-**6. Afterwards**, delete `backend/learner-test.db`: it holds the testers' progress. Recordings of
+**6. Afterwards**, delete `backend/learner-test.db`: it holds the testers' progress. If
+you brought an Anki deck of your own, delete the `backend/card-media` folder too. Recordings of
 their voice are never stored.
 
 **To update to a newer version**, download the ZIP again and unzip it into the same place, choosing

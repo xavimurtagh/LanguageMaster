@@ -19,7 +19,10 @@ PORT = 8000
 def problems(site: Path, port: int) -> list[str]:
     """What would stop the test, each with what to do about it."""
     found = []
-    if any(find_spec(m) is None for m in ("uvicorn", "faster_whisper", "kokoro_onnx")):
+    needed = ["uvicorn", "faster_whisper", "kokoro_onnx"]
+    if sys.version_info < (3, 14):  # built in from 3.14
+        needed += ["backports", "backports.zstd"]
+    if not all(find_spec(m) for m in needed):  # stops at the first one missing
         found.append("The speech parts aren't installed. Run the set-up's pip install line, "
                      "and start this with the .venv's python.")
     if not (site / "es" / "index.html").is_file():
