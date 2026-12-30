@@ -76,6 +76,7 @@ term = "todo derecho"
 meaning = "straight ahead"
 example = "El parque está todo derecho."
 example_en = "The park is straight ahead."
+es_ES = { term = "todo recto", example = "El parque está todo recto." }
 
 [[grammar]]
 title = "Hay or está?"
@@ -123,6 +124,7 @@ examples = [
   ["Está cerca del parque.", "It's near the park."],
   ["La farmacia está a la derecha.", "The pharmacy is on the right."],
 ]
+es_ES = { explanation = "Ask **¿Dónde está…?** + the place. Answer with **cerca de** (near), **lejos de** (far from), **a la derecha** (on the right), **a la izquierda** (on the left) or **todo recto** (straight ahead). **de + el** always becomes **del**: *cerca del parque*." }
 
 [[grammar.practice]]
 sentence = "El banco está cerca ___ parque."
@@ -153,7 +155,7 @@ accept = ["¿Dónde queda el banco?"]
 [[phrases]]
 text = "¿Hay una farmacia cerca?"
 en = "Is there a pharmacy nearby?"
-accept = ["¿Hay una farmacia cerca de aquí?", "¿Hay una farmacia por aquí?"]
+accept = ["¿Hay una farmacia cerca de aquí?", "¿Hay una farmacia por aquí?", "¿Hay alguna farmacia cerca?", "¿Hay alguna farmacia por aquí?"]
 
 [[phrases]]
 text = "Está a la derecha."
@@ -189,3 +191,4 @@ en = "And the supermarket? Is it far?"
 speaker = "Mateo"
 text = "No, está todo derecho, cerca del parque."
 en = "No, it's straight ahead, near the park."
+es_ES = { text = "No, está todo recto, cerca del parque." }

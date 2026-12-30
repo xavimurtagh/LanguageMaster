@@ -158,7 +158,7 @@ accept = ["¿Dónde vives tú?", "¿Tú dónde vives?"]
 [[phrases]]
 text = "Vivo en Bogotá con mi familia."
 en = "I live in Bogotá with my family."
-accept = ["Yo vivo en Bogotá con mi familia."]
+accept = ["Yo vivo en Bogotá con mi familia.", "Vivo con mi familia en Bogotá.", "Yo vivo con mi familia en Bogotá."]
 
 [[phrases]]
 text = "Hablo un poco de español."

@@ -82,7 +82,7 @@ title = "Colors and adjectives agree"
 explanation = """
 Adjectives usually go **after** the noun and match it. Words ending in **-o** change to **-a** \
 for feminine nouns and add **-s** for plurals: *el vestido rojo, la camisa roja, los zapatos \
-rojos*. Words ending in **-e** or a consonant, like *grande* or *azul*, are the same for \
+rojos*. Most words ending in **-e** or a consonant, like *grande* or *azul*, are the same for \
 masculine and feminine; their plural adds **-s** after a vowel and **-es** after a consonant: \
 *grandes, azules*.
 """
@@ -159,11 +159,12 @@ en = "How much are these shoes?"
 [[phrases]]
 text = "Me gusta este vestido rojo."
 en = "I like this red dress."
+accept = ["A mí me gusta este vestido rojo.", "Este vestido rojo me gusta."]
 
 [[phrases]]
 text = "Los pantalones me quedan bien."
 en = "The pants fit me well."
-accept = ["Me quedan bien los pantalones."]
+accept = ["Me quedan bien los pantalones.", "El pantalón me queda bien."]
 
 [[phrases]]
 text = "¡Qué caro!"
@@ -184,6 +185,7 @@ en = "Yes, a lot. Do you have one in black?"
 speaker = "Vendedora"
 text = "Sí, en negro y en blanco. Cuesta veinte dólares."
 en = "Yes, in black and in white. It's twenty dollars."
+es_ES = { text = "Sí, en negro y en blanco. Cuesta veinte euros.", en = "Yes, in black and in white. It's twenty euros." }
 
 [[dialogue]]
 speaker = "Cliente"

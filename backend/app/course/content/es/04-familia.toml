@@ -124,14 +124,17 @@ explain = "Asking 'you' → tienes."
 [[phrases]]
 text = "Tengo un hermano y una hermana."
 en = "I have a brother and a sister."
+accept = ["Yo tengo un hermano y una hermana.", "Tengo una hermana y un hermano."]
 
 [[phrases]]
 text = "Mi madre se llama Rosa."
 en = "My mother's name is Rosa."
+accept = ["Mi mamá se llama Rosa.", "El nombre de mi madre es Rosa."]
 
 [[phrases]]
 text = "¿Tienes hermanos?"
 en = "Do you have siblings?"
+accept = ["¿Tú tienes hermanos?", "¿Tienes hermanos o hermanas?"]
 
 [[phrases]]
 text = "Mi familia es grande."
@@ -140,6 +143,7 @@ en = "My family is big."
 [[phrases]]
 text = "Mi padre es de Ecuador."
 en = "My father is from Ecuador."
+accept = ["Mi papá es de Ecuador."]
 
 [[dialogue]]
 speaker = "Sara"

@@ -131,20 +131,22 @@ explain = "A feeling right now → estar: está."
 [[phrases]]
 text = "¿Cómo estás?"
 en = "How are you?"
+accept = ["¿Cómo estás tú?", "¿Qué tal?", "¿Qué tal estás?", "¿Cómo está?", "¿Cómo está usted?"]
 
 [[phrases]]
 text = "Estoy muy bien, gracias."
 en = "I'm very well, thank you."
+accept = ["Muy bien, gracias.", "Yo estoy muy bien, gracias."]
 
 [[phrases]]
 text = "Estoy un poco cansado."
 en = "I'm a little tired."
-accept = ["Estoy un poco cansada."]
+accept = ["Estoy un poco cansada.", "Yo estoy un poco cansado.", "Yo estoy un poco cansada."]
 
 [[phrases]]
 text = "Hoy estoy contento."
 en = "Today I'm happy."
-accept = ["Estoy contento hoy.", "Hoy estoy contenta.", "Estoy contenta hoy."]
+accept = ["Estoy contento hoy.", "Hoy estoy contenta.", "Estoy contenta hoy.", "Hoy estoy feliz.", "Estoy feliz hoy."]
 
 [[phrases]]
 text = "Más o menos, ¿y tú?"

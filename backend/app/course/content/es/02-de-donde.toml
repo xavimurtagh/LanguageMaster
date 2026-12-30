@@ -87,7 +87,7 @@ word for "I" or "you": *Soy de Perú* is enough.
 examples = [
   ["Soy de Argentina.", "I'm from Argentina."],
   ["¿Eres de Bogotá?", "Are you from Bogotá?"],
-  ["Carlos es de Cuba.", "Carlos is from Cuba."],
+  ["Carlos es de México.", "Carlos is from Mexico."],
 ]
 
 [[grammar.practice]]
@@ -132,23 +132,27 @@ explain = "Lucía is a woman → peruana."
 [[phrases]]
 text = "¿De dónde eres?"
 en = "Where are you from?"
+accept = ["¿De dónde eres tú?", "¿Tú de dónde eres?"]
 
 [[phrases]]
 text = "Soy de México, ¿y tú?"
 en = "I'm from Mexico, and you?"
+accept = ["Yo soy de México, ¿y tú?"]
 
 [[phrases]]
 text = "Yo también soy de Lima."
 en = "I'm from Lima too."
-accept = ["También soy de Lima."]
+accept = ["También soy de Lima.", "Soy de Lima también.", "Yo soy de Lima también."]
 
 [[phrases]]
 text = "No, no soy de España."
 en = "No, I'm not from Spain."
+accept = ["No, yo no soy de España."]
 
 [[phrases]]
 text = "Ella es mexicana."
 en = "She is Mexican."
+accept = ["Es mexicana."]
 
 [[dialogue]]
 speaker = "Lucía"

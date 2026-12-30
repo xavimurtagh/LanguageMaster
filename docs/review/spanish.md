@@ -16,3 +16,11 @@ Line ids are the ones `scripts/content_sheet.py` prints, counting from 0.
 | es-05.mission.turns[3] | "Eso es todo, gracias" wasn't understood | It ends the order, like *nada más* | A normal way to finish an order | Accept |
 | es-01.grammar[0].practice[1] | options llamas / llamo / **llaman** | llamas / llamo / **llama** | *¿Cómo te llaman?* is a correct question ("What do people call you?"), so two options were right | Wrong |
 | es-06.words[1, 3, 4, 5], grammar[0] | pesos | euros, only in Spain's version | Spain's money. "El té cuesta cincuenta euros" would be absurd, so that one is "Tengo cincuenta euros" | Spain |
+| es-02.grammar[0].examples[2] | Carlos es de Cuba | Carlos es de México | Carlos says "Soy de México" in stories 2 and 4 | Wrong |
+| es-10.grammar[0] | "Words ending in -e or a consonant … are the same for masculine and feminine" | "Most words ending in …" | *español / española*, *trabajador / trabajadora* do change | Wrong |
+| es-08.words[11], grammar[1], dialogue[3] | todo derecho | todo recto, only in Spain's version | Spain says *todo recto* ([Sublearn](https://sublearn.com/learn/es/phrases/es-todo-recto), a teaching site; no better source found) | Spain |
+| es-10.dialogue[2] | veinte dólares | veinte euros, only in Spain's version | Spain's money | Spain |
+| es-02.phrases[0–4] | only without *yo / tú / ella* (or only with it) | Both ways; "Soy de Lima también" | The pronoun is optional, and beginners often use it | Accept |
+| es-03.phrases[0–3] | one form | + ¿Qué tal?, ¿Cómo está usted?, "Muy bien, gracias", "Hoy estoy feliz", with *yo* | Normal answers to "How are you?", "I'm very well, thank you", "Today I'm happy" | Accept |
+| es-04.phrases[0, 1, 2, 4] | one form | + mi mamá, mi papá, "¿Tienes hermanos o hermanas?", with *yo / tú* | *Mamá / papá* are the everyday words in much of Latin America | Accept |
+| es-07.phrases[2], es-08.phrases[1], es-10.phrases[2, 3] | | + "Vivo con mi familia en Bogotá", "¿Hay alguna farmacia…?", "Este vestido rojo me gusta", "El pantalón me queda bien" | Same meaning, equally normal | Accept |
