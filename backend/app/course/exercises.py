@@ -25,17 +25,25 @@ from app.course.answers import ja_romaji
 from app.tutor.ruby import annotate
 from app.course.content import Cloze, Line, Phrase, Scene, Turn, Unit, Word
 from app.course.content import Story
+from app.languages import CastVoice
 from app.languages import variants as lang_variants
 
-# Whose lines a man reads; everyone else's are read by a woman. The names are characters of the course.
-_MEN = frozenset((
-    "Andrés", "Camarero", "Carlos", "Cliente", "Diego", "Javier", "Lucas", "Luis", "Martín", "Mateo",
-    "Mesero", "Pablo", "Paciente", "Pedro", "Tom", "Tomás", "けん", "ケン", "たなか", "えきいん",
-))
+# Everyone in the course has a voice of their own (languages.PITCH); a new name must be added here.
+VOICES: dict[str, CastVoice] = {
+    "Ana": "f", "Lucía": "f2", "Sofía": "f3", "Eva": "f3", "Marta": "f",
+    "Camila": "f3", "Clienta": "f", "Elena": "f2", "Médica": "f2", "Paula": "f", "Sara": "f3", "Valeria": "f",
+    "Vendedora": "f2",
+    "Carlos": "m", "Pedro": "m2", "Luis": "m2", "Diego": "m3",
+    "Andrés": "m", "Camarero": "m2", "Cliente": "m", "Javier": "m", "Lucas": "m3", "Martín": "m", "Mateo": "m3",
+    "Mesero": "m2", "Pablo": "m3", "Paciente": "m", "Tom": "m3", "Tomás": "m2",
+    "アナ": "f", "ゆみ": "f3", "てんいん": "f3", "フロント": "f2", "おかあさん": "f2",
+    "けん": "m", "ケン": "m", "たなか": "m2", "えきいん": "m3",
+}
 
 
-def voice_of(speaker: str) -> str:
-    return "m" if speaker in _MEN else "f"
+def voice_of(speaker: str) -> CastVoice:
+    return VOICES[speaker]
+
 
 LESSONS = [
     ("words1", "New words"),
@@ -461,14 +469,15 @@ def _in_scene(scene: Scene, term: str) -> tuple[str, str] | None:
 
 
 def _turn(ctx: Ctx, turn: Turn) -> dict:
-    after = {**_t(ctx.lang, turn.after), "en": turn.after_en or ""} if turn.after else None
+    voice = voice_of(turn.speaker)
+    after = {**_t(ctx.lang, turn.after), "en": turn.after_en or "", "voice": voice} if turn.after else None
     return {
         "id": ctx.next_id("speak"),
         "kind": "speak",
         "skill": "conversation",
         "instruction": f"Your turn: talk to {turn.speaker}",
         "prompt": {**_t(ctx.lang, turn.reply), "audio": own_words(turn.reply), "en": turn.say},
-        "cue": {**_t(ctx.lang, turn.text), "speaker": turn.speaker, "voice": voice_of(turn.speaker),
+        "cue": {**_t(ctx.lang, turn.text), "speaker": turn.speaker, "voice": voice,
                 "audio": turn.text, "en": turn.en},
         **({"after": after} if after else {}),
     }
@@ -583,7 +592,39 @@ def unit_lesson(unit: Unit, lesson: str, seed: int = 0) -> list[dict]:
         raise KeyError(lesson)
     ctx = Ctx(unit.lang, random.Random(f"{unit.id}:{lesson}:{seed}"))
     scene = _scene_of(unit, lesson)
-    return _scene_lesson(ctx, unit, scene) if scene else _BUILDERS[lesson](ctx, unit)
+    items = _scene_lesson(ctx, unit, scene) if scene else _BUILDERS[lesson](ctx, unit)
+    _give_voices(items, unit)
+    return items
+
+
+_SPAIN_TH = re.compile(r"z|c[eiéí]", re.I)
+
+
+def _give_voices(items: list[dict], unit: Unit) -> None:
+    """Who reads what. A line from a scene keeps its speaker (`voice`). A word is read by whoever
+    says it in the scene, or by a woman and a man in turn (`by`: unless the learner has picked a
+    voice to copy). What the learner should say in a conversation is left to that voice."""
+    lines = {l.text: voice_of(l.speaker) for s in unit.scenes for l in s.lines}
+    lines |= {l.text: voice_of(l.speaker) for l in unit.dialogue}
+
+    def speaker_of(said: str) -> CastVoice:
+        if unit.variant == "es-ES" and _SPAIN_TH.search(said):
+            return "m"  # the woman from Spain doesn't always make this sound (docs/REAL_MODELS.md)
+        heard = next((v for text, v in lines.items() if said.lower() in text.lower()), None)
+        return heard or ("f", "m")[sum(map(ord, said)) % 2]
+
+    for item in items:
+        if item.get("cue"):
+            continue
+        info = item.get("info", {})
+        texts = [item.get("prompt"), item.get("full"), *item.get("choices", []), *info.get("examples", [])]
+        for t in texts:
+            said = t and "voice" not in t and (t.get("audio") or (t["lang"] == unit.lang and t.get("text")))
+            if said:
+                t.update({"voice": lines[said]} if said in lines else {"by": speaker_of(said)})
+        if "example" in info:
+            said = info["example"]
+            info["example_voice"] = lines.get(said) or speaker_of(said)
 
 
 def _scene_of(unit: Unit, lesson: str) -> Scene | None:

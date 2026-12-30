@@ -79,7 +79,8 @@ export interface Variant {
 }
 
 /** The learner's variant of a course; all empty for a language without variants. */
-export type Voice = "f" | "m";
+/** A woman or a man to pick from; the numbered ones are other people in scenes and stories. */
+export type Voice = "f" | "m" | "f2" | "f3" | "m2" | "m3";
 
 export interface VariantState {
   variant: string | null;
@@ -305,6 +306,7 @@ export interface LText {
   en?: string;
   big?: boolean;
   voice?: Voice; // who says it, in a scene or story
+  by?: Voice; // who reads it, unless the learner has picked a voice
 }
 
 export interface LessonItemBase {
@@ -324,7 +326,7 @@ export type Picture = { art: SceneArtName; time: DayTime | null; who: string[]; 
 export type SceneLine = LText & { speaker: string; en: string; time: DayTime | null };
 
 export type LessonInfo =
-  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string }
+  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; example_voice?: Voice }
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }

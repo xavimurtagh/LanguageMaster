@@ -1,12 +1,12 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
 import { Portrait, SceneArt, SceneCard } from "@/components/Scene";
 import LessonDone from "@/components/LessonDone";
 import { api, errorText } from "@/lib/api";
-import { COURSES, coursePath } from "@/lib/course";
+import { COURSES, coursePath, isCourse } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
 import { autoPlay, autoPlayAll, inlineMarkdown, lessonHref, play, stopAudio } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
@@ -27,13 +27,13 @@ const SHEET: Record<Tone, { title: string; icon: "check" | "almost" | "cross" }>
   error: { title: "Couldn't check that", icon: "cross" },
 };
 
-function Audio({ lang, text, label = "Play", voice }: { lang: string; text: string; label?: string; voice?: Voice }) {
+function Audio({ lang, text, label = "Play", voice, by }: { lang: string; text: string; label?: string; voice?: Voice; by?: Voice }) {
   return (
     <span className="audio-btns">
-      <button className="icon-btn" aria-label={label} title="Listen" onClick={() => play(lang, text, { voice })}>
+      <button className="icon-btn" aria-label={label} title="Listen" onClick={() => play(lang, text, { voice, by })}>
         <Icon name="sound" size={20} />
       </button>
-      <button className="icon-btn slow-btn" aria-label={`${label} slowly`} onClick={() => play(lang, text, { slow: true, voice })}>
+      <button className="icon-btn slow-btn" aria-label={`${label} slowly`} onClick={() => play(lang, text, { slow: true, voice, by })}>
         Slow
       </button>
     </span>
@@ -155,7 +155,7 @@ function InfoCard({ item, lang, showRoma, onHeard }: { item: Extract<LessonItem,
           <span lang={lang}>
             <Furi text={info.term} ruby={info.ruby} />
           </span>
-          <Audio lang={lang} text={item.prompt?.audio ?? info.term} />
+          <Audio lang={lang} text={item.prompt?.audio ?? info.term} voice={item.prompt?.voice} by={item.prompt?.by} />
         </div>
         {showRoma && info.roma && <div className="romaji">{info.roma}</div>}
         <div className="info-meaning">{info.meaning}</div>
@@ -164,7 +164,7 @@ function InfoCard({ item, lang, showRoma, onHeard }: { item: Extract<LessonItem,
             <span lang={lang}>
               <Furi text={info.example} ruby={info.example_ruby} />
             </span>{" "}
-            <Audio lang={lang} text={info.example} label="Play example" />
+            <Audio lang={lang} text={info.example} label="Play example" voice={info.example_voice} />
           </div>
           {showRoma && info.example_roma && <div className="romaji">{info.example_roma}</div>}
           <div className="dim">{info.example_en}</div>
@@ -183,7 +183,7 @@ function InfoCard({ item, lang, showRoma, onHeard }: { item: Extract<LessonItem,
         <ul className="examples">
           {info.examples.map((ex, i) => (
             <li key={i}>
-              <Target t={ex} showRoma={showRoma} /> {ex.text && <Audio lang={lang} text={ex.text} />}
+              <Target t={ex} showRoma={showRoma} /> {ex.text && <Audio lang={lang} text={ex.text} voice={ex.voice} by={ex.by} />}
               <div className="dim">{ex.en}</div>
             </li>
           ))}
@@ -281,17 +281,17 @@ export function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: strin
     <div className="prompt">
       {listenOnly ? (
         <div className="listen-big">
-          <button className="play-big" aria-label="Play again" onClick={() => play(p.lang, p.audio!)}>
+          <button className="play-big" aria-label="Play again" onClick={() => play(p.lang, p.audio!, { voice: p.voice, by: p.by })}>
             <Icon name="sound" size={36} />
           </button>
-          <button className="icon-btn slow-btn" aria-label="Play slowly" onClick={() => play(p.lang, p.audio!, { slow: true })}>
+          <button className="icon-btn slow-btn" aria-label="Play slowly" onClick={() => play(p.lang, p.audio!, { slow: true, voice: p.voice, by: p.by })}>
             Slow
           </button>
         </div>
       ) : (
         <div className="prompt-text">
           <Target t={p} showRoma={showRoma && p.lang !== "en"} />
-          {p.audio && p.text && <Audio lang={p.lang === "en" ? lang : p.lang} text={p.audio} />}
+          {p.audio && p.text && <Audio lang={p.lang === "en" ? lang : p.lang} text={p.audio} voice={p.voice} by={p.by} />}
         </div>
       )}
       {p.en && item.kind !== "speak" && item.kind !== "type" && <div className="dim">{p.en}</div>}
@@ -378,6 +378,14 @@ export function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, {
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => ref.current?.focus(), []);
+  // "I don't know" while an answer is being checked: that answer no longer counts.
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = !locked;
+    return () => {
+      open.current = false;
+    };
+  }, [locked]);
   async function submit() {
     if (!value.trim() || busy) return;
     setBusy(true);
@@ -387,9 +395,10 @@ export function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ lang: item.answer_lang, answer: value, accepted: item.accepted, also: item.also ?? [] }),
       });
-      onResult(resp.ok ? await resp.json() : null);
+      const result = resp.ok ? await resp.json() : null;
+      if (open.current) onResult(result);
     } catch {
-      onResult(null);
+      if (open.current) onResult(null);
     } finally {
       setBusy(false);
     }
@@ -455,6 +464,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
   const [error, setError] = useState<string | null>(null);
   // In a conversation the words are recalled, not read out: they show on request, or after.
   const { cue, after } = item;
+  const [meaning, setMeaning] = useState(false); // of what was said to them
   const [shown, setShown] = useState(!cue);
   const text = item.prompt?.text ?? "";
   // Skipping on is allowed while a recording is checked: its result is then ignored.
@@ -479,7 +489,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
         if (gone.current) return;
         setResult(r);
         setShown(true);
-        if (r.total > 0 && after?.text) autoPlay(lang, after.text, { voice: cue?.voice });
+        if (r.total > 0 && after?.text) autoPlay(lang, after.text, { voice: after.voice });
         onDone();
       } catch {
         setError("Can't reach the server.");
@@ -487,18 +497,39 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
         setBusy(false);
       }
     },
-    [lang, text, after, cue, onDone],
+    [lang, text, after, onDone],
   );
   const rec = useRecorder(onAudio);
   return (
     <div className="speak-it">
-      {cue && <Said lang={lang} t={cue} speaker={cue.speaker} showRoma={showRoma} />}
-      {cue && <p className="say-goal">{item.prompt?.en}</p>}
+      {cue && (
+        <Said lang={lang} t={cue} speaker={cue.speaker} showRoma={showRoma}>
+          {meaning ? (
+            <span className="dim">{cue.en}</span>
+          ) : (
+            <button className="linklike" onClick={() => setMeaning(true)}>
+              What does it mean?
+            </button>
+          )}
+        </Said>
+      )}
+      {cue && (
+        <p className="say-goal">
+          <span className="label">
+            Answer {cue.speaker}
+            {isCourse(lang) && ` in ${COURSES[lang].name}`}
+          </span>
+          {item.prompt?.en}
+        </p>
+      )}
       {shown ? (
-        <div className="prompt-text">
-          <Target t={item.prompt!} showRoma={showRoma} big={!cue} />
-          <Audio lang={lang} text={item.prompt?.audio ?? text} />
-        </div>
+        <>
+          <div className="prompt-text">
+            <Target t={item.prompt!} showRoma={showRoma} big={!cue} />
+            <Audio lang={lang} text={item.prompt?.audio ?? text} voice={item.prompt?.voice} by={item.prompt?.by} />
+          </div>
+          {text.endsWith("…") && !result && <div className="dim">Say your own name where the dots are.</div>}
+        </>
       ) : (
         <button
           className="show-how"
@@ -507,11 +538,11 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
             autoPlay(lang, item.prompt?.audio ?? text);
           }}
         >
-          Show me how
+          Show me the words
         </button>
       )}
       {!cue && <div className="dim">{item.prompt?.en}</div>}
-      <HoldToTalk recorder={rec} busy={busy} label={result ? "Hold to say it again" : "Hold and say it"} quiet={result !== null} />
+      <HoldToTalk recorder={rec} busy={busy} label={result ? "Say it again" : "Tap and say it"} quiet={result !== null} />
       {(rec.error || error) && <div className="error small">{rec.error || error}</div>}
       {result && (
         <div className="speak-result" role="status">
@@ -521,19 +552,22 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
             </span>
           ))}
           <div className="dim small">
-            {result.total ? `${result.clear} of ${result.total} clear` : "Didn't catch that - try again."} · heard: “{result.heard}”
+            {result.total ? `${result.clear} of ${result.total} clear` : "Nothing came through clearly."}{result.heard && <> · heard: “{result.heard}”</>}
           </div>
+          {result.clear < Math.max(result.total, 1) && (
+            <div className="small">The microphone isn&apos;t always right. If you said it, go on.</div>
+          )}
         </div>
       )}
       {result && result.total > 0 && after && cue && (
-        <Said lang={lang} t={{ ...after, voice: cue.voice }} speaker={cue.speaker} showRoma={showRoma} />
+        <Said lang={lang} t={after} speaker={cue.speaker} showRoma={showRoma} />
       )}
     </div>
   );
 }
 
 /** A line someone says to the learner in a conversation. */
-function Said({ lang, t, speaker, showRoma }: { lang: string; t: LText; speaker: string; showRoma: boolean }) {
+function Said({ lang, t, speaker, showRoma, children }: { lang: string; t: LText; speaker: string; showRoma: boolean; children?: ReactNode }) {
   return (
     <div className="said">
       <Portrait name={speaker} />
@@ -542,6 +576,7 @@ function Said({ lang, t, speaker, showRoma }: { lang: string; t: LText; speaker:
         <span>
           <Target t={t} showRoma={showRoma} /> <Audio lang={lang} text={t.audio ?? t.text ?? ""} label={`Hear ${speaker}`} voice={t.voice} />
         </span>
+        {children}
       </div>
     </div>
   );
@@ -588,9 +623,9 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     if (item.kind === "info" && item.info.type === "dialogue")
       void autoPlayAll(lang, item.info.lines.map((l) => ({ text: l.text ?? "", voice: l.voice })));
     else if (item.kind === "info" && item.info.type === "word" && p?.audio)
-      void autoPlayAll(lang, [{ text: p.audio }, { text: item.info.example }]);
+      void autoPlayAll(lang, [{ text: p.audio, voice: p.voice, by: p.by }, { text: item.info.example, voice: item.info.example_voice }]);
     else if (item.kind === "speak" && item.cue?.audio) autoPlay(item.cue.lang, item.cue.audio, { voice: item.cue.voice });
-    else if (p?.audio) autoPlay(p.lang === "en" ? lang : p.lang, p.audio, { voice: p.voice });
+    else if (p?.audio) autoPlay(p.lang === "en" ? lang : p.lang, p.audio, { voice: p.voice, by: p.by });
   }, [item, lang]);
 
   useEffect(() => () => stopAudio(), []);
@@ -623,7 +658,19 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
       setQueue((q) => [...q, item]); // mistakes come back at the end
     }
     const say = aloud(item) ?? fb.audio;
-    if (sayable(say)) autoPlay(say.lang, say.text, { voice: say.voice });
+    if (sayable(say)) autoPlay(say.lang, say.text, { voice: say.voice, by: say.by });
+  }
+
+  function dontKnow() {
+    if (item.kind === "choose") {
+      setPicked(-1); // nothing picked: only the right one is marked
+      const right = item.choices[item.answer];
+      answered("wrong", { answer: right.text ?? "", roma: right.roma, note: item.explain, audio: aloud(item) });
+    } else if (item.kind === "tiles") {
+      answered("wrong", { answer: item.full?.text ?? "", roma: item.full?.roma, audio: item.full });
+    } else if (item.kind === "type") {
+      answered("wrong", { answer: item.accepted[0], audio: { text: item.accepted[0], lang: item.answer_lang } });
+    }
   }
 
   async function finish() {
@@ -844,7 +891,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
               <div>
                 Answer: <span lang={lang}>{feedback.answer}</span>
                 {feedback.roma && <span className="romaji"> {feedback.roma}</span>}
-                {sayable(feedback.audio) && <Audio lang={feedback.audio.lang} text={feedback.audio.text} voice={feedback.audio.voice} />}
+                {sayable(feedback.audio) && <Audio lang={feedback.audio.lang} text={feedback.audio.text} voice={feedback.audio.voice} by={feedback.audio.by} />}
               </div>
             )}
             {feedback.said?.text && (
@@ -872,9 +919,13 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
             </button>
           )
         )}
+        {/* Nobody should be stuck: the answer is shown, and the question comes back at the end. */}
+        {!feedback && (item.kind === "choose" || item.kind === "tiles" || item.kind === "type") && (
+          <button onClick={dontKnow}>I don&apos;t know</button>
+        )}
         {item.kind === "speak" && !feedback && (
           <button className={spoken ? "primary" : ""} onClick={advance}>
-            {spoken ? "Continue" : "Skip"}
+            {spoken ? "Continue" : "Skip this one"}
           </button>
         )}
       </div>

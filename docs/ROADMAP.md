@@ -2,6 +2,7 @@
 
 Written Dec 2026 from the owner's feedback after the first run on a Windows laptop. Order matters: each
 step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
+**After the first learner test, how lessons change as people improve is in `METHOD.md`; it comes first.**
 
 ## Where we are, honestly
 - **Course size:** 18 Spanish units teach 216 words; 14 Japanese units teach 168 words plus kana and 54 kanji.
@@ -15,7 +16,8 @@ step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 
 ## 1. A voice worth copying
 1. **Done:** Spain has its own two voices, from Spain; every course has a woman and a man to choose from (Me).
-   In scenes and stories each person keeps their own. The Spain woman sometimes turns *z* into *s*, so the man
+   Each person keeps their own in scenes, stories and every question about them. They are two actors per accent:
+   the others are the same two, deeper or higher (`PITCH` in `languages.py`), until more people are recorded. The Spain woman sometimes turns *z* into *s*, so the man
    is the default.
 2. **Before charging:** a native speaker from Spain records the course. It is 703 lines, about 2,700
    words. Get a written licence for app use, and a second voice (one woman, one man) for dialogues.
@@ -93,5 +95,5 @@ hearts; anything you hear can be kept; a wrong answer always ends with the right
 See `ADD_A_LANGUAGE.md`. Not before Spanish reaches B1.
 
 ## Order
-Learner test → scenes for units 2–5 → more
-stories → rest of A2 → paid launch → B1 Spanish.
+First learner test (**done**) → stop drilling known words → unit 5 pilot and "then and now" → second learner test →
+the other units → computer checks of every line → rest of A2 → paid launch on the web → the app stores → B1 Spanish.

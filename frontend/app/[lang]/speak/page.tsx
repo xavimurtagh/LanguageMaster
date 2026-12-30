@@ -212,7 +212,7 @@ export default function SpeakPage() {
                   </>
                 )}
               </div>
-              <HoldToTalk recorder={recorder} busy={busy} label="Hold and say it" />
+              <HoldToTalk recorder={recorder} busy={busy} label="Tap and say it" />
               {(recorder.error || error) && (
                 <p className="error-text" role="alert">
                   {recorder.error || error}

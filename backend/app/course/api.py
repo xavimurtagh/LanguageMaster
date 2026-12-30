@@ -16,7 +16,7 @@ from app import billing
 from app.auth import current_user, fair_use
 from app.config import settings
 from app.course import answers, content, exercises, goals, kana, placement
-from app.languages import LANGUAGES, LanguageConfig, Voice, find_variant, language_config, tts_speed, variant_state, variants
+from app.languages import LANGUAGES, CastVoice, LanguageConfig, find_variant, language_config, tts_speed, variant_state, variants
 from app.tutor.ruby import reading_of
 
 router = APIRouter(prefix="/api")
@@ -399,19 +399,19 @@ def set_known(body: KnownIn, request: Request, user: User) -> dict:
 _locks: dict[str, asyncio.Lock] = {}
 
 
-_VOICE_VERSION = 4
+_VOICE_VERSION = 5
 
 
 def _cache_path(cfg: LanguageConfig, text: str, speed: float) -> Path:
     # `_VOICE_VERSION` goes up when the same text is said better, so old audio isn't served.
-    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{cfg.tts_lang}|{cfg.tts_voice}|{speed}|{text}".encode()).hexdigest()
+    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{cfg.tts_lang}|{cfg.tts_voice}|{cfg.pitch}|{speed}|{text}".encode()).hexdigest()
     return Path(settings.audio_cache_dir) / cfg.code / f"{key[:2]}" / f"{key}.wav"
 
 
 @router.get("/audio")
 async def audio(
     request: Request, user: User, lang: str, text: str, slow: bool = False, variant: str | None = None,
-    voice: Voice | None = None,
+    voice: CastVoice | None = None,
 ) -> Response:
     """Course audio, made once and then served from disk. Text outside the
     course still works, but counts towards fair use and isn't kept. The app puts
@@ -433,6 +433,11 @@ async def audio(
         fair_use("speak", user)
         wav = await tts.synthesize(text, cfg, speed)
         return Response(content=wav, media_type="audio/wav")
+
+    if getattr(tts, "stands_in", lambda _cfg: False)(cfg):
+        # Never kept: it would go on sounding wrong after the right voice arrives.
+        return Response(content=await tts.synthesize(text, cfg, speed), media_type="audio/wav",
+                        headers={"Cache-Control": "no-store"})
 
     path = _cache_path(cfg, text, speed)
     if path.is_file():

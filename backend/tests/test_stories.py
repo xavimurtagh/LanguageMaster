@@ -127,7 +127,7 @@ def test_a_line_kept_from_a_story_comes_back_with_its_picture(client):
     client.post("/api/cards", json={"lang": "es", "term": line, "meaning_en": "Good night, Ana.", "example": ""})
     client.post("/api/cards", json={"lang": "es", "term": "gato", "meaning_en": "cat", "example": ""})
     cards = {c["term"]: c["picture"] for c in client.get("/api/review/due?lang=es").json()["cards"]}
-    assert cards[line]["speaker"] == "Pedro" and cards[line]["voice"] == "m" and cards["gato"] is None
+    assert cards[line]["speaker"] == "Pedro" and cards[line]["voice"] == "m2" and cards["gato"] is None
 
 
 def test_kai_comes_later_unless_switched_on(client, monkeypatch):
@@ -151,6 +151,59 @@ def test_each_voice_is_kept_apart_and_spain_has_its_own(client):
     assert len(paths) == 4
     assert client.get("/api/audio?lang=es&text=hola&voice=m").status_code == 200
     assert client.get("/api/audio?lang=es&text=hola&voice=x").status_code == 422
+
+
+def _speakers():
+    for lang in ("es", "ja"):
+        for u in content.units(lang):
+            yield [l.speaker for l in u.dialogue]
+            for s in u.scenes:
+                yield [l.speaker for l in s.lines]
+                yield [t.speaker for t in s.exchange]
+        for s in content.stories(lang):
+            yield [p.speaker for p in s.panels] + [s.turn.speaker]
+
+
+def test_everyone_has_a_voice_and_nobody_shares_it_in_a_conversation():
+    for people in _speakers():
+        who = {p: exercises.voice_of(p) for p in people}
+        assert len(set(who.values())) == len(who), who
+
+
+def test_a_line_is_always_read_by_the_one_who_says_it():
+    """The learner's own voice reads what they should say, never Ana's lines."""
+    for lang, variant in (("es", "es-ES"), ("es", "es-419"), ("ja", None)):
+        for u in content.units(lang, variant):
+            lines = {l.text: exercises.voice_of(l.speaker) for s in u.scenes for l in s.lines}
+            lines |= {l.text: exercises.voice_of(l.speaker) for l in u.dialogue}
+            for lesson in exercises.LESSON_IDS:
+                for item in exercises.unit_lesson(u, lesson):
+                    if item.get("cue"):
+                        assert "voice" not in item["prompt"] and "by" not in item["prompt"]
+                        continue
+                    for t in (item.get("prompt"), item.get("full"), *item.get("choices", [])):
+                        said = t and (t.get("audio") or (t["lang"] == lang and t["text"]))
+                        if said in lines:
+                            assert t["voice"] == lines[said], (item["id"], said)
+                        elif said:
+                            assert t["by"] in ("f", "f2", "f3", "m", "m2", "m3")
+
+
+def test_both_a_woman_and_a_man_teach_the_words():
+    by = {t["prompt"].get("by") for t in exercises.unit_lesson(content.units("es")[6], "words1") if t.get("prompt")}
+    assert {"f", "m"} <= by
+
+
+def test_the_wrong_voice_is_never_kept(client, monkeypatch, tmp_path):
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "audio_cache_dir", str(tmp_path / "a"))
+    tts = client.app.state.providers[2]
+    monkeypatch.setattr(type(tts), "stands_in", lambda self, cfg: True, raising=False)
+    r = client.get("/api/audio?lang=es&text=hola&voice=f")
+    assert r.status_code == 200 and r.headers["cache-control"] == "no-store" and not (tmp_path / "a").exists()
+    monkeypatch.setattr(type(tts), "stands_in", lambda self, cfg: False, raising=False)
+    assert client.get("/api/audio?lang=es&text=hola&voice=f").status_code == 200 and (tmp_path / "a").exists()
 
 
 def test_sentences_for_the_spain_voice():

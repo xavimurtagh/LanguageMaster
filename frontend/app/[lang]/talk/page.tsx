@@ -433,7 +433,7 @@ export default function ConversationPage() {
             </div>
 
             <div className="talk-controls">
-              <HoldToTalk recorder={recorder} disabled={!ready} label="Hold to talk" />
+              <HoldToTalk recorder={recorder} disabled={!ready} label="Tap and talk" />
               {recorder.error && (
                 <p className="error-text" role="alert">
                   {recorder.error}

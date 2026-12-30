@@ -684,6 +684,7 @@ a.button {
 .accent-key { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.15rem; background: var(--card); }
 .speak-it { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
 .say-goal { margin: 0.4rem 0 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
+.say-goal .label { display: block; margin-bottom: 0.2rem; }
 .show-how { min-height: 44px; }
 .said { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.7rem; width: 100%; }
 .said-bubble {
@@ -713,7 +714,7 @@ a.button {
 .scene-lines li.now .bubble { border-color: var(--outline); background: var(--sun-bg); }
 .scene-lines .bubble-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
 .bubble-tools { display: inline-flex; align-items: center; gap: 0.6rem; }
-.scene-lines .bubble .linklike { min-height: 44px; }
+.scene-lines .bubble .linklike, .said-bubble .linklike { min-height: 44px; justify-self: start; }
 .scene-lines .bubble .icon-btn { min-width: 44px; min-height: 44px; }
 .scene-gloss { padding-left: 0.8rem; border-left: 4px solid var(--sun); }
 .speak-result { display: flex; flex-wrap: wrap; gap: 0.4rem; }

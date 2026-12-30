@@ -2,6 +2,10 @@ from dataclasses import dataclass, replace
 from typing import Literal
 
 Voice = Literal["f", "m"]  # the learner picks a woman's or a man's voice
+# In scenes everyone has a voice of their own. We have one woman and one man per accent, so the
+# others are the same two, deeper (2) or higher (3). A real recording can replace any of them.
+CastVoice = Literal["f", "f2", "f3", "m", "m2", "m3"]
+PITCH = {"f2": 0.89, "f3": 1.09, "m2": 0.88, "m3": 1.12}
 
 
 @dataclass(frozen=True)
@@ -16,11 +20,15 @@ class LanguageConfig:
     prompt_addendum: str
     level_note: str  # shown in UI next to CEFR levels
     variant: str | None = None  # e.g. "es-419" or "es-ES"; None for languages without variants
-    voice: Voice | None = None
+    voice: CastVoice | None = None
 
     @property
     def tts_voice(self) -> str:
-        return self.tts_voices[self.voice or next(iter(self.tts_voices))]
+        return self.tts_voices[self.voice[0] if self.voice else next(iter(self.tts_voices))]
+
+    @property
+    def pitch(self) -> float:
+        return PITCH.get(self.voice or "", 1.0)
 
 
 LANGUAGES: dict[str, LanguageConfig] = {
@@ -136,7 +144,7 @@ def variant_state(lang: str, chosen: str | None) -> dict:
     }
 
 
-def language_config(lang: str, variant: str | None = None, voice: Voice | None = None) -> LanguageConfig:
+def language_config(lang: str, variant: str | None = None, voice: CastVoice | None = None) -> LanguageConfig:
     """LANGUAGES[lang] in the learner's variant: its accent, voice and Kai's instructions."""
     base = replace(LANGUAGES[lang], voice=voice)
     v = find_variant(lang, variant)

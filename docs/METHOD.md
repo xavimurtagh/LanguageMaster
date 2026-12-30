@@ -1,0 +1,123 @@
+# The method: the help goes away
+
+Written Dec 2026 after the first learner test. Testers said it felt too much like Duolingo: a lot of the same
+thing, and little sense of getting anywhere. This is the plan for that, and for the owner's other notes.
+Nothing here is built unless it says **done**.
+
+## What is wrong, measured
+Counted from the generated lessons:
+
+| | Steps per unit | About one single word | Speaking steps | Lines of conversation |
+|---|---|---|---|---|
+| Spanish unit 1 (scenes) | 117 | 57% | 29 | 33 |
+| Spanish units 2 to 18 | 75 to 78 | 63 to 65% | 3 | 4 |
+| Japanese units 1 to 14 | 73 to 102 | 48 to 67% | 3 | 3 or 4 |
+
+**Unit 18 is the same lesson as unit 2 with other words.** A learner can't feel progress because the app never
+asks more of them. Unit 1 has the best story and speaking, but also the most steps.
+
+## The idea
+Repetition stays, but its form changes: from *the same word in the same drill* to *the same word in a new
+situation*. Each stage takes one kind of help away.
+
+| | 1. With help (units 1–4) | 2. Less help (5–10) | 3. On your own (11–18) |
+|---|---|---|---|
+| Story | short scene, line by line | 1-minute episode, heard first without text | 2-minute episode at natural speed |
+| New words | taught one at a time | met in the episode; tap the ones you need | guessed first, then checked |
+| Drills | every new word | only words you missed or tapped | none in the lesson; Review carries them |
+| Questions | in English | in simple Spanish or Japanese | in the language, about why, not only what |
+| Speaking | say it, then answer from memory | answer, then retell the episode in 3 sentences | a mission with a surprise in it |
+| Text on screen | shown | after listening | only when asked for |
+
+**Rules**
+1. **Never drill what is known.** Right first time in two different kinds of step: the word leaves the lesson and
+   goes to Review.
+2. **One story, not 18 topics.** Ana, Carlos and Lucía have a story that runs through the course, and each
+   episode ends on something unsettled. Wanting to know what happens is the pull, instead of a streak.
+3. **Old words come back in new episodes.** A test checks that each episode reuses words from earlier units.
+4. **Every unit ends in a mission:** order the meal, find the flat, calm the neighbour. Something goes wrong
+   (no table, wrong bus). This works without AI: a few branches, each with accepted answers.
+5. **Tell the same story again, faster.** Retelling something with less time each round helps fluency.
+
+## Progress you can feel
+- **Then and now:** every few units, an old episode plays again at full speed without text. "In week 1 you
+  needed 9 lines explained. Today: 1." The number is counted, never invented.
+- **Hear yourself:** the unit 1 conversation recorded again at units 5 and 10, played one after the other.
+  Off unless the learner turns it on, and kept on their own device, because today we promise that recordings are thrown away.
+- **"You can now…"** ticked by doing the mission, not by finishing screens.
+- **The app looks quieter** as help goes: fewer buttons, bigger pictures.
+
+## Build it in this order
+1. **Stop drilling known words** (rule 1), in all 32 units. Code only, no new content.
+2. **Pilot unit 5 as stage 2:** episode, drills only for misses, retelling, mission. It is the last free unit, so
+   it is also what people see just before they decide to pay.
+3. **Then and now**, using unit 1's scenes after unit 5.
+4. Test with 5 people against today's unit 5. **Keep it if** at least 4 of 5 prefer it *and* they can say at
+   least as much the next day without help. Otherwise change it before converting more units.
+5. Units 2–4 as scenes, 6–10 as stage 2, then 11–18 as stage 3.
+
+**What the evidence says:** reading and listening to a lot of understandable language, spaced practice, and
+repeated retelling each have research behind them. No study tests this exact mix, so step 4 matters.
+
+## Pronunciation help
+Hearing the difference comes first, then making it.
+1. **Sound cards**, about 12 for Spanish and 10 for Japanese: a drawing of the mouth, the nearest English
+   sound, a memory hook, two words that differ only in that sound (*pero / perro*). Examples: Spanish *r* is the
+   quick *tt* in American "butter"; Spain's *z* is the *th* in "think"; Japanese *tsu* is the end of "cats" plus *u*.
+2. **Shown when needed:** the first time a word has the sound, and when the coach hears it go wrong.
+3. **Which one did you hear?** Ten seconds, with different voices.
+4. **Shadowing:** hear a line, say it with the voice, then hear both one after the other.
+Kana already have memory hooks. Words get them only where a good one exists; a forced one is worse than none.
+
+## Checking the language without a native for every line
+One reader has blind spots, and whoever wrote a line reads what they meant. So use different checks:
+1. **Second reading** by a separate pass that sees only the Spanish or Japanese, not the intended English.
+2. **Translate back** with an independent model; compare with the English we meant.
+3. **Rules:** a grammar and spelling checker; readings from a dictionary for Japanese.
+4. **Real use:** is the phrase found in text written by natives? Rare or absent means doubtful.
+5. **"Something's wrong with this line"** button in every lesson.
+Lines that all checks agree on ship. **A native reads only the doubtful ones, plus unit 1 and every line that is
+sold as a mission.** For Japanese that turns 758 lines into a short list. These checks find mistakes; they don't
+prove that a line sounds natural, so say "checked by computer" until a person has read it.
+
+## For people who don't speak English
+Teaching Spanish to Germans needs **no new voice and no new course**: only the explanations change.
+- **Size:** about 4,900 words of English in the Spanish course and 4,000 in the Japanese, plus the app's screens.
+- **Steps:** (1) move all screen texts into one file per language; (2) let each course text hold several
+  languages; (3) translate; (4) *rewrite* grammar notes and sound cards, since comparisons with English don't help a
+  Japanese speaker; (5) check as above.
+- **Competition:** since April 2025 Duolingo offers its seven most popular non-English courses in all 28 of its
+  languages, mostly at beginner level. So "exists in German" isn't enough. "Takes you further, in German" is.
+- **Order:** do steps 1 and 2 early (cheap now, dear later), translate after the method is proven. First Spanish for
+  German speakers, then French; Spanish for Japanese speakers later. Teaching *English* is a bigger market, but a new course.
+
+## App Store and Google Play
+1. **Online first**, with accounts and payments: the apps talk to the same server.
+2. **Works on phones in the browser**, including recording on iPhones: we record only in WebM today, which older
+   Safari versions don't offer.
+3. **Wrap it as an app** (for example with Capacitor). Apple often refuses apps that are only a website, so it needs
+   real app features: lessons offline, the phone's microphone, a reminder the learner sets.
+4. **Payments:** check both stores' current rules on selling subscriptions before building. Apple's small business
+   rate is 15%; put it into `BUSINESS_MODEL.md` when prices are fixed.
+5. **Google Play:** a new personal account must first run a test with at least 12 people for 14 days in a row.
+   Start gathering them early; the learner test is where to ask.
+6. **Also needed:** delete-my-account inside the app, privacy forms, screenshots, a support address, and the name
+   "Mono" checked as a trademark.
+**When:** after the pilot works and Spanish reaches the end of A2. First reviews stick.
+
+## The guide for learners
+One page, "How Mono works", linked from the home page and shown once after lesson 1, not before:
+1. **The method in three pictures:** with help, less help, on your own.
+2. **A good day, 15 minutes:** Review (5), one lesson (8), one story line said aloud (2).
+3. **Where things are:** Learn, Review, Read, Speak, Me; one sentence and one picture each.
+4. **What we can't do:** make you fluent alone. When to start talking to people, and how.
+Write it after the pilot, so that it describes what is really there.
+
+## Why us
+**"Mono takes the help away."** Other apps keep you tapping for years; here, each stage has less app and more
+Spanish. It only counts once steps 1 to 3 are built, because today it isn't true.
+- **Proof, not claims:** Then and now shows it to every learner.
+- **The reel, 15 seconds:** the same person and the same scene. *Day 1:* lost, subtitles on. *Day 30:* no subtitles,
+  answers aloud. Last line: "Same scene. No subtitles." Use real learners and real dates, with permission.
+- **Second reasons:** you choose Spain or Latin America, with different voices for different people; you can
+  bring your Anki deck; no streaks or lost hearts.

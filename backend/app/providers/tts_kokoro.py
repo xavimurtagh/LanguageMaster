@@ -50,6 +50,19 @@ def after_the_pause(samples, sample_rate: int, speed: float = 1.0):
     return samples[max(0, start - 3) * frame:]  # keep 30 ms, so the first sound isn't clipped
 
 
+def deeper_or_higher(wav: bytes, pitch: float) -> bytes:
+    """The same words from a different-sounding person: played slower (deeper) or faster
+    (higher). The voice was asked to speak that much faster or slower before, so the pace stays."""
+    import numpy as np
+
+    with wave.open(io.BytesIO(wav)) as w:
+        rate, x = w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+    if not len(x):
+        return wav
+    y = np.interp(np.arange(0, len(x) - 1, pitch), np.arange(len(x)), x) / 32768
+    return pcm_float_to_wav(y, rate)
+
+
 class KokoroTTS:
     """Kokoro-82M via ONNX: CPU-viable, Apache-2.0, speaks Spanish and Japanese.
     Requires the [speech] extra plus the two model files (see README)."""
@@ -79,7 +92,15 @@ class KokoroTTS:
         except Exception:
             pass  # Japanese extras not installed; Spanish still works
 
+    def stands_in(self, lang: LanguageConfig) -> bool:
+        """Is another voice speaking, because the right one isn't there?"""
+        return lang.tts_voice.startswith("piper:") and self._spain is None
+
     async def synthesize(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
+        wav = await self._speak(text, lang, speed / lang.pitch)
+        return wav if lang.pitch == 1 else await asyncio.to_thread(deeper_or_higher, wav, lang.pitch)
+
+    async def _speak(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
         if lang.tts_voice.startswith("piper:"):
             if self._spain is not None:
                 return await self._spain.synthesize(text, lang, speed)

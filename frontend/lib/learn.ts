@@ -49,17 +49,18 @@ export function pickVoice(lang: string, voice: Voice): void {
   } catch {} // private mode: the course's own voice
 }
 
-type Said = { slow?: boolean; variant?: string; voice?: Voice };
+/** `voice`: the person who says it. `by`: who reads it, unless the learner has picked a voice to copy. */
+type Said = { slow?: boolean; variant?: string; voice?: Voice; by?: Voice };
 
 /** Course audio is cached on the server and in the browser, so the same URL
  * for the same sentence matters: always build it here. Variant and voice are part of
  * it, so switching never plays the old one from the browser's cache. */
-export function audioUrl(lang: string, text: string, { slow, variant, voice }: Said = {}): string {
+export function audioUrl(lang: string, text: string, { slow, variant, voice, by }: Said = {}): string {
   const params = new URLSearchParams({ lang, text: text.replace(/〜/g, "") });
   if (slow) params.set("slow", "true");
   const v = variant ?? knownVariant(lang);
   if (v) params.set("variant", v);
-  const who = voice ?? pickedVoice(lang);
+  const who = voice ?? pickedVoice(lang) ?? by;
   if (who) params.set("voice", who);
   return `${BACKEND_URL}/api/audio?${params}`;
 }
@@ -111,10 +112,10 @@ export function autoPlay(lang: string, text: string, how: Said = {}): void {
 }
 
 /** Several lines one after the other; stops when anything else plays. */
-export async function autoPlayAll(lang: string, lines: { text: string; voice?: Voice }[]): Promise<void> {
+export async function autoPlayAll(lang: string, lines: { text: string; voice?: Voice; by?: Voice }[]): Promise<void> {
   if (!soundOn()) return;
   for (const l of lines) {
-    if (!(await playThrough(lang, l.text, { voice: l.voice }))) return;
+    if (!(await playThrough(lang, l.text, { voice: l.voice, by: l.by }))) return;
     const mine = current;
     await new Promise((r) => setTimeout(r, 350));
     if (current !== mine) return;

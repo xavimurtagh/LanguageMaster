@@ -128,7 +128,13 @@ drawing. Not proven yet: no learner has tried it, and a native speaker hasn't re
 The test decks were exported by Anki itself. Not in yet: Anki's text export, choosing the sound field.
 
 ## Next steps, in priority order
-**Read `docs/ROADMAP.md` first: it is newer than this list and sets the order.**
+**Read `docs/METHOD.md` and `docs/ROADMAP.md` first: they are newer than this list and set the order.**
+
+**Voices and speaking** (changed after the first learner test): `VOICES` in `exercises.py` gives everyone in the
+course a voice, and `_give_voices` marks each text with `voice` (its speaker) or `by` (unless the learner picked one). Add
+new names to `VOICES`. Audio made while the Spain voice is missing isn't kept. The microphone button works by
+tapping (it stops when the learner does) or holding; every question has "I don't know", every speaking step "Skip this one".
+
 1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
 2. **UI overhaul**, done (steps 1–9 of `UI_OVERHAUL.md`), and turning on Paddle (see BUSINESS_MODEL.md, Status).
 3. **Spain variant content**: more `es_ES` overrides and a native review (steps 1–6 done, see `SPANISH_VARIANTS.md`).
