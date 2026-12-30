@@ -1,5 +1,7 @@
 # Learner test: Spanish unit 1
 
+*Testing unit 5? Use [METHOD_TEST.md](METHOD_TEST.md); the set-up below is the same.*
+
 **The question:** after two lessons (about 15 minutes of learning, to be confirmed), can a complete
 beginner greet someone, say their name and ask for the other person's, out loud, without the app?
 And can they still do it the next day?

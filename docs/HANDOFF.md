@@ -135,6 +135,10 @@ the replayed unit needs scenes. `Replay.tsx` plays it, `ThenNow.tsx` ends it. `l
 scene were explained (the "meaning" link or a tapped word), sent by `LessonPlayer` only if the scene was heard or read; the first
 time counts (`store.first_helped`). Null means not counted: never show a number for it.
 
+**Testing with people:** `docs/METHOD_TEST.md` (unit 5 against unit 6). `scripts/learner_test.py` adds a page at `/test/`
+(`scripts/tester_page.py`, never part of the real app) that gives each person a prepared account and times the lessons.
+Wait for its result before converting units 6–18.
+
 **Anki import** (`/es/anki`, `/ja/anki`): `app/anki.py` reads the file (current and older format; treat it as hostile),
 `app/decks.py` guesses the fields and serves the endpoints, `app/card_media.py` keeps pictures and sounds, and
 `Store.let_in` brings waiting cards into review (10 new and 20 known a day, fewer if the last ones weren't reviewed).

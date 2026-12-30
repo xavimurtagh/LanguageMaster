@@ -65,8 +65,8 @@ situation*. Each stage takes one kind of help away.
    numbers, counted the same way: lines explained. The first time is counted from this version on, so whoever
    did unit 1 earlier sees no "then" number, and whoever was placed past unit 1 isn't offered it. Full speed was checked with
    computer ears: 32 of 33 lines understood in each accent. Japanese needs scenes in its unit 1 first.
-4. Test with 5 people who know a little Spanish (or have done units 1–4). Half do unit 5 first, half do unit 6, which
-   still has the old form; then they swap. **Keep it if** at least 4 of 5 prefer unit 5 *and* they can say at
+4. **Ready: the test** with 5 people who know a little Spanish, in [METHOD_TEST.md](METHOD_TEST.md). Some do unit 5 first,
+   some unit 6, which still has the old form; the next day they swap. **Keep it if** at least 4 of 5 prefer unit 5 *and* they can say at
    least as much of it the next day without help. Otherwise change it before converting more units.
 5. Units 2–4 as scenes, 6–10 as stage 2, then 11–18 as stage 3.
 

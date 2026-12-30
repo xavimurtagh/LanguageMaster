@@ -74,7 +74,7 @@ def _store(request: Request | WebSocket):
     return request.app.state.store
 
 
-def _start_session(request: Request, response: Response, user_id: str) -> None:
+def start_session(request: Request, response: Response, user_id: str) -> None:
     token = secrets.token_urlsafe(32)
     expires = datetime.now(timezone.utc) + timedelta(days=SESSION_DAYS)
     _store(request).create_session(user_id, token_hash(token), expires.isoformat(timespec="seconds"))
@@ -229,7 +229,7 @@ def me(request: Request, response: Response) -> dict:
     if user is None:
         fair_use("guest", client_ip(request))
         user = _store(request).create_user()
-        _start_session(request, response, user)
+        start_session(request, response, user)
     return _me(request, user)
 
 
@@ -264,7 +264,7 @@ def login(body: Credentials, request: Request, response: Response) -> dict:
     old = _session_token(request)
     if old:
         _store(request).delete_session(token_hash(old))
-    _start_session(request, response, account["id"])
+    start_session(request, response, account["id"])
     return _me(request, account["id"])
 
 
@@ -284,7 +284,7 @@ def recover(body: RecoverIn, request: Request, response: Response) -> dict:
     store = _store(request)
     store.set_password(account["id"], _hasher.hash(password), _hasher.hash(_norm_recovery(code)))
     store.delete_sessions(account["id"])
-    _start_session(request, response, account["id"])
+    start_session(request, response, account["id"])
     return {**_me(request, account["id"]), "recovery_code": code}
 
 

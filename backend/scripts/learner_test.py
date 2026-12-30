@@ -1,9 +1,10 @@
-"""Run the app with real voices on this laptop, for docs/LEARNER_TEST.md.
+"""Run the app with real voices on this laptop, for docs/LEARNER_TEST.md and docs/METHOD_TEST.md.
 
     python scripts/learner_test.py            (with the .venv's python)
 
 The same on Windows, Mac and Linux. Downloads the speech models the first time,
-then serves the built app at http://localhost:8000. Stop it with Ctrl+C.
+then serves the built app at http://localhost:8000, and the page that starts and times
+testers at http://localhost:8000/test/. Stop it with Ctrl+C.
 """
 
 import os
@@ -55,10 +56,15 @@ def main() -> int:
     import uvicorn
 
     print(f"\nStarting. When it says 'startup complete', open http://localhost:{PORT}/es/ in a private window.")
+    print(f"To test unit 5 with people (docs/METHOD_TEST.md), open http://localhost:{PORT}/test/ there instead.")
     print("The first start also downloads the speech recogniser (about 500 MB), so give it a few minutes.")
     print("Keep this window open. Ctrl+C stops the app.\n", flush=True)
     sys.path.insert(0, str(BACKEND))
-    uvicorn.run("app.main:app", host="127.0.0.1", port=PORT, log_level="info", access_log=False)
+    import tester_page  # beside this file
+    from app.main import app
+
+    tester_page.add_to(app)
+    uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="info", access_log=False)
     return 0
 
 
