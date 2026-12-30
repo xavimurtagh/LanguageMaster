@@ -105,7 +105,6 @@ class MockLLM:
             }
         ),
     }
-    PLACEMENT_JSON = json.dumps({"level_estimate": "B1"})
     STORIES = {
         "es": json.dumps(
             {
@@ -191,13 +190,14 @@ class MockLLM:
         for chunk in self.REPLY_CHUNKS[lang]:
             yield chunk
 
+    async def available(self) -> bool:
+        return True
+
     async def complete(
         self, messages: list[Message], json_mode: bool = False, temperature: float | None = None
     ) -> str:
         if json_mode:
             system = messages[0]["content"] if messages else ""
-            if "placement examiner" in system:
-                return self.PLACEMENT_JSON
             if "graded-reader author" in system:
                 return self.STORIES[self._lang(messages)]
             if "bilingual dictionary" in system:

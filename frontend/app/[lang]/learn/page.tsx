@@ -9,7 +9,7 @@ import { rememberVariant } from "@/lib/learn";
 import { useCourse } from "@/lib/useCourse";
 import type { Lesson } from "@/lib/types";
 
-/** One lesson: /es/learn/?unit=es-01&lesson=words1 or /ja/learn/?kana=h1 */
+/** One lesson: /es/learn/?unit=es-01&lesson=words1 /ja/learn/?kana=h1 /es/learn/?story=es-s1 or /es/learn/?then=es-01 */
 export default function LessonPage() {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -19,10 +19,16 @@ export default function LessonPage() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const kana = q.get("kana");
+    const story = q.get("story");
+    const then = q.get("then");
     const unit = q.get("unit");
     const name = q.get("lesson");
     const path = kana
       ? `/api/learn/kana/${encodeURIComponent(kana)}`
+      : story
+        ? `/api/learn/story/${encodeURIComponent(story)}`
+      : then
+        ? `/api/learn/then/${encodeURIComponent(then)}`
       : unit && name
         ? `/api/learn/lesson/${encodeURIComponent(unit)}/${encodeURIComponent(name)}`
         : null;
@@ -34,7 +40,14 @@ export default function LessonPage() {
     // A new shuffle each round, so practising again isn't a memory test of positions.
     const seed = round === 0 ? 0 : Math.floor(Math.random() * 1_000_000);
     api(`${path}?seed=${seed}`)
-      .then(async (r) => (r.ok ? r.json() : Promise.reject(await errorText(r))))
+      .then(async (r) => {
+        // A Plus unit for a free learner: the server says so, the paywall explains.
+        if (r.status === 402) {
+          window.location.replace(coursePath(course, "/plus"));
+          return new Promise<never>(() => undefined);
+        }
+        return r.ok ? r.json() : Promise.reject(await errorText(r));
+      })
       .then((l: Lesson) => {
         // A lesson opened under the other course (an old or hand-typed link): go to its own course.
         if (l.lang !== course && isCourse(l.lang)) {
@@ -61,7 +74,7 @@ export default function LessonPage() {
       {lesson && (
         <>
           <div className="lesson-title">
-            {lesson.unit ? `${lesson.unit.title} · ` : "Kana · "}
+            {lesson.story ? "Story · " : lesson.unit ? `${lesson.unit.title} · ` : "Kana · "}
             {lesson.title}
           </div>
           <LessonPlayer key={round} lesson={lesson} onRestart={() => setRound(round + 1)} />

@@ -74,7 +74,7 @@ def _store(request: Request | WebSocket):
     return request.app.state.store
 
 
-def _start_session(request: Request, response: Response, user_id: str) -> None:
+def start_session(request: Request, response: Response, user_id: str) -> None:
     token = secrets.token_urlsafe(32)
     expires = datetime.now(timezone.utc) + timedelta(days=SESSION_DAYS)
     _store(request).create_session(user_id, token_hash(token), expires.isoformat(timespec="seconds"))
@@ -138,8 +138,8 @@ class RateLimiter:
 limiter = RateLimiter()
 
 DAY = 86400
-# (limit, window seconds). Generous for real learning; there to keep a free,
-# donation-funded service affordable and to stop abuse.
+# (limit, window seconds). Generous for real learning; there to keep
+# the service affordable and to stop abuse.
 LIMITS = {
     "guest": (30, 3600),  # new guest accounts per IP per hour
     "login": (10, 900),  # sign-in / recovery attempts per IP and per username
@@ -149,8 +149,8 @@ LIMITS = {
     "turn": (600, DAY),  # conversation turns
     "assess": (400, DAY),  # pronunciation attempts
     "speak": (800, DAY),
-    "transcribe": (400, DAY),
-    "onboarding": (20, DAY),
+    "import": (10, DAY),  # Anki decks uploaded per learner, and
+    "import_ip": (20, 3600),  # per network and hour, as a new guest costs nothing
 }
 
 _MESSAGES = {
@@ -170,8 +170,7 @@ def fair_use(bucket: str, key: str) -> None:
             429,
             _MESSAGES.get(
                 bucket,
-                "You've reached today's fair-use limit for this - it resets tomorrow. "
-                "LanguageMaster is free and donation-funded; limits keep it free for everyone.",
+                "You've reached today's fair-use limit for this - it resets tomorrow.",
             ),
         )
 
@@ -230,7 +229,7 @@ def me(request: Request, response: Response) -> dict:
     if user is None:
         fair_use("guest", client_ip(request))
         user = _store(request).create_user()
-        _start_session(request, response, user)
+        start_session(request, response, user)
     return _me(request, user)
 
 
@@ -265,7 +264,7 @@ def login(body: Credentials, request: Request, response: Response) -> dict:
     old = _session_token(request)
     if old:
         _store(request).delete_session(token_hash(old))
-    _start_session(request, response, account["id"])
+    start_session(request, response, account["id"])
     return _me(request, account["id"])
 
 
@@ -285,7 +284,7 @@ def recover(body: RecoverIn, request: Request, response: Response) -> dict:
     store = _store(request)
     store.set_password(account["id"], _hasher.hash(password), _hasher.hash(_norm_recovery(code)))
     store.delete_sessions(account["id"])
-    _start_session(request, response, account["id"])
+    start_session(request, response, account["id"])
     return {**_me(request, account["id"]), "recovery_code": code}
 
 

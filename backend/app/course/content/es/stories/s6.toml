@@ -1,0 +1,102 @@
+id = "es-s6"
+after = 5
+goal = "work"
+title = "El primer día"
+title_en = "The first day"
+about = "Ana is nervous about meeting the boss. Luckily, someone has coffee."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Ana"
+text = "Buenos días. Soy Ana. Es mi primer día."
+en = "Good morning. I'm Ana. It's my first day."
+glossed = [["primer día", "first day"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Diego"
+text = "¡Buenos días, Ana! ¿Cómo estás?"
+en = "Good morning, Ana! How are you?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Ana"
+text = "Un poco nerviosa. Tengo una reunión con el jefe."
+en = "A little nervous. I have a meeting with the boss."
+glossed = [["nerviosa", "nervous"], ["una reunión", "a meeting"], ["el jefe", "the boss"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Diego"
+text = "¿Con el jefe? ¿Quieres un café?"
+en = "With the boss? Do you want a coffee?"
+glossed = [["quieres", "you want"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Ana"
+text = "Sí, un café con leche, por favor. ¿Cómo es el jefe?"
+en = "Yes, a coffee with milk, please. What is the boss like?"
+glossed = [["¿cómo es…?", "what is … like?"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Diego"
+text = "Es muy simpático. Hoy está muy contento."
+en = "He's very nice. Today he's very happy."
+glossed = [["simpático", "nice, friendly"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Ana"
+text = "¡Qué bien! ¿Cómo se llama?"
+en = "That's good! What's his name?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Ana"]
+speaker = "Diego"
+text = "Se llama Diego. Mucho gusto, Ana."
+en = "His name is Diego. Nice to meet you, Ana."
+
+[[questions]]
+text = "¿Cómo está Ana?"
+en = "How is Ana?"
+options = ["Un poco nerviosa", "Un poco cansada", "Más o menos"]
+panel = 2
+
+[[questions]]
+text = "¿Qué quiere Ana?"
+en = "What does Ana want?"
+options = ["Un café con leche", "Un té con leche", "Un café sin leche"]
+panel = 4
+
+[[questions]]
+text = "¿Quién es Diego?"
+en = "Who is Diego?"
+options = ["El jefe", "El padre de Ana", "El hermano de Ana"]
+panel = 7
+
+[turn]
+speaker = "Diego"
+text = "¡Hola! ¿Es tu primer día?"
+en = "Hi! Is it your first day?"
+say = "Yes, it's my first day. My name is (your name)."
+reply = "Sí, es mi primer día. Me llamo …"
+after = "Mucho gusto. ¿Un café?"
+after_en = "Nice to meet you. A coffee?"

@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');const [,,B,SP,AWAY]=process.argv;let bad=0;const ok=(n,c)=>{console.log(c?'PASS':'FAIL',n);if(!c)bad++};
+(async()=>{const br=await chromium.launch();const tag=AWAY?'away':'here';
+for(const [w,scheme] of [[390,'dark'],[1280,'light']]){const c=await br.newContext({viewport:{width:w,height:850},colorScheme:scheme});const p=await c.newPage();p.setDefaultTimeout(9000);const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const shot=n=>p.screenshot({path:`${SP}/n-${tag}-${n}-${w}.png`,fullPage:true});const wide=async n=>ok(`${n} fits ${w}`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await p.goto(`${B}/ja/`);await p.waitForSelector('text=Do you want romaji?');await wide('romaji gate');await shot('gate');ok('start waits for a choice',await p.locator('.variant-gate .primary').isDisabled());
+await p.click('text=Kana with romaji');await p.click('.variant-gate .primary');await p.waitForSelector('.up-next');await p.reload();await p.waitForSelector('.up-next');ok('choice kept',await p.locator('.variant-gate').count()===0);
+await p.goto(`${B}/ja/learn/?unit=ja-01&lesson=words1`);await p.waitForSelector('text=romaji on');ok('romaji shown in lesson',await p.locator('.romaji').count()>0);await wide('lesson');await shot('lesson');await p.click('text=romaji on');await p.waitForSelector('text=romaji off');ok('romaji hidden',await p.locator('.romaji').count()===0);
+await p.goto(`${B}/ja/progress/`);await p.waitForSelector('h2:text-is("Romaji")');ok('setting follows',await p.locator('.variant-option.on b').last().innerText()==='Kana only');await wide('progress');
+await p.request.put(`${B}/api/profile/variant`,{data:{lang:'es',variant:'es-ES'}});await p.goto(`${B}/es/progress/`);await p.waitForSelector('text=Your Spanish');ok('no romaji in Spanish',await p.locator('h2:text-is("Romaji")').count()===0);
+await p.goto(`${B}/es/read/`);await p.waitForSelector(AWAY?'text=Kai is away':'text=A story written for you');await wide('read');await shot('read');
+if(AWAY)ok('no form when away',await p.locator('text=Write my story').count()===0);else{await p.click('text=My own text');await p.waitForSelector('text=Something you already like');await p.click('text=New story');await p.click('.chips .chip >> nth=0');await p.click('text=Write my story');await p.waitForSelector('.reader-title');ok('story opens',true)}
+await p.goto(`${B}/es/talk/`);await p.waitForSelector(AWAY?'text=Kai is away':'text=language partner');await wide('talk');await shot('talk');if(!AWAY){ok('no AI wording',!/\bAI\b/.test(await p.innerText('main')));await p.click('text=Start talking');await p.waitForSelector('.msg.buddy')}
+await p.goto(`${B}/ja/speak/?text=${encodeURIComponent('ありがとう')}`);await p.click('label:has-text("Romaji")');await p.waitForSelector('.speak-phrase .romaji');ok('romaji on Speak',true);
+ok('no page errors '+errs.join('|'),errs.length===0);await c.close()}
+await br.close();process.exit(bad?1:0)})().catch(e=>{console.log('FAIL',e.message.slice(0,400));process.exit(1)});

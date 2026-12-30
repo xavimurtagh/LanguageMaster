@@ -18,25 +18,29 @@ dependencies = [
     "sudachipy>=0.6.8",  # Japanese readings (long-unit segmentation)
     "sudachidict_core>=20240409",
     "argon2-cffi>=23.1",  # password hashing (Argon2id)
+    "backports.zstd>=1.0; python_version < '3.14'",  # Anki decks (built into Python from 3.14)
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-# Real local models. Not needed for mock mode or tests.
-local = [
+# Real voices, speech recognition and pronunciation feedback. Every part has ready-made
+# builds for Windows, Mac and Linux: no compiler needed. Not needed for mock mode or tests.
+speech = [
     "faster-whisper>=1.0",
+    "av<19",  # faster-whisper 1.2 can't open recordings with av 19 (it dropped an option it passes)
     "kokoro-onnx>=0.6",
-    # Japanese TTS: Kokoro's espeak phonemizer can't read Japanese; see
-    # app/providers/ja_phonemes.py. pyopenjtalk fetches its dictionary on first use.
-    "misaki[ja]>=0.9.4",
-    "pyopenjtalk>=0.4",
+    # Japanese readings for the voice (Kokoro's own espeak can't read Japanese; see
+    # app/providers/ja_phonemes.py). The -plus build, because pyopenjtalk itself has no wheels.
+    "pyopenjtalk-plus>=0.4.1.post11",
+    "jaconv>=0.4",
 ]
+local = ["languagemaster-backend[speech]"]  # the older name
 
 [tool.setuptools.packages.find]
 include = ["app*"]
 
 [tool.setuptools.package-data]
-"app.course" = ["content/*/*.toml"]  # the course itself
+"app.course" = ["content/*/*.toml", "content/*/stories/*.toml"]  # the course itself
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

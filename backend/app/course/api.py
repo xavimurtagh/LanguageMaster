@@ -4,22 +4,25 @@ and cached audio for course content."""
 import asyncio
 import hashlib
 import os
+from collections.abc import Collection
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
+from app import billing
 from app.auth import current_user, fair_use
 from app.config import settings
-from app.course import answers, content, exercises, kana
-from app.languages import LANGUAGES, find_variant, language_config, tts_speed, variant_state, variants
+from app.course import answers, content, exercises, goals, kana, placement
+from app.languages import LANGUAGES, CastVoice, LanguageConfig, find_variant, language_config, tts_speed, variant_state, variants
 from app.tutor.ruby import reading_of
 
 router = APIRouter(prefix="/api")
 User = Annotated[str, Depends(current_user)]
 MAX_TEXT = 200
+MAX_AUDIO_BYTES = 10 * 1024 * 1024
 
 
 def _lang(lang: str) -> str:
@@ -46,7 +49,7 @@ def _unit_or_404(unit_id: str, request: Request, user: str) -> content.Unit:
 
 def _lesson_list(unit: content.Unit, done: dict) -> list[dict]:
     out = []
-    for lesson_id, title in exercises.LESSONS:
+    for lesson_id, title in exercises.lessons(unit):
         p = done.get(f"{unit.id}/{lesson_id}")
         out.append({"id": lesson_id, "title": title, "done": p is not None,
                     "best": p["best"] if p else None})
@@ -61,7 +64,9 @@ def _stamped_at(firsts: list[str | None]) -> str | None:
     return max(firsts)
 
 
-def _unit_node(unit: content.Unit, done: dict) -> dict:
+def _unit_node(
+    unit: content.Unit, done: dict, access: billing.Access = billing.Access(), known: Collection[str] = (),
+) -> dict:
     lessons = _lesson_list(unit, done)
     firsts = [(done.get(f"{unit.id}/{l['id']}") or {}).get("first") for l in lessons]
     return {
@@ -77,10 +82,12 @@ def _unit_node(unit: content.Unit, done: dict) -> dict:
         "done": sum(l["done"] for l in lessons),
         "total": len(lessons),
         "stamped_at": _stamped_at(firsts),
+        "locked": access.locked(unit.id, unit.lang),
+        "known": unit.id in known,
     }
 
 
-def _kana_node(set_id: str, done: dict) -> dict:
+def _kana_node(set_id: str, done: dict, known: Collection[str] = ()) -> dict:
     _sid, title, script, chars = kana.set_by_id(set_id)
     p = done.get(f"kana/{set_id}")
     return {
@@ -94,33 +101,49 @@ def _kana_node(set_id: str, done: dict) -> dict:
         "total": 1,
         "best": p["best"] if p else None,
         "stamped_at": p["first"] if p else None,
+        "known": set_id in known,
     }
 
 
-def course_path(lang: str, done: dict, variant: str | None = None) -> list[dict]:
+def course_path(
+    lang: str, done: dict, variant: str | None = None, access: billing.Access = billing.Access(),
+    known: Collection[str] = (),
+) -> list[dict]:
     """The course in learning order. For Japanese the kana sets come first and
-    each unit sits right after the kana set it needs."""
+    each unit sits right after the kana set it needs. Kana sets are never locked."""
     units = list(content.units(lang, variant))
     if lang != "ja":
-        return [_unit_node(u, done) for u in units]
+        return [_unit_node(u, done, access, known) for u in units]
     path = []
     for set_id in kana.SET_IDS:
-        path.append(_kana_node(set_id, done))
-        path.extend(_unit_node(u, done) for u in units if u.after_kana == set_id)
+        path.append(_kana_node(set_id, done, known))
+        path.extend(_unit_node(u, done, access, known) for u in units if u.after_kana == set_id)
     placed = {n["id"] for n in path}
-    path.extend(_unit_node(u, done) for u in units if u.id not in placed)
+    path.extend(_unit_node(u, done, access, known) for u in units if u.id not in placed)
     return path
 
 
 def _recommended(path: list[dict]) -> dict | None:
-    for node in path:
-        if node["done"] < node["total"]:
-            if node["type"] == "kana":
-                return {"type": "kana", "id": node["id"], "title": node["title"]}
-            lesson = next(l for l in node["lessons"] if not l["done"])
-            return {"type": "unit", "id": node["id"], "title": node["title"],
-                    "lesson": lesson["id"], "lesson_title": lesson["title"]}
-    return None
+    """The first unfinished step the learner can open; if every open one is done,
+    the first locked unit (the home page then offers Plus). In Japanese this keeps
+    a free learner on the kana sets that come after a locked unit. What the learner
+    knew already is passed over, though it stays open."""
+    todo = [n for n in path if n["done"] < n["total"] and not n["known"]]
+    if not todo:
+        return None
+    node = min(todo, key=lambda n: bool(n.get("locked")))  # min keeps path order on ties
+    if node["type"] == "kana":
+        return {"type": "kana", "id": node["id"], "title": node["title"]}
+    lesson = next(l for l in node["lessons"] if not l["done"])
+    return {"type": "unit", "id": node["id"], "title": node["title"],
+            "lesson": lesson["id"], "lesson_title": lesson["title"], "locked": node["locked"]}
+
+
+def _can_replay(unit_id: str, path: list[dict]) -> bool:
+    """Then and now: for who finished both units here. Someone placed past the first has no "then"."""
+    nodes = {n["id"]: n for n in path}
+    both = [nodes.get(unit_id), nodes.get(exercises.REPLAYS.get(unit_id))]
+    return all(n and n["stamped_at"] and not n["locked"] for n in both)
 
 
 @router.get("/learn/course")
@@ -131,11 +154,20 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
         raise HTTPException(400, "tz must be minutes east of UTC")
     store = request.app.state.store
     state = variant_state(lang, store.get_variant(user, lang))
-    path = course_path(lang, store.lesson_progress(user, lang), state["variant"])
+    access = billing.access(request, user, lang)
+    done, known = store.lesson_progress(user, lang), store.known_items(user, lang)
+    path = course_path(lang, done, state["variant"], access, known)
+    goal = store.get_goal(user, lang)
+    replay = next((u for u in reversed(exercises.REPLAYS) if _can_replay(u, path)), None)
     now = datetime.now(timezone.utc)  # one clock for "today" and the week, even at midnight
     today = (now + timedelta(minutes=tz)).date()
     return {
-        "lang": lang, **state, "path": path, "recommended": _recommended(path),
+        "lang": lang, **state, "plan": access.plan, "path": path, "recommended": _recommended(path),
+        # The free unit of a learner placed past the free ones.
+        "gift": {"unit": access.gift, "used": access.gift_used} if access.gift else None,
+        "goal": _goal(lang, goal, state["variant"], done, access, known) if goal else None,
+        # The early unit they can hear again at full speed, and the unit that opened it.
+        "then": {"unit": replay, "after": exercises.REPLAYS[replay], "done": f"then/{replay}" in done} if replay else None,
         # The last 7 local days with any practice, for the week on the home page.
         "today": today.isoformat(),
         "practised": store.practised_days(user, lang, tz, now=now),
@@ -148,7 +180,8 @@ def unit_overview(unit_id: str, request: Request, user: User) -> dict:
     done = request.app.state.store.lesson_progress(user, unit.lang)
     roma = (lambda t: answers.ja_romaji(t)) if unit.lang == "ja" else (lambda t: None)
     return {
-        **_unit_node(unit, done),
+        **_unit_node(unit, done, billing.access(request, user, unit.lang),
+                     request.app.state.store.known_items(user, unit.lang)),
         "lang": unit.lang,
         "words": [{"term": w.term, "roma": roma(w.term), "meaning": w.meaning} for w in unit.words],
         "grammar": [g.title for g in unit.grammar],
@@ -158,16 +191,51 @@ def unit_overview(unit_id: str, request: Request, user: User) -> dict:
 @router.get("/learn/lesson/{unit_id}/{lesson}")
 def unit_lesson(unit_id: str, lesson: str, request: Request, user: User, seed: int = 0) -> dict:
     unit = _unit_or_404(unit_id, request, user)
+    billing.require_unlocked(request, user, unit.id, unit.lang)
     if lesson not in exercises.LESSON_IDS:
         raise HTTPException(404, "Lesson not found.")
-    title = dict(exercises.LESSONS)[lesson]
+    title = dict(exercises.lessons(unit))[lesson]
     return {
         "lang": unit.lang,
         "variant": unit.variant,
         "item": f"{unit.id}/{lesson}",
         "title": title,
-        "unit": {"id": unit.id, "title": unit.title, "title_en": unit.title_en},
+        "unit": {"id": unit.id, "order": unit.order, "title": unit.title, "title_en": unit.title_en},
         "items": exercises.unit_lesson(unit, lesson, seed),
+    }
+
+
+def _replay_unit(unit_id: str, request: Request, user: str) -> content.Unit:
+    unit = _unit_or_404(unit_id, request, user)
+    if unit_id not in exercises.REPLAYS:
+        raise HTTPException(404, "There is nothing to hear again here.")
+    billing.require_unlocked(request, user, unit.id, unit.lang)
+    path = course_path(unit.lang, request.app.state.store.lesson_progress(user, unit.lang), unit.variant,
+                       billing.access(request, user, unit.lang))
+    if not _can_replay(unit_id, path):
+        after = _unit_or_404(exercises.REPLAYS[unit_id], request, user)
+        raise HTTPException(403, f"This opens once you have finished units {unit.order} and {after.order}.")
+    return unit
+
+
+@router.get("/learn/then/{unit_id}")
+def then_and_now(unit_id: str, request: Request, user: User, seed: int = 0) -> dict:
+    """An early unit again, at full speed and without its text. `then`: the first time, as it
+    was counted; `helped` is null when it wasn't (never a guess)."""
+    unit = _replay_unit(unit_id, request, user)
+    store = request.app.state.store
+    done, first = store.lesson_progress(user, unit.lang), store.first_helped(user, unit.lang)
+    counts = [(first.get(f"{unit.id}/{s.lesson}"), len(s.lines)) for s in unit.scenes]
+    known = all(n is not None for n, _ in counts)
+    return {
+        "lang": unit.lang,
+        "variant": unit.variant,
+        "item": f"then/{unit.id}",
+        "title": "Then and now",
+        "unit": {"id": unit.id, "order": unit.order, "title": unit.title, "title_en": unit.title_en},
+        "then": {"at": done[f"{unit.id}/{unit.scenes[0].lesson}"]["first"], "lines": sum(n for _, n in counts),
+                 "helped": sum(min(n, most) for n, most in counts) if known else None},
+        "items": exercises.replay_items(unit, seed),
     }
 
 
@@ -181,6 +249,77 @@ def kana_lesson(set_id: str, user: User, seed: int = 0) -> dict:
         "item": f"kana/{set_id}",
         "title": found[1],
         "items": exercises.kana_lesson(set_id, seed),
+    }
+
+
+def _story_or_404(story_id: str, request: Request, user: str) -> content.Story:
+    lang = story_id.split("-")[0]
+    variant = learner_variant(request, user, lang) if lang in LANGUAGES else None
+    story = next((s for s in content.stories(lang, variant) if s.id == story_id), None) if lang in LANGUAGES else None
+    if story is None:
+        raise HTTPException(404, "Story not found.")
+    return story
+
+
+def _shelf_item(s: content.Story, done: dict, access: billing.Access, known: Collection[str]) -> dict:
+    unit = _unit_node(content.story_unit(s), done, access, known)
+    return {
+        "id": s.id, "title": s.title, "title_en": s.title_en, "about": s.about, "goal": s.goal,
+        "picture": exercises.panel_picture(s, 0), "done": f"story/{s.id}" in done,
+        "unit": {"id": unit["id"], "order": unit["order"], "title": unit["title"],
+                 "finished": unit["stamped_at"] is not None or unit["known"]},
+        "locked": unit["locked"],
+    }
+
+
+def _goal(lang: str, goal: str, variant: str | None, done: dict, access: billing.Access,
+          known: Collection[str]) -> dict:
+    """A learner's reason for learning, with its side trips and the units that help it most."""
+    return {
+        "id": goal, "units": goals.unit_ids(lang, goal),
+        "stories": [_shelf_item(s, done, access, known) for s in content.stories(lang, variant) if s.goal == goal],
+    }
+
+
+class GoalIn(BaseModel):
+    lang: str
+    goal: goals.Goal
+
+
+@router.put("/learn/goal")
+def set_goal(body: GoalIn, request: Request, user: User) -> dict:
+    _lang(body.lang)
+    store = request.app.state.store
+    store.set_goal(user, body.lang, body.goal)
+    return _goal(body.lang, body.goal, learner_variant(request, user, body.lang),
+                 store.lesson_progress(user, body.lang), billing.access(request, user, body.lang),
+                 store.known_items(user, body.lang))
+
+
+@router.get("/learn/stories")
+def stories(request: Request, user: User, lang: str = "es") -> dict:
+    _lang(lang)
+    variant = learner_variant(request, user, lang)
+    done = request.app.state.store.lesson_progress(user, lang)
+    known = request.app.state.store.known_items(user, lang)
+    access = billing.access(request, user, lang)
+    return {
+        "lang": lang, "variant": variant, "goal": request.app.state.store.get_goal(user, lang),
+        "stories": [_shelf_item(s, done, access, known) for s in content.stories(lang, variant)],
+    }
+
+
+@router.get("/learn/story/{story_id}")
+def story(story_id: str, request: Request, user: User, seed: int = 0) -> dict:
+    s = _story_or_404(story_id, request, user)
+    billing.require_unlocked(request, user, content.story_unit(s).id, s.lang)
+    return {
+        "lang": s.lang,
+        "variant": s.variant,
+        "item": f"story/{s.id}",
+        "title": s.title,
+        "story": {"title_en": s.title_en},
+        "items": exercises.story_items(s, seed),
     }
 
 
@@ -207,10 +346,30 @@ def check_answer(body: CheckIn, request: Request, user: User) -> dict:
         raise HTTPException(400, "Nothing to compare with.")
 
 
+@router.post("/learn/mission/{unit_id}/{turn_id}")
+async def mission_turn(unit_id: str, turn_id: str, request: Request, user: User,
+                       text: str | None = Query(None, max_length=MAX_TEXT)) -> dict:
+    """What the learner said (a recording, or `text` if they typed it) and the turn it leads
+    to; `go` is null if it can't be made out. Nothing is kept."""
+    unit = _unit_or_404(unit_id, request, user)
+    billing.require_unlocked(request, user, unit.id, unit.lang)
+    turn = next((t for t in unit.mission.turns if t.id == turn_id), None) if unit.mission else None
+    if turn is None:
+        raise HTTPException(404, "Turn not found.")
+    if text is None:
+        audio = await request.body()
+        if not audio or len(audio) > MAX_AUDIO_BYTES:
+            raise HTTPException(400, "Empty or oversized recording.")
+        fair_use("assess", user)
+        text = await request.app.state.providers[0].transcribe(audio, LANGUAGES[unit.lang].stt_code)
+    return {"heard": text.strip(), "go": exercises.fits(turn, text)}
+
+
 class CompleteIn(BaseModel):
-    item: str  # "es-01/words1" or "kana/h3"
+    item: str  # "es-01/words1", "kana/h3", "story/es-s1" or "then/es-01"
     correct: int = Field(ge=0)
     total: int = Field(ge=1, le=500)
+    helped: int | None = Field(None, ge=0, le=500)  # lines of the scene they needed explained
 
 
 @router.post("/learn/complete")
@@ -223,8 +382,17 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
             raise HTTPException(404, "Kana set not found.")
         lang = "ja"
         cards = [(w, None, m, "") for w, _r, m in exercises.kana_cards(tail)]
+    elif head == "story":
+        s = _story_or_404(tail, request, user)
+        lang = s.lang
+        unit = content.story_unit(s)
+        billing.require_unlocked(request, user, unit.id, lang)
+    elif head == "then":
+        unit = _replay_unit(tail, request, user)
+        lang = unit.lang
     else:
         unit = _unit_or_404(head, request, user)
+        billing.require_unlocked(request, user, unit.id, unit.lang)
         if tail not in exercises.LESSON_IDS:
             raise HTTPException(404, "Lesson not found.")
         lang = unit.lang
@@ -234,9 +402,64 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
                 reading = None  # all kana already: nothing to add
             cards.append((w.term, reading, w.meaning, w.example))
     correct = min(body.correct, body.total)
-    store.complete_lesson(user, lang, body.item, correct, body.total)
+    before = store.lesson_progress(user, lang)
+    store.complete_lesson(user, lang, body.item, correct, body.total, body.helped)
+    after = store.lesson_progress(user, lang)
+    if head not in ("kana", "then"):
+        billing.use_gift(request, user, unit.id, lang)
     added = sum(store.add_card(user, lang, t, r, m, e) for t, r, m, e in cards)
-    return {"ok": True, "cards_added": added, "score": round(correct / body.total, 3)}
+    # Where the learner stands now, for the end-of-lesson screen. `stamped_now`: this
+    # lesson finished the unit (or kana set) for the first time, so the stamp is new.
+    if head in ("kana", "story", "then"):
+        place = {"done": 1, "total": 1, "can_do": None,
+                 "stamped_now": body.item not in before, "stamped_at": after[body.item]["first"]}
+    else:
+        was, now = _unit_node(unit, before), _unit_node(unit, after)
+        place = {"done": now["done"], "total": now["total"], "can_do": unit.can_do,
+                 "stamped_now": was["stamped_at"] is None and now["stamped_at"] is not None,
+                 "stamped_at": now["stamped_at"]}
+    return {"ok": True, "cards_added": added, "score": round(correct / body.total, 3), "place": place}
+
+
+# -- where to start -----------------------------------------------------------
+
+
+class PlacementIn(BaseModel):
+    lang: str
+    seed: int = Field(ge=0, lt=2**31)
+    background: Literal["some", "chat"]
+    answers: list[bool] = Field(default_factory=list, max_length=40)  # so far, in order
+
+
+@router.post("/learn/placement")
+def placement_step(body: PlacementIn, request: Request, user: User) -> dict:
+    """The next question of the placement test, or, once it is sure enough, what the
+    learner already knows. Finding it out changes nothing: PUT /learn/known does."""
+    _lang(body.lang)
+    step = placement.step(body.lang, learner_variant(request, user, body.lang), body.seed,
+                          body.background, body.answers)
+    return {"item": step.item, "asked": step.asked, "most": step.most,
+            "known": None if step.item else step.known}
+
+
+class KnownIn(BaseModel):
+    lang: str
+    known: list[str] = Field(max_length=200)  # units and kana sets; empty: start from the beginning
+
+
+@router.put("/learn/known")
+def set_known(body: KnownIn, request: Request, user: User) -> dict:
+    """What the learner knew before this course: it is passed over, never locked away or
+    counted as finished. Also sets the level they are spoken to at."""
+    _lang(body.lang)
+    known = set(body.known)
+    if known - {n["id"] for n in course_path(body.lang, {})}:
+        raise HTTPException(400, "Unknown unit or kana set.")
+    store = request.app.state.store
+    store.set_known_items(user, body.lang, sorted(known))
+    level = placement.level_of(body.lang, body.known)
+    store.complete_onboarding(user, body.lang, level)
+    return {"ok": True, "level": level}
 
 
 # -- audio -------------------------------------------------------------------
@@ -244,18 +467,21 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
 _locks: dict[str, asyncio.Lock] = {}
 
 
-def _cache_path(lang: str, accent: str, text: str, speed: float) -> Path:
-    # Keyed by the accent espeak uses (tts_lang): Japanese and Spain's Spanish ("es")
-    # keep the keys they always had; Latin American Spanish ("es-419") gets its own.
-    key = hashlib.sha256(f"{settings.providers}|{accent}|{speed}|{text}".encode()).hexdigest()
-    return Path(settings.audio_cache_dir) / lang / f"{key[:2]}" / f"{key}.wav"
+_VOICE_VERSION = 5
+
+
+def _cache_path(cfg: LanguageConfig, text: str, speed: float) -> Path:
+    # `_VOICE_VERSION` goes up when the same text is said better, so old audio isn't served.
+    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{cfg.tts_lang}|{cfg.tts_voice}|{cfg.pitch}|{speed}|{text}".encode()).hexdigest()
+    return Path(settings.audio_cache_dir) / cfg.code / f"{key[:2]}" / f"{key}.wav"
 
 
 @router.get("/audio")
 async def audio(
-    request: Request, user: User, lang: str, text: str, slow: bool = False, variant: str | None = None
+    request: Request, user: User, lang: str, text: str, slow: bool = False, variant: str | None = None,
+    voice: CastVoice | None = None, fast: bool = False,
 ) -> Response:
-    """Course audio, made once and then served from disk. Text outside the
+    """Course audio (`fast`: at natural speed, not a beginner's), made once and then served from disk. Text outside the
     course still works, but counts towards fair use and isn't kept. The app puts
     `variant` in the address so the browser keeps each accent apart; without it,
     the learner's own variant is used."""
@@ -263,11 +489,11 @@ async def audio(
         raise HTTPException(400, "Unknown language.")
     if variant is not None and variant not in {v.code for v in variants(lang)}:
         raise HTTPException(400, "Unknown variant.")
-    cfg = language_config(lang, variant or learner_variant(request, user, lang))
+    cfg = language_config(lang, variant or learner_variant(request, user, lang), voice)
     text = text.strip()
     if not text or len(text) > MAX_TEXT:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
-    speed = 0.7 if slow else tts_speed("A1")
+    speed = 0.7 if slow else 1.0 if fast else tts_speed("A1")
     _stt, _llm, tts = request.app.state.providers
     headers = {"Cache-Control": "private, max-age=604800"}
 
@@ -276,7 +502,12 @@ async def audio(
         wav = await tts.synthesize(text, cfg, speed)
         return Response(content=wav, media_type="audio/wav")
 
-    path = _cache_path(lang, cfg.tts_lang, text, speed)
+    if getattr(tts, "stands_in", lambda _cfg: False)(cfg):
+        # Never kept: it would go on sounding wrong after the right voice arrives.
+        return Response(content=await tts.synthesize(text, cfg, speed), media_type="audio/wav",
+                        headers={"Cache-Control": "no-store"})
+
+    path = _cache_path(cfg, text, speed)
     if path.is_file():
         return Response(content=path.read_bytes(), media_type="audio/wav", headers=headers)
     lock = _locks.setdefault(str(path), asyncio.Lock())

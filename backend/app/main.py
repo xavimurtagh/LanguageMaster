@@ -1,9 +1,11 @@
 import asyncio
 import json
+import mimetypes
 import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
 from urllib.parse import urlparse
+from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
@@ -12,11 +14,12 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app import auth
+from app import auth, billing, decks
 from app.auth import current_user, fair_use
 from app.course import api as learn
+from app.course import exercises
 from app.config import settings
-from app.languages import LANGUAGES, LEVELS, LanguageConfig, language_config, tts_speed, variant_state, variants
+from app.languages import LANGUAGES, LEVELS, LanguageConfig, Voice, language_config, tts_speed, variant_state, variants
 from app.models import GradeIn, OnboardingIn
 from app.providers import get_providers
 from app.store import Store
@@ -44,6 +47,7 @@ async def _lifespan(app: FastAPI):
     app.state.analysis_gate = asyncio.Semaphore(max(1, settings.analysis_concurrency))
     if settings.auth_mode == "accounts":
         app.state.store.purge_stale_guests(settings.guest_retention_days)
+    decks.clear_uploads()
     yield
 
 
@@ -87,6 +91,8 @@ app.add_middleware(
 )
 app.include_router(auth.router)
 app.include_router(learn.router)
+app.include_router(billing.router)
+app.include_router(decks.router)
 
 
 @app.get("/api/health")
@@ -97,6 +103,25 @@ def health() -> dict:
         "languages": {code: cfg.name_en for code, cfg in LANGUAGES.items()},
         "levels": LEVELS,
     }
+
+
+KAI_AWAY = "Kai isn't available right now. Lessons, Review and Speak all work without Kai."
+
+
+KAI_LATER = "Kai isn't ready yet. Lessons, Stories, Review and Speak are."
+
+
+async def _why_no_kai(llm) -> str | None:
+    if not settings.kai:
+        return KAI_LATER
+    return None if await llm.available() else KAI_AWAY
+
+
+@app.get("/api/kai")
+async def kai() -> dict:
+    """Whether Kai (the language model behind Talk and stories) can answer now."""
+    _stt, llm, _tts = app.state.providers
+    return {"available": await _why_no_kai(llm) is None, "later": not settings.kai}
 
 
 class LevelIn(BaseModel):
@@ -137,52 +162,16 @@ def set_variant(body: VariantIn, user: User) -> dict:
     return {"ok": True, "variant": body.variant}
 
 
-@app.get("/api/onboarding")
-def onboarding_info(lang: str = "es") -> dict:
-    if lang not in LANGUAGES:
-        return {"error": "unknown language"}
-    return {
-        "can_do": onboarding.can_do_items(),
-        "prompts": onboarding.PROMPTS[lang],
-        "goals": onboarding.GOALS,
-    }
-
-
 @app.post("/api/onboarding")
-async def onboarding_submit(body: OnboardingIn, user: User) -> dict:
+def onboarding_submit(body: OnboardingIn, user: User) -> dict:
+    """What Kai should know about the learner, with the goal they chose for the course."""
     if body.lang not in LANGUAGES:
         return {"ok": False, "error": "unknown language"}
-    fair_use("onboarding", user)
-    lang_cfg = _cfg(user, body.lang)
-    _stt, llm, _tts = app.state.providers
-    can_do_level = onboarding.level_from_can_do(body.can_do)
-    prompts = [p["prompt"] for p in onboarding.PROMPTS[body.lang]]
-    sample_level = await onboarding.estimate_from_samples(
-        llm, lang_cfg, prompts, body.answers
-    )
-    level = onboarding.combine_levels(can_do_level, sample_level)
-    summary = onboarding.seed_summary(body.goal, body.interests)
-    app.state.store.complete_onboarding(user, body.lang, level, summary)
-    return {
-        "ok": True,
-        "level": level,
-        "can_do_level": can_do_level,
-        "sample_level": sample_level,
-        "summary": summary,
-    }
-
-
-@app.post("/api/transcribe")
-async def transcribe(request: Request, user: User, lang: str = "es") -> dict:
-    if lang not in LANGUAGES:
-        return {"ok": False, "error": "unknown language"}
-    fair_use("transcribe", user)
-    audio = await request.body()
-    if not audio or len(audio) > MAX_AUDIO_BYTES:
-        return {"ok": False, "error": "empty or oversized audio"}
-    stt, _llm, _tts = app.state.providers
-    text = await stt.transcribe(audio, LANGUAGES[lang].stt_code)
-    return {"ok": True, "text": text}
+    summary = onboarding.seed_summary(app.state.store.get_goal(user, body.lang), body.interests)
+    if summary:
+        level = (app.state.store.get_profile(user, body.lang) or {}).get("level", "A1")
+        app.state.store.upsert_profile(user, body.lang, level, summary)
+    return {"ok": True, "summary": summary}
 
 
 # -- pronunciation coach -----------------------------------------------------
@@ -234,6 +223,7 @@ class SpeakIn(BaseModel):
     lang: str = "es"
     level: str = "A2"
     slow: bool = False
+    voice: Voice | None = None
 
 
 @app.post("/api/speak")
@@ -246,7 +236,7 @@ async def speak(body: SpeakIn, user: User) -> Response:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
     _stt, _llm, tts = app.state.providers
     speed = 0.7 if body.slow else tts_speed(body.level)
-    wav = await tts.synthesize(text, _cfg(user, body.lang), speed)
+    wav = await tts.synthesize(text, replace(_cfg(user, body.lang), voice=body.voice), speed)
     return Response(content=wav, media_type="audio/wav")
 
 
@@ -265,7 +255,10 @@ def set_level(body: LevelIn, user: User) -> dict:
 
 @app.get("/api/review/due")
 def review_due(user: User, lang: str = "es", limit: int = 20) -> dict:
-    return {"cards": app.state.store.due_cards(user, lang, limit=limit)}
+    pictures = exercises.pictures(lang) if lang in LANGUAGES else {}
+    app.state.store.let_in(user, lang)
+    cards = app.state.store.due_cards(user, lang, limit=limit)
+    return {"cards": [{**c, "picture": pictures.get(c["term"])} for c in cards]}
 
 
 @app.post("/api/review/grade")
@@ -333,8 +326,10 @@ def _text_payload(text: dict) -> dict:
 
 
 async def _create_text(user: str, lang: str, level: str, kind: str, topic, messages) -> dict:
-    fair_use("text", user)
     _stt, llm, _tts = app.state.providers
+    if problem := await _why_no_kai(llm):
+        raise HTTPException(503, problem)
+    fair_use("text", user)
     result = await reading.generate(llm, messages, _cfg(user, lang))
     if result is None:
         raise HTTPException(502, "Kai couldn't write that one - please try again.")
@@ -488,10 +483,7 @@ def delete_account(user: User, response: Response) -> dict:
     return {"ok": True, "deleted": deleted}
 
 
-_TURN_LIMIT = (
-    "You've reached today's fair-use limit for conversation - it resets tomorrow. "
-    "LanguageMaster is free and donation-funded; limits keep it free for everyone."
-)
+_TURN_LIMIT = "You've reached today's fair-use limit for conversation - it resets tomorrow."
 
 
 def _turn_allowed(user: str) -> bool:
@@ -541,6 +533,10 @@ async def conversation_ws(
     )
     goals_done: set[int] = set()
     stt, llm, tts = app.state.providers
+    if problem := await _why_no_kai(llm):
+        await ws.send_json({"type": "error", "message": problem})
+        await ws.close()
+        return
     store.upsert_profile(user, lang, level)
 
     common = dict(
@@ -650,6 +646,10 @@ async def conversation_ws(
 # Production serves the built frontend (Next.js static export) from here, so the
 # pages, API and WebSocket share one origin and the session cookie just works.
 if settings.frontend_dir:
+    # Python takes file types from the Windows registry, which often calls .js plain
+    # text; with "nosniff" the browser then refuses to run the page.
+    mimetypes.add_type("text/javascript", ".js")
+    mimetypes.add_type("text/css", ".css")
     app.mount("/", StaticFiles(directory=settings.frontend_dir, html=True), name="frontend")
 else:
 

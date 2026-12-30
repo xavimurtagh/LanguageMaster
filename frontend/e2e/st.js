@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');const [,,B,SP]=process.argv;let bad=0;const ok=(n,c)=>{console.log(c?'PASS':'FAIL',n);if(!c)bad++};
+(async()=>{const br=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+await Promise.all([[390,'light','es'],[390,'dark','ja'],[1280,'light','es']].map(async([w,scheme,lang])=>{const T=`${lang}${w}`;const c=await br.newContext({viewport:{width:w,height:844},colorScheme:scheme});const p=await c.newPage();p.setDefaultTimeout(12000);const errs=[],heard=[];p.on('pageerror',e=>errs.push(e.message));await p.exposeFunction('heardIt',u=>heard.push(new URL(u).searchParams));await p.addInitScript(()=>{const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.heardIt(this.src);return o.call(this)}});
+const shot=n=>p.screenshot({path:`${SP}/st-${n}-${T}.png`});const wide=async n=>ok(`${T} ${n} fits`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await p.goto(`${B}/${lang}/`);if(lang==='es'){await p.waitForSelector('.variant-gate');await p.request.put(`${B}/api/profile/variant`,{data:{lang:'es',variant:'es-ES'}})}else{await p.click('text=Kana only');await p.click('.variant-gate .primary')}
+await p.goto(`${B}/${lang}/`);await p.waitForSelector('.up-next');await wide('home');ok(`${T} Talk is locked`,await p.locator('.side-trips .later').count()===1);await shot('home');
+await p.goto(`${B}/${lang}/talk/`);await p.waitForSelector('text=Talking with Kai comes later');
+await p.goto(`${B}/${lang}/read/`);await p.waitForSelector('.story-card');await wide('shelf');await shot('shelf');ok(`${T} no Kai form`,await p.locator('text=Write my story').count()===0);
+await p.click('.story-card >> nth=0');await p.waitForSelector('.panel');await wide('panel');await shot('panel');
+heard.length=0;let steps=0,quiet=[];await p.click('text=What does it mean?');await p.click('.panel-keep');await p.waitForSelector('text=Kept');
+for(let i=0;i<24;i++){steps++;if(await p.locator('.panel').count()){const n=heard.length;await p.click('.player-foot button.primary');await p.waitForTimeout(250);if(heard.length===n)quiet.push('step '+i);continue}
+ if(await p.locator('.choice').count()){if(i<12&&!global['q'+T]){global['q'+T]=1;await shot('question')}const n=heard.length;await p.click('.choice >> nth='+(i%await p.locator('.choice').count()));await p.waitForTimeout(250);if(heard.length===n)quiet.push('answer '+i);await p.click('.player-foot button:has-text("Continue")');await p.waitForTimeout(250);continue}
+ if(await p.locator('.speak-it').count()){await shot('turn');await p.click('text=Skip');await p.waitForTimeout(250);continue} break}
+ok(`${T} every step has sound ${quiet}`,quiet.length===0);await p.waitForSelector('text=The end');await wide('end');await shot('end');ok(`${T} voices differ by speaker`,new Set(heard.map(h=>h.get('voice'))).size>=2);
+await p.goto(`${B}/${lang}/review/`);await p.waitForSelector('.review-card .scene-art');await wide('review');await shot('review');
+await p.goto(`${B}/${lang}/progress/`);await p.click(lang==='es'?'text=A woman':'text=A man');await p.waitForTimeout(200);ok(`${T} picked voice used`,heard.at(-1).get('voice')===(lang==='es'?'f':'m'));await wide('me');
+heard.length=0;await p.goto(lang==='es'?`${B}/es/learn/?unit=es-02&lesson=words1`:`${B}/ja/learn/?unit=ja-02&lesson=words1`);await p.waitForSelector('.info-term');await p.waitForTimeout(1500);ok(`${T} word plays in the picked voice`,heard.length>=1&&heard[0].get('voice')===(lang==='es'?'f':'m'));
+await p.click('button[aria-label="Play sound by itself"]');heard.length=0;await p.click('text=Continue');await p.waitForTimeout(500);ok(`${T} off means quiet`,heard.length===0);await p.click('button[aria-label="Play sound by itself"]');
+heard.length=0;await p.goto(lang==='es'?`${B}/es/learn/?unit=es-02&lesson=dialogue`:`${B}/ja/learn/?unit=ja-02&lesson=dialogue`);await p.waitForSelector('.dialogue');await p.waitForTimeout(3500);ok(`${T} dialogue plays through ${heard.length}`,heard.length>=2);
+ok(`${T} no page errors ${errs.join('|')}`,errs.length===0);await c.close()}));
+await br.close();process.exit(bad?1:0)})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)});

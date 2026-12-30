@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');const [,,B,SP]=process.argv;const ok=(n,c)=>console.log(c?'PASS':'FAIL',n);
+(async()=>{const br=await chromium.launch();for(const lang of ['es','ja']){const p=await(await br.newContext({viewport:{width:320,height:800}})).newPage();p.setDefaultTimeout(10000);
+await p.goto(`${B}/${lang}/`);await p.waitForSelector('.variant-gate');if(lang==='es')await p.request.put(`${B}/api/profile/variant`,{data:{lang,variant:'es-419'}});
+await p.goto(`${B}/${lang}/onboarding/`);await p.addStyleTag({content:'html{font-size:200%!important}'});await p.waitForSelector('.place-choices');const fit=async n=>{const r=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);ok(`${lang} 200% ${n} ${r}`,r[0]<=r[1]);await p.screenshot({path:`${SP}/pl2-${lang}-${n}.png`,fullPage:true})};
+await fit('start');await p.click('text=I can hold');await p.waitForSelector('.lesson-title');await fit('q');
+const known=(await(await p.request.get(`${B}/api/learn/course?lang=${lang}`)).json()).path.map(n=>n.id).slice(0,lang==='es'?3:18);
+await p.route('**/api/learn/placement',r=>r.fulfill({json:{item:null,asked:1,most:12,known}}));await p.click('.place-skip');await p.waitForSelector('.place-kai');await fit('result');
+await p.request.put(`${B}/api/learn/goal`,{data:{lang,goal:'work'}});await p.fill('.place-kai input','cooking');await p.click('.place-kai > button');await p.waitForSelector('text=Saved');const prof=await(await p.request.get(`${B}/api/profile?lang=${lang}`)).json();ok(`${lang} summary ${prof.summary} ${prof.level}`,/goal: work.*cooking/.test(prof.summary));
+await p.goto(`${B}/${lang}/`);await p.addStyleTag({content:'html{font-size:200%!important}'});await p.waitForSelector('.leg');await fit('home')}await br.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,400))});

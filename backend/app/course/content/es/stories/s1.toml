@@ -1,0 +1,80 @@
+id = "es-s1"
+after = 1
+title = "¿Buenas noches?"
+title_en = "Good night?"
+about = "Pedro is not a morning person."
+
+[[panels]]
+art = "day"
+time = "morning"
+who = ["Ana", "Pedro"]
+speaker = "Ana"
+text = "¡Buenos días, Pedro!"
+en = "Good morning, Pedro!"
+
+[[panels]]
+art = "day"
+time = "morning"
+who = ["Ana", "Pedro"]
+speaker = "Pedro"
+text = "Buenas noches, Ana."
+en = "Good night, Ana."
+
+[[panels]]
+art = "day"
+time = "morning"
+who = ["Ana", "Pedro"]
+speaker = "Ana"
+text = "¿Buenas noches? ¡No, Pedro! ¡Buenos días!"
+en = "Good night? No, Pedro! Good morning!"
+glossed = [["no", "no"]]
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Pedro"]
+speaker = "Eva"
+text = "Hola, Pedro. ¿Un café?"
+en = "Hi, Pedro. A coffee?"
+glossed = [["un café", "a coffee"]]
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Pedro"]
+speaker = "Pedro"
+text = "Sí, un café, por favor. Muchas gracias."
+en = "Yes, a coffee, please. Thank you very much."
+glossed = [["sí", "yes"], ["muchas gracias", "thank you very much"]]
+
+[[panels]]
+art = "cafe"
+who = ["Ana", "Pedro"]
+speaker = "Pedro"
+text = "¡Buenos días, Ana! ¡Buenos días, Eva!"
+en = "Good morning, Ana! Good morning, Eva!"
+
+[[questions]]
+text = "¿Quién dice «buenas noches»?"
+en = "Who says “good night”?"
+options = ["Pedro", "Ana", "Eva"]
+panel = 1
+
+[[questions]]
+text = "¿Qué quiere Pedro?"
+en = "What does Pedro want?"
+options = ["Un café", "Un té", "Un taxi"]
+panel = 4
+
+[[questions]]
+text = "¿Qué dice Pedro después del café?"
+en = "What does Pedro say after the coffee?"
+options = ["¡Buenos días!", "¡Buenas noches!", "¡Adiós!"]
+panel = 5
+
+[turn]
+speaker = "Eva"
+text = "¡Buenos días! ¿Un café?"
+en = "Good morning! A coffee?"
+say = "Yes, please. Thank you!"
+reply = "Sí, por favor. ¡Gracias!"
+after = "De nada."
+after_en = "You're welcome."

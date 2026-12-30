@@ -1,0 +1,87 @@
+id = "ja-s6"
+after = 3
+goal = "media"
+title = "あれは だれですか"
+title_en = "Who is that?"
+about = "Ana's first concert in Japan, and a band with an odd name."
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "アナ"
+text = "ゆみさん、こんばんは！それは なんですか。"
+en = "Good evening, Yumi! What's that?"
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+text = "これは ペンライトです。どうぞ。"
+en = "This is a light stick. Here you go."
+glossed = [["ペンライト", "a light stick, for waving at concerts"], ["どうぞ", "here you go"]]
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "アナ"
+text = "ありがとうございます。あれは だれですか。"
+en = "Thank you. Who is that over there?"
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+text = "あれは ネコです。"
+en = "That's Neko."
+glossed = [["ネコ", "cat"]]
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "アナ"
+text = "ネコですか。"
+en = "A cat?"
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+text = "はい、バンドの なまえです。"
+en = "Yes, it's the name of the band."
+glossed = [["バンド", "band"], ["なまえ", "name"]]
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "アナ"
+text = "そうですか。ネコさん、こんばんは！"
+en = "I see. Good evening, Neko!"
+glossed = [["そうですか", "I see; is that so?"]]
+
+[[questions]]
+text = "それは なんですか。"
+en = "What is that?"
+options = ["ペンライトです", "ペンです", "ほんです"]
+panel = 1
+
+[[questions]]
+text = "バンドの なまえは なんですか。"
+en = "What is the band's name?"
+options = ["ネコです", "ゆみです", "アナです"]
+panel = 3
+
+[turn]
+speaker = "ゆみ"
+text = "こんばんは！それは なんですか。"
+en = "Good evening! What's that?"
+say = "This is a light stick. Here you go."
+reply = "これは ペンライトです。どうぞ。"
+after = "ありがとうございます！"
+after_en = "Thank you!"

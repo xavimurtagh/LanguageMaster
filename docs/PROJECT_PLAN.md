@@ -310,7 +310,7 @@ Legend: ✅ built · 🟡 partly built · ⬜ not started.
 ### Phase 1 — MVP: the core conversation loop (see §5) ✅
 ✅ Voice conversation, transcript, gentle correction + review summary, FSRS review
 from your own talks, learner memory, **Spanish + Japanese**, JA script UI
-(furigana/romaji/kana input). ✅ Also built: placement onboarding, six
+(furigana/romaji/kana input). ✅ Also built: a placement test, six
 task-based roleplays with live missions, level suggestions.
 ✅ Running on real local models (Qwen3 / Whisper / Kokoro), latency tuned
 (docs/REAL_MODELS.md). ✅ Accounts (guest-first, optional username + password,

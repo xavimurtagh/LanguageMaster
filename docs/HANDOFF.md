@@ -1,7 +1,26 @@
 # LanguageMaster: handoff for a new session
 
-Paste this file (or point the new chat at it) to continue. Repo: `xavimurtagh/LanguageMaster`.
-Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-ktzwk9`) (all work is pushed; no PR is open; don't open one unless asked).
+Read this first in a new chat, then the two or three docs it names for your task. Repo: `xavimurtagh/LanguageMaster`.
+**All work is on branch `project/bold-galileo-egd90k`.** If your chat has a branch of its own, merge that one into it first,
+and tell the owner which branch holds the newest work. No pull request unless asked. Last updated 30 Dec 2026.
+
+## Now
+1. **The owner is testing** unit 5 against unit 6 with five people (`METHOD_TEST.md`). Ask for the score sheet and decide with
+   the table in that guide. Don't convert units 6–18 before that.
+2. **A separate chat checks the language** of both courses (`CONTENT_REVIEW.md`; results in `docs/review/`).
+3. **Decided:** Mono helps everyone. People who know a bit but are stuck are a target too, **not instead of beginners**
+   (`FLUENCY.md`). After the test, take turns: a step for beginners (`METHOD.md`), a step for people who are stuck. The first
+   of those is a two-week trial of Kai by voice message.
+
+## How the owner wants us to work
+- Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
+  Claude app, and runs the app on a **Windows** laptop. Commands go in separate code blocks.
+- A human code review is expensive, so before every commit: `cd backend && .venv/bin/pytest -q` (30 s);
+  `cd frontend && npx tsc --noEmit`, then `npm run build`; the browser checks (`bash e2e/run.sh`, or only the names you touched);
+  look at screenshots of changed screens on a phone and a desktop, light and dark, at 320 px and with 200% text; then read your own diff for bugs.
+- Say what wasn't checked. Real voices, Windows and iPhones can't be tried from a cloud chat.
+- **How the owner updates:** download the branch as a ZIP, replace the files, `npm run build` in `frontend`,
+  `.venv\Scripts\pip install -e ".[speech]"` in `backend` if the packages changed, `.venv\Scripts\python scripts\learner_test.py`, Ctrl+F5.
 
 ## Mission and constraints (decided by the owner, don't re-litigate)
 - **Name: Mono** (provisional; a trademark and domain check is still to do). The name lives in one
@@ -12,25 +31,28 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   Language-agnostic core.
 - **Paid, with a free tier** (Dec 2026 decision, replaces "free + donations"): Free teaches the basics
   (kana, units 1–5, a survival phrasebook); **Plus** unlocks everything; **Pro** adds Kai later.
-  Plans are **per language**, with a bundle for both.
+  Plans are **per language**, with a bundle for both. Placed past unit 5, the unit you start at is free too.
   Later, more content becomes free with ads. Maths and prices: `docs/BUSINESS_MODEL.md`.
 - **Spanish in two variants**: Latin American (`es-419`, today's default) and Spain (`es-ES`).
   Plan: `docs/SPANISH_VARIANTS.md`.
-- **UI overhaul** to the "Passport" design: `docs/UI_OVERHAUL.md`, drafts in `docs/design/drafts.html`.
+- **UI overhaul** to the "Passport" design (built): `docs/UI_OVERHAUL.md`. Don't grep `docs/design/`: its pages hold sound and picture data.
 - **No paid per-token AI API.** Everything is open-source and self-hosted: Qwen3 via llama.cpp, faster-whisper, Kokoro TTS.
-- **Quality gate, every step** (a human review is expensive): backend `pytest`, frontend `npx tsc --noEmit && npm run build`,
-  screenshots of touched screens, and a code-review pass before each commit.
-- Be **frugal with credits**: no fan-out of many agents; do small, verified steps.
 
-## Where it stands (all working, 702 backend tests passing)
+## Where it stands (all working, tests pass)
 - **Learn path** (`/`, home): 17 kana sets, then **18 Spanish and 14 Japanese units, A1 to A2**, with 54 kanji shown with furigana.
   - Each unit has 5 lessons: words ×2, grammar, phrases, conversation.
   - Exercise types: choose (meaning, word, listening, gap-fill), tiles, type, speak.
   - Typed answers are checked kindly ("almost" for accents, long vowels, particles and typos; kana, kanji or romaji accepted; Spanish digits accepted).
   - Mistakes come back at the end of a lesson; finished lessons add their words to the FSRS deck; a Today box suggests what to do next.
+- **Picture stories** (Stories tab): `content/<lang>/stories/*.toml`, one picture and one line at a time, then questions and
+  a turn to speak. One with `goal` set is a side trip for learners with that goal (`course/goals.py`, `components/Goals.tsx`).
+  A kept line becomes a review card with its picture. Drawings: `components/Scene.tsx`.
+- **Everything with a sound plays it** (`autoPlay` in `lib/learn.ts`); the sound button in a lesson stops that.
+  Each course has a woman's and a man's voice (`VoiceSetting.tsx`, `tts_voices` in `languages.py`).
+- **Kai is locked** unless `LM_KAI=true`: the Talk page says it comes later, and Kai's own stories are hidden.
 - **Also built:**
   - Talk with Kai (`/es/talk`, `/ja/talk`; voice, needs the LLM)
-  - placement, roleplays
+  - placement test (`/onboarding`; no AI), roleplays (with Kai)
   - reading studio with proofreading
   - pronunciation coach (`/speak`)
   - review, progress
@@ -43,6 +65,8 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - `app/course/content.py`: the schema. `exercises.py`: lessons are generated from it, deterministic per seed.
   - `app/course/answers.py`: the answer checker and romaji spacing (`ja_romaji`).
   - `app/course/api.py`: `/api/learn/*` and `/api/audio`, which caches TTS on disk for course text only.
+  - `app/course/placement.py`: the placement test. It keeps nothing between questions: the answers so far lead to the
+    next one. `PUT /api/learn/known` saves the result (table `known_items`); known is not finished, so no stamp.
   - `app/tutor/ruby.py`: the furigana engine (Sudachi). Fix misreadings with `READING_OVERRIDES` or the number rules there.
   - `tests/test_course.py`: content guardrails:
     - kana and kanji only after they've been taught
@@ -54,10 +78,15 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - `app/[lang]/…`: every course page, built once per language (`generateStaticParams` in `app/[lang]/layout.tsx`).
     Pages get their course from `useCourse()` (`lib/useCourse.ts`) and build links with `coursePath()` (`lib/course.ts`).
   - `app/page.tsx`: the "which language?" chooser; it sends returning learners to their last course.
-  - `app/[lang]/page.tsx`: course map. `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
+  - `app/[lang]/page.tsx`: course map, drawn as a street for Spanish (`Street.tsx`) and a railway line for Japanese
+    (`RailLine.tsx`); `Keepsake.tsx` is the house number or station stamp, `Motif.tsx` the drawing per unit.
+    `UpNext.tsx` is the card with the one thing to do now, here and after the placement test.
+  - `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
   - `components/NavLinks.tsx`: tab bar, course switcher and the Me sub-links.
   - Check with `npx tsc --noEmit && npm run build`.
-- **Docs:** `README.md`, `docs/PROJECT_PLAN.md` (research and roadmap), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`.
+- **Browser checks** (`frontend/e2e/`): one script per feature, run by `run.sh` against three servers with made-up voices.
+- **Lines to read or review:** `scripts/content_sheet.py` prints any unit, story or course as plain text.
+- **Docs:** `README.md`, `docs/PROJECT_PLAN.md` (research and roadmap), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.
 
 ## How to add content (the cheap, high-value work)
 - Copy an existing unit TOML. Each unit has:
@@ -77,7 +106,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
    - textbook-spaced romaji
 3. **Pronunciation coach aimed at being understood.** Spanish is checked sound by sound (open phoneme model); Japanese beat by beat (long vowels, っ, ん).
 4. **Your own deck:** words from lessons, reading and conversation all go into one FSRS deck.
-5. **AI partner that remembers you** (paid tier): talk, roleplay missions, reading discussion, weak spots fed back into the conversation.
+5. **A language partner that remembers you** (Kai, paid tier, off for now; never call it "AI partner" on screen): talk, roleplay missions, reading discussion, weak spots fed back into the conversation.
 6. **No guilt mechanics.** Days practised, not streaks; privacy first; an honest paywall (easy cancel, trial reminder).
 
 ## What I learnt (avoid repeating mistakes)
@@ -91,11 +120,56 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   - don't delete the DB under a running server
 - **The sandbox:** model files live in the session scratchpad (gone in a new session); Docker builds needed a proxy-aware Dockerfile; ghcr.io is blocked.
 
-## Next steps, in priority order
-1. **Owner sign-off** on the plans: prices, free-tier boundary, the "Passport" direction (open questions at the end of `UI_OVERHAUL.md`).
-2. **UI overhaul**, steps 4–6 of `UI_OVERHAUL.md` (steps 1–3 done).
-3. **Spain variant content**: more `es_ES` overrides and a native review (steps 1–6 done, see `SPANISH_VARIANTS.md`).
-4. **Entitlements and payments** (`BUSINESS_MODEL.md` section 7): plan on the user, 402 on locked units, Paddle webhooks, paywall.
-6. **Native-speaker review** of both courses (especially the Japanese and the kana memory aids).
-7. **Better Review**, verb-conjugation trainers, checkpoint quizzes, graded readers (cheap content work).
-8. **Launch** on a cheap CPU server: PWA/offline for Plus. **Later:** ads (phase 2), B1 units, kanji practice, Kai as Pro.
+## How well the course teaches today (audit, Dec 2026)
+Measured from the generated lessons, not from the plan:
+- **Spanish units 1 and 5 are rebuilt** (*Scenes* and *Episodes* below); the other 30 units are as described here.
+- **Speaking starts late:** the first "say it" step is step 64 of Spanish and 66 of Japanese (lesson 4). About 4% of steps are speaking (54 of 1,387; 42 of 1,207).
+- **Very little input:** each unit's only connected text is a 3–4 line dialogue, in the last lesson. There is no story, listening library or set of graded readers; the Read page generates texts and needs the LLM.
+- **Words come first, alone, with English:** lessons 1–2 are word cards and translation choices before any scene.
+- **Talk and Speak default to A2**, also for someone who has just finished lesson 1.
+
+### Scenes: the story-first lesson format
+A unit's TOML may carry five `[[scenes]]`, one per lesson id (`words1` … `dialogue`; ids are kept so
+progress and stamps survive). Example: `content/es/01-hola.toml`; model: `Scene` in `content.py`;
+lessons: `_scene_lesson` in `exercises.py`; screen: `components/Scene.tsx` (drawings, recurring cast).
+Each lesson: hear the scene, two questions on what happened, each new word seen, said and heard,
+mixed practice, then a conversation the learner answers aloud from memory. Tests require that a scene
+only uses words already met, just introduced or glossed, and that speaking starts within six steps.
+In a `reply`, a final `…` stands for the learner's own name; the coach doesn't judge it.
+To convert a unit: write its scenes, drop its `phrases` and `dialogue`. A new cast member or place needs a
+drawing. The first learner test ran in Dec 2026 (its notes led to `METHOD.md`). A native speaker hasn't read it.
+
+### Episodes: the format with less help
+Example: `content/es/05-cafe.toml`. A unit with `[retell]` and `[mission]` has scenes for `words1`, `words2` and `grammar`
+only (parts of one episode); `checks` carry `en` and are asked in Spanish. Lessons: `_episode_lesson`, `_retell_lesson`,
+`_mission_lesson`; screens: `Scene.tsx` (`listen`, `read`) and `Mission.tsx`. A mission is a graph of turns; `fits()` decides
+the next one from what was said (`need`, `never`; "=té" keeps the accent). Tests check that every way ends, that the reply
+we show works, and that only known or glossed words are used. Spanish only so far: the tappable text has no furigana.
+Before naming a new relative, search the stories: Diego is Ana's boss, Luis is Sofía's father, Mateo is Ana's brother.
+
+**Then and now** (`/es/learn/?then=es-01`): `exercises.REPLAYS` says which unit is heard again and which one opens it;
+the replayed unit needs scenes. `Replay.tsx` plays it, `ThenNow.tsx` ends it. `lessons.helped` keeps how many lines of a
+scene were explained (the "meaning" link or a tapped word), sent by `LessonPlayer` only if the scene was heard or read; the first
+time counts (`store.first_helped`). Null means not counted: never show a number for it.
+
+**Testing with people:** `docs/METHOD_TEST.md` (unit 5 against unit 6). `scripts/learner_test.py` adds a page at `/test/`
+(`scripts/tester_page.py`, never part of the real app) that gives each person a prepared account and times the lessons.
+Wait for its result before converting units 6–18.
+
+**Anki import** (`/es/anki`, `/ja/anki`): `app/anki.py` reads the file (current and older format; treat it as hostile),
+`app/decks.py` guesses the fields and serves the endpoints, `app/card_media.py` keeps pictures and sounds, and
+`Store.let_in` brings waiting cards into review (10 new and 20 known a day, fewer if the last ones weren't reviewed).
+The test decks were exported by Anki itself. Not in yet: Anki's text export, choosing the sound field.
+
+**Voices and speaking** (changed after the first learner test): `VOICES` in `exercises.py` gives everyone in the
+course a voice, and `_give_voices` marks each text with `voice` (its speaker) or `by` (unless the learner picked one). Add
+new names to `VOICES`. Audio made while the Spain voice is missing isn't kept. The microphone button works by
+tapping (it stops when the learner does) or holding; every question has "I don't know", every speaking step "Skip this one".
+
+## After the test
+1. **If unit 5 wins:** units 2–4 as scenes, 6–10 like unit 5 (`METHOD.md`, step 5). 11–18 come later.
+   **Taking turns with** the Kai trial, then the "where are you stuck?" check (`FLUENCY.md`, Order).
+2. **Pronunciation help**, then **moving screen texts into files** so the app can be translated (`METHOD.md`).
+3. **Before charging:** a native speaker for both languages, recorded voices, prices, the name's trademark check, Paddle switched
+   on (`BUSINESS_MODEL.md`, `ROADMAP.md`), an illustrator for the drawings.
+4. **Then** the web launch, the app stores, B1 Spanish. Later: ads.

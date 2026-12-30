@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const [,,B,SP]=process.argv;let bad=0;const ok=(n,c)=>{console.log(c?'PASS':'FAIL',n);if(!c)bad++};
+(async()=>{const br=await chromium.launch();
+await Promise.all([['es','es-ES','light'],['es','es-419','dark'],['ja',null,'light'],['ja',null,'dark']].map(async([lang,v,scheme])=>{const T=`${v||lang}-${scheme}`;const c=await br.newContext({viewport:{width:390,height:844},colorScheme:scheme});const p=await c.newPage();p.setDefaultTimeout(12000);const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto(`${B}/${lang}/`);await p.waitForSelector('.variant-gate,.up-next');if(v)await p.request.put(`${B}/api/profile/variant`,{data:{lang,variant:v}});
+await p.route('**/api/learn/{lesson,kana,story}/**',async r=>{const x=await r.fetch();const j=await x.json();j.items=j.items.filter(i=>i.kind==='info'&&i.info.type!=='scene').slice(0,1);await r.fulfill({response:x,json:j})});
+const run=async(q,n)=>{await p.goto(`${B}/${lang}/learn/?${q}`);await p.click('.player-foot button.primary');await p.waitForSelector('.lesson-done');await p.waitForTimeout(400);ok(`${T} ${n} fits`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:`${SP}/dn-${n}-${T}.png`});return p.innerText('.lesson-done h2')};
+const u=`${lang}-02`;const ids=['words1','words2','grammar','phrases','dialogue'];
+ok(`${T} part`,/Lesson complete/.test(await run(`unit=${u}&lesson=words1`,'part'))&&await p.locator('.steps-done .done').count()===1);
+for(const i of ids.slice(1,4))ok(T+' api '+i,(await p.request.post(`${B}/api/learn/complete`,{data:{item:`${u}/${i}`,correct:1,total:1}})).ok());
+const h=await run(`unit=${u}&lesson=dialogue`,'whole');ok(`${T} whole: ${h}`,lang==='es'?/number is yours/.test(h):/Station 2, stamped/.test(h));
+ok(`${T} story: end`,await run(`story=${lang}-s1`,'story')==='The end');if(lang==='ja')ok(`${T} kana`,/Set complete/.test(await run('kana=h1','kana')));
+await p.goto(`${B}/${lang}/`);await p.waitForSelector('.up-next');await p.screenshot({path:`${SP}/dn-home-${T}.png`});
+ok(`${T} errors ${errs}`,!errs.length);await c.close()}));await br.close();process.exit(bad?1:0)})().catch(e=>{console.log('FAIL',e.message.slice(0,400));process.exit(1)});

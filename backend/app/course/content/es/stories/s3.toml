@@ -1,0 +1,85 @@
+id = "es-s3"
+after = 5
+title = "La cuenta, por favor"
+title_en = "The bill, please"
+about = "Lucía orders well. Paying is another matter."
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Lucía"]
+speaker = "Eva"
+text = "Buenas tardes. ¿Qué quieres?"
+en = "Good afternoon. What would you like?"
+glossed = [["¿qué quieres?", "what do you want?"]]
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Lucía"]
+speaker = "Lucía"
+text = "Quiero un café con leche y pan, por favor."
+en = "I'd like a coffee with milk and some bread, please."
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Lucía"]
+speaker = "Eva"
+text = "Muy bien. ¿Algo más?"
+en = "Very good. Anything else?"
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Lucía"]
+speaker = "Lucía"
+text = "Nada más, gracias. La cuenta, por favor."
+en = "Nothing else, thanks. The bill, please."
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Lucía"]
+speaker = "Lucía"
+text = "¡Ay, no! No tengo dinero. ¡Está en casa!"
+en = "Oh no! I don't have any money. It's at home!"
+glossed = [["¡ay, no!", "oh no!"], ["dinero", "money"], ["está en casa", "it's at home"]]
+
+[[panels]]
+art = "cafe"
+who = ["Carlos", "Lucía"]
+speaker = "Carlos"
+text = "Hola, Lucía. Yo tengo dinero. ¡Y también quiero un café!"
+en = "Hi, Lucía. I have money. And I want a coffee too!"
+glossed = [["yo", "I"]]
+
+[[panels]]
+art = "cafe"
+who = ["Carlos", "Lucía"]
+speaker = "Lucía"
+text = "¡Gracias, Carlos! Eva, ¡dos cafés, por favor!"
+en = "Thank you, Carlos! Eva, two coffees, please!"
+glossed = [["dos cafés", "two coffees"]]
+
+[[questions]]
+text = "¿Qué quiere Lucía?"
+en = "What does Lucía want?"
+options = ["Café con leche y pan", "Té con leche", "Agua y pan"]
+panel = 1
+
+[[questions]]
+text = "¿Dónde está el dinero de Lucía?"
+en = "Where is Lucía's money?"
+options = ["En casa", "En el café", "En la escuela"]
+panel = 4
+
+[[questions]]
+text = "¿Quién tiene dinero?"
+en = "Who has money?"
+options = ["Carlos", "Lucía", "Pedro"]
+panel = 5
+
+[turn]
+speaker = "Eva"
+text = "¡Hola! ¿Qué quieres?"
+en = "Hi! What would you like?"
+say = "I'd like a coffee with milk, please."
+reply = "Quiero un café con leche, por favor."
+after = "Muy bien. ¿Algo más?"
+after_en = "Very good. Anything else?"

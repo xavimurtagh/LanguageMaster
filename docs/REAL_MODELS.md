@@ -85,7 +85,7 @@ At the server's default temperature the same sentence was graded differently on
 each run ("yo sabo / la problema": caught once, missed once). The model also
 "corrected" sentences into themselves ("fui → fui", *no error*), and it put words
 the learner had used perfectly ("casa", "ayer") into their review deck. Fixes:
-- temperature 0.2 for grading, glosses and placement (0.7 to 0.8 for chat and stories);
+- temperature 0.2 for grading and glosses (0.7 to 0.8 for chat and stories);
 - code drops no-op corrections, and whole-sentence corrections that only repeat the specific ones;
 - code drops vocabulary the learner used correctly (it appears in what they said and no correction touches it);
 - **two worked examples per language** in the analysis prompt, one with an error and one correct with empty lists.
@@ -216,6 +216,32 @@ for the particle を (same sound). An assessment takes about 2 s on CPU. A real
 browser microphone recording (Chromium fed the audio as a fake mic) went through
 the whole page: `docs/screenshots/real-06-speak-es.png`, `real-07-speak-ja.png`.
 
+### 12. One-word phrases (unit 1's speaking steps)
+Asking for single words showed three faults that whole sentences had hidden:
+- **The voice.** Lines opening on a vowel got a consonant in front: "hola" was heard as "vola" or "gola"
+  by both recognizers, in every Spanish voice. The app now has the voice say "Bueno." first and cuts that
+  off (`tts_kokoro.py`). `_VOICE_VERSION` in `course/api.py` retires the old cached audio.
+- **The coach.** On two or three words the phoneme recognizer mishears native vowels and adds sounds at
+  the edges. In phrases of up to three words, a word Whisper understood is now marked only for an English
+  r, an l for ll, or a spoken h.
+- **The install.** `av` 19 removed an option that faster-whisper 1.2 passes, so no recording could be
+  opened. `av` is held below 19.
+
+Every line a learner says in unit 1, by native voices with four different names (201 words): **191 clear,
+10 "close", none "not understood"**. A strongly English-accented voice still gets corrected on most words.
+These are synthetic voices; real learners come next (`LEARNER_TEST.md`).
+
+### 13. The voices of Spain, and a woman and a man everywhere
+Kokoro can't say Castilian *z/ce/ci*, so Spain uses Piper's `es_ES-sharvard-medium` (two speakers, 77 MB; Sharvard
+corpus, University of Edinburgh, CC BY 3.0, credited on the privacy page). It runs on the onnxruntime we already have.
+With the noise setting lowered to 0.2, on 26 short lines, the phoneme model heard θ **24 of 25 times from the man
+and 16 of 25 from the woman**, so the man is the default. All of this is measured by machines; a person from Spain
+should still judge it.
+
+Story lines, each read by its own speaker and written down by Whisper: Spain **18 of 20** the same, Japanese **13 of 14**,
+Latin America 11 of 16 (four of the five misses are only accents). The new men's voices on 26 ordinary course
+lines: Latin American 20, Japanese 22; very short words alone ("vivir", すわります) are the weak spot.
+
 ## Known limitations (still true)
 
 - **8B-model grammar slips.** Kai occasionally makes a learner-level mistake
@@ -266,7 +292,7 @@ the whole page: `docs/screenshots/real-06-speak-es.png`, `real-07-speak-ja.png`.
 llama-server -hf Qwen/Qwen3-8B-GGUF:Q4_K_M --alias qwen3:8b -np 2 -c 12288 -lm none --port 8080
 
 cd backend
-.venv/bin/pip install -e ".[local]"          # faster-whisper, kokoro-onnx, misaki[ja], pyopenjtalk
+.venv/bin/pip install -e ".[local]"          # faster-whisper, kokoro-onnx, pyopenjtalk-plus (".[speech]" is the same)
 export LM_LLM_BASE_URL=http://localhost:8080/v1 LM_LLM_MODEL=qwen3:8b
 export LM_KOKORO_MODEL_PATH=models/kokoro-v1.0.onnx LM_KOKORO_VOICES_PATH=models/voices-v1.0.bin
 

@@ -1,10 +1,9 @@
-"""Japanese TTS phonemes. Needs the [local] extra and pyopenjtalk's dictionary,
-so it is skipped in a plain dev install."""
+"""Japanese TTS phonemes. Needs the [speech] extra, so it is skipped in a plain dev install."""
 
 import pytest
 
 pytest.importorskip("pyopenjtalk")
-pytest.importorskip("misaki")
+pytest.importorskip("jaconv")
 
 from app.providers.ja_phonemes import japanese_phonemes  # noqa: E402
 
@@ -24,6 +23,16 @@ KOKORO_JA_SYMBOLS = set("abdefhijkmnoprstuvwzɕɡɨɯɲɴɸɾʔʥʦʨʣʲβçŋ�
         ("一分", "iʔpɯɴ"),
         ("お母さん", "okaːsaɴ"),
         ("べんきょう", "beŋkʲoː"),  # ん assimilates before k
+        ("何ですか", "naɴ desɨ ka"),
+        ("何時ですか", "naɲʥi desɨ ka"),
+        ("何曜日", "naɴjoːbʲi"),
+        ("入っても いいですか。", "haiʔte mo ii desɨ ka."),  # っ survives the word split
+        ("行きません", "ikʲimaseɴ"),
+        ("会いましょう！", "aimaɕoː!"),
+        ("読んでください", "jonde kɯdasai"),
+        ("お茶", "oʨa"),
+        ("12月25日", "ʥɨːɲiɡaʦɨ ɲi ʥɨː ɡo ɲiʨi"),
+        ("「はい」と言った。", "“hai” to iʔta."),
     ],
 )
 def test_readings(text, expected):

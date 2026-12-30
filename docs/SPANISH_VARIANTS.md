@@ -9,7 +9,9 @@ Goal: a learner of Spanish picks **España** or **Latinoamérica** once (onboard
 Steps 1–6 are built and tested: learners pick Spain or Latin America on their first
 visit to `/es` ("Which Spanish?", with a sample to hear) and can switch under
 Me → Progress; progress is shared. The Latin American audio had been in Spain's
-accent (espeak `es` is Castilian) and now uses `es-419`. Words already in a review
+accent (espeak `es` is Castilian) and now uses `es-419`. **Spain's
+own voices (Dec 2026):** Kokoro can't say the Castilian *z/ce/ci* ("grasias"), so Spain now uses two speakers
+from Spain (`tts_piper.py`), a man by default: he says it more reliably (`REAL_MODELS.md`, 13). Words already in a review
 deck stay in the form they were learnt. Left: step 7 (more overrides, native review).
 
 ## Principle: one course, two variants

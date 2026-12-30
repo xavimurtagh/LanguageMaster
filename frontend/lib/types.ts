@@ -59,26 +59,6 @@ export interface Scenario {
   goals: string[];
 }
 
-export interface CanDoItem {
-  id: string;
-  level: string;
-  text: string;
-}
-
-export interface OnboardingInfo {
-  can_do: CanDoItem[];
-  prompts: { prompt: string; hint: string }[];
-  goals: Record<string, string>;
-}
-
-export interface OnboardingResult {
-  ok: boolean;
-  level: string;
-  can_do_level: string;
-  sample_level: string | null;
-  summary: string | null;
-}
-
 export interface ChatMessage {
   role: "me" | "buddy" | "sys";
   text: string;
@@ -99,10 +79,15 @@ export interface Variant {
 }
 
 /** The learner's variant of a course; all empty for a language without variants. */
+/** A woman or a man to pick from; the numbered ones are other people in scenes and stories. */
+export type Voice = "f" | "m" | "f2" | "f3" | "m2" | "m3";
+
 export interface VariantState {
   variant: string | null;
   variant_chosen: boolean;
   variants: Variant[];
+  /** The voice this course uses until the learner picks one. */
+  voice: Voice;
 }
 
 export interface Profile extends VariantState {
@@ -119,6 +104,32 @@ export interface ReviewCard {
   meaning_en: string;
   example: string;
   due: string;
+  /** A line kept from a story comes back with its picture. */
+  picture: (Picture & { voice: Voice }) | null;
+  /** Files that came with a card from the learner's own Anki deck. */
+  image: string | null;
+  sound: string | null;
+}
+
+export type CardPart = "term" | "reading" | "meaning" | "example";
+
+/** One kind of card in an uploaded Anki deck, and our guess at which field is what. */
+export interface AnkiKind {
+  id: string;
+  name: string;
+  count: number;
+  fields: { name: string; samples: { text: string; reading: string }[] }[];
+  guess: Record<CardPart, number | null>;
+  pictures: boolean;
+  sounds: boolean;
+  started: number;
+}
+
+export interface AnkiDeck {
+  id: number;
+  name: string;
+  cards: number;
+  waiting: number;
 }
 
 export interface GlossItem {
@@ -294,6 +305,9 @@ export interface LText {
   audio?: string | null;
   en?: string;
   big?: boolean;
+  voice?: Voice; // who says it, in a scene or story
+  by?: Voice; // who reads it, unless the learner has picked a voice
+  fast?: boolean; // heard at natural speed
 }
 
 export interface LessonItemBase {
@@ -306,29 +320,96 @@ export interface LessonItemBase {
   full?: LText;
 }
 
+export type DayTime = "morning" | "afternoon" | "night";
+export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert" | "cinema";
+/** One picture: a place and one or two people, `speaker` being the one who talks. */
+export type Picture = { art: SceneArtName; time: DayTime | null; who: string[]; speaker: string };
+export type SceneLine = LText & {
+  speaker: string;
+  en: string;
+  time: DayTime | null;
+  parts?: { t: string; en?: string; term?: string }[]; // with `en`: can be tapped; `term`: a new word
+};
+/** A conversation whose next turn depends on what the learner says; the server decides. */
+export type MissionTurn = LText & { id: string; speaker: string; en: string; say: string; reply: LText; go: string };
+
 export type LessonInfo =
-  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string }
+  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; example_voice?: Voice }
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
+  // `listen`: heard before it is read; `read`: the text, whose words can be tapped.
+  | { type: "scene"; title: string; setting: string; art: SceneArtName; lines: SceneLine[]; glossed: { text: string; en: string }[]; listen?: boolean; read?: boolean }
+  | { type: "panel"; picture: Picture; voice: Voice; line: LText & { en: string }; glossed: { text: string; en: string }[] }
   | { type: "kana-set"; title: string; body: string; script: string; grid: { kana: string; romaji: string }[] }
   | { type: "kana"; kana: string; romaji: string; mnemonic: string };
 
 export type LessonItem =
   | (LessonItemBase & { kind: "info"; info: LessonInfo })
-  | (LessonItemBase & { kind: "choose"; choices: LText[]; answer: number })
+  | (LessonItemBase & {
+      kind: "choose";
+      choices: LText[];
+      answer: number;
+      enough?: boolean; // one right answer and the word needs no more questions
+      guess?: boolean; // not taught yet: its card follows, and is dropped if the guess is right
+      context?: LText; // the sentence it was met in
+      line?: number; // in a replay: the line it asks about
+    })
   | (LessonItemBase & { kind: "tiles"; tiles: string[]; tile_ruby?: Record<string, RubySeg[]>; answer: string[]; lang: string })
   // `also`: the other variant's way of saying it, right but answered with a note.
   | (LessonItemBase & { kind: "type"; accepted: string[]; also?: string[]; answer_lang: string })
-  | (LessonItemBase & { kind: "speak" });
+  // `cue`: someone speaks to the learner, whose turn it is; `after` is what they say back.
+  // `recall`: said from memory, about `pictures`; the words show only when asked for.
+  | (LessonItemBase & { kind: "speak"; cue?: LText & { speaker: string }; after?: LText; recall?: boolean; pictures?: Picture[] })
+  | (LessonItemBase & {
+      kind: "replay"; // an early unit again, in one go
+      scenes: { setting: string; art: SceneArtName; lines: SceneLine[] }[];
+    })
+  | (LessonItemBase & {
+      kind: "mission";
+      unit: string;
+      setting: string;
+      art: SceneArtName;
+      glossed: { text: string; en: string }[];
+      goals: { text: string; at: string }[];
+      again: string;
+      turns: MissionTurn[];
+      ending: LText & { speaker: string; en: string };
+    });
 
 export interface Lesson {
   lang: string;
   variant?: string | null;
   item: string;
   title: string;
-  unit?: { id: string; title: string; title_en: string };
+  unit?: { id: string; order: number; title: string; title_en: string };
+  story?: { title_en: string };
+  /** Then and now: the first time. `helped`: lines they needed explained, null if that wasn't counted. */
+  then?: { at: string; lines: number; helped: number | null };
   items: LessonItem[];
+}
+
+/** Why someone learns; see lib/goals.ts. */
+export type GoalId = "travel" | "family" | "work" | "media" | "fun";
+
+export interface Goal {
+  id: GoalId;
+  /** The units that help it most, in course order. */
+  units: string[];
+  stories: StoryShelfItem[];
+}
+
+export interface StoryShelfItem {
+  id: string;
+  title: string;
+  title_en: string;
+  about: string;
+  picture: Picture;
+  /** A side trip for learners with this goal. */
+  goal: GoalId | null;
+  done: boolean;
+  unit: { id: string; order: number; title: string; finished: boolean };
+  locked: boolean;
 }
 
 export interface CheckResult {
@@ -346,8 +427,8 @@ export interface CourseLesson {
 }
 
 export type CourseNode =
-  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null }
-  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null };
+  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null; locked: boolean; known: boolean }
+  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null; known: boolean };
 
 export interface Course extends VariantState {
   lang: string;
@@ -355,8 +436,53 @@ export interface Course extends VariantState {
   /** The learner's local date (YYYY-MM-DD) and their days with any practice in the last 7. */
   today: string;
   practised: string[];
+  plan: Plan;
+  /** Placed past the free units: the one more they get free. Once used, it no longer moves. */
+  gift: { unit: string; used: boolean } | null;
+  /** An early unit to hear again at full speed, opened by finishing the unit `after`. */
+  then: { unit: string; after: string; done: boolean } | null;
+  /** Null until they say why they are learning. */
+  goal: Goal | null;
   recommended:
     | { type: "kana"; id: string; title: string }
-    | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string }
+    | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string; locked: boolean }
     | null;
+}
+
+export type Plan = "free" | "plus";
+
+/** /api/billing/offer: what the paywall needs. */
+export interface Offer {
+  lang: string;
+  plan: Plan;
+  free_units: number;
+  /** The number of the one more unit this learner has free, if any. */
+  gift_unit: number | null;
+  total_units: number;
+  guest: boolean;
+  payments: boolean;
+  paddle?: {
+    environment: "sandbox" | "production";
+    client_token: string;
+    prices: { one: Record<"year" | "month", string>; both?: Record<"year" | "month", string> };
+    custom_data: { user_id: string };
+  };
+}
+
+/** Where a learner stands after finishing a lesson (from /api/learn/complete). */
+export interface LessonPlace {
+  done: number;
+  total: number;
+  can_do: string | null;
+  /** This lesson finished the unit (or kana set) for the first time. */
+  stamped_now: boolean;
+  stamped_at: string | null;
+}
+
+/** One step of the placement test: a question, or what the learner already knows. */
+export interface PlacementStep {
+  item: LessonItem | null;
+  asked: number;
+  most: number;
+  known: string[] | null;
 }

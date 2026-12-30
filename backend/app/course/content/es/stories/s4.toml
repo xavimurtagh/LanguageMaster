@@ -1,0 +1,98 @@
+id = "es-s4"
+after = 5
+goal = "travel"
+title = "Tengo una reserva"
+title_en = "I have a reservation"
+about = "Carlos is tired, and his room is waiting. Isn't it?"
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Carlos"
+text = "Buenas noches. Tengo una reserva."
+en = "Good evening. I have a reservation."
+glossed = [["una reserva", "a reservation"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Marta"
+text = "Buenas noches, señor. ¿Cómo se llama?"
+en = "Good evening, sir. What's your name?"
+glossed = [["señor", "sir"], ["¿cómo se llama?", "what's your name? (polite)"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Carlos"
+text = "Me llamo Carlos. Soy de México."
+en = "My name is Carlos. I'm from Mexico."
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Marta"
+text = "Lo siento, señor. No tengo su reserva."
+en = "I'm sorry, sir. I don't have your reservation."
+glossed = [["lo siento", "I'm sorry"], ["su", "your (polite)"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Carlos"
+text = "¿No? Estoy muy cansado. ¿No es el Hotel Sol?"
+en = "No? I'm very tired. Isn't this the Hotel Sol?"
+glossed = [["el Hotel Sol", "the Sun Hotel"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Marta"
+text = "No, señor. Es el Hotel Luna."
+en = "No, sir. It's the Hotel Luna."
+glossed = [["el Hotel Luna", "the Moon Hotel"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Carlos"
+text = "¡Ay, perdón! ¿Dónde está el Hotel Sol?"
+en = "Oh, sorry! Where is the Hotel Sol?"
+glossed = [["¡ay, perdón!", "oh, sorry!"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Marta"
+text = "Está muy cerca. ¿Quiere un café?"
+en = "It's very close. Would you like a coffee?"
+glossed = [["cerca", "near, close"], ["¿quiere…?", "would you like…? (polite)"]]
+
+[[questions]]
+text = "¿Cómo está Carlos?"
+en = "How is Carlos?"
+options = ["Cansado", "Contento", "Muy bien"]
+panel = 4
+
+[[questions]]
+text = "¿Dónde está Carlos?"
+en = "Where is Carlos?"
+options = ["En el Hotel Luna", "En el Hotel Sol", "En el café"]
+panel = 5
+
+[turn]
+speaker = "Marta"
+text = "Buenas noches. ¿Tiene una reserva?"
+en = "Good evening. Do you have a reservation?"
+say = "Yes, I have a reservation. My name is (your name)."
+reply = "Sí, tengo una reserva. Me llamo …"
+after = "Muy bien. Mucho gusto."
+after_en = "Very good. Nice to meet you."

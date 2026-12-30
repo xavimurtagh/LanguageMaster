@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 
+from app import card_media
 from app.models import Correction
 from app.srs import scheduler
 
@@ -92,10 +93,31 @@ CREATE TABLE IF NOT EXISTS sessions (
     expires_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id);
+-- Paid plans, one row per course (a bundle writes one per course). Kept apart from
+-- learning data: "delete my data" leaves a subscription alone; deleting the account
+-- removes it. `ref` is the payment provider's subscription id; `source_at` its
+-- last update time, so webhooks that arrive out of order can't undo a newer state.
+CREATE TABLE IF NOT EXISTS entitlements (
+    user_id TEXT NOT NULL,
+    course TEXT NOT NULL,
+    plan TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    source_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, course)
+);
+-- Webhook deliveries already handled (providers retry and may send twice).
+CREATE TABLE IF NOT EXISTS billing_events (
+    event_id TEXT PRIMARY KEY,
+    received_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS course_settings (
     user_id TEXT NOT NULL,
     language TEXT NOT NULL,
     variant TEXT,
+    gift_unit TEXT,                    -- the free unit of a learner placed past the free ones, once used
+    goal TEXT,                         -- why they learn: course/goals.py
     updated_at TEXT NOT NULL,
     PRIMARY KEY (user_id, language)
 );
@@ -117,10 +139,25 @@ CREATE TABLE IF NOT EXISTS lessons (
     item TEXT NOT NULL,                -- "es-01/words1", "kana/h3"
     correct INTEGER NOT NULL,
     total INTEGER NOT NULL,
-    completed_at TEXT NOT NULL
+    completed_at TEXT NOT NULL,
+    helped INTEGER                     -- lines of its scene they needed explained; NULL: no scene, or not known
+);
+-- Units and kana sets the learner knew already, by the placement test (or their own word).
+CREATE TABLE IF NOT EXISTS known_items (
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    item TEXT NOT NULL,                -- "es-01", "h3"
+    PRIMARY KEY (user_id, language, item)
 );
 CREATE INDEX IF NOT EXISTS idx_lessons_user ON lessons (user_id, language, item);
 CREATE INDEX IF NOT EXISTS idx_turns_user ON turns (user_id, language, id);
+CREATE TABLE IF NOT EXISTS decks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    name TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards (user_id, language, due);
 CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews (user_id, language, reviewed_at);
 """
@@ -131,12 +168,27 @@ _MIGRATIONS = [
     "ALTER TABLE turns ADD COLUMN session_id TEXT",
     "ALTER TABLE turns ADD COLUMN scenario TEXT",
     "ALTER TABLE profiles ADD COLUMN onboarded INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE course_settings ADD COLUMN gift_unit TEXT",
+    "ALTER TABLE course_settings ADD COLUMN goal TEXT",
+    # Cards from the learner's own Anki deck, let in a few a day (see Store.let_in).
+    "ALTER TABLE cards ADD COLUMN deck_id INTEGER",
+    "ALTER TABLE cards ADD COLUMN image TEXT",
+    "ALTER TABLE cards ADD COLUMN sound TEXT",
+    "ALTER TABLE cards ADD COLUMN feed TEXT",  # "new" or "known", until its first review here
+    "ALTER TABLE cards ADD COLUMN let_in_at TEXT",
+    "ALTER TABLE lessons ADD COLUMN helped INTEGER",
 ]
 
 _USER_TABLES = [
     "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts",
-    "lessons", "course_settings",
+    "lessons", "course_settings", "known_items", "decks",
 ]
+
+# Imported cards due now, let in per day: new ones, and ones Anki had already taught. A deck
+# of thousands must not become a day of thousands.
+FEED = {"new": 10, "known": 20}
+FEED_REST = timedelta(hours=18)  # between two lots; a day, for someone who reviews a bit earlier than yesterday
+WAITING = "9999-12-31T00:00:00+00:00"  # `due` of a card not let in yet
 
 FSRS_STATE_REVIEW = 2  # py-fsrs State.Review: the card has graduated from learning
 
@@ -253,6 +305,42 @@ class Store:
                 (user_id, language, variant, _now_iso()),
             )
 
+    def get_goal(self, user_id: str, language: str) -> str | None:
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT goal FROM course_settings WHERE user_id=? AND language=?", (user_id, language)
+            ).fetchone()
+        return row["goal"] if row else None
+
+    def set_goal(self, user_id: str, language: str, goal: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO course_settings (user_id, language, goal, updated_at)
+                   VALUES (?,?,?,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET
+                     goal=excluded.goal, updated_at=excluded.updated_at""",
+                (user_id, language, goal, _now_iso()),
+            )
+
+    def used_gift(self, user_id: str, language: str) -> str | None:
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT gift_unit FROM course_settings WHERE user_id=? AND language=?",
+                (user_id, language),
+            ).fetchone()
+        return row["gift_unit"] if row else None
+
+    def use_gift(self, user_id: str, language: str, unit_id: str) -> None:
+        """One per course: the first one used stays."""
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO course_settings (user_id, language, gift_unit, updated_at)
+                   VALUES (?,?,?,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET
+                     gift_unit=COALESCE(course_settings.gift_unit, excluded.gift_unit)""",
+                (user_id, language, unit_id, _now_iso()),
+            )
+
     def update_summary(self, user_id: str, language: str, summary: str) -> None:
         with self._conn() as conn:
             conn.execute(
@@ -262,16 +350,18 @@ class Store:
             )
 
     def complete_onboarding(
-        self, user_id: str, language: str, level: str, summary: str | None
+        self, user_id: str, language: str, level: str, summary: str | None = None
     ) -> None:
-        """Onboarding (or a redo) is authoritative: it replaces level and summary."""
+        """The placement test (or a redo) decides the level. What is known about the
+        learner stays, unless there is a new `summary`."""
         with self._conn() as conn:
             conn.execute(
                 """INSERT INTO profiles (user_id, language, level, summary, onboarded,
                                          updated_at)
                    VALUES (?,?,?,?,1,?)
                    ON CONFLICT(user_id, language) DO UPDATE SET
-                     level=excluded.level, summary=excluded.summary, onboarded=1,
+                     level=excluded.level,
+                     summary=COALESCE(excluded.summary, profiles.summary), onboarded=1,
                      updated_at=excluded.updated_at""",
                 (user_id, language, level, summary, _now_iso()),
             )
@@ -416,16 +506,20 @@ class Store:
         example: str,
     ) -> bool:
         """Create a new FSRS card; returns False if the deck already has this term
-        (compared without leading articles: el vendedor == vendedor)."""
+        (compared without leading articles: el vendedor == vendedor). One still waiting
+        from an imported deck comes into review now: the learner has just asked for it."""
         state = scheduler.new_card_state()
         key = term_key(term, language)
         try:
             with self._conn() as conn:
                 exists = conn.execute(
-                    "SELECT 1 FROM cards WHERE user_id=? AND language=? AND term_key=?",
+                    "SELECT id, due FROM cards WHERE user_id=? AND language=? AND term_key=?",
                     (user_id, language, key),
                 ).fetchone()
                 if exists:
+                    if exists["due"] == WAITING:
+                        conn.execute("UPDATE cards SET due=?, feed=NULL WHERE id=?", (_now_iso(), exists["id"]))
+                        return True
                     return False
                 conn.execute(
                     """INSERT INTO cards (user_id, language, term, term_key, reading,
@@ -458,8 +552,8 @@ class Store:
         now_iso = (now or datetime.now(timezone.utc)).isoformat()
         with self._conn() as conn:
             rows = conn.execute(
-                """SELECT id, term, reading, meaning_en, example, due FROM cards
-                   WHERE user_id=? AND language=? AND due<=? ORDER BY due LIMIT ?""",
+                """SELECT id, term, reading, meaning_en, example, due, image, sound FROM cards
+                   WHERE user_id=? AND language=? AND due<=? ORDER BY due, id LIMIT ?""",
                 (user_id, language, now_iso, limit),
             ).fetchall()
         return [dict(r) for r in rows]
@@ -477,7 +571,7 @@ class Store:
             state = scheduler.review(json.loads(row["fsrs_json"]), rating)
             due = scheduler.due_iso(state)
             conn.execute(
-                "UPDATE cards SET fsrs_json=?, due=? WHERE id=?",
+                "UPDATE cards SET fsrs_json=?, due=?, feed=NULL WHERE id=?",
                 (json.dumps(state), due, card_id),
             )
             conn.execute(
@@ -491,19 +585,121 @@ class Store:
         with self._conn() as conn:
             rows = conn.execute(
                 """SELECT id, term, reading, meaning_en, example, due FROM cards
-                   WHERE user_id=? AND language=? ORDER BY id DESC LIMIT ?""",
-                (user_id, language, limit),
+                   WHERE user_id=? AND language=? AND due<? ORDER BY id DESC LIMIT ?""",
+                (user_id, language, WAITING, limit),
             ).fetchall()
         return [dict(r) for r in rows]
+
+    # -- the learner's own Anki decks ----------------------------------------
+
+    def term_keys(self, user_id: str, language: str) -> set[str]:
+        with self._conn() as conn:
+            rows = conn.execute("SELECT term_key FROM cards WHERE user_id=? AND language=?", (user_id, language))
+            return {r["term_key"] for r in rows}
+
+    def add_deck(self, user_id: str, language: str, name: str, cards: list[dict]) -> tuple[int, int]:
+        """Add a whole deck; returns its id and how many cards were new. Cards wait until `let_in`,
+        except those whose own date (`due`, from Anki) is still to come."""
+        now = _now_iso()
+        with self._conn() as conn:
+            deck_id = conn.execute(
+                "INSERT INTO decks (user_id, language, name, created_at) VALUES (?,?,?,?)",
+                (user_id, language, name, now),
+            ).lastrowid
+            have = {
+                r["term_key"]
+                for r in conn.execute(
+                    "SELECT term_key FROM cards WHERE user_id=? AND language=?", (user_id, language)
+                )
+            }
+            rows = []
+            blank = scheduler.new_card_state()  # one for all: py-fsrs waits a millisecond for each new id
+            for n, c in enumerate(cards):
+                key = term_key(c["term"], language)
+                if key in have:
+                    continue
+                have.add(key)
+                state = c["state"] or {**blank, "card_id": blank["card_id"] + n}
+                later = c["state"] is not None and scheduler.due_iso(state) > now
+                rows.append((
+                    user_id, language, c["term"], key, c["reading"], c["meaning_en"], c["example"],
+                    json.dumps(state), scheduler.due_iso(state) if later else WAITING, now, deck_id,
+                    c["image"], c["sound"], None if later else "known" if c["state"] else "new",
+                ))
+            conn.executemany(
+                """INSERT OR IGNORE INTO cards (user_id, language, term, term_key, reading, meaning_en, example,
+                                      fsrs_json, due, created_at, deck_id, image, sound, feed)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                rows,
+            )
+            added = conn.execute("SELECT count(*) FROM cards WHERE deck_id=?", (deck_id,)).fetchone()[0]
+            if not added:
+                conn.execute("DELETE FROM decks WHERE id=?", (deck_id,))
+        return deck_id, added
+
+    def let_in(self, user_id: str, language: str, more: bool = False, now: datetime | None = None) -> int:
+        """Let today's imported cards into review: once a day, and only as many as were
+        reviewed since, so a week away doesn't pile them up. `more`: the learner asked for more."""
+        now = now or datetime.now(timezone.utc)
+        args = (user_id, language)
+        count = 0
+        with self._conn() as conn:
+            waiting = conn.execute(
+                "SELECT 1 FROM cards WHERE user_id=? AND language=? AND due=? LIMIT 1", (*args, WAITING)
+            ).fetchone()
+            if waiting is None:
+                return 0
+            conn.execute("BEGIN IMMEDIATE")  # two pages at once must not each let in a day's worth
+            last = conn.execute(
+                "SELECT max(let_in_at) FROM cards WHERE user_id=? AND language=?", args
+            ).fetchone()[0]
+            if not more and last and datetime.fromisoformat(last) > now - FEED_REST:
+                return 0
+            for feed, per_day in FEED.items():
+                unseen = 0
+                if not more:
+                    unseen = conn.execute(
+                        "SELECT count(*) FROM cards WHERE user_id=? AND language=? AND feed=? AND due<?",
+                        (*args, feed, WAITING),
+                    ).fetchone()[0]
+                count += conn.execute(
+                    """UPDATE cards SET due=?, let_in_at=? WHERE id IN (
+                         SELECT id FROM cards WHERE user_id=? AND language=? AND feed=? AND due=?
+                         ORDER BY id LIMIT ?)""",
+                    (now.isoformat(), now.isoformat(), *args, feed, WAITING, max(0, per_day - unseen)),
+                ).rowcount
+        return count
+
+    def decks(self, user_id: str, language: str) -> list[dict]:
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT d.id, d.name, d.created_at, count(c.id) AS cards, coalesce(sum(c.due=?), 0) AS waiting
+                   FROM decks d LEFT JOIN cards c ON c.deck_id=d.id AND c.user_id=d.user_id
+                   WHERE d.user_id=? AND d.language=? GROUP BY d.id ORDER BY d.id DESC""",
+                (WAITING, user_id, language),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def delete_deck(self, user_id: str, deck_id: int) -> set[str] | None:
+        """Take a deck and its cards out again. Returns the media nothing uses any more, or
+        None if there is no such deck."""
+        media = "SELECT image FROM cards WHERE user_id=? {0} UNION SELECT sound FROM cards WHERE user_id=? {0}"
+        with self._conn() as conn:
+            if not conn.execute("DELETE FROM decks WHERE id=? AND user_id=?", (deck_id, user_id)).rowcount:
+                return None
+            had = conn.execute(media.format("AND deck_id=?"), (user_id, deck_id, user_id, deck_id)).fetchall()
+            conn.execute("DELETE FROM cards WHERE deck_id=? AND user_id=?", (deck_id, user_id))
+            left = conn.execute(media.format(""), (user_id, user_id)).fetchall()
+        return {r[0] for r in had if r[0]} - {r[0] for r in left}
 
     def practice_terms(self, user_id: str, language: str, limit: int = 6) -> list[str]:
         """Deck words worth meeting again in reading: due ones first, then newest."""
         now_iso = _now_iso()
         with self._conn() as conn:
             rows = conn.execute(
-                """SELECT term FROM cards WHERE user_id=? AND language=?
+                """SELECT term FROM cards WHERE user_id=? AND language=? AND due<?
                    ORDER BY (due<=?) DESC, id DESC LIMIT ?""",
-                (user_id, language, now_iso, limit),
+                (user_id, language, WAITING, now_iso, limit),
             ).fetchall()
         return [r["term"] for r in rows]
 
@@ -609,14 +805,24 @@ class Store:
     # -- course ------------------------------------------------------------
 
     def complete_lesson(
-        self, user_id: str, language: str, item: str, correct: int, total: int
+        self, user_id: str, language: str, item: str, correct: int, total: int, helped: int | None = None
     ) -> None:
         with self._conn() as conn:
             conn.execute(
-                """INSERT INTO lessons (user_id, language, item, correct, total, completed_at)
-                   VALUES (?,?,?,?,?,?)""",
-                (user_id, language, item, correct, total, _now_iso()),
+                """INSERT INTO lessons (user_id, language, item, correct, total, completed_at, helped)
+                   VALUES (?,?,?,?,?,?,?)""",
+                (user_id, language, item, correct, total, _now_iso(), helped),
             )
+
+    def first_helped(self, user_id: str, language: str) -> dict[str, int | None]:
+        """Per lesson: how many lines of its scene they needed explained the first time."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT item, helped FROM lessons WHERE id IN
+                   (SELECT MIN(id) FROM lessons WHERE user_id=? AND language=? GROUP BY item)""",
+                (user_id, language),
+            ).fetchall()
+        return {r["item"]: r["helped"] for r in rows}
 
     def lesson_progress(self, user_id: str, language: str) -> dict[str, dict]:
         """Per lesson: how often it was finished, the best score, and when it was
@@ -632,6 +838,23 @@ class Store:
             r["item"]: {"times": r["times"], "best": round(r["best"], 3), "first": r["first"], "last": r["last"]}
             for r in rows
         }
+
+    def known_items(self, user_id: str, language: str) -> set[str]:
+        """Units and kana sets the learner knew before taking them here."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT item FROM known_items WHERE user_id=? AND language=?", (user_id, language)
+            ).fetchall()
+        return {r["item"] for r in rows}
+
+    def set_known_items(self, user_id: str, language: str, items: list[str]) -> None:
+        """Replaces them: the last placement counts."""
+        with self._conn() as conn:
+            conn.execute("DELETE FROM known_items WHERE user_id=? AND language=?", (user_id, language))
+            conn.executemany(
+                "INSERT INTO known_items (user_id, language, item) VALUES (?,?,?)",
+                [(user_id, language, i) for i in dict.fromkeys(items)],
+            )
 
     def practised_days(
         self, user_id: str, language: str, tz_offset_minutes: int = 0, days: int = 7,
@@ -688,7 +911,7 @@ class Store:
                 "SELECT created_at FROM texts WHERE user_id=? AND language=?", args
             ).fetchall()
             card_rows = conn.execute(
-                "SELECT fsrs_json, due FROM cards WHERE user_id=? AND language=?", args
+                "SELECT fsrs_json, due FROM cards WHERE user_id=? AND language=? AND due<?", (*args, WAITING)
             ).fetchall()
             level_rows = conn.execute(
                 """SELECT level, source, changed_at FROM level_history
@@ -862,7 +1085,7 @@ class Store:
 
     def has_learning_data(self, user_id: str) -> bool:
         with self._conn() as conn:
-            for table in ("turns", "cards", "texts", "pron_attempts", "lessons"):
+            for table in ("turns", "cards", "texts", "pron_attempts", "lessons", "known_items"):
                 if conn.execute(f"SELECT 1 FROM {table} WHERE user_id=? LIMIT 1", (user_id,)).fetchone():
                     return True
         return False
@@ -871,6 +1094,7 @@ class Store:
         """Everything: learning data in every language, the account, its sessions."""
         deleted = self.delete_user(user_id)
         with self._conn() as conn:
+            deleted["entitlements"] = conn.execute("DELETE FROM entitlements WHERE user_id=?", (user_id,)).rowcount
             deleted["sessions"] = conn.execute("DELETE FROM sessions WHERE user_id=?", (user_id,)).rowcount
             deleted["users"] = conn.execute("DELETE FROM users WHERE id=?", (user_id,)).rowcount
         return deleted
@@ -891,6 +1115,55 @@ class Store:
             self.delete_account(user_id)
         return len(stale)
 
+    # -- plans ---------------------------------------------------------------
+
+    def plan(self, user_id: str, course: str, now: datetime | None = None) -> str:
+        """"plus" while a paid plan for `course` hasn't expired, else "free"."""
+        at = (now or datetime.now(timezone.utc)).isoformat()
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT plan FROM entitlements WHERE user_id=? AND course=? AND expires_at > ?",
+                (user_id, course, at),
+            ).fetchone()
+        return row["plan"] if row else "free"
+
+    def set_entitlement(
+        self, user_id: str, course: str, plan: str, expires_at: str, ref: str, source_at: str
+    ) -> bool:
+        """Record a plan from the payment provider. Ignored (False) if the stored row
+        came from a newer update of the same subscription, or from another
+        subscription that lasts longer (a late event for an old plan can't cut short
+        a new one)."""
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT ref, source_at, expires_at FROM entitlements WHERE user_id=? AND course=?",
+                (user_id, course),
+            ).fetchone()
+            if row and row["ref"] == ref and row["source_at"] > source_at:
+                return False
+            if row and row["ref"] != ref and row["expires_at"] > expires_at:
+                return False
+            conn.execute(
+                """INSERT INTO entitlements (user_id, course, plan, expires_at, ref, source_at)
+                   VALUES (?, ?, ?, ?, ?, ?)
+                   ON CONFLICT (user_id, course) DO UPDATE SET plan=excluded.plan,
+                   expires_at=excluded.expires_at, ref=excluded.ref, source_at=excluded.source_at""",
+                (user_id, course, plan, expires_at, ref, source_at),
+            )
+        return True
+
+    def billing_event_seen(self, event_id: str) -> bool:
+        with self._conn() as conn:
+            return conn.execute("SELECT 1 FROM billing_events WHERE event_id=?", (event_id,)).fetchone() is not None
+
+    def mark_billing_event(self, event_id: str) -> None:
+        """Called after an event was handled, so a failure part way is retried."""
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT OR IGNORE INTO billing_events (event_id, received_at) VALUES (?, ?)",
+                (event_id, _now_iso()),
+            )
+
     # -- privacy -------------------------------------------------------------
 
     def delete_user(self, user_id: str) -> dict[str, int]:
@@ -900,4 +1173,5 @@ class Store:
             for table in _USER_TABLES:
                 cur = conn.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,))
                 deleted[table] = cur.rowcount
+        card_media.remove_all(user_id)
         return deleted

@@ -11,9 +11,9 @@ COPY frontend/ ./
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-# ---- 2. Python wheels (pyopenjtalk has no wheel and must be compiled)
+# ---- 2. Python wheels
 FROM python:3.11-slim AS wheels
-RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake \
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY backend/pyproject.toml ./
@@ -28,9 +28,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 WORKDIR /app
 COPY --from=wheels /wheels /wheels
 RUN pip install --no-index --find-links=/wheels "languagemaster-backend[local]" && rm -rf /wheels
-# pyopenjtalk downloads its dictionary into its own package folder on first use;
-# do it now, while that folder is still writable.
-RUN python -c "import pyopenjtalk; pyopenjtalk.g2p('テスト')"
 COPY backend/scripts ./scripts
 COPY --from=web /web/out ./frontend
 RUN useradd --system --uid 10001 lm && mkdir -p /data /models && chown lm /data /models
@@ -40,8 +37,10 @@ ENV LM_PROVIDERS=local \
     LM_FRONTEND_DIR=/app/frontend \
     LM_DB_PATH=/data/languagemaster.db \
     LM_AUDIO_CACHE_DIR=/data/audio-cache \
+    LM_MEDIA_DIR=/data/card-media \
     LM_KOKORO_MODEL_PATH=/models/kokoro-v1.0.onnx \
     LM_KOKORO_VOICES_PATH=/models/voices-v1.0.bin \
+    LM_SPAIN_VOICE_PATH=/models/es_ES-sharvard-medium.onnx \
     LM_PHONEME_MODEL_DIR=/models/phoneme \
     LM_STT_DEVICE=cpu \
     LM_STT_COMPUTE_TYPE=int8 \

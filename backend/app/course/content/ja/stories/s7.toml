@@ -1,0 +1,93 @@
+id = "ja-s7"
+after = 10
+goal = "travel"
+title = "かさが ありません"
+title_en = "My umbrella is gone"
+about = "Lost property in Japan: they have it. The question is which one is yours."
+
+[[panels]]
+art = "station"
+who = ["えきいん", "アナ"]
+speaker = "えきいん"
+text = "こんにちは。どうしましたか。"
+en = "Hello. What's the matter?"
+glossed = [["どうしましたか", "what's the matter?"]]
+
+[[panels]]
+art = "station"
+who = ["えきいん", "アナ"]
+speaker = "アナ"
+text = "すみません、わたしの かさが ありません。"
+en = "Excuse me, I can't find my umbrella."
+
+[[panels]]
+art = "station"
+who = ["えきいん", "アナ"]
+speaker = "えきいん"
+text = "どんな かさですか。"
+en = "What kind of umbrella is it?"
+glossed = [["どんな", "what kind of"]]
+
+[[panels]]
+art = "station"
+who = ["えきいん", "アナ"]
+speaker = "アナ"
+text = "白い かさです。とても 大きいです。"
+en = "It's a white umbrella. It's very big."
+
+[[panels]]
+art = "station"
+who = ["えきいん", "アナ"]
+speaker = "えきいん"
+text = "ちょっと まって ください。白い かさは たくさん あります。"
+en = "Just a moment, please. We have a lot of white umbrellas."
+glossed = [["たくさん", "a lot, many"]]
+
+[[panels]]
+art = "station"
+who = ["えきいん", "アナ"]
+speaker = "アナ"
+text = "かさに なまえを 書きました。見て ください。"
+en = "I wrote my name on it. Please have a look."
+
+[[panels]]
+art = "station"
+who = ["えきいん", "アナ"]
+speaker = "えきいん"
+text = "アナさん。はい、ありました！どうぞ。"
+en = "Ana. Yes, here it is!"
+glossed = [["ありました", "found it; it was there"], ["どうぞ", "here you go"]]
+
+[[panels]]
+art = "station"
+who = ["えきいん", "アナ"]
+speaker = "アナ"
+text = "ありがとうございます！あ、わたしの かばんは どこですか。"
+en = "Thank you! Oh, where is my bag?"
+
+[[questions]]
+text = "アナさんの かさは どんな かさですか。"
+en = "What is Ana's umbrella like?"
+options = ["白い かさです", "あかい かさです", "くろい かさです"]
+panel = 3
+
+[[questions]]
+text = "かさに 何が ありますか。"
+en = "What is on the umbrella?"
+options = ["アナさんの なまえが あります", "ねこの なまえが あります", "何も ありません"]
+panel = 5
+
+[[questions]]
+text = "いま、何が ありませんか。"
+en = "What is missing now?"
+options = ["かばんが ありません", "かさが ありません", "お金が ありません"]
+panel = 7
+
+[turn]
+speaker = "えきいん"
+text = "こんにちは。どうしましたか。"
+en = "Hello. What's the matter?"
+say = "Excuse me, I can't find my umbrella."
+reply = "すみません、わたしの かさが ありません。"
+after = "ちょっと まって ください。"
+after_en = "Just a moment, please."

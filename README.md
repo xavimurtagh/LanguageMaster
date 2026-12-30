@@ -39,9 +39,9 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   a nudge to talk with Kai. Audio is made once per sentence and cached, so the
   course costs almost nothing to serve. Content is plain TOML that's easy to review
   ([how to add a unit](#adding-course-content)).
-- **Placement onboarding** (`/es/onboarding`, `/ja/onboarding`; ~2 min): CEFR can-do self-assessment
-  (one band at a time), three short spoken-or-typed prompts scored by the model,
-  combined conservatively; plus goal + interests to seed Kai's memory.
+- **Placement test** (`/es/onboarding`, `/ja/onboarding`; ~4 min, no AI needed): up to 12 questions made from
+  the course itself, harder after a right answer and easier after a wrong one (Japanese checks kana first).
+  The course then starts at the first unit you'd struggle with; earlier ones are marked "known".
 - **Task-based roleplays**: café, introductions, directions, hotel, doctor, job
   interview — each with a 3-goal mission that ticks off live as you accomplish it
   (judged on communication, not grammar). Roleplay is kept out of your learner

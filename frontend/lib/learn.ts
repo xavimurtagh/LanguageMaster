@@ -1,5 +1,7 @@
 import { BACKEND_URL } from "@/lib/config";
 import { type CourseCode, coursePath } from "@/lib/course";
+import { soundOn } from "@/lib/sfx";
+import type { ReviewCard, Voice } from "@/lib/types";
 
 const variantKey = (lang: string) => `lm_variant_${lang}`;
 
@@ -12,9 +14,16 @@ export function rememberVariant(lang: string, variant: string | null | undefined
   } catch {
     // Storage off (private mode): the server falls back to the learner's own variant.
   }
+  showVariant(variant);
 }
 
-function knownVariant(lang: string): string | null {
+/** Tells the styles which Spanish it is: Spain's look has tiles, Latin America's cut paper. */
+export function showVariant(variant: string | null | undefined): void {
+  if (variant) document.documentElement.dataset.variant = variant;
+  else delete document.documentElement.dataset.variant;
+}
+
+export function knownVariant(lang: string): string | null {
   try {
     return localStorage.getItem(variantKey(lang));
   } catch {
@@ -22,24 +31,96 @@ function knownVariant(lang: string): string | null {
   }
 }
 
+const voiceKey = (lang: string) => `lm_voice_${lang}`;
+
+/** The voice picked for a course in this browser; null: the course's own. */
+export function pickedVoice(lang: string): Voice | null {
+  try {
+    const v = localStorage.getItem(voiceKey(lang));
+    return v === "f" || v === "m" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function pickVoice(lang: string, voice: Voice): void {
+  try {
+    localStorage.setItem(voiceKey(lang), voice);
+  } catch {} // private mode: the course's own voice
+}
+
+/** `fast`: natural speed, not a beginner's. `voice`: the person who says it. `by`: who reads it, unless the learner has picked a voice to copy. */
+type Said = { slow?: boolean; fast?: boolean; variant?: string; voice?: Voice; by?: Voice };
+
 /** Course audio is cached on the server and in the browser, so the same URL
- * for the same sentence matters: always build it here. The variant is part of
- * it, so switching accent never plays the old one from the browser's cache. */
-export function audioUrl(lang: string, text: string, slow = false, variant?: string): string {
-  const params = new URLSearchParams({ lang, text });
+ * for the same sentence matters: always build it here. Variant and voice are part of
+ * it, so switching never plays the old one from the browser's cache. */
+export function audioUrl(lang: string, text: string, { slow, fast, variant, voice, by }: Said = {}): string {
+  const params = new URLSearchParams({ lang, text: text.replace(/〜/g, "") });
   if (slow) params.set("slow", "true");
+  if (fast) params.set("fast", "true");
   const v = variant ?? knownVariant(lang);
   if (v) params.set("variant", v);
+  const who = voice ?? pickedVoice(lang) ?? by;
+  if (who) params.set("voice", who);
   return `${BACKEND_URL}/api/audio?${params}`;
 }
 
 let current: HTMLAudioElement | null = null;
 
-/** `variant` only to play another accent than the learner's (the sample in the picker). */
-export function play(lang: string, text: string, slow = false, variant?: string): void {
+/** `variant` and `voice` only to play another accent or person than the learner's own. */
+export function play(lang: string, text: string, how: Said = {}): void {
+  void playThrough(lang, text, how);
+}
+
+/** Like play, but says when it's over. Resolves true if it was heard to the end, false if
+ * it couldn't play (a browser allows no sound before the first tap) or something else took over. */
+export function playThrough(lang: string, text: string, how: Said = {}): Promise<boolean> {
+  return playUrl(audioUrl(lang, text, how));
+}
+
+function playUrl(url: string): Promise<boolean> {
   current?.pause();
-  current = new Audio(audioUrl(lang, text, slow, variant));
-  current.play().catch(() => undefined); // autoplay blocked until the first tap: fine
+  const audio = new Audio(url);
+  current = audio;
+  return new Promise((resolve) => {
+    audio.onended = () => resolve(true);
+    audio.onerror = () => resolve(false);
+    audio.onpause = () => !audio.ended && resolve(false);
+    audio.play().catch(() => resolve(false));
+  });
+}
+
+/** A file from the learner's own Anki deck: its picture or its sound. */
+export function deckFile(name: string): string {
+  return `${BACKEND_URL}/api/anki/media/${name}`;
+}
+
+/** The front of a review card: the deck's own sound if it has one, otherwise our voice. */
+export async function playCard(lang: string, card: ReviewCard): Promise<void> {
+  if (card.sound) {
+    const mine = playUrl(deckFile(card.sound));
+    const audio = current;
+    // A sound this browser can't play (some decks have odd ones) shouldn't leave the card silent.
+    if ((await mine) || current !== audio || !audio?.error) return;
+  }
+  play(lang, card.term, { voice: card.picture?.voice });
+}
+
+/** Sound that comes by itself, not from a tap: only while the lesson's sound is on. */
+export function autoPlay(lang: string, text: string, how: Said = {}): void {
+  if (soundOn()) play(lang, text, how);
+}
+
+/** Several lines one after the other; stops when anything else plays. */
+export async function autoPlayAll(lang: string, lines: { text: string; voice?: Voice; by?: Voice }[]): Promise<void> {
+  if (!soundOn()) return;
+  for (const l of lines) {
+    if (!(await playThrough(lang, l.text, { voice: l.voice, by: l.by }))) return;
+    const mine = current;
+    await new Promise((r) => setTimeout(r, 350));
+    if (current !== mine) return;
+  }
 }
 
 export function stopAudio(): void {
@@ -54,6 +135,8 @@ export function lessonHref(
   const q = r.type === "kana" ? `kana=${encodeURIComponent(r.id)}` : `unit=${encodeURIComponent(r.id)}&lesson=${encodeURIComponent(r.lesson)}`;
   return coursePath(lang, `/learn?${q}`);
 }
+
+export const thenHref = (lang: CourseCode, unit: string): string => coursePath(lang, `/learn?then=${encodeURIComponent(unit)}`);
 
 /** Tiny, safe markdown for grammar notes: **bold** and *italic* only. */
 export function inlineMarkdown(text: string): { t: string; b?: boolean; i?: boolean }[] {

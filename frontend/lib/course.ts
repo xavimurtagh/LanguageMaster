@@ -1,7 +1,9 @@
 /** Each language is its own course, at its own address: /es/..., /ja/... */
 export const COURSES = {
-  es: { name: "Spanish", native: "Español" },
-  ja: { name: "Japanese", native: "日本語" },
+  // Each course has a look taken from how its places number and name themselves (docs/ADD_A_LANGUAGE.md):
+  // `way` is the learner's way through it, `kept` what a finished unit leaves them.
+  es: { name: "Spanish", native: "Español", way: "your street", kept: "Your house numbers" },
+  ja: { name: "Japanese", native: "日本語", way: "the line", kept: "Your station stamps" },
 } as const;
 
 export type CourseCode = keyof typeof COURSES;
@@ -18,7 +20,7 @@ export function isCourse(x: unknown): x is CourseCode {
 export function coursePath(lang: CourseCode, path = "/"): string {
   const rest = path.replace(/^\/+/, "");
   if (!rest) return `/${lang}/`;
-  const q = rest.indexOf("?");
+  const q = rest.search(/[?#]/);
   const p = q === -1 ? rest : rest.slice(0, q);
   const query = q === -1 ? "" : rest.slice(q);
   return `/${lang}/${p.endsWith("/") || !p ? p : `${p}/`}${query}`;

@@ -1,0 +1,102 @@
+id = "es-s8"
+after = 8
+goal = "travel"
+title = "¿Hay un hotel cerca?"
+title_en = "Is there a hotel nearby?"
+about = "Carlos is still looking for the Hotel Sol. Everyone knows the way."
+
+[[panels]]
+art = "day"
+time = "night"
+who = ["Lucía", "Carlos"]
+speaker = "Carlos"
+text = "Perdón, ¿dónde está el Hotel Sol?"
+en = "Excuse me, where is the Hotel Sol?"
+glossed = [["perdón", "excuse me"], ["el Hotel Sol", "the Sun Hotel"]]
+
+[[panels]]
+art = "day"
+time = "night"
+who = ["Lucía", "Carlos"]
+speaker = "Lucía"
+text = "Está cerca del parque, a la derecha."
+en = "It's near the park, on the right."
+
+[[panels]]
+art = "day"
+time = "night"
+who = ["Pedro", "Carlos"]
+speaker = "Carlos"
+text = "Buenas noches. ¿Dónde está el parque?"
+en = "Good evening. Where is the park?"
+
+[[panels]]
+art = "day"
+time = "night"
+who = ["Pedro", "Carlos"]
+speaker = "Pedro"
+text = "¿El parque? Está muy lejos. Hay un café a la izquierda."
+en = "The park? It's very far. There's a café on the left."
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Carlos"]
+speaker = "Carlos"
+text = "Buenas noches, Eva. ¿Hay un hotel cerca?"
+en = "Good evening, Eva. Is there a hotel nearby?"
+glossed = [["un hotel", "a hotel"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Carlos"]
+speaker = "Eva"
+text = "Sí, hay un hotel muy bonito en esta calle."
+en = "Yes, there's a very nice hotel on this street."
+glossed = [["bonito", "pretty, nice"], ["esta", "this"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Marta"
+text = "¡Buenas noches, señor! ¿Otra vez?"
+en = "Good evening, sir! Again?"
+glossed = [["señor", "sir"], ["otra vez", "again"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Carlos"
+text = "Sí… el Hotel Luna. ¿Tiene una habitación, por favor?"
+en = "Yes… the Hotel Luna. Do you have a room, please?"
+glossed = [["el Hotel Luna", "the Moon Hotel"], ["¿tiene…?", "do you have…? (polite)"], ["una habitación", "a room"]]
+
+[[questions]]
+text = "¿Dónde está el Hotel Sol?"
+en = "Where is the Hotel Sol?"
+options = ["Cerca del parque", "Cerca del banco", "Lejos del parque"]
+panel = 1
+
+[[questions]]
+text = "¿Dónde está el café?"
+en = "Where is the café?"
+options = ["A la izquierda", "A la derecha", "En el parque"]
+panel = 3
+
+[[questions]]
+text = "¿Qué hotel hay en la calle de Eva?"
+en = "Which hotel is on Eva's street?"
+options = ["El Hotel Luna", "El Hotel Sol", "El Hotel Parque"]
+panel = 7
+
+[turn]
+speaker = "Marta"
+text = "¡Buenas noches! ¿Qué tal?"
+en = "Good evening! How's it going?"
+say = "Do you have a room, please?"
+reply = "¿Tiene una habitación, por favor?"
+after = "Sí. La habitación doce."
+after_en = "Yes. Room twelve."

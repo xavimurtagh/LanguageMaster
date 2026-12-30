@@ -26,8 +26,9 @@ export default function PrivacyPage() {
             <li>
               <strong>Your learning:</strong> what you said to Kai and Kai&apos;s replies (as text),
               corrections, your review cards and their schedule, stories you created, your level
-              and goals, a short profile Kai writes so it remembers your interests, and which
-              sounds you practised.
+              and goals, a short profile Kai writes so it remembers your interests, which
+              sounds you practised, and the lessons you finished: when, your score, and how many
+              lines you had explained.
             </li>
             <li>
               <strong>Your account:</strong> a username, if you choose one, and your password and
@@ -36,6 +37,10 @@ export default function PrivacyPage() {
             <li>
               <strong>A session cookie</strong> that keeps you signed in. It is the only cookie,
               and it is needed for the app to work.
+            </li>
+            <li>
+              <strong>Anki decks you bring:</strong> their words, pictures and sounds, for you alone. The deck
+              file itself is deleted as soon as its cards are added, or after a few hours if you don&apos;t add them.
             </li>
             <li>The date you last used the app, so unused guest accounts can be removed.</li>
           </ul>
@@ -57,6 +62,14 @@ export default function PrivacyPage() {
           <p>
             Your learning is processed by open-source AI models running on our own servers - not
             sent to an outside AI company.
+          </p>
+
+          <h3>Whose voices you hear</h3>
+          <p>
+            Computer voices, made on our servers. The Spanish of Spain is built on the{" "}
+            <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard corpus</a> (University of Edinburgh,{" "}
+            <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), through Piper. The others are Kokoro
+            voices (Apache 2.0).
           </p>
 
           <h3>Keeping and deleting</h3>

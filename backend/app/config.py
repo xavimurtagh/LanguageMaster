@@ -9,6 +9,10 @@ class Settings(BaseSettings):
     # "mock" runs with no models installed; "local" uses the real providers below.
     providers: str = "mock"
 
+    # Kai (Talk, and stories written on request) needs a language model on a fast graphics
+    # card. Off: the app says Kai comes later and everything else works.
+    kai: bool = False
+
     # Any OpenAI-compatible chat endpoint: Ollama (default), vLLM, Groq, OpenRouter...
     llm_base_url: str = "http://localhost:11434/v1"
     llm_api_key: str = ""
@@ -41,6 +45,10 @@ class Settings(BaseSettings):
     kokoro_model_path: str = "models/kokoro-v1.0.onnx"
     kokoro_voices_path: str = "models/voices-v1.0.bin"
 
+    # The voices of Spain (Piper; needs the .onnx.json next to it). Without them, Spain's
+    # Spanish is spoken by the Latin American voices.
+    spain_voice_path: str = "models/es_ES-sharvard-medium.onnx"
+
     # Pronunciation coach: int8 ONNX phoneme recognizer (model.onnx + vocab.json).
     # Without it, Spanish feedback is word-level only. See docs/REAL_MODELS.md.
     phoneme_model_dir: str = "models/phoneme"
@@ -49,6 +57,22 @@ class Settings(BaseSettings):
     # Spoken audio for course content is made once and kept here (a few MB per
     # language), so lessons cost no speech synthesis after the first learner.
     audio_cache_dir: str = "audio-cache"
+    # Pictures and sounds from learners' own Anki decks, a private folder for each learner.
+    media_dir: str = "card-media"
+    anki_upload_mb: int = 300  # the biggest deck file
+    anki_media_mb: int = 300  # kept per learner; past it, cards come without picture and sound
+
+    # -- plans & payments (docs/BUSINESS_MODEL.md) ----------------------------
+    # Units after the free ones need Plus for that course. Only in "accounts" mode:
+    # a personal "single" install always has everything.
+    paywall: bool = True
+    # Paddle Billing. Payments are off until the client token, the webhook secret
+    # and the prices are set. `paddle_prices` maps "<course or both>/<month|year>"
+    # to a Paddle price id, e.g. {"es/year": "pri_01h...", "both/month": "pri_01h..."}.
+    paddle_environment: Literal["sandbox", "production"] = "sandbox"
+    paddle_client_token: str = ""
+    paddle_webhook_secret: str = ""
+    paddle_prices: dict[str, str] = {}
 
     # -- accounts & hosting ---------------------------------------------------
     # "accounts": every visitor gets a guest account (optionally named with a

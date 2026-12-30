@@ -7,9 +7,11 @@ course costs nothing to run beyond serving files and cached audio.
 import tomllib
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.course.goals import Goal
 from app.languages import VARIANTS, Variant, find_variant, variants
 
 CONTENT_DIR = Path(__file__).parent / "content"
@@ -101,6 +103,130 @@ class Line(Overridable):
     en: str
 
 
+class SceneLine(Line):
+    time: Literal["morning", "afternoon", "night"] | None = None  # changes the picture
+
+
+class SceneCheck(BaseModel):
+    """Did the learner follow the scene? Asked in English, answered from meaning; with
+    `en`, asked and answered in the language, and `en` is what the question means."""
+
+    question: str
+    en: str | None = None
+    options: list[str] = Field(min_length=2)
+    answer: int
+    line: int = Field(ge=0)  # the line that holds the answer, to hear again
+
+    @model_validator(mode="after")
+    def _answer_in_range(self):
+        if not 0 <= self.answer < len(self.options):
+            raise ValueError("answer index out of range")
+        return self
+
+
+class Turn(Overridable):
+    """One turn of the learner's own conversation at the end of a lesson."""
+
+    speaker: str
+    text: str  # what they say to the learner
+    en: str
+    say: str  # what the learner should say, in English
+    reply: str  # and in the language; a final … stands for the learner's own name
+    after: str | None = None  # what they say back
+    after_en: str | None = None
+
+
+class Scene(Overridable):
+    """A lesson told as a story: listen first, then its words, then a conversation
+    of your own. A unit either has one scene for every lesson, or none (its lessons
+    are then generated from words, phrases and dialogue)."""
+
+    lesson: str
+    title: str  # what the learner will be able to do
+    setting: str
+    art: Literal["doorstep", "street", "cafe", "day", "party"]
+    words: list[str] = Field(default_factory=list)  # terms of the unit it introduces
+    glossed: list[tuple[str, str]] = Field(default_factory=list)  # guessable extras
+    grammar: bool = False  # the unit's grammar notes are taught here
+    lines: list[SceneLine] = Field(min_length=2)
+    checks: list[SceneCheck] = Field(min_length=1)
+    exchange: list[Turn] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _checks_point_at_lines(self):
+        if any(c.line >= len(self.lines) for c in self.checks):
+            raise ValueError("a check points at a line that doesn't exist")
+        return self
+
+
+class Moment(Overridable):
+    """A sentence the learner says about a picture, to tell an episode in their own words."""
+
+    who: list[str] = Field(min_length=1, max_length=2)
+    speaker: str
+    say: str  # in English
+    text: str
+
+
+class Retell(Overridable):
+    """The whole episode again at full speed, then told back: one picture at a time, then all of it."""
+
+    title: str
+    moments: list[Moment] = Field(min_length=2)
+
+
+class MissionAnswer(BaseModel):
+    """What the learner may say: one of the words or phrases in every `need` ("café|té"),
+    none of those in `never`. Accents, capitals and punctuation don't matter, but with "=" in
+    front the accents do ("=té" isn't the "te" of "¿cómo te llamas?")."""
+
+    need: list[str] = Field(min_length=1)
+    never: str | None = None
+    go: str  # the turn it leads to, or "end"
+
+
+class MissionTurn(Overridable):
+    id: str
+    speaker: str
+    text: str
+    en: str
+    say: str  # what the learner is trying to do, in English
+    reply: str  # one good way to say it, shown on request
+    answers: list[MissionAnswer] = Field(min_length=1)  # the first that fits is taken
+
+
+class MissionGoal(BaseModel):
+    text: str
+    at: str  # reached with this turn
+
+
+class Mission(Overridable):
+    """A conversation without a script: what the learner says decides what happens next."""
+
+    title: str
+    setting: str
+    art: str
+    glossed: list[tuple[str, str]] = Field(default_factory=list)
+    goals: list[MissionGoal] = Field(min_length=2)
+    again: str  # said when the answer isn't understood
+    turns: list[MissionTurn] = Field(min_length=3)
+    ending: Line
+
+    @model_validator(mode="after")
+    def _every_way_leads_somewhere(self):
+        ids = [t.id for t in self.turns]
+        if len(set(ids)) != len(ids) or "end" in ids:
+            raise ValueError("turn ids must be different, and none of them 'end'")
+        for go in [a.go for t in self.turns for a in t.answers] + [g.at for g in self.goals]:
+            if go not in ids and go != "end":
+                raise ValueError(f"no turn called {go}")
+        return self
+
+
+# With less help (docs/METHOD.md) the last two lessons retell the episode and use it.
+EPISODE_LESSONS = ["words1", "words2", "grammar"]
+
+
 class Unit(Overridable):
     id: str
     order: int
@@ -114,11 +240,76 @@ class Unit(Overridable):
     grammar: list[Grammar] = Field(default_factory=list)
     phrases: list[Phrase] = Field(default_factory=list)
     dialogue: list[Line] = Field(default_factory=list)
+    scenes: list[Scene] = Field(default_factory=list)
+    retell: Retell | None = None  # these two make it a unit with less help: its scenes
+    mission: Mission | None = None  # are one episode in three parts, heard before they are read
     variant: str | None = Field(default=None, exclude=True)  # set when resolved
 
     @property
     def lang(self) -> str:
         return self.id.split("-")[0]
+
+    @property
+    def less_help(self) -> bool:
+        return self.mission is not None
+
+    @model_validator(mode="after")
+    def _an_episode_is_whole(self):
+        if (self.retell is None) != (self.mission is None):
+            raise ValueError("retell and mission belong together")
+        if self.less_help and [s.lesson for s in self.scenes] != EPISODE_LESSONS:
+            raise ValueError(f"an episode needs scenes for {EPISODE_LESSONS}")
+        return self
+
+
+Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini", "hotel", "home", "office", "concert", "cinema"]
+
+
+class Panel(Line):
+    """One moment of a story: a picture and what someone says in it."""
+
+    art: Art
+    time: Literal["morning", "afternoon", "night"] | None = None
+    who: list[str] = Field(min_length=1, max_length=2)  # in the picture, left to right
+    glossed: list[tuple[str, str]] = Field(default_factory=list)  # words not taught yet
+
+    @model_validator(mode="after")
+    def _speaker_is_in_the_picture(self):
+        if self.speaker not in self.who:
+            raise ValueError(f"{self.speaker} speaks but isn't in the picture")
+        return self
+
+
+class StoryQuestion(Overridable):
+    text: str  # asked in the language, with the English under it
+    en: str
+    options: list[str] = Field(min_length=2)  # the first is right; they are shuffled when shown
+    panel: int = Field(ge=0)  # the moment that answers it
+
+
+class Story(Overridable):
+    """A picture story told with the words of the units up to `after`, then asked about."""
+
+    id: str
+    after: int  # the order of the unit it follows
+    goal: Goal | None = None  # a side trip for learners with this goal; everyone can read it
+    title: str
+    title_en: str
+    about: str  # one line that makes you want to know
+    panels: list[Panel] = Field(min_length=3)
+    questions: list[StoryQuestion] = Field(min_length=2)
+    turn: Turn  # the learner joins in
+    variant: str | None = Field(default=None, exclude=True)  # set when resolved
+
+    @property
+    def lang(self) -> str:
+        return self.id.split("-")[0]
+
+    @model_validator(mode="after")
+    def _questions_point_at_panels(self):
+        if any(q.panel >= len(self.panels) for q in self.questions):
+            raise ValueError("a question points at a panel that doesn't exist")
+        return self
 
 
 class KanaWord(BaseModel):
@@ -193,6 +384,26 @@ def unit(unit_id: str, variant: str | None = None) -> Unit | None:
     if not (CONTENT_DIR / lang).is_dir():
         return None
     return next((u for u in units(lang, variant) if u.id == unit_id), None)
+
+
+@lru_cache(maxsize=None)
+def stories(lang: str, variant: str | None = None) -> tuple[Story, ...]:
+    """The picture stories of a course, in the order of the units they follow."""
+    out = []
+    v = find_variant(lang, variant)
+    others = tuple(o for o in variants(lang) if v and o.code != v.code)
+    for path in (CONTENT_DIR / lang / "stories").glob("*.toml"):
+        with open(path, "rb") as f:
+            s = Story.model_validate(tomllib.load(f))
+        if v:
+            s = _resolve(s, v, others).model_copy(update={"variant": v.code})
+        out.append(s)
+    return tuple(sorted(out, key=lambda s: (s.after, s.id)))
+
+
+def story_unit(story: Story) -> Unit:
+    """The unit whose words a story needs."""
+    return next(u for u in units(story.lang, story.variant) if u.order == story.after)
 
 
 @lru_cache(maxsize=1)

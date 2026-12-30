@@ -31,10 +31,10 @@ function under(path: string, prefix: string): boolean {
 // Five sections, always labelled (recognition over recall). On phones this is a
 // bottom tab bar in the thumb zone; on wider screens it sits in the top bar.
 const TABS: { section: string; label: string; icon: IconName; also: string[] }[] = [
-  { section: "/", label: "Learn", icon: "learn", also: ["/learn", "/read"] },
-  { section: "/review", label: "Review", icon: "review", also: [] },
+  { section: "/", label: "Learn", icon: "learn", also: ["/learn", "/talk"] },
+  { section: "/review", label: "Review", icon: "review", also: ["/anki"] },
   { section: "/speak", label: "Speak", icon: "speak", also: [] },
-  { section: "/talk", label: "Talk", icon: "talk", also: [] },
+  { section: "/read", label: "Stories", icon: "story", also: [] },
   { section: "/progress", label: "Me", icon: "me", also: ["/onboarding", "/account", "/login", "/privacy"] },
 ];
 
@@ -44,7 +44,7 @@ function isCurrent(section: string, tab: (typeof TABS)[number]): boolean {
 }
 
 // Sections that exist in every course, so switching course can keep you where you are.
-const SHARED_SECTIONS = ["/review", "/speak", "/talk", "/read", "/progress", "/onboarding"];
+const SHARED_SECTIONS = ["/review", "/speak", "/talk", "/read", "/progress", "/onboarding", "/anki"];
 
 function CourseSwitch({ lang, section }: { lang: CourseCode; section: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
@@ -113,7 +113,7 @@ export function MeLinks() {
   const section = sectionOf(usePathname());
   const links = [
     { href: coursePath(lang, "/progress"), section: "/progress", label: "Progress" },
-    { href: coursePath(lang, "/onboarding"), section: "/onboarding", label: "Placement" },
+    { href: coursePath(lang, "/onboarding"), section: "/onboarding", label: "Where to start" },
     { href: "/account/", section: "/account", label: "Account" },
     { href: "/privacy/", section: "/privacy", label: "Privacy" },
   ];

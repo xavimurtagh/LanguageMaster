@@ -1,0 +1,100 @@
+id = "es-s11"
+after = 9
+goal = "media"
+title = "Una película de amor"
+title_en = "A love story"
+about = "Pedro doesn't like love stories. Not even a little. Really."
+
+[[panels]]
+art = "cafe"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "Pedro, ¿te gustan las películas? Hoy hay una de amor."
+en = "Pedro, do you like films? There's a love story on today."
+glossed = [["¿te gustan…?", "do you like…? (more than one thing)"], ["las películas", "films"], ["de amor", "about love, romantic"]]
+
+[[panels]]
+art = "cafe"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "¿De amor? No, gracias. Me gusta el fútbol."
+en = "A love story? No, thanks. I like football."
+
+[[panels]]
+art = "cafe"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "Hay palomitas…"
+en = "There's popcorn…"
+glossed = [["palomitas", "popcorn"]]
+
+[[panels]]
+art = "cafe"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "¿Palomitas? ¡Me gustan mucho las palomitas!"
+en = "Popcorn? I love popcorn!"
+glossed = [["me gustan", "I like (more than one thing)"]]
+
+[[panels]]
+art = "cinema"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "Pedro, ¿estás triste?"
+en = "Pedro, are you sad?"
+glossed = [["estás", "you are"], ["triste", "sad"]]
+
+[[panels]]
+art = "cinema"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "¿Yo? No, no. Es la música."
+en = "Me? No, no. It's the music."
+glossed = [["yo", "I, me"]]
+
+[[panels]]
+art = "cinema"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "¿Quieres más palomitas?"
+en = "Do you want more popcorn?"
+glossed = [["quieres", "you want"], ["más", "more"]]
+
+[[panels]]
+art = "cinema"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "No. ¡Quiero ver la película otra vez!"
+en = "No. I want to see the film again!"
+glossed = [["ver", "to see, to watch"], ["otra vez", "again"]]
+
+[[questions]]
+text = "¿Qué película hay hoy?"
+en = "What film is on today?"
+options = ["Una película de amor", "Una película de fútbol", "Una película de música"]
+panel = 0
+
+[[questions]]
+text = "¿Le gustan las palomitas a Pedro?"
+en = "Does Pedro like popcorn?"
+options = ["Sí, mucho", "No, no mucho", "No, no le gustan"]
+panel = 3
+
+[[questions]]
+text = "¿Qué quiere Pedro?"
+en = "What does Pedro want?"
+options = ["Ver la película otra vez", "Más palomitas", "Un café con Lucía"]
+panel = 7
+
+[turn]
+speaker = "Lucía"
+text = "¿Te gustan las películas?"
+en = "Do you like films?"
+say = "Yes, I like films a lot."
+reply = "Sí, me gustan mucho las películas."
+after = "¡A mí también!"
+after_en = "Me too!"

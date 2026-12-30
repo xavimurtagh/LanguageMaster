@@ -1,0 +1,90 @@
+id = "ja-s9"
+after = 10
+goal = "work"
+title = "とても だいじです"
+title_en = "Very important"
+about = "Mr Tanaka has something very serious for Ana to read."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "アナさん、いま 何を していますか。"
+en = "Ana, what are you doing now?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "アナ"
+text = "メールを 書いています。"
+en = "I'm writing an email."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "しごとです。とても だいじです。読んで ください。"
+en = "It's work. It's very important. Please read it."
+glossed = [["しごと", "work, job"], ["だいじ", "important"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "アナ"
+text = "すみません、もういちど ゆっくり 話して ください。"
+en = "Sorry, please say it once more, slowly."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "とても だいじです。これを 読んで ください。"
+en = "It's very important. Please read this."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "アナ"
+text = "はい。コーヒーを 五つ、おちゃを 三つ。コーヒーですか。"
+en = "OK. Five coffees, three teas. It's about coffee?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "はい。コーヒーは とても だいじです。なまえを 書いて ください！"
+en = "Yes. Coffee is very important. Please write your name!"
+
+[[questions]]
+text = "アナさんは 何を 書いていますか。"
+en = "What is Ana writing?"
+options = ["メールを 書いています", "本を 書いています", "なまえを 書いています"]
+panel = 1
+
+[[questions]]
+text = "コーヒーは いくつですか。"
+en = "How many coffees?"
+options = ["五つです", "三つです", "四つです"]
+panel = 5
+
+[[questions]]
+text = "何が だいじですか。"
+en = "What is important?"
+options = ["コーヒーが だいじです", "メールが だいじです", "おちゃが だいじです"]
+panel = 6
+
+[turn]
+speaker = "たなか"
+text = "なまえを 書いて ください。"
+en = "Please write your name."
+say = "Sorry, please say it once more, slowly."
+reply = "すみません、もういちど ゆっくり 話して ください。"
+after = "なまえを、書いて ください。"
+after_en = "Please write your name."

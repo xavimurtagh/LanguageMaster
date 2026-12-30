@@ -13,6 +13,7 @@ change; re-check them on the day you set yours. The calculation is in the append
 |---|---|---|---|
 | Course | Kana (all 17 sets), units 1–5 of each language, the Survival phrasebook | Every unit, A1–A2 now, B1 later | Everything in Plus |
 | Review (FSRS deck) | Yes, for the words you've learnt | Yes | Yes |
+| Bring your own Anki decks (decided Dec 2026) | Yes, 300 MB of pictures and sound | Yes | Yes |
 | Pronunciation coach | 10 checks a day | Unlimited (fair use) | Unlimited (fair use) |
 | Reading studio, graded readers | First 3 readers | All | All |
 | Offline (PWA) | No | Yes | Yes |
@@ -25,6 +26,9 @@ Why units 1–5 are free: they are the survival layer (greetings, where you're f
 café in Spanish; introductions, origin, "what is this", prices, daily verbs in Japanese). That is 25 lessons,
 two to four weeks at a lesson a day: long enough to form a habit and feel real progress before being asked
 to pay (value before the ask), short enough that the paywall comes while motivation is high.
+**Placed past unit 5?** The unit the placement test starts you at is free too (decided Dec 2026), so nobody meets the
+paywall before a lesson. One per course: it moves with a retake until a lesson in it is finished, then it stays.
+
 The **Survival phrasebook** (about 150 phrases with audio, no exercises) makes the free tier useful to a
 traveller even if they never upgrade, which is good for word of mouth.
 
@@ -159,3 +163,16 @@ gpu_minutes = 8 * 60 * 24 * 30 * 0.25                                     # 86,4
 kai_cost = lambda minutes: 185 / (gpu_minutes / minutes)                  # €0.64 at 300 min
 ads_per_mau = lambda rpm: 0.35 * 3 * 30 * rpm / 1000                      # DAU/MAU = 0.35
 ```
+
+## Status (Dec 2026)
+
+Built: entitlements per course with 402 on locked units (`backend/app/billing.py`), Paddle Billing
+webhook (signature check, replay window, repeat-safe, out-of-order-safe), the Plus page (`/es/plus/`,
+`/ja/plus/`), locked units on the home page, and "save your progress first" for guests.
+To turn payments on: create the Plus prices in Paddle (7-day trial on the yearly ones), then set
+`LM_PADDLE_CLIENT_TOKEN`, `LM_PADDLE_WEBHOOK_SECRET`, `LM_PADDLE_ENVIRONMENT` and `LM_PADDLE_PRICES`
+(JSON, keys `es/year`, `es/month`, `ja/year`, `ja/month`, `both/year`, `both/month`), and point the
+Paddle notification destination at `/api/billing/paddle`.
+Not built yet: the Survival phrasebook, any library of graded readers (so the Plus page doesn't mention
+readers), the coach's daily limit on Free (until then "unlimited" isn't a Plus benefit), offline, a trial reminder
+(Paddle has the email; the app doesn't), cancelling from Account (needs Paddle's customer portal API).

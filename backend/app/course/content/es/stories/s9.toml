@@ -1,0 +1,98 @@
+id = "es-s9"
+after = 9
+goal = "family"
+title = "La sopa de Luis"
+title_en = "Luis's soup"
+about = "Sofía's father loves cooking. Does anyone love his soup?"
+
+[[panels]]
+art = "home"
+who = ["Sofía", "Carlos"]
+speaker = "Sofía"
+text = "Carlos, hoy cocina mi padre."
+en = "Carlos, my father is cooking today."
+
+[[panels]]
+art = "home"
+who = ["Sofía", "Carlos"]
+speaker = "Carlos"
+text = "¡Qué bien! ¿Cocina bien?"
+en = "Great! Does he cook well?"
+
+[[panels]]
+art = "home"
+who = ["Sofía", "Carlos"]
+speaker = "Sofía"
+text = "No, cocina muy mal. Pero le gusta mucho."
+en = "No, he cooks very badly. But he likes it a lot."
+glossed = [["pero", "but"], ["le gusta", "he likes it"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "¿Te gusta la sopa, Carlos?"
+en = "Do you like the soup, Carlos?"
+glossed = [["la sopa", "the soup"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Luis", "Carlos"]
+speaker = "Carlos"
+text = "Sí… Me gusta mucho. ¡Gracias!"
+en = "Yes… I like it a lot. Thank you!"
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "¿Quieres más?"
+en = "Do you want more?"
+glossed = [["quieres", "you want"], ["más", "more"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Luis", "Carlos"]
+speaker = "Carlos"
+text = "¡No, no! Un poco de pan, por favor."
+en = "No, no! A little bread, please."
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "A mí tampoco me gusta la sopa. ¿Una pizza?"
+en = "I don't like the soup either. A pizza?"
+glossed = [["a mí tampoco me gusta", "I don't like it either"], ["una pizza", "a pizza"]]
+
+[[questions]]
+text = "¿Quién cocina hoy?"
+en = "Who is cooking today?"
+options = ["El padre de Sofía", "La madre de Sofía", "Carlos"]
+panel = 0
+
+[[questions]]
+text = "¿Cocina bien Luis?"
+en = "Does Luis cook well?"
+options = ["No, muy mal", "Sí, muy bien", "Más o menos"]
+panel = 2
+
+[[questions]]
+text = "¿Le gusta la sopa a Luis?"
+en = "Does Luis like the soup?"
+options = ["No, no le gusta", "Sí, un poco", "Sí, mucho"]
+panel = 7
+
+[turn]
+speaker = "Luis"
+text = "¡Hola! ¿Te gusta cocinar?"
+en = "Hi! Do you like cooking?"
+say = "Yes, I like cooking a lot."
+reply = "Sí, me gusta mucho cocinar."
+after = "¡Qué bien! A mí también."
+after_en = "Great! Me too."

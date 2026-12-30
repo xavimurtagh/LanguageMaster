@@ -1,0 +1,86 @@
+id = "ja-s5"
+after = 4
+goal = "work"
+title = "アナさんの めいし"
+title_en = "Ana's business card"
+about = "In Japan, work starts with a card. The right card."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "アナ"
+text = "はじめまして、アナです。よろしくおねがいします。"
+en = "Nice to meet you, I'm Ana. Pleased to meet you."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "たなかです。これは わたしの めいしです。"
+en = "I'm Tanaka. This is my business card."
+glossed = [["めいし", "business card"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "アナ"
+text = "ありがとうございます。これは わたしの めいしです。"
+en = "Thank you. This is my business card."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "アナさん、これは カフェの カードです。"
+en = "Ana, this is a café card."
+glossed = [["カフェ", "café"], ["カード", "card"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "アナ"
+text = "カフェの カードですか。すみません！"
+en = "A café card? I'm so sorry!"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "アナ"
+text = "これが わたしの めいしです。"
+en = "This is my business card."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "ありがとうございます。コーヒーも おねがいします！"
+en = "Thank you. And a coffee too, please!"
+glossed = [["も", "too, also"]]
+
+[[questions]]
+text = "これは だれの めいしですか。"
+en = "Whose business card is this?"
+options = ["たなかさんの めいしです", "アナさんの めいしです", "けんさんの めいしです"]
+panel = 1
+
+[[questions]]
+text = "アナさんの カードは なんの カードですか。"
+en = "What kind of card is Ana's?"
+options = ["カフェの カードです", "ホテルの カードです", "がっこうの カードです"]
+panel = 3
+
+[turn]
+speaker = "たなか"
+text = "はじめまして、たなかです。"
+en = "Nice to meet you, I'm Tanaka."
+say = "Nice to meet you. This is my business card."
+reply = "はじめまして。これは わたしの めいしです。"
+after = "ありがとうございます。"
+after_en = "Thank you."
