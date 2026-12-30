@@ -1,7 +1,8 @@
 # From "I know a bit" to fluent: the plan
 
 Written 30 Dec 2026 from the owner's conversations with people: many learnt some Spanish or Japanese at school or on
-Duolingo, and can't get further. Plan only: **nothing here is built unless it says so.** Market facts come from
+Duolingo, and can't get further. **Decided by the owner (30 Dec 2026): Mono helps everyone. People who are stuck
+are a target too, not instead of beginners.** Plan only: nothing here is built unless it says so. Market facts come from
 search summaries (the pages themselves couldn't be opened from here), so check them before using them in marketing.
 
 ## Who this is for
@@ -13,8 +14,7 @@ Someone who can read a menu but freezes when the waiter answers. They don't lack
 4. **Someone to talk to** who has time, doesn't judge and doesn't switch to English.
 5. **Proof** that they are moving. From A2 on, progress is slow and hard to see.
 
-**This is a better first customer than the beginner.** Beginners have many free choices. Stuck learners know what they
-want and have often paid for something already. That last part is a guess: the learner test now asks about it (day 3).
+They may also be readier to pay, because they know what they want. That is a guess: the learner test asks about it (day 3).
 
 ## What others already do
 - **Duolingo** goes further than people think: since April 2026 its B2 content is free in nine languages, Spanish and
@@ -93,10 +93,15 @@ level we can sell; being understood easily, and understanding, is.
 - **Price:** the planned €11.99 for Pro is below Speak, Langua and Duolingo's top plan. Don't raise or lower it before the trial.
 - **Free:** the 8-minute check, the picture of where you are stuck, one episode, and a few messages with Kai.
 
+## One app, two ways in
+"I'm new" leads to unit 1. "I know some" leads to the check of where you are stuck. After that both use the same things, so
+most work helps both: episodes, missions, Review, Then and now, and Kai. Beginners grow into the second half; nobody has to
+change apps. **When choosing what to build next, prefer what helps both.**
+
 ## Order, each step only if the one before it worked
 1. **Now:** the unit 5 test, with its three questions for stuck people; the content review (`CONTENT_REVIEW.md`).
-2. **Kai trial, before building any new course.** Voice messages, one character, the "couldn't say" list. Five stuck people, two
-   weeks, Spanish. Kai must pass the 100-reply gate first. **Go on if** at least 3 of 5 talk to Kai on 8 or more of the 14
+2. **Kai trial, before building the B1 season.** Voice messages, one character, the "couldn't say" list. Five people, two
+   weeks, Spanish: three who are stuck, two who have just finished units 1 to 5. Kai must pass the 100-reply gate first. **Go on if** at least 3 of 5 talk to Kai on 8 or more of the 14
    days without a reminder, and at least 3 of 5 can say most of their "couldn't say" list at the end.
 3. **"Where are you stuck?"** and the repair weeks. Together with Kai, this is the first thing to charge for.
 4. **Season one, Spanish B1:** 8 episodes in the unit 5 format, real speed, several accents.
@@ -104,7 +109,8 @@ level we can sell; being understood easily, and understanding, is.
 6. **Live calls**, if people ask for them.
 7. **The same for Japanese**, with a first Japanese speaker to check it.
 
-**What waits because of this:** converting units 6 to 18, new beginner units, more languages. The beginner course stays, as the
-free way in. **If step 2 fails**, stop there: we have lost some weeks and $20, not a year.
+**Beside this, for beginners:** if unit 5 wins the test, units 2 to 4 and 6 to 10 are converted (`METHOD.md`, step 5). Take turns:
+one step for beginners, one for people who are stuck. Spanish first in both.
 
-*Owner's decision needed:* is the stuck learner now our first customer? It changes the order in `ROADMAP.md`.
+**What waits:** units 11 to 18, new beginner units, more languages. **If the Kai trial fails**, stop there: we have lost some
+weeks and $20, not a year, and the lessons go on.

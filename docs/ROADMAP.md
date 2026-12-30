@@ -3,7 +3,7 @@
 Written Dec 2026 from the owner's feedback after the first run on a Windows laptop. Order matters: each
 step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 **After the first learner test, how lessons change as people improve is in `METHOD.md`; it comes first.**
-**Proposed on 30 Dec 2026, not decided:** put people who know a bit but are stuck first. See `FLUENCY.md`.
+**Decided on 30 Dec 2026:** Mono is for beginners and for people who know a bit but are stuck, with equal weight. See `FLUENCY.md`.
 
 ## Where we are, honestly
 - **Course size:** 18 Spanish units teach 216 words; 14 Japanese units teach 168 words plus kana and 54 kanji.

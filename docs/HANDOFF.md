@@ -8,8 +8,9 @@ and tell the owner which branch holds the newest work. No pull request unless as
 1. **The owner is testing** unit 5 against unit 6 with five people (`METHOD_TEST.md`). Ask for the score sheet and decide with
    the table in that guide. Don't convert units 6–18 before that.
 2. **A separate chat checks the language** of both courses (`CONTENT_REVIEW.md`; results in `docs/review/`).
-3. **Proposed, waiting for the owner's yes:** make people who know a bit but are stuck the first customers, with Kai by voice
-   message at the centre (`FLUENCY.md`). Its next step is a two-week trial of Kai, not new lessons.
+3. **Decided:** Mono helps everyone. People who know a bit but are stuck are a target too, **not instead of beginners**
+   (`FLUENCY.md`). After the test, take turns: a step for beginners (`METHOD.md`), a step for people who are stuck. The first
+   of those is a two-week trial of Kai by voice message.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
@@ -166,8 +167,8 @@ new names to `VOICES`. Audio made while the Spain voice is missing isn't kept. T
 tapping (it stops when the learner does) or holding; every question has "I don't know", every speaking step "Skip this one".
 
 ## After the test
-In this order, unless the owner says yes to `FLUENCY.md`, which has its own order:
-1. **If unit 5 wins:** units 2–4 as scenes, 6–10 like unit 5, then 11–18 (`METHOD.md`, step 5).
+1. **If unit 5 wins:** units 2–4 as scenes, 6–10 like unit 5 (`METHOD.md`, step 5). 11–18 come later.
+   **Taking turns with** the Kai trial, then the "where are you stuck?" check (`FLUENCY.md`, Order).
 2. **Pronunciation help**, then **moving screen texts into files** so the app can be translated (`METHOD.md`).
 3. **Before charging:** a native speaker for both languages, recorded voices, prices, the name's trademark check, Paddle switched
    on (`BUSINESS_MODEL.md`, `ROADMAP.md`), an illustrator for the drawings.
