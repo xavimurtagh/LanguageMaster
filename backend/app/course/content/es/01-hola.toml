@@ -98,7 +98,7 @@ explain = "About yourself: me llamo."
 
 [[grammar.practice]]
 sentence = "¿Cómo te ___?"
-options = ["llamas", "llamo", "llaman"]
+options = ["llamas", "llamo", "llama"]
 answer = 0
 en = "What's your name?"
 explain = "Asking 'you' (tú): te llamas."

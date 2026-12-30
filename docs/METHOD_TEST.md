@@ -222,7 +222,7 @@ write what you would say. Please say which country you're from.
 | Sí, quiero pan, por favor. | Learner: You're hungry. Order some bread. | |
 | ¿Qué tal? ¿Todo bien? | Eva: How is it? Everything all right? | |
 | Muy bien, gracias. La cuenta, por favor. | Learner: Say it's all very good, and ask for the bill. | |
-| La cuenta está pagada. ¡Es de Carlos! | Eva: The bill is paid. It's from Carlos! | |
+| La cuenta está pagada. ¡Invita Carlos! | Eva: The bill is paid. It's on Carlos! | |
 | ¡Gracias, Carlos! | Learner: Carlos has paid for you. Say thank you. | |
 | ¡De nada! ¡Hasta luego! | Carlos: You're welcome! See you later! | |
 | ¿Perdón? | Eva: Sorry? (she didn't understand) | |

@@ -16,6 +16,7 @@ term = "doce"
 meaning = "twelve"
 example = "El pan cuesta doce pesos."
 example_en = "The bread is twelve pesos."
+es_ES = { example = "Tengo doce euros.", example_en = "I have twelve euros." }
 
 [[words]]
 term = "quince"
@@ -28,18 +29,21 @@ term = "veinte"
 meaning = "twenty"
 example = "Son veinte pesos, por favor."
 example_en = "That's twenty pesos, please."
+es_ES = { example = "Son veinte euros, por favor.", example_en = "That's twenty euros, please." }
 
 [[words]]
 term = "cincuenta"
 meaning = "fifty"
 example = "El té cuesta cincuenta pesos."
 example_en = "The tea is fifty pesos."
+es_ES = { example = "Tengo cincuenta euros.", example_en = "I have fifty euros." }
 
 [[words]]
 term = "cien"
 meaning = "one hundred"
 example = "Tengo cien pesos."
 example_en = "I have a hundred pesos."
+es_ES = { example = "Tengo cien euros.", example_en = "I have a hundred euros." }
 
 [[words]]
 term = "¿qué hora es?"
@@ -91,6 +95,7 @@ examples = [
   ["Son cuarenta y cinco pesos.", "That's forty-five pesos."],
   ["Mi madre tiene sesenta y dos años.", "My mother is sixty-two."],
 ]
+es_ES = { examples = [["Tengo veinticinco años.", "I'm twenty-five years old."], ["Son cuarenta y cinco euros.", "That's forty-five euros."], ["Mi madre tiene sesenta y dos años.", "My mother is sixty-two."]] }
 
 [[grammar.practice]]
 sentence = "Diez más cinco son ___."
@@ -112,6 +117,7 @@ options = ["cien", "ciento"]
 answer = 0
 en = "That's a hundred pesos, please."
 explain = "Exactly 100 → cien; ciento only comes before another number (ciento diez)."
+es_ES = { sentence = "Son ___ euros, por favor.", en = "That's a hundred euros, please." }
 
 [[grammar]]
 title = "¿Qué hora es? Es la una / Son las dos"

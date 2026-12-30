@@ -82,7 +82,7 @@ title = "Quiero + what you want"
 explanation = """
 **Quiero** ("I want") + a thing is the simplest way to order. Add **por favor** to make it \
 polite: *Quiero un café, por favor.* Use **un** with masculine nouns and **una** with feminine \
-ones. To a friend: *¿Qué quier**es**?* About someone else: *Lucía quier**e** un té.*
+ones. (*Agua* is feminine, but you say *el agua* and *un agua*.) To a friend: *¿Qué quier**es**?* About someone else: *Lucía quier**e** un té.*
 """
 examples = [
   ["Quiero un té.", "I'd like a tea."],
@@ -369,7 +369,7 @@ text = "Mateo es el hermano de Ana."
 title = "Your turn at the café"
 setting = "You're hungry and thirsty, and Eva is at your table. Order, then get the bill. Listen well: not everything goes to plan."
 art = "cafe"
-glossed = [["¡ay!", "oh!"], ["perdón", "sorry"], ["todo", "everything"]]
+glossed = [["¡ay!", "oh!"], ["perdón", "sorry"], ["todo", "everything"], ["invita", "is treating you, is paying"]]
 again = "¿Perdón?"
 ending = { speaker = "Carlos", text = "¡De nada! ¡Hasta luego!", en = "You're welcome! See you later!" }
 
@@ -432,7 +432,7 @@ say = "You're hungry. Order some bread."
 reply = "Sí, quiero pan, por favor."
 answers = [
   { need = ["pan|queso|empanada"], go = "done" },
-  { need = ["no|nada"], go = "done" },
+  { need = ["no|nada|todo"], go = "done" },
   { need = ["café|=té|un te|te por favor|te sin|te con|agua"], go = "more" },
 ]
 
@@ -450,8 +450,8 @@ answers = [
 [[mission.turns]]
 id = "paid"
 speaker = "Eva"
-text = "La cuenta está pagada. ¡Es de Carlos!"
-en = "The bill is paid. It's from Carlos!"
+text = "La cuenta está pagada. ¡Invita Carlos!"
+en = "The bill is paid. It's on Carlos!"
 say = "Carlos has paid for you. Say thank you."
 reply = "¡Gracias, Carlos!"
 answers = [
