@@ -27,7 +27,7 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   AI model to run, from first word to **A2**. Japanese starts with **hiragana and
   katakana** (17 short sets, with memory aids, listening and real words built only
   from kana you've learned), then 14 units (N5 and the start of N4) that bring in
-  54 kanji a few at a time, always with furigana; Spanish has 18 units
+  54 kanji a few at a time, always with furigana; Spanish has 19 units
   (Latin American Spanish: numbers and time through past tenses, routines, the
   doctor, travel and comparisons). Each unit has five ~5-minute lessons -
   new words, more words, how it works (grammar), phrases, conversation - using six

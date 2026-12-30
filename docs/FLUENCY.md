@@ -10,7 +10,7 @@ Someone who can read a menu but freezes when the waiter answers. They don't lack
 1. **Ears.** School and apps use slow, clean sentences. Real people swallow half the sounds.
 2. **Speed.** They know the word, two seconds too late.
 3. **Words.** Knowing about 3,000 word families (plus names) covers 95% of the words in TV programmes, and 7,000
-   covers 98% (Webb and Rodgers, 2009). Our Spanish course teaches 216 words.
+   covers 98% (Webb and Rodgers, 2009). Our Spanish course teaches 228 words.
 4. **Someone to talk to** who has time, doesn't judge and doesn't switch to English.
 5. **Proof** that they are moving. From A2 on, progress is slow and hard to see.
 
@@ -62,7 +62,7 @@ topics. It is switched off (`LM_KAI`) because it is slow without a graphics card
 | **A way in for them** | The placement test stops at A2 and doesn't test speaking | "Where are you stuck?" in 8 minutes: understand real speed, words known (including invented words, to catch guessing), say three things. Ends with a picture: ears, words, speaking |
 | **Repair first** | They have holes, not a level | Two or three weeks on only their holes, skipping everything they know |
 | **Real-speed listening** | The biggest gap between school and life | Short episodes, several voices and accents; "what's written / what you hear" (*para allá* → *pa'llá*; ている → てる) |
-| **Many more words** | 216 today | By topic and by how common they are, met in episodes, kept in Review; own Anki decks (done) |
+| **Many more words** | 228 today | By topic and by how common they are, met in episodes, kept in Review; own Anki decks (done) |
 | **Longer speaking** | Answers of one line never become fluency | Tell a story in 2 minutes, then 90 seconds, then 60 |
 | **How people really talk** | Books teach one polite style | Friend, boss, stranger; *tú / usted / vos*; Japanese casual, polite and *keigo* |
 | **Their own world** | After B1 everyone's interests differ | Paste a text or lyrics (Read has this); then learn its words, then talk about it with Kai |

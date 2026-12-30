@@ -1,0 +1,292 @@
+id = "es-19"
+order = 19
+level = "A2"
+title = "¿Vamos juntos?"
+title_en = "Shall we go together?"
+can_do = "Talk to and about several people, and say what you have done"
+
+[[words]]
+term = "nosotros"
+meaning = "we"
+accept = ["nosotras"]
+example = "Nosotros vivimos cerca de la playa."
+example_en = "We live near the beach."
+note = "When all of you are women, say *nosotras*."
+
+[[words]]
+term = "ustedes"
+meaning = "you (to several people)"
+example = "¿Ustedes viven en esta calle?"
+example_en = "Do you all live on this street?"
+note = "In Spain, friends say *vosotros* instead, with verb forms of its own: *¿Vosotros vivís en esta calle?*"
+es_ES = { term = "vosotros", meaning = "you (to several friends)", accept = ["vosotras"], example = "¿Vosotros vivís en esta calle?", note = "When they are all women, say *vosotras*. To be formal with several people, say *ustedes*: *¿Ustedes viven en esta calle?* In Latin America *ustedes* is for friends too." }
+
+[[words]]
+term = "ellos"
+meaning = "they"
+accept = ["ellas"]
+example = "Ellos son mis abuelos."
+example_en = "They're my grandparents."
+note = "When they are all women, say *ellas*."
+
+[[words]]
+term = "somos"
+meaning = "we are (who we are, where we're from)"
+accept = ["nosotros somos", "nosotras somos"]
+example = "Somos de Colombia."
+example_en = "We're from Colombia."
+
+[[words]]
+term = "tenemos"
+meaning = "we have"
+accept = ["nosotros tenemos", "nosotras tenemos"]
+example = "Tenemos dos hijos."
+example_en = "We have two children."
+
+[[words]]
+term = "juntos"
+meaning = "together"
+accept = ["juntas"]
+example = "Los domingos comemos juntos."
+example_en = "On Sundays we eat together."
+
+[[words]]
+term = "ya"
+meaning = "already"
+example = "Ya tenemos los boletos."
+example_en = "We already have the tickets."
+es_ES = { example = "Ya tenemos los billetes." }
+
+[[words]]
+term = "todavía no"
+meaning = "not yet"
+accept = ["aún no"]
+example = "Todavía no he visto la película."
+example_en = "I haven't seen the movie yet."
+
+[[words]]
+term = "alguna vez"
+meaning = "ever, at some time"
+example = "¿Has estado alguna vez en México?"
+example_en = "Have you ever been to Mexico?"
+
+[[words]]
+term = "probar"
+meaning = "to try, to taste"
+example = "Quiero probar el ceviche."
+example_en = "I want to try the ceviche."
+es_ES = { example = "Quiero probar la paella.", example_en = "I want to try the paella." }
+
+[[words]]
+term = "el restaurante"
+meaning = "the restaurant"
+example = "Hay un restaurante mexicano en mi calle."
+example_en = "There's a Mexican restaurant on my street."
+
+[[words]]
+term = "esta mañana"
+meaning = "this morning"
+accept = ["hoy por la mañana", "hoy en la mañana"]
+example = "Esta mañana llegué temprano al trabajo."
+example_en = "I got to work early this morning."
+es_ES = { accept = ["hoy por la mañana"], example = "Esta mañana he llegado temprano al trabajo." }
+
+[[grammar]]
+title = "Nosotros: hablamos, comemos, vivimos"
+explanation = """
+For "we", **-ar** verbs end in **-amos** (*hablar* → *hablamos*), **-er** verbs in **-emos** \
+(*comer* → *comemos*) and **-ir** verbs in **-imos** (*vivir* → *vivimos*). Four to know by \
+heart: *ser* → **somos**, *estar* → **estamos**, *tener* → **tenemos**, *ir* → **vamos**. \
+The ending already says "we", so *nosotros* is usually left out.
+"""
+examples = [
+  ["Hablamos español en casa.", "We speak Spanish at home."],
+  ["Estamos en el parque.", "We're in the park."],
+  ["Mañana vamos a la playa.", "Tomorrow we're going to the beach."],
+]
+
+[[grammar.practice]]
+sentence = "Mi hermano y yo ___ juntos."
+options = ["vivimos", "viven", "vivo"]
+answer = 0
+en = "My brother and I live together."
+explain = "Mi hermano y yo = nosotros → vivimos."
+
+[[grammar.practice]]
+sentence = "Los sábados nosotros ___ en un restaurante."
+options = ["comemos", "comen", "como"]
+answer = 0
+en = "On Saturdays we eat at a restaurant."
+explain = "comer + nosotros → comemos."
+
+[[grammar.practice]]
+sentence = "Pedro y yo ___ amigos."
+options = ["somos", "son", "soy"]
+answer = 0
+en = "Pedro and I are friends."
+explain = "Pedro y yo = nosotros → somos."
+
+[[grammar]]
+title = "Ustedes and ellos: hablan, comen, viven"
+explanation = """
+To talk to several people, say **ustedes**, to friends and strangers alike. It takes the same \
+verb form as **ellos / ellas** (they): add **-n** to the *he / she* form. *Habla* → *hablan*, \
+*come* → *comen*, *vive* → *viven*. The common ones: *ser* → **son**, *estar* → **están**, \
+*tener* → **tienen**, *ir* → **van**.
+"""
+examples = [
+  ["¿De dónde son ustedes?", "Where are you all from?"],
+  ["¿Qué quieren comer?", "What do you all want to eat?"],
+  ["Mis abuelos viven en un pueblo.", "My grandparents live in a village."],
+]
+[grammar.es_ES]
+title = "Vosotros habláis, ellos hablan"
+explanation = """
+To talk to several friends, say **vosotros**: **-ar** verbs end in **-áis** (*habláis*), \
+**-er** verbs in **-éis** (*coméis*) and **-ir** verbs in **-ís** (*vivís*). The common ones: \
+**sois**, **estáis**, **tenéis**, **vais**. For **ellos / ellas** (they), add **-n** to the \
+*he / she* form: *hablan, comen, viven*; the common ones are **son**, **están**, **tienen**, \
+**van**. Formal *ustedes* takes that same **-n** form.
+"""
+examples = [
+  ["¿De dónde sois?", "Where are you all from?"],
+  ["¿Qué queréis comer?", "What do you all want to eat?"],
+  ["Mis abuelos viven en un pueblo.", "My grandparents live in a village."],
+]
+
+[[grammar.practice]]
+sentence = "¿Ustedes ___ hijos?"
+options = ["tienen", "tenemos", "tiene"]
+answer = 0
+en = "Do you two have children?"
+explain = "tener + ustedes → tienen."
+es_ES = { sentence = "¿Vosotros ___ hijos?", options = ["tenéis", "tenemos", "tienen"], explain = "tener + vosotros → tenéis." }
+
+[[grammar.practice]]
+sentence = "Ana y Pedro ___ en el café."
+options = ["están", "estamos", "está"]
+answer = 0
+en = "Ana and Pedro are at the café."
+explain = "Ana y Pedro = ellos → están."
+es_ES = { options = ["están", "estáis", "está"] }
+
+[[grammar.practice]]
+sentence = "¿Dónde ___ ustedes?"
+options = ["trabajan", "trabaja", "trabajamos"]
+answer = 0
+en = "Where do you all work?"
+explain = "trabajar + ustedes → trabajan."
+es_ES = { sentence = "¿Dónde ___ vosotros?", options = ["trabajáis", "trabajan", "trabajamos"], explain = "trabajar + vosotros → trabajáis." }
+
+[[grammar]]
+title = "He estado: what you have done in your life"
+explanation = """
+To say what you **have done** at some time in your life, use **he, has, ha, hemos, han** + the \
+**-ado / -ido** form: *viajar* → *viajado*, *comer* → *comido*. A few have their own form: \
+*hacer* → **hecho**, *ver* → **visto**, *escribir* → **escrito**. For something you did today, \
+most of Latin America uses the past you know: *Hoy comí en casa*. In Spain you'll hear *Hoy he \
+comido en casa*.
+"""
+examples = [
+  ["¿Has estado alguna vez en Perú?", "Have you ever been to Peru?"],
+  ["Nunca he viajado en avión.", "I've never traveled by plane."],
+  ["Todavía no hemos visto el museo.", "We haven't seen the museum yet."],
+]
+[grammar.es_ES]
+title = "He comido: what you have done"
+explanation = """
+To say what you **have done**, use **he, has, ha, hemos, habéis, han** + the **-ado / -ido** \
+form: *viajar* → *viajado*, *comer* → *comido*. A few have their own form: *hacer* → **hecho**, \
+*ver* → **visto**, *escribir* → **escrito**. In Spain this is also the usual past for **today** \
+and **this week**: *Hoy he comido en casa*. With *ayer* or *la semana pasada*, keep the past you \
+know: *Ayer comí en casa*.
+"""
+examples = [
+  ["Hoy he comido en casa.", "I ate at home today."],
+  ["¿Has estado alguna vez en Perú?", "Have you ever been to Peru?"],
+  ["Todavía no hemos visto el museo.", "We haven't seen the museum yet."],
+]
+
+[[grammar.practice]]
+sentence = "¿Tú ___ estado alguna vez en Colombia?"
+options = ["has", "he", "eres"]
+answer = 0
+en = "Have you ever been to Colombia?"
+explain = "Tú → has: has estado."
+
+[[grammar.practice]]
+sentence = "Mis abuelos nunca ___ viajado en tren."
+options = ["han", "hemos", "ha"]
+answer = 0
+en = "My grandparents have never traveled by train."
+explain = "Mis abuelos = ellos → han."
+es_ES = { sentence = "¿Qué ___ hecho vosotros hoy?", options = ["habéis", "han", "hemos"], en = "What have you all done today?", explain = "Vosotros → habéis: habéis hecho." }
+
+[[grammar.practice]]
+sentence = "Todavía no he ___ esta película."
+options = ["visto", "veo", "ver"]
+answer = 0
+en = "I haven't seen this movie yet."
+explain = "ver has its own form: visto."
+
+[[phrases]]
+text = "¿De dónde son ustedes?"
+en = "Where are you all from?"
+accept = ["¿De dónde son?", "¿Ustedes de dónde son?", "¿De dónde son todos ustedes?"]
+es_ES = { text = "¿De dónde sois?", accept = ["¿De dónde sois vosotros?", "¿Vosotros de dónde sois?", "¿De dónde sois vosotras?", "¿Vosotras de dónde sois?", "¿De dónde sois todos?"] }
+
+[[phrases]]
+text = "Somos amigos de Pedro."
+en = "We're friends of Pedro's."
+accept = ["Nosotros somos amigos de Pedro.", "Somos amigas de Pedro.", "Nosotras somos amigas de Pedro."]
+
+[[phrases]]
+text = "¿Han estado alguna vez en Perú?"
+en = "Have you all ever been to Peru?"
+accept = ["¿Ustedes han estado alguna vez en Perú?", "¿Alguna vez han estado en Perú?", "¿Han estado en Perú alguna vez?", "¿Han estado ustedes alguna vez en Perú?", "¿Han ido alguna vez a Perú?", "¿Alguna vez han ido a Perú?"]
+es_ES = { text = "¿Habéis estado alguna vez en Perú?", accept = ["¿Vosotros habéis estado alguna vez en Perú?", "¿Alguna vez habéis estado en Perú?", "¿Habéis estado en Perú alguna vez?", "¿Habéis estado vosotros alguna vez en Perú?", "¿Habéis ido alguna vez a Perú?", "¿Alguna vez habéis ido a Perú?"] }
+
+[[phrases]]
+text = "Todavía no hemos comido."
+en = "We haven't eaten yet."
+accept = ["No hemos comido todavía.", "Aún no hemos comido.", "No hemos comido aún.", "Nosotros todavía no hemos comido.", "Todavía no comimos.", "No comimos todavía.", "Aún no comimos."]
+es_ES = { accept = ["No hemos comido todavía.", "Aún no hemos comido.", "No hemos comido aún.", "Nosotros todavía no hemos comido."] }
+
+[[phrases]]
+text = "¿Qué hiciste hoy?"
+en = "What did you do today?"
+accept = ["¿Qué hiciste tú hoy?", "¿Hoy qué hiciste?", "¿Tú qué hiciste hoy?"]
+es_ES = { text = "¿Qué has hecho hoy?", accept = ["¿Qué has hecho tú hoy?", "¿Hoy qué has hecho?", "¿Tú qué has hecho hoy?"] }
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¡Hola! ¿Quieren comer juntos?"
+en = "Hi! Do you two want to eat together?"
+es_ES = { text = "¡Hola! ¿Queréis comer juntos?" }
+
+[[dialogue]]
+speaker = "Carlos"
+text = "¡Claro! Todavía no hemos comido."
+en = "Sure! We haven't eaten yet."
+es_ES = { text = "¡Vale! Todavía no hemos comido.", en = "OK! We haven't eaten yet." }
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¿Han estado en el restaurante mexicano?"
+en = "Have you been to the Mexican restaurant?"
+es_ES = { text = "¿Habéis estado en el restaurante mexicano?" }
+
+[[dialogue]]
+speaker = "Ana"
+text = "No, nunca hemos estado. ¿Está cerca de aquí?"
+en = "No, we've never been. Is it near here?"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Sí, está en mi calle. Yo ya he comido allí y es genial."
+en = "Yes, it's on my street. I've eaten there before and it's great."
+
+[[dialogue]]
+speaker = "Carlos"
+text = "¡Perfecto! Vamos los tres juntos."
+en = "Perfect! Let's all three go together."

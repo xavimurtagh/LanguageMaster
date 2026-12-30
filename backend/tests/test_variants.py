@@ -248,3 +248,14 @@ def test_a_word_card_says_how_other_regions_say_it():
     assert "pasaje" in latam["el boleto"]
     assert spain["el billete"] is None  # Latin America's note isn't shown in Spain
     assert latam["el autobús"] != spain["el autobús"]
+
+
+def test_talking_to_several_people_differs():
+    latam, spain = (" ".join(_taught(content.unit("es-19", v))) for v in (LATAM, SPAIN))
+    assert "ustedes" in latam and "¿Qué hiciste hoy?" in latam
+    assert "ustedes" not in spain.lower() and "¿Qué has hecho hoy?" in spain
+    for form in ("vosotros", "sois", "tenéis", "habéis"):
+        assert form in spain and form not in latam
+    # and the other side's way is right too, with a note
+    asked = next(p for p in content.unit("es-19", SPAIN).phrases if p.text == "¿De dónde sois?")
+    assert "¿De dónde son ustedes?" in asked.other_forms
