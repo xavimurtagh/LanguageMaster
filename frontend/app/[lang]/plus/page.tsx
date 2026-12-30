@@ -160,17 +160,21 @@ export default function PlusPage() {
         <>
           <h1>Keep travelling with Plus</h1>
           <p className="dim">
-            Units 1–{offer.free_units} teach the basics, and they stay free. Plus opens the rest of {COURSES[lang].way}.
+            Units 1–{offer.free_units} teach the basics, and they stay free.{offer.gift_unit && ` So does unit ${offer.gift_unit}, your starting point.`} Plus opens the rest of {COURSES[lang].way}.
           </p>
 
           <h2 className="label">Always free</h2>
           <ul className="ticks have">
-            <li>Units 1–{offer.free_units}{lang === "ja" && " and all the kana"}, your words and Review</li>
+            <li>
+              Units 1–{offer.free_units}
+              {offer.gift_unit && `, unit ${offer.gift_unit}`}
+              {lang === "ja" && " and all the kana"}, your words and Review
+            </li>
             <li>Practice with the pronunciation coach</li>
           </ul>
           <h2 className="label">Plus adds</h2>
           <ul className="ticks">
-            <li>Every {name} unit, A1 to A2: {offer.total_units} instead of {offer.free_units}</li>
+            <li>Every {name} unit, A1 to A2: {offer.total_units} instead of {offer.free_units + (offer.gift_unit ? 1 : 0)}</li>
             <li>New units as they&apos;re added</li>
             <li>No ads, ever</li>
           </ul>

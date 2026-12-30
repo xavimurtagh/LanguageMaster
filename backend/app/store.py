@@ -115,6 +115,7 @@ CREATE TABLE IF NOT EXISTS course_settings (
     user_id TEXT NOT NULL,
     language TEXT NOT NULL,
     variant TEXT,
+    gift_unit TEXT,                    -- the free unit of a learner placed past the free ones, once used
     updated_at TEXT NOT NULL,
     PRIMARY KEY (user_id, language)
 );
@@ -157,6 +158,7 @@ _MIGRATIONS = [
     "ALTER TABLE turns ADD COLUMN session_id TEXT",
     "ALTER TABLE turns ADD COLUMN scenario TEXT",
     "ALTER TABLE profiles ADD COLUMN onboarded INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE course_settings ADD COLUMN gift_unit TEXT",
 ]
 
 _USER_TABLES = [
@@ -277,6 +279,25 @@ class Store:
                    ON CONFLICT(user_id, language) DO UPDATE SET
                      variant=excluded.variant, updated_at=excluded.updated_at""",
                 (user_id, language, variant, _now_iso()),
+            )
+
+    def used_gift(self, user_id: str, language: str) -> str | None:
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT gift_unit FROM course_settings WHERE user_id=? AND language=?",
+                (user_id, language),
+            ).fetchone()
+        return row["gift_unit"] if row else None
+
+    def use_gift(self, user_id: str, language: str, unit_id: str) -> None:
+        """One per course: the first one used stays."""
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO course_settings (user_id, language, gift_unit, updated_at)
+                   VALUES (?,?,?,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET
+                     gift_unit=COALESCE(course_settings.gift_unit, excluded.gift_unit)""",
+                (user_id, language, unit_id, _now_iso()),
             )
 
     def update_summary(self, user_id: str, language: str, summary: str) -> None:

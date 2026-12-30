@@ -76,11 +76,13 @@ function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
     after: groups[here + 1] && spotOf(groups[here + 1]).title,
   };
   if (rec.type === "unit" && rec.locked) {
-    // The free basics are done: the next step is Plus. Said plainly, once, here.
+    const gift = course.path.find((n) => n.id === course.gift?.unit);
+    // What is free is done: the next step is Plus. Said plainly, once, here.
     return {
-      ...base, kicker: placed ? "Your next unit" : "Free basics complete", en: node?.type === "unit" ? node.title_en : null, lesson: "",
-      text: placed
-        ? "This is where you'd start, and it is part of Plus. The free units stay open if you'd like a warm-up."
+      ...base,
+      kicker: !course.gift ? "Free basics complete" : gift?.type === "unit" && gift.stamped_at ? "Free unit complete" : "Your next unit", en: node?.type === "unit" ? node.title_en : null, lesson: "",
+      text: course.gift
+        ? "This one is part of Plus. The units you have free stay open, and Review keeps your words fresh."
         : "Your next unit is part of Plus. Everything so far stays free, and Review keeps your words fresh.",
       go: { href: coursePath(lang, "/plus"), label: "See Plus" },
     };
@@ -90,7 +92,8 @@ function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
   if (rec.type === "unit" && node?.type === "unit") {
     const index = node.lessons.findIndex((l) => l.id === rec.lesson);
     return {
-      ...base, kicker, go, en: node.title_en, text: node.can_do,
+      ...base, kicker, go, en: node.title_en,
+      text: rec.id === course.gift?.unit ? `${node.can_do}. This unit is free for you; the ones after it are part of Plus.` : node.can_do,
       lesson: `Lesson ${index + 1} of ${node.lessons.length}: ${rec.lesson_title}`,
     };
   }

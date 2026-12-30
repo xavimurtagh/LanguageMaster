@@ -63,7 +63,9 @@ def _stamped_at(firsts: list[str | None]) -> str | None:
     return max(firsts)
 
 
-def _unit_node(unit: content.Unit, done: dict, plan: str = "plus", known: Collection[str] = ()) -> dict:
+def _unit_node(
+    unit: content.Unit, done: dict, access: billing.Access = billing.Access(), known: Collection[str] = (),
+) -> dict:
     lessons = _lesson_list(unit, done)
     firsts = [(done.get(f"{unit.id}/{l['id']}") or {}).get("first") for l in lessons]
     return {
@@ -79,7 +81,7 @@ def _unit_node(unit: content.Unit, done: dict, plan: str = "plus", known: Collec
         "done": sum(l["done"] for l in lessons),
         "total": len(lessons),
         "stamped_at": _stamped_at(firsts),
-        "locked": billing.unit_locked(unit.id, unit.lang, plan),
+        "locked": access.locked(unit.id, unit.lang),
         "known": unit.id in known,
     }
 
@@ -103,19 +105,20 @@ def _kana_node(set_id: str, done: dict, known: Collection[str] = ()) -> dict:
 
 
 def course_path(
-    lang: str, done: dict, variant: str | None = None, plan: str = "plus", known: Collection[str] = (),
+    lang: str, done: dict, variant: str | None = None, access: billing.Access = billing.Access(),
+    known: Collection[str] = (),
 ) -> list[dict]:
     """The course in learning order. For Japanese the kana sets come first and
     each unit sits right after the kana set it needs. Kana sets are never locked."""
     units = list(content.units(lang, variant))
     if lang != "ja":
-        return [_unit_node(u, done, plan, known) for u in units]
+        return [_unit_node(u, done, access, known) for u in units]
     path = []
     for set_id in kana.SET_IDS:
         path.append(_kana_node(set_id, done, known))
-        path.extend(_unit_node(u, done, plan, known) for u in units if u.after_kana == set_id)
+        path.extend(_unit_node(u, done, access, known) for u in units if u.after_kana == set_id)
     placed = {n["id"] for n in path}
-    path.extend(_unit_node(u, done, plan, known) for u in units if u.id not in placed)
+    path.extend(_unit_node(u, done, access, known) for u in units if u.id not in placed)
     return path
 
 
@@ -143,13 +146,15 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
         raise HTTPException(400, "tz must be minutes east of UTC")
     store = request.app.state.store
     state = variant_state(lang, store.get_variant(user, lang))
-    plan = billing.plan(request, user, lang)
-    path = course_path(lang, store.lesson_progress(user, lang), state["variant"], plan,
+    access = billing.access(request, user, lang)
+    path = course_path(lang, store.lesson_progress(user, lang), state["variant"], access,
                        store.known_items(user, lang))
     now = datetime.now(timezone.utc)  # one clock for "today" and the week, even at midnight
     today = (now + timedelta(minutes=tz)).date()
     return {
-        "lang": lang, **state, "plan": plan, "path": path, "recommended": _recommended(path),
+        "lang": lang, **state, "plan": access.plan, "path": path, "recommended": _recommended(path),
+        # The free unit of a learner placed past the free ones.
+        "gift": {"unit": access.gift, "used": access.gift_used} if access.gift else None,
         # The last 7 local days with any practice, for the week on the home page.
         "today": today.isoformat(),
         "practised": store.practised_days(user, lang, tz, now=now),
@@ -162,7 +167,7 @@ def unit_overview(unit_id: str, request: Request, user: User) -> dict:
     done = request.app.state.store.lesson_progress(user, unit.lang)
     roma = (lambda t: answers.ja_romaji(t)) if unit.lang == "ja" else (lambda t: None)
     return {
-        **_unit_node(unit, done, billing.plan(request, user, unit.lang),
+        **_unit_node(unit, done, billing.access(request, user, unit.lang),
                      request.app.state.store.known_items(user, unit.lang)),
         "lang": unit.lang,
         "words": [{"term": w.term, "roma": roma(w.term), "meaning": w.meaning} for w in unit.words],
@@ -215,10 +220,10 @@ def stories(request: Request, user: User, lang: str = "es") -> dict:
     variant = learner_variant(request, user, lang)
     done = request.app.state.store.lesson_progress(user, lang)
     known = request.app.state.store.known_items(user, lang)
-    plan = billing.plan(request, user, lang)
+    access = billing.access(request, user, lang)
     out = []
     for s in content.stories(lang, variant):
-        unit = _unit_node(content.story_unit(s), done, plan, known)
+        unit = _unit_node(content.story_unit(s), done, access, known)
         out.append({
             "id": s.id, "title": s.title, "title_en": s.title_en, "about": s.about,
             "picture": exercises.panel_picture(s, 0), "done": f"story/{s.id}" in done,
@@ -285,7 +290,8 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
     elif head == "story":
         s = _story_or_404(tail, request, user)
         lang = s.lang
-        billing.require_unlocked(request, user, content.story_unit(s).id, lang)
+        unit = content.story_unit(s)
+        billing.require_unlocked(request, user, unit.id, lang)
     else:
         unit = _unit_or_404(head, request, user)
         billing.require_unlocked(request, user, unit.id, unit.lang)
@@ -301,6 +307,8 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
     before = store.lesson_progress(user, lang)
     store.complete_lesson(user, lang, body.item, correct, body.total)
     after = store.lesson_progress(user, lang)
+    if head != "kana":
+        billing.use_gift(request, user, unit.id, lang)
     added = sum(store.add_card(user, lang, t, r, m, e) for t, r, m, e in cards)
     # Where the learner stands now, for the end-of-lesson screen. `stamped_now`: this
     # lesson finished the unit (or kana set) for the first time, so the stamp is new.

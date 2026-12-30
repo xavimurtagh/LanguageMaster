@@ -12,7 +12,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   Language-agnostic core.
 - **Paid, with a free tier** (Dec 2026 decision, replaces "free + donations"): Free teaches the basics
   (kana, units 1–5, a survival phrasebook); **Plus** unlocks everything; **Pro** adds Kai later.
-  Plans are **per language**, with a bundle for both.
+  Plans are **per language**, with a bundle for both. Placed past unit 5, the unit you start at is free too.
   Later, more content becomes free with ads. Maths and prices: `docs/BUSINESS_MODEL.md`.
 - **Spanish in two variants**: Latin American (`es-419`, today's default) and Spain (`es-ES`).
   Plan: `docs/SPANISH_VARIANTS.md`.
@@ -22,7 +22,7 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   screenshots of touched screens, and a code-review pass before each commit.
 - Be **frugal with credits**: no fan-out of many agents; do small, verified steps.
 
-## Where it stands (all working, 889 backend tests passing)
+## Where it stands (all working, 895 backend tests passing)
 - **Learn path** (`/`, home): 17 kana sets, then **18 Spanish and 14 Japanese units, A1 to A2**, with 54 kanji shown with furigana.
   - Each unit has 5 lessons: words ×2, grammar, phrases, conversation.
   - Exercise types: choose (meaning, word, listening, gap-fill), tiles, type, speak.

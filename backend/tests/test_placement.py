@@ -192,9 +192,84 @@ def test_everything_known_leaves_nothing_to_recommend(client):
     assert course(client)["recommended"] is None
 
 
-def test_placement_never_opens_plus(client, monkeypatch):
+def test_known_units_past_the_free_ones_stay_in_plus(client, monkeypatch):
     monkeypatch.setattr(billing, "plan", lambda *a: "free")
     client.put("/api/learn/known", json={"lang": "es", "known": [f"es-{n:02}" for n in range(1, 9)]})
-    rec = course(client)["recommended"]
+    path = {n["id"]: n for n in course(client)["path"]}
+    assert not path["es-05"]["locked"] and path["es-08"]["locked"] and path["es-10"]["locked"]
+
+
+# -- one unit free for those placed past the free ones --------------------------
+
+
+@pytest.fixture
+def free(client, monkeypatch):
+    monkeypatch.setattr(billing, "plan", lambda *a: "free")
+    return client
+
+
+def place(client, first, lang="es"):
+    """Placed at unit number `first`."""
+    ids = [n["id"] for n in course(client, lang)["path"]]
+    client.put("/api/learn/known", json={"lang": lang, "known": ids[: ids.index(f"{lang}-{first:02}")]})
+
+
+def finish(client, item):
+    return client.post("/api/learn/complete", json={"item": item, "correct": 1, "total": 1}).status_code
+
+
+@pytest.mark.parametrize("lang", ["es", "ja"])
+def test_the_unit_you_are_placed_at_is_free(free, lang):
+    place(free, 8, lang)
+    c = course(free, lang)
+    assert c["recommended"]["id"] == f"{lang}-08" and not c["recommended"]["locked"]
+    assert c["gift"] == {"unit": f"{lang}-08", "used": False}
+    assert free.get(f"/api/learn/lesson/{lang}-08/words1").status_code == 200
+    assert free.get(f"/api/learn/lesson/{lang}-09/words1").status_code == 402
+    assert free.get(f"/api/learn/lesson/{lang}-07/words1").status_code == 402
+    assert free.get("/api/billing/offer", params={"lang": lang}).json()["gift_unit"] == 8
+    assert course(free, "ja" if lang == "es" else "es")["gift"] is None
+
+
+def test_the_free_unit_moves_until_it_is_used(free):
+    place(free, 8)
+    place(free, 7)  # "start one unit earlier"
+    assert course(free)["gift"] == {"unit": "es-07", "used": False}
+    assert finish(free, "es-08/words1") == 402
+    assert finish(free, "es-07/words1") == 200
+    place(free, 12)
+    c = course(free)
+    assert c["gift"] == {"unit": "es-07", "used": True}
+    assert [n["id"] for n in c["path"] if not n["locked"]] == [f"es-{n:02}" for n in (1, 2, 3, 4, 5, 7)]
+    assert finish(free, "es-12/words1") == 402
+    # Choosing the Spanish of Spain keeps it, and it keeps the choice.
+    free.put("/api/profile/variant", json={"lang": "es", "variant": "es-ES"})
+    assert course(free)["gift"]["used"] and course(free)["variant"] == "es-ES"
+
+
+def test_after_the_free_unit_comes_plus(free):
+    place(free, 8)
+    for lesson in exercises.LESSON_IDS:
+        assert finish(free, f"es-08/{lesson}") == 200
+    rec = course(free)["recommended"]
     assert rec["id"] == "es-09" and rec["locked"]
-    assert client.get("/api/learn/lesson/es-09/words1").status_code == 402
+
+
+def test_no_gift_without_a_placement_past_the_free_units(free):
+    for n in range(1, 6):
+        for lesson in exercises.LESSON_IDS:
+            finish(free, f"es-{n:02}/{lesson}")
+    assert course(free)["gift"] is None and course(free)["recommended"]["locked"]
+    place(free, 5)
+    assert course(free)["gift"] is None
+    free.put("/api/learn/known", json={"lang": "es", "known": [n["id"] for n in course(free)["path"]]})
+    assert course(free)["gift"] is None
+
+
+def test_plus_does_not_use_up_the_gift(client, monkeypatch):
+    monkeypatch.setattr(billing, "plan", lambda *a: "plus")
+    place(client, 8)
+    assert course(client)["gift"] is None  # everything is open: nothing to give
+    finish(client, "es-08/words1")
+    monkeypatch.setattr(billing, "plan", lambda *a: "free")  # it ran out
+    assert course(client)["gift"] == {"unit": "es-08", "used": False}

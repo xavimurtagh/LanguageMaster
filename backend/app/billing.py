@@ -9,6 +9,7 @@ import hmac
 import json
 import logging
 import time
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
@@ -44,8 +45,40 @@ def plan(request: Request, user: str, lang: str) -> str:
     return request.app.state.store.plan(user, lang)
 
 
-def unit_locked(unit_id: str, lang: str, plan_: str) -> bool:
-    return plan_ != "plus" and unit_id not in free_unit_ids(lang)
+@dataclass(frozen=True)
+class Access:
+    """What a learner can open in one course."""
+
+    plan: str = "plus"
+    gift: str | None = None  # one more free unit; see `access`
+    gift_used: bool = False
+
+    def locked(self, unit_id: str, lang: str) -> bool:
+        return self.plan != "plus" and unit_id != self.gift and unit_id not in free_unit_ids(lang)
+
+
+def access(request: Request, user: str, lang: str) -> Access:
+    """A learner placed past the free units gets the unit they start at free, so they can
+    try the course before paying. There is one per course: it follows the placement until
+    a lesson in it is finished, and stays there from then on (`use_gift`)."""
+    p = plan(request, user, lang)
+    if p == "plus":
+        return Access(p)
+    store = request.app.state.store
+    used = store.used_gift(user, lang)
+    if used:
+        return Access(p, used, True)
+    known = store.known_items(user, lang)
+    if not free_unit_ids(lang) <= known:
+        return Access(p)
+    return Access(p, next((u.id for u in content.units(lang) if u.id not in known), None))
+
+
+def use_gift(request: Request, user: str, unit_id: str, lang: str) -> None:
+    """Call it once something in the unit is finished."""
+    a = access(request, user, lang)
+    if a.gift == unit_id and not a.gift_used:
+        request.app.state.store.use_gift(user, lang, unit_id)
 
 
 PLUS_REQUIRED = {
@@ -55,7 +88,7 @@ PLUS_REQUIRED = {
 
 
 def require_unlocked(request: Request, user: str, unit_id: str, lang: str) -> None:
-    if unit_locked(unit_id, lang, plan(request, user, lang)):
+    if access(request, user, lang).locked(unit_id, lang):
         raise HTTPException(402, PLUS_REQUIRED)
 
 
@@ -86,10 +119,12 @@ def offer(request: Request, user: User, lang: str = "es") -> dict:
     if lang not in LANGUAGES:
         raise HTTPException(400, "No course for that language.")
     record = request.app.state.store.get_user(user) or {}
+    a = access(request, user, lang)
     out = {
         "lang": lang,
-        "plan": plan(request, user, lang),
+        "plan": a.plan,
         "free_units": FREE_UNITS,
+        "gift_unit": next((u.order for u in content.units(lang) if u.id == a.gift), None),
         "total_units": len(content.units(lang)),
         "guest": settings.auth_mode == "accounts" and record.get("username") is None,
         "payments": payments_on(lang),

@@ -364,6 +364,8 @@ export interface Course extends VariantState {
   today: string;
   practised: string[];
   plan: Plan;
+  /** Placed past the free units: the one more they get free. Once used, it no longer moves. */
+  gift: { unit: string; used: boolean } | null;
   recommended:
     | { type: "kana"; id: string; title: string }
     | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string; locked: boolean }
@@ -377,6 +379,8 @@ export interface Offer {
   lang: string;
   plan: Plan;
   free_units: number;
+  /** The number of the one more unit this learner has free, if any. */
+  gift_unit: number | null;
   total_units: number;
   guest: boolean;
   payments: boolean;

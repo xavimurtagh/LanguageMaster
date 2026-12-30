@@ -25,6 +25,9 @@ Why units 1–5 are free: they are the survival layer (greetings, where you're f
 café in Spanish; introductions, origin, "what is this", prices, daily verbs in Japanese). That is 25 lessons,
 two to four weeks at a lesson a day: long enough to form a habit and feel real progress before being asked
 to pay (value before the ask), short enough that the paywall comes while motivation is high.
+**Placed past unit 5?** The unit the placement test starts you at is free too (decided Dec 2026), so nobody meets the
+paywall before a lesson. One per course: it moves with a retake until a lesson in it is finished, then it stays.
+
 The **Survival phrasebook** (about 150 phrases with audio, no exercises) makes the free tier useful to a
 traveller even if they never upgrade, which is good for word of mouth.
 

@@ -30,8 +30,7 @@ The learner can start one unit earlier, start over or retake it.
 - **Checked only with simulated learners** (`tests/test_placement.py`): most land within two units. How often each
   kind of question is guessed or slipped on is an estimate; tune it once real learners have taken it.
 - **It doesn't test speaking.** It can only place people within the course we have, so advanced learners need step 5.
-- **Open question for the owner:** a free learner placed past unit 5 meets Plus before any lesson. Give them
-  their first unit free?
+- A free learner placed past unit 5 gets the unit they start at free (`billing.access`).
 
 ## 3. Your reason for learning
 Ask once, in the first minute, before level: a trip, family or partner, work, an exam, shows and music.

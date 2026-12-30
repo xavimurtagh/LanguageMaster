@@ -282,7 +282,8 @@ function Result({
         <>
           <p>Not quite right? A test this short can be off by a unit or two.</p>
           <div className="place-other">
-            {last && (
+            {/* Their one free unit no longer moves once used, so going back to a Plus unit would change nothing. */}
+            {last && !(last.locked && course.gift?.used) && (
               <button disabled={busy} onClick={() => onStartAfter(known.filter((n) => n !== last).map((n) => n.id))}>
                 Start one unit earlier
               </button>
