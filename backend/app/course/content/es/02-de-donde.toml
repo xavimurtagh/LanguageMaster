@@ -8,18 +8,21 @@ can_do = "Say where you are from and ask others"
 [[words]]
 term = "soy"
 meaning = "I am"
+accept = ["yo soy"]
 example = "Soy de Colombia."
 example_en = "I'm from Colombia."
 
 [[words]]
 term = "eres"
 meaning = "you are"
+accept = ["tú eres"]
 example = "¿Eres de México?"
 example_en = "Are you from Mexico?"
 
 [[words]]
 term = "es"
 meaning = "he/she is, it is"
+accept = ["él es", "ella es"]
 example = "Ella es de Chile."
 example_en = "She's from Chile."
 
@@ -50,6 +53,7 @@ example_en = "No, I'm not from Spain."
 [[words]]
 term = "y tú"
 meaning = "and you"
+accept = ["y usted"]
 example = "Soy de Chile, ¿y tú?"
 example_en = "I'm from Chile, and you?"
 

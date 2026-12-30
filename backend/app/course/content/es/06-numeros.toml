@@ -48,6 +48,7 @@ es_ES = { example = "Tengo cien euros.", example_en = "I have a hundred euros." 
 [[words]]
 term = "¿qué hora es?"
 meaning = "what time is it?"
+accept = ["¿qué horas son?", "¿qué hora tienes?"]
 example = "—¿Qué hora es? —Es la una."
 example_en = "—What time is it? —It's one o'clock."
 

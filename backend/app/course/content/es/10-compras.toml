@@ -26,24 +26,28 @@ example_en = "The dress is very pretty."
 [[words]]
 term = "los pantalones"
 meaning = "the pants, the trousers"
+accept = ["el pantalón"]
 example = "Los pantalones me quedan grandes."
 example_en = "The pants are too big for me."
 
 [[words]]
 term = "¿tiene…?"
 meaning = "do you have…? (polite)"
+accept = ["¿tiene usted?", "¿usted tiene?"]
 example = "¿Tiene esta camisa en blanco?"
 example_en = "Do you have this shirt in white?"
 
 [[words]]
 term = "me queda bien"
 meaning = "it fits me, it suits me"
+accept = ["me queda"]
 example = "Esta camisa me queda bien."
 example_en = "This shirt fits me well."
 
 [[words]]
 term = "rojo"
 meaning = "red"
+accept = ["roja"]
 example = "Me gusta el vestido rojo."
 example_en = "I like the red dress."
 
@@ -56,24 +60,28 @@ example_en = "I'd like the blue shoes."
 [[words]]
 term = "negro"
 meaning = "black"
+accept = ["negra"]
 example = "Mis zapatos son negros."
 example_en = "My shoes are black."
 
 [[words]]
 term = "blanco"
 meaning = "white"
+accept = ["blanca"]
 example = "Una camisa blanca, por favor."
 example_en = "A white shirt, please."
 
 [[words]]
 term = "barato"
 meaning = "cheap"
+accept = ["barata", "económico"]
 example = "Este vestido es muy barato."
 example_en = "This dress is very cheap."
 
 [[words]]
 term = "caro"
 meaning = "expensive"
+accept = ["cara", "costoso"]
 example = "¡Qué caro!"
 example_en = "How expensive!"
 

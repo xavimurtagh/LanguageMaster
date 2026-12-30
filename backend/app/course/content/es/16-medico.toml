@@ -9,6 +9,7 @@ can_do = "Say what hurts at the doctor's and understand their advice"
 [[words]]
 term = "me duele"
 meaning = "it hurts (me), I have a pain in"
+accept = ["tengo dolor de"]
 example = "Me duele un poco."
 example_en = "It hurts a little."
 
@@ -46,12 +47,14 @@ example_en = "My legs hurt today."
 [[words]]
 term = "el médico"
 meaning = "the doctor"
+accept = ["la médica", "el doctor", "la doctora"]
 example = "Hoy voy al médico."
 example_en = "Today I'm going to the doctor."
 
 [[words]]
 term = "enfermo"
 meaning = "sick, ill"
+accept = ["enferma"]
 example = "Mi hijo está enfermo."
 example_en = "My son is sick."
 
@@ -70,12 +73,14 @@ example_en = "I have a bad cough."
 [[words]]
 term = "la pastilla"
 meaning = "the pill, the tablet"
+accept = ["la píldora", "la tableta", "el comprimido"]
 example = "Debe tomar una pastilla por la noche."
 example_en = "You should take a pill at night."
 
 [[words]]
 term = "descansar"
 meaning = "to rest"
+accept = ["reposar"]
 example = "Tienes que descansar."
 example_en = "You have to rest."
 

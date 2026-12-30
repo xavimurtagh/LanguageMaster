@@ -8,12 +8,14 @@ can_do = "Ask how someone is and say how you feel"
 [[words]]
 term = "¿cómo estás?"
 meaning = "how are you?"
+accept = ["¿cómo está?", "¿cómo está usted?", "¿qué tal?", "¿qué tal estás?"]
 example = "Hola, Pablo, ¿cómo estás?"
 example_en = "Hi, Pablo, how are you?"
 
 [[words]]
 term = "estoy"
 meaning = "I am (feeling, location)"
+accept = ["yo estoy"]
 example = "Estoy bien, gracias."
 example_en = "I'm fine, thanks."
 
@@ -26,6 +28,7 @@ example_en = "Very well, and you?"
 [[words]]
 term = "mal"
 meaning = "bad, badly"
+accept = ["malo", "mala"]
 example = "Estoy un poco mal."
 example_en = "I'm not feeling great."
 
@@ -38,6 +41,7 @@ example_en = "I'm very well."
 [[words]]
 term = "más o menos"
 meaning = "so-so"
+accept = ["así así", "regular"]
 example = "—¿Cómo estás? —Más o menos."
 example_en = "—How are you? —So-so."
 
@@ -56,6 +60,7 @@ example_en = "Ana is tired."
 [[words]]
 term = "contento"
 meaning = "happy (masculine)"
+accept = ["feliz"]
 example = "Estoy contento."
 example_en = "I'm happy."
 
@@ -68,12 +73,14 @@ example_en = "Today I'm very well."
 [[words]]
 term = "un poco"
 meaning = "a little"
+accept = ["un poquito"]
 example = "Estoy un poco cansada."
 example_en = "I'm a little tired."
 
 [[words]]
 term = "¿qué tal?"
 meaning = "how's it going?"
+accept = ["¿cómo te va?", "¿cómo va?", "¿cómo va todo?", "¿cómo estás?"]
 example = "Hola, ¿qué tal?"
 example_en = "Hi, how's it going?"
 

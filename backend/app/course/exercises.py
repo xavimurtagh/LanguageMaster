@@ -196,7 +196,7 @@ def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int, meaning: b
             ))
         out.append(_choose(
             ctx, "recall", "Pick the word", _en(w.meaning),
-            _t(lang, w.term), [_t(lang, t) for t in _pick(ctx, terms, [w.term])],
+            _t(lang, w.term), [_t(lang, t) for t in _pick(ctx, terms, accepted_words(ctx.lang, w))],
             term=w.term,
         ))
         if w.term not in listen:
@@ -230,7 +230,7 @@ def _article_free(lang: str, term: str) -> list[str]:
 
 
 def accepted_words(lang: str, w: Word) -> list[str]:
-    return [w.term, *_article_free(lang, w.term)]
+    return [form for t in [w.term, *w.accept] for form in [t, *_article_free(lang, t)]]
 
 
 def _type_instruction(lang: str) -> str:
@@ -585,7 +585,7 @@ def _episode_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
     for i, w in enumerate(new):
         drills.append(_choose(
             ctx, "recall", "Pick the word", _en(w.meaning),
-            _t(ctx.lang, w.term), [_t(ctx.lang, t) for t in _pick(ctx, terms, [w.term])], term=w.term,
+            _t(ctx.lang, w.term), [_t(ctx.lang, t) for t in _pick(ctx, terms, accepted_words(ctx.lang, w))], term=w.term,
         ))
         if i % 2 == 0:
             drills.append(_hear_word(ctx, unit, w, "What does this mean?"))
@@ -678,7 +678,7 @@ def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
 
     mixed = [_choose(
         ctx, "recall", "Pick the word", _en(w.meaning),
-        _t(ctx.lang, w.term), [_t(ctx.lang, t) for t in _pick(ctx, terms, [w.term])],
+        _t(ctx.lang, w.term), [_t(ctx.lang, t) for t in _pick(ctx, terms, accepted_words(ctx.lang, w))],
         term=w.term,
     ) for w in new]
     mixed += [_hear_word(ctx, unit, w, "Remember this one?")

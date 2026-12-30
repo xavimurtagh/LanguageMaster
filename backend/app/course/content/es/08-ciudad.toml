@@ -32,6 +32,7 @@ example_en = "I'm reading a book in the park."
 [[words]]
 term = "el supermercado"
 meaning = "the supermarket"
+accept = ["el súper"]
 example = "El supermercado es muy grande."
 example_en = "The supermarket is very big."
 
@@ -44,18 +45,21 @@ example_en = "I live on Juárez Street."
 [[words]]
 term = "¿dónde está?"
 meaning = "where is…?"
+accept = ["¿dónde queda?"]
 example = "¿Dónde está el parque?"
 example_en = "Where's the park?"
 
 [[words]]
 term = "cerca de"
 meaning = "near, close to"
+accept = ["cerca"]
 example = "Vivo cerca de la escuela."
 example_en = "I live near the school."
 
 [[words]]
 term = "lejos de"
 meaning = "far from"
+accept = ["lejos"]
 example = "El trabajo está lejos de mi casa."
 example_en = "Work is far from my house."
 
@@ -74,9 +78,10 @@ example_en = "The pharmacy is to the left of the supermarket."
 [[words]]
 term = "todo derecho"
 meaning = "straight ahead"
+accept = ["derecho", "de frente"]
 example = "El parque está todo derecho."
 example_en = "The park is straight ahead."
-es_ES = { term = "todo recto", example = "El parque está todo recto." }
+es_ES = { term = "todo recto", example = "El parque está todo recto.", accept = ["recto", "todo seguido"] }
 
 [[grammar]]
 title = "Hay or está?"

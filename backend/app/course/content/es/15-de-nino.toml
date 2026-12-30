@@ -8,12 +8,14 @@ can_do = "Describe what your life was like when you were a child"
 [[words]]
 term = "de niño"
 meaning = "as a child"
+accept = ["de niña", "cuando era niño", "cuando era niña", "de pequeño", "de pequeña", "de chico", "de chica"]
 example = "De niño vivía en Cali."
 example_en = "As a child I lived in Cali."
 
 [[words]]
 term = "el pueblo"
 meaning = "the village, the small town"
+accept = ["la aldea"]
 example = "Mi padre es de un pueblo cerca de Quito."
 example_en = "My father is from a village near Quito."
 
@@ -38,6 +40,7 @@ example_en = "My grandfather had a black dog."
 [[words]]
 term = "la bicicleta"
 meaning = "the bicycle"
+accept = ["la bici"]
 example = "Mi hermano tenía una bicicleta roja."
 example_en = "My brother had a red bicycle."
 
@@ -62,18 +65,21 @@ example_en = "I always ate with my grandparents."
 [[words]]
 term = "a veces"
 meaning = "sometimes"
+accept = ["algunas veces", "en ocasiones"]
 example = "A veces iba al parque con mi abuelo."
 example_en = "Sometimes I went to the park with my grandfather."
 
 [[words]]
 term = "nunca"
 meaning = "never"
+accept = ["jamás"]
 example = "Mi hermano nunca estudiaba."
 example_en = "My brother never studied."
 
 [[words]]
 term = "todos los días"
 meaning = "every day"
+accept = ["cada día", "a diario", "diariamente"]
 example = "De niño, jugaba en la calle todos los días."
 example_en = "As a child, I played in the street every day."
 

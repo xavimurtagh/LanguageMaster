@@ -56,6 +56,7 @@ class Word(Overridable):
     example: str
     example_en: str
     reading: str | None = None  # Japanese words with kanji: the hiragana reading
+    accept: list[str] = Field(default_factory=list)  # other right answers when the meaning is asked
 
 
 class Kanji(BaseModel):
@@ -335,7 +336,7 @@ def _authored(lang: str) -> tuple[Unit, ...]:
 
 
 # What a learner might type for an item, used to accept the other variant's words.
-_ANSWER_FIELDS = {"Word": ("term",), "Phrase": ("text", "accept")}
+_ANSWER_FIELDS = {"Word": ("term", "accept"), "Phrase": ("text", "accept")}
 
 
 def _answers(model: type[BaseModel], data: dict) -> list[str]:

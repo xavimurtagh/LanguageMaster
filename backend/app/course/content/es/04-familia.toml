@@ -14,12 +14,14 @@ example_en = "My family is big."
 [[words]]
 term = "la madre"
 meaning = "the mother"
+accept = ["la mamá"]
 example = "Mi madre se llama Rosa."
 example_en = "My mother's name is Rosa."
 
 [[words]]
 term = "el padre"
 meaning = "the father"
+accept = ["el papá"]
 example = "Mi padre es de Ecuador."
 example_en = "My father is from Ecuador."
 
@@ -50,12 +52,14 @@ example_en = "I have a daughter."
 [[words]]
 term = "tengo"
 meaning = "I have"
+accept = ["yo tengo"]
 example = "Tengo dos hermanas."
 example_en = "I have two sisters."
 
 [[words]]
 term = "tienes"
 meaning = "you have"
+accept = ["tú tienes"]
 example = "¿Tienes hermanos?"
 example_en = "Do you have siblings?"
 

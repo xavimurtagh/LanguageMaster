@@ -724,6 +724,26 @@ def test_no_word_is_taught_twice(lang, variant):
     assert len(keys) == len(set(keys)), sorted({k for k in keys if keys.count(k) > 1})
 
 
+@pytest.mark.parametrize("term,said", [
+    ("¿cómo te llamas?", "¿Cuál es tu nombre?"), ("mucho gusto", "encantada"), ("¿cuánto cuesta?", "¿Cuánto es?"),
+    ("volver", "regresar"), ("el médico", "doctor"), ("rojo", "roja"),
+])
+def test_another_right_word_is_accepted(term, said):
+    word = next(w for u in content.units("es") for w in u.words if w.term == term)
+    assert check("es", said, exercises.accepted_words("es", word))["verdict"] == "correct"
+
+
+@pytest.mark.parametrize("lang,variant", COURSES)
+def test_a_right_word_is_never_a_wrong_choice(lang, variant):
+    for unit in content.units(lang, variant):
+        words = {w.meaning: w for w in unit.words if w.accept}
+        for seed in range(4):
+            for lesson in exercises.LESSON_IDS:
+                for i in exercises.unit_lesson(unit, lesson, seed):
+                    if i["kind"] == "choose" and i["prompt"]["text"] in words:
+                        assert not set(words[i["prompt"]["text"]].accept) & {c["text"] for c in i["choices"]}, i
+
+
 @pytest.mark.parametrize("lang,variant", COURSES)
 def test_meanings_are_distinct_so_choices_are_fair(lang, variant):
     meanings = [w.meaning.lower() for u in content.units(lang, variant) for w in u.words]

@@ -8,6 +8,7 @@ can_do = "Order food and drink, and ask the price"
 [[words]]
 term = "quiero"
 meaning = "I want, I'd like"
+accept = ["yo quiero", "quisiera", "me gustaría"]
 example = "Quiero un café, por favor."
 example_en = "I'd like a coffee, please."
 
@@ -56,6 +57,7 @@ example_en = "A coffee without sugar."
 [[words]]
 term = "¿cuánto cuesta?"
 meaning = "how much is it?"
+accept = ["¿cuánto es?", "¿cuánto vale?", "¿cuánto cuesta esto?", "¿qué precio tiene?"]
 example = "¿Cuánto cuesta el té?"
 example_en = "How much is the tea?"
 
@@ -68,12 +70,14 @@ example_en = "The check, please."
 [[words]]
 term = "algo más"
 meaning = "something else, anything else"
+accept = ["otra cosa", "alguna otra cosa", "alguna cosa más"]
 example = "¿Algo más?"
 example_en = "Anything else?"
 
 [[words]]
 term = "nada más"
 meaning = "nothing else"
+accept = ["ninguna otra cosa"]
 example = "Nada más, gracias."
 example_en = "Nothing else, thanks."
 

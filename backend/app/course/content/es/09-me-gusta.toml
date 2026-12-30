@@ -8,12 +8,14 @@ can_do = "Say what you like and don't like, and agree with others"
 [[words]]
 term = "me gusta"
 meaning = "I like (it)"
+accept = ["a mí me gusta"]
 example = "Me gusta el café con leche."
 example_en = "I like coffee with milk."
 
 [[words]]
 term = "¿te gusta?"
 meaning = "do you like (it)?"
+accept = ["¿a ti te gusta?", "¿le gusta?"]
 example = "¿Te gusta el té?"
 example_en = "Do you like tea?"
 
@@ -32,6 +34,7 @@ example_en = "My father likes soccer."
 [[words]]
 term = "la película"
 meaning = "the movie, the film"
+accept = ["la peli", "el filme"]
 example = "¿Te gusta la película?"
 example_en = "Do you like the movie?"
 

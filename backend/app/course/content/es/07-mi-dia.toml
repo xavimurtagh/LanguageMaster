@@ -44,18 +44,21 @@ example_en = "My mother reads a lot."
 [[words]]
 term = "el trabajo"
 meaning = "work, the job"
+accept = ["el empleo"]
 example = "Hoy estoy en el trabajo."
 example_en = "Today I'm at work."
 
 [[words]]
 term = "la escuela"
 meaning = "the school"
+accept = ["el colegio"]
 example = "Mi hijo come en la escuela."
 example_en = "My son eats at school."
 
 [[words]]
 term = "la casa"
 meaning = "the house, home"
+accept = ["el hogar"]
 example = "Hoy como en casa."
 example_en = "Today I'm eating at home."
 
@@ -68,6 +71,7 @@ example_en = "I'm reading a book in Spanish."
 [[words]]
 term = "el español"
 meaning = "Spanish (the language)"
+accept = ["el castellano"]
 example = "Mi profesora de español es de Perú."
 example_en = "My Spanish teacher is from Peru."
 

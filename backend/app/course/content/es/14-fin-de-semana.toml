@@ -38,6 +38,7 @@ example_en = "On Sunday I went to the beach."
 [[words]]
 term = "la montaña"
 meaning = "the mountain, the mountains"
+accept = ["las montañas"]
 example = "Mi hermano fue a la montaña."
 example_en = "My brother went to the mountains."
 
@@ -50,6 +51,7 @@ example_en = "I swam a lot at the beach."
 [[words]]
 term = "el tiempo"
 meaning = "the weather; time"
+accept = ["el clima"]
 example = "El sábado hizo muy buen tiempo."
 example_en = "On Saturday the weather was very nice."
 
@@ -62,18 +64,21 @@ example_en = "I was at the beach all day."
 [[words]]
 term = "divertido"
 meaning = "fun"
+accept = ["divertida"]
 example = "La fiesta fue muy divertida."
 example_en = "The party was a lot of fun."
 
 [[words]]
 term = "aburrido"
 meaning = "boring; bored"
+accept = ["aburrida"]
 example = "La película fue un poco aburrida."
 example_en = "The movie was a little boring."
 
 [[words]]
 term = "genial"
 meaning = "great, awesome"
+accept = ["estupendo", "fantástico", "increíble", "buenísimo"]
 example = "La playa estuvo genial."
 example_en = "The beach was great."
 

@@ -8,6 +8,7 @@ can_do = "Describe your daily routine and say when you do things"
 [[words]]
 term = "despertarse"
 meaning = "to wake up"
+accept = ["despertar"]
 example = "Me despierto a las seis."
 example_en = "I wake up at six."
 
@@ -20,12 +21,14 @@ example_en = "My father gets up at five."
 [[words]]
 term = "ducharse"
 meaning = "to take a shower"
+accept = ["bañarse", "darse una ducha", "tomar una ducha"]
 example = "Me ducho por la mañana."
 example_en = "I take a shower in the morning."
 
 [[words]]
 term = "lavarse los dientes"
 meaning = "to brush your teeth"
+accept = ["cepillarse los dientes"]
 example = "Me lavo los dientes por la noche."
 example_en = "I brush my teeth at night."
 
@@ -34,22 +37,26 @@ term = "temprano"
 meaning = "early"
 example = "Mañana me levanto temprano."
 example_en = "Tomorrow I'm getting up early."
+es_ES = { accept = ["pronto"] }
 
 [[words]]
 term = "acostarse"
 meaning = "to go to bed"
+accept = ["irse a la cama", "ir a la cama", "irse a dormir"]
 example = "Me acuesto a las once."
 example_en = "I go to bed at eleven."
 
 [[words]]
 term = "empezar"
 meaning = "to start, to begin"
+accept = ["comenzar", "iniciar"]
 example = "Mi trabajo empieza a las nueve."
 example_en = "My job starts at nine."
 
 [[words]]
 term = "volver"
 meaning = "to come back, to return"
+accept = ["regresar"]
 example = "Vuelvo a casa a las seis."
 example_en = "I come back home at six."
 
@@ -62,18 +69,21 @@ example_en = "I can't go out today."
 [[words]]
 term = "primero"
 meaning = "first"
+accept = ["primera", "primer"]
 example = "Primero me levanto y me ducho."
 example_en = "First I get up and take a shower."
 
 [[words]]
 term = "después"
 meaning = "afterwards, after"
+accept = ["luego", "más tarde", "después de"]
 example = "Primero trabajo y después estudio."
 example_en = "First I work and afterwards I study."
 
 [[words]]
 term = "luego"
 meaning = "then, next"
+accept = ["después", "entonces"]
 example = "Como y luego leo un poco."
 example_en = "I eat and then I read a little."
 

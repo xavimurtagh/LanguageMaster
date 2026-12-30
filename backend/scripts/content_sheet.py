@@ -23,7 +23,7 @@ from app.course import content  # noqa: E402
 TAUGHT = {
     "Unit": ("title",),
     "Story": ("title",),
-    "Word": ("term", "example"),
+    "Word": ("term", "accept", "example"),
     "Line": ("text",),
     "SceneLine": ("text",),
     "Panel": ("text",),

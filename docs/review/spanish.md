@@ -35,10 +35,10 @@ Line ids are the ones `scripts/content_sheet.py` prints, counting from 0.
 **The same mistakes, again and again**
 
 1. **Too few accepted answers.** By far the most common: units 2–4 had almost none.
-2. **Single words have no accepted alternatives at all**, and that isn't fixed, because it needs a change in the program
-   (`accepted_words` in `exercises.py`). Asked to type "what's your name?", *¿cuál es tu nombre?* is marked wrong. The same goes for
-   "nice to meet you" (*encantado*), "how much is it?" (*¿cuánto es?*), "to come back" (*regresar*),
-   "to start" (*comenzar*), "the doctor" (*el doctor*), "the bus" (*el bus*) and "the pants" (*el pantalón*).
+2. **Single words had no accepted alternatives at all.** A learner who typed *¿cuál es tu nombre?* for "what's your name?" was
+   marked wrong. Fixed: 92 of the 216 words now have an `accept` list, such as *regresar* for "to come back", *el doctor* for
+   "the doctor" and *roja* for "red". These words are also no longer offered as a wrong choice for that meaning.
+   The lists are Claude's own knowledge, not looked up word by word.
 3. **Spain's version was hardly adapted** beyond single words: money, *todo recto*, and the past without a time.
 
 ## 2. For a native speaker
@@ -86,7 +86,7 @@ Lines 1–12 matter most: people are about to test that unit.
 ## 3. What was read, and what wasn't
 
 - **Read:** all 18 units and 11 stories: 1,243 Spanish lines, and the same again with the English and the answers (2,349).
-- **Changed for everyone:** 41 lines. 29 of them only accept more answers; 12 changed the Spanish, the English or a note.
+- **Changed for everyone:** 41 lines, not counting the `accept` lists of single words. 29 of them only accept more answers; 12 changed the Spanish, the English or a note.
 - **Changed only for Spain:** 36 more lines, English included.
 - **Not checked:** the audio, and the learner's recorded speech; whether lines sound natural to a native ear (part 2);
   the app on screen; the words of the Spanish outside the course (chat with Kai, the Read page); country differences

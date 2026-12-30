@@ -26,19 +26,23 @@ example_en = "The train arrives at three."
 [[words]]
 term = "el autobús"
 meaning = "the bus"
+accept = ["el bus", "el camión"]
 example = "Voy al trabajo en autobús."
 example_en = "I go to work by bus."
+es_ES = { accept = ["el bus"] }
 
 [[words]]
 term = "el boleto"
 meaning = "the ticket"
+accept = ["el pasaje", "el tiquete", "el ticket"]
 example = "¿Cuánto cuesta el boleto?"
 example_en = "How much is the ticket?"
-es_ES = { term = "el billete", example = "¿Cuánto cuesta el billete?" }
+es_ES = { term = "el billete", example = "¿Cuánto cuesta el billete?", accept = ["el pasaje", "el tique", "el ticket"] }
 
 [[words]]
 term = "rápido"
 meaning = "fast, quick"
+accept = ["rápida", "veloz"]
 example = "El tren es muy rápido."
 example_en = "The train is very fast."
 
@@ -51,12 +55,14 @@ example_en = "The hotel is near the beach."
 [[words]]
 term = "la habitación"
 meaning = "the room (in a hotel or house)"
+accept = ["el cuarto"]
 example = "La habitación es grande y bonita."
 example_en = "The room is big and nice."
 
 [[words]]
 term = "la maleta"
 meaning = "the suitcase"
+accept = ["la valija"]
 example = "Mi maleta es negra."
 example_en = "My suitcase is black."
 
@@ -69,6 +75,7 @@ example_en = "Yesterday I booked the hotel."
 [[words]]
 term = "cómodo"
 meaning = "comfortable"
+accept = ["cómoda"]
 example = "El hotel es muy cómodo."
 example_en = "The hotel is very comfortable."
 

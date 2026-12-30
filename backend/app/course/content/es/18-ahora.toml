@@ -8,18 +8,21 @@ can_do = "Say what you are doing right now and talk about calls and messages"
 [[words]]
 term = "ahora mismo"
 meaning = "right now"
+accept = ["ahorita", "ahora", "en este momento"]
 example = "Ahora mismo estoy en el trabajo."
 example_en = "Right now I'm at work."
 
 [[words]]
 term = "ver"
 meaning = "to see, to watch"
+accept = ["mirar"]
 example = "¿Quieres ver una película?"
 example_en = "Do you want to watch a movie?"
 
 [[words]]
 term = "la tele"
 meaning = "the TV"
+accept = ["la televisión", "el televisor", "la tv"]
 example = "Mi padre está viendo la tele."
 example_en = "My father is watching TV."
 
@@ -45,6 +48,7 @@ example_en = "The baby is sleeping."
 [[words]]
 term = "el celular"
 meaning = "the cell phone"
+accept = ["el teléfono", "el teléfono celular", "el teléfono móvil"]
 example = "¿Dónde está mi celular?"
 example_en = "Where's my cell phone?"
 es_ES = { term = "el móvil", meaning = "the mobile phone", example = "¿Dónde está mi móvil?", example_en = "Where's my mobile?" }
@@ -52,24 +56,28 @@ es_ES = { term = "el móvil", meaning = "the mobile phone", example = "¿Dónde 
 [[words]]
 term = "llamar"
 meaning = "to call (on the phone)"
+accept = ["telefonear"]
 example = "Te llamo mañana."
 example_en = "I'll call you tomorrow."
 
 [[words]]
 term = "contestar"
 meaning = "to answer, to reply"
+accept = ["responder"]
 example = "Siempre contesto los mensajes."
 example_en = "I always reply to messages."
 
 [[words]]
 term = "el mensaje"
 meaning = "the message, the text"
+accept = ["el mensaje de texto"]
 example = "Tengo un mensaje de mi madre."
 example_en = "I have a message from my mother."
 
 [[words]]
 term = "mandar"
 meaning = "to send"
+accept = ["enviar"]
 example = "Le mandé un mensaje a Pedro."
 example_en = "I sent Pedro a message."
 

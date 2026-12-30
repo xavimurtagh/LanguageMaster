@@ -14,6 +14,7 @@ example_en = "Hi, Ana!"
 [[words]]
 term = "buenos días"
 meaning = "good morning"
+accept = ["buen día"]
 example = "Buenos días, señora."
 example_en = "Good morning, ma'am."
 
@@ -32,42 +33,49 @@ example_en = "Good night, see you tomorrow."
 [[words]]
 term = "me llamo"
 meaning = "my name is (I call myself)"
+accept = ["mi nombre es"]
 example = "Me llamo Carlos."
 example_en = "My name is Carlos."
 
 [[words]]
 term = "¿cómo te llamas?"
 meaning = "what's your name?"
+accept = ["¿cuál es tu nombre?", "¿cómo se llama?", "¿cómo se llama usted?", "¿tú cómo te llamas?"]
 example = "Hola, ¿cómo te llamas?"
 example_en = "Hi, what's your name?"
 
 [[words]]
 term = "mucho gusto"
 meaning = "nice to meet you"
+accept = ["encantado", "encantada", "un placer", "es un placer", "un gusto"]
 example = "Mucho gusto, Lucía."
 example_en = "Nice to meet you, Lucía."
 
 [[words]]
 term = "adiós"
 meaning = "goodbye"
+accept = ["chao", "chau"]
 example = "Adiós, Pedro."
 example_en = "Goodbye, Pedro."
 
 [[words]]
 term = "hasta luego"
 meaning = "see you later"
+accept = ["nos vemos", "nos vemos luego", "hasta más tarde", "hasta la vista"]
 example = "Hasta luego, amigos."
 example_en = "See you later, friends."
 
 [[words]]
 term = "gracias"
 meaning = "thank you"
+accept = ["muchas gracias"]
 example = "Muchas gracias."
 example_en = "Thank you very much."
 
 [[words]]
 term = "de nada"
 meaning = "you're welcome"
+accept = ["no hay de qué", "por nada", "con gusto"]
 example = "—Gracias. —De nada."
 example_en = "—Thanks. —You're welcome."
 
