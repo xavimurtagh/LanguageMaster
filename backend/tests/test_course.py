@@ -596,3 +596,20 @@ def test_spanish_numbers_may_be_typed_as_digits(answer, accepted, verdict):
 
 def test_mount_fuji_typed_in_kanji():
     assert check("ja", "富士山に のぼりたいです", ["ふじさんに のぼりたいです。"])["verdict"] == "correct"
+
+
+def test_later_words_are_guessed_before_they_are_taught():
+    for lang in ("es", "ja"):
+        for u in content.units(lang):
+            for part in ("words1", "words2"):
+                items = exercises.unit_lesson(u, part)
+                guesses = [i for i in items if i.get("guess")]
+                if u.scenes or u.order < exercises.GUESS_FROM:
+                    assert not guesses
+                    continue
+                assert {g["term"] for g in guesses} == {w.term for w in exercises.lesson_terms(u, part)}
+                for g in guesses:
+                    card = items[items.index(g) + 1]  # a wrong guess goes straight to it
+                    assert card["info"]["type"] == "word" and card["term"] == g["term"]
+                    # Two kinds of question must be left, or a word could never be done with.
+                    assert any(i.get("term") == g["term"] and i["skill"] not in ("meaning", "intro") for i in items)

@@ -337,7 +337,13 @@ export type LessonInfo =
 
 export type LessonItem =
   | (LessonItemBase & { kind: "info"; info: LessonInfo })
-  | (LessonItemBase & { kind: "choose"; choices: LText[]; answer: number })
+  | (LessonItemBase & {
+      kind: "choose";
+      choices: LText[];
+      answer: number;
+      guess?: boolean; // not taught yet: its card follows, and is dropped if the guess is right
+      context?: LText; // the sentence it was met in
+    })
   | (LessonItemBase & { kind: "tiles"; tiles: string[]; tile_ruby?: Record<string, RubySeg[]>; answer: string[]; lang: string })
   // `also`: the other variant's way of saying it, right but answered with a note.
   | (LessonItemBase & { kind: "type"; accepted: string[]; also?: string[]; answer_lang: string })

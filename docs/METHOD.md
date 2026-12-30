@@ -30,8 +30,8 @@ situation*. Each stage takes one kind of help away.
 | Text on screen | shown | after listening | only when asked for |
 
 **Rules**
-1. **Never drill what is known.** Right first time in two different kinds of step: the word leaves the lesson and
-   goes to Review.
+1. **Never drill what is known.** Right first time in two different kinds of step: no more picking questions about
+   the word in this lesson. Writing it from memory stays, because that is harder than recognising it.
 2. **One story, not 18 topics.** Ana, Carlos and Lucía have a story that runs through the course, and each
    episode ends on something unsettled. Wanting to know what happens is the pull, instead of a streak.
 3. **Old words come back in new episodes.** A test checks that each episode reuses words from earlier units.
@@ -48,7 +48,10 @@ situation*. Each stage takes one kind of help away.
 - **The app looks quieter** as help goes: fewer buttons, bigger pictures.
 
 ## Build it in this order
-1. **Stop drilling known words** (rule 1), in all 32 units. Code only, no new content.
+1. **Done: stop drilling known words** (rule 1). Two different right answers and the picking questions for a word stop; a
+   few are still typed from memory. From unit 5, a word is guessed in a sentence before it is taught: a right guess drops
+   its card, a wrong one opens it and isn't a mistake. Measured on Spanish unit 8, first lesson: 14 steps for someone
+   who knows the words, 23 for someone who knows none.
 2. **Pilot unit 5 as stage 2:** episode, drills only for misses, retelling, mission. It is the last free unit, so
    it is also what people see just before they decide to pay.
 3. **Then and now**, using unit 1's scenes after unit 5.

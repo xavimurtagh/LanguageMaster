@@ -140,7 +140,7 @@ function PanelCard({ info, lang, showRoma }: { info: Extract<LessonInfo, { type:
   );
 }
 
-function InfoCard({ item, lang, showRoma, onHeard }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean; onHeard: () => void }) {
+function InfoCard({ item, lang, showRoma, guessed, onHeard }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean; guessed: boolean; onHeard: () => void }) {
   const info = item.info;
   const [shown, setShown] = useState<Set<number>>(new Set());
   if (info.type === "scene") {
@@ -150,7 +150,7 @@ function InfoCard({ item, lang, showRoma, onHeard }: { item: Extract<LessonItem,
   if (info.type === "word") {
     return (
       <div className="info-card">
-        <div className="info-kicker">New word</div>
+        <div className="info-kicker">{guessed ? "New to you, so here it is" : "New word"}</div>
         <div className="info-term">
           <span lang={lang}>
             <Furi text={info.term} ruby={info.ruby} />
@@ -292,6 +292,11 @@ export function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: strin
         <div className="prompt-text">
           <Target t={p} showRoma={showRoma && p.lang !== "en"} />
           {p.audio && p.text && <Audio lang={p.lang === "en" ? lang : p.lang} text={p.audio} voice={p.voice} by={p.by} />}
+        </div>
+      )}
+      {item.kind === "choose" && item.context && (
+        <div className="guess-context">
+          <Target t={item.context} showRoma={showRoma} />
         </div>
       )}
       {p.en && item.kind !== "speak" && item.kind !== "type" && <div className="dim">{p.en}</div>}
@@ -602,12 +607,16 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const showRoma = !!romaji;
   const [showFuri, setShowFuri] = useState(true);
   const [sound, setSound] = useState(true);
+  const [asked, setAsked] = useState<Set<string>>(new Set()); // questions answered, guesses left out
+  const [guessed, setGuessed] = useState(false); // the card on screen follows a wrong guess
+  const rightKinds = useRef(new Map<string, Set<string>>()); // per word: the kinds of question got right
   const [answers, setAnswers] = useState(0); // answers given, to ask before leaving
   const hasKanji = useMemo(() => JSON.stringify(lesson.items).includes('"furi":"'), [lesson]);
 
   const item = queue[pos];
+  const isGuess = item?.kind === "choose" && !!item.guess;
   const isScene = item?.kind === "info" && item.info.type === "scene"; // its one main button is Play, until heard
-  const graded = useMemo(() => lesson.items.filter((i) => i.kind !== "info" && i.kind !== "speak").length, [lesson]);
+  const graded = asked.size;
 
   useEffect(() => {
     try {
@@ -644,24 +653,51 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     if (sound) stopAudio();
   }
 
+  /** Nobody is drilled on what they know: the word just got right isn't taught or asked the same
+   * way again, and after two different kinds of question only writing it from memory is left. */
+  function dropKnown(): boolean {
+    const { term } = item;
+    if (!term || practising || lesson.items.some((i) => i.term === term && missed.has(i.id))) return false;
+    const kinds = rightKinds.current.get(term) ?? new Set();
+    rightKinds.current.set(term, kinds.add(item.skill));
+    const known = kinds.size >= 2;
+    const goes = (i: LessonItem) => i.term === term && i.kind !== "type" && (known || i.kind === "info" || i.skill === item.skill);
+    setQueue((q) => q.filter((i, at) => at <= pos || !goes(i)));
+    const later = queue.filter((i, at) => at > pos && i.term === term);
+    return known && later.length > 0 && later.every(goes);
+  }
+
   /** `tone`: "almost" counts as right (a slip such as a missing accent) but says so. */
   function answered(tone: "right" | "almost" | "wrong", fb: Omit<Feedback, "tone" | "title">) {
     const ok = tone !== "wrong";
     const full = (item as { full?: LText }).full;
     // A right answer still shows the whole sentence once, read aloud: reinforcement.
     const said = ok && full?.text ? full : undefined;
-    setFeedback({ tone, title: SHEET[tone].title, said, ...fb });
+    const enough = tone === "right" && dropKnown() ? "You know this word. It's done for today." : undefined;
+    setFeedback({ tone, title: SHEET[tone].title, said, ...fb, note: fb.note || enough });
+    if (!isGuess) setAsked((a) => new Set(a).add(item.id));
     setAnswers((n) => n + 1);
     chime(tone);
     if (!ok) {
       setMissed((m) => new Set(m).add(item.id));
-      setQueue((q) => [...q, item]); // mistakes come back at the end
+      // Mistakes come back at the end. A lucky guess took the word's card away: teach it now.
+      const card = practising ? undefined : lesson.items.find((i) => i.kind === "info" && i.term && i.term === item.term);
+      setQueue((q) => (card && !q.includes(card) ? [...q.slice(0, pos + 1), card, ...q.slice(pos + 1), item] : [...q, item]));
     }
     const say = aloud(item) ?? fb.audio;
     if (sayable(say)) autoPlay(say.lang, say.text, { voice: say.voice, by: say.by });
   }
 
+  /** A wrong guess is no mistake: the word's card comes next. */
+  function teach() {
+    stopAudio();
+    setPicked(null);
+    setGuessed(true);
+    setPos(pos + 1);
+  }
+
   function dontKnow() {
+    if (isGuess) return teach();
     if (item.kind === "choose") {
       setPicked(-1); // nothing picked: only the right one is marked
       const right = item.choices[item.answer];
@@ -715,10 +751,11 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     setFeedback(null);
     setPicked(null);
     setSpoken(false);
+    setGuessed(false);
     if (pos + 1 >= queue.length) finish();
     else setPos(pos + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pos, queue.length]);
+  }, [pos, queue.length, asked]);
 
   // Enter continues.
   useEffect(() => {
@@ -831,7 +868,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
 
       <div className="player-body" key={`${pos}-${item.id}`}>
         {item.kind === "info" ? (
-          <InfoCard item={item} lang={lang} showRoma={showRoma} onHeard={onSpoken} />
+          <InfoCard item={item} lang={lang} showRoma={showRoma} guessed={guessed} onHeard={onSpoken} />
         ) : (
           <>
             {item.instruction && <h3 className="instruction">{item.instruction}</h3>}
@@ -842,6 +879,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
                 locked={picked}
                 showRoma={showRoma}
                 onAnswer={(ok, i) => {
+                  if (isGuess && !ok) return teach();
                   setPicked(i);
                   const right = item.choices[item.answer];
                   answered(ok ? "right" : "wrong", { answer: ok ? undefined : right.text ?? "", roma: right.roma, note: item.explain, audio: aloud(item) });
@@ -900,6 +938,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
                   <Furi text={feedback.said.text} ruby={feedback.said.ruby} />
                 </span>
                 {feedback.said.roma && <span className="romaji"> {feedback.said.roma}</span>}
+                {feedback.said.en && <span className="dim small said-en">{feedback.said.en}</span>}
               </div>
             )}
             {feedback.note && <div className="small">{feedback.note}</div>}

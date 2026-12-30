@@ -682,6 +682,8 @@ a.button {
 .type-it input { width: 100%; font-size: 1.3rem; padding: 0.8rem 0.9rem; min-height: 56px; }
 .accent-keys { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
 .accent-key { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.15rem; background: var(--card); }
+.guess-context { font-size: 1.05rem; color: var(--dim); }
+.said-en { display: block; }
 .speak-it { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
 .say-goal { margin: 0.4rem 0 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
 .say-goal .label { display: block; margin-bottom: 0.2rem; }

@@ -8,7 +8,8 @@ and cache-friendly).
 
 Exercise kinds the player understands:
   info    - a card that teaches (word, grammar point, dialogue, kana)
-  choose  - pick one of several choices; `answer` is the index
+  choose  - pick one of several choices; `answer` is the index. With `guess`, the word
+            hasn't been taught yet: its card follows and is dropped if the guess is right
   tiles   - build a sentence from word tiles; `answer` is the token list
   type    - type the answer; checked on the server (`accepted`)
   speak   - say it; the pronunciation coach listens (never blocks progress). With a
@@ -176,17 +177,18 @@ def _speakable(term: str) -> str:
     return term.replace("〜", "")
 
 
-def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int) -> list[dict]:
+def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int, meaning: bool = True) -> list[dict]:
     terms, meanings = _word_pools(unit)
     lang = ctx.lang
     out = []
     listen = {w.term for w in ctx.rng.sample(words, (len(words) + 1) // 2)}
     for w in words:
-        out.append(_choose(
-            ctx, "meaning", "What does this mean?", {**_t(lang, w.term), "audio": _speakable(w.term)},
-            _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
-            term=w.term,
-        ))
+        if meaning:
+            out.append(_choose(
+                ctx, "meaning", "What does this mean?", {**_t(lang, w.term), "audio": _speakable(w.term)},
+                _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
+                term=w.term,
+            ))
         out.append(_choose(
             ctx, "recall", "Pick the word", _en(w.meaning),
             _t(lang, w.term), [_t(lang, t) for t in _pick(ctx, terms, [w.term])],
@@ -230,13 +232,31 @@ def _type_instruction(lang: str) -> str:
     return "Type it in Japanese (kana or romaji)" if lang == "ja" else "Type it in Spanish"
 
 
+# From this unit on, a new word is guessed before it is taught (docs/METHOD.md).
+GUESS_FROM = 5
+
+
+def _guess_word(ctx: Ctx, unit: Unit, w: Word) -> dict:
+    """Met in a sentence before its card. The player drops the card and most drills after a
+    right guess; a wrong one leads to the card and never counts as a mistake."""
+    _terms, meanings = _word_pools(unit)
+    return _choose(
+        ctx, "meaning", "Take a guess: what does this mean?",
+        {**_t(ctx.lang, w.term), "audio": _speakable(w.term)},
+        _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
+        term=w.term, guess=True, context=_t(ctx.lang, w.example),
+        full={**_t(ctx.lang, w.example), "en": w.example_en},
+    )
+
+
 def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
     half = (len(unit.words) + 1) // 2
     new = unit.words[:half] if part == 1 else unit.words[half:]
-    items = [_word_info(ctx, w) for w in new]
+    guess = unit.order >= GUESS_FROM
+    items = [i for w in new for i in ([_guess_word(ctx, unit, w)] if guess else []) + [_word_info(ctx, w)]]
     if part == 1:  # this unit's kanji come first: the words use them
         items = [_kanji_info(ctx, k) for k in unit.kanji] + items
-    drills = _word_drills(ctx, unit, new, typed=2)
+    drills = _word_drills(ctx, unit, new, typed=2, meaning=not guess)
     if part == 2 and unit.kanji:  # and are checked once the words are known
         meanings = [k.meaning for k in unit.kanji] + [
             k.meaning for u in content.units(unit.lang, unit.variant) for k in u.kanji
