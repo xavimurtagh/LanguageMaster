@@ -17,7 +17,11 @@ deck stay in the form they were learnt. Left: step 7 (more overrides, native rev
 **Step 7, first pass done (30 Dec 2026):** every line sorted by Claude; changes and sources in `docs/review/spanish.md`. A word can carry
 a `note`, shown on its card, for how other regions say it (Spain's own, or none, with `es_ES = { note = "" }`). From unit 5 on, a
 learner who guesses a word right doesn't see its card, so not its note either. **Left:** a native speaker from each side; units 5
-and 6 after the learner test; a new unit with *vosotros* and *he comido*; *vos* only to understand, later.
+and 6 after the learner test; *vos* only to understand, later.
+
+**Unit 19, "¿Vamos juntos?" (Dec 2026)** is the first with plural verbs. Spain learns *vosotros* and *he comido* (also for today); Latin
+America learns *ustedes* and *he estado* for things done in your life, and keeps *hoy comí*. It is in the old lesson form until the learner test
+is decided. **Not taught yet:** the plural of the past (*comimos, comieron, comisteis*), *os* and *nuestro / vuestro*.
 
 ## Principle: one course, two variants
 
@@ -53,8 +57,7 @@ let the two drift apart. Instead:
 | 18 Ahora | example "…lavando el carro" | el coche |
 | 18 Ahora | word "el celular", its example, the phrase "Ana no contesta el celular" and its accepts | el móvil |
 
-The course doesn't teach plural verb forms yet, so **vosotros** arrives with the first unit that does
-(planned for A2/B1), not as a change to existing units.
+Plural verb forms, and so **vosotros**, arrive in unit 19, not as a change to earlier units.
 
 ## Steps (each one small and tested on its own)
 

@@ -37,7 +37,7 @@ type Drawing = keyof typeof DRAWINGS;
 
 /** In unit order. */
 const UNITS: Record<string, Drawing[]> = {
-  es: ["hello", "globe", "face", "family", "cup", "clock", "sun", "pin", "heart", "bag", "calendar", "alarm", "moon", "ball", "kite", "plaster", "suitcase", "music"],
+  es: ["hello", "globe", "face", "family", "cup", "clock", "sun", "pin", "heart", "bag", "calendar", "alarm", "moon", "ball", "kite", "plaster", "suitcase", "music", "friends"],
   ja: ["hello", "globe", "gift", "yen", "rice", "pin", "heart", "bag", "onigiri", "hourglass", "camera", "friends", "mountain", "scales"],
 };
 

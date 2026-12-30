@@ -54,8 +54,8 @@ Claude's own knowledge: a native speaker from each side should read all the note
    marked wrong. Fixed: 92 of the 216 words now have an `accept` list, such as *regresar* for "to come back", *el doctor* for
    "the doctor" and *roja* for "red". These words are also no longer offered as a wrong choice for that meaning.
    The lists are Claude's own knowledge, not looked up word by word.
-3. **Spain's version was hardly adapted** beyond single words: money, *todo recto*, and the past without a time. Fixed, except that the
-   course still teaches neither *vosotros* nor *he comido*.
+3. **Spain's version was hardly adapted** beyond single words: money, *todo recto*, and the past without a time. Fixed; *vosotros*
+   and *he comido* came with unit 19.
 
 ## 2. For a native speaker
 
@@ -98,6 +98,13 @@ Lines 1–12 matter most: people are about to test that unit.
 | 32 | Hoy hay una de amor. | Inviting a friend to a film | | Hoy dan una romántica. |
 | 33 | ¿Qué le pasa? | A doctor to a patient | Could sound annoyed | ¿Qué tiene? / Cuénteme. |
 | 34 | Nadé mucho en la playa. | Telling about a weekend | You swim in the sea | Nadé mucho en el mar. |
+| 35 | ¿Han estado en el restaurante mexicano? | To two friends, **in Latin America** | Or the simple past? | ¿Ya fueron al restaurante mexicano? |
+| 36 | Yo ya he comido allí y es genial. | About a restaurant, **in Latin America** | *Ya comí ahí*? | Ya comí ahí y es buenísimo. |
+| 37 | Todavía no hemos comido. | Asked to eat together, **in Argentina** | *Todavía no comimos*? | |
+| 38 | Hoy he comido en casa. | **In the Canaries, Galicia or Asturias** | *Hoy comí*? | |
+
+**Unit 19 is new** (written after this review): please read all of it. Print it with `scripts/content_sheet.py es-19 --meaning`, and again with
+`--variant es-ES`.
 
 ## 3. What was read, and what wasn't
 

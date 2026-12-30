@@ -156,7 +156,7 @@ def test_the_test_changes_nothing_until_accepted(client):
             break
         assert r["known"] is None
         body["answers"].append(True)
-    assert len(r["known"]) == 18
+    assert len(r["known"]) == len(content.units("es"))
     assert course(client)["recommended"]["id"] == "es-01"
     assert client.post("/api/learn/placement", json={**body, "background": "expert"}).status_code == 422
     assert client.post("/api/learn/placement", json={**body, "lang": "xx"}).status_code == 400
