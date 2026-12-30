@@ -237,3 +237,14 @@ def test_deleting_the_account_forgets_the_choice(client):
     assert store.get_variant(user, "es") == SPAIN
     assert store.delete_user(user)["course_settings"] == 1
     assert store.get_variant(user, "es") is None
+
+
+def test_a_word_card_says_how_other_regions_say_it():
+    def notes(variant, uid, lesson):
+        items = exercises.unit_lesson(content.unit(uid, variant), lesson)
+        return {i["info"]["term"]: i["info"]["note"] for i in items if (i.get("info") or {}).get("type") == "word"}
+
+    latam, spain = ({**notes(v, "es-17", "words1"), **notes(v, "es-17", "words2")} for v in (LATAM, SPAIN))
+    assert "pasaje" in latam["el boleto"]
+    assert spain["el billete"] is None  # Latin America's note isn't shown in Spain
+    assert latam["el autobús"] != spain["el autobús"]

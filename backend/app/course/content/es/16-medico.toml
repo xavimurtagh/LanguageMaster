@@ -57,6 +57,7 @@ meaning = "sick, ill"
 accept = ["enferma"]
 example = "Mi hijo está enfermo."
 example_en = "My son is sick."
+es_ES = { note = "In Spain, *estar malo* (or *mala*) also means being sick." }
 
 [[words]]
 term = "la fiebre"

@@ -28,6 +28,7 @@ term = "comer"
 meaning = "to eat"
 example = "Como pan con queso."
 example_en = "I eat bread with cheese."
+es_ES = { note = "In Spain, *comer* often means having lunch. Having dinner is *cenar*." }
 
 [[words]]
 term = "vivir"
@@ -54,6 +55,7 @@ meaning = "the school"
 accept = ["el colegio"]
 example = "Mi hijo come en la escuela."
 example_en = "My son eats at school."
+es_ES = { note = "In Spain, the school that children go to is usually called *el colegio*." }
 
 [[words]]
 term = "la casa"
@@ -74,6 +76,7 @@ meaning = "Spanish (the language)"
 accept = ["el castellano"]
 example = "Mi profesora de español es de Perú."
 example_en = "My Spanish teacher is from Peru."
+note = "Also called *el castellano*, above all in Spain and parts of South America."
 
 [[words]]
 term = "mucho"

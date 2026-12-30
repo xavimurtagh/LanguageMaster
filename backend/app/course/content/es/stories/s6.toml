@@ -73,6 +73,7 @@ who = ["Diego", "Ana"]
 speaker = "Diego"
 text = "Se llama Diego. Mucho gusto, Ana."
 en = "His name is Diego. Nice to meet you, Ana."
+es_ES = { text = "Se llama Diego. Encantado, Ana.", glossed = [["encantado", "nice to meet you (a man says it)"]] }
 
 [[questions]]
 text = "¿Cómo está Ana?"

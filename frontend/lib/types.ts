@@ -334,7 +334,7 @@ export type SceneLine = LText & {
 export type MissionTurn = LText & { id: string; speaker: string; en: string; say: string; reply: LText; go: string };
 
 export type LessonInfo =
-  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; example_voice?: Voice }
+  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; note?: string | null; example_voice?: Voice }
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }

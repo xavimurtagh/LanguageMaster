@@ -12,6 +12,7 @@ speaker = "Lucía"
 text = "Pedro, ¿te gustan las películas? Hoy hay una de amor."
 en = "Pedro, do you like films? There's a love story on today."
 glossed = [["¿te gustan…?", "do you like…? (more than one thing)"], ["las películas", "films"], ["de amor", "about love, romantic"]]
+es_ES = { text = "Pedro, ¿te gustan las películas? Hoy ponen una de amor.", glossed = [["¿te gustan…?", "do you like…? (more than one thing)"], ["las películas", "films"], ["ponen", "they're showing"], ["de amor", "about love, romantic"]] }
 
 [[panels]]
 art = "cafe"

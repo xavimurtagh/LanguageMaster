@@ -172,6 +172,11 @@ function InfoCard({ item, lang, showRoma, guessed, onHeard, onAsk, onHelp }: { i
           {showRoma && info.example_roma && <div className="romaji">{info.example_roma}</div>}
           <div className="dim">{info.example_en}</div>
         </div>
+        {info.note && (
+          <p className="info-note">
+            <Md text={info.note} />
+          </p>
+        )}
       </div>
     );
   }

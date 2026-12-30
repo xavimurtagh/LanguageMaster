@@ -14,6 +14,11 @@ own voices (Dec 2026):** Kokoro can't say the Castilian *z/ce/ci* ("grasias"), s
 from Spain (`tts_piper.py`), a man by default: he says it more reliably (`REAL_MODELS.md`, 13). Words already in a review
 deck stay in the form they were learnt. Left: step 7 (more overrides, native review).
 
+**Step 7, first pass done (30 Dec 2026):** every line sorted by Claude; changes and sources in `docs/review/spanish.md`. A word can carry
+a `note`, shown on its card, for how other regions say it (Spain's own, or none, with `es_ES = { note = "" }`). From unit 5 on, a
+learner who guesses a word right doesn't see its card, so not its note either. **Left:** a native speaker from each side; units 5
+and 6 after the learner test; a new unit with *vosotros* and *he comido*; *vos* only to understand, later.
+
 ## Principle: one course, two variants
 
 At A1–A2 the two are about 95% the same. Writing a second course would double content and review work and

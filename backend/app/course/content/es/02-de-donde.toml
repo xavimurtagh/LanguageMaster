@@ -18,6 +18,8 @@ meaning = "you are"
 accept = ["tú eres"]
 example = "¿Eres de México?"
 example_en = "Are you from Mexico?"
+note = "In Argentina, Uruguay and much of Central America, friends say *vos sos* instead of *tú eres*."
+es_ES = { note = "" }
 
 [[words]]
 term = "es"

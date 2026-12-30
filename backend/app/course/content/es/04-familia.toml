@@ -17,6 +17,8 @@ meaning = "the mother"
 accept = ["la mamá"]
 example = "Mi madre se llama Rosa."
 example_en = "My mother's name is Rosa."
+note = "In much of Latin America people usually say *mi mamá* and *mi papá*."
+es_ES = { note = "" }
 
 [[words]]
 term = "el padre"

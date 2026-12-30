@@ -70,6 +70,7 @@ speaker = "Pedro"
 text = "Mucho gusto. ¿Un café? ¿Sin música?"
 en = "Nice to meet you. A coffee? Without music?"
 glossed = [["sin", "without"]]
+es_ES = { text = "Encantado. ¿Un café? ¿Sin música?", glossed = [["encantado", "nice to meet you (a man says it)"], ["sin", "without"]] }
 
 [[questions]]
 text = "¿Cómo está la música?"

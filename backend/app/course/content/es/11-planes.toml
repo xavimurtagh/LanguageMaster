@@ -72,6 +72,7 @@ meaning = "of course, sure"
 accept = ["claro que sí", "por supuesto", "desde luego", "seguro"]
 example = "—¿Vas a estudiar mañana? —¡Claro que sí!"
 example_en = "—Are you going to study tomorrow? —Of course!"
+es_ES = { note = "To agree to something, people in Spain very often say *vale* (\"OK\")." }
 
 [[words]]
 term = "salir"
@@ -183,3 +184,4 @@ en = "Sure! Do you want to go to the park at eleven?"
 speaker = "Andrés"
 text = "Sí, perfecto. ¡Hasta el domingo!"
 en = "Yes, perfect. See you on Sunday!"
+es_ES = { text = "Vale, perfecto. ¡Hasta el domingo!", en = "OK, perfect. See you on Sunday!" }

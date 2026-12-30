@@ -50,6 +50,8 @@ meaning = "nice to meet you"
 accept = ["encantado", "encantada", "un placer", "es un placer", "un gusto"]
 example = "Mucho gusto, Lucía."
 example_en = "Nice to meet you, Lucía."
+note = "You'll also hear *encantado* (a woman says *encantada*), above all in Spain."
+es_ES = { note = "In Spain you'll hear *encantado* more often. A woman says *encantada*." }
 
 [[words]]
 term = "adiós"
@@ -57,6 +59,8 @@ meaning = "goodbye"
 accept = ["chao", "chau"]
 example = "Adiós, Pedro."
 example_en = "Goodbye, Pedro."
+note = "In much of Latin America you'll also hear *chao* or *chau*."
+es_ES = { note = "" }
 
 [[words]]
 term = "hasta luego"
@@ -64,6 +68,7 @@ meaning = "see you later"
 accept = ["nos vemos", "nos vemos luego", "hasta más tarde", "hasta la vista"]
 example = "Hasta luego, amigos."
 example_en = "See you later, friends."
+es_ES = { note = "In Spain this is an everyday goodbye, even to people you may never see again." }
 
 [[words]]
 term = "gracias"
@@ -176,6 +181,7 @@ title = "Meet someone and say goodbye"
 setting = "On the stairs, Carlos meets Lucía from upstairs."
 art = "street"
 words = ["mucho gusto", "adiós", "hasta luego"]
+es_ES = { glossed = [["encantada", "nice to meet you (a woman says it)"]] }
 
 [[scenes.lines]]
 speaker = "Carlos"
@@ -196,6 +202,7 @@ en = "Nice to meet you, Lucía."
 speaker = "Lucía"
 text = "Mucho gusto."
 en = "Nice to meet you."
+es_ES = { text = "Encantada." }
 
 [[scenes.lines]]
 speaker = "Carlos"

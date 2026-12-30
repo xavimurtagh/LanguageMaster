@@ -11,6 +11,8 @@ meaning = "right now"
 accept = ["ahorita", "ahora", "en este momento"]
 example = "Ahora mismo estoy en el trabajo."
 example_en = "Right now I'm at work."
+note = "In Mexico you'll often hear *ahorita*. It can also mean \"in a while\"."
+es_ES = { note = "" }
 
 [[words]]
 term = "ver"
@@ -37,7 +39,8 @@ term = "lavar"
 meaning = "to wash"
 example = "Mi hermano está lavando el carro."
 example_en = "My brother is washing the car."
-es_ES = { example = "Mi hermano está lavando el coche." }
+note = "In Argentina, Chile and Uruguay, a car is *el auto*."
+es_ES = { example = "Mi hermano está lavando el coche.", note = "" }
 
 [[words]]
 term = "dormir"
@@ -66,6 +69,7 @@ meaning = "to answer, to reply"
 accept = ["responder"]
 example = "Siempre contesto los mensajes."
 example_en = "I always reply to messages."
+es_ES = { note = "For the phone, people in Spain mostly say *coger*: *Ana no coge el móvil.* Don't use *coger* in Latin America: in many countries it is a vulgar word." }
 
 [[words]]
 term = "el mensaje"

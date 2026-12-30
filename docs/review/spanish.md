@@ -32,6 +32,21 @@ Line ids are the ones `scripts/content_sheet.py` prints, counting from 0.
 | es-16.title | En el consultorio | En el médico, only in Spain's version | Spain calls it *la consulta*, or simply *el médico* | Spain |
 | es-11.phrases[3, 4], es-13.phrases[1, 2], es-14.phrases[0], es-15.phrases[0, 3, 4], es-16.phrases[4], es-18.phrases[1, 2, 4] | | + other word order, *este domingo*, *trabajo desde casa*, *correo electrónico*, *hace una hora que llegué*, *en bici*, *¿Tiene dolor de garganta?*, *te voy a llamar*, *al celular*; for Spain *no coge el móvil* | Same meaning, equally normal | Accept |
 
+**Second pass: Spain and Latin America** (units 5 and 6 left alone, because people are about to test them)
+
+Every line was sorted: the same in both (nearly all), different in Spain, or different between Latin American countries.
+
+| Line | Latin America | Spain | Why |
+|---|---|---|---|
+| es-01.scenes[1].lines[3], es-s6.panels[7], es-s7.panels[7] | Mucho gusto | Encantada / Encantado | [Heard more in Spain](https://migaku.com/blog/spanish/nice-to-meet-you-in-spanish). The word taught stays *mucho gusto*: it is right in both and the same for men and women |
+| es-11.dialogue[3] | Sí, perfecto | Vale, perfecto | *Vale* is Spain's everyday "OK" |
+| es-s11.panels[0] | Hoy hay una de amor | Hoy ponen una de amor | What Spain says of a film that is on |
+
+A word's card can now say how other regions say it (`note`). 19 words have one: *mucho gusto, adiós, hasta luego, eres, la madre, comer,
+la escuela, el español, claro, ducharse, temprano, jugar, enfermo, el autobús, el boleto, la maleta, ahora mismo, contestar, lavar*.
+Looked up: *encantado*, [*jugar (al) fútbol*](https://www.rae.es/dpd/jugar), [*vos*](https://www.rae.es/dpd/voseo) and Spain's *comer*. The rest is
+Claude's own knowledge: a native speaker from each side should read all the notes.
+
 **The same mistakes, again and again**
 
 1. **Too few accepted answers.** By far the most common: units 2–4 had almost none.
@@ -39,7 +54,8 @@ Line ids are the ones `scripts/content_sheet.py` prints, counting from 0.
    marked wrong. Fixed: 92 of the 216 words now have an `accept` list, such as *regresar* for "to come back", *el doctor* for
    "the doctor" and *roja* for "red". These words are also no longer offered as a wrong choice for that meaning.
    The lists are Claude's own knowledge, not looked up word by word.
-3. **Spain's version was hardly adapted** beyond single words: money, *todo recto*, and the past without a time.
+3. **Spain's version was hardly adapted** beyond single words: money, *todo recto*, and the past without a time. Fixed, except that the
+   course still teaches neither *vosotros* nor *he comido*.
 
 ## 2. For a native speaker
 
@@ -48,7 +64,7 @@ Lines 1–12 matter most: people are about to test that unit.
 
 | | Line | Situation | Doubt | Suggestion |
 |---|---|---|---|---|
-| 1 | ¡Hola! ¿Qué quieres? | A waitress to a customer she doesn't know | Blunt? Too familiar? | ¿Qué te traigo? / ¿Qué va a tomar? / Spain: ¿Qué te pongo? |
+| 1 | ¡Hola! ¿Qué quieres? | A waitress to a customer she doesn't know | Blunt? (*Tú* is meant: it is a relaxed café) | ¿Qué te traigo? / ¿Qué va a tomar? / Spain: ¿Qué te pongo? |
 | 2 | ¿Pagada? ¿Por quién? | A friend, surprised that the bill is paid | Textbook | ¿Quién pagó? / Spain: ¿Quién la ha pagado? |
 | 3 | Por un hombre. Se llama Mateo. | The waitress answers | Stiff; *un hombre* about a customer | Un chico. / Un señor. Se llama Mateo. |
 | 4 | La cuenta está pagada. ¡Invita Carlos! | The waitress: Carlos has paid for you (new line) | Clear and natural in your country? | Ya está pagada. Te invita Carlos. |
@@ -63,7 +79,7 @@ Lines 1–12 matter most: people are about to test that unit.
 | 13 | ¿Cómo te llamas? | A waitress wants the name for the cup | Sounds like getting to know someone | ¿Tu nombre? / ¿A nombre de quién? |
 | 14 | —¿Un café? —¡Un café, por favor! | Accepting an offer | Repeats the offer | Sí, gracias. |
 | 15 | ¡Buenas noches! ¡Hasta luego! | To a neighbour, at night | Rather until tomorrow | ¡Hasta mañana! |
-| 16 | Mucho gusto. | Two young people meet, **in Spain** | Formal there? | Encantado. / Encantada. |
+| 16 | Encantado. / Encantada. | Two young people meet, **in Spain** (changed there) | Or something more casual? | ¡Hola! ¿Qué tal? |
 | 17 | El parque está todo derecho. | Giving directions | With *está*? | Sigue todo derecho. / Sigue todo recto. |
 | 18 | ¡No hay sonido! | A colleague in a video call | They'd mention the person | ¡No te oímos! / No se te oye. |
 | 19 | Ana no contesta el móvil. | **In Spain** | *Contestar **al*** or *coger*? | Ana no coge el móvil. |
@@ -87,7 +103,7 @@ Lines 1–12 matter most: people are about to test that unit.
 
 - **Read:** all 18 units and 11 stories: 1,243 Spanish lines, and the same again with the English and the answers (2,349).
 - **Changed for everyone:** 41 lines, not counting the `accept` lists of single words. 29 of them only accept more answers; 12 changed the Spanish, the English or a note.
-- **Changed only for Spain:** 36 more lines, English included.
+- **Changed only for Spain:** 36 more lines in the first pass, English included; the second pass is listed above.
 - **Not checked:** the audio, and the learner's recorded speech; whether lines sound natural to a native ear (part 2);
   the app on screen; the words of the Spanish outside the course (chat with Kai, the Read page); country differences
   other than Spain against Latin America as a whole.

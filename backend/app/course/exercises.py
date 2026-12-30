@@ -162,6 +162,7 @@ def _word_info(ctx: Ctx, w: Word, example: tuple[str, str] | None = None) -> dic
             "example_ruby": _ruby(ctx.lang, text),
             "example_roma": _roma(ctx.lang, text),
             "example_en": en,
+            "note": w.note or None,
         },
         "prompt": {"audio": _speakable(w.term), "lang": ctx.lang},
         "term": w.term,

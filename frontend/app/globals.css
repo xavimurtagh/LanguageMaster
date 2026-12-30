@@ -792,6 +792,7 @@ a.button {
 .info-term { font-size: 2.2rem; margin-top: 0.3rem; display: flex; align-items: center; flex-wrap: wrap; }
 .info-meaning { font-size: 1.15rem; margin: 0.4rem 0 0.9rem; }
 .info-example { border-top: 1px solid var(--line); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 1.05rem; }
+.info-note { margin: 0.9rem 0 0; color: var(--dim); line-height: 1.5; }
 .grammar-body { line-height: 1.6; }
 .examples { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
 .examples li { font-size: 1.05rem; }

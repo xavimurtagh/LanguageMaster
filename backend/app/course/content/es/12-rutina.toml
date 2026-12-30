@@ -24,6 +24,8 @@ meaning = "to take a shower"
 accept = ["bañarse", "darse una ducha", "tomar una ducha"]
 example = "Me ducho por la mañana."
 example_en = "I take a shower in the morning."
+note = "In Mexico and many other countries people say *bañarse*, also for a shower."
+es_ES = { note = "" }
 
 [[words]]
 term = "lavarse los dientes"
@@ -37,7 +39,7 @@ term = "temprano"
 meaning = "early"
 example = "Mañana me levanto temprano."
 example_en = "Tomorrow I'm getting up early."
-es_ES = { accept = ["pronto"] }
+es_ES = { accept = ["pronto"], note = "In Spain people also say *pronto*: *Me levanto pronto.*" }
 
 [[words]]
 term = "acostarse"

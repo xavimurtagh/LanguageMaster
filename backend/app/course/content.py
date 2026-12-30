@@ -57,6 +57,7 @@ class Word(Overridable):
     example_en: str
     reading: str | None = None  # Japanese words with kanji: the hiragana reading
     accept: list[str] = Field(default_factory=list)  # other right answers when the meaning is asked
+    note: str = ""  # shown on its card: how other regions say it (docs/SPANISH_VARIANTS.md)
 
 
 class Kanji(BaseModel):

@@ -90,7 +90,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
 
 ## How to add content (the cheap, high-value work)
 - Copy an existing unit TOML. Each unit has:
-  - 12 words (Japanese words with kanji need `reading`; `accept` lists other right answers to the English)
+  - 12 words (Japanese words with kanji need `reading`; `accept` lists other right answers to the English; `note` says how other regions say it)
   - 2 grammar points, each with 2–3 gap-fills that have **exactly one** correct option
   - 5 phrases (with `accept` alternatives; Japanese also needs `tokens`)
   - a 4-line dialogue (lines 2 and 4 are the learner's lines)

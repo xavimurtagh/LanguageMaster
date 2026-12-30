@@ -49,6 +49,8 @@ term = "jugar"
 meaning = "to play (games, sports)"
 example = "De niña jugaba en el parque."
 example_en = "As a girl I used to play in the park."
+note = "In Latin America you'll often hear *jugar fútbol*. *Jugar al fútbol* is right everywhere."
+es_ES = { note = "" }
 
 [[words]]
 term = "cuando"

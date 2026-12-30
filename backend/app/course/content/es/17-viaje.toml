@@ -29,7 +29,8 @@ meaning = "the bus"
 accept = ["el bus", "el camión"]
 example = "Voy al trabajo en autobús."
 example_en = "I go to work by bus."
-es_ES = { accept = ["el bus"] }
+note = "Many places have their own word: *el camión* in Mexico, *la guagua* in the Caribbean, *el colectivo* in Argentina."
+es_ES = { accept = ["el bus"], note = "In the Canary Islands, a bus is *la guagua*." }
 
 [[words]]
 term = "el boleto"
@@ -37,7 +38,8 @@ meaning = "the ticket"
 accept = ["el pasaje", "el tiquete", "el ticket"]
 example = "¿Cuánto cuesta el boleto?"
 example_en = "How much is the ticket?"
-es_ES = { term = "el billete", example = "¿Cuánto cuesta el billete?", accept = ["el pasaje", "el tique", "el ticket"] }
+note = "You'll also hear *el pasaje* in much of South America, and *el tiquete* in Colombia and Central America."
+es_ES = { term = "el billete", example = "¿Cuánto cuesta el billete?", accept = ["el pasaje", "el tique", "el ticket"], note = "" }
 
 [[words]]
 term = "rápido"
@@ -65,6 +67,8 @@ meaning = "the suitcase"
 accept = ["la valija"]
 example = "Mi maleta es negra."
 example_en = "My suitcase is black."
+note = "In Argentina and Uruguay, a suitcase is *la valija*."
+es_ES = { note = "" }
 
 [[words]]
 term = "reservar"
