@@ -108,9 +108,11 @@ class SceneLine(Line):
 
 
 class SceneCheck(BaseModel):
-    """Did the learner follow the scene? Asked in English, answered from meaning."""
+    """Did the learner follow the scene? Asked in English, answered from meaning; with
+    `en`, asked and answered in the language, and `en` is what the question means."""
 
     question: str
+    en: str | None = None
     options: list[str] = Field(min_length=2)
     answer: int
     line: int = Field(ge=0)  # the line that holds the answer, to hear again
@@ -157,6 +159,74 @@ class Scene(Overridable):
         return self
 
 
+class Moment(Overridable):
+    """A sentence the learner says about a picture, to tell an episode in their own words."""
+
+    who: list[str] = Field(min_length=1, max_length=2)
+    speaker: str
+    say: str  # in English
+    text: str
+
+
+class Retell(Overridable):
+    """The whole episode again at full speed, then told back: one picture at a time, then all of it."""
+
+    title: str
+    moments: list[Moment] = Field(min_length=2)
+
+
+class MissionAnswer(BaseModel):
+    """What the learner may say: one of the words or phrases in every `need` ("café|té"),
+    none of those in `never`. Accents, capitals and punctuation don't matter, but with "=" in
+    front the accents do ("=té" isn't the "te" of "¿cómo te llamas?")."""
+
+    need: list[str] = Field(min_length=1)
+    never: str | None = None
+    go: str  # the turn it leads to, or "end"
+
+
+class MissionTurn(Overridable):
+    id: str
+    speaker: str
+    text: str
+    en: str
+    say: str  # what the learner is trying to do, in English
+    reply: str  # one good way to say it, shown on request
+    answers: list[MissionAnswer] = Field(min_length=1)  # the first that fits is taken
+
+
+class MissionGoal(BaseModel):
+    text: str
+    at: str  # reached with this turn
+
+
+class Mission(Overridable):
+    """A conversation without a script: what the learner says decides what happens next."""
+
+    title: str
+    setting: str
+    art: str
+    glossed: list[tuple[str, str]] = Field(default_factory=list)
+    goals: list[MissionGoal] = Field(min_length=2)
+    again: str  # said when the answer isn't understood
+    turns: list[MissionTurn] = Field(min_length=3)
+    ending: Line
+
+    @model_validator(mode="after")
+    def _every_way_leads_somewhere(self):
+        ids = [t.id for t in self.turns]
+        if len(set(ids)) != len(ids) or "end" in ids:
+            raise ValueError("turn ids must be different, and none of them 'end'")
+        for go in [a.go for t in self.turns for a in t.answers] + [g.at for g in self.goals]:
+            if go not in ids and go != "end":
+                raise ValueError(f"no turn called {go}")
+        return self
+
+
+# With less help (docs/METHOD.md) the last two lessons retell the episode and use it.
+EPISODE_LESSONS = ["words1", "words2", "grammar"]
+
+
 class Unit(Overridable):
     id: str
     order: int
@@ -171,11 +241,25 @@ class Unit(Overridable):
     phrases: list[Phrase] = Field(default_factory=list)
     dialogue: list[Line] = Field(default_factory=list)
     scenes: list[Scene] = Field(default_factory=list)
+    retell: Retell | None = None  # these two make it a unit with less help: its scenes
+    mission: Mission | None = None  # are one episode in three parts, heard before they are read
     variant: str | None = Field(default=None, exclude=True)  # set when resolved
 
     @property
     def lang(self) -> str:
         return self.id.split("-")[0]
+
+    @property
+    def less_help(self) -> bool:
+        return self.mission is not None
+
+    @model_validator(mode="after")
+    def _an_episode_is_whole(self):
+        if (self.retell is None) != (self.mission is None):
+            raise ValueError("retell and mission belong together")
+        if self.less_help and [s.lesson for s in self.scenes] != EPISODE_LESSONS:
+            raise ValueError(f"an episode needs scenes for {EPISODE_LESSONS}")
+        return self
 
 
 Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini", "hotel", "home", "office", "concert", "cinema"]

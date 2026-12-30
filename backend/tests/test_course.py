@@ -43,6 +43,10 @@ def _texts(unit):
         yield from (l.text for l in s.lines)
         for t in s.exchange:
             yield from (x for x in (t.text, exercises.own_words(t.reply), t.after) if x)
+    if unit.less_help:
+        yield from (m.text for m in unit.retell.moments)
+        yield from (x for t in unit.mission.turns for x in (t.text, t.reply))
+        yield from (unit.mission.again, unit.mission.ending.text)
 
 
 # -- content -------------------------------------------------------------------
@@ -252,7 +256,7 @@ def test_check_needs_something_to_compare_with():
 
 
 def _validate(item):
-    assert item["kind"] in {"info", "choose", "tiles", "type", "speak"}
+    assert item["kind"] in {"info", "choose", "tiles", "type", "speak", "mission"}
     if item["kind"] == "choose":
         texts = [c["text"] for c in item["choices"]]
         assert len(texts) == len(set(texts)) >= 2, item
@@ -271,7 +275,7 @@ def _validate(item):
 def test_every_unit_lesson_generates_valid_exercises(unit):
     for lesson in exercises.LESSON_IDS:
         items = exercises.unit_lesson(unit, lesson)
-        assert 5 <= len(items) <= 40, (unit.id, lesson, len(items))
+        assert 5 <= len(items) <= 40 or items[0]["kind"] == "mission", (unit.id, lesson, len(items))
         assert len({i["id"] for i in items}) == len(items)
         for item in items:
             _validate(item)
@@ -314,7 +318,7 @@ def test_some_unit_is_told_in_scenes():
 
 @pytest.mark.parametrize("unit", SCENE_UNITS, ids=_uid)
 def test_scenes_cover_every_lesson_and_teach_each_word_once(unit):
-    assert [s.lesson for s in unit.scenes] == exercises.LESSON_IDS
+    assert [s.lesson for s in unit.scenes] == (content.EPISODE_LESSONS if unit.less_help else exercises.LESSON_IDS)
     taught = [w for s in unit.scenes for w in s.words]
     assert sorted(taught) == sorted(w.term for w in unit.words)
     in_deck = [w.term for l in exercises.LESSON_IDS for w in exercises.lesson_terms(unit, l)]
@@ -336,11 +340,13 @@ def test_scenes_only_use_words_the_learner_has_met(unit):
         for text in said:
             assert _es_words(text) <= known | extra, (unit.id, s.lesson, text)
         for w in s.words:  # and each new word is heard in the scene before it is taught
-            assert any(w.lower() in l.text.lower() for l in s.lines), (s.lesson, w)
+            assert exercises._in_scene(s, w), (s.lesson, w)
 
 
 @pytest.mark.parametrize("unit", SCENE_UNITS, ids=_uid)
 def test_scene_lessons_listen_first_speak_early_and_end_in_conversation(unit):
+    if unit.less_help:
+        pytest.skip("an episode: see below")
     for scene in unit.scenes:
         items = exercises.unit_lesson(unit, scene.lesson)
         assert items[0]["info"]["type"] == "scene"
@@ -350,6 +356,97 @@ def test_scene_lessons_listen_first_speak_early_and_end_in_conversation(unit):
         if scene.words:
             first = next(n for n, i in enumerate(items) if i["kind"] == "speak")
             assert first < 6, scene.lesson
+
+
+EPISODES = [u for u in ALL_UNITS if u.less_help]
+
+
+@pytest.mark.parametrize("unit", EPISODES, ids=_uid)
+def test_an_episode_is_heard_then_read_then_guessed(unit):
+    for scene in unit.scenes:
+        items = exercises.unit_lesson(unit, scene.lesson)
+        assert items[0]["info"]["listen"]
+        reading = next(n for n, i in enumerate(items) if i.get("info", {}).get("read"))
+        checks = items[1:reading]
+        assert len(checks) == len(scene.checks) and all(c["prompt"]["lang"] == unit.lang for c in checks)
+        lines = items[reading]["info"]["lines"]
+        assert all("".join(p["t"] for p in l["parts"]) == l["text"] for l in lines)
+        tappable = {p.get("term") for l in lines for p in l["parts"]} - {None}
+        assert tappable == set(scene.words)  # each new word can be asked about
+        for t, _en in scene.glossed:  # and so can every word that isn't taught
+            assert any(p["t"].lower() == t.lower() for l in lines for p in l["parts"]) or t in ("quieres", "quién"), t
+        guesses = [i for i in items if i.get("guess")]
+        assert {g["term"] for g in guesses} == set(scene.words) and all(g["enough"] for g in guesses)
+        assert [i["kind"] for i in items[-len(scene.exchange):]] == ["speak"] * len(scene.exchange)
+        in_language = [i for i in items if i["kind"] == "speak" and "cue" in i]
+        assert len(in_language) >= 2
+
+
+@pytest.mark.parametrize("unit", EPISODES, ids=_uid)
+def test_an_episode_is_told_back_and_used(unit):
+    items = exercises.unit_lesson(unit, "phrases")
+    assert len(items[0]["info"]["lines"]) == sum(len(s.lines) for s in unit.scenes)
+    told = [i for i in items if i["kind"] == "speak"]
+    assert len(told) == len(unit.retell.moments) + 1 and all(i["recall"] for i in told)
+    assert len(told[-1]["prompt"]["text"]) <= 200  # what the coach can listen to
+    [mission] = exercises.unit_lesson(unit, "dialogue")
+    assert mission["kind"] == "mission" and mission["unit"] == unit.id
+    # Only words met by now, or explained.
+    known = {x for u in content.units(unit.lang, unit.variant) if u.order <= unit.order for w in u.words
+             for x in _es_words(w.term)}
+    known |= {x for s in unit.scenes for t, _en in s.glossed for x in _es_words(t)}
+    known |= {x for s in unit.scenes for l in s.lines for x in _es_words(l.speaker)} | {"quiere", "carlos"}
+    known |= {x for t, _en in unit.mission.glossed for x in _es_words(t)}
+    for text in _texts_of_mission(unit) + [m.text for m in unit.retell.moments]:
+        assert _es_words(text) <= known, text
+
+
+def _texts_of_mission(unit):
+    m = unit.mission
+    return [x for t in m.turns for x in (t.text, t.reply)] + [m.again, m.ending.text]
+
+
+@pytest.mark.parametrize("unit", EPISODES, ids=_uid)
+def test_a_mission_can_always_be_finished(unit):
+    turns = {t.id: t for t in unit.mission.turns}
+    for t in turns.values():
+        assert exercises.fits(t, t.reply), t.id  # the way shown works
+        assert exercises.fits(t, "xyz") is None
+        seen, at = set(), t.id
+        while at != "end":  # and following it always gets to the end
+            assert at not in seen
+            seen.add(at)
+            at = exercises.fits(turns[at], turns[at].reply)
+    reached, todo = set(), [unit.mission.turns[0].id]
+    while todo:
+        at = todo.pop()
+        if at not in reached and at != "end":
+            reached.add(at)
+            todo += [a.go for a in turns[at].answers]
+    assert reached == set(turns)
+
+
+@pytest.mark.parametrize("said, turn, go", [
+    ("quiero un cafe con leche", "start", "no-milk"),
+    ("Un café sin leche, por favor.", "start", "more"),
+    ("Un café, por favor.", "start", "milk"),
+    ("Agua.", "start", "more"),
+    ("Hola.", "start", None),
+    ("No, sin leche.", "milk", "more"),
+    ("Sí.", "milk", "no-milk"),
+    ("Un té con leche.", "no-milk", "no-milk"),  # still no milk
+    ("Te, por favor.", "no-milk", "more"),  # how speech recognition may write it
+    ("No, nada más.", "more", "done"),
+    ("Sí, quiero pan con queso.", "more", "done"),
+    ("¿Cuánto cuesta?", "done", "paid"),
+    ("Panadero.", "more", None),  # whole words only
+    ("¿Cómo te llamas?", "start", None),  # not a tea
+    ("Quiero un te", "start", "milk"),  # but typed without its accent it is one
+    ("TÉ", "start", "milk"),
+])
+def test_what_the_learner_says_decides_the_cafe_mission(said, turn, go):
+    unit = content.unit("es-05")
+    assert exercises.fits(next(t for t in unit.mission.turns if t.id == turn), said) == go
 
 
 def test_a_name_is_left_for_the_learner():
@@ -373,6 +470,9 @@ def test_course_audio_covers_what_lessons_play():
                 for item in exercises.unit_lesson(unit, lesson):
                     heard = [(item.get(k) or {}).get("audio") for k in ("prompt", "cue")]
                     heard.append((item.get("after") or {}).get("text"))
+                    if item["kind"] == "mission":
+                        heard += [x["text"] for t in item["turns"] for x in (t, t["reply"])]
+                        heard += [item["again"], item["ending"]["text"]]
                     if item["kind"] == "info" and item["info"]["type"] == "scene":
                         heard += [l["text"] for l in item["info"]["lines"]]
                     for audio in filter(None, heard):
@@ -604,6 +704,8 @@ def test_later_words_are_guessed_before_they_are_taught():
             for part in ("words1", "words2"):
                 items = exercises.unit_lesson(u, part)
                 guesses = [i for i in items if i.get("guess")]
+                if u.less_help:
+                    continue  # an episode: tested above
                 if u.scenes or u.order < exercises.GUESS_FROM:
                     assert not guesses
                     continue
@@ -613,3 +715,20 @@ def test_later_words_are_guessed_before_they_are_taught():
                     assert card["info"]["type"] == "word" and card["term"] == g["term"]
                     # Two kinds of question must be left, or a word could never be done with.
                     assert any(i.get("term") == g["term"] and i["skill"] not in ("meaning", "intro") for i in items)
+
+
+def test_a_mission_turn_is_heard_or_read(client, monkeypatch):
+    url = "/api/learn/mission/es-05/start"
+    assert client.post(url, params={"text": "Un café con leche"}).json() == {"heard": "Un café con leche", "go": "no-milk"}
+    assert client.post(url, params={"text": "banana"}).json()["go"] is None
+
+    async def says(audio, lang):
+        assert (audio, lang) == (b"wav", "es")
+        return " Quiero agua. "
+
+    monkeypatch.setattr(app.state.providers[0], "transcribe", says)
+    assert client.post(url, content=b"wav").json() == {"heard": "Quiero agua.", "go": "more"}
+    assert client.post(url).status_code == 400
+    assert client.post("/api/learn/mission/es-05/nope", content=b"wav").status_code == 404
+    assert client.post("/api/learn/mission/es-04/start", content=b"wav").status_code == 404
+    assert client.post("/api/learn/mission/es-99/start", content=b"wav").status_code == 404

@@ -52,11 +52,18 @@ situation*. Each stage takes one kind of help away.
    few are still typed from memory. From unit 5, a word is guessed in a sentence before it is taught: a right guess drops
    its card, a wrong one opens it and isn't a mistake. Measured on Spanish unit 8, first lesson: 14 steps for someone
    who knows the words, 23 for someone who knows none.
-2. **Pilot unit 5 as stage 2:** episode, drills only for misses, retelling, mission. It is the last free unit, so
-   it is also what people see just before they decide to pay.
+2. **Done: Spanish unit 5 as the stage 2 trial.** Ana and Lucía at Eva's café, in three parts: heard first, asked about
+   in Spanish, then read with words to tap; only the unknown ones are taught. Then the learner tells the story back and
+   runs a mission: Eva is out of milk, and someone has paid the bill. It is the last free unit, so it is also what
+   people see just before they decide to pay. Measured: about 50 steps for someone who knows the words and 77 for
+   someone who knows none (75 for everybody before), and 15 speaking turns (3 before).
+   *Known limits:* with computer voices as learners, 79 of 84 spoken answers led the mission the right way; one-word
+   answers and "té" are misheard most, so the app asks for a whole sentence, and typing or skipping always works. The
+   Spanish has not been read by a native speaker.
 3. **Then and now**, using unit 1's scenes after unit 5.
-4. Test with 5 people against today's unit 5. **Keep it if** at least 4 of 5 prefer it *and* they can say at
-   least as much the next day without help. Otherwise change it before converting more units.
+4. Test with 5 people who know a little Spanish (or have done units 1–4). Half do unit 5 first, half do unit 6, which
+   still has the old form; then they swap. **Keep it if** at least 4 of 5 prefer unit 5 *and* they can say at
+   least as much of it the next day without help. Otherwise change it before converting more units.
 5. Units 2–4 as scenes, 6–10 as stage 2, then 11–18 as stage 3.
 
 **What the evidence says:** reading and listening to a lot of understandable language, spaced practice, and

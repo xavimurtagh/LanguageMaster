@@ -323,14 +323,22 @@ export type DayTime = "morning" | "afternoon" | "night";
 export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert" | "cinema";
 /** One picture: a place and one or two people, `speaker` being the one who talks. */
 export type Picture = { art: SceneArtName; time: DayTime | null; who: string[]; speaker: string };
-export type SceneLine = LText & { speaker: string; en: string; time: DayTime | null };
+export type SceneLine = LText & {
+  speaker: string;
+  en: string;
+  time: DayTime | null;
+  parts?: { t: string; en?: string; term?: string }[]; // with `en`: can be tapped; `term`: a new word
+};
+/** A conversation whose next turn depends on what the learner says; the server decides. */
+export type MissionTurn = LText & { id: string; speaker: string; en: string; say: string; reply: LText; go: string };
 
 export type LessonInfo =
   | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; example_voice?: Voice }
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
-  | { type: "scene"; title: string; setting: string; art: SceneArtName; lines: SceneLine[]; glossed: { text: string; en: string }[] }
+  // `listen`: heard before it is read; `read`: the text, whose words can be tapped.
+  | { type: "scene"; title: string; setting: string; art: SceneArtName; lines: SceneLine[]; glossed: { text: string; en: string }[]; listen?: boolean; read?: boolean }
   | { type: "panel"; picture: Picture; voice: Voice; line: LText & { en: string }; glossed: { text: string; en: string }[] }
   | { type: "kana-set"; title: string; body: string; script: string; grid: { kana: string; romaji: string }[] }
   | { type: "kana"; kana: string; romaji: string; mnemonic: string };
@@ -341,6 +349,7 @@ export type LessonItem =
       kind: "choose";
       choices: LText[];
       answer: number;
+      enough?: boolean; // one right answer and the word needs no more questions
       guess?: boolean; // not taught yet: its card follows, and is dropped if the guess is right
       context?: LText; // the sentence it was met in
     })
@@ -348,7 +357,19 @@ export type LessonItem =
   // `also`: the other variant's way of saying it, right but answered with a note.
   | (LessonItemBase & { kind: "type"; accepted: string[]; also?: string[]; answer_lang: string })
   // `cue`: someone speaks to the learner, whose turn it is; `after` is what they say back.
-  | (LessonItemBase & { kind: "speak"; cue?: LText & { speaker: string }; after?: LText });
+  // `recall`: said from memory, about `pictures`; the words show only when asked for.
+  | (LessonItemBase & { kind: "speak"; cue?: LText & { speaker: string }; after?: LText; recall?: boolean; pictures?: Picture[] })
+  | (LessonItemBase & {
+      kind: "mission";
+      unit: string;
+      setting: string;
+      art: SceneArtName;
+      glossed: { text: string; en: string }[];
+      goals: { text: string; at: string }[];
+      again: string;
+      turns: MissionTurn[];
+      ending: LText & { speaker: string; en: string };
+    });
 
 export interface Lesson {
   lang: string;

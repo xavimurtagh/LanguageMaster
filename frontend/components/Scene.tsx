@@ -18,6 +18,7 @@ type Look = { skin: string; hair: string; top: string; style: "bob" | "short" | 
 
 /** The people of the course: always drawn the same, so they become familiar. */
 const CAST: Record<string, Look> = {
+  Mateo: { skin: "#e9b48c", hair: "#5a2d1c", top: "#8cc5a0", style: "short" }, // Ana's brother: her skin and hair
   Ana: { skin: "#e9b48c", hair: "#5a2d1c", top: RED, style: "bob" },
   Carlos: { skin: "#c98d62", hair: INK, top: GREEN, style: "short", beard: true },
   Lucía: { skin: "#a86c46", hair: INK, top: INDIGO, style: "curls" },
@@ -409,7 +410,12 @@ const isRight = (lines: SceneLine[], speaker: string) => speaker !== lines[0].sp
 /** Who is in the picture: the two people of the moment (`time` separates moments). */
 function pair(lines: SceneLine[], at: number): string[] {
   const time = lines[at].time;
-  const here = [...new Set(lines.filter((l) => l.time === time).map((l) => l.speaker))].slice(0, 2);
+  let here = [...new Set(lines.filter((l) => l.time === time).map((l) => l.speaker))];
+  if (here.length > 2) {
+    // The one who talks and the last one who did.
+    const other = [...lines.slice(0, at).reverse(), ...lines.slice(at)].find((l) => l.time === time && l.speaker !== lines[at].speaker)!;
+    here = [lines[at].speaker, other.speaker];
+  }
   return here.sort((a, b) => Number(isRight(lines, a)) - Number(isRight(lines, b)));
 }
 
@@ -445,15 +451,19 @@ export function SceneCard({
   scene,
   lang,
   onHeard,
+  onAsk,
   renderLine,
 }: {
   scene: SceneInfo;
   lang: string;
   onHeard: () => void;
+  onAsk: (term: string) => void; // a new word they needed explained
   renderLine: (line: SceneLine) => ReactNode;
 }) {
   const [at, setAt] = useState<number | null>(null); // the line being played
-  const [seen, setSeen] = useState(0); // how many lines are on the page
+  const [seen, setSeen] = useState(scene.read ? scene.lines.length : 0); // how many lines are on the page
+  const [heard, setHeard] = useState(false);
+  const [asked, setAsked] = useState<Set<string>>(new Set()); // words tapped, as "line:part"
   const [english, setEnglish] = useState<Set<number>>(new Set());
   const run = useRef(0); // the newest playing wins; leaving the card ends it
   const nowRef = useRef<HTMLLIElement>(null);
@@ -474,13 +484,14 @@ export function SceneCard({
     const mine = ++run.current;
     for (let i = 0; i < all; i++) {
       setAt(i);
-      setSeen((n) => Math.max(n, i + 1));
+      if (!scene.listen) setSeen((n) => Math.max(n, i + 1));
       const heard = await playThrough(lang, scene.lines[i].text ?? "", { voice: scene.lines[i].voice });
       if (run.current !== mine) return;
       await wait(heard ? 350 : 1500); // without sound, leave time to read
       if (run.current !== mine) return;
     }
     setAt(null);
+    setHeard(true);
     onHeard();
   }
 
@@ -500,7 +511,8 @@ export function SceneCard({
     <div className="scene">
       <h3>{scene.title}</h3>
       <SceneArt picture={pictureAt(scene, at ?? Math.max(0, seen - 1))} talking={at !== null} />
-      <p>{scene.setting}</p>
+      <p>{scene.read ? "Now read it. Tap a marked word if you don't know it." : scene.setting}</p>
+      {scene.listen && !heard && seen === 0 && <p className="dim">Listen first. The text comes later.</p>}
       {scene.glossed.map((g) => (
         <p key={g.text} className="scene-gloss">
           <b lang={lang}>{g.text}</b> {g.en}
@@ -513,7 +525,30 @@ export function SceneCard({
               <span className="speaker">{l.speaker}</span>
               <div className="bubble">
                 <div className="bubble-row">
-                  {renderLine(l)}
+                  {l.parts ? (
+                    <span className="read-line" lang={lang}>
+                      {l.parts.map((p, k) =>
+                        p.en ? (
+                          <button
+                            key={k}
+                            className="tap-word"
+                            aria-expanded={asked.has(`${i}:${k}`)}
+                            onClick={() => {
+                              setAsked(new Set(asked).add(`${i}:${k}`));
+                              if (p.term) onAsk(p.term);
+                              play(lang, p.t, { voice: l.voice });
+                            }}
+                          >
+                            {p.t}
+                          </button>
+                        ) : (
+                          <span key={k}>{p.t}</span>
+                        ),
+                      )}
+                    </span>
+                  ) : (
+                    renderLine(l)
+                  )}
                   <span className="bubble-tools">
                     {at === null && (
                       <button className="icon-btn" aria-label={`Hear ${l.speaker} again`} onClick={() => play(lang, l.text ?? "", { voice: l.voice })}>
@@ -527,6 +562,13 @@ export function SceneCard({
                     )}
                   </span>
                 </div>
+                {l.parts?.map((p, k) =>
+                  asked.has(`${i}:${k}`) ? (
+                    <div key={k} className="scene-gloss" role="status">
+                      <b lang={lang}>{p.t}</b> {p.en}
+                    </div>
+                  ) : null,
+                )}
                 {english.has(i) && <div className="dim">{l.en}</div>}
               </div>
             </li>
@@ -538,14 +580,14 @@ export function SceneCard({
           Stop
         </button>
       ) : (
-        <button className={`scene-play${seen < all ? " primary" : ""}`} onClick={playAll}>
+        <button className={`scene-play${seen < all && !heard ? " primary" : ""}`} onClick={playAll}>
           <Icon name="sound" size={22} />
-          {seen === 0 ? "Play the scene" : seen < all ? "Play from the start" : "Play it again"}
+          {seen === 0 && !heard ? "Play the scene" : heard ? "Play it again" : seen < all ? "Play from the start" : "Play it again"}
         </button>
       )}
       {seen < all && at === null && (
         <button className="linklike scene-read" onClick={readInstead}>
-          Read it without sound
+          {heard ? "Show the text" : "Read it without sound"}
         </button>
       )}
     </div>

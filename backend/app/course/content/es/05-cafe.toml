@@ -82,7 +82,7 @@ title = "Quiero + what you want"
 explanation = """
 **Quiero** ("I want") + a thing is the simplest way to order. Add **por favor** to make it \
 polite: *Quiero un café, por favor.* Use **un** with masculine nouns and **una** with feminine \
-ones.
+ones. To a friend: *¿Qué quier**es**?* About someone else: *Lucía quier**e** un té.*
 """
 examples = [
   ["Quiero un té.", "I'd like a tea."],
@@ -120,44 +120,340 @@ answer = 0
 en = "A coffee without sugar, please."
 explain = "without → sin."
 
-[[phrases]]
-text = "Quiero un café con leche, por favor."
-en = "I'd like a coffee with milk, please."
+# One episode in three parts, then told back, then a mission (docs/METHOD.md, stage 2).
+# Same rule as in every scene: only words already met, new here, or `glossed`.
 
-[[phrases]]
-text = "¿Cuánto cuesta el té?"
-en = "How much is the tea?"
+[[scenes]]
+lesson = "words1"
+title = "Order what you want"
+setting = "Ana and Lucía sit down at Eva's café. Eva knows Lucía well."
+art = "cafe"
+words = ["quiero", "el café", "con", "la leche", "el té", "sin"]
+glossed = [["quieres", "you want"]]
 
-[[phrases]]
-text = "La cuenta, por favor."
-en = "The check, please."
+[[scenes.lines]]
+speaker = "Eva"
+text = "¡Hola, Lucía! ¿Qué quieres hoy?"
+en = "Hi, Lucía! What would you like today?"
 
-[[phrases]]
-text = "Nada más, gracias."
-en = "Nothing else, thank you."
+[[scenes.lines]]
+speaker = "Lucía"
+text = "Hola, Eva. Quiero un café con leche, por favor."
+en = "Hi, Eva. I'd like a coffee with milk, please."
 
-[[phrases]]
-text = "Un agua sin gas, por favor."
-en = "A still water, please."
+[[scenes.lines]]
+speaker = "Eva"
+text = "Muy bien. ¿Y tú?"
+en = "Great. And you?"
 
-[[dialogue]]
-speaker = "Mesero"
-es_ES = { speaker = "Camarero" }
-text = "Buenas tardes. ¿Qué quiere?"
-en = "Good afternoon. What would you like?"
+[[scenes.lines]]
+speaker = "Ana"
+text = "Un té, por favor."
+en = "A tea, please."
 
-[[dialogue]]
-speaker = "Clienta"
-text = "Quiero un café con leche y pan, por favor."
-en = "I'd like a coffee with milk and bread, please."
+[[scenes.lines]]
+speaker = "Eva"
+text = "¿También con leche?"
+en = "With milk too?"
 
-[[dialogue]]
-speaker = "Mesero"
-es_ES = { speaker = "Camarero" }
+[[scenes.lines]]
+speaker = "Ana"
+text = "No, gracias. Sin leche."
+en = "No, thanks. Without milk."
+
+[[scenes.checks]]
+question = "¿Qué quiere Lucía?"
+en = "What does Lucía want?"
+options = ["Un café con leche", "Un café sin leche", "Un té"]
+answer = 0
+line = 1
+
+[[scenes.checks]]
+question = "¿Cómo quiere Ana el té?"
+en = "How does Ana want her tea?"
+options = ["Sin leche", "Con leche", "No quiere té"]
+answer = 0
+line = 5
+
+[[scenes.exchange]]
+speaker = "Eva"
+text = "¡Hola! ¿Qué quieres?"
+en = "Hi! What would you like?"
+say = "I'd like a tea, please."
+reply = "Quiero un té, por favor."
+
+[[scenes.exchange]]
+speaker = "Eva"
+text = "Muy bien. ¿Con leche?"
+en = "Great. With milk?"
+say = "No, thanks. Without milk."
+reply = "No, gracias. Sin leche."
+after = "¡Muy bien!"
+after_en = "Great!"
+
+[[scenes]]
+lesson = "words2"
+title = "Ask for more"
+setting = "Eva is back with the drinks. Lucía is hungry."
+art = "cafe"
+words = ["algo más", "el pan", "el agua", "nada más"]
+glossed = [["queso", "cheese"], ["yo", "I, me"], ["con gas", "sparkling"], ["sin gas", "still"]]
+
+[[scenes.lines]]
+speaker = "Eva"
+text = "Tu café, Lucía. Y tu té, Ana. ¿Algo más?"
+en = "Your coffee, Lucía. And your tea, Ana. Anything else?"
+
+[[scenes.lines]]
+speaker = "Lucía"
+text = "Sí. Quiero pan con queso, por favor."
+en = "Yes. I'd like bread with cheese, please."
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "Yo también. Y un agua, por favor."
+en = "Me too. And a water, please."
+
+[[scenes.lines]]
+speaker = "Eva"
+text = "¿Con gas o sin gas?"
+en = "Sparkling or still?"
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "Sin gas. Nada más, gracias."
+en = "Still. Nothing else, thanks."
+
+[[scenes.checks]]
+question = "¿Qué quiere Lucía?"
+en = "What does Lucía want?"
+options = ["Pan con queso", "Pan sin queso", "Un agua"]
+answer = 0
+line = 1
+
+[[scenes.checks]]
+question = "¿Qué agua quiere Ana?"
+en = "Which water does Ana want?"
+options = ["Sin gas", "Con gas", "No quiere agua"]
+answer = 0
+line = 4
+
+[[scenes.exchange]]
+speaker = "Eva"
+text = "¿Algo más?"
+en = "Anything else?"
+say = "Yes. I'd like a water, please."
+reply = "Sí. Quiero un agua, por favor."
+
+[[scenes.exchange]]
+speaker = "Eva"
 text = "Muy bien. ¿Algo más?"
-en = "Very good. Anything else?"
+en = "Great. Anything else?"
+say = "Nothing else, thanks."
+reply = "Nada más, gracias."
+after = "¡Muy bien!"
+after_en = "Great!"
 
-[[dialogue]]
-speaker = "Clienta"
-text = "Nada más, gracias. ¿Cuánto cuesta?"
-en = "Nothing else, thanks. How much is it?"
+[[scenes]]
+lesson = "grammar"
+title = "Ask for the bill"
+setting = "Time to pay. But something is odd."
+art = "cafe"
+words = ["¿cuánto cuesta?", "la cuenta"]
+glossed = [
+  ["bueno", "good"], ["está pagada", "is paid"], ["¿por quién?", "by whom?"],
+  ["un hombre", "a man"], ["se llama", "his name is"], ["quién", "who"],
+]
+grammar = true
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "El pan está muy bueno. ¿Cuánto cuesta?"
+en = "The bread is very good. How much is it?"
+
+[[scenes.lines]]
+speaker = "Eva"
+text = "Hoy el pan no cuesta nada."
+en = "The bread costs nothing today."
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¿Nada? La cuenta, por favor."
+en = "Nothing? The bill, please."
+
+[[scenes.lines]]
+speaker = "Eva"
+text = "La cuenta está pagada."
+en = "The bill is paid."
+
+[[scenes.lines]]
+speaker = "Lucía"
+text = "¿Pagada? ¿Por quién?"
+en = "Paid? By whom?"
+
+[[scenes.lines]]
+speaker = "Eva"
+text = "Por un hombre. Se llama Mateo."
+en = "By a man. His name is Mateo."
+
+[[scenes.lines]]
+speaker = "Ana"
+text = "¿Mateo? ¡Mi hermano se llama Mateo!"
+en = "Mateo? My brother's name is Mateo!"
+
+[[scenes.lines]]
+speaker = "Mateo"
+text = "¡Hola, hermana! ¿Qué tal?"
+en = "Hi, sis! How's it going?"
+
+[[scenes.checks]]
+question = "¿Cuánto cuesta el pan hoy?"
+en = "How much is the bread today?"
+options = ["Nada", "Un poco", "Un café"]
+answer = 0
+line = 1
+
+[[scenes.checks]]
+question = "¿Quién es Mateo?"
+en = "Who is Mateo?"
+options = ["El hermano de Ana", "El hermano de Eva", "El padre de Ana"]
+answer = 0
+line = 6
+
+[[scenes.exchange]]
+speaker = "Eva"
+text = "¿Qué tal el pan? ¿Está bueno?"
+en = "How's the bread? Is it good?"
+say = "Yes, very good. How much is it?"
+reply = "Sí, muy bueno. ¿Cuánto cuesta?"
+after = "Hoy no cuesta nada."
+after_en = "It costs nothing today."
+
+[[scenes.exchange]]
+speaker = "Eva"
+text = "¿Algo más?"
+en = "Anything else?"
+say = "No, thanks. The bill, please."
+reply = "No, gracias. La cuenta, por favor."
+after = "Muy bien. ¡Hasta luego!"
+after_en = "Great. See you later!"
+
+[retell]
+title = "Tell the story"
+
+[[retell.moments]]
+who = ["Eva", "Lucía"]
+speaker = "Lucía"
+say = "Lucía wants a coffee with milk."
+text = "Lucía quiere un café con leche."
+
+[[retell.moments]]
+who = ["Eva", "Ana"]
+speaker = "Ana"
+say = "Ana wants a tea without milk."
+text = "Ana quiere un té sin leche."
+
+[[retell.moments]]
+who = ["Eva", "Ana"]
+speaker = "Eva"
+say = "The bill is paid."
+text = "La cuenta está pagada."
+
+[[retell.moments]]
+who = ["Ana", "Mateo"]
+speaker = "Mateo"
+say = "Mateo is Ana's brother."
+text = "Mateo es el hermano de Ana."
+
+[mission]
+title = "Your turn at the café"
+setting = "You're hungry and thirsty, and Eva is at your table. Order, then get the bill. Listen well: not everything goes to plan."
+art = "cafe"
+glossed = [["¡ay!", "oh!"], ["perdón", "sorry"], ["todo", "everything"]]
+again = "¿Perdón?"
+ending = { speaker = "Carlos", text = "¡De nada! ¡Hasta luego!", en = "You're welcome! See you later!" }
+
+[[mission.goals]]
+text = "Order a drink"
+at = "more"
+
+[[mission.goals]]
+text = "Finish your order"
+at = "done"
+
+[[mission.goals]]
+text = "Ask for the bill"
+at = "paid"
+
+[[mission.turns]]
+id = "start"
+speaker = "Eva"
+text = "¡Hola! ¿Qué quieres?"
+en = "Hi! What would you like?"
+say = "Order a drink."
+reply = "Quiero un café con leche, por favor."
+answers = [
+  { need = ["leche"], never = "sin leche", go = "no-milk" },
+  { need = ["café|=té|un te|te por favor|te sin|te con", "sin leche"], go = "more" },
+  { need = ["café|=té|un te|te por favor|te sin|te con"], go = "milk" },
+  { need = ["agua"], go = "more" },
+]
+
+[[mission.turns]]
+id = "milk"
+speaker = "Eva"
+text = "Muy bien. ¿Con leche?"
+en = "Great. With milk?"
+say = "With or without milk?"
+reply = "Sí, con leche, por favor."
+answers = [
+  { need = ["no|sin"], go = "more" },
+  { need = ["sí|con|leche|por favor"], go = "no-milk" },
+]
+
+[[mission.turns]]
+id = "no-milk"
+speaker = "Eva"
+text = "¡Ay, perdón! Hoy no tengo leche. ¿Qué quieres?"
+en = "Oh, sorry! I have no milk today. What would you like?"
+say = "There's no milk. Order something without it."
+reply = "Un té sin leche, por favor."
+answers = [
+  { need = ["leche"], never = "sin leche", go = "no-milk" },
+  { need = ["café|=té|un te|te por favor|te sin|te con|agua|sin leche"], go = "more" },
+]
+
+[[mission.turns]]
+id = "more"
+speaker = "Eva"
+text = "Muy bien. ¿Algo más?"
+en = "Great. Anything else?"
+say = "You're hungry. Order some bread."
+reply = "Sí, quiero pan, por favor."
+answers = [
+  { need = ["pan|queso|empanada"], go = "done" },
+  { need = ["no|nada"], go = "done" },
+  { need = ["café|=té|un te|te por favor|te sin|te con|agua"], go = "more" },
+]
+
+[[mission.turns]]
+id = "done"
+speaker = "Eva"
+text = "¿Qué tal? ¿Todo bien?"
+en = "How is it? Everything all right?"
+say = "Say it's all very good, and ask for the bill."
+reply = "Muy bien, gracias. La cuenta, por favor."
+answers = [
+  { need = ["cuenta|cuánto|cuesta"], go = "paid" },
+]
+
+[[mission.turns]]
+id = "paid"
+speaker = "Eva"
+text = "La cuenta está pagada. ¡Es de Carlos!"
+en = "The bill is paid. It's from Carlos!"
+say = "Carlos has paid for you. Say thank you."
+reply = "¡Gracias, Carlos!"
+answers = [
+  { need = ["gracias"], go = "end" },
+]

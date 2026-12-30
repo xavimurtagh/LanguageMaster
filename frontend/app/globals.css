@@ -305,6 +305,26 @@ ruby rt { font-size: 0.55em; color: var(--dim); }
 .review-grades small { font-size: 0.85rem; font-weight: 400; }
 @media (max-width: 520px) { .review-grades { grid-template-columns: 1fr 1fr; } }
 
+/* An episode with less help: words to tap in the text, pictures to tell it from, a mission. */
+.read-line { overflow-wrap: anywhere; }
+.tap-word { display: inline; min-height: 0; padding: 0 0.1rem; font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dotted var(--outline); border-radius: 0; box-shadow: none; line-height: 1.9; }
+.tap-word[aria-expanded="true"] { background: var(--sun-bg); }
+.tell-pictures { width: 100%; }
+.tell-pictures.many { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.task { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+.task p { margin: 0; }
+.task .scene-art { max-height: 11rem; }
+.task .say-goal:focus { outline: none; }
+.task .linklike { min-height: 44px; }
+.task-goals { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.task-goals li { display: flex; align-items: center; gap: 0.4rem; color: var(--dim); }
+.task-goals li.done { color: var(--ink); font-weight: 700; }
+.task-tick { flex: none; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 2px solid var(--outline); border-radius: 50%; }
+.task-goals li.done .task-tick { background: var(--sun-bg); }
+.task-said { align-self: flex-end; max-width: 90%; padding: 0.4rem 0.8rem; border: 2px solid var(--line); border-radius: var(--radius); }
+.task-type { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; }
+.task-type input { background: var(--card); color: inherit; border: 2px solid var(--outline); border-radius: var(--radius); flex: 1 1 10rem; min-width: 0; min-height: 48px; font-size: 1.1rem; padding: 0.5rem 0.8rem; }
+
 /* The microphone button: one look wherever you speak. */
 .hold-btn {
   display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; min-height: 60px; font-size: 1.1rem;

@@ -122,6 +122,14 @@ To convert a unit: write its scenes, drop its `phrases` and `dialogue`. A new ca
 drawing. Not proven yet: no learner has tried it, and a native speaker hasn't read it. The plan for both is
 `docs/LEARNER_TEST.md`; its result decides whether more units are converted.
 
+### Episodes: the format with less help
+Example: `content/es/05-cafe.toml`. A unit with `[retell]` and `[mission]` has scenes for `words1`, `words2` and `grammar`
+only (parts of one episode); `checks` carry `en` and are asked in Spanish. Lessons: `_episode_lesson`, `_retell_lesson`,
+`_mission_lesson`; screens: `Scene.tsx` (`listen`, `read`) and `Mission.tsx`. A mission is a graph of turns; `fits()` decides
+the next one from what was said (`need`, `never`; "=té" keeps the accent). Tests check that every way ends, that the reply
+we show works, and that only known or glossed words are used. Spanish only so far: the tappable text has no furigana.
+Before naming a new relative, search the stories: Diego is Ana's boss, Luis is Sofía's father, Mateo is Ana's brother.
+
 **Anki import** (`/es/anki`, `/ja/anki`): `app/anki.py` reads the file (current and older format; treat it as hostile),
 `app/decks.py` guesses the fields and serves the endpoints, `app/card_media.py` keeps pictures and sounds, and
 `Store.let_in` brings waiting cards into review (10 new and 20 known a day, fewer if the last ones weren't reviewed).

@@ -140,7 +140,7 @@ export default function LessonDone({
           </>
         )}
         <span className="dim">
-          Right first time: {rightFirstTime} of {graded}.
+          {graded > 0 && <>Right first time: {rightFirstTime} of {graded}.</>}
         </span>
       </p>
 

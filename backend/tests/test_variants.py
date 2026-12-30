@@ -73,7 +73,7 @@ def test_overrides_change_what_spain_learns():
     spain = {u.id: u for u in content.units("es", SPAIN)}
     assert latam.keys() == spain.keys()
     changed = [i for i in latam if latam[i].model_dump() != spain[i].model_dump()]
-    assert {"es-05", "es-16", "es-17", "es-18"} <= set(changed)
+    assert {"es-16", "es-17", "es-18"} <= set(changed)
     terms = {w.term for u in spain.values() for w in u.words}
     assert {"el billete", "el móvil"} <= terms
     assert not {"el boleto", "el celular"} & terms

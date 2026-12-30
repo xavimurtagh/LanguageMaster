@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
+import Mission from "@/components/Mission";
 import { Portrait, SceneArt, SceneCard } from "@/components/Scene";
 import LessonDone from "@/components/LessonDone";
 import { api, errorText } from "@/lib/api";
@@ -140,11 +141,11 @@ function PanelCard({ info, lang, showRoma }: { info: Extract<LessonInfo, { type:
   );
 }
 
-function InfoCard({ item, lang, showRoma, guessed, onHeard }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean; guessed: boolean; onHeard: () => void }) {
+function InfoCard({ item, lang, showRoma, guessed, onHeard, onAsk }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean; guessed: boolean; onHeard: () => void; onAsk: (term: string) => void }) {
   const info = item.info;
   const [shown, setShown] = useState<Set<number>>(new Set());
   if (info.type === "scene") {
-    return <SceneCard scene={info} lang={lang} onHeard={onHeard} renderLine={(l) => <Target t={l} showRoma={showRoma} />} />;
+    return <SceneCard scene={info} lang={lang} onHeard={onHeard} onAsk={onAsk} renderLine={(l) => <Target t={l} showRoma={showRoma} />} />;
   }
   if (info.type === "panel") return <PanelCard info={info} lang={lang} showRoma={showRoma} />;
   if (info.type === "word") {
@@ -470,7 +471,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
   // In a conversation the words are recalled, not read out: they show on request, or after.
   const { cue, after } = item;
   const [meaning, setMeaning] = useState(false); // of what was said to them
-  const [shown, setShown] = useState(!cue);
+  const [shown, setShown] = useState(!cue && !item.recall);
   const text = item.prompt?.text ?? "";
   // Skipping on is allowed while a recording is checked: its result is then ignored.
   const gone = useRef(false);
@@ -504,9 +505,18 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
     },
     [lang, text, after, onDone],
   );
-  const rec = useRecorder(onAudio);
+  const pictures = item.pictures ?? [];
+  const rec = useRecorder(onAudio, pictures.length > 1 ? 3000 : undefined); // a story needs time to think
   return (
     <div className="speak-it">
+      {pictures.length > 0 && (
+        <div className={`tell-pictures${pictures.length > 1 ? " many" : ""}`}>
+          {pictures.map((p, i) => (
+            <SceneArt key={i} picture={p} />
+          ))}
+        </div>
+      )}
+      {item.recall && <p className="say-goal">{item.prompt?.en}</p>}
       {cue && (
         <Said lang={lang} t={cue} speaker={cue.speaker} showRoma={showRoma}>
           {meaning ? (
@@ -546,7 +556,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
           Show me the words
         </button>
       )}
-      {!cue && <div className="dim">{item.prompt?.en}</div>}
+      {!cue && !item.recall && <div className="dim">{item.prompt?.en}</div>}
       <HoldToTalk recorder={rec} busy={busy} label={result ? "Say it again" : "Tap and say it"} quiet={result !== null} />
       {(rec.error || error) && <div className="error small">{rec.error || error}</div>}
       {result && (
@@ -608,6 +618,8 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const [showFuri, setShowFuri] = useState(true);
   const [sound, setSound] = useState(true);
   const [asked, setAsked] = useState<Set<string>>(new Set()); // questions answered, guesses left out
+  const [onMission, setOnMission] = useState(false);
+  const skipTurn = useRef<() => void>(() => undefined);
   const [guessed, setGuessed] = useState(false); // the card on screen follows a wrong guess
   const rightKinds = useRef(new Map<string, Set<string>>()); // per word: the kinds of question got right
   const [answers, setAnswers] = useState(0); // answers given, to ask before leaving
@@ -615,7 +627,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
 
   const item = queue[pos];
   const isGuess = item?.kind === "choose" && !!item.guess;
-  const isScene = item?.kind === "info" && item.info.type === "scene"; // its one main button is Play, until heard
+  const isScene = item?.kind === "info" && item.info.type === "scene" && !item.info.read; // its one main button is Play, until heard
   const graded = asked.size;
 
   useEffect(() => {
@@ -634,7 +646,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     else if (item.kind === "info" && item.info.type === "word" && p?.audio)
       void autoPlayAll(lang, [{ text: p.audio, voice: p.voice, by: p.by }, { text: item.info.example, voice: item.info.example_voice }]);
     else if (item.kind === "speak" && item.cue?.audio) autoPlay(item.cue.lang, item.cue.audio, { voice: item.cue.voice });
-    else if (p?.audio) autoPlay(p.lang === "en" ? lang : p.lang, p.audio, { voice: p.voice, by: p.by });
+    else if (p?.audio && !(item.kind === "speak" && item.recall)) autoPlay(p.lang === "en" ? lang : p.lang, p.audio, { voice: p.voice, by: p.by });
   }, [item, lang]);
 
   useEffect(() => () => stopAudio(), []);
@@ -660,7 +672,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     if (!term || practising || lesson.items.some((i) => i.term === term && missed.has(i.id))) return false;
     const kinds = rightKinds.current.get(term) ?? new Set();
     rightKinds.current.set(term, kinds.add(item.skill));
-    const known = kinds.size >= 2;
+    const known = kinds.size >= 2 || (item.kind === "choose" && !!item.enough);
     const goes = (i: LessonItem) => i.term === term && i.kind !== "type" && (known || i.kind === "info" || i.skill === item.skill);
     setQueue((q) => q.filter((i, at) => at <= pos || !goes(i)));
     const later = queue.filter((i, at) => at > pos && i.term === term);
@@ -687,6 +699,12 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     const say = aloud(item) ?? fb.audio;
     if (sayable(say)) autoPlay(say.lang, say.text, { voice: say.voice, by: say.by });
   }
+
+  /** They looked a new word up while reading: no guessing, it is taught. */
+  const onAsk = useCallback(
+    (term: string) => setQueue((q) => q.filter((i, at) => at <= pos || !(i.kind === "choose" && i.guess && i.term === term))),
+    [pos],
+  );
 
   /** A wrong guess is no mistake: the word's card comes next. */
   function teach() {
@@ -718,7 +736,8 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     const resp = await api("/api/learn/complete", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ item: lesson.item, correct, total: Math.max(graded, 1) }),
+      // A lesson of nothing but speaking has no right or wrong: done is done.
+      body: JSON.stringify({ item: lesson.item, correct: graded ? correct : 1, total: Math.max(graded, 1) }),
     }).catch(() => null);
     const data = resp && resp.ok ? await resp.json() : null;
     setFinished({
@@ -762,7 +781,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     function key(e: KeyboardEvent) {
       if (e.key !== "Enter" || (finished && !practising) || practiceDone) return;
       // A button inside the picture card does its own thing.
-      if (e.target instanceof Element && e.target.closest(".panel button")) return;
+      if (e.target instanceof Element && e.target.closest(".panel button, .scene button")) return;
       if (feedback?.tone === "error") {
         e.preventDefault();
         setFeedback(null); // try the same question again
@@ -868,11 +887,11 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
 
       <div className="player-body" key={`${pos}-${item.id}`}>
         {item.kind === "info" ? (
-          <InfoCard item={item} lang={lang} showRoma={showRoma} guessed={guessed} onHeard={onSpoken} />
+          <InfoCard item={item} lang={lang} showRoma={showRoma} guessed={guessed} onHeard={onSpoken} onAsk={onAsk} />
         ) : (
           <>
             {item.instruction && <h3 className="instruction">{item.instruction}</h3>}
-            {item.kind !== "speak" && <Prompt item={item} lang={lang} showRoma={showRoma} />}
+            {item.kind !== "speak" && item.kind !== "mission" && <Prompt item={item} lang={lang} showRoma={showRoma} />}
             {item.kind === "choose" && (
               <Choose
                 item={item}
@@ -911,6 +930,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
                 }}
               />
             )}
+            {item.kind === "mission" && <Mission item={item} lang={lang} skip={skipTurn} onStart={() => setOnMission(true)} onDone={onSpoken} />}
             {item.kind === "speak" && <SpeakIt item={item} lang={lang} showRoma={showRoma} onDone={onSpoken} />}
           </>
         )}
@@ -961,6 +981,11 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         {/* Nobody should be stuck: the answer is shown, and the question comes back at the end. */}
         {!feedback && (item.kind === "choose" || item.kind === "tiles" || item.kind === "type") && (
           <button onClick={dontKnow}>I don&apos;t know</button>
+        )}
+        {item.kind === "mission" && (
+          <button className={spoken ? "primary" : ""} onClick={spoken || !onMission ? advance : () => skipTurn.current()}>
+            {spoken ? "Continue" : onMission ? "Skip this turn" : "Skip the mission"}
+          </button>
         )}
         {item.kind === "speak" && !feedback && (
           <button className={spoken ? "primary" : ""} onClick={advance}>

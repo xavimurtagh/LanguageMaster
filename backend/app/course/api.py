@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
 from app import billing
@@ -22,6 +22,7 @@ from app.tutor.ruby import reading_of
 router = APIRouter(prefix="/api")
 User = Annotated[str, Depends(current_user)]
 MAX_TEXT = 200
+MAX_AUDIO_BYTES = 10 * 1024 * 1024
 
 
 def _lang(lang: str) -> str:
@@ -299,6 +300,25 @@ def check_answer(body: CheckIn, request: Request, user: User) -> dict:
         )
     except ValueError:
         raise HTTPException(400, "Nothing to compare with.")
+
+
+@router.post("/learn/mission/{unit_id}/{turn_id}")
+async def mission_turn(unit_id: str, turn_id: str, request: Request, user: User,
+                       text: str | None = Query(None, max_length=MAX_TEXT)) -> dict:
+    """What the learner said (a recording, or `text` if they typed it) and the turn it leads
+    to; `go` is null if it can't be made out. Nothing is kept."""
+    unit = _unit_or_404(unit_id, request, user)
+    billing.require_unlocked(request, user, unit.id, unit.lang)
+    turn = next((t for t in unit.mission.turns if t.id == turn_id), None) if unit.mission else None
+    if turn is None:
+        raise HTTPException(404, "Turn not found.")
+    if text is None:
+        audio = await request.body()
+        if not audio or len(audio) > MAX_AUDIO_BYTES:
+            raise HTTPException(400, "Empty or oversized recording.")
+        fair_use("assess", user)
+        text = await request.app.state.providers[0].transcribe(audio, LANGUAGES[unit.lang].stt_code)
+    return {"heard": text.strip(), "go": exercises.fits(turn, text)}
 
 
 class CompleteIn(BaseModel):
