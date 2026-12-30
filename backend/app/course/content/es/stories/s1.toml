@@ -55,7 +55,7 @@ en = "Good morning, Ana! Good morning, Eva!"
 [[questions]]
 text = "¿Quién dice «buenas noches»?"
 en = "Who says “good night”?"
-options = ["Pedro", "Ana", "Eva"]
+options = ["Pedro", "Carlos", "Eva"]
 panel = 1
 
 [[questions]]

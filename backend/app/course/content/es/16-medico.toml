@@ -2,6 +2,7 @@ id = "es-16"
 order = 16
 level = "A2"
 title = "En el consultorio"
+es_ES = { title = "En el médico" }
 title_en = "At the doctor's"
 can_do = "Say what hurts at the doctor's and understand their advice"
 
@@ -116,8 +117,8 @@ explain = "For another person (a mi madre) → le duele."
 [[grammar]]
 title = "Tener que and deber"
 explanation = """
-**Tener que** + verb means "to have to": *Tengo que descansar.* **Deber** + verb means \
-"should" and sounds like advice: *Debes tomar agua.* The doctor talks to you with **usted**, \
+**Tener que** + verb means "to have to": *Tengo que descansar.* **Deber** + verb means "must" or "should"; from a \
+doctor it is firm advice: *Debes tomar agua.* The doctor talks to you with **usted**, \
 so you will hear *usted tiene que…* and *usted debe…* - the same forms as for *él / ella*.
 """
 examples = [
@@ -170,7 +171,7 @@ accept = ["Debe descansar.", "Usted debería descansar.", "Debería descansar."]
 [[phrases]]
 text = "¿Le duele la garganta?"
 en = "Does your throat hurt? (polite)"
-accept = ["¿A usted le duele la garganta?"]
+accept = ["¿A usted le duele la garganta?", "¿Tiene dolor de garganta?"]
 
 [[dialogue]]
 speaker = "Médica"

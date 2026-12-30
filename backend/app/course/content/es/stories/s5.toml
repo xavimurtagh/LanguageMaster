@@ -9,9 +9,9 @@ about = "Carlos meets the family. One answer decides everything."
 art = "home"
 who = ["Luis", "Sofía"]
 speaker = "Sofía"
-text = "Papá, es Carlos."
+text = "Papá, este es Carlos."
 en = "Dad, this is Carlos."
-glossed = [["papá", "Dad"]]
+glossed = [["papá", "Dad"], ["este", "this"]]
 
 [[panels]]
 art = "home"

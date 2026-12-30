@@ -16,6 +16,7 @@ term = "anoche"
 meaning = "last night"
 example = "Anoche comí en casa de Ana."
 example_en = "Last night I ate at Ana's house."
+es_ES = { example = "Anoche trabajé mucho.", example_en = "Last night I worked a lot." }
 
 [[words]]
 term = "la semana pasada"
@@ -52,6 +53,7 @@ term = "terminar"
 meaning = "to finish"
 example = "¿Terminaste el trabajo?"
 example_en = "Did you finish the work?"
+es_ES = { example = "¿Terminaste el trabajo ayer?", example_en = "Did you finish the work yesterday?" }
 
 [[words]]
 term = "conocer"
@@ -70,12 +72,14 @@ term = "recibir"
 meaning = "to receive, to get"
 example = "Recibí tu correo, gracias."
 example_en = "I got your email, thanks."
+es_ES = { example = "Ayer recibí tu correo, gracias.", example_en = "I got your email yesterday, thanks." }
 
 [[words]]
 term = "el correo"
 meaning = "the email"
 example = "¿Leíste mi correo?"
 example_en = "Did you read my email?"
+es_ES = { example = "¿Leíste mi correo ayer?", example_en = "Did you read my email yesterday?" }
 
 [[grammar]]
 title = "The past of -ar verbs: compré, compraste, compró"
@@ -90,6 +94,7 @@ examples = [
   ["¿Terminaste el trabajo?", "Did you finish the work?"],
   ["Mi hermana llegó anoche.", "My sister arrived last night."],
 ]
+es_ES = { explanation = "To say what you did at a finished time in the past (*ayer*, *anoche*), use the **preterite**. For **-ar** verbs the endings are **-é** (I), **-aste** (you) and **-ó** (he / she): *compré, compraste, compró*. The accent matters: *compro* = I buy, *compró* = he bought. One spelling change: *llegar* → *llegué*. In Spain, people usually say this another way when it was today, or when no time is given: *he comprado*. You don't need that form yet.", examples = [["Ayer compré pan.", "Yesterday I bought bread."], ["¿Terminaste el trabajo ayer?", "Did you finish the work yesterday?"], ["Mi hermana llegó anoche.", "My sister arrived last night."]] }
 
 [[grammar.practice]]
 sentence = "Ayer yo ___ mucho."
@@ -124,6 +129,7 @@ examples = [
   ["¿Recibiste mi correo?", "Did you get my email?"],
   ["El año pasado Ana vivió en Chile.", "Last year Ana lived in Chile."],
 ]
+es_ES = { examples = [["Ayer comí en casa.", "Yesterday I ate at home."], ["¿Recibiste mi correo ayer?", "Did you get my email yesterday?"], ["El año pasado Ana vivió en Chile.", "Last year Ana lived in Chile."]] }
 
 [[grammar.practice]]
 sentence = "Anoche yo ___ un correo."
@@ -154,12 +160,13 @@ accept = ["Compré pan y leche ayer.", "Ayer yo compré pan y leche."]
 [[phrases]]
 text = "¿Recibiste mi correo?"
 en = "Did you get my email?"
-accept = ["¿Recibiste mi email?", "¿Tú recibiste mi correo?"]
+accept = ["¿Recibiste mi email?", "¿Tú recibiste mi correo?", "¿Recibiste mi correo electrónico?"]
+es_ES = { text = "¿Recibiste mi correo ayer?", en = "Did you get my email yesterday?", accept = ["¿Recibiste mi email ayer?", "¿Recibiste ayer mi correo?", "¿Tú recibiste mi correo ayer?"] }
 
 [[phrases]]
 text = "Llegué hace una hora."
 en = "I arrived an hour ago."
-accept = ["Yo llegué hace una hora."]
+accept = ["Yo llegué hace una hora.", "Hace una hora que llegué."]
 
 [[phrases]]
 text = "Anoche escribí un correo."
@@ -190,3 +197,4 @@ en = "Phew! And did you eat anything?"
 speaker = "Luis"
 text = "Sí, anoche comí pan con queso."
 en = "Yes, last night I ate bread and cheese."
+es_ES = { text = "Sí, comí pan con queso.", en = "Yes, I ate bread and cheese." }

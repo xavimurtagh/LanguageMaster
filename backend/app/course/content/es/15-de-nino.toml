@@ -99,7 +99,7 @@ en = "As a girl, I lived in Bogotá."
 explain = "-ir verb in the imperfect → -ía: vivía."
 
 [[grammar.practice]]
-sentence = "De niño, mi casa ___ muy grande."
+sentence = "Cuando era niño, mi casa ___ muy grande."
 options = ["era", "iba", "es"]
 answer = 0
 en = "When I was a child, my house was very big."
@@ -153,8 +153,7 @@ en = "As a child I lived in a village."
 accept = [
   "De niña vivía en un pueblo.",
   "Cuando era niño, vivía en un pueblo.",
-  "Cuando era niña, vivía en un pueblo.",
-]
+  "Cuando era niña, vivía en un pueblo.", "Vivía en un pueblo cuando era niño.", "Vivía en un pueblo cuando era niña.", "Vivía en un pueblo de niño.", "Vivía en un pueblo de niña."]
 
 [[phrases]]
 text = "Mi abuela cocinaba muy bien."
@@ -169,12 +168,12 @@ accept = ["A veces yo jugaba con mi perro.", "Jugaba con mi perro a veces."]
 [[phrases]]
 text = "Siempre iba a la escuela en bicicleta."
 en = "I always went to school by bike."
-accept = ["Siempre iba en bicicleta a la escuela.", "Yo siempre iba a la escuela en bicicleta."]
+accept = ["Siempre iba en bicicleta a la escuela.", "Yo siempre iba a la escuela en bicicleta.", "Siempre iba a la escuela en bici."]
 
 [[phrases]]
 text = "Cuando era niña, tenía un perro."
 en = "When I was a girl, I had a dog."
-accept = ["De niña tenía un perro.", "Cuando yo era niña, tenía un perro."]
+accept = ["De niña tenía un perro.", "Cuando yo era niña, tenía un perro.", "Tenía un perro cuando era niña."]
 
 [[dialogue]]
 speaker = "Valeria"

@@ -148,7 +148,7 @@ explain = "In the past + él → tuvo."
 [[phrases]]
 text = "¿Qué hiciste el fin de semana?"
 en = "What did you do on the weekend?"
-accept = ["¿Qué hiciste tú el fin de semana?", "¿Qué hiciste en el fin de semana?", "¿Qué hiciste el fin de semana pasado?"]
+accept = ["¿Qué hiciste tú el fin de semana?", "¿Qué hiciste en el fin de semana?", "¿Qué hiciste el fin de semana pasado?", "¿Qué hiciste este fin de semana?"]
 
 [[phrases]]
 text = "Fui a la playa con mi familia."

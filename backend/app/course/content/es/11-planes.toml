@@ -155,12 +155,12 @@ accept = ["Voy a trabajar mañana.", "Mañana yo voy a trabajar.", "Yo voy a tra
 [[phrases]]
 text = "El domingo voy a cocinar."
 en = "On Sunday I'm going to cook."
-accept = ["Voy a cocinar el domingo.", "El domingo yo voy a cocinar."]
+accept = ["Voy a cocinar el domingo.", "El domingo yo voy a cocinar.", "Yo voy a cocinar el domingo.", "Este domingo voy a cocinar."]
 
 [[phrases]]
 text = "Los viernes trabajo en casa."
 en = "On Fridays I work at home."
-accept = ["Trabajo en casa los viernes.", "Los viernes yo trabajo en casa."]
+accept = ["Trabajo en casa los viernes.", "Los viernes yo trabajo en casa.", "Los viernes trabajo desde casa.", "Trabajo desde casa los viernes."]
 
 [[dialogue]]
 speaker = "Camila"
