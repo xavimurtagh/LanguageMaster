@@ -624,9 +624,9 @@ a.button {
 .lesson-shell { max-width: 680px; margin: 0 auto; padding: 0.75rem 1rem 0; min-height: calc(100vh - 16px); display: flex; flex-direction: column; }
 .lesson-title { font-size: 0.8rem; color: var(--dim); text-align: center; margin-bottom: 0.4rem; }
 .player { display: flex; flex-direction: column; flex: 1; }
-.player-top { display: flex; align-items: center; gap: 0.6rem; }
+.player-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .player-top .icon-btn, .player-top .chip { min-width: 44px; min-height: 44px; }
-.segments { flex: 1; display: grid; gap: 3px; }
+.segments { flex: 1 1 6rem; display: grid; gap: 3px; }
 .segments i { height: 12px; border-radius: 4px; border: 2px solid var(--outline); background: var(--card); min-width: 0; }
 .segments i.done { background: var(--ok); border-color: var(--ok); }
 .segments i.now { background: var(--sun); }
@@ -853,6 +853,29 @@ a.up-next-go {
 }
 .side-trips a:hover { border-color: var(--outline); }
 .side-trips span { font-size: 0.85rem; color: var(--dim); }
+
+/* Why they learn: asked once under the next lesson, then the side trip it leads to. */
+.goal { margin: 1.6rem 0 0; outline: none; }
+.goal h2 { margin: 0; font-size: 1.4rem; }
+.goal h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.goal > p { margin: 0; }
+.goal-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 0.6rem; margin-top: 0.8rem; }
+.goal-choices button { display: grid; align-content: start; gap: 0.1rem; min-height: 64px; padding: 0.7rem 0.9rem; text-align: left; }
+.goal small { font-size: 0.88rem; font-weight: 400; color: var(--dim); }
+.goal-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.8rem; }
+.goal-head a { padding: 0.6rem 0; }
+.goal-body { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); align-items: start; }
+.goal-units { list-style: none; margin: 0; padding: 0; display: grid; }
+.goal-units li + li { border-top: 2px solid var(--line); }
+.goal-units a { display: flex; align-items: center; gap: 0.7rem; min-height: 48px; padding: 0.35rem 0; color: var(--ink); text-decoration: none; }
+.goal-units a:hover b { text-decoration: underline; }
+.goal-units a > span:last-child { display: grid; }
+.goal-mark {
+  flex: none; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 2px solid var(--outline);
+  border-radius: 7px; background: var(--card); font: 700 0.95rem var(--font-body);
+}
+#goal, .home, .sign { scroll-margin-top: 1.5rem; }
+.home:target, .sign:target { outline: 3px solid var(--link); outline-offset: 3px; }
 
 .leg { margin-top: 1.6rem; }
 .leg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 0 0 0.8rem; color: var(--dim); }

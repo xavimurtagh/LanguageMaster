@@ -20,7 +20,7 @@ export function isCourse(x: unknown): x is CourseCode {
 export function coursePath(lang: CourseCode, path = "/"): string {
   const rest = path.replace(/^\/+/, "");
   if (!rest) return `/${lang}/`;
-  const q = rest.indexOf("?");
+  const q = rest.search(/[?#]/);
   const p = q === -1 ? rest : rest.slice(0, q);
   const query = q === -1 ? "" : rest.slice(q);
   return `/${lang}/${p.endsWith("/") || !p ? p : `${p}/`}${query}`;

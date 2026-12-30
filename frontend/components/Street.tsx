@@ -95,9 +95,9 @@ export default function Street({ groups, nextId }: { groups: Group[]; nextId?: s
         const s = spotOf(g, nextId);
         const on = open === s.id;
         return (
-          <li key={s.id} id={s.id}>
+          <li key={s.id}>
             <button
-              className={`home${s.at ? " done" : ""}${s.next ? " next" : ""}${s.locked && !s.known ? " locked" : ""}`}
+              id={s.id} className={`home${s.at ? " done" : ""}${s.next ? " next" : ""}${s.locked && !s.known ? " locked" : ""}`}
               aria-expanded={on} aria-controls={on ? `${s.id}-detail` : undefined} aria-label={spokenSpot(s, "Unit")}
               onClick={() => setOpen(on ? null : s.id)}
             >

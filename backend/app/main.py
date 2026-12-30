@@ -160,19 +160,12 @@ def set_variant(body: VariantIn, user: User) -> dict:
     return {"ok": True, "variant": body.variant}
 
 
-@app.get("/api/onboarding")
-def onboarding_info(lang: str = "es") -> dict:
-    if lang not in LANGUAGES:
-        return {"error": "unknown language"}
-    return {"goals": onboarding.GOALS}
-
-
 @app.post("/api/onboarding")
 def onboarding_submit(body: OnboardingIn, user: User) -> dict:
-    """What Kai should know about the learner; the level comes from the placement test."""
+    """What Kai should know about the learner, with the goal they chose for the course."""
     if body.lang not in LANGUAGES:
         return {"ok": False, "error": "unknown language"}
-    summary = onboarding.seed_summary(body.goal, body.interests)
+    summary = onboarding.seed_summary(app.state.store.get_goal(user, body.lang), body.interests)
     if summary:
         level = (app.state.store.get_profile(user, body.lang) or {}).get("level", "A1")
         app.state.store.upsert_profile(user, body.lang, level, summary)

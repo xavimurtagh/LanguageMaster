@@ -175,13 +175,15 @@ def _course_kana_words() -> tuple[str, ...]:
     words = {w.term.replace("〜", "") for u in content.units("ja") for w in u.words}
     _mn, sets = content.kana_content()
     words |= {w.word for s in sets.values() for w in s.words}
+    # Words a story explains, but not its set phrases (そうですか).
+    words |= {t for s in content.stories("ja") for p in s.panels for t, _ in p.glossed if "です" not in t}
     kana_only = (w for w in words if len(w) >= 3 and not _KANJI_RE.search(w) and " " not in w)
     return tuple(sorted(kana_only, key=len, reverse=True))
 
 
 # Inside a course phrase, the only breaks textbooks write: arigatou | gozaimasu,
-# yoroshiku | onegai | shimasu, hajimemashite (none).
-_PHRASE_BREAKS = ("ござい", "します", "しました", "しません", "しまして", "ください", "おねがい")
+# yoroshiku | onegai | shimasu, sou | desu, hajimemashite (none).
+_PHRASE_BREAKS = ("です", "ござい", "します", "しました", "しません", "しまして", "ください", "おねがい")
 
 
 def _own_starts(word: str) -> frozenset[int]:

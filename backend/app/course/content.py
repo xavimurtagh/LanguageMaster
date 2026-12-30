@@ -11,6 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.course.goals import Goal
 from app.languages import VARIANTS, Variant, find_variant, variants
 
 CONTENT_DIR = Path(__file__).parent / "content"
@@ -177,7 +178,7 @@ class Unit(Overridable):
         return self.id.split("-")[0]
 
 
-Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini"]
+Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini", "hotel", "home", "office", "concert"]
 
 
 class Panel(Line):
@@ -207,6 +208,7 @@ class Story(Overridable):
 
     id: str
     after: int  # the order of the unit it follows
+    goal: Goal | None = None  # a side trip for learners with this goal; everyone can read it
     title: str
     title_en: str
     about: str  # one line that makes you want to know
@@ -312,7 +314,7 @@ def stories(lang: str, variant: str | None = None) -> tuple[Story, ...]:
         if v:
             s = _resolve(s, v, others).model_copy(update={"variant": v.code})
         out.append(s)
-    return tuple(sorted(out, key=lambda s: s.after))
+    return tuple(sorted(out, key=lambda s: (s.after, s.id)))
 
 
 def story_unit(story: Story) -> Unit:

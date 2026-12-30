@@ -1,20 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Icon from "@/components/Icon";
 import KaiStories from "@/components/KaiStories";
 import NavLinks from "@/components/NavLinks";
-import { SceneArt } from "@/components/Scene";
+import StoryCard from "@/components/StoryCard";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import { type CourseCode, coursePath } from "@/lib/course";
+import type { CourseCode } from "@/lib/course";
+import { GOALS } from "@/lib/goals";
 import { rememberVariant } from "@/lib/learn";
-import type { StoryShelfItem } from "@/lib/types";
+import type { GoalId, StoryShelfItem } from "@/lib/types";
 import { useCourse } from "@/lib/useCourse";
 import { useKai } from "@/lib/useKai";
 
 function Shelf({ lang }: { lang: CourseCode }) {
   const [stories, setStories] = useState<StoryShelfItem[] | null>(null);
+  const [goal, setGoal] = useState<GoalId | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let live = true;
@@ -22,9 +23,10 @@ function Shelf({ lang }: { lang: CourseCode }) {
     setFailed(false);
     api(`/api/learn/stories?lang=${lang}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d: { variant: string | null; stories: StoryShelfItem[] }) => {
+      .then((d: { variant: string | null; goal: GoalId | null; stories: StoryShelfItem[] }) => {
         if (!live) return;
         rememberVariant(lang, d.variant);
+        setGoal(d.goal);
         setStories(d.stories);
       })
       .catch(() => live && setFailed(true));
@@ -44,25 +46,7 @@ function Shelf({ lang }: { lang: CourseCode }) {
     <ul className="shelf">
       {stories.map((s) => (
         <li key={s.id}>
-          <a
-            className={`story-card${s.locked ? " locked" : ""}`}
-            href={coursePath(lang, s.locked ? "/plus" : `/learn?story=${encodeURIComponent(s.id)}`)}
-          >
-            <SceneArt picture={s.picture} />
-            <span className="story-text">
-              <span className="label">
-                {s.done ? "Read · again?" : s.unit.finished ? "Ready for you" : `Easiest after unit ${s.unit.order}`}
-              </span>
-              <b lang={lang}>{s.title}</b>
-              <span className="dim">{s.title_en}</span>
-              <span>{s.about}</span>
-              {s.locked && (
-                <span className="story-lock">
-                  <Icon name="lock" size={16} /> Plus
-                </span>
-              )}
-            </span>
-          </a>
+          <StoryCard story={s} lang={lang} tag={s.goal && s.goal === goal ? GOALS.find((g) => g.id === goal)?.title : undefined} />
         </li>
       ))}
     </ul>

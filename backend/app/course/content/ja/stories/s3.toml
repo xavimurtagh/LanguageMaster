@@ -1,0 +1,97 @@
+id = "ja-s3"
+after = 4
+goal = "travel"
+title = "ホテルは どこですか"
+title_en = "Where is the hotel?"
+about = "Ana has a reservation. Just not here."
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["フロント", "アナ"]
+speaker = "アナ"
+text = "こんばんは。よやくが あります。"
+en = "Good evening. I have a reservation."
+glossed = [["よやく", "a reservation"], ["あります", "there is, I have"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["フロント", "アナ"]
+speaker = "フロント"
+text = "いらっしゃいませ。おなまえは？"
+en = "Welcome. Your name, please?"
+glossed = [["おなまえ", "your name (polite)"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["フロント", "アナ"]
+speaker = "アナ"
+text = "アナです。スペインから きました。"
+en = "I'm Ana. I'm from Spain."
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["フロント", "アナ"]
+speaker = "フロント"
+text = "アナさんですか。すみません、よやくは ありません。"
+en = "Ana? I'm sorry, there is no reservation."
+glossed = [["ありません", "there isn't"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["フロント", "アナ"]
+speaker = "アナ"
+text = "ここは ホテル さくらですか。"
+en = "Is this the Hotel Sakura?"
+glossed = [["ここ", "here, this place"], ["ホテル", "hotel"], ["さくら", "cherry blossom"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["フロント", "アナ"]
+speaker = "フロント"
+text = "いいえ、ホテル ふじです。"
+en = "No, it's the Hotel Fuji."
+glossed = [["ふじ", "(Mount) Fuji"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["フロント", "アナ"]
+speaker = "アナ"
+text = "すみません！ホテル さくらは どこですか。"
+en = "I'm sorry! Where is the Hotel Sakura?"
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["フロント", "アナ"]
+speaker = "フロント"
+text = "あれです。おちゃを どうぞ。"
+en = "It's that one over there. Have some tea."
+glossed = [["どうぞ", "here you go, please"]]
+
+[[questions]]
+text = "アナさんは どこから きましたか。"
+en = "Where is Ana from?"
+options = ["スペインから きました", "アメリカから きました", "にほんから きました"]
+panel = 2
+
+[[questions]]
+text = "ここは どこですか。"
+en = "Where is this?"
+options = ["ホテル ふじです", "ホテル さくらです", "がっこうです"]
+panel = 5
+
+[turn]
+speaker = "フロント"
+text = "こんばんは。よやくは ありますか。"
+en = "Good evening. Do you have a reservation?"
+say = "Yes, I have a reservation."
+reply = "はい、よやくが あります。"
+after = "ありがとうございます。"
+after_en = "Thank you."

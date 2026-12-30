@@ -294,7 +294,7 @@ export interface LessonItemBase {
 }
 
 export type DayTime = "morning" | "afternoon" | "night";
-export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini";
+export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert";
 /** One picture: a place and one or two people, `speaker` being the one who talks. */
 export type Picture = { art: SceneArtName; time: DayTime | null; who: string[]; speaker: string };
 export type SceneLine = LText & { speaker: string; en: string; time: DayTime | null };
@@ -328,12 +328,24 @@ export interface Lesson {
   items: LessonItem[];
 }
 
+/** Why someone learns; see lib/goals.ts. */
+export type GoalId = "travel" | "family" | "work" | "media" | "fun";
+
+export interface Goal {
+  id: GoalId;
+  /** The units that help it most, in course order. */
+  units: string[];
+  stories: StoryShelfItem[];
+}
+
 export interface StoryShelfItem {
   id: string;
   title: string;
   title_en: string;
   about: string;
   picture: Picture;
+  /** A side trip for learners with this goal. */
+  goal: GoalId | null;
   done: boolean;
   unit: { id: string; order: number; title: string; finished: boolean };
   locked: boolean;
@@ -366,6 +378,8 @@ export interface Course extends VariantState {
   plan: Plan;
   /** Placed past the free units: the one more they get free. Once used, it no longer moves. */
   gift: { unit: string; used: boolean } | null;
+  /** Null until they say why they are learning. */
+  goal: Goal | null;
   recommended:
     | { type: "kana"; id: string; title: string }
     | { type: "unit"; id: string; title: string; lesson: string; lesson_title: string; locked: boolean }

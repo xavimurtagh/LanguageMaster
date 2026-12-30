@@ -22,14 +22,15 @@ Working branch: `project/bold-galileo-egd90k` (continues `claude/blissful-ride-k
   screenshots of touched screens, and a code-review pass before each commit.
 - Be **frugal with credits**: no fan-out of many agents; do small, verified steps.
 
-## Where it stands (all working, 895 backend tests passing)
+## Where it stands (all working, 930 backend tests passing)
 - **Learn path** (`/`, home): 17 kana sets, then **18 Spanish and 14 Japanese units, A1 to A2**, with 54 kanji shown with furigana.
   - Each unit has 5 lessons: words ×2, grammar, phrases, conversation.
   - Exercise types: choose (meaning, word, listening, gap-fill), tiles, type, speak.
   - Typed answers are checked kindly ("almost" for accents, long vowels, particles and typos; kana, kanji or romaji accepted; Spanish digits accepted).
   - Mistakes come back at the end of a lesson; finished lessons add their words to the FSRS deck; a Today box suggests what to do next.
 - **Picture stories** (Stories tab): `content/<lang>/stories/*.toml`, one picture and one line at a time, then questions and
-  a turn to speak. A kept line becomes a review card with its picture. Drawings: `components/Scene.tsx`.
+  a turn to speak. One with `goal` set is a side trip for learners with that goal (`course/goals.py`, `components/Goals.tsx`).
+  A kept line becomes a review card with its picture. Drawings: `components/Scene.tsx`.
 - **Everything with a sound plays it** (`autoPlay` in `lib/learn.ts`); the sound button in a lesson stops that.
   Each course has a woman's and a man's voice (`VoiceSetting.tsx`, `tts_voices` in `languages.py`).
 - **Kai is locked** unless `LM_KAI=true`: the Talk page says it comes later, and Kai's own stories are hidden.

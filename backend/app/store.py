@@ -116,6 +116,7 @@ CREATE TABLE IF NOT EXISTS course_settings (
     language TEXT NOT NULL,
     variant TEXT,
     gift_unit TEXT,                    -- the free unit of a learner placed past the free ones, once used
+    goal TEXT,                         -- why they learn: course/goals.py
     updated_at TEXT NOT NULL,
     PRIMARY KEY (user_id, language)
 );
@@ -159,6 +160,7 @@ _MIGRATIONS = [
     "ALTER TABLE turns ADD COLUMN scenario TEXT",
     "ALTER TABLE profiles ADD COLUMN onboarded INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE course_settings ADD COLUMN gift_unit TEXT",
+    "ALTER TABLE course_settings ADD COLUMN goal TEXT",
 ]
 
 _USER_TABLES = [
@@ -279,6 +281,23 @@ class Store:
                    ON CONFLICT(user_id, language) DO UPDATE SET
                      variant=excluded.variant, updated_at=excluded.updated_at""",
                 (user_id, language, variant, _now_iso()),
+            )
+
+    def get_goal(self, user_id: str, language: str) -> str | None:
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT goal FROM course_settings WHERE user_id=? AND language=?", (user_id, language)
+            ).fetchone()
+        return row["goal"] if row else None
+
+    def set_goal(self, user_id: str, language: str, goal: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO course_settings (user_id, language, goal, updated_at)
+                   VALUES (?,?,?,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET
+                     goal=excluded.goal, updated_at=excluded.updated_at""",
+                (user_id, language, goal, _now_iso()),
             )
 
     def used_gift(self, user_id: str, language: str) -> str | None:

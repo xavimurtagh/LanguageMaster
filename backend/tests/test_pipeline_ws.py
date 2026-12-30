@@ -120,14 +120,14 @@ def test_no_summary_written_for_turnless_session(client):
 
 
 def test_what_kai_learns_about_you_keeps_the_placement_level(client):
-    assert "travel" in client.get("/api/onboarding?lang=ja").json()["goals"]
+    client.put("/api/learn/goal", json={"lang": "ja", "goal": "media"})
     assert client.get("/api/profile?lang=ja").json()["onboarded"] is False
     ja = [n["id"] for n in client.get("/api/learn/course?lang=ja").json()["path"]]
     placed = client.put("/api/learn/known", json={"lang": "ja", "known": ja[: ja.index("ja-10")]}).json()
     assert placed == {"ok": True, "level": "A2"}
 
     said = client.post(
-        "/api/onboarding", json={"lang": "ja", "goal": "media", "interests": "anime, cooking"}
+        "/api/onboarding", json={"lang": "ja", "interests": "anime, cooking"}
     ).json()
     assert said["summary"] == "Main goal: enjoy shows, music, games, or books. Interests: anime, cooking."
     profile = client.get("/api/profile?lang=ja").json()

@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from app import billing
 from app.auth import current_user, fair_use
 from app.config import settings
-from app.course import answers, content, exercises, kana, placement
+from app.course import answers, content, exercises, goals, kana, placement
 from app.languages import LANGUAGES, LanguageConfig, Voice, find_variant, language_config, tts_speed, variant_state, variants
 from app.tutor.ruby import reading_of
 
@@ -147,14 +147,16 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
     store = request.app.state.store
     state = variant_state(lang, store.get_variant(user, lang))
     access = billing.access(request, user, lang)
-    path = course_path(lang, store.lesson_progress(user, lang), state["variant"], access,
-                       store.known_items(user, lang))
+    done, known = store.lesson_progress(user, lang), store.known_items(user, lang)
+    path = course_path(lang, done, state["variant"], access, known)
+    goal = store.get_goal(user, lang)
     now = datetime.now(timezone.utc)  # one clock for "today" and the week, even at midnight
     today = (now + timedelta(minutes=tz)).date()
     return {
         "lang": lang, **state, "plan": access.plan, "path": path, "recommended": _recommended(path),
         # The free unit of a learner placed past the free ones.
         "gift": {"unit": access.gift, "used": access.gift_used} if access.gift else None,
+        "goal": _goal(lang, goal, state["variant"], done, access, known) if goal else None,
         # The last 7 local days with any practice, for the week on the home page.
         "today": today.isoformat(),
         "practised": store.practised_days(user, lang, tz, now=now),
@@ -214,6 +216,41 @@ def _story_or_404(story_id: str, request: Request, user: str) -> content.Story:
     return story
 
 
+def _shelf_item(s: content.Story, done: dict, access: billing.Access, known: Collection[str]) -> dict:
+    unit = _unit_node(content.story_unit(s), done, access, known)
+    return {
+        "id": s.id, "title": s.title, "title_en": s.title_en, "about": s.about, "goal": s.goal,
+        "picture": exercises.panel_picture(s, 0), "done": f"story/{s.id}" in done,
+        "unit": {"id": unit["id"], "order": unit["order"], "title": unit["title"],
+                 "finished": unit["stamped_at"] is not None or unit["known"]},
+        "locked": unit["locked"],
+    }
+
+
+def _goal(lang: str, goal: str, variant: str | None, done: dict, access: billing.Access,
+          known: Collection[str]) -> dict:
+    """A learner's reason for learning, with its side trips and the units that help it most."""
+    return {
+        "id": goal, "units": goals.unit_ids(lang, goal),
+        "stories": [_shelf_item(s, done, access, known) for s in content.stories(lang, variant) if s.goal == goal],
+    }
+
+
+class GoalIn(BaseModel):
+    lang: str
+    goal: goals.Goal
+
+
+@router.put("/learn/goal")
+def set_goal(body: GoalIn, request: Request, user: User) -> dict:
+    _lang(body.lang)
+    store = request.app.state.store
+    store.set_goal(user, body.lang, body.goal)
+    return _goal(body.lang, body.goal, learner_variant(request, user, body.lang),
+                 store.lesson_progress(user, body.lang), billing.access(request, user, body.lang),
+                 store.known_items(user, body.lang))
+
+
 @router.get("/learn/stories")
 def stories(request: Request, user: User, lang: str = "es") -> dict:
     _lang(lang)
@@ -221,17 +258,10 @@ def stories(request: Request, user: User, lang: str = "es") -> dict:
     done = request.app.state.store.lesson_progress(user, lang)
     known = request.app.state.store.known_items(user, lang)
     access = billing.access(request, user, lang)
-    out = []
-    for s in content.stories(lang, variant):
-        unit = _unit_node(content.story_unit(s), done, access, known)
-        out.append({
-            "id": s.id, "title": s.title, "title_en": s.title_en, "about": s.about,
-            "picture": exercises.panel_picture(s, 0), "done": f"story/{s.id}" in done,
-            "unit": {"id": unit["id"], "order": unit["order"], "title": unit["title"],
-                     "finished": unit["stamped_at"] is not None or unit["known"]},
-            "locked": unit["locked"],
-        })
-    return {"lang": lang, "variant": variant, "stories": out}
+    return {
+        "lang": lang, "variant": variant, "goal": request.app.state.store.get_goal(user, lang),
+        "stories": [_shelf_item(s, done, access, known) for s in content.stories(lang, variant)],
+    }
 
 
 @router.get("/learn/story/{story_id}")

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import NavLinks, { MeLinks } from "@/components/NavLinks";
 import { RomajiSetting } from "@/components/RomajiChoice";
 import { Keepsake } from "@/components/Keepsake";
+import { GoalSetting } from "@/components/Goals";
 import { VariantSetting } from "@/components/VariantChoice";
 import VoiceSetting from "@/components/VoiceSetting";
 import { useKai } from "@/lib/useKai";
@@ -412,6 +413,7 @@ export default function ProgressPage() {
               </section>
             </div>
 
+            <GoalSetting key={`goal-${lang}-${erased}`} lang={lang} />
             <VariantSetting key={erased} lang={lang} />
             <VoiceSetting key={`voice-${lang}`} lang={lang} />
             {lang === "ja" && <RomajiSetting />}

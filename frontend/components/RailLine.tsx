@@ -30,10 +30,10 @@ export default function RailLine({ groups, nextId }: { groups: Group[]; nextId?:
         const s = spotOf(g, nextId);
         const on = open === s.id;
         return (
-          <li key={s.id} id={s.id} className={`stop${s.at ? " done" : ""}${s.next ? " next" : ""}${s.known ? " known" : s.locked ? " locked" : ""}`}>
+          <li key={s.id} className={`stop${s.at ? " done" : ""}${s.next ? " next" : ""}${s.known ? " known" : s.locked ? " locked" : ""}`}>
             {s.next && !s.locked && <TrainFront />}
             <button
-              className="sign" aria-expanded={on} aria-controls={on ? `${s.id}-detail` : undefined}
+              id={s.id} className="sign" aria-expanded={on} aria-controls={on ? `${s.id}-detail` : undefined}
               aria-label={spokenSpot(s, g.kind === "unit" ? "Unit" : "Script")} onClick={() => setOpen(on ? null : s.id)}
             >
               <span className="sign-mark" lang="ja">

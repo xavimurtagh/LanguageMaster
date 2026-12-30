@@ -1,0 +1,99 @@
+id = "es-s7"
+after = 3
+goal = "media"
+title = "¿Qué? ¡La música!"
+title_en = "What? The music!"
+about = "Lucía wants to talk. The band wants to play."
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "¡Hola! ¿Cómo te llamas?"
+en = "Hi! What's your name?"
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "¿Qué? ¡La música está muy alta!"
+en = "What? The music is very loud!"
+glossed = [["la música", "the music"], ["alta", "loud"]]
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "¡¿Cómo te llamas?!"
+en = "What's your name?!"
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "¡Muy bien, gracias! ¿Y tú?"
+en = "Very well, thanks! And you?"
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "No, no… ¿De dónde eres?"
+en = "No, no… Where are you from?"
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "¡Pedro! ¡Me llamo Pedro!"
+en = "Pedro! My name is Pedro!"
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "¡Mucho gusto, Pedro! Soy Lucía."
+en = "Nice to meet you, Pedro! I'm Lucía."
+
+[[panels]]
+art = "concert"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "Mucho gusto. ¿Un café? ¿Sin música?"
+en = "Nice to meet you. A coffee? Without music?"
+glossed = [["sin", "without"]]
+
+[[questions]]
+text = "¿Cómo está la música?"
+en = "How is the music?"
+options = ["Muy alta", "Muy bien", "Muy cansada"]
+panel = 1
+
+[[questions]]
+text = "¿Cómo se llama él?"
+en = "What's his name?"
+options = ["Pedro", "Carlos", "Luis"]
+panel = 5
+
+[[questions]]
+text = "¿Qué quiere Pedro?"
+en = "What does Pedro want?"
+options = ["Un café", "Un té", "Un taxi"]
+panel = 7
+
+[turn]
+speaker = "Lucía"
+text = "¡Hola! ¿Qué tal?"
+en = "Hi! How's it going?"
+say = "Very well, thanks. Where are you from?"
+reply = "Muy bien, gracias. ¿De dónde eres?"
+after = "Soy de Perú. ¿Y tú?"
+after_en = "I'm from Peru. And you?"

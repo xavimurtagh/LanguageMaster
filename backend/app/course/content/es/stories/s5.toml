@@ -1,0 +1,95 @@
+id = "es-s5"
+after = 4
+goal = "family"
+title = "El padre de Sofía"
+title_en = "Sofía's father"
+about = "Carlos meets the family. One answer decides everything."
+
+[[panels]]
+art = "home"
+who = ["Luis", "Sofía"]
+speaker = "Sofía"
+text = "Papá, es Carlos."
+en = "Dad, this is Carlos."
+glossed = [["papá", "Dad"]]
+
+[[panels]]
+art = "home"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "Mucho gusto, Carlos. Soy Luis, el padre de Sofía."
+en = "Nice to meet you, Carlos. I'm Luis, Sofía's father."
+
+[[panels]]
+art = "home"
+who = ["Luis", "Carlos"]
+speaker = "Carlos"
+text = "Mucho gusto. ¡Qué casa tan bonita!"
+en = "Nice to meet you. What a lovely home!"
+glossed = [["casa", "house, home"], ["qué … tan …", "what a … !"]]
+
+[[panels]]
+art = "home"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "Gracias. ¿Tienes hermanos?"
+en = "Thank you. Do you have brothers or sisters?"
+
+[[panels]]
+art = "home"
+who = ["Luis", "Carlos"]
+speaker = "Carlos"
+text = "Sí, tengo dos hermanas y tres hermanos."
+en = "Yes, I have two sisters and three brothers."
+glossed = [["tres", "three"]]
+
+[[panels]]
+art = "home"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "¡Es una familia muy grande! ¿Y tienes hijos?"
+en = "That's a very big family! And do you have children?"
+glossed = [["hijos", "children"]]
+
+[[panels]]
+art = "home"
+who = ["Luis", "Carlos"]
+speaker = "Carlos"
+text = "No, no tengo hijos. Tengo un gato."
+en = "No, I don't have children. I have a cat."
+glossed = [["un gato", "a cat"]]
+
+[[panels]]
+art = "home"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "¿Un gato? ¡Bienvenido a la familia!"
+en = "A cat? Welcome to the family!"
+glossed = [["bienvenido a", "welcome to"]]
+
+[[questions]]
+text = "¿Quién es Luis?"
+en = "Who is Luis?"
+options = ["El padre de Sofía", "El hermano de Sofía", "El hijo de Sofía"]
+panel = 1
+
+[[questions]]
+text = "¿Tiene hermanas Carlos?"
+en = "Does Carlos have sisters?"
+options = ["Sí, dos hermanas", "Sí, tres hermanas", "No, no tiene"]
+panel = 4
+
+[[questions]]
+text = "¿Qué tiene Carlos?"
+en = "What does Carlos have?"
+options = ["Un gato", "Un hijo", "Una hija"]
+panel = 6
+
+[turn]
+speaker = "Luis"
+text = "Mucho gusto. ¿Tienes hermanos?"
+en = "Nice to meet you. Do you have brothers or sisters?"
+say = "Yes, I have a brother and a sister."
+reply = "Sí, tengo un hermano y una hermana."
+after = "¡Qué bien!"
+after_en = "That's nice!"

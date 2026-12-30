@@ -23,6 +23,9 @@ const CAST: Record<string, Look> = {
   Lucía: { skin: "#a86c46", hair: INK, top: INDIGO, style: "curls" },
   Eva: { skin: "#f1c9a5", hair: "#b5652b", top: PAPER, style: "bun", apron: true },
   Pedro: { skin: "#e3aa7d", hair: "#8d8a86", top: SUN, style: "short", glasses: true },
+  Marta: { skin: "#d9a47a", hair: "#7a3b22", top: INDIGO, style: "bob" },
+  Luis: { skin: "#c98f68", hair: "#8d8a86", top: "#7fa7c9", style: "short", beard: true },
+  Diego: { skin: "#e0ae84", hair: "#3b2a20", top: INDIGO, style: "short" },
   Sofía: { skin: "#d29a6e", hair: "#2f2320", top: "#8cc5a0", style: "bun", glasses: true },
 };
 const KEN: Look = { skin: "#eabf95", hair: INK, top: INDIGO, style: "short" };
@@ -32,6 +35,8 @@ Object.assign(CAST, {
   ゆみ: { skin: "#f2cda8", hair: "#2f2320", top: "#e8a0a0", style: "bob" },
   アナ: CAST.Ana, // the same Ana, on her trip to Japan
   たなか: { skin: "#e6b88e", hair: "#8d8a86", top: GREEN, style: "short", glasses: true },
+  フロント: { skin: "#f0c9a2", hair: INK, top: INDIGO, style: "bun" },
+  おかあさん: { skin: "#efc79f", hair: "#8d8a86", top: "#8cc5a0", style: "bun" },
   てんいん: { skin: "#eabf95", hair: INK, top: SUN, style: "bun", apron: true },
 } satisfies Record<string, Look>);
 const SOMEONE: Look = { skin: "#d29a6e", hair: INK, top: SUN, style: "short" };
@@ -219,6 +224,111 @@ function Backdrop({ art, time }: { art: SceneArtName; time: DayTime }) {
         </g>
       </>
     );
+  if (art === "hotel")
+    return (
+      <>
+        <rect width="400" height="190" fill="#e9d3b4" />
+        {/* The board of keys behind every small front desk, one key missing. */}
+        <g {...s}>
+          <path d="M0 0h400v18H0z" fill={RED} />
+          <path d="M126 34h148v92H126z" fill="#a8643a" />
+          <path d="M126 65h148M126 96h148M163 34v92M200 34v92M237 34v92" />
+          <path d="M20 190V52a28 28 0 0 1 56 0v138zM48 24v166M20 96h56" fill={night ? SKY.night : "#cfe3ee"} />
+          <path d="M330 118h34l12 30h-58zM347 118V70" fill={SUN} />
+        </g>
+        <g fill="none" stroke={SUN} strokeWidth="3" strokeLinecap="round">
+          <path d="M144 44v12M181 44v12M218 44v12M255 44v12M144 75v12M181 75v12M255 75v12M144 106v12M218 106v12M255 106v12" />
+        </g>
+        <g fill={SUN} stroke={INK} strokeWidth="1.5">
+          {[[144, 44], [181, 44], [218, 44], [255, 44], [144, 75], [181, 75], [255, 75], [144, 106], [218, 106], [255, 106]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" />
+          ))}
+        </g>
+      </>
+    );
+  if (art === "home")
+    return (
+      <>
+        <rect width="400" height="190" fill="#dfe8d8" />
+        {/* A living room: the family photo everyone asks about, a lamp, a plant. */}
+        <g {...s}>
+          <path d="M0 150h400v40H0z" fill="#c98d62" />
+          <path d="M14 24h78v72H14z" fill="#cfe3ee" />
+          <path d="M53 24v72M14 60h78" />
+          <path d="M8 18h26c0 34-6 56-20 82H8zM98 18H72c0 34 6 56 20 82h6z" fill={RED} />
+          <path d="M164 30h72v58h-72z" fill={SUN} />
+          <path d="M172 38h56v42h-56z" fill={PAPER} />
+          <circle cx="190" cy="55" r="7" fill="#c98d62" />
+          <path d="M177 80c0-12 6-17 13-17s13 5 13 17z" fill={GREEN} />
+          <circle cx="212" cy="60" r="5.5" fill="#e9b48c" />
+          <path d="M202 80c0-9 4-13 10-13s10 4 10 13z" fill={RED} />
+          <path d="M316 60h44l12 34h-68zM338 94v56" fill={PAPER} />
+          <path d="M150 168v-32a10 10 0 0 1 10-10h80a10 10 0 0 1 10 10v32z" fill={INDIGO} />
+        </g>
+      </>
+    );
+  if (art === "office")
+    return (
+      <>
+        <rect width="400" height="190" fill="#e4e7f2" />
+        {/* The coffee corner, where offices really happen: notes on the board, the city behind. */}
+        <g {...s}>
+          <path d="M14 20h112v84H14z" fill={SKY[time]} />
+          <path d="M14 104V74h20V58h22v24h18V48h24v34h28v22z" fill="#a9b4cf" />
+          <path d="M14 20h112v84H14zM70 20v84" fill="none" />
+          <path d="M280 24h106v70H280z" fill={PAPER} />
+          <path d="M290 34h26v20h-26z" fill={SUN} />
+          <path d="M324 38h26v20h-26z" fill="#f2b8bd" />
+          <path d="M296 64h26v20h-26z" fill="#a9d3bb" />
+          <path d="M334 76l12-12 10 8 18-20" fill="none" stroke={RED} strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="200" cy="38" r="17" fill={PAPER} />
+          <path d="M200 28v10l8 3" fill="none" strokeLinecap="round" />
+          <path d="M136 146h128v44H136z" fill="#a8643a" />
+          <path d="M168 146V92h52v14h-24v26h24v14z" fill={INK} />
+          <path d="M202 120h16v26h-16z" fill={PAPER} />
+        </g>
+        <circle cx="180" cy="104" r="4" fill={RED} />
+      </>
+    );
+  if (art === "concert")
+    return (
+      <>
+        <rect width="400" height="190" fill="#2a2350" />
+        {/* The band far away, the lights, and everyone else's hands. */}
+        <path d="M60 0 8 130h110zM340 0 282 130h110z" fill={SUN} opacity="0.35" />
+        <path d="M200 0l-64 118h128z" fill="#e8a0a0" opacity="0.45" />
+        <g {...s}>
+          <path d="M44 0h32v14H44zM184 0h32v14h-32zM324 0h32v14h-32z" fill={PAPER} />
+          <path d="M120 112h160v26H120z" fill="#6d4630" />
+          <path d="M136 112V84h22v28zM242 112V84h22v28z" fill={INDIGO} />
+          <circle cx="200" cy="64" r="9" fill="#c98d62" />
+          <path d="M187 112c0-24 4-36 13-36s13 12 13 36z" fill={RED} />
+          <path d="M178 96l38-10 4 8-38 10z" fill={SUN} />
+          <circle cx="147" cy="98" r="6" fill={PAPER} />
+          <circle cx="253" cy="98" r="6" fill={PAPER} />
+        </g>
+        <g fill={INK}>
+          <circle cx="150" cy="176" r="16" />
+          <circle cx="188" cy="182" r="15" />
+          <circle cx="226" cy="176" r="16" />
+          <circle cx="262" cy="184" r="15" />
+        </g>
+        <g strokeLinecap="round" strokeWidth="6">
+          <path d="M168 168v-22" stroke="#f2b8bd" />
+          <path d="M208 172v-26" stroke={SUN} />
+          <path d="M246 170v-20" stroke="#8fd0c0" />
+        </g>
+        <g fill="none" stroke={PAPER} strokeWidth="2.5" strokeLinecap="round">
+          <path d="M160 58V40l12-4v18M232 50V32l12-4v18" />
+        </g>
+        <g fill={PAPER}>
+          <circle cx="156.5" cy="58" r="4" />
+          <circle cx="168.5" cy="54" r="4" />
+          <circle cx="228.5" cy="50" r="4" />
+          <circle cx="240.5" cy="46" r="4" />
+        </g>
+      </>
+    );
   return (
     <>
       <Sky time={time} />
@@ -241,6 +351,14 @@ function Front({ art }: { art: SceneArtName }) {
         <rect x="-4" y="164" width="408" height="34" fill={PAPER} />
         <path d="M-4 174h408" stroke={GREEN} strokeWidth="6" />
         <path d="M184 164v-15a16 9 0 0 1 32 0v15z" fill="#d98a4e" />
+      </g>
+    );
+  if (art === "hotel")
+    return (
+      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+        <rect x="-4" y="164" width="408" height="34" fill="#6d4630" />
+        <path d="M184 164a16 16 0 0 1 32 0z" fill={SUN} />
+        <path d="M178 164h44M200 148v-5" strokeLinecap="round" />
       </g>
     );
   if (art !== "cafe" && art !== "party") return null;

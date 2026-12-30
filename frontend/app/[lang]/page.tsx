@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import GoalSection from "@/components/Goals";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
 import { RomajiGate } from "@/components/RomajiChoice";
@@ -173,6 +174,8 @@ export default function LearnPage() {
                 <span>{kai.later ? "with Kai: comes later" : "with Kai, out loud"}</span>
               </a>
             </nav>
+
+            <GoalSection key={lang} course={course} lang={lang} />
 
             {way.map((leg) => {
               const spots = leg.groups.map((g) => spotOf(g));

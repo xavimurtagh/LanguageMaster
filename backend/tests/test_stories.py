@@ -25,7 +25,7 @@ def _said(s):
 
 
 def test_both_courses_have_stories():
-    assert {s.id for s in STORIES} == {"es-s1", "es-s2", "es-s3", "ja-s1", "ja-s2"}
+    assert {s.id for s in STORIES} == {*(f"es-s{n}" for n in range(1, 8)), *(f"ja-s{n}" for n in range(1, 7))}
 
 
 @pytest.mark.parametrize("s", [s for s in STORIES if s.lang == "es"], ids=_sid)
@@ -117,7 +117,7 @@ def test_reading_a_story(client):
 def test_a_story_after_a_locked_unit_is_locked(client, monkeypatch):
     monkeypatch.setattr("app.billing.FREE_UNITS", 2)
     shelf = client.get("/api/learn/stories?lang=es").json()["stories"]
-    assert [s["locked"] for s in shelf] == [False, True, True]
+    assert {s["id"] for s in shelf if not s["locked"]} == {"es-s1"}
     for s in shelf:
         assert client.get(f"/api/learn/story/{s['id']}").status_code == (402 if s["locked"] else 200)
 

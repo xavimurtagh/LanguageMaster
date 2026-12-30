@@ -24,7 +24,6 @@ class TurnAnalysis(BaseModel):
 
 class OnboardingIn(BaseModel):
     lang: str
-    goal: str | None = None
     interests: str = ""
 
 

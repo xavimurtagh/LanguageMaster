@@ -90,10 +90,10 @@ examples = [
 ]
 
 [[grammar.practice]]
-sentence = "(pointing at a building far away) ___は がっこうです。"
+sentence = "___は がっこうです。"
 options = ["あれ", "これ"]
 answer = 0
-en = "That (over there) is a school."
+en = "That (far away, over there) is a school."
 explain = "Far from both speakers → あれ."
 
 [[grammar.practice]]
