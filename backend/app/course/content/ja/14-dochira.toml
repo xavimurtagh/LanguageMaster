@@ -41,6 +41,7 @@ term = "どちら"
 meaning = "which (of two)"
 example = "コーヒーと おちゃと どちらが いいですか。"
 example_en = "Which would you like, coffee or tea?"
+accept = ["どっち"]
 
 [[words]]
 term = "より"
@@ -53,6 +54,7 @@ term = "いちばん"
 meaning = "the most, number one"
 example = "日本の 山の 中で ふじさんが いちばん 高いです。"
 example_en = "Mt Fuji is the highest mountain in Japan."
+accept = ["もっとも"]
 
 [[words]]
 term = "電車"
@@ -67,6 +69,7 @@ reading = "くるま"
 meaning = "car"
 example = "わたしの 車は 古いです。"
 example_en = "My car is old."
+accept = ["じどうしゃ"]
 
 [[words]]
 term = "はやい"
@@ -80,6 +83,7 @@ reading = "てんき"
 meaning = "weather"
 example = "今日は いい 天気ですね。"
 example_en = "Nice weather today, isn't it?"
+accept = ["お天気"]
 
 [[words]]
 term = "雨"
@@ -176,7 +180,7 @@ explain = "いちばん + adjective = the most…"
 
 [[grammar.practice]]
 sentence = "友だちの 中で ___が いちばん はやいですか。"
-options = ["だれ", "何"]
+options = ["だれ", "なに"]
 answer = 0
 en = "Who is the fastest of your friends?"
 explain = "For people, ask with だれ."
@@ -185,30 +189,31 @@ explain = "For people, ask with だれ."
 text = "電車と 車と どちらが はやいですか。"
 en = "Which is faster, the train or the car?"
 tokens = ["電車", "と", "車", "と", "どちら", "が", "はやい", "です", "か"]
-accept = ["電車と 車と どちらの ほうが はやいですか。"]
+accept = ["電車と 車と どちらの ほうが はやいですか。", "電車と 車、どちらが はやいですか。", "電車と 車と どっちが はやいですか。", "電車と 車、どっちが はやいですか。", "車と 電車と どちらが はやいですか。"]
 
 [[phrases]]
 text = "電車の ほうが はやいです。"
 en = "The train is faster."
 tokens = ["電車", "の", "ほう", "が", "はやい", "です"]
+accept = ["電車が はやいです。", "電車の ほうが 車より はやいです。"]
 
 [[phrases]]
 text = "今日は いい 天気ですね。"
 en = "Nice weather today, isn't it?"
 tokens = ["今日", "は", "いい", "天気", "です", "ね"]
-accept = ["いい 天気ですね。"]
+accept = ["いい 天気ですね。", "今日は 天気が いいですね。", "いい お天気ですね。"]
 
 [[phrases]]
 text = "あしたは 雨だと 思います。"
 en = "I think it'll rain tomorrow."
 tokens = ["あした", "は", "雨", "だ", "と", "思います"]
-accept = ["あしたは 雨だと 思う。"]
+accept = ["あしたは 雨だと 思う。", "あした、雨が ふると 思います。", "あしたは 雨が ふると 思います。"]
 
 [[phrases]]
 text = "なつが いちばん すきです。"
 en = "I like summer best."
 tokens = ["なつ", "が", "いちばん", "すき", "です"]
-accept = ["わたしは なつが いちばん すきです。"]
+accept = ["わたしは なつが いちばん すきです。", "なつが いちばん すき。"]
 
 [[dialogue]]
 speaker = "たなか"

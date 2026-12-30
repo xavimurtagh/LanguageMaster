@@ -68,18 +68,21 @@ term = "りょこう"
 meaning = "trip, travel"
 example = "友だちと りょこうに 行きました。"
 example_en = "I went on a trip with a friend."
+accept = ["たび"]
 
 [[words]]
 term = "のぼります"
 meaning = "to climb"
 example = "ふじさんに のぼりたいです。"
 example_en = "I want to climb Mt Fuji."
+accept = ["のぼる"]
 
 [[words]]
 term = "およぎます"
 meaning = "to swim"
 example = "うみで およいだ ことが ありますか。"
 example_en = "Have you ever swum in the sea?"
+accept = ["およぐ"]
 
 [[words]]
 term = "はじめて"
@@ -104,6 +107,7 @@ term = "ぜひ"
 meaning = "definitely, by all means"
 example = "ぜひ 行きたいです。"
 example_en = "I'd really love to go."
+accept = ["ぜったい"]
 
 [[grammar]]
 title = "The plain past and 〜た ことが あります"
@@ -171,30 +175,31 @@ explain = "With 何も, use the negative: たい → たくないです."
 text = "東京に 行った ことが ありますか。"
 en = "Have you ever been to Tokyo?"
 tokens = ["東京", "に", "行った", "こと", "が", "あります", "か"]
-accept = ["東京へ 行った ことが ありますか。"]
+accept = ["東京へ 行った ことが ありますか。", "あなたは 東京に 行った ことが ありますか。", "東京に 行った こと、ありますか。"]
 
 [[phrases]]
 text = "いいえ、まだ ありません。"
 en = "No, not yet."
 tokens = ["いいえ", "まだ", "ありません"]
-accept = ["いいえ、まだです。"]
+accept = ["いいえ、まだです。", "まだ ありません。", "いいえ、まだ ないです。"]
 
 [[phrases]]
 text = "ふじさんに のぼりたいです。"
 en = "I want to climb Mt Fuji."
 tokens = ["ふじさん", "に", "のぼりたいです"]
-accept = ["ふじさんに のぼりたい。"]
+accept = ["ふじさんに のぼりたい。", "わたしは ふじさんに のぼりたいです。"]
 
 [[phrases]]
 text = "おんせんに 入った ことが あります。"
 en = "I've bathed in a hot spring before."
 tokens = ["おんせん", "に", "入った", "こと", "が", "あります"]
+accept = ["わたしは おんせんに 入った ことが あります。"]
 
 [[phrases]]
 text = "ぜひ 行きたいです。"
 en = "I'd really love to go."
 tokens = ["ぜひ", "行きたいです"]
-accept = ["ぜひ 行きたい。"]
+accept = ["ぜひ 行きたい。", "ほんとうに 行きたいです。", "とても 行きたいです。"]
 
 [[dialogue]]
 speaker = "たなか"

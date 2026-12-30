@@ -36,6 +36,7 @@ reading = "みます"
 meaning = "to see, to look at, to watch"
 example = "まいにち テレビを 見ます。"
 example_en = "I watch TV every day."
+accept = ["見る"]
 
 [[words]]
 term = "読みます"
@@ -43,6 +44,7 @@ reading = "よみます"
 meaning = "to read"
 example = "日曜日に 本を 読みました。"
 example_en = "I read a book on Sunday."
+accept = ["読む"]
 
 [[words]]
 term = "書きます"
@@ -50,6 +52,7 @@ reading = "かきます"
 meaning = "to write"
 example = "きのう、メールを 書きました。"
 example_en = "I wrote an email yesterday."
+accept = ["書く"]
 
 [[words]]
 term = "話します"
@@ -57,24 +60,28 @@ reading = "はなします"
 meaning = "to speak, to talk"
 example = "ゆみさんと 話しました。"
 example_en = "I talked with Yumi."
+accept = ["話す", "しゃべります", "しゃべる"]
 
 [[words]]
 term = "ききます"
 meaning = "to listen; to ask"
 example = "まいにち ラジオを ききます。"
 example_en = "I listen to the radio every day."
+accept = ["きく"]
 
 [[words]]
 term = "まちます"
 meaning = "to wait"
 example = "ゆみさんを まちました。"
 example_en = "I waited for Yumi."
+accept = ["まつ"]
 
 [[words]]
 term = "ちょっと"
 meaning = "a little; just a moment"
 example = "ちょっと まって ください。"
 example_en = "Just a moment, please."
+accept = ["すこし"]
 
 [[words]]
 term = "ゆっくり"
@@ -87,6 +94,7 @@ term = "もういちど"
 meaning = "once more, again"
 example = "もういちど 読んで ください。"
 example_en = "Please read it once more."
+accept = ["もういっかい"]
 
 [[words]]
 term = "いま"
@@ -99,6 +107,7 @@ term = "なまえ"
 meaning = "name"
 example = "なまえを 書いて ください。"
 example_en = "Please write your name."
+accept = ["おなまえ"]
 
 [[words]]
 term = "メール"
@@ -173,28 +182,31 @@ explain = "み before ます → んで: 読んで, + います."
 text = "ちょっと まって ください。"
 en = "Just a moment, please."
 tokens = ["ちょっと", "まって", "ください"]
-accept = ["まって ください。"]
+accept = ["まって ください。", "すこし まって ください。", "しょうしょう おまち ください。"]
 
 [[phrases]]
 text = "ゆっくり 話して ください。"
 en = "Please speak slowly."
 tokens = ["ゆっくり", "話して", "ください"]
+accept = ["もっと ゆっくり 話して ください。"]
 
 [[phrases]]
 text = "もういちど 読んで ください。"
 en = "Please read it once more."
 tokens = ["もういちど", "読んで", "ください"]
+accept = ["もういっかい 読んで ください。"]
 
 [[phrases]]
 text = "なまえを 書いて ください。"
 en = "Please write your name."
 tokens = ["なまえ", "を", "書いて", "ください"]
+accept = ["おなまえを 書いて ください。"]
 
 [[phrases]]
 text = "いま 何を していますか。"
 en = "What are you doing now?"
-tokens = ["いま", "何", "を", "しています", "か"]
-accept = ["何を していますか。"]
+tokens = ["いま", "何を", "しています", "か"]
+accept = ["何を していますか。", "いま なに してるの？", "なに してるの？"]
 
 [[dialogue]]
 speaker = "たなか"

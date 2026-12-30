@@ -11,12 +11,14 @@ term = "はい"
 meaning = "yes"
 example = "はい、そうです。"
 example_en = "Yes, that's right."
+accept = ["ええ"]
 
 [[words]]
 term = "いいえ"
 meaning = "no"
 example = "いいえ、ちがいます。"
 example_en = "No, that's not right."
+accept = ["いえ"]
 
 [[words]]
 term = "か"
@@ -29,6 +31,7 @@ term = "どこ"
 meaning = "where"
 example = "どこから きましたか。"
 example_en = "Where are you from? (lit. where did you come from?)"
+accept = ["どちら"]
 
 [[words]]
 term = "から"
@@ -47,6 +50,7 @@ term = "にほん"
 meaning = "Japan"
 example = "にほんは きれいです。"
 example_en = "Japan is beautiful."
+accept = ["にっぽん"]
 
 [[words]]
 term = "〜じん"
@@ -126,26 +130,31 @@ explain = "Country + じん = a person from that country."
 text = "どこから きましたか。"
 en = "Where are you from?"
 tokens = ["どこ", "から", "きました", "か"]
+accept = ["どちらから きましたか。", "あなたは どこから きましたか。"]
 
 [[phrases]]
 text = "アメリカから きました。"
 en = "I'm from the USA."
 tokens = ["アメリカ", "から", "きました"]
+accept = ["わたしは アメリカから きました。", "アメリカじんです。"]
 
 [[phrases]]
 text = "にほんじんですか。"
 en = "Are you Japanese?"
 tokens = ["にほんじん", "です", "か"]
+accept = ["あなたは にほんじんですか。"]
 
 [[phrases]]
 text = "はい、そうです。"
 en = "Yes, that's right."
 tokens = ["はい", "そうです"]
+accept = ["そうです。", "ええ、そうです。"]
 
 [[phrases]]
 text = "いいえ、スペインじんです。"
 en = "No, I'm Spanish."
 tokens = ["いいえ", "スペインじん", "です"]
+accept = ["いいえ、わたしは スペインじんです。"]
 
 [[dialogue]]
 speaker = "たなか"

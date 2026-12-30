@@ -4,7 +4,7 @@
 
 [mnemonics]
 "あ" = "An Apple pierced by a cross, with a curly stem: a!"
-"い" = "Two strokes side by side, like two letters 'i' leaning together: i."
+"い" = "Two eels swimming side by side: i (said 'ee')."
 "う" = "A face turned up, mouth open, saying 'oo': u."
 "え" = "An Energetic dancer kicking one leg out: e."
 "お" = "A golfer swinging, with the ball flying: Oh!"
@@ -31,8 +31,8 @@
 "は" = "A post and a happy laughing face: ha!"
 "ひ" = "A wide smile - he he: hi."
 "ふ" = "Mount Fuji with puffs of cloud around it: fu."
-"へ" = "A mountain peak, as in a hill: he."
-"ほ" = "A post next to a ladder - a house's frame: ho."
+"へ" = "A low hill where a hen sits: he (as in 'hen')."
+"ほ" = "A post next to a ladder - a home's frame: ho."
 "ま" = "A mama tying her apron: ma."
 "み" = "A smiling 21 - me at twenty-one: mi."
 "む" = "A cow with horns saying 'moo': mu."
@@ -60,7 +60,7 @@
 "ケ" = "A broken K: ke."
 "コ" = "A corner of a box: ko."
 "サ" = "A saddle with two posts: sa."
-"シ" = "Three drops falling down to the right - she's crying: shi."
+"シ" = "Two short marks on the left and a smile sweeping up from below - she smiles: shi (compare ツ)."
 "ス" = "A runner's legs mid-stride - swift: su."
 "セ" = "Like せ, with a sharper corner: se."
 "ソ" = "Two strokes falling from the top down to the left - sew: so (compare ン)."
@@ -77,7 +77,7 @@
 "ハ" = "Two lines spreading like laughter - ha!: ha."
 "ヒ" = "A heel kicking out: hi."
 "フ" = "A hook like ふ pared down to one stroke: fu."
-"ヘ" = "The same mountain as へ: he."
+"ヘ" = "The same hill as へ: he."
 "ホ" = "A cross with legs - a holy cross: ho."
 "マ" = "A mama's apron, folded: ma."
 "ミ" = "Three lines - me, me, me: mi."
@@ -226,7 +226,7 @@ words = [
 ]
 
 [sets.k2]
-intro = "Watch シ (shi) and ツ (tsu): シ's dots fall to the right, ツ's from the top."
+intro = "Watch シ (shi) and ツ (tsu): シ's short marks line up on the left and its long stroke sweeps up; ツ's line up along the top and its long stroke sweeps down."
 words = [
   { word = "スキー", meaning = "skiing" },
   { word = "タクシー", meaning = "taxi" },

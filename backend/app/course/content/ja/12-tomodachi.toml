@@ -48,24 +48,28 @@ term = "ううん"
 meaning = "nah, no (casual)"
 example = "ううん、今日は 食べない。"
 example_en = "No, I'm not eating today."
+accept = ["いや"]
 
 [[words]]
 term = "ほんとう"
 meaning = "true; really?"
 example = "ほんとうですか。"
 example_en = "Is that true?"
+accept = ["ほんと"]
 
 [[words]]
 term = "ざんねん"
 meaning = "too bad, a pity"
 example = "そうですか。ざんねんです。"
 example_en = "I see. That's too bad."
+accept = ["ざんねんです"]
 
 [[words]]
 term = "またね"
 meaning = "see you! (casual goodbye)"
 example = "うん、またね。"
 example_en = "Yeah, see you!"
+accept = ["じゃあね"]
 
 [[words]]
 term = "思う"
@@ -73,6 +77,7 @@ reading = "おもう"
 meaning = "to think"
 example = "わたしも そう 思う。"
 example_en = "I think so too."
+accept = ["思います", "かんがえる", "かんがえます"]
 
 [[words]]
 term = "来る"
@@ -80,6 +85,7 @@ reading = "くる"
 meaning = "to come"
 example = "ケンも パーティーに 来る？"
 example_en = "Is Ken coming to the party too?"
+accept = ["来ます"]
 
 [[words]]
 term = "今日"
@@ -136,18 +142,18 @@ en = "I don't have any money today."
 explain = "The plain negative of ある is just ない."
 
 [[grammar.practice]]
-sentence = "「今日 来る？」「ううん、___。」"
+sentence = "「ケンは 今日 来る？」「ううん、___。」"
 options = ["来ない", "来る"]
 answer = 0
-en = "Are you coming today? — No, I'm not coming."
-explain = "ううん (no) goes with the negative: 来ない (said こない)."
+en = "Is Ken coming today? — No, he isn't."
+explain = "ううん (no) goes with the negative: 来ない (said こない). About yourself, you would say 行かない."
 
 [[grammar]]
 title = "〜と 思います - I think…"
 explanation = """
 To say what you think, put the **plain form** before **と 思います**: *来ると 思います* \
 (I think he'll come), *来ないと 思います* (I don't think he'll come). An い-adjective goes \
-straight in: *高いと 思います*. After a noun, add **だ**: *休みだと 思います*. \
+straight in: *高いと 思います*. After a noun or a な-adjective, add **だ**: *休みだと 思います*. \
 With friends, just say **と 思う**.
 """
 examples = [
@@ -174,16 +180,19 @@ explain = "What you think is marked with と."
 text = "パーティーに 来る？"
 en = "(to a friend) Are you coming to the party?"
 tokens = ["パーティー", "に", "来る"]
+accept = ["パーティー、来る？", "パーティーに 来るの？"]
 
 [[phrases]]
 text = "うん、行く。"
 en = "Yeah, I'm going."
 tokens = ["うん", "行く"]
+accept = ["うん、行くよ。"]
 
 [[phrases]]
 text = "ううん、今日は 行かない。"
 en = "Nah, I'm not going today."
 tokens = ["ううん", "今日", "は", "行かない"]
+accept = ["ううん、今日は 行かないよ。", "いや、今日は 行かない。"]
 
 [[phrases]]
 text = "たぶん 来ると 思います。"
@@ -195,7 +204,7 @@ accept = ["たぶん 来ると 思う。", "来ると 思います。"]
 text = "ほんとう？ ざんねん！"
 en = "Really? Too bad!"
 tokens = ["ほんとう", "ざんねん"]
-accept = ["ほんとうですか。ざんねんです。"]
+accept = ["ほんとうですか。ざんねんです。", "ほんとう？ ざんねんだね。", "ほんとうに？ ざんねん！"]
 
 [[dialogue]]
 speaker = "ケン"

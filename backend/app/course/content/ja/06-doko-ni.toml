@@ -59,18 +59,21 @@ term = "あります"
 meaning = "there is, to be (things)"
 example = "かばんに 本が あります。"
 example_en = "There's a book in the bag."
+accept = ["ある"]
 
 [[words]]
 term = "います"
 meaning = "there is, to be (people, animals)"
 example = "先生は がっこうに います。"
 example_en = "The teacher is at school."
+accept = ["いる"]
 
 [[words]]
 term = "トイレ"
 meaning = "toilet, restroom"
 example = "トイレは どこに ありますか。"
 example_en = "Where is the restroom?"
+accept = ["おてあらい"]
 
 [[words]]
 term = "つくえ"
@@ -130,6 +133,7 @@ term = "となり"
 meaning = "next to"
 example = "先生の となりに 学生が います。"
 example_en = "There's a student next to the teacher."
+accept = ["よこ"]
 
 [[grammar]]
 title = "あります and います"
@@ -193,17 +197,17 @@ en = "The dog is behind the teacher."
 explain = "後ろ (うしろ) = behind."
 
 [[grammar.practice]]
-sentence = "本は かばんの 中___ あります。"
+sentence = "いぬは 先生の となり___ います。"
 options = ["に", "を"]
 answer = 0
-en = "The book is in the bag."
+en = "The dog is next to the teacher."
 explain = "The place takes に."
 
 [[phrases]]
 text = "トイレは どこに ありますか。"
 en = "Where is the restroom?"
 tokens = ["トイレ", "は", "どこ", "に", "あります", "か"]
-accept = ["トイレは どこですか。", "すみません、トイレは どこに ありますか。"]
+accept = ["トイレは どこですか。", "すみません、トイレは どこに ありますか。", "すみません、トイレは どこですか。", "おてあらいは どこですか。", "おてあらいは どこに ありますか。"]
 
 [[phrases]]
 text = "ねこは つくえの 下に います。"
@@ -227,7 +231,7 @@ accept = ["先生は どこですか。"]
 text = "がっこうの 前に います。"
 en = "I'm in front of the school."
 tokens = ["がっこう", "の", "前", "に", "います"]
-accept = ["わたしは がっこうの 前に います。"]
+accept = ["わたしは がっこうの 前に います。", "がっこうの 前です。", "いま がっこうの 前に います。"]
 
 [[dialogue]]
 speaker = "ケン"

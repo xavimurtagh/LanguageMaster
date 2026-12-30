@@ -47,18 +47,21 @@ term = "かばん"
 meaning = "bag"
 example = "これは かばんです。"
 example_en = "This is a bag."
+accept = ["バッグ"]
 
 [[words]]
 term = "みず"
 meaning = "water"
 example = "みずを ください。"
 example_en = "Water, please."
+accept = ["おみず"]
 
 [[words]]
 term = "おちゃ"
 meaning = "(green) tea"
 example = "おちゃを ください。"
 example_en = "Tea, please."
+accept = ["りょくちゃ"]
 
 [[words]]
 term = "の"
@@ -71,6 +74,7 @@ term = "だれ"
 meaning = "who"
 example = "あれは だれですか。"
 example_en = "Who is that?"
+accept = ["どなた"]
 
 [[words]]
 term = "ください"
@@ -123,26 +127,31 @@ explain = "わたしの = my."
 text = "これは なんですか。"
 en = "What is this?"
 tokens = ["これ", "は", "なん", "です", "か"]
+accept = ["これ、なんですか。"]
 
 [[phrases]]
 text = "それは ペンです。"
 en = "That is a pen."
 tokens = ["それ", "は", "ペン", "です"]
+accept = ["あれは ペンです。"]
 
 [[phrases]]
 text = "わたしの ほんです。"
 en = "It's my book."
 tokens = ["わたし", "の", "ほん", "です"]
+accept = ["それは わたしの ほんです。", "これは わたしの ほんです。"]
 
 [[phrases]]
 text = "おちゃを ください。"
 en = "Tea, please."
 tokens = ["おちゃ", "を", "ください"]
+accept = ["おちゃ、ください。", "おちゃを おねがいします。", "おちゃ、おねがいします。"]
 
 [[phrases]]
 text = "あれは だれですか。"
 en = "Who is that?"
 tokens = ["あれ", "は", "だれ", "です", "か"]
+accept = ["それは だれですか。", "あの ひとは だれですか。", "あの ひとは どなたですか。"]
 
 [[dialogue]]
 speaker = "ケン"

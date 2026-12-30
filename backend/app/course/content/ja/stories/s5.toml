@@ -67,7 +67,7 @@ glossed = [["も", "too, also"]]
 [[questions]]
 text = "これは だれの めいしですか。"
 en = "Whose business card is this?"
-options = ["たなかさんの めいしです", "アナさんの めいしです", "けんさんの めいしです"]
+options = ["たなかさんの めいしです", "アナさんの めいしです", "ケンさんの めいしです"]
 panel = 1
 
 [[questions]]

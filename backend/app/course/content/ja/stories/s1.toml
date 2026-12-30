@@ -68,7 +68,7 @@ options = ["いいえ、がくせいです", "はい、せんせいです"]
 panel = 5
 
 [[questions]]
-text = "これは あさですか、よるですか。"
+text = "あさですか、よるですか。"
 en = "Is it morning or night?"
 options = ["あさです", "よるです"]
 panel = 0

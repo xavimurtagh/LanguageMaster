@@ -83,6 +83,7 @@ term = "いくら"
 meaning = "how much (price)"
 example = "これは いくらですか。"
 example_en = "How much is this?"
+accept = ["おいくら"]
 
 [[words]]
 term = "〜円"
@@ -115,6 +116,7 @@ term = "ぜんぶで"
 meaning = "all together, in total"
 example = "ぜんぶで 八百円です。"
 example_en = "It's 800 yen all together."
+accept = ["あわせて"]
 
 [[words]]
 term = "いらっしゃいませ"
@@ -151,6 +153,7 @@ term = "おねがいします"
 meaning = "please (when ordering or asking)"
 example = "おちゃを おねがいします。"
 example_en = "Tea, please."
+accept = ["ください"]
 
 [[grammar]]
 title = "Numbers up to 10,000"
@@ -226,28 +229,31 @@ explain = "と joins two nouns: A と B."
 text = "これは いくらですか。"
 en = "How much is this?"
 tokens = ["これ", "は", "いくら", "です", "か"]
-accept = ["これ、いくらですか。"]
+accept = ["これ、いくらですか。", "いくらですか。", "これは おいくらですか。"]
 
 [[phrases]]
 text = "この ペンは いくらですか。"
 en = "How much is this pen?"
 tokens = ["この", "ペン", "は", "いくら", "です", "か"]
+accept = ["この ペン、いくらですか。", "この ペンは おいくらですか。"]
 
 [[phrases]]
 text = "三百五十円です。"
 en = "It's 350 yen."
 tokens = ["三百", "五十", "円", "です"]
+accept = ["それは 三百五十円です。"]
 
 [[phrases]]
 text = "コーヒーと パンを ください。"
 en = "Coffee and bread, please."
 tokens = ["コーヒー", "と", "パン", "を", "ください"]
-accept = ["コーヒーと パンを おねがいします。"]
+accept = ["コーヒーと パンを おねがいします。", "パンと コーヒーを ください。", "コーヒーと パン、ください。", "コーヒーと パン、おねがいします。"]
 
 [[phrases]]
 text = "ぜんぶで いくらですか。"
 en = "How much is it all together?"
 tokens = ["ぜんぶで", "いくら", "です", "か"]
+accept = ["ぜんぶで おいくらですか。"]
 
 [[dialogue]]
 speaker = "てんいん"

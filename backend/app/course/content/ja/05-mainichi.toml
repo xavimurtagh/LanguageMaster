@@ -91,6 +91,7 @@ term = "よる"
 meaning = "evening, night"
 example = "よる 十一時に ねます。"
 example_en = "I go to bed at eleven at night."
+accept = ["ばん"]
 
 [[words]]
 term = "まいにち"
@@ -103,12 +104,14 @@ term = "おきます"
 meaning = "to get up, to wake up"
 example = "六時に おきます。"
 example_en = "I get up at six."
+accept = ["おきる"]
 
 [[words]]
 term = "ねます"
 meaning = "to go to bed, to sleep"
 example = "十二時に ねます。"
 example_en = "I go to bed at twelve."
+accept = ["ねる"]
 
 [[words]]
 term = "食べます"
@@ -116,6 +119,7 @@ reading = "たべます"
 meaning = "to eat"
 example = "あさ パンを 食べます。"
 example_en = "I eat bread in the morning."
+accept = ["食べる"]
 
 [[words]]
 term = "飲みます"
@@ -123,6 +127,7 @@ reading = "のみます"
 meaning = "to drink"
 example = "たなかさんは 日本人です。まいにち おちゃを 飲みます。"
 example_en = "Mr./Ms. Tanaka is Japanese. They drink tea every day."
+accept = ["飲む"]
 
 [[words]]
 term = "行きます"
@@ -130,12 +135,14 @@ reading = "いきます"
 meaning = "to go"
 example = "八時に がっこうへ 行きます。"
 example_en = "I go to school at eight."
+accept = ["行く"]
 
 [[words]]
 term = "かえります"
 meaning = "to go home, to return"
 example = "まいにち 五時に かえります。"
 example_en = "I go home at five every day."
+accept = ["かえる", "もどります", "もどる"]
 
 [[grammar]]
 title = "Verbs: 〜ます and 〜ません"
@@ -194,10 +201,10 @@ explain = "A clock time takes に."
 
 [[grammar.practice]]
 sentence = "十一時___に ねます。"
-options = ["はん", "十分"]
+options = ["はん", "五分"]
 answer = 0
 en = "I go to bed at 11:30."
-explain = "はん = half past (:30); 十分 would be 11:10."
+explain = "はん = half past (:30); 五分 would be 11:05."
 
 [[grammar.practice]]
 sentence = "日本___ 行きます。"
@@ -210,7 +217,7 @@ explain = "The place you go to takes へ (or に)."
 text = "すみません、何時ですか。"
 en = "Excuse me, what time is it?"
 tokens = ["すみません", "何時", "です", "か"]
-accept = ["何時ですか。"]
+accept = ["何時ですか。", "すみません、いま 何時ですか。"]
 
 [[phrases]]
 text = "六時に おきます。"
@@ -222,12 +229,13 @@ accept = ["わたしは 六時に おきます。"]
 text = "まいにち コーヒーを 飲みます。"
 en = "I drink coffee every day."
 tokens = ["まいにち", "コーヒー", "を", "飲みます"]
-accept = ["わたしは まいにち コーヒーを 飲みます。"]
+accept = ["わたしは まいにち コーヒーを 飲みます。", "コーヒーを まいにち 飲みます。"]
 
 [[phrases]]
 text = "何を 食べますか。"
 en = "What will you eat?"
-tokens = ["何", "を", "食べます", "か"]
+tokens = ["何を", "食べます", "か"]
+accept = ["あなたは 何を 食べますか。"]
 
 [[phrases]]
 text = "日本へ 行きます。"

@@ -48,6 +48,7 @@ reading = "げつようび"
 meaning = "Monday"
 example = "月曜日に がっこうへ 行きます。"
 example_en = "I go to school on Monday."
+accept = ["げつよう"]
 
 [[words]]
 term = "火曜日"
@@ -55,6 +56,7 @@ reading = "かようび"
 meaning = "Tuesday"
 example = "火曜日は がっこうへ 行きませんでした。"
 example_en = "I didn't go to school on Tuesday."
+accept = ["かよう"]
 
 [[words]]
 term = "水曜日"
@@ -62,6 +64,7 @@ reading = "すいようび"
 meaning = "Wednesday"
 example = "水曜日は 七時に おきました。"
 example_en = "On Wednesday I got up at seven."
+accept = ["すいよう"]
 
 [[words]]
 term = "木曜日"
@@ -69,6 +72,7 @@ reading = "もくようび"
 meaning = "Thursday"
 example = "木曜日は 十一時に ねました。"
 example_en = "On Thursday I went to bed at eleven."
+accept = ["もくよう"]
 
 [[words]]
 term = "金曜日"
@@ -76,6 +80,7 @@ reading = "きんようび"
 meaning = "Friday"
 example = "金曜日に 日本の おちゃを 飲みました。"
 example_en = "On Friday I drank Japanese tea."
+accept = ["きんよう"]
 
 [[words]]
 term = "土曜日"
@@ -83,6 +88,7 @@ reading = "どようび"
 meaning = "Saturday"
 example = "土曜日に えいがを みました。"
 example_en = "I saw a movie on Saturday."
+accept = ["どよう"]
 
 [[words]]
 term = "日曜日"
@@ -90,12 +96,14 @@ reading = "にちようび"
 meaning = "Sunday"
 example = "日曜日は 何も しませんでした。"
 example_en = "I didn't do anything on Sunday."
+accept = ["にちよう"]
 
 [[words]]
 term = "します"
 meaning = "to do"
 example = "日曜日に テニスを します。"
 example_en = "I play tennis on Sunday."
+accept = ["する", "やります", "やる"]
 
 [[words]]
 term = "しゅうまつ"
@@ -187,8 +195,8 @@ explain = "An invitation is 〜ませんか; ませんでした is the past."
 [[phrases]]
 text = "しゅうまつは 何を しましたか。"
 en = "What did you do on the weekend?"
-tokens = ["しゅうまつ", "は", "何", "を", "しました", "か"]
-accept = ["しゅうまつに 何を しましたか。"]
+tokens = ["しゅうまつ", "は", "何を", "しました", "か"]
+accept = ["しゅうまつに 何を しましたか。", "しゅうまつ、何を しましたか。"]
 
 [[phrases]]
 text = "土曜日に えいがを みました。"
@@ -205,6 +213,7 @@ tokens = ["いっしょに", "行きません", "か"]
 text = "いいですね。行きましょう。"
 en = "Sounds good. Let's go."
 tokens = ["いいです", "ね", "行きましょう"]
+accept = ["いいですね。いっしょに 行きましょう。"]
 
 [[phrases]]
 text = "きのうは 日曜日でした。"

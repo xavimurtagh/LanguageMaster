@@ -1,0 +1,108 @@
+# Review of the Japanese
+
+Read by Claude, line by line: first without the English, then with it. No native speaker has read this, and nobody
+listened to the audio. The questions left for a native speaker are in part 2.
+
+## 1. What was changed
+
+**Wrong**: a rule, a dictionary entry or the course itself says so. **Odd**: correct, but doubtful.
+**Accept**: a normal answer that was marked wrong. Line ids are the ones `scripts/content_sheet.py` prints, counting from 0.
+Rules without a link are Claude's own knowledge of standard grammar, not looked up.
+
+| Line | Was | Now | Why | Label |
+|---|---|---|---|---|
+| ja-12.grammar[0].practice[2] | 「今日 来る？」「ううん、来ない。」 = "No, I'm not coming" | 「ケンは 今日 来る？」「ううん、来ない。」 | 来る is movement towards the speaker. About yourself you answer 行く / 行かない, as the unit's own dialogue does. The explanation now says so | Wrong |
+| ja-05.grammar[1].practice[1] | option 十分 | option 五分 | On a tile of its own, the furigana showed 十分 as じゅうぶん ("enough"), not じゅっぷん | Wrong |
+| ja-06.grammar[1].practice[2] | 本は かばんの 中___ あります | いぬは 先生の となり___ います | Before the gap, the furigana showed 中 as ちゅう, not なか | Wrong |
+| ja-14.grammar[1].practice[2] | option 何 | option なに | On its own, the furigana showed なん; before が it is なに | Wrong |
+| ja-05.phrases[3], ja-09.phrases[0], ja-10.phrases[4] | tiles 何 + を | one tile 何を | The tile showed なん, the sentence なに | Wrong |
+| ja-01.words[8].example | すみません、なまえは？ | すみません、おなまえは？ | Asking a stranger's name takes お, as story 3 does | Wrong |
+| ja-08.grammar[1].practice[1] | アナさんも 学生です | ゆみさんも 学生です | Ana works at a company (unit 11, stories 5 and 9); Yumi is the student (unit 1, story 1) | Wrong |
+| ja-01.words[11].example, grammar[0].examples[1] | たなかさんは せんせいです | やまださんは せんせいです | Tanaka is Ana's contact at work (stories 5 and 9) | Wrong |
+| ja-12.grammar[1] | "After a noun, add だ" | "After a noun or a な-adjective, add だ" | きれいだと 思います needs it too | Wrong |
+| ja-s8.questions[2] | wrong option 本が あります | ペンが あります | Ken's mother says これは 本です, so two options could be defended | Wrong |
+| ja-s5.questions[0] | けんさん | ケンさん | From unit 3 on, his name is in katakana | Wrong |
+| ja-s1.questions[1] | これは あさですか、よるですか | あさですか、よるですか | The time of day needs no これは | Odd |
+| ja-01 (three examples) | どうもありがとう…, わたしはがくせい…, たなかさんはせんせい… | With spaces between the phrases | The course puts them everywhere else | Wrong |
+| kana シ, sets.k2.intro | "Three drops falling down to the right"; "シ's dots fall to the right" | Two short marks on the left, a long stroke sweeping **up** | The direction of the long stroke is what tells シ from ツ | Wrong |
+| kana ほ | "a **house**'s frame: ho" | "a **home**'s frame: ho" | *House* starts with "hau", not ほ | Wrong |
+| kana へ, ヘ | "as in a **hill**: he" | "where a **hen** sits: he" | *Hill* points to ひ | Wrong |
+| kana い | "like two letters 'i'" | "Two **eels** …: i (said 'ee')" | An English speaker calls that letter "eye" | Wrong |
+| 57 phrases in units 1–14 | none or few | more accepted answers | See below | Accept |
+| Words in units 1–14 | none had an accepted alternative | 82 now do | See below | Accept |
+
+**What is accepted now**
+
+- **Phrases:** the same sentence with or without わたしは / あなたは; everyday dropping of を, は and も; another order (パンと コーヒーを);
+  おねがいします next to ください; いくら / おいくら; じゃないです / では ありません; ありがとう for "Thank you."; 天気が いいですね for "Nice weather today".
+- **Words:** the plain form of the verbs (食べる for "to eat"), and other right words: ばん, よこ, どなた, さよなら, どっち, しろ for "white", げつよう for "Monday".
+  These lists are Claude's own knowledge, not looked up word by word.
+
+**The same mistakes, again and again**
+
+1. **Too few accepted answers.** By far the most common. Japanese drops what is clear, and a learner who did so was marked wrong.
+   Someone who typed *taberu* for "to eat" was wrong too.
+2. **Furigana on a piece of a sentence.** 何, 中 and 十分 have several readings, and the app reads each tile, option and gap sentence
+   without its neighbours. The cases in the course are worked around; the cause is in the shared code (part 4).
+3. **Memory hooks chosen by spelling, not by sound** (*house*, *hill*, the letter *i*).
+
+## 2. For a native speaker
+
+About 20 minutes. For each line: would you say it there? If not, what would you say?
+
+| | Line | Situation | Doubt | Suggestion |
+|---|---|---|---|---|
+| 1 | あれは だれですか。 | Asking about a person further away (unit 3; also a photo in story 4 and a singer in story 6) | Rude about a person who is really there? | あの 人は だれですか。 |
+| 2 | おちゃです。プレゼントです。どうぞ。 | A shop assistant gives a customer a free tea | A shop would say サービス? | おちゃです。サービスです。 |
+| 3 | もういちど ゆっくり 話して ください。 | You didn't catch what someone said | 話して or 言って? | もういちど ゆっくり 言って ください。 |
+| 4 | じゃあ、あかい かばんを 一つ ください。 | Choosing the red bag instead of the white one | 一つ for a single bag you point at | じゃあ、あかいのを ください。 |
+| 5 | はい、いいですね。飲みましょう。 | Accepting an invitation to coffee | はい and the repeated verb | いいですね。ぜひ。 |
+| 6 | とても すきです！ | Ken sees sweets and loves them | Stiff for an excited person | だいすきです！ |
+| 7 | せんせい、さようなら。 | Taught as *the* word for "goodbye" | Do adults say it? | しつれいします。 / じゃあ、また。 |
+| 8 | たなかさんは にほんじんですか。 | Ana asks someone called Tanaka, on first meeting | Odd with that name? | another question |
+| 9 | どこから きましたか。 | Small talk with someone new | Blunt? | どちらから？ / おくには どちらですか。 |
+| 10 | コーヒーが きらいです。 | Saying what you dislike | Too strong for daily use? | コーヒーは ちょっと にがてです。 |
+| 11 | すみません、土曜日は ちょっと。 | Turning down an invitation | Enough by itself? | すみません、土曜日は ちょっと…。 |
+| 12 | アナさんですか。すみません、よやくは ありません。 | Hotel reception to a guest | Too plain: *さま*? | アナさまですね。もうしわけ ありません。 |
+| 13 | いらっしゃいませ。おなまえは？ | Hotel reception | Too short? | おなまえを おねがいします。 |
+| 14 | あれです。おちゃを どうぞ。 | Reception points out another hotel | あれ or あそこ? | あそこです。 |
+| 15 | ケンの おかあさん「はじめまして。…よろしくおねがいします。」 | A mother to her son's friend, at home | Too formal? | いらっしゃい。 |
+| 16 | はい、そうです。 | "Are you Japanese?" | Fine; or simply はい? | はい。 |
+| 17 | わたしの かばんは どこに ありますか。 | Asking a friend at home | わたしの needed? | かばんは どこですか。 |
+| 18 | いぬは 中に 入っては いけません。 | "Dogs must not come inside" | Who says this? | いぬは 入れません。 |
+| 19 | なまえを 書いて ください。 | To another adult | Without お? | おなまえを 書いて ください。 |
+| 20 | はい、ありました！ | Station staff finds the umbrella | | ありましたよ！ |
+| 21 | わたしの かさが ありません。 | At lost property | Or "I lost it"? | かさを なくしました。 |
+| 22 | いいえ、まだ ありません。 | "Have you climbed Mt Fuji?" | | いいえ、まだです。 / いいえ、ないです。 |
+| 23 | おんせんにも 入りました。 | "I bathed in a hot spring in Tokyo too" | Clear that it was in Tokyo? | そこで おんせんにも 入りました。 |
+| 24 | ほんとう？ ざんねん。 | A friend can't come | | えー、ざんねん。 |
+| 25 | うん、アナは 来ると 思う。 | About a friend, among friends | と 思う stiff? | うん、たぶん 来るよ。 |
+| 26 | 本の タイトルは 何ですか。 | Asking what someone is reading | | なんという 本ですか。 |
+| 27 | わたしの いぬは 小さいです。 | About your pet | わたしの or うちの? | うちの いぬ |
+| 28 | コーヒーと おちゃと どちらが いいですか。 | Offering a drink | | コーヒーと おちゃ、どちらが いいですか。 |
+| 29 | パンを 四つ 食べます。 | Counting bread rolls | 四つ or 四こ? | 四こ |
+
+## 3. What was read, and what wasn't
+
+- **Read:** all 14 units, 10 stories, the kana words and the memory hooks: 1,167 Japanese lines, and the same again with the English and
+  the answers (2,089). Every reading the furigana gives to a kanji, the romaji of the units and stories, and by script whether tiles, answers and gap
+  sentences get the same reading as the whole sentence.
+- **Changed:** the lines in the table; 139 lists of accepted answers (57 phrases, 82 words).
+- **Not checked:** the audio, and the learner's recorded speech; whether lines sound natural to a native ear (part 2);
+  the app on screen, so also whether a memory hook fits the drawn shape; the Japanese outside the course (chat with Kai, the Read page).
+- **Not certain:** two web searches, on あれは だれですか and on サービスです, settled nothing, so those lines went to part 2 unchanged.
+- `docs/METHOD_TEST.md` and `docs/LEARNER_TEST.md` contain no Japanese.
+
+## 4. For the shared code and the other docs (not changed here)
+
+1. **Yes passes for no.** `answers.py` forgives long vowels, so *un* (yes) counts as "almost" for *ううん* (no), and the other way round. Long vowels
+   that make another word should be wrong.
+2. **Another word passes as a typo.** One letter off counts as "almost": それは なんですか for これは なんですか, わたしが for わたしは. In Japanese
+   that letter is often the thing being tested. Particles and これ / それ / あれ should be excepted.
+3. **Furigana without context.** `exercises.py` reads tiles, options and gap sentences piece by piece. Reading the full sentence and cutting it up
+   would fix 何, 中, 上 and 十分 for good. A test could compare the pieces with the whole, as was done by hand here.
+4. **Romaji spacing.** "dou mo arigatou", "ka sa" (かさ), "oyoi da", "ni mo" (にも), "dou shimashitaka", but "arigatou gozaimasu" next to "ohayougozaimasu".
+5. **British and American English** are mixed: the units say *movie* and *color*, the stories *film* and *Mum*.
+6. **`docs/HANDOFF.md`** says that every dialogue has 4 lines, the learner's being 2 and 4. ja-02 has 3.
+7. **`docs/CONTENT_REVIEW.md` and `docs/HANDOFF.md`** name an older branch than the one with the newest work.
+8. **The tests didn't start** in this session until `backports.zstd` was installed: it is in `pyproject.toml`, but was missing from the environment.

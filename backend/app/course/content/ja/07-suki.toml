@@ -89,12 +89,14 @@ term = "すき"
 meaning = "liked: Aが すきです = I like A"
 example = "ねこが すきです。"
 example_en = "I like cats."
+accept = ["すきです"]
 
 [[words]]
 term = "きらい"
 meaning = "disliked: Aが きらいです = I dislike A"
 example = "コーヒーが きらいです。"
 example_en = "I dislike coffee."
+accept = ["きらいです"]
 
 [[words]]
 term = "おいしい"
@@ -113,6 +115,7 @@ term = "とても"
 meaning = "very"
 example = "この おちゃは とても おいしいです。"
 example_en = "This tea is very tasty."
+accept = ["すごく"]
 
 [[words]]
 term = "あまり"
@@ -198,7 +201,7 @@ accept = ["わたしは ねこが すきです。"]
 text = "コーヒーは あまり すきじゃないです。"
 en = "I don't like coffee very much."
 tokens = ["コーヒー", "は", "あまり", "すき", "じゃないです"]
-accept = ["コーヒーが あまり すきじゃないです。", "コーヒーは あまり すきじゃ ありません。"]
+accept = ["コーヒーが あまり すきじゃないです。", "コーヒーは あまり すきじゃ ありません。", "わたしは コーヒーが あまり すきじゃないです。", "わたしは コーヒーは あまり すきじゃないです。", "コーヒーが あまり すきじゃ ありません。", "コーヒーは あまり すきでは ありません。"]
 
 [[phrases]]
 text = "この かばんは 高いです。"
@@ -215,6 +218,7 @@ accept = ["この 本は 高く ありません。"]
 text = "とても おいしいです。"
 en = "It's very tasty."
 tokens = ["とても", "おいしい", "です"]
+accept = ["すごく おいしいです。", "これは とても おいしいです。"]
 
 [[dialogue]]
 speaker = "ケン"

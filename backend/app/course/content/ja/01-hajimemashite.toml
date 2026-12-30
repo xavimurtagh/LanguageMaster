@@ -35,6 +35,7 @@ term = "わたし"
 meaning = "I, me"
 example = "わたしは ゆみです。"
 example_en = "I'm Yumi."
+accept = ["ぼく", "わたくし"]
 
 [[words]]
 term = "です"
@@ -47,36 +48,41 @@ term = "よろしくおねがいします"
 meaning = "pleased to meet you (lit. 'please treat me well')"
 example = "はじめまして。よろしくおねがいします。"
 example_en = "Nice to meet you. Pleased to meet you."
+accept = ["どうぞ よろしくおねがいします"]
 
 [[words]]
 term = "ありがとうございます"
 meaning = "thank you (polite)"
-example = "どうもありがとうございます。"
+example = "どうも ありがとうございます。"
 example_en = "Thank you very much."
+accept = ["どうも ありがとうございます"]
 
 [[words]]
 term = "すみません"
 meaning = "excuse me; sorry"
-example = "すみません、なまえは？"
+example = "すみません、おなまえは？"
 example_en = "Excuse me, your name?"
+accept = ["ごめんなさい"]
 
 [[words]]
 term = "さようなら"
 meaning = "goodbye"
 example = "せんせい、さようなら。"
 example_en = "Goodbye, teacher."
+accept = ["さよなら"]
 
 [[words]]
 term = "がくせい"
 meaning = "student"
-example = "わたしはがくせいです。"
+example = "わたしは がくせいです。"
 example_en = "I'm a student."
 
 [[words]]
 term = "せんせい"
 meaning = "teacher"
-example = "たなかさんはせんせいです。"
-example_en = "Mr./Ms. Tanaka is a teacher."
+example = "やまださんは せんせいです。"
+example_en = "Mr./Ms. Yamada is a teacher."
+accept = ["きょうし"]
 
 [[grammar]]
 title = "A は B です - A is B"
@@ -87,7 +93,7 @@ Once the topic is clear, Japanese drops it: just *ゆみです*.
 """
 examples = [
   ["わたしは ゆみです。", "I'm Yumi."],
-  ["たなかさんは せんせいです。", "Mr./Ms. Tanaka is a teacher."],
+  ["やまださんは せんせいです。", "Mr./Ms. Yamada is a teacher."],
 ]
 
 [[grammar.practice]]
@@ -124,13 +130,13 @@ explain = "Never add さん to your own name."
 text = "はじめまして、けんです。"
 en = "Nice to meet you, I'm Ken."
 tokens = ["はじめまして", "けん", "です"]
-accept = ["はじめまして、わたしは けんです。"]
+accept = ["はじめまして、わたしは けんです。", "はじめまして。わたしの なまえは けんです。"]
 
 [[phrases]]
 text = "わたしは ゆみです。"
 en = "I'm Yumi."
 tokens = ["わたし", "は", "ゆみ", "です"]
-accept = ["ゆみです。"]
+accept = ["ゆみです。", "わたしの なまえは ゆみです。"]
 
 [[phrases]]
 text = "わたしは がくせいです。"
@@ -142,11 +148,13 @@ accept = ["がくせいです。"]
 text = "よろしくおねがいします。"
 en = "Pleased to meet you."
 tokens = ["よろしく", "おねがいします"]
+accept = ["どうぞ よろしくおねがいします。", "はじめまして。"]
 
 [[phrases]]
 text = "ありがとうございます。"
 en = "Thank you."
 tokens = ["ありがとう", "ございます"]
+accept = ["ありがとう。", "どうも ありがとうございます。"]
 
 [[dialogue]]
 speaker = "けん"

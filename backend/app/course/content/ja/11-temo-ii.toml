@@ -30,6 +30,7 @@ reading = "はいります"
 meaning = "to enter, to go in"
 example = "入っても いいですか。"
 example_en = "May I come in?"
+accept = ["入る"]
 
 [[words]]
 term = "出ます"
@@ -37,12 +38,14 @@ reading = "でます"
 meaning = "to leave, to go out"
 example = "八時に かいしゃを 出ます。"
 example_en = "I leave the office at eight."
+accept = ["出る", "でかけます", "でかける"]
 
 [[words]]
 term = "すわります"
 meaning = "to sit down"
 example = "すわっても いいですか。"
 example_en = "May I sit down?"
+accept = ["すわる"]
 
 [[words]]
 term = "しゃしん"
@@ -55,6 +58,7 @@ term = "とります"
 meaning = "to take (a photo)"
 example = "しゃしんを とっても いいですか。"
 example_en = "May I take a photo?"
+accept = ["とる"]
 
 [[words]]
 term = "どうぞ"
@@ -68,6 +72,7 @@ reading = "やすみます"
 meaning = "to rest; to take time off"
 example = "金曜日は かいしゃを 休みます。"
 example_en = "I'm taking Friday off work."
+accept = ["休む"]
 
 [[words]]
 term = "休み"
@@ -75,6 +80,7 @@ reading = "やすみ"
 meaning = "day off, holiday"
 example = "日曜日は 休みです。"
 example_en = "Sunday is my day off."
+accept = ["お休み", "きゅうじつ"]
 
 [[words]]
 term = "かいしゃ"
@@ -87,18 +93,21 @@ term = "すみます"
 meaning = "to live (somewhere)"
 example = "わたしは おおさかに すんでいます。"
 example_en = "I live in Osaka."
+accept = ["すむ", "すんでいます"]
 
 [[words]]
 term = "けっこんします"
 meaning = "to get married"
 example = "たなかさんは けっこんしています。"
 example_en = "Mr./Ms. Tanaka is married."
+accept = ["けっこんする"]
 
 [[words]]
 term = "しります"
 meaning = "to get to know (しっています = know)"
 example = "やまださんを しっていますか。"
 example_en = "Do you know Mr./Ms. Yamada?"
+accept = ["しる", "しっています"]
 
 [[grammar]]
 title = "〜ても いいですか / 〜ては いけません"
@@ -173,26 +182,31 @@ explain = "The negative of しっています is しりません."
 text = "入っても いいですか。"
 en = "May I come in?"
 tokens = ["入って", "も", "いいです", "か"]
+accept = ["入って いいですか。"]
 
 [[phrases]]
 text = "すわっても いいですか。"
 en = "May I sit down?"
 tokens = ["すわって", "も", "いいです", "か"]
+accept = ["すわって いいですか。", "ここに すわっても いいですか。"]
 
 [[phrases]]
 text = "しゃしんを とっても いいですか。"
 en = "May I take a photo?"
 tokens = ["しゃしん", "を", "とって", "も", "いいです", "か"]
+accept = ["しゃしんを とって いいですか。", "しゃしん、とっても いいですか。"]
 
 [[phrases]]
 text = "はい、どうぞ。"
 en = "Yes, go ahead."
 tokens = ["はい", "どうぞ"]
+accept = ["ええ、どうぞ。", "どうぞ。"]
 
 [[phrases]]
 text = "どこに すんでいますか。"
 en = "Where do you live?"
 tokens = ["どこ", "に", "すんでいます", "か"]
+accept = ["どちらに すんでいますか。", "あなたは どこに すんでいますか。"]
 
 [[dialogue]]
 speaker = "たなか"

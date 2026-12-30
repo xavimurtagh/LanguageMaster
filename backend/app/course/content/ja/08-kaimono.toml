@@ -36,6 +36,7 @@ reading = "ひとつ"
 meaning = "one (thing)"
 example = "これを 一つ ください。"
 example_en = "One of these, please."
+accept = ["いっこ"]
 
 [[words]]
 term = "二つ"
@@ -43,6 +44,7 @@ reading = "ふたつ"
 meaning = "two (things)"
 example = "パンを 二つ ください。"
 example_en = "Two pieces of bread, please."
+accept = ["にこ"]
 
 [[words]]
 term = "三つ"
@@ -50,6 +52,7 @@ reading = "みっつ"
 meaning = "three (things)"
 example = "コーヒーを 三つ おねがいします。"
 example_en = "Three coffees, please."
+accept = ["さんこ"]
 
 [[words]]
 term = "四つ"
@@ -57,6 +60,7 @@ reading = "よっつ"
 meaning = "four (things)"
 example = "パンを 四つ 食べます。"
 example_en = "I eat four pieces of bread."
+accept = ["よんこ"]
 
 [[words]]
 term = "五つ"
@@ -64,12 +68,14 @@ reading = "いつつ"
 meaning = "five (things)"
 example = "これを 五つ ください。"
 example_en = "Five of these, please."
+accept = ["ごこ"]
 
 [[words]]
 term = "いくつ"
 meaning = "how many"
 example = "パンを いくつ 食べますか。"
 example_en = "How many pieces of bread will you eat?"
+accept = ["なんこ"]
 
 [[words]]
 term = "白い"
@@ -77,24 +83,28 @@ reading = "しろい"
 meaning = "white"
 example = "白い かばんが すきです。"
 example_en = "I like white bags."
+accept = ["しろ"]
 
 [[words]]
 term = "くろい"
 meaning = "black"
 example = "くろい ねこが います。"
 example_en = "There's a black cat."
+accept = ["くろ"]
 
 [[words]]
 term = "あかい"
 meaning = "red"
 example = "あかい かさは ありますか。"
 example_en = "Do you have a red umbrella?"
+accept = ["あか"]
 
 [[words]]
 term = "あおい"
 meaning = "blue"
 example = "あおい ペンを ください。"
 example_en = "A blue pen, please."
+accept = ["あお"]
 
 [[words]]
 term = "かさ"
@@ -108,6 +118,7 @@ reading = "おかね"
 meaning = "money"
 example = "すみません、お金が ありません。"
 example_en = "Sorry, I don't have any money."
+accept = ["かね"]
 
 [[grammar]]
 title = "Counting things: 一つ、二つ…"
@@ -164,10 +175,10 @@ en = "A white umbrella, please."
 explain = "A color like 白い goes right before the noun."
 
 [[grammar.practice]]
-sentence = "わたしは 学生です。アナさん___ 学生です。"
+sentence = "わたしは 学生です。ゆみさん___ 学生です。"
 options = ["も", "を"]
 answer = 0
-en = "I'm a student. Ana is a student too."
+en = "I'm a student. Yumi is a student too."
 explain = "も = too, also; it takes the place of は."
 
 [[grammar.practice]]
@@ -181,29 +192,31 @@ explain = "も takes the place of を: コーヒーも."
 text = "これを 二つ ください。"
 en = "Two of these, please."
 tokens = ["これ", "を", "二つ", "ください"]
-accept = ["これを 二つ おねがいします。"]
+accept = ["これを 二つ おねがいします。", "これ、二つ ください。"]
 
 [[phrases]]
 text = "あかい かさは ありますか。"
 en = "Do you have a red umbrella?"
 tokens = ["あかい", "かさ", "は", "あります", "か"]
-accept = ["あかい かさが ありますか。"]
+accept = ["あかい かさが ありますか。", "あかい かさ、ありますか。"]
 
 [[phrases]]
 text = "ぜんぶで 千五百円です。"
 en = "It's 1,500 yen all together."
 tokens = ["ぜんぶで", "千", "五百", "円", "です"]
+accept = ["千五百円です。"]
 
 [[phrases]]
 text = "わたしも ねこが すきです。"
 en = "I like cats too."
 tokens = ["わたし", "も", "ねこ", "が", "すき", "です"]
+accept = ["ねこも すきです。"]
 
 [[phrases]]
 text = "お金が ありません。"
 en = "I don't have any money."
 tokens = ["お金", "が", "ありません"]
-accept = ["お金は ありません。"]
+accept = ["お金は ありません。", "わたしは お金が ありません。", "お金が ないです。"]
 
 [[dialogue]]
 speaker = "てんいん"

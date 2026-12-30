@@ -78,7 +78,7 @@ panel = 4
 [[questions]]
 text = "おかあさんの 後ろに 何が ありますか。"
 en = "What is behind Ken's mother?"
-options = ["おかしが あります", "本が あります", "かばんが あります"]
+options = ["おかしが あります", "ペンが あります", "かばんが あります"]
 panel = 7
 
 [turn]
