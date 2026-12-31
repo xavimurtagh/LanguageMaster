@@ -1,0 +1,133 @@
+id = "es-p16"
+order = 16
+after = 12
+level = "A2"
+title = "Verbos de cada día"
+title_en = "Everyday verbs"
+can_do = "Say most of what you do in a day"
+
+[[words]]
+term = "necesitar"
+meaning = "to need"
+accept = ["precisar"]
+example = "Necesito un café."
+example_en = "I need a coffee."
+
+[[words]]
+term = "hacer"
+meaning = "to do, to make"
+example = "¿Qué haces los sábados?"
+example_en = "What do you do on Saturdays?"
+
+[[words]]
+term = "ir"
+meaning = "to go"
+example = "Voy a la escuela a las ocho."
+example_en = "I go to school at eight."
+
+[[words]]
+term = "venir"
+meaning = "to come"
+example = "¿Vienes a mi casa hoy?"
+example_en = "Are you coming to my place today?"
+
+[[words]]
+term = "tomar"
+meaning = "to take; to have (a drink)"
+accept = ["beber", "coger", "agarrar"]
+example = "Tomo un café por la mañana."
+example_en = "I have a coffee in the morning."
+
+[[words]]
+term = "beber"
+meaning = "to drink"
+accept = ["tomar"]
+example = "Bebo mucha agua."
+example_en = "I drink a lot of water."
+
+[[words]]
+term = "buscar"
+meaning = "to look for"
+example = "Busco una farmacia."
+example_en = "I'm looking for a pharmacy."
+
+[[words]]
+term = "usar"
+meaning = "to use"
+accept = ["utilizar", "ocupar"]
+example = "¿Puedo usar tu teléfono?"
+example_en = "Can I use your phone?"
+
+[[words]]
+term = "entrar"
+meaning = "to go in, to enter"
+example = "¿Puedo entrar?"
+example_en = "Can I come in?"
+
+[[words]]
+term = "vender"
+meaning = "to sell"
+example = "Mi tío vende fruta en el mercado."
+example_en = "My uncle sells fruit at the market."
+
+[[words]]
+term = "entender"
+meaning = "to understand"
+accept = ["comprender"]
+example = "No entiendo la película."
+example_en = "I don't understand the movie."
+
+[[words]]
+term = "preguntar"
+meaning = "to ask (a question)"
+example = "Voy a preguntar en el hotel."
+example_en = "I'm going to ask at the hotel."
+
+[[words]]
+term = "cerrar"
+meaning = "to close"
+example = "La tienda cierra a las nueve."
+example_en = "The shop closes at nine."
+
+[[words]]
+term = "traer"
+meaning = "to bring"
+example = "¿Me trae la cuenta, por favor?"
+example_en = "Could you bring me the bill, please?"
+
+[[words]]
+term = "oír"
+meaning = "to hear"
+accept = ["escuchar"]
+example = "No oigo bien."
+example_en = "I can't hear well."
+
+[[words]]
+term = "cambiar"
+meaning = "to change"
+example = "Quiero cambiar de trabajo."
+example_en = "I want to change jobs."
+
+[[words]]
+term = "quedarse"
+meaning = "to stay"
+example = "Hoy me quedo en casa."
+example_en = "I'm staying home today."
+
+[[words]]
+term = "subir"
+meaning = "to go up"
+example = "Subo por la escalera."
+example_en = "I go up the stairs."
+
+[[words]]
+term = "bajar"
+meaning = "to go down"
+example = "Bajo a comprar pan."
+example_en = "I'm going down to buy bread."
+
+[[words]]
+term = "dejar"
+meaning = "to leave (a thing); to let"
+example = "Dejo las llaves en la mesa."
+example_en = "I leave the keys on the table."

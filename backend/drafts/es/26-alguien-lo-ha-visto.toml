@@ -1,0 +1,239 @@
+id = "es-26"
+order = 26
+level = "A2"
+title = "¿Alguien lo ha visto?"
+title_en = "Has anyone seen him?"
+can_do = "Ask about something you've lost, and describe it"
+
+[[words]]
+term = "alguien"
+meaning = "someone, anyone"
+example = "¿Hay alguien en casa?"
+example_en = "Is anyone at home?"
+
+[[words]]
+term = "nadie"
+meaning = "nobody, no one"
+example = "No hay nadie en el café."
+example_en = "There's nobody in the café."
+
+[[words]]
+term = "alguno"
+meaning = "some, any (one of them)"
+example = "¿Tienes alguna pregunta?"
+example_en = "Do you have any questions?"
+
+[[words]]
+term = "ninguno"
+meaning = "none, not a single one"
+example = "No tengo ninguna foto."
+example_en = "I don't have a single photo."
+
+[[words]]
+term = "ese"
+meaning = "that (near you)"
+example = "¿Cuánto cuesta ese vestido?"
+example_en = "How much is that dress?"
+
+[[words]]
+term = "aquel"
+meaning = "that (over there)"
+example = "Aquel edificio es muy viejo."
+example_en = "That building over there is very old."
+
+[[words]]
+term = "eso"
+meaning = "that (thing, idea)"
+example = "Eso no es verdad."
+example_en = "That isn't true."
+
+[[words]]
+term = "lo que"
+meaning = "what, the thing that"
+example = "No entiendo lo que dices."
+example_en = "I don't understand what you're saying."
+
+[[words]]
+term = "describir"
+meaning = "to describe"
+example = "¿Puedes describir la maleta?"
+example_en = "Can you describe the suitcase?"
+
+[[words]]
+term = "la mancha"
+meaning = "the spot, the stain"
+example = "Tiene una mancha blanca en la cara."
+example_en = "He has a white spot on his face."
+
+[[words]]
+term = "el cartel"
+meaning = "the poster, the sign"
+accept = ["el letrero", "el afiche", "el póster"]
+example = "Hay un cartel en la puerta."
+example_en = "There's a sign on the door."
+
+[[words]]
+term = "en ninguna parte"
+meaning = "nowhere, not anywhere"
+accept = ["en ningún lado", "en ningún sitio", "en ningún lugar", "por ningún lado"]
+example = "No está en ninguna parte."
+example_en = "It isn't anywhere."
+
+[[grammar]]
+title = "Alguien, nadie, algo, nada"
+explanation = """
+For people: **alguien** (someone), **nadie** (nobody). For things: **algo** (something), **nada** \
+(nothing). In Spanish two negatives are right: ***No** hay **nadie***. Only if *nadie* or *nada* \
+comes first does *no* disappear: *Nadie lo sabe.* For "some" and "not any" of a group use *alguno, \
+ninguno*; before a masculine word they lose the -o: *algún amigo, ningún problema*.
+"""
+examples = [
+  ["No veo a nadie.", "I can't see anybody."],
+  ["Nadie lo sabe.", "Nobody knows."],
+  ["No hay ningún problema.", "There's no problem at all."],
+]
+
+[[grammar.practice]]
+sentence = "No hay ___ en la calle."
+options = ["nadie", "alguien", "algo"]
+answer = 0
+en = "There's nobody in the street."
+explain = "No … nadie: two negatives."
+
+[[grammar.practice]]
+sentence = "¿Tienes ___ amigo en Perú?"
+options = ["algún", "alguno", "alguien"]
+answer = 0
+en = "Do you have any friends in Peru?"
+explain = "Before a masculine word → algún."
+
+[[grammar.practice]]
+sentence = "No encontré ___ en la maleta."
+options = ["nada", "algo", "alguien"]
+answer = 0
+en = "I didn't find anything in the suitcase."
+explain = "No … nada, for things."
+
+[[grammar]]
+title = "Este, ese, aquel"
+explanation = """
+Three distances: **este** (here, by me), **ese** (there, by you), **aquel** (over there, far from \
+both). They match the noun: *esa camisa, esos zapatos, aquella montaña*. For an idea, or a thing you \
+can't name, use **esto, eso, aquello**: *¿Qué es eso?* In everyday talk, *ese* often does the work of \
+*aquel*.
+"""
+examples = [
+  ["Quiero esa camisa, la roja.", "I want that shirt, the red one."],
+  ["Aquella casa es de Luis.", "That house over there is Luis's."],
+  ["¿Qué es eso?", "What's that?"],
+]
+
+[[grammar.practice]]
+sentence = "¿Ves ___ montaña, muy lejos?"
+options = ["aquella", "esta", "aquel"]
+answer = 0
+en = "Do you see that mountain, far away?"
+explain = "Far from both of us, la montaña → aquella."
+
+[[grammar.practice]]
+sentence = "¿Qué es ___ que tienes en la mano?"
+options = ["eso", "ese", "esa"]
+answer = 0
+en = "What's that you have in your hand?"
+explain = "A thing you can't name → eso."
+
+[[grammar.practice]]
+sentence = "Me gusta ___ camisa que llevas."
+options = ["esa", "ese", "eso"]
+answer = 0
+en = "I like that shirt you're wearing."
+explain = "Near you, la camisa → esa."
+
+[[grammar]]
+title = "The man who…, the thing that…"
+explanation = """
+**Que** adds a description to a person or a thing: *la señora **que** vive arriba* (the lady who \
+lives upstairs), *el libro **que** compré* (the book I bought). It is never dropped. **Lo que** means \
+"what" or "the thing that": ***Lo que** quiero es un café.*
+"""
+examples = [
+  ["La señora que vive arriba tiene un gato.", "The lady who lives upstairs has a cat."],
+  ["El libro que compré es genial.", "The book I bought is great."],
+  ["Eso es lo que quiero.", "That's what I want."],
+]
+
+[[grammar.practice]]
+sentence = "El hombre ___ está en la puerta es mi jefe."
+options = ["que", "lo que", "cuál"]
+answer = 0
+en = "The man at the door is my boss."
+explain = "Which man? The one who… → que."
+
+[[grammar.practice]]
+sentence = "No sé ___ quiere Eva."
+options = ["lo que", "que", "cuál"]
+answer = 0
+en = "I don't know what Eva wants."
+explain = "The thing that → lo que."
+
+[[grammar.practice]]
+sentence = "La película ___ vimos anoche fue genial."
+options = ["que", "lo que", "quién"]
+answer = 0
+en = "The movie we saw last night was great."
+explain = "English can drop \"that\"; Spanish can't."
+
+[[phrases]]
+text = "¿Alguien ha visto a mi gato?"
+en = "Has anyone seen my cat?"
+accept = ["¿Alguien ha visto mi gato?", "¿Alguien vio a mi gato?", "¿Alguien vio mi gato?", "¿Ha visto alguien a mi gato?"]
+
+[[phrases]]
+text = "No hay nadie en casa."
+en = "There's nobody at home."
+accept = ["En casa no hay nadie.", "No hay nadie en la casa.", "No está nadie en casa."]
+
+[[phrases]]
+text = "¿Qué es eso?"
+en = "What's that?"
+accept = ["¿Eso qué es?", "¿Y eso qué es?", "¿Qué es aquello?"]
+
+[[phrases]]
+text = "No entiendo lo que dice."
+en = "I don't understand what he's saying."
+accept = ["No entiendo lo que está diciendo.", "No entiendo qué dice.", "No comprendo lo que dice.", "Yo no entiendo lo que dice."]
+
+[[phrases]]
+text = "No tengo ningún problema."
+en = "I don't have any problem."
+accept = ["Yo no tengo ningún problema.", "No tengo problemas.", "No tengo ningún problema con eso."]
+
+[[dialogue]]
+speaker = "Carlos"
+text = "Buenas noches, Marta. No encuentro a mi gato. No está en ninguna parte."
+en = "Good evening, Marta. I can't find my cat. He isn't anywhere."
+
+[[dialogue]]
+speaker = "Marta"
+text = "¿Cómo es? ¿Lo puedes describir?"
+en = "What does he look like? Can you describe him?"
+
+[[dialogue]]
+speaker = "Carlos"
+text = "Es gris y tiene una mancha blanca en la cara."
+en = "He's gray and has a white spot on his face."
+
+[[dialogue]]
+speaker = "Marta"
+text = "Mmm… ¿Es ese gato que duerme en aquel sofá?"
+en = "Hmm… Is it that cat sleeping on the sofa over there?"
+
+[[dialogue]]
+speaker = "Carlos"
+text = "¡Taco! ¡Sí, es él! ¿Qué hace aquí?"
+en = "Taco! Yes, that's him! What's he doing here?"
+
+[[dialogue]]
+speaker = "Marta"
+text = "Viene todas las noches. ¡Es nuestro mejor cliente!"
+en = "He comes every night. He's our best customer!"

@@ -1,0 +1,134 @@
+id = "es-p11"
+order = 11
+after = 9
+level = "A1"
+title = "Tiempo libre"
+title_en = "Free time"
+can_do = "Talk about what you do for fun"
+
+[[words]]
+term = "el juego"
+meaning = "the game"
+example = "¿Te gusta el juego?"
+example_en = "Do you like the game?"
+
+[[words]]
+term = "el partido"
+meaning = "the match, the game (sport)"
+example = "El partido es a las nueve."
+example_en = "The match is at nine."
+
+[[words]]
+term = "el equipo"
+meaning = "the team"
+example = "El equipo de Pedro es muy bueno."
+example_en = "Pedro's team is very good."
+
+[[words]]
+term = "el gimnasio"
+meaning = "the gym"
+example = "Hay un gimnasio cerca de mi casa."
+example_en = "There's a gym near my house."
+
+[[words]]
+term = "la guitarra"
+meaning = "the guitar"
+example = "Mi padre tiene una guitarra."
+example_en = "My father has a guitar."
+
+[[words]]
+term = "la canción"
+meaning = "the song"
+example = "Me gusta mucho esta canción."
+example_en = "I really like this song."
+
+[[words]]
+term = "la serie"
+meaning = "the series, the show"
+example = "¿Te gusta la serie?"
+example_en = "Do you like the series?"
+
+[[words]]
+term = "el programa"
+meaning = "the program"
+example = "Me gusta el programa de las diez."
+example_en = "I like the ten o'clock program."
+
+[[words]]
+term = "el teatro"
+meaning = "the theater"
+example = "Me gusta mucho el teatro."
+example_en = "I really like the theater."
+
+[[words]]
+term = "la historia"
+meaning = "the story; the history"
+accept = ["el cuento"]
+example = "Es una historia muy bonita."
+example_en = "It's a very nice story."
+
+[[words]]
+term = "el periódico"
+meaning = "the newspaper"
+accept = ["el diario"]
+example = "Mi padre lee el periódico."
+example_en = "My father reads the newspaper."
+
+[[words]]
+term = "la revista"
+meaning = "the magazine"
+example = "Leo una revista de música."
+example_en = "I'm reading a music magazine."
+
+[[words]]
+term = "el grupo"
+meaning = "the group; the band"
+accept = ["la banda"]
+example = "Me gusta este grupo de música."
+example_en = "I like this band."
+
+[[words]]
+term = "dibujar"
+meaning = "to draw"
+example = "Me gusta dibujar."
+example_en = "I like drawing."
+
+[[words]]
+term = "pintar"
+meaning = "to paint"
+example = "Eva pinta muy bien."
+example_en = "Eva paints very well."
+
+[[words]]
+term = "caminar"
+meaning = "to walk"
+accept = ["andar", "pasear"]
+example = "Me gusta caminar por el parque."
+example_en = "I like walking in the park."
+
+[[words]]
+term = "escuchar"
+meaning = "to listen (to)"
+accept = ["oír"]
+example = "Me gusta escuchar música en casa."
+example_en = "I like listening to music at home."
+
+[[words]]
+term = "ganar"
+meaning = "to win; to earn"
+example = "A Pedro le gusta ganar."
+example_en = "Pedro likes winning."
+
+[[words]]
+term = "libre"
+meaning = "free (not busy)"
+accept = ["desocupado"]
+example = "¿Estás libre hoy?"
+example_en = "Are you free today?"
+
+[[words]]
+term = "favorito"
+meaning = "favorite"
+accept = ["preferido"]
+example = "Es mi película favorita."
+example_en = "It's my favorite movie."

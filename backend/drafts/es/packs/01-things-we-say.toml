@@ -1,0 +1,148 @@
+id = "es-p01"
+order = 1
+after = 3
+level = "A1"
+title = "Cosas que decimos"
+title_en = "Things we say"
+can_do = "Keep a conversation going when you know very little"
+
+[[words]]
+term = "oye"
+meaning = "hey, listen"
+example = "Oye, ¿cómo te llamas?"
+example_en = "Hey, what's your name?"
+
+[[words]]
+term = "lo siento"
+meaning = "I'm sorry"
+accept = ["disculpa", "lo lamento"]
+example = "Lo siento, no soy de aquí."
+example_en = "Sorry, I'm not from here."
+
+[[words]]
+term = "perdón"
+meaning = "excuse me, pardon"
+accept = ["disculpa", "disculpe", "perdona", "perdone"]
+example = "Perdón, ¿de dónde eres?"
+example_en = "Excuse me, where are you from?"
+
+[[words]]
+term = "con permiso"
+meaning = "excuse me (to get past)"
+accept = ["permiso"]
+example = "Con permiso, por favor."
+example_en = "Excuse me, please."
+es_ES = { note = "In Spain people more often just say *perdón* or *perdona* to get past." }
+
+[[words]]
+term = "de acuerdo"
+meaning = "OK, agreed"
+accept = ["está bien", "ok"]
+example = "De acuerdo. ¡Hasta luego!"
+example_en = "OK. See you later!"
+note = "In Spain, people say *vale* all day long."
+es_ES = { term = "vale", example = "Vale. ¡Hasta luego!" }
+
+[[words]]
+term = "por supuesto"
+meaning = "of course, certainly"
+accept = ["desde luego", "claro", "claro que sí", "cómo no"]
+example = "—¿Un café? —¡Por supuesto!"
+example_en = "\"A coffee?\" \"Of course!\""
+
+[[words]]
+term = "depende"
+meaning = "it depends"
+example = "—¿Estás bien? —Depende."
+example_en = "\"Are you OK?\" \"It depends.\""
+
+[[words]]
+term = "¿en serio?"
+meaning = "seriously?"
+accept = ["¿de verdad?", "¿de veras?"]
+example = "¿En serio? ¿Eres de Cuba?"
+example_en = "Seriously? You're from Cuba?"
+
+[[words]]
+term = "¡qué pena!"
+meaning = "what a pity!"
+accept = ["¡qué lástima!"]
+example = "¿Estás mal? ¡Qué pena!"
+example_en = "You're not well? What a pity!"
+
+[[words]]
+term = "¡qué suerte!"
+meaning = "how lucky!"
+example = "¿Eres de Lima? ¡Qué suerte!"
+example_en = "You're from Lima? Lucky you!"
+
+[[words]]
+term = "a ver"
+meaning = "let's see"
+accept = ["vamos a ver", "veamos"]
+example = "A ver… Sí, está bien."
+example_en = "Let's see… Yes, it's fine."
+
+[[words]]
+term = "ya veo"
+meaning = "I see (I understand)"
+accept = ["ya entiendo"]
+example = "Ya veo. Hoy estás cansada."
+example_en = "I see. You're tired today."
+
+[[words]]
+term = "no sé"
+meaning = "I don't know"
+accept = ["no lo sé", "ni idea"]
+example = "No sé. No soy de la ciudad."
+example_en = "I don't know. I'm not from the city."
+
+[[words]]
+term = "no entiendo"
+meaning = "I don't understand"
+accept = ["no comprendo", "no te entiendo"]
+example = "Perdón, no entiendo."
+example_en = "Sorry, I don't understand."
+
+[[words]]
+term = "no importa"
+meaning = "it doesn't matter"
+accept = ["da igual", "no pasa nada", "da lo mismo"]
+example = "No importa. Está bien."
+example_en = "It doesn't matter. It's fine."
+
+[[words]]
+term = "¡cuidado!"
+meaning = "careful!, watch out!"
+accept = ["¡ojo!", "¡aguas!"]
+example = "¡Cuidado, Pedro!"
+example_en = "Careful, Pedro!"
+
+[[words]]
+term = "¡felicidades!"
+meaning = "congratulations!"
+accept = ["¡felicitaciones!", "¡enhorabuena!"]
+example = "¡Felicidades, Ana!"
+example_en = "Congratulations, Ana!"
+es_ES = { note = "For a new job or a baby, Spain says *¡enhorabuena!* *Felicidades* is above all for birthdays." }
+
+[[words]]
+term = "¡salud!"
+meaning = "bless you!; cheers!"
+accept = ["¡Jesús!"]
+example = "¡Salud, Carlos!"
+example_en = "Bless you, Carlos!"
+es_ES = { note = "After a sneeze, many people in Spain say *¡Jesús!*" }
+
+[[words]]
+term = "¡cuídate!"
+meaning = "take care!"
+example = "¡Adiós, Lucía! ¡Cuídate!"
+example_en = "Bye, Lucía! Take care!"
+
+[[words]]
+term = "más despacio"
+meaning = "more slowly"
+accept = ["más lento"]
+example = "Más despacio, por favor."
+example_en = "More slowly, please."

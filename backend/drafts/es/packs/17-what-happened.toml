@@ -1,0 +1,139 @@
+id = "es-p17"
+order = 17
+after = 13
+level = "A2"
+title = "Lo que pasó"
+title_en = "What happened"
+can_do = "Tell the big moments of a life, and the small ones"
+
+[[words]]
+term = "nacer"
+meaning = "to be born"
+example = "Nací en Lima."
+example_en = "I was born in Lima."
+
+[[words]]
+term = "crecer"
+meaning = "to grow up, to grow"
+accept = ["criarse"]
+example = "Crecí en esta ciudad."
+example_en = "I grew up in this city."
+
+[[words]]
+term = "morir"
+meaning = "to die"
+accept = ["morirse", "fallecer"]
+example = "Mi gato murió el año pasado."
+example_en = "My cat died last year."
+
+[[words]]
+term = "casarse"
+meaning = "to get married"
+example = "Mi hermano se casó en mayo."
+example_en = "My brother got married in May."
+
+[[words]]
+term = "mudarse"
+meaning = "to move (house)"
+accept = ["cambiarse de casa"]
+example = "Ana se mudó el mes pasado."
+example_en = "Ana moved last month."
+
+[[words]]
+term = "romper"
+meaning = "to break"
+accept = ["quebrar"]
+example = "Rompí un vaso en la cocina."
+example_en = "I broke a glass in the kitchen."
+
+[[words]]
+term = "caerse"
+meaning = "to fall down"
+accept = ["caer"]
+example = "Me caí en la escalera."
+example_en = "I fell on the stairs."
+
+[[words]]
+term = "olvidar"
+meaning = "to forget"
+accept = ["olvidarse", "olvidarse de", "dejarse"]
+example = "Olvidé las llaves en casa."
+example_en = "I forgot my keys at home."
+
+[[words]]
+term = "recordar"
+meaning = "to remember"
+accept = ["acordarse", "acordarse de"]
+example = "No recuerdo tu nombre."
+example_en = "I don't remember your name."
+
+[[words]]
+term = "decidir"
+meaning = "to decide"
+example = "Decidí estudiar español."
+example_en = "I decided to study Spanish."
+
+[[words]]
+term = "elegir"
+meaning = "to choose"
+accept = ["escoger"]
+example = "Elegí el vestido azul."
+example_en = "I chose the blue dress."
+
+[[words]]
+term = "intentar"
+meaning = "to try (to do)"
+accept = ["tratar de", "probar"]
+example = "Voy a intentar llegar temprano."
+example_en = "I'm going to try to arrive early."
+
+[[words]]
+term = "conseguir"
+meaning = "to get, to manage to get"
+accept = ["obtener", "lograr"]
+example = "Conseguí un trabajo nuevo."
+example_en = "I got a new job."
+
+[[words]]
+term = "aprender"
+meaning = "to learn"
+example = "Aprendí español en México."
+example_en = "I learned Spanish in Mexico."
+
+[[words]]
+term = "llorar"
+meaning = "to cry"
+example = "El bebé lloró toda la noche."
+example_en = "The baby cried all night."
+
+[[words]]
+term = "reírse"
+meaning = "to laugh"
+accept = ["reír"]
+example = "Me reí mucho con la película."
+example_en = "The movie made me laugh a lot."
+
+[[words]]
+term = "cortar"
+meaning = "to cut"
+example = "Corté el pan con un cuchillo."
+example_en = "I cut the bread with a knife."
+
+[[words]]
+term = "tirar"
+meaning = "to throw (away)"
+accept = ["botar", "echar", "lanzar"]
+example = "Tiré los zapatos viejos."
+example_en = "I threw away the old shoes."
+
+[[words]]
+term = "pensar"
+meaning = "to think"
+example = "¿En qué piensas?"
+example_en = "What are you thinking about?"
+
+[[words]]
+term = "sentirse"
+meaning = "to feel"
+example = "Hoy no me siento bien."
+example_en = "I don't feel well today."

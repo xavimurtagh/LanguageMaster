@@ -1,0 +1,143 @@
+id = "es-p12"
+order = 12
+after = 10
+level = "A1"
+title = "La ropa"
+title_en = "Clothes"
+can_do = "Buy and talk about more clothes"
+
+[[words]]
+term = "la ropa"
+meaning = "the clothes"
+example = "Me gusta tu ropa."
+example_en = "I like your clothes."
+
+[[words]]
+term = "la camiseta"
+meaning = "the T-shirt"
+accept = ["la playera", "la remera", "la polera"]
+example = "Quiero esta camiseta roja."
+example_en = "I want this red T-shirt."
+
+[[words]]
+term = "la chaqueta"
+meaning = "the jacket"
+accept = ["la chamarra", "la campera", "la casaca", "la cazadora"]
+example = "¿Tiene esta chaqueta en azul?"
+example_en = "Do you have this jacket in blue?"
+
+[[words]]
+term = "el abrigo"
+meaning = "the coat"
+example = "El abrigo negro es muy caro."
+example_en = "The black coat is very expensive."
+
+[[words]]
+term = "la falda"
+meaning = "the skirt"
+accept = ["la pollera"]
+example = "La falda azul es muy bonita."
+example_en = "The blue skirt is very pretty."
+
+[[words]]
+term = "los calcetines"
+meaning = "the socks"
+accept = ["las medias"]
+example = "Estos calcetines son de Pedro."
+example_en = "These socks are Pedro's."
+
+[[words]]
+term = "el sombrero"
+meaning = "the hat"
+example = "¡Qué sombrero tan grande!"
+example_en = "What a big hat!"
+
+[[words]]
+term = "los lentes"
+meaning = "the glasses (to see)"
+accept = ["los anteojos", "las gafas"]
+example = "¿Dónde están mis lentes?"
+example_en = "Where are my glasses?"
+es_ES = { term = "las gafas", example = "¿Dónde están mis gafas?", accept = ["los anteojos"] }
+
+[[words]]
+term = "la bolsa"
+meaning = "the bag"
+accept = ["el bolso"]
+example = "Hay tres manzanas en la bolsa."
+example_en = "There are three apples in the bag."
+
+[[words]]
+term = "el reloj"
+meaning = "the watch, the clock"
+example = "Tu reloj es muy caro."
+example_en = "Your watch is very expensive."
+
+[[words]]
+term = "la talla"
+meaning = "the size"
+accept = ["el talle"]
+example = "¿Tiene una talla más grande?"
+example_en = "Do you have a bigger size?"
+
+[[words]]
+term = "la corbata"
+meaning = "the tie"
+example = "Me gusta tu corbata roja."
+example_en = "I like your red tie."
+
+[[words]]
+term = "el suéter"
+meaning = "the sweater"
+accept = ["la chompa", "el buzo"]
+example = "Este suéter me queda bien."
+example_en = "This sweater fits me well."
+es_ES = { term = "el jersey", example = "Este jersey me queda bien.", accept = [] }
+
+[[words]]
+term = "los jeans"
+meaning = "the jeans"
+accept = ["los pantalones de mezclilla"]
+example = "Me gustan estos jeans."
+example_en = "I like these jeans."
+es_ES = { term = "los vaqueros", example = "Me gustan estos vaqueros.", accept = ["los tejanos"] }
+
+[[words]]
+term = "la mochila"
+meaning = "the backpack"
+example = "El libro está en mi mochila."
+example_en = "The book is in my backpack."
+
+[[words]]
+term = "el anillo"
+meaning = "the ring"
+example = "Es el anillo de mi madre."
+example_en = "It's my mother's ring."
+
+[[words]]
+term = "el cinturón"
+meaning = "the belt"
+accept = ["la correa"]
+example = "Quiero un cinturón negro."
+example_en = "I want a black belt."
+
+[[words]]
+term = "el traje"
+meaning = "the suit"
+accept = ["el terno"]
+example = "Carlos tiene un traje negro."
+example_en = "Carlos has a black suit."
+
+[[words]]
+term = "probarse"
+meaning = "to try on"
+accept = ["medirse"]
+example = "¿Puedo probarme esta camisa?"
+example_en = "Can I try on this shirt?"
+
+[[words]]
+term = "llevar"
+meaning = "to wear; to carry"
+accept = ["usar", "traer", "llevar puesto"]
+example = "Ana lleva un vestido rojo."
+example_en = "Ana is wearing a red dress."

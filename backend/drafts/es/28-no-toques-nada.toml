@@ -1,0 +1,258 @@
+id = "es-28"
+order = 28
+level = "A2"
+title = "¡No toques nada!"
+title_en = "Don't touch anything!"
+can_do = "Tell people what not to do, and understand rules"
+
+[[words]]
+term = "mezclar"
+meaning = "to mix"
+example = "Mezcla el arroz con el pollo."
+example_en = "Mix the rice with the chicken."
+
+[[words]]
+term = "añadir"
+meaning = "to add"
+accept = ["agregar", "echar", "poner"]
+example = "Añade un poco de leche."
+example_en = "Add a little milk."
+
+[[words]]
+term = "quemar"
+meaning = "to burn"
+example = "Anoche quemé la cena."
+example_en = "I burned dinner last night."
+
+[[words]]
+term = "la regla"
+meaning = "the rule"
+accept = ["la norma"]
+example = "Es una regla muy importante."
+example_en = "It's a very important rule."
+
+[[words]]
+term = "prohibido"
+meaning = "forbidden, not allowed"
+example = "Aquí está prohibido fumar."
+example_en = "Smoking is not allowed here."
+
+[[words]]
+term = "el ingrediente"
+meaning = "the ingredient"
+example = "El primer ingrediente es el amor."
+example_en = "The first ingredient is love."
+
+[[words]]
+term = "la cebolla"
+meaning = "the onion"
+example = "No me gusta la cebolla."
+example_en = "I don't like onion."
+
+[[words]]
+term = "el ajo"
+meaning = "the garlic"
+example = "La sopa tiene mucho ajo."
+example_en = "The soup has a lot of garlic."
+
+[[words]]
+term = "el cocinero"
+meaning = "the cook, the chef"
+accept = ["el chef", "la cocinera"]
+example = "Luis no es muy buen cocinero."
+example_en = "Luis isn't a very good cook."
+
+[[words]]
+term = "con cuidado"
+meaning = "carefully"
+accept = ["cuidadosamente"]
+example = "Abre la puerta con cuidado."
+example_en = "Open the door carefully."
+
+[[words]]
+term = "apurarse"
+meaning = "to hurry up"
+accept = ["darse prisa"]
+example = "¡Apúrate, es muy tarde!"
+example_en = "Hurry up, it's very late!"
+es_ES = { term = "darse prisa", example = "¡Date prisa, es muy tarde!", accept = ["apresurarse"] }
+
+[[words]]
+term = "el delantal"
+meaning = "the apron"
+accept = ["el mandil"]
+example = "Ponte el delantal, por favor."
+example_en = "Put on the apron, please."
+
+[[grammar]]
+title = "No toques, no comas, no abras"
+explanation = """
+To tell a friend **not** to do something, the verbs swap vowels. Verbs in **-ar** take **-es**: \
+*habla* but *no habl**es***. Verbs in **-er** and **-ir** take **-as**: *come* but *no com**as***, \
+*abre* but *no abr**as***. The spelling may move to keep the sound: *toca, no to**qu**es; llega, no \
+lle**gu**es*.
+"""
+examples = [
+  ["No comas tan rápido.", "Don't eat so fast."],
+  ["No abras la puerta.", "Don't open the door."],
+  ["No llegues tarde.", "Don't be late."],
+]
+
+[[grammar.practice]]
+sentence = "Ana, no ___ esa puerta, por favor."
+options = ["abras", "abres", "abre"]
+answer = 0
+en = "Ana, don't open that door, please."
+explain = "Abrir, with no → no abras."
+
+[[grammar.practice]]
+sentence = "¡No ___ tan rápido, Pedro! No te entiendo."
+options = ["hables", "hablas", "habla"]
+answer = 0
+en = "Don't talk so fast, Pedro! I don't understand you."
+explain = "Hablar, with no → no hables."
+
+[[grammar.practice]]
+sentence = "No ___ más ajo. ¡Ya tiene mucho!"
+options = ["añadas", "añades", "añade"]
+answer = 0
+en = "Don't add any more garlic. It already has a lot!"
+explain = "Añadir, with no → no añadas."
+
+[[grammar]]
+title = "No hagas, no digas, no vayas"
+explanation = """
+If the *I* form is odd, the "don't" form keeps it: *hago* → **no hagas**, *digo* → **no digas**, \
+*pongo* → **no pongas**, *vengo* → **no vengas**, *salgo* → **no salgas**. Two to learn by heart: \
+*ir* → **no vayas**, *ser* → **no seas**. Small words now go **before**: *dime* but *no **me** \
+digas*; *tócalo* but *no **lo** toques*.
+"""
+examples = [
+  ["No digas nada.", "Don't say anything."],
+  ["No te vayas, por favor.", "Don't go, please."],
+  ["No lo pongas ahí.", "Don't put it there."],
+]
+
+[[grammar.practice]]
+sentence = "¡No ___ ruido! El bebé duerme."
+options = ["hagas", "haces", "haz"]
+answer = 0
+en = "Don't make noise! The baby is sleeping."
+explain = "Hago → no hagas."
+
+[[grammar.practice]]
+sentence = "No le ___ nada a Pedro. ¡Es una sorpresa!"
+options = ["digas", "dices", "di"]
+answer = 0
+en = "Don't tell Pedro anything. It's a surprise!"
+explain = "Digo → no digas."
+
+[[grammar.practice]]
+sentence = "No ___ sin paraguas, Ana."
+options = ["salgas", "sales", "sal"]
+answer = 0
+en = "Don't go out without an umbrella, Ana."
+explain = "Salgo → no salgas."
+
+[[grammar]]
+title = "To strangers and to several people"
+explanation = """
+To someone you call *usted*, drop the -s: *no toqu**e**, no abr**a**, no se preocup**e***. To several \
+people, add -n: *no toqu**en**, no corr**an***. Signs often use the plain verb or *prohibido*: *No \
+tocar. Prohibido fumar.*
+"""
+examples = [
+  ["Señor, no fume aquí, por favor.", "Sir, please don't smoke here."],
+  ["Niños, no corran.", "Children, don't run."],
+  ["No tocar.", "Do not touch. (a sign)"],
+]
+[grammar.es_ES]
+explanation = """
+To someone you call *usted*, drop the -s: *no toqu**e**, no abr**a**, no se preocup**e***. To several \
+friends, the endings are **-éis** and **-áis**: *no toqu**éis**, no corr**áis***. Signs often use the \
+plain verb or *prohibido*: *No tocar. Prohibido fumar.*
+"""
+examples = [
+  ["Señor, no fume aquí, por favor.", "Sir, please don't smoke here."],
+  ["Niños, no corráis.", "Children, don't run."],
+  ["No tocar.", "Do not touch. (a sign)"],
+]
+
+[[grammar.practice]]
+sentence = "Señor, no ___ aquí, por favor."
+options = ["fume", "fumes", "fuma"]
+answer = 0
+en = "Sir, please don't smoke here."
+explain = "Usted, with no → no fume."
+
+[[grammar.practice]]
+sentence = "Niños, no ___ en la calle."
+options = ["corran", "corren", "corras"]
+answer = 0
+en = "Children, don't run in the street."
+explain = "Several people → no corran."
+es_ES = { options = ["corráis", "corréis", "corras"], explain = "Several children → no corráis." }
+
+[[grammar.practice]]
+sentence = "Señora, no se ___. Ya viene el médico."
+options = ["preocupe", "preocupes", "preocupa"]
+answer = 0
+en = "Don't worry, madam. The doctor is coming."
+explain = "Usted, with no → no se preocupe."
+
+[[phrases]]
+text = "No toques nada, por favor."
+en = "Don't touch anything, please."
+accept = ["Por favor, no toques nada.", "No toque nada, por favor."]
+
+[[phrases]]
+text = "No le digas nada a Eva."
+en = "Don't tell Eva anything."
+accept = ["No le cuentes nada a Eva.", "No digas nada a Eva.", "A Eva no le digas nada.", "No le diga nada a Eva."]
+
+[[phrases]]
+text = "No te vayas todavía."
+en = "Don't go yet."
+accept = ["Todavía no te vayas.", "No te vayas aún.", "No se vaya todavía."]
+
+[[phrases]]
+text = "Aquí está prohibido fumar."
+en = "Smoking isn't allowed here."
+accept = ["Está prohibido fumar aquí.", "Aquí no se puede fumar.", "No se puede fumar aquí.", "Prohibido fumar aquí."]
+
+[[phrases]]
+text = "Por favor, no corran."
+en = "Please don't run. (to several children)"
+accept = ["No corran, por favor.", "Niños, no corran, por favor."]
+es_ES = { text = "Por favor, no corráis.", accept = ["No corráis, por favor.", "Niños, no corráis, por favor."] }
+
+[[dialogue]]
+speaker = "Eva"
+text = "Hoy cocinas conmigo, Luis. Primera regla: no pongas más sal."
+en = "You're cooking with me today, Luis. Rule number one: don't put in more salt."
+
+[[dialogue]]
+speaker = "Luis"
+text = "¡Pero a mí me gusta con mucha sal!"
+en = "But I like it with a lot of salt!"
+
+[[dialogue]]
+speaker = "Eva"
+text = "Segunda regla: no añadas ajo. Y la tercera: no le digas a nadie mi receta."
+en = "Rule number two: don't add garlic. And number three: don't tell anyone my recipe."
+
+[[dialogue]]
+speaker = "Luis"
+text = "Está bien, está bien. ¿Y el pan?"
+en = "All right, all right. And the bread?"
+
+[[dialogue]]
+speaker = "Eva"
+text = "¿Qué pan? ¡Ay, no! ¡El pan! ¡No abras la puerta!"
+en = "What bread? Oh no! The bread! Don't open the door!"
+
+[[dialogue]]
+speaker = "Luis"
+text = "Tranquila, Eva. Esta vez no lo quemé yo."
+en = "Relax, Eva. This time it wasn't me who burned it."
+es_ES = { text = "Tranquila, Eva. Esta vez no lo he quemado yo." }

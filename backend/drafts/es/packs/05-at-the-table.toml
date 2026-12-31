@@ -1,0 +1,135 @@
+id = "es-p05"
+order = 5
+after = 5
+level = "A1"
+title = "En la mesa"
+title_en = "At the table"
+can_do = "Eat out without pointing at things"
+
+[[words]]
+term = "la mesa"
+meaning = "the table"
+example = "Una mesa para dos, por favor."
+example_en = "A table for two, please."
+
+[[words]]
+term = "el menú"
+meaning = "the menu"
+accept = ["la carta"]
+example = "¿Tiene el menú, por favor?"
+example_en = "Do you have the menu, please?"
+es_ES = { term = "la carta", example = "¿Tiene la carta, por favor?", note = "In Spain, *el menú* is the set lunch at a fixed price: often the best deal.", accept = [] }
+
+[[words]]
+term = "el mesero"
+meaning = "the waiter"
+accept = ["el mozo", "el mesonero"]
+example = "El mesero es muy simpático."
+example_en = "The waiter is very nice."
+es_ES = { term = "el camarero", example = "El camarero es muy simpático." }
+
+[[words]]
+term = "el vaso"
+meaning = "the glass"
+example = "Quiero un vaso de agua."
+example_en = "I'd like a glass of water."
+
+[[words]]
+term = "el plato"
+meaning = "the plate; the dish"
+example = "El plato está muy caliente."
+example_en = "The plate is very hot."
+
+[[words]]
+term = "la botella"
+meaning = "the bottle"
+example = "Una botella de agua, por favor."
+example_en = "A bottle of water, please."
+
+[[words]]
+term = "el tenedor"
+meaning = "the fork"
+example = "No tengo tenedor."
+example_en = "I don't have a fork."
+
+[[words]]
+term = "el cuchillo"
+meaning = "the knife"
+example = "¿Tienes un cuchillo?"
+example_en = "Do you have a knife?"
+
+[[words]]
+term = "la cuchara"
+meaning = "the spoon"
+example = "Quiero una cuchara, por favor."
+example_en = "I'd like a spoon, please."
+
+[[words]]
+term = "tengo hambre"
+meaning = "I'm hungry"
+example = "Tengo hambre. Quiero pan."
+example_en = "I'm hungry. I want bread."
+
+[[words]]
+term = "tengo sed"
+meaning = "I'm thirsty"
+example = "Tengo sed. Un agua, por favor."
+example_en = "I'm thirsty. A water, please."
+
+[[words]]
+term = "rico"
+meaning = "tasty, delicious"
+accept = ["delicioso", "sabroso", "bueno"]
+example = "El café está muy rico."
+example_en = "The coffee is delicious."
+note = "*Rico* also means \"rich\"."
+
+[[words]]
+term = "caliente"
+meaning = "hot (to touch)"
+example = "La leche está caliente."
+example_en = "The milk is hot."
+
+[[words]]
+term = "frío"
+meaning = "cold"
+example = "El té está frío."
+example_en = "The tea is cold."
+
+[[words]]
+term = "dulce"
+meaning = "sweet"
+example = "El café está muy dulce."
+example_en = "The coffee is very sweet."
+
+[[words]]
+term = "picante"
+meaning = "spicy"
+accept = ["picoso"]
+example = "La sopa está un poco picante."
+example_en = "The soup is a bit spicy."
+
+[[words]]
+term = "pagar"
+meaning = "to pay"
+example = "Quiero pagar, por favor."
+example_en = "I'd like to pay, please."
+
+[[words]]
+term = "la tarjeta"
+meaning = "the card"
+example = "Quiero pagar con tarjeta."
+example_en = "I'd like to pay by card."
+
+[[words]]
+term = "el desayuno"
+meaning = "the breakfast"
+example = "El desayuno está muy bueno."
+example_en = "The breakfast is very good."
+
+[[words]]
+term = "la cena"
+meaning = "the dinner"
+accept = ["la comida"]
+example = "La cena es a las nueve."
+example_en = "Dinner is at nine."

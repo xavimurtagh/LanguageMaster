@@ -1,0 +1,123 @@
+id = "es-p10"
+order = 10
+after = 9
+level = "A1"
+title = "¿Dónde exactamente?"
+title_en = "Where exactly?"
+can_do = "Say exactly where something is"
+
+[[words]]
+term = "arriba"
+meaning = "up, upstairs"
+example = "Lucía vive arriba."
+example_en = "Lucía lives upstairs."
+
+[[words]]
+term = "abajo"
+meaning = "down, downstairs"
+example = "El café está abajo."
+example_en = "The café is downstairs."
+
+[[words]]
+term = "dentro de"
+meaning = "inside"
+accept = ["adentro de", "en"]
+example = "El gato está dentro de la casa."
+example_en = "The cat is inside the house."
+
+[[words]]
+term = "afuera"
+meaning = "outside"
+accept = ["fuera"]
+example = "Mis hijos están afuera."
+example_en = "My children are outside."
+es_ES = { term = "fuera", example = "Mis hijos están fuera.", accept = ["afuera"] }
+
+[[words]]
+term = "al lado de"
+meaning = "next to"
+accept = ["junto a"]
+example = "Vivo al lado de la farmacia."
+example_en = "I live next to the pharmacy."
+
+[[words]]
+term = "enfrente de"
+meaning = "opposite, across from"
+accept = ["frente a"]
+example = "La parada está enfrente del banco."
+example_en = "The stop is opposite the bank."
+
+[[words]]
+term = "delante de"
+meaning = "in front of"
+accept = ["frente a", "enfrente de", "adelante de"]
+example = "Hay un parque delante de mi casa."
+example_en = "There's a park in front of my house."
+
+[[words]]
+term = "detrás de"
+meaning = "behind"
+accept = ["atrás de"]
+example = "El mercado está detrás de la iglesia."
+example_en = "The market is behind the church."
+
+[[words]]
+term = "entre"
+meaning = "between"
+example = "La farmacia está entre el banco y el café."
+example_en = "The pharmacy is between the bank and the café."
+
+[[words]]
+term = "encima de"
+meaning = "on top of"
+accept = ["sobre", "arriba de", "en"]
+example = "El libro está encima de la mesa."
+example_en = "The book is on top of the table."
+
+[[words]]
+term = "debajo de"
+meaning = "under"
+accept = ["abajo de", "bajo"]
+example = "El gato está debajo de la cama."
+example_en = "The cat is under the bed."
+
+[[words]]
+term = "sobre"
+meaning = "about (a topic)"
+accept = ["acerca de", "de"]
+example = "Leo un libro sobre México."
+example_en = "I'm reading a book about Mexico."
+
+[[words]]
+term = "hasta"
+meaning = "until, as far as"
+example = "Trabajo hasta las ocho."
+example_en = "I work until eight."
+
+[[words]]
+term = "desde"
+meaning = "from, since"
+accept = ["de", "a partir de"]
+example = "Trabajo desde las nueve."
+example_en = "I work from nine."
+
+[[words]]
+term = "en medio de"
+meaning = "in the middle of"
+accept = ["en el medio de", "en mitad de"]
+example = "Hay un gato en medio de la calle."
+example_en = "There's a cat in the middle of the street."
+
+[[words]]
+term = "por aquí"
+meaning = "around here"
+accept = ["por acá", "cerca de aquí"]
+example = "¿Hay un banco por aquí?"
+example_en = "Is there a bank around here?"
+
+[[words]]
+term = "por todas partes"
+meaning = "everywhere"
+accept = ["en todas partes", "por todos lados", "en todos lados", "en todas partes"]
+example = "Hay libros por todas partes."
+example_en = "There are books everywhere."

@@ -1,0 +1,140 @@
+id = "es-p25"
+order = 25
+after = 18
+level = "A2"
+title = "El teléfono y la red"
+title_en = "Phone and internet"
+can_do = "Deal with phones, passwords and videos"
+
+[[words]]
+term = "el teléfono"
+meaning = "the phone"
+example = "El teléfono está en la mesa."
+example_en = "The phone is on the table."
+
+[[words]]
+term = "el número"
+meaning = "the number"
+example = "¿Me das tu número?"
+example_en = "Can you give me your number?"
+
+[[words]]
+term = "la contraseña"
+meaning = "the password"
+accept = ["la clave"]
+example = "¿Cuál es la contraseña del wifi?"
+example_en = "What's the wifi password?"
+
+[[words]]
+term = "la batería"
+meaning = "the battery"
+accept = ["la pila"]
+example = "No tengo batería."
+example_en = "My battery is dead."
+
+[[words]]
+term = "cargar"
+meaning = "to charge; to load"
+example = "Estoy cargando el celular."
+example_en = "I'm charging my phone."
+es_ES = { example = "Estoy cargando el móvil." }
+
+[[words]]
+term = "la pantalla"
+meaning = "the screen"
+example = "La pantalla está rota."
+example_en = "The screen is broken."
+
+[[words]]
+term = "la aplicación"
+meaning = "the app"
+accept = ["la app"]
+example = "Me gusta mucho esta aplicación."
+example_en = "I like this app a lot."
+
+[[words]]
+term = "el internet"
+meaning = "the internet"
+accept = ["la internet", "internet", "la red"]
+example = "El internet está muy lento."
+example_en = "The internet is very slow."
+es_ES = { term = "internet", example = "Hoy internet va muy lento.", accept = ["la red"] }
+
+[[words]]
+term = "el video"
+meaning = "the video"
+example = "Estoy viendo un video."
+example_en = "I'm watching a video."
+es_ES = { term = "el vídeo", example = "Estoy viendo un vídeo." }
+
+[[words]]
+term = "la computadora"
+meaning = "the computer"
+accept = ["el computador", "la compu"]
+example = "Mi computadora es muy vieja."
+example_en = "My computer is very old."
+es_ES = { term = "el ordenador", example = "Mi ordenador es muy viejo.", accept = [] }
+
+[[words]]
+term = "la página"
+meaning = "the page"
+example = "Estoy en la página veinte."
+example_en = "I'm on page twenty."
+
+[[words]]
+term = "grabar"
+meaning = "to record"
+example = "Estoy grabando un mensaje."
+example_en = "I'm recording a message."
+
+[[words]]
+term = "borrar"
+meaning = "to delete"
+accept = ["eliminar"]
+example = "Borré tu mensaje. Lo siento."
+example_en = "I deleted your message. Sorry."
+
+[[words]]
+term = "apagar"
+meaning = "to turn off"
+example = "¿Puedes apagar la luz?"
+example_en = "Can you turn off the light?"
+
+[[words]]
+term = "encender"
+meaning = "to turn on"
+accept = ["prender", "poner"]
+example = "¿Puedes encender la tele?"
+example_en = "Can you turn on the TV?"
+
+[[words]]
+term = "sonar"
+meaning = "to ring; to sound"
+example = "Tu teléfono está sonando."
+example_en = "Your phone is ringing."
+
+[[words]]
+term = "la noticia"
+meaning = "the (piece of) news"
+example = "Tengo una buena noticia."
+example_en = "I have some good news."
+
+[[words]]
+term = "compartir"
+meaning = "to share"
+example = "Voy a compartir la foto."
+example_en = "I'm going to share the photo."
+
+[[words]]
+term = "descargar"
+meaning = "to download"
+accept = ["bajar", "bajarse"]
+example = "Estoy descargando una película."
+example_en = "I'm downloading a movie."
+
+[[words]]
+term = "la señal"
+meaning = "the signal; the sign"
+accept = ["la cobertura"]
+example = "No hay señal en el metro."
+example_en = "There's no signal in the subway."

@@ -1,0 +1,142 @@
+id = "es-p24"
+order = 24
+after = 17
+level = "A2"
+title = "De camino"
+title_en = "On the way"
+can_do = "Get around: planes, cars, trains"
+
+[[words]]
+term = "el pasaporte"
+meaning = "the passport"
+example = "Su pasaporte, por favor."
+example_en = "Your passport, please."
+
+[[words]]
+term = "el vuelo"
+meaning = "the flight"
+example = "Mi vuelo sale a las seis."
+example_en = "My flight leaves at six."
+
+[[words]]
+term = "el equipaje"
+meaning = "the luggage"
+example = "Tengo mucho equipaje."
+example_en = "I have a lot of luggage."
+
+[[words]]
+term = "la salida"
+meaning = "the exit; the departure"
+example = "¿Dónde está la salida?"
+example_en = "Where's the exit?"
+
+[[words]]
+term = "la llegada"
+meaning = "the arrival"
+example = "La llegada es a las diez."
+example_en = "The arrival is at ten."
+
+[[words]]
+term = "el retraso"
+meaning = "the delay"
+accept = ["el atraso", "la demora"]
+example = "El tren tiene una hora de retraso."
+example_en = "The train is an hour late."
+
+[[words]]
+term = "el asiento"
+meaning = "the seat"
+accept = ["el puesto", "el sitio"]
+example = "¿Está libre este asiento?"
+example_en = "Is this seat free?"
+
+[[words]]
+term = "el pasillo"
+meaning = "the aisle; the corridor"
+example = "Prefiero un asiento de pasillo."
+example_en = "I prefer an aisle seat."
+
+[[words]]
+term = "el carro"
+meaning = "the car"
+accept = ["el auto", "el automóvil", "el coche"]
+example = "Prefiero ir en carro."
+example_en = "I prefer to go by car."
+es_ES = { term = "el coche", example = "Prefiero ir en coche.", accept = ["el automóvil"] }
+
+[[words]]
+term = "manejar"
+meaning = "to drive"
+accept = ["conducir"]
+example = "No me gusta manejar de noche."
+example_en = "I don't like driving at night."
+es_ES = { term = "conducir", example = "No me gusta conducir de noche.", accept = [] }
+
+[[words]]
+term = "la carretera"
+meaning = "the road, the highway"
+accept = ["la autopista", "la ruta"]
+example = "Esta carretera es peligrosa."
+example_en = "This road is dangerous."
+
+[[words]]
+term = "la gasolina"
+meaning = "the gas, the petrol"
+accept = ["la nafta", "la bencina"]
+example = "El carro no tiene gasolina."
+example_en = "The car is out of gas."
+es_ES = { example = "El coche no tiene gasolina." }
+
+[[words]]
+term = "el metro"
+meaning = "the subway"
+accept = ["el subte"]
+example = "El metro es más rápido que el autobús."
+example_en = "The subway is faster than the bus."
+
+[[words]]
+term = "el taxi"
+meaning = "the taxi"
+example = "Necesito un taxi, por favor."
+example_en = "I need a taxi, please."
+
+[[words]]
+term = "el barco"
+meaning = "the boat, the ship"
+accept = ["el bote"]
+example = "Prefiero viajar en barco."
+example_en = "I prefer to travel by boat."
+
+[[words]]
+term = "el mapa"
+meaning = "the map"
+example = "¿Tiene un mapa de la ciudad?"
+example_en = "Do you have a map of the city?"
+
+[[words]]
+term = "el país"
+meaning = "the country"
+example = "México es un país muy grande."
+example_en = "Mexico is a very big country."
+
+[[words]]
+term = "el turista"
+meaning = "the tourist"
+example = "Hay muchos turistas en la playa."
+example_en = "There are lots of tourists on the beach."
+
+[[words]]
+term = "de ida y vuelta"
+meaning = "round trip, return"
+accept = ["redondo"]
+example = "Un boleto de ida y vuelta, por favor."
+example_en = "A round-trip ticket, please."
+es_ES = { example = "Un billete de ida y vuelta, por favor.", accept = [] }
+
+[[words]]
+term = "estacionar"
+meaning = "to park"
+accept = ["estacionarse", "parquear"]
+example = "No puedo estacionar aquí."
+example_en = "I can't park here."
+es_ES = { term = "aparcar", example = "No puedo aparcar aquí.", accept = [] }

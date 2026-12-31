@@ -1,0 +1,241 @@
+id = "es-32"
+order = 32
+level = "A2"
+title = "De repente…"
+title_en = "Suddenly…"
+can_do = "Tell a story that makes people listen"
+
+[[words]]
+term = "de repente"
+meaning = "suddenly"
+accept = ["de pronto", "súbitamente"]
+example = "De repente, se fue la luz."
+example_en = "Suddenly the lights went out."
+
+[[words]]
+term = "mientras"
+meaning = "while"
+example = "Leo mientras desayuno."
+example_en = "I read while I have breakfast."
+
+[[words]]
+term = "al final"
+meaning = "in the end"
+accept = ["finalmente"]
+example = "Al final, no fuimos."
+example_en = "In the end, we didn't go."
+
+[[words]]
+term = "en ese momento"
+meaning = "at that moment"
+accept = ["en aquel momento"]
+example = "En ese momento llegó Pedro."
+example_en = "At that moment Pedro arrived."
+
+[[words]]
+term = "al día siguiente"
+meaning = "the next day"
+accept = ["al otro día"]
+example = "Al día siguiente volvió a llover."
+example_en = "It rained again the next day."
+
+[[words]]
+term = "resulta que"
+meaning = "it turns out that"
+example = "Resulta que son hermanos."
+example_en = "It turns out they're brothers."
+
+[[words]]
+term = "darse cuenta"
+meaning = "to realize, to notice"
+example = "No me di cuenta de la hora."
+example_en = "I didn't notice the time."
+
+[[words]]
+term = "aparecer"
+meaning = "to appear, to turn up"
+example = "El gato apareció en el hotel."
+example_en = "The cat turned up at the hotel."
+
+[[words]]
+term = "desaparecer"
+meaning = "to disappear"
+example = "Mi maleta desapareció."
+example_en = "My suitcase disappeared."
+
+[[words]]
+term = "el susto"
+meaning = "the fright, the scare"
+example = "¡Qué susto!"
+example_en = "What a fright!"
+
+[[words]]
+term = "la linterna"
+meaning = "the flashlight, the torch"
+example = "¿Tienes una linterna?"
+example_en = "Do you have a flashlight?"
+
+[[words]]
+term = "raro"
+meaning = "strange, odd"
+accept = ["extraño", "curioso"]
+example = "¡Qué raro!"
+example_en = "How strange!"
+
+[[grammar]]
+title = "I was reading when…"
+explanation = """
+A story has a **background** and **events**. The background, what was going on, takes the *-aba, -ía* \
+past: *Llovía. Estaba leyendo.* What **happened** takes the other one: *De repente **sonó** el \
+teléfono.* Put them together with *cuando* and *mientras*: ***Estaba** leyendo cuando **se fue** la \
+luz.*
+"""
+examples = [
+  ["Estaba leyendo cuando se fue la luz.", "I was reading when the lights went out."],
+  ["Eran las diez y llovía mucho.", "It was ten o'clock and raining hard."],
+  ["Mientras cocinaba, llamó Lucía.", "While I was cooking, Lucía called."],
+]
+
+[[grammar.practice]]
+sentence = "Dormíamos cuando de repente ___ el teléfono."
+options = ["sonó", "sonaba", "suena"]
+answer = 0
+en = "We were sleeping when suddenly the phone rang."
+explain = "It happened, suddenly → sonó."
+
+[[grammar.practice]]
+sentence = "Cuando llegué, todos ___ bailando."
+options = ["estaban", "estuvieron", "están"]
+answer = 0
+en = "When I arrived, everybody was dancing."
+explain = "It was already going on → estaban."
+
+[[grammar.practice]]
+sentence = "Mientras Ana ___, Carlos limpiaba la casa."
+options = ["cocinaba", "cocina", "cocinará"]
+answer = 0
+en = "While Ana was cooking, Carlos was cleaning the house."
+explain = "Two things going on at once → cocinaba."
+
+[[grammar]]
+title = "Words that carry a story"
+explanation = """
+A few words hold a story together. To begin: **un día, al principio**. To set the scene: **mientras, \
+ese día**. To surprise: **de repente, en ese momento, resulta que**. To move on: **entonces, después, \
+al día siguiente**. To finish: **al final, por eso**.
+"""
+examples = [
+  ["Un día, un hombre entró en el café.", "One day, a man came into the café."],
+  ["En ese momento se abrió la puerta.", "At that moment the door opened."],
+  ["Resulta que el hombre era su padre.", "It turned out that the man was her father."],
+]
+
+[[grammar.practice]]
+sentence = "Buscamos al gato toda la noche. ___, apareció en el hotel."
+options = ["Al final", "Mientras", "Porque"]
+answer = 0
+en = "We looked for the cat all night. In the end, he turned up at the hotel."
+explain = "The end of the story → al final."
+
+[[grammar.practice]]
+sentence = "___ comíamos, se fue la luz."
+options = ["Mientras", "De repente", "Durante"]
+answer = 0
+en = "While we were eating, the lights went out."
+explain = "While, with a verb → mientras."
+
+[[grammar.practice]]
+sentence = "Todo estaba tranquilo y, ___, oímos un ruido."
+options = ["de repente", "mientras", "al principio"]
+answer = 0
+en = "Everything was quiet and, suddenly, we heard a noise."
+explain = "A surprise → de repente."
+
+[[grammar]]
+title = "Listening like a native"
+explanation = """
+Nobody listens in silence. Show that you're following: **¿Y qué pasó?** (And what happened?), **¿Y \
+entonces?** (And then?), **¡No me digas!**, **¡Qué susto!**, **¡Qué raro!** With **¡qué…!** you can \
+react to anything: *¡Qué suerte!, ¡Qué bonito!, ¡Qué pena!*
+"""
+examples = [
+  ["¿Y qué pasó después?", "And what happened next?"],
+  ["¡Qué susto! ¿Y tú qué hiciste?", "What a fright! And what did you do?"],
+  ["¿Y entonces?", "And then?"],
+]
+
+[[grammar.practice]]
+sentence = "—Había un hombre en mi cocina. —¡Qué ___!"
+options = ["susto", "cómodo", "rápido"]
+answer = 0
+en = "\"There was a man in my kitchen.\" \"What a fright!\""
+explain = "React with ¡qué…! → ¡Qué susto!"
+
+[[grammar.practice]]
+sentence = "—De repente se fue la luz. —¿Y qué ___?"
+options = ["pasó", "pasas", "pasé"]
+answer = 0
+en = "\"Suddenly the lights went out.\" \"And what happened?\""
+explain = "What happened? → ¿qué pasó?"
+
+[[grammar.practice]]
+sentence = "—Vi a tu jefe en la playa. —¿Y qué te ___?"
+options = ["dijo", "dije", "dijiste"]
+answer = 0
+en = "\"I saw your boss at the beach.\" \"And what did he say to you?\""
+explain = "He → dijo."
+
+[[phrases]]
+text = "De repente se fue la luz."
+en = "Suddenly the lights went out."
+accept = ["Se fue la luz de repente.", "De pronto se fue la luz.", "De repente se apagó la luz.", "De repente se apagaron las luces.", "De repente se cortó la luz."]
+
+[[phrases]]
+text = "Estaba durmiendo cuando llamaste."
+en = "I was sleeping when you called."
+accept = ["Dormía cuando llamaste.", "Estaba dormido cuando llamaste.", "Estaba dormida cuando llamaste.", "Cuando llamaste, estaba durmiendo.", "Yo estaba durmiendo cuando llamaste.", "Estaba durmiendo cuando me llamaste."]
+
+[[phrases]]
+text = "No me di cuenta."
+en = "I didn't notice."
+accept = ["Yo no me di cuenta.", "No me he dado cuenta.", "No lo noté.", "No me fijé."]
+
+[[phrases]]
+text = "Al final, todo salió bien."
+en = "In the end, everything turned out fine."
+accept = ["Todo salió bien al final.", "Al final todo fue bien.", "Finalmente, todo salió bien.", "Al final todo ha salido bien."]
+
+[[phrases]]
+text = "¿Y qué pasó después?"
+en = "And what happened next?"
+accept = ["¿Y después qué pasó?", "¿Qué pasó después?", "¿Y luego qué pasó?", "¿Y qué pasó luego?", "¿Y entonces qué pasó?"]
+
+[[dialogue]]
+speaker = "Mateo"
+text = "¿Qué pasó anoche en el café?"
+en = "What happened at the café last night?"
+
+[[dialogue]]
+speaker = "Pedro"
+text = "Llovía mucho y estábamos cenando. De repente, se fue la luz."
+en = "It was raining hard and we were having dinner. Suddenly, the lights went out."
+
+[[dialogue]]
+speaker = "Mateo"
+text = "¡Qué susto! ¿Y entonces?"
+en = "What a fright! And then?"
+
+[[dialogue]]
+speaker = "Pedro"
+text = "Eva buscaba una linterna cuando se cayó un cuadro de la pared."
+en = "Eva was looking for a flashlight when a picture fell off the wall."
+
+[[dialogue]]
+speaker = "Mateo"
+text = "¿Y qué había detrás?"
+en = "And what was behind it?"
+
+[[dialogue]]
+speaker = "Pedro"
+text = "Una puerta. Y en la puerta, un nombre: Hotel Sol."
+en = "A door. And on the door, a name: Hotel Sol."

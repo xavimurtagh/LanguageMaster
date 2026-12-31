@@ -11,10 +11,14 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.config import settings
 from app.course.goals import Goal
 from app.languages import VARIANTS, Variant, find_variant, variants
 
 CONTENT_DIR = Path(__file__).parent / "content"
+# Written and checked, but not switched on: the same folders as content/ (docs/COURSE_PLAN.md).
+# Read only with LM_DRAFTS=true, to try them. Moving a file into content/ publishes it.
+DRAFTS_DIR = Path(__file__).resolve().parents[2] / "drafts"
 
 # Override tables a course file may use, by the variant they belong to.
 _OVERRIDE_KEYS = {v.content_key for vs in VARIANTS.values() for v in vs if v.content_key}
@@ -314,6 +318,71 @@ class Story(Overridable):
         return self
 
 
+class Pack(Overridable):
+    """About twenty words on one topic, each in a sentence, for Review: a few a day beside the
+    lessons. Units can't carry enough words on their own (docs/COURSE_PLAN.md)."""
+
+    id: str
+    order: int
+    after: int  # the order of the unit whose words and grammar its sentences may use
+    level: str
+    title: str
+    title_en: str
+    can_do: str
+    words: list[Word] = Field(min_length=10, max_length=22)
+    variant: str | None = Field(default=None, exclude=True)  # set when resolved
+
+
+class Reply(Overridable):
+    """What you may hear back. Only to understand, so it can go further than the phrase."""
+
+    text: str
+    en: str
+
+
+class BookPhrase(Phrase):
+    hear: list[Reply] = Field(default_factory=list)
+    note: str = ""
+
+
+class BookSection(BaseModel):
+    title: str
+    title_en: str
+    phrases: list[BookPhrase] = Field(min_length=4)
+
+
+class Phrasebook(BaseModel):
+    """The survival phrasebook: ready sentences for real places, with the answers you'll hear."""
+
+    sections: list[BookSection] = Field(min_length=3)
+
+
+class SoundPair(BaseModel):
+    """Two words that differ only in this sound: which one did you hear?"""
+
+    a: str
+    a_en: str
+    b: str
+    b_en: str
+
+
+class SoundCard(Overridable):
+    """One sound: how to make it, what it is near in English, and words to try it in."""
+
+    id: str
+    title: str
+    spelled: list[str] = Field(min_length=1)  # the letters that make it
+    phones: list[str] = Field(min_length=1)  # as the pronunciation coach writes it (es_g2p.py)
+    after: int  # shown once this unit is done: the first with words that need it
+    like: str  # the nearest thing in English
+    how: str  # what the mouth does
+    hook: str  # something to remember it by
+    words: list[tuple[str, str]] = Field(min_length=3)
+    pairs: list[SoundPair] = Field(default_factory=list)
+    line: str  # a sentence full of it
+    line_en: str
+
+
 class KanaWord(BaseModel):
     word: str
     meaning: str
@@ -324,20 +393,26 @@ class KanaSetContent(BaseModel):
     words: list[KanaWord] = Field(default_factory=list)
 
 
+def _read(lang: str, pattern: str) -> list[dict]:
+    """The course files that match, and the drafts too when they are being tried."""
+    folders = [CONTENT_DIR, DRAFTS_DIR] if settings.drafts else [CONTENT_DIR]
+    out = []
+    for path in (p for folder in folders for p in sorted((folder / lang).glob(pattern))):
+        with open(path, "rb") as f:
+            out.append(tomllib.load(f))
+    return out
+
+
 @lru_cache(maxsize=None)
 def _authored(lang: str) -> tuple[Unit, ...]:
     """The course files as written, overrides not applied."""
-    folder = CONTENT_DIR / lang
-    out = []
-    for path in sorted(folder.glob("[0-9]*.toml")):
-        with open(path, "rb") as f:
-            out.append(Unit.model_validate(tomllib.load(f)))
+    out = [Unit.model_validate(data) for data in _read(lang, "[0-9]*.toml")]
     out.sort(key=lambda u: u.order)
     return tuple(out)
 
 
 # What a learner might type for an item, used to accept the other variant's words.
-_ANSWER_FIELDS = {"Word": ("term", "accept"), "Phrase": ("text", "accept")}
+_ANSWER_FIELDS = {"Word": ("term", "accept"), "Phrase": ("text", "accept"), "BookPhrase": ("text", "accept")}
 
 
 def _answers(model: type[BaseModel], data: dict) -> list[str]:
@@ -391,16 +466,51 @@ def unit(unit_id: str, variant: str | None = None) -> Unit | None:
 @lru_cache(maxsize=None)
 def stories(lang: str, variant: str | None = None) -> tuple[Story, ...]:
     """The picture stories of a course, in the order of the units they follow."""
-    out = []
+    out = _in_variant(Story, lang, "stories/*.toml", variant)
+    return tuple(sorted(out, key=lambda s: (s.after, s.id)))
+
+
+def _in_variant(model: type[Overridable], lang: str, pattern: str, variant: str | None) -> list:
+    """Whole files of one kind, each resolved for the learner's variant."""
+    v = find_variant(lang, variant)
+    items = [model.model_validate(data) for data in _read(lang, pattern)]
+    if v is None:  # a language without variants
+        return items
+    others = tuple(o for o in variants(lang) if o.code != v.code)
+    return [_resolve(i, v, others).model_copy(update={"variant": v.code}) for i in items]
+
+
+@lru_cache(maxsize=None)
+def packs(lang: str, variant: str | None = None) -> tuple[Pack, ...]:
+    """The word packs of a course, in order. None is in the course yet, only among the drafts."""
+    return tuple(sorted(_in_variant(Pack, lang, "packs/*.toml", variant), key=lambda p: p.order))
+
+
+@lru_cache(maxsize=None)
+def phrasebook(lang: str, variant: str | None = None) -> tuple[BookSection, ...]:
+    """The survival phrasebook, section by section; empty for a course without one."""
     v = find_variant(lang, variant)
     others = tuple(o for o in variants(lang) if v and o.code != v.code)
-    for path in (CONTENT_DIR / lang / "stories").glob("*.toml"):
-        with open(path, "rb") as f:
-            s = Story.model_validate(tomllib.load(f))
-        if v:
-            s = _resolve(s, v, others).model_copy(update={"variant": v.code})
-        out.append(s)
-    return tuple(sorted(out, key=lambda s: (s.after, s.id)))
+    sections = [s for data in _read(lang, "phrasebook.toml") for s in Phrasebook.model_validate(data).sections]
+    if v is None:
+        return tuple(sections)
+    return tuple(s.model_copy(update={"phrases": _resolve(s.phrases, v, others)}) for s in sections)
+
+
+@lru_cache(maxsize=None)
+def sounds(lang: str, variant: str | None = None) -> tuple[SoundCard, ...]:
+    """The sound cards of a course, in the order they are needed."""
+    v = find_variant(lang, variant)
+    others = tuple(o for o in variants(lang) if v and o.code != v.code)
+    cards = [SoundCard.model_validate(c) for data in _read(lang, "sounds.toml") for c in data["sounds"]]
+    return tuple(_resolve(cards, v, others) if v else cards)
+
+
+def try_drafts(on: bool = True) -> None:
+    """Read the drafts as part of the course, or stop: for the plan tool and the tests."""
+    settings.drafts = on
+    for loaded in (_authored, units, stories, packs, phrasebook, sounds):
+        loaded.cache_clear()
 
 
 def story_unit(story: Story) -> Unit:

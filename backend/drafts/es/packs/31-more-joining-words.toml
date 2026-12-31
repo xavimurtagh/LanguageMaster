@@ -1,0 +1,138 @@
+id = "es-p31"
+order = 31
+after = 22
+level = "A2"
+title = "Más palabras que unen"
+title_en = "More joining words"
+can_do = "Connect your ideas like a speaker does"
+
+[[words]]
+term = "hacia"
+meaning = "toward"
+accept = ["para"]
+example = "El tren va hacia el norte."
+example_en = "The train is going toward the north."
+
+[[words]]
+term = "durante"
+meaning = "during"
+example = "Dormí durante todo el viaje."
+example_en = "I slept during the whole trip."
+
+[[words]]
+term = "contra"
+meaning = "against"
+example = "Jugamos contra un equipo muy bueno."
+example_en = "We played against a very good team."
+
+[[words]]
+term = "según"
+meaning = "according to"
+example = "Según Ana, la fiesta es mañana."
+example_en = "According to Ana, the party is tomorrow."
+
+[[words]]
+term = "aunque"
+meaning = "although, even though"
+example = "Salimos, aunque hacía frío."
+example_en = "We went out, although it was cold."
+
+[[words]]
+term = "incluso"
+meaning = "even"
+accept = ["hasta", "aun"]
+example = "Incluso Pedro llegó temprano."
+example_en = "Even Pedro arrived early."
+
+[[words]]
+term = "apenas"
+meaning = "hardly, barely"
+accept = ["casi no"]
+example = "Apenas dormí anoche."
+example_en = "I hardly slept last night."
+
+[[words]]
+term = "demasiado"
+meaning = "too, too much"
+example = "El café está demasiado caliente."
+example_en = "The coffee is too hot."
+
+[[words]]
+term = "bastante"
+meaning = "quite, fairly"
+example = "La película es bastante buena."
+example_en = "The movie is quite good."
+
+[[words]]
+term = "tanto"
+meaning = "so much"
+example = "¡Te quiero tanto!"
+example_en = "I love you so much!"
+
+[[words]]
+term = "el mismo"
+meaning = "the same"
+accept = ["mismo", "igual"]
+example = "Vivimos en el mismo edificio."
+example_en = "We live in the same building."
+
+[[words]]
+term = "último"
+meaning = "last, final"
+example = "El último tren sale a las once."
+example_en = "The last train leaves at eleven."
+
+[[words]]
+term = "próximo"
+meaning = "next"
+accept = ["siguiente", "que viene"]
+example = "Nos vemos el próximo sábado."
+example_en = "See you next Saturday."
+
+[[words]]
+term = "en vez de"
+meaning = "instead of"
+accept = ["en lugar de"]
+example = "Quiero té en vez de café."
+example_en = "I want tea instead of coffee."
+
+[[words]]
+term = "al menos"
+meaning = "at least"
+accept = ["por lo menos"]
+example = "Duerme al menos ocho horas."
+example_en = "Sleep at least eight hours."
+
+[[words]]
+term = "por cierto"
+meaning = "by the way"
+accept = ["a propósito"]
+example = "Por cierto, ¿tienes hambre?"
+example_en = "By the way, are you hungry?"
+
+[[words]]
+term = "sin embargo"
+meaning = "however"
+accept = ["no obstante", "pero"]
+example = "Es caro. Sin embargo, es muy cómodo."
+example_en = "It's expensive. However, it's very comfortable."
+
+[[words]]
+term = "de todos modos"
+meaning = "anyway"
+accept = ["de todas formas", "de todas maneras", "igual"]
+example = "Llueve, pero voy a salir de todos modos."
+example_en = "It's raining, but I'm going out anyway."
+
+[[words]]
+term = "cualquiera"
+meaning = "anyone, any"
+accept = ["cualquier persona"]
+example = "Cualquiera puede aprender a cocinar."
+example_en = "Anyone can learn to cook."
+
+[[words]]
+term = "propio"
+meaning = "own"
+example = "Quiero tener mi propia casa."
+example_en = "I want to have my own house."

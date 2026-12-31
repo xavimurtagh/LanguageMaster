@@ -1,0 +1,256 @@
+id = "es-25"
+order = 25
+level = "A2"
+title = "¿Me lo prestas?"
+title_en = "Can I borrow it?"
+can_do = "Borrow, lend and give things back"
+
+[[words]]
+term = "prestar"
+meaning = "to lend"
+example = "¿Me prestas tu libro?"
+example_en = "Can I borrow your book?"
+es_ES = { note = "In Spain, friends usually say *dejar*: *¿Me dejas tu libro?*", accept = ["dejar"] }
+
+[[words]]
+term = "devolver"
+meaning = "to give back"
+accept = ["regresar"]
+example = "Mañana te devuelvo el libro."
+example_en = "I'll give you back the book tomorrow."
+
+[[words]]
+term = "pedir"
+meaning = "to ask for, to order"
+accept = ["ordenar"]
+example = "Siempre pide un té."
+example_en = "She always orders a tea."
+
+[[words]]
+term = "prometer"
+meaning = "to promise"
+example = "Te prometo que voy a estudiar."
+example_en = "I promise you I'm going to study."
+
+[[words]]
+term = "el favor"
+meaning = "the favor"
+example = "¿Me haces un favor?"
+example_en = "Can you do me a favor?"
+
+[[words]]
+term = "la cámara"
+meaning = "the camera"
+example = "La cámara es de Carlos."
+example_en = "The camera is Carlos's."
+
+[[words]]
+term = "el micrófono"
+meaning = "the microphone"
+example = "Necesito un micrófono."
+example_en = "I need a microphone."
+
+[[words]]
+term = "mío"
+meaning = "mine"
+example = "La maleta azul es mía."
+example_en = "The blue suitcase is mine."
+
+[[words]]
+term = "tuyo"
+meaning = "yours"
+example = "¿Este libro es tuyo?"
+example_en = "Is this book yours?"
+
+[[words]]
+term = "listo"
+meaning = "ready"
+accept = ["preparado"]
+example = "¿Estás lista?"
+example_en = "Are you ready?"
+
+[[words]]
+term = "aquí tienes"
+meaning = "here you are"
+accept = ["toma", "ten", "aquí está"]
+example = "Aquí tienes tu café."
+example_en = "Here's your coffee."
+
+[[words]]
+term = "sin falta"
+meaning = "without fail"
+example = "Te llamo mañana sin falta."
+example_en = "I'll call you tomorrow without fail."
+
+[[grammar]]
+title = "¿Me lo das? Two small words"
+explanation = """
+When you give, lend or tell **something to someone**, both can become small words. The **person** \
+comes first, then the thing: ***me lo** das* (you give it to me), ***te la** presto* (I lend it to \
+you), ***nos los** manda* (he sends them to us). They go before the verb, or together at the end of a \
+command or a plain verb: *¡Dámelo!*, *¿Puedes dármelo?*
+"""
+examples = [
+  ["¿Me lo prestas?", "Can you lend it to me?"],
+  ["Te la doy mañana.", "I'll give it to you tomorrow."],
+  ["¡Dámelo, por favor!", "Give it to me, please!"],
+]
+
+[[grammar.practice]]
+sentence = "¡Qué libro tan bonito! ¿___ prestas?"
+options = ["Me lo", "Lo me", "Me los"]
+answer = 0
+en = "What a nice book! Can you lend it to me?"
+explain = "Person first, then the thing: me + lo."
+
+[[grammar.practice]]
+sentence = "¿La cámara? ___ doy mañana."
+options = ["Te la", "La te", "Te lo"]
+answer = 0
+en = "The camera? I'll give it to you tomorrow."
+explain = "To you → te; la cámara → la."
+
+[[grammar.practice]]
+sentence = "¿Las fotos? Carlos ___ mandó ayer."
+options = ["nos las", "las nos", "nos los"]
+answer = 0
+en = "The photos? Carlos sent them to us yesterday."
+explain = "To us → nos; las fotos → las."
+
+[[grammar]]
+title = "Se lo di a Pedro"
+explanation = """
+*Le* and *les* never stand before *lo, la, los, las*: they turn into **se**. So "I gave it to him" \
+isn't *le lo di*, it's ***se lo** di*. Because *se* can mean him, her, them or you, people often add \
+who it is: *Se lo di **a Pedro**.*
+"""
+examples = [
+  ["Se lo di a Pedro.", "I gave it to Pedro."],
+  ["¿Se lo dijiste a Eva?", "Did you tell Eva?"],
+  ["Se la presté a mi hermana.", "I lent it to my sister."],
+]
+
+[[grammar.practice]]
+sentence = "¿El micrófono? ___ presté a Mateo."
+options = ["Se lo", "Le lo", "Me lo"]
+answer = 0
+en = "The microphone? I lent it to Mateo."
+explain = "Le + lo → se lo."
+
+[[grammar.practice]]
+sentence = "¿La nota? Ayer ___ di a mis padres."
+options = ["se la", "les la", "se lo"]
+answer = 0
+en = "The note? I gave it to my parents yesterday."
+explain = "Les + la → se la."
+
+[[grammar.practice]]
+sentence = "¿Los libros? Ayer ___ devolví a la profesora."
+options = ["se los", "le los", "se lo"]
+answer = 0
+en = "The books? I gave them back to the teacher yesterday."
+explain = "Le + los → se los."
+
+[[grammar]]
+title = "Mío, tuyo, suyo"
+explanation = """
+To say whose something is, use **mío, tuyo, suyo, nuestro**. They match the **thing**, not the owner: \
+*la cámara es mí**a***, *los zapatos son tuy**os***. After a noun they mean "of mine, of yours": *una \
+amiga mía* (a friend of mine). *Suyo* can be his, hers, theirs or yours; if it isn't clear, say *es \
+de Carlos*.
+"""
+examples = [
+  ["Esta bolsa es mía.", "This bag is mine."],
+  ["¿Es tuyo este celular?", "Is this phone yours?"],
+  ["Un amigo mío vive en Lima.", "A friend of mine lives in Lima."],
+]
+[grammar.es_ES]
+explanation = """
+To say whose something is, use **mío, tuyo, suyo, nuestro, vuestro**. They match the **thing**, not \
+the owner: *la cámara es mí**a***, *los zapatos son tuy**os***. After a noun they mean "of mine, of \
+yours": *una amiga mía* (a friend of mine). *Suyo* can be his, hers, theirs or yours; if it isn't \
+clear, say *es de Carlos*.
+"""
+examples = [
+  ["Esta bolsa es mía.", "This bag is mine."],
+  ["¿Es tuyo este móvil?", "Is this phone yours?"],
+  ["Un amigo mío vive en Lima.", "A friend of mine lives in Lima."],
+]
+
+[[grammar.practice]]
+sentence = "Esta cámara no es ___. Es de Carlos."
+options = ["mía", "mío", "mi"]
+answer = 0
+en = "This camera isn't mine. It's Carlos's."
+explain = "La cámara → mía."
+
+[[grammar.practice]]
+sentence = "¿Estos zapatos son ___?"
+options = ["tuyos", "tuyo", "tus"]
+answer = 0
+en = "Are these shoes yours?"
+explain = "Los zapatos → tuyos."
+
+[[grammar.practice]]
+sentence = "Lucía es una amiga ___."
+options = ["mía", "mi", "mío"]
+answer = 0
+en = "Lucía is a friend of mine."
+explain = "After the noun → mía."
+
+[[phrases]]
+text = "¿Me prestas tu cámara?"
+en = "Can you lend me your camera?"
+accept = ["¿Me puedes prestar tu cámara?", "¿Puedes prestarme tu cámara?", "¿Me presta su cámara?", "¿Me dejas tu cámara?", "¿Me puedes dejar tu cámara?"]
+
+[[phrases]]
+text = "Te lo devuelvo mañana."
+en = "I'll give it back to you tomorrow."
+accept = ["Mañana te lo devuelvo.", "Te la devuelvo mañana.", "Mañana te la devuelvo.", "Te lo voy a devolver mañana.", "Te lo regreso mañana."]
+
+[[phrases]]
+text = "Se lo di a Pedro."
+en = "I gave it to Pedro."
+accept = ["Se la di a Pedro.", "Se lo he dado a Pedro.", "Yo se lo di a Pedro.", "Se la he dado a Pedro."]
+
+[[phrases]]
+text = "¿Me haces un favor?"
+en = "Can you do me a favor?"
+accept = ["¿Me puedes hacer un favor?", "¿Puedes hacerme un favor?", "¿Me hace un favor?", "¿Me puede hacer un favor?"]
+
+[[phrases]]
+text = "No es mío, es de Carlos."
+en = "It isn't mine, it's Carlos's."
+accept = ["No es mía, es de Carlos.", "Es de Carlos, no es mío.", "Es de Carlos, no es mía."]
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Pedro, ¿dónde está el micrófono? Te lo presté ayer."
+en = "Pedro, where's the microphone? I lent it to you yesterday."
+
+[[dialogue]]
+speaker = "Pedro"
+text = "¡Ay! Se lo presté a Mateo."
+en = "Oh! I lent it to Mateo."
+
+[[dialogue]]
+speaker = "Mateo"
+text = "¿A mí? Sí, pero se lo di a Carlos."
+en = "To me? Yes, but I gave it to Carlos."
+
+[[dialogue]]
+speaker = "Carlos"
+text = "Y yo te lo devolví, Lucía. Está en tu bolsa."
+en = "And I gave it back to you, Lucía. It's in your bag."
+es_ES = { text = "Y yo te lo devolví, Lucía. Está en tu bolso." }
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¿En mi bolsa? ¡Aquí está! Perdón."
+en = "In my bag? Here it is! Sorry."
+es_ES = { text = "¿En mi bolso? ¡Aquí está! Perdón." }
+
+[[dialogue]]
+speaker = "Pedro"
+text = "¿Estás lista? ¡Son las cinco!"
+en = "Are you ready? It's five o'clock!"

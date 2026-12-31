@@ -1,0 +1,264 @@
+id = "es-30"
+order = 30
+level = "A2"
+title = "¿Podría ayudarme?"
+title_en = "Could you help me?"
+can_do = "Be polite on the phone and at a counter, and complain calmly"
+
+[[words]]
+term = "¿podría…?"
+meaning = "could you…? (polite)"
+accept = ["¿puede?", "¿podrías?"]
+example = "¿Podría hablar más despacio?"
+example_en = "Could you speak more slowly?"
+
+[[words]]
+term = "me gustaría"
+meaning = "I would like (to)"
+accept = ["quisiera"]
+example = "Me gustaría reservar una mesa."
+example_en = "I'd like to book a table."
+
+[[words]]
+term = "repetir"
+meaning = "to repeat"
+example = "¿Puede repetir el número?"
+example_en = "Can you repeat the number?"
+
+[[words]]
+term = "de parte de"
+meaning = "on behalf of, from"
+example = "Llamo de parte de los vecinos."
+example_en = "I'm calling on behalf of the neighbors."
+
+[[words]]
+term = "el recado"
+meaning = "the message (left for someone)"
+accept = ["el mensaje"]
+example = "¿Quiere dejar un recado?"
+example_en = "Would you like to leave a message?"
+
+[[words]]
+term = "equivocado"
+meaning = "wrong, mistaken"
+example = "Lo siento, estás equivocado."
+example_en = "Sorry, you're wrong."
+
+[[words]]
+term = "el contrato"
+meaning = "the contract"
+example = "El contrato es de un año."
+example_en = "The contract is for one year."
+
+[[words]]
+term = "el abogado"
+meaning = "the lawyer"
+accept = ["la abogada", "el licenciado"]
+example = "Necesitamos un abogado."
+example_en = "We need a lawyer."
+
+[[words]]
+term = "atender"
+meaning = "to serve, to help (a customer)"
+example = "Un momento, ya la atiendo."
+example_en = "One moment, I'll be with you right away."
+
+[[words]]
+term = "disponible"
+meaning = "available"
+accept = ["libre"]
+example = "No hay habitaciones disponibles."
+example_en = "There are no rooms available."
+
+[[words]]
+term = "la queja"
+meaning = "the complaint"
+accept = ["el reclamo", "la reclamación"]
+example = "Señor, tengo una queja."
+example_en = "Sir, I have a complaint."
+
+[[words]]
+term = "enseguida"
+meaning = "right away"
+accept = ["ahora mismo", "en seguida", "ya", "ahorita"]
+example = "Enseguida vuelvo."
+example_en = "I'll be right back."
+
+[[grammar]]
+title = "Me gustaría, podría, debería"
+explanation = """
+To sound polite, or to give soft advice, Spanish uses the ending **-ía** on the whole verb: *me \
+gustar**ía*** (I'd like), *ser**ía*** (it would be). The verbs that change in the future change here \
+too: *poder* → **podría**. The endings are *-ía, -ías, -ía, -íamos, -ían*. **Deberías** is kinder \
+than *debes*: "you should".
+"""
+examples = [
+  ["Me gustaría hablar con el dueño.", "I'd like to speak to the owner."],
+  ["¿Podrías ayudarme?", "Could you help me? (to a friend)"],
+  ["Deberías descansar.", "You should rest."],
+]
+[grammar.es_ES]
+explanation = """
+To sound polite, or to give soft advice, Spanish uses the ending **-ía** on the whole verb: *me \
+gustar**ía*** (I'd like), *ser**ía*** (it would be). The verbs that change in the future change here \
+too: *poder* → **podría**. The endings are *-ía, -ías, -ía, -íamos, -íais, -ían*. **Deberías** is \
+kinder than *debes*: "you should".
+"""
+
+[[grammar.practice]]
+sentence = "Me ___ hablar con el jefe, por favor."
+options = ["gustaría", "gustó", "gustaba"]
+answer = 0
+en = "I'd like to speak to the boss, please."
+explain = "A polite wish → me gustaría."
+
+[[grammar.practice]]
+sentence = "¿___ usted repetir el número?"
+options = ["Podría", "Podrías", "Podré"]
+answer = 0
+en = "Could you repeat the number?"
+explain = "Usted → podría."
+
+[[grammar.practice]]
+sentence = "Ana, estás enferma. ___ ir al médico."
+options = ["Deberías", "Debería", "Deberían"]
+answer = 0
+en = "Ana, you're ill. You should go to the doctor."
+explain = "Ana, a friend → deberías."
+
+[[grammar]]
+title = "What would you do?"
+explanation = """
+The same form says what **would** happen: *Yo hablaría con ella* (I would talk to her). It is the \
+usual way to give advice from your side: **Yo en tu lugar…** (If I were you…). Short stems again: \
+*hacer* → **haría**, *decir* → **diría**, *tener* → **tendría**.
+"""
+examples = [
+  ["¿Qué harías tú?", "What would you do?"],
+  ["Yo hablaría con un abogado.", "I'd talk to a lawyer."],
+  ["Yo en tu lugar no diría nada.", "If I were you, I wouldn't say anything."],
+]
+
+[[grammar.practice]]
+sentence = "Yo en tu lugar no ___ nada todavía."
+options = ["diría", "dirá", "dijo"]
+answer = 0
+en = "If I were you, I wouldn't say anything yet."
+explain = "I would say → diría."
+
+[[grammar.practice]]
+sentence = "¿Qué ___ tú con un millón de dólares?"
+options = ["harías", "hará", "hacerías"]
+answer = 0
+en = "What would you do with a million dollars?"
+explain = "Hacer → haría, you → harías."
+es_ES = { sentence = "¿Qué ___ tú con un millón de euros?", en = "What would you do with a million euros?" }
+
+[[grammar.practice]]
+sentence = "Vivir cerca del mar ___ genial."
+options = ["sería", "serías", "serían"]
+answer = 0
+en = "Living near the sea would be great."
+explain = "It would be → sería."
+
+[[grammar]]
+title = "On the phone"
+explanation = """
+How people answer depends on the country: *¿Aló?* in Peru, Chile and Colombia, *¿Bueno?* in Mexico, \
+*¿Hola?* in Argentina, *¿Sí?* anywhere. Then: *¿Está Eva, por favor?* (Is Eva there?), **¿De parte de \
+quién?** (Who's calling?), *Ahora no está. ¿Quiere dejar un recado?* If you must wait, you'll hear \
+**No cuelgue** (Don't hang up).
+"""
+examples = [
+  ["¿De parte de quién?", "Who's calling, please?"],
+  ["No cuelgue, por favor.", "Hold on, please."],
+  ["Tiene el número equivocado.", "You have the wrong number."],
+]
+[grammar.es_ES]
+explanation = """
+In Spain people answer with *¿Sí?* or *¿Diga?* (In Latin America you'll hear *¿Aló?* or, in Mexico, \
+*¿Bueno?*) Then: *¿Está Eva, por favor?* (Is Eva there?), **¿De parte de quién?** (Who's calling?), \
+*Ahora no está. ¿Quiere dejar un recado?* If you must wait, you'll hear **No cuelgue** (Don't hang \
+up).
+"""
+examples = [
+  ["¿De parte de quién?", "Who's calling, please?"],
+  ["No cuelgue, por favor.", "Hold on, please."],
+  ["Se ha equivocado de número.", "You have the wrong number."],
+]
+
+[[grammar.practice]]
+sentence = "—¿Está el señor Vega? —¿De parte de ___?"
+options = ["quién", "qué", "dónde"]
+answer = 0
+en = "\"Is Mr. Vega there?\" \"Who's calling?\""
+explain = "On behalf of whom? → ¿de parte de quién?"
+
+[[grammar.practice]]
+sentence = "Ahora no está. ¿Quiere ___ un recado?"
+options = ["dejar", "hacer", "estar"]
+answer = 0
+en = "He isn't here now. Would you like to leave a message?"
+explain = "To leave a message → dejar un recado."
+
+[[grammar.practice]]
+sentence = "No ___, por favor. Enseguida la atienden."
+options = ["cuelgue", "cuelga", "cuelgas"]
+answer = 0
+en = "Hold on, please. Someone will be with you right away."
+explain = "Usted, with no → no cuelgue."
+
+[[phrases]]
+text = "¿Podría repetir, por favor?"
+en = "Could you repeat that, please?"
+accept = ["¿Puede repetir, por favor?", "¿Podrías repetir, por favor?", "¿Podría repetirlo, por favor?", "¿Puede repetirlo, por favor?", "¿Me lo puede repetir, por favor?", "Por favor, ¿podría repetir?", "¿Me lo podría repetir, por favor?"]
+
+[[phrases]]
+text = "Me gustaría hablar con el dueño."
+en = "I'd like to speak to the owner."
+accept = ["Quisiera hablar con el dueño.", "Quiero hablar con el dueño.", "Me gustaría hablar con la dueña.", "Quisiera hablar con la dueña."]
+
+[[phrases]]
+text = "¿Qué harías tú?"
+en = "What would you do?"
+accept = ["¿Tú qué harías?", "¿Qué harías?", "¿Qué haría usted?"]
+
+[[phrases]]
+text = "Deberías hablar con un abogado."
+en = "You should talk to a lawyer."
+accept = ["Debería hablar con un abogado.", "Tendrías que hablar con un abogado.", "Debes hablar con un abogado.", "Deberías hablar con una abogada.", "Tienes que hablar con un abogado."]
+
+[[phrases]]
+text = "Llamo por una queja."
+en = "I'm calling about a complaint."
+accept = ["Llamo para poner una queja.", "Llamo por un reclamo.", "Le llamo por una queja.", "Llamo para hacer una queja.", "Llamo por una reclamación."]
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Buenos días. Me gustaría hablar con el señor Vega, por favor."
+en = "Good morning. I'd like to speak to Mr. Vega, please."
+
+[[dialogue]]
+speaker = "Marta"
+text = "¿De parte de quién?"
+en = "Who's calling, please?"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "De parte de los vecinos del café. Es por el edificio."
+en = "It's on behalf of the café's neighbors. It's about the building."
+
+[[dialogue]]
+speaker = "Marta"
+text = "Ahora no está. ¿Quiere dejar un recado?"
+en = "He isn't here now. Would you like to leave a message?"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Sí, gracias. Perdone, ¿podría repetir el nombre de la empresa?"
+en = "Yes, thank you. Sorry, could you repeat the name of the company?"
+
+[[dialogue]]
+speaker = "Marta"
+text = "Claro. Hotel Luna, buenos días."
+en = "Of course. Hotel Luna, good morning."

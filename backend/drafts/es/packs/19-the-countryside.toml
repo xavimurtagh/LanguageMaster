@@ -1,0 +1,129 @@
+id = "es-p19"
+order = 19
+after = 15
+level = "A2"
+title = "El campo"
+title_en = "The countryside"
+can_do = "Talk about animals and nature"
+
+[[words]]
+term = "el animal"
+meaning = "the animal"
+example = "De niño me gustaban mucho los animales."
+example_en = "As a child I loved animals."
+
+[[words]]
+term = "el gato"
+meaning = "the cat"
+example = "Mi gato duerme todo el día."
+example_en = "My cat sleeps all day."
+
+[[words]]
+term = "el caballo"
+meaning = "the horse"
+example = "Mi abuelo tenía un caballo blanco."
+example_en = "My grandfather had a white horse."
+
+[[words]]
+term = "el pájaro"
+meaning = "the bird"
+accept = ["el ave"]
+example = "Hay un pájaro en la ventana."
+example_en = "There's a bird at the window."
+
+[[words]]
+term = "el pez"
+meaning = "the fish (alive)"
+example = "De niña tenía un pez rojo."
+example_en = "As a child I had a red fish."
+
+[[words]]
+term = "la vaca"
+meaning = "the cow"
+example = "En el pueblo había muchas vacas."
+example_en = "There were lots of cows in the village."
+
+[[words]]
+term = "el cerdo"
+meaning = "the pig; the pork"
+accept = ["el puerco", "el chancho", "el cochino"]
+example = "No como cerdo."
+example_en = "I don't eat pork."
+
+[[words]]
+term = "el ratón"
+meaning = "the mouse"
+example = "¡Hay un ratón en la cocina!"
+example_en = "There's a mouse in the kitchen!"
+
+[[words]]
+term = "el árbol"
+meaning = "the tree"
+example = "El gato está en el árbol."
+example_en = "The cat is in the tree."
+
+[[words]]
+term = "la flor"
+meaning = "the flower"
+example = "Me gustan las flores amarillas."
+example_en = "I like yellow flowers."
+
+[[words]]
+term = "la planta"
+meaning = "the plant"
+example = "Mi abuela tiene muchas plantas."
+example_en = "My grandmother has a lot of plants."
+
+[[words]]
+term = "el río"
+meaning = "the river"
+example = "De niño nadaba en el río."
+example_en = "As a child I used to swim in the river."
+
+[[words]]
+term = "el lago"
+meaning = "the lake"
+example = "El lago está cerca del pueblo."
+example_en = "The lake is near the village."
+
+[[words]]
+term = "el bosque"
+meaning = "the forest, the woods"
+example = "A veces caminaba por el bosque."
+example_en = "Sometimes I used to walk in the woods."
+
+[[words]]
+term = "el campo"
+meaning = "the countryside"
+example = "Mis abuelos vivían en el campo."
+example_en = "My grandparents lived in the countryside."
+
+[[words]]
+term = "la isla"
+meaning = "the island"
+example = "Cuba es una isla."
+example_en = "Cuba is an island."
+
+[[words]]
+term = "la tierra"
+meaning = "the land, the earth"
+example = "Mi abuelo trabajaba la tierra."
+example_en = "My grandfather worked the land."
+
+[[words]]
+term = "la piedra"
+meaning = "the stone"
+example = "Era una casa de piedra."
+example_en = "It was a stone house."
+
+[[words]]
+term = "la arena"
+meaning = "the sand"
+example = "Tengo arena en los zapatos."
+example_en = "I've got sand in my shoes."
+
+[[words]]
+term = "peligroso"
+meaning = "dangerous"
+example = "El río es peligroso en invierno."
+example_en = "The river is dangerous in winter."

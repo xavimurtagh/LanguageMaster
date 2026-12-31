@@ -1,0 +1,255 @@
+id = "es-23"
+order = 23
+level = "A2"
+title = "¿Qué te dijo?"
+title_en = "What did they tell you?"
+can_do = "Say what you know and think, and pass on what someone told you"
+
+[[words]]
+term = "decir"
+meaning = "to say, to tell"
+example = "Eva nunca dice nada."
+example_en = "Eva never says anything."
+
+[[words]]
+term = "saber"
+meaning = "to know (a fact)"
+example = "¿Sabes dónde está Eva?"
+example_en = "Do you know where Eva is?"
+
+[[words]]
+term = "creer"
+meaning = "to believe, to think (so)"
+accept = ["pensar"]
+example = "Creo que sí."
+example_en = "I think so."
+
+[[words]]
+term = "que"
+meaning = "that (joining two parts)"
+example = "Dice que está cansada."
+example_en = "She says that she's tired."
+
+[[words]]
+term = "me parece que"
+meaning = "it seems to me that"
+accept = ["creo que", "pienso que", "me parece"]
+example = "Me parece que hoy no trabaja."
+example_en = "I don't think he's working today."
+
+[[words]]
+term = "estoy seguro"
+meaning = "I'm sure"
+example = "Estoy segura de que es él."
+example_en = "I'm sure it's him."
+
+[[words]]
+term = "la nota"
+meaning = "the note"
+example = "Hay una nota en la puerta."
+example_en = "There's a note on the door."
+
+[[words]]
+term = "el dueño"
+meaning = "the owner"
+accept = ["el propietario"]
+example = "El dueño vive en otra ciudad."
+example_en = "The owner lives in another city."
+
+[[words]]
+term = "la idea"
+meaning = "the idea"
+example = "¡Qué buena idea!"
+example_en = "What a good idea!"
+
+[[words]]
+term = "el lugar"
+meaning = "the place"
+accept = ["el sitio"]
+example = "Es mi lugar favorito."
+example_en = "It's my favorite place."
+
+[[words]]
+term = "¡no me digas!"
+meaning = "you don't say!, no way!"
+accept = ["¿en serio?", "¿de verdad?"]
+example = "—Mañana no abren. —¡No me digas!"
+example_en = "\"They're not opening tomorrow.\" \"No way!\""
+
+[[words]]
+term = "el rumor"
+meaning = "the rumor"
+example = "Solo es un rumor."
+example_en = "It's only a rumor."
+
+[[grammar]]
+title = "Dije, dijiste, dijo"
+explanation = """
+In the past, **decir** changes completely: **dije** (I said), **dijiste** (you said), **dijo** (he, \
+she, you formal), **dijimos** (we), **dijeron** (they, you all). No accents. With *me, te, le…* it \
+means "tell": *Me dijo que no* (She told me no). The present is *digo, dices, dice, decimos, dicen*.
+"""
+examples = [
+  ["¿Qué te dijo el médico?", "What did the doctor tell you?"],
+  ["Me dijo que no.", "She told me no."],
+  ["Mis padres no dijeron nada.", "My parents didn't say anything."],
+]
+[grammar.es_ES]
+explanation = """
+In the past, **decir** changes completely: **dije** (I said), **dijiste** (you said), **dijo** (he, \
+she, you formal), **dijimos** (we), **dijisteis** (you all), **dijeron** (they). No accents. With \
+*me, te, le…* it means "tell": *Me dijo que no* (She told me no). The present is *digo, dices, dice, \
+decimos, decís, dicen*.
+"""
+
+[[grammar.practice]]
+sentence = "¿Qué te ___ el médico ayer?"
+options = ["dijo", "dije", "dice"]
+answer = 0
+en = "What did the doctor tell you yesterday?"
+explain = "He, yesterday → dijo."
+
+[[grammar.practice]]
+sentence = "Anoche yo no ___ nada."
+options = ["dije", "dijo", "digo"]
+answer = 0
+en = "I didn't say anything last night."
+explain = "I, last night → dije, without an accent."
+
+[[grammar.practice]]
+sentence = "Ana y Carlos me ___ que sí."
+options = ["dijeron", "dijo", "dijimos"]
+answer = 0
+en = "Ana and Carlos told me yes."
+explain = "They → dijeron."
+
+[[grammar]]
+title = "Saber or conocer?"
+explanation = """
+Spanish has two verbs for "to know". **Saber** is for facts and for things you can do: *No sé dónde \
+vive* (I don't know where he lives), *¿Sabes nadar?* (Can you swim?). **Conocer** is for people and \
+places: *Conozco a su hermano*. *I know* is **sé**, with an accent; then *sabes, sabe, sabemos, \
+saben*.
+"""
+examples = [
+  ["No sé dónde vive.", "I don't know where he lives."],
+  ["¿Sabes nadar?", "Can you swim?"],
+  ["Conozco a su hermano.", "I know his brother."],
+]
+[grammar.es_ES]
+explanation = """
+Spanish has two verbs for "to know". **Saber** is for facts and for things you can do: *No sé dónde \
+vive* (I don't know where he lives), *¿Sabes nadar?* (Can you swim?). **Conocer** is for people and \
+places: *Conozco a su hermano*. *I know* is **sé**, with an accent; then *sabes, sabe, sabemos, \
+sabéis, saben*.
+"""
+
+[[grammar.practice]]
+sentence = "¿___ a qué hora abre el café?"
+options = ["Sabes", "Conoces", "Eres"]
+answer = 0
+en = "Do you know what time the café opens?"
+explain = "A fact → saber."
+
+[[grammar.practice]]
+sentence = "___ muy bien a Eva. Es mi vecina."
+options = ["Conozco", "Sé", "Creo"]
+answer = 0
+en = "I know Eva very well. She's my neighbor."
+explain = "A person → conocer."
+
+[[grammar.practice]]
+sentence = "Mi abuela no ___ nadar."
+options = ["sabe", "conoce", "sé"]
+answer = 0
+en = "My grandmother can't swim."
+explain = "Something you have learned to do → saber."
+
+[[grammar]]
+title = "Dice que…, creo que…"
+explanation = """
+To pass on what someone says, or to give your opinion, join the two parts with **que**. English often \
+drops "that"; Spanish never does: *Creo **que** es él* (I think it's him). For short answers: **creo \
+que sí** (I think so), **creo que no** (I don't think so).
+"""
+examples = [
+  ["Lucía dice que no es verdad.", "Lucía says it isn't true."],
+  ["Me parece que está en casa.", "I think she's at home."],
+  ["—¿Viene Pedro? —Creo que no.", "\"Is Pedro coming?\" \"I don't think so.\""],
+]
+
+[[grammar.practice]]
+sentence = "Carlos dice ___ llega a las ocho."
+options = ["que", "de", "a"]
+answer = 0
+en = "Carlos says he's arriving at eight."
+explain = "Join the two parts with que."
+
+[[grammar.practice]]
+sentence = "—¿Está abierto el café? —Creo que ___."
+options = ["no", "nada", "sin"]
+answer = 0
+en = "\"Is the café open?\" \"I don't think so.\""
+explain = "I don't think so → creo que no."
+
+[[grammar.practice]]
+sentence = "Me ___ que es una buena idea."
+options = ["parece", "digo", "sabe"]
+answer = 0
+en = "I think it's a good idea."
+explain = "It seems to me → me parece."
+
+[[phrases]]
+text = "¿Qué te dijo Eva?"
+en = "What did Eva tell you?"
+accept = ["¿Eva qué te dijo?", "¿Qué te ha dicho Eva?", "¿Qué te contó Eva?"]
+
+[[phrases]]
+text = "No sé dónde está."
+en = "I don't know where she is."
+accept = ["Yo no sé dónde está.", "No sé dónde está ella."]
+
+[[phrases]]
+text = "Creo que es una buena idea."
+en = "I think it's a good idea."
+accept = ["Yo creo que es una buena idea.", "Pienso que es una buena idea.", "Me parece una buena idea.", "Me parece que es una buena idea."]
+
+[[phrases]]
+text = "Me dijo que está muy cansado."
+en = "He told me he's very tired."
+accept = ["Me ha dicho que está muy cansado.", "Me dijo que estaba muy cansado.", "Él me dijo que está muy cansado."]
+
+[[phrases]]
+text = "¿Sabes si el café está abierto?"
+en = "Do you know if the café is open?"
+accept = ["¿Sabe si el café está abierto?", "¿Sabes si está abierto el café?", "¿Sabes si el café ya está abierto?"]
+
+[[dialogue]]
+speaker = "Ana"
+text = "Lucía, ¿sabes qué pasa en el café? Hay una nota en la puerta."
+en = "Lucía, do you know what's happening at the café? There's a note on the door."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Sí. El dueño quiere vender el edificio."
+en = "Yes. The owner wants to sell the building."
+
+[[dialogue]]
+speaker = "Ana"
+text = "¡No me digas! ¿Y Eva? ¿Qué te dijo ayer?"
+en = "No way! And Eva? What did she tell you yesterday?"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Me dijo que no es verdad. Dice que solo es un rumor."
+en = "She told me it isn't true. She says it's only a rumor."
+
+[[dialogue]]
+speaker = "Ana"
+text = "¿Y tú qué crees?"
+en = "And what do you think?"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Creo que sí es verdad. Eva no canta desde el lunes."
+en = "I think it is true. Eva hasn't sung since Monday."

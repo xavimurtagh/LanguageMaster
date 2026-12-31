@@ -1,0 +1,139 @@
+id = "es-p29"
+order = 29
+after = 21
+level = "A2"
+title = "¡Fiesta!"
+title_en = "Party time!"
+can_do = "Celebrate with people"
+
+[[words]]
+term = "celebrar"
+meaning = "to celebrate"
+accept = ["festejar"]
+example = "Vamos a celebrar tu cumpleaños."
+example_en = "Let's celebrate your birthday."
+
+[[words]]
+term = "el pastel"
+meaning = "the cake"
+accept = ["la torta", "el queque", "el bizcocho"]
+example = "Carlos hizo un pastel de chocolate."
+example_en = "Carlos made a chocolate cake."
+es_ES = { term = "la tarta", example = "Carlos hizo una tarta de chocolate.", accept = [] }
+
+[[words]]
+term = "la vela"
+meaning = "the candle"
+example = "¡Hay treinta velas!"
+example_en = "There are thirty candles!"
+
+[[words]]
+term = "el globo"
+meaning = "the balloon"
+accept = ["la bomba"]
+example = "Compramos veinte globos rojos."
+example_en = "We bought twenty red balloons."
+
+[[words]]
+term = "el invitado"
+meaning = "the guest"
+example = "Los invitados llegan a las ocho."
+example_en = "The guests arrive at eight."
+
+[[words]]
+term = "¡feliz cumpleaños!"
+meaning = "happy birthday!"
+accept = ["¡felicidades!", "¡feliz cumple!"]
+example = "¡Feliz cumpleaños, Pedro!"
+example_en = "Happy birthday, Pedro!"
+
+[[words]]
+term = "la Navidad"
+meaning = "Christmas"
+accept = ["Navidad", "las Navidades"]
+example = "En Navidad vamos a casa de mis abuelos."
+example_en = "At Christmas we go to my grandparents' house."
+
+[[words]]
+term = "el Año Nuevo"
+meaning = "New Year"
+accept = ["Año Nuevo"]
+example = "¡Feliz Año Nuevo a todos!"
+example_en = "Happy New Year, everyone!"
+
+[[words]]
+term = "la boda"
+meaning = "the wedding"
+accept = ["el casamiento", "el matrimonio"]
+example = "Bailamos mucho en la boda."
+example_en = "We danced a lot at the wedding."
+
+[[words]]
+term = "el disfraz"
+meaning = "the costume"
+example = "Necesito un disfraz de gato."
+example_en = "I need a cat costume."
+
+[[words]]
+term = "el feriado"
+meaning = "the public holiday"
+accept = ["el día festivo", "el día feriado"]
+example = "El lunes es feriado."
+example_en = "Monday is a public holiday."
+es_ES = { term = "el festivo", example = "El lunes es festivo.", accept = ["la fiesta", "el día festivo"] }
+
+[[words]]
+term = "brindar"
+meaning = "to drink a toast"
+example = "Vamos a brindar por Pedro."
+example_en = "Let's drink to Pedro."
+
+[[words]]
+term = "el chiste"
+meaning = "the joke"
+example = "Carlos cuenta chistes muy malos."
+example_en = "Carlos tells very bad jokes."
+
+[[words]]
+term = "la broma"
+meaning = "the prank, the kidding"
+example = "No te preocupes, es una broma."
+example_en = "Don't worry, I'm only kidding."
+
+[[words]]
+term = "la invitación"
+meaning = "the invitation"
+example = "Gracias por la invitación."
+example_en = "Thank you for the invitation."
+
+[[words]]
+term = "disfrutar"
+meaning = "to enjoy"
+example = "Disfrutamos mucho del concierto."
+example_en = "We enjoyed the concert a lot."
+
+[[words]]
+term = "divertirse"
+meaning = "to have fun"
+accept = ["pasarlo bien", "pasarla bien"]
+example = "Nos divertimos mucho en la fiesta."
+example_en = "We had a lot of fun at the party."
+
+[[words]]
+term = "el baile"
+meaning = "the dance"
+example = "El baile empieza a las diez."
+example_en = "The dance starts at ten."
+
+[[words]]
+term = "la copa"
+meaning = "the wine glass; the drink"
+example = "Una copa de vino, por favor."
+example_en = "A glass of wine, please."
+
+[[words]]
+term = "abrazar"
+meaning = "to hug"
+accept = ["dar un abrazo"]
+example = "Mi abuela siempre nos abraza."
+example_en = "My grandmother always hugs us."

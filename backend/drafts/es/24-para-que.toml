@@ -1,0 +1,260 @@
+id = "es-24"
+order = 24
+level = "A2"
+title = "¿Para qué?"
+title_en = "What for?"
+can_do = "Say why and what for, and who something is for"
+
+[[words]]
+term = "para"
+meaning = "for, in order to"
+example = "El café es para Lucía."
+example_en = "The coffee is for Lucía."
+
+[[words]]
+term = "por"
+meaning = "because of, through, by"
+example = "Gracias por todo."
+example_en = "Thanks for everything."
+
+[[words]]
+term = "¿por qué?"
+meaning = "why?"
+example = "¿Por qué no comes?"
+example_en = "Why aren't you eating?"
+
+[[words]]
+term = "¿para qué?"
+meaning = "what for?"
+example = "¿Para qué es esto?"
+example_en = "What is this for?"
+
+[[words]]
+term = "conmigo"
+meaning = "with me"
+example = "Mi hermano vive conmigo."
+example_en = "My brother lives with me."
+
+[[words]]
+term = "contigo"
+meaning = "with you"
+example = "Quiero hablar contigo."
+example_en = "I want to talk to you."
+
+[[words]]
+term = "la entrevista"
+meaning = "the interview"
+example = "Mañana tengo una entrevista."
+example_en = "I have an interview tomorrow."
+
+[[words]]
+term = "el puesto"
+meaning = "the job, the position"
+accept = ["la plaza", "la vacante"]
+example = "Es un puesto muy interesante."
+example_en = "It's a very interesting position."
+
+[[words]]
+term = "la experiencia"
+meaning = "the experience"
+example = "Tengo mucha experiencia con niños."
+example_en = "I have a lot of experience with children."
+
+[[words]]
+term = "la radio"
+meaning = "the radio"
+accept = ["el radio"]
+example = "Siempre escucho la radio."
+example_en = "I always listen to the radio."
+
+[[words]]
+term = "practicar"
+meaning = "to practice"
+example = "Practico español todos los días."
+example_en = "I practice Spanish every day."
+
+[[words]]
+term = "así que"
+meaning = "so, which is why"
+accept = ["por eso", "por lo tanto", "entonces"]
+example = "No tengo carro, así que voy en tren."
+example_en = "I don't have a car, so I go by train."
+es_ES = { example = "No tengo coche, así que voy en tren." }
+
+[[grammar]]
+title = "Para: where it's going"
+explanation = """
+**Para** looks ahead: to a person (*es para ti*), a purpose (*para viajar*, in order to travel), a \
+deadline (*para mañana*) or a destination (*el tren para Lima*). Before a verb, use the plain form: \
+*Estudio español **para hablar** con mi abuela.*
+"""
+examples = [
+  ["Estudio español para viajar.", "I study Spanish in order to travel."],
+  ["Es para mi hermana.", "It's for my sister."],
+  ["Lo necesito para mañana.", "I need it for tomorrow."],
+]
+[grammar.es_ES]
+explanation = """
+**Para** looks ahead: to a person (*es para ti*), a purpose (*para viajar*, in order to travel), a \
+deadline (*para mañana*) or a destination (*el tren para Madrid*). Before a verb, use the plain form: \
+*Estudio español **para hablar** con mi abuela.*
+"""
+
+[[grammar.practice]]
+sentence = "Estudio español ___ hablar con mi abuela."
+options = ["para", "por", "porque"]
+answer = 0
+en = "I study Spanish to talk to my grandmother."
+explain = "Purpose → para."
+
+[[grammar.practice]]
+sentence = "Tengo un regalo ___ ti."
+options = ["para", "por", "que"]
+answer = 0
+en = "I have a present for you."
+explain = "For a person → para."
+
+[[grammar.practice]]
+sentence = "Necesito las fotos ___ el lunes."
+options = ["para", "por", "que"]
+answer = 0
+en = "I need the photos by Monday."
+explain = "A deadline → para."
+
+[[grammar]]
+title = "Por: the reason behind it"
+explanation = """
+**Por** looks back, or passes through: a reason (*gracias **por** venir*), a place you move through \
+(***por** el parque*), a way of doing it (***por** teléfono*), a price (***por** diez dólares*) and \
+parts of the day (***por** la noche*). *¿Por qué?* asks for the reason; the answer is *porque…*, one \
+word.
+"""
+examples = [
+  ["Gracias por venir.", "Thank you for coming."],
+  ["Todos los días corro por el parque.", "Every day I run through the park."],
+  ["Hablamos por teléfono.", "We talk on the phone."],
+]
+[grammar.es_ES]
+explanation = """
+**Por** looks back, or passes through: a reason (*gracias **por** venir*), a place you move through \
+(***por** el parque*), a way of doing it (***por** teléfono*), a price (***por** diez euros*) and \
+parts of the day (***por** la noche*). *¿Por qué?* asks for the reason; the answer is *porque…*, one \
+word.
+"""
+
+[[grammar.practice]]
+sentence = "Gracias ___ tu mensaje."
+options = ["por", "para", "a"]
+answer = 0
+en = "Thank you for your message."
+explain = "The reason you thank someone → por."
+
+[[grammar.practice]]
+sentence = "Nunca trabajo ___ la noche."
+options = ["por", "para", "con"]
+answer = 0
+en = "I never work at night."
+explain = "Part of the day → por."
+
+[[grammar.practice]]
+sentence = "Compré la bicicleta ___ cien dólares."
+options = ["por", "para", "a"]
+answer = 0
+en = "I bought the bicycle for a hundred dollars."
+explain = "A price → por."
+es_ES = { sentence = "Compré la bicicleta ___ cien euros.", en = "I bought the bicycle for a hundred euros." }
+
+[[grammar]]
+title = "Conmigo, contigo, para mí"
+explanation = """
+After little words like *para, de, sin, a*, "me" and "you" become **mí** and **ti**: *para mí, sin \
+ti*. With **con** they melt into one word: **conmigo**, **contigo**. For everybody else, use the \
+usual words: *con ella, para nosotros, sin ustedes*. Mind the accent: *mí* is "me", *mi* is "my".
+"""
+examples = [
+  ["¿Esto es para mí?", "Is this for me?"],
+  ["Sin ti no voy.", "I'm not going without you."],
+  ["Pedro quiere bailar contigo.", "Pedro wants to dance with you."],
+]
+[grammar.es_ES]
+explanation = """
+After little words like *para, de, sin, a*, "me" and "you" become **mí** and **ti**: *para mí, sin \
+ti*. With **con** they melt into one word: **conmigo**, **contigo**. For everybody else, use the \
+usual words: *con ella, para nosotros, sin vosotros*. Mind the accent: *mí* is "me", *mi* is "my".
+"""
+
+[[grammar.practice]]
+sentence = "¿Vienes al cine ___?"
+options = ["conmigo", "con mí", "con yo"]
+answer = 0
+en = "Are you coming to the movies with me?"
+explain = "With me → conmigo, one word."
+
+[[grammar.practice]]
+sentence = "Hay una nota para ___."
+options = ["ti", "tú", "te"]
+answer = 0
+en = "There's a note for you."
+explain = "After para → ti."
+
+[[grammar.practice]]
+sentence = "A ___ me gusta mucho la radio."
+options = ["mí", "yo", "mi"]
+answer = 0
+en = "I like the radio a lot."
+explain = "After a → mí, with an accent."
+
+[[phrases]]
+text = "¿Por qué quiere trabajar aquí?"
+en = "Why do you want to work here? (formal)"
+accept = ["¿Por qué quieres trabajar aquí?", "¿Por qué quiere usted trabajar aquí?"]
+
+[[phrases]]
+text = "Estudio español para viajar."
+en = "I study Spanish in order to travel."
+accept = ["Yo estudio español para viajar.", "Aprendo español para viajar.", "Estoy estudiando español para viajar."]
+
+[[phrases]]
+text = "Gracias por tu ayuda."
+en = "Thank you for your help."
+accept = ["Gracias por su ayuda.", "Gracias por ayudarme.", "Muchas gracias por tu ayuda."]
+
+[[phrases]]
+text = "¿Quieres venir conmigo?"
+en = "Do you want to come with me?"
+accept = ["¿Quiere venir conmigo?", "¿Vienes conmigo?", "¿Quieres ir conmigo?"]
+
+[[phrases]]
+text = "Este regalo es para ti."
+en = "This present is for you."
+accept = ["Este regalo es para usted.", "Este es un regalo para ti."]
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Pedro, mañana tengo una entrevista en la radio. ¿Practicas conmigo?"
+en = "Pedro, I have an interview at the radio station tomorrow. Will you practice with me?"
+
+[[dialogue]]
+speaker = "Pedro"
+text = "¡Claro! Buenos días. ¿Por qué quiere trabajar aquí?"
+en = "Of course! Good morning. Why do you want to work here?"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Porque me gusta mucho hablar con la gente."
+en = "Because I really like talking to people."
+
+[[dialogue]]
+speaker = "Pedro"
+text = "Muy bien. ¿Y para qué necesitamos otro programa?"
+en = "Very good. And what do we need another program for?"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Para contar las historias de nuestro barrio."
+en = "To tell the stories of our neighborhood."
+
+[[dialogue]]
+speaker = "Pedro"
+text = "¡Genial! El puesto es para usted."
+en = "Great! The job is yours."

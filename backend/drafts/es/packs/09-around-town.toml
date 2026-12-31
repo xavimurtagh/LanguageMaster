@@ -1,0 +1,133 @@
+id = "es-p09"
+order = 9
+after = 8
+level = "A1"
+title = "Por la ciudad"
+title_en = "Around town"
+can_do = "Find your way to more places"
+
+[[words]]
+term = "la plaza"
+meaning = "the square"
+example = "El café está en la plaza."
+example_en = "The café is on the square."
+
+[[words]]
+term = "la esquina"
+meaning = "the corner"
+example = "El banco está en la esquina."
+example_en = "The bank is on the corner."
+
+[[words]]
+term = "la iglesia"
+meaning = "the church"
+example = "La iglesia está cerca de la plaza."
+example_en = "The church is near the square."
+
+[[words]]
+term = "el hospital"
+meaning = "the hospital"
+example = "¿Hay un hospital cerca?"
+example_en = "Is there a hospital nearby?"
+
+[[words]]
+term = "la tienda"
+meaning = "the shop, the store"
+example = "La tienda está a la derecha."
+example_en = "The shop is on the right."
+
+[[words]]
+term = "el mercado"
+meaning = "the market"
+example = "Hay un mercado en mi calle."
+example_en = "There's a market on my street."
+
+[[words]]
+term = "la biblioteca"
+meaning = "the library"
+example = "Estudio en la biblioteca."
+example_en = "I study at the library."
+
+[[words]]
+term = "la librería"
+meaning = "the bookshop"
+example = "Trabajo en una librería."
+example_en = "I work in a bookshop."
+note = "Careful: it looks like \"library\", but it sells books."
+
+[[words]]
+term = "la estación"
+meaning = "the station"
+example = "La estación está lejos de aquí."
+example_en = "The station is far from here."
+
+[[words]]
+term = "el aeropuerto"
+meaning = "the airport"
+example = "¿Dónde está el aeropuerto?"
+example_en = "Where's the airport?"
+
+[[words]]
+term = "el puente"
+meaning = "the bridge"
+example = "El parque está cerca del puente."
+example_en = "The park is near the bridge."
+
+[[words]]
+term = "el semáforo"
+meaning = "the traffic light"
+accept = ["el alto"]
+example = "En el semáforo, a la izquierda."
+example_en = "At the traffic light, left."
+
+[[words]]
+term = "el barrio"
+meaning = "the neighborhood"
+accept = ["la colonia", "el vecindario", "la zona"]
+example = "Vivo en un barrio muy bonito."
+example_en = "I live in a very pretty neighborhood."
+
+[[words]]
+term = "la policía"
+meaning = "the police"
+example = "La policía está en la plaza."
+example_en = "The police are in the square."
+
+[[words]]
+term = "la parada"
+meaning = "the (bus) stop"
+accept = ["el paradero", "la parada de autobús"]
+example = "¿Dónde está la parada?"
+example_en = "Where's the bus stop?"
+
+[[words]]
+term = "el cine"
+meaning = "the cinema, the movies"
+example = "Hay un cine cerca de mi casa."
+example_en = "There's a cinema near my house."
+
+[[words]]
+term = "la piscina"
+meaning = "the swimming pool"
+accept = ["la alberca", "la pileta"]
+example = "El hotel tiene una piscina muy grande."
+example_en = "The hotel has a very big pool."
+
+[[words]]
+term = "el centro"
+meaning = "the center, downtown"
+example = "Vivo en el centro."
+example_en = "I live downtown."
+
+[[words]]
+term = "la panadería"
+meaning = "the bakery"
+example = "Hay una panadería en la esquina."
+example_en = "There's a bakery on the corner."
+
+[[words]]
+term = "el bar"
+meaning = "the bar"
+accept = ["la cantina"]
+example = "El bar está cerca de la estación."
+example_en = "The bar is near the station."

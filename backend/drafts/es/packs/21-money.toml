@@ -1,0 +1,141 @@
+id = "es-p21"
+order = 21
+after = 15
+level = "A2"
+title = "El dinero"
+title_en = "Money"
+can_do = "Talk about prices, saving and spending"
+
+[[words]]
+term = "el dinero"
+meaning = "the money"
+accept = ["la plata", "la lana", "la pasta"]
+example = "No tengo dinero."
+example_en = "I don't have any money."
+
+[[words]]
+term = "la moneda"
+meaning = "the coin; the currency"
+example = "Tengo tres monedas."
+example_en = "I have three coins."
+
+[[words]]
+term = "el precio"
+meaning = "the price"
+example = "El precio es muy alto."
+example_en = "The price is very high."
+
+[[words]]
+term = "gratis"
+meaning = "free (no cost)"
+accept = ["gratuito"]
+example = "Hoy el café es gratis."
+example_en = "Coffee is free today."
+
+[[words]]
+term = "el descuento"
+meaning = "the discount"
+accept = ["la rebaja"]
+example = "Compré la camisa con descuento."
+example_en = "I bought the shirt at a discount."
+
+[[words]]
+term = "la oferta"
+meaning = "the special offer"
+accept = ["la promoción"]
+example = "Hay una oferta en el supermercado."
+example_en = "There's a special offer at the supermarket."
+
+[[words]]
+term = "gastar"
+meaning = "to spend (money)"
+example = "Ayer gasté mucho dinero."
+example_en = "I spent a lot of money yesterday."
+
+[[words]]
+term = "ahorrar"
+meaning = "to save (money)"
+example = "Quiero ahorrar un poco cada mes."
+example_en = "I want to save a little every month."
+
+[[words]]
+term = "el cajero"
+meaning = "the ATM; the cashier"
+accept = ["el cajero automático"]
+example = "¿Hay un cajero cerca?"
+example_en = "Is there an ATM nearby?"
+
+[[words]]
+term = "el cambio"
+meaning = "the change (money back)"
+accept = ["el vuelto", "la vuelta"]
+example = "¿Tienes cambio de cien?"
+example_en = "Do you have change for a hundred?"
+
+[[words]]
+term = "el recibo"
+meaning = "the receipt"
+accept = ["el ticket", "la boleta", "el comprobante"]
+example = "¿Me da un recibo, por favor?"
+example_en = "Could I have a receipt, please?"
+
+[[words]]
+term = "en efectivo"
+meaning = "in cash"
+accept = ["al contado"]
+example = "Pagué en efectivo."
+example_en = "I paid in cash."
+
+[[words]]
+term = "pobre"
+meaning = "poor"
+example = "¡Pobre Pedro! Trabaja los domingos."
+example_en = "Poor Pedro! He works on Sundays."
+
+[[words]]
+term = "la billetera"
+meaning = "the wallet"
+accept = ["la cartera"]
+example = "Olvidé la billetera en casa."
+example_en = "I left my wallet at home."
+es_ES = { term = "la cartera", example = "Olvidé la cartera en casa.", accept = ["el monedero"] }
+
+[[words]]
+term = "el bolsillo"
+meaning = "the pocket"
+accept = ["la bolsa"]
+example = "Las llaves están en mi bolsillo."
+example_en = "The keys are in my pocket."
+
+[[words]]
+term = "el alquiler"
+meaning = "the rent"
+accept = ["la renta", "el arriendo"]
+example = "El alquiler es muy caro aquí."
+example_en = "The rent is very expensive here."
+
+[[words]]
+term = "la mitad"
+meaning = "the half"
+example = "Gasto la mitad del dinero en el alquiler."
+example_en = "I spend half the money on rent."
+
+[[words]]
+term = "mil"
+meaning = "a thousand"
+example = "El viaje cuesta mil dólares."
+example_en = "The trip costs a thousand dollars."
+es_ES = { example = "El viaje cuesta mil euros." }
+
+[[words]]
+term = "el millón"
+meaning = "the million"
+example = "La casa cuesta un millón."
+example_en = "The house costs a million."
+
+[[words]]
+term = "suficiente"
+meaning = "enough"
+accept = ["bastante"]
+example = "No tengo suficiente dinero."
+example_en = "I don't have enough money."

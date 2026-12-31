@@ -1,0 +1,138 @@
+id = "es-p15"
+order = 15
+after = 12
+level = "A2"
+title = "De la mañana a la noche"
+title_en = "From morning to night"
+can_do = "Tell someone about your whole day"
+
+[[words]]
+term = "desayunar"
+meaning = "to have breakfast"
+example = "Desayuno a las siete."
+example_en = "I have breakfast at seven."
+
+[[words]]
+term = "almorzar"
+meaning = "to have lunch"
+accept = ["comer", "lonchar"]
+example = "Almuerzo en el trabajo."
+example_en = "I have lunch at work."
+es_ES = { note = "In Spain, \"to have lunch\" is usually just *comer*, at two or three." }
+
+[[words]]
+term = "cenar"
+meaning = "to have dinner"
+example = "Los viernes ceno con mis padres."
+example_en = "On Fridays I have dinner with my parents."
+
+[[words]]
+term = "vestirse"
+meaning = "to get dressed"
+example = "Me ducho y después me visto."
+example_en = "I shower and then I get dressed."
+
+[[words]]
+term = "dormirse"
+meaning = "to fall asleep"
+accept = ["quedarse dormido"]
+example = "Me duermo a las once."
+example_en = "I fall asleep at eleven."
+
+[[words]]
+term = "bañarse"
+meaning = "to have a bath"
+example = "Mi hijo se baña por la noche."
+example_en = "My son has a bath in the evening."
+note = "In much of Latin America, *bañarse* is also \"to shower\"."
+es_ES = { note = "" }
+
+[[words]]
+term = "peinarse"
+meaning = "to comb your hair"
+example = "Me peino en el baño."
+example_en = "I comb my hair in the bathroom."
+
+[[words]]
+term = "afeitarse"
+meaning = "to shave"
+accept = ["rasurarse"]
+example = "Carlos no se afeita."
+example_en = "Carlos doesn't shave."
+
+[[words]]
+term = "sentarse"
+meaning = "to sit down"
+example = "¿Puedo sentarme aquí?"
+example_en = "Can I sit here?"
+
+[[words]]
+term = "ponerse"
+meaning = "to put on"
+example = "Me pongo los zapatos."
+example_en = "I put on my shoes."
+
+[[words]]
+term = "quitarse"
+meaning = "to take off"
+accept = ["sacarse"]
+example = "Me quito los zapatos en casa."
+example_en = "I take off my shoes at home."
+
+[[words]]
+term = "el jabón"
+meaning = "the soap"
+example = "No hay jabón en el baño."
+example_en = "There's no soap in the bathroom."
+
+[[words]]
+term = "la toalla"
+meaning = "the towel"
+example = "¿Hay una toalla limpia?"
+example_en = "Is there a clean towel?"
+
+[[words]]
+term = "el cepillo de dientes"
+meaning = "the toothbrush"
+example = "Quiero un cepillo de dientes nuevo."
+example_en = "I want a new toothbrush."
+
+[[words]]
+term = "el champú"
+meaning = "the shampoo"
+accept = ["el shampoo"]
+example = "El champú está en la ducha."
+example_en = "The shampoo is in the shower."
+
+[[words]]
+term = "el despertador"
+meaning = "the alarm clock"
+accept = ["la alarma"]
+example = "No tengo despertador."
+example_en = "I don't have an alarm clock."
+
+[[words]]
+term = "la siesta"
+meaning = "the nap"
+example = "Los domingos duermo la siesta."
+example_en = "On Sundays I take a nap."
+
+[[words]]
+term = "tengo sueño"
+meaning = "I'm sleepy"
+example = "Tengo sueño. Voy a la cama."
+example_en = "I'm sleepy. I'm going to bed."
+
+[[words]]
+term = "tengo prisa"
+meaning = "I'm in a hurry"
+accept = ["estoy apurado", "tengo apuro"]
+example = "Lo siento, tengo prisa."
+example_en = "Sorry, I'm in a hurry."
+
+[[words]]
+term = "preparar"
+meaning = "to prepare, to make"
+accept = ["hacer"]
+example = "Preparo la cena a las ocho."
+example_en = "I make dinner at eight."

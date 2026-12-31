@@ -1,0 +1,129 @@
+id = "es-p22"
+order = 22
+after = 16
+level = "A2"
+title = "El cuerpo"
+title_en = "The body"
+can_do = "Say where it hurts, and more"
+
+[[words]]
+term = "el cuerpo"
+meaning = "the body"
+example = "Me duele todo el cuerpo."
+example_en = "My whole body hurts."
+
+[[words]]
+term = "la mano"
+meaning = "the hand"
+example = "Tienes que lavarte las manos."
+example_en = "You have to wash your hands."
+
+[[words]]
+term = "el brazo"
+meaning = "the arm"
+example = "Me duele el brazo derecho."
+example_en = "My right arm hurts."
+
+[[words]]
+term = "el pie"
+meaning = "the foot"
+example = "Me duelen los pies."
+example_en = "My feet hurt."
+
+[[words]]
+term = "el dedo"
+meaning = "the finger; the toe"
+example = "Me corté el dedo."
+example_en = "I cut my finger."
+
+[[words]]
+term = "el ojo"
+meaning = "the eye"
+example = "Mi hija tiene los ojos verdes."
+example_en = "My daughter has green eyes."
+
+[[words]]
+term = "la oreja"
+meaning = "the ear"
+accept = ["el oído"]
+example = "El perro tiene las orejas grandes."
+example_en = "The dog has big ears."
+
+[[words]]
+term = "la nariz"
+meaning = "the nose"
+example = "Tengo la nariz roja."
+example_en = "My nose is red."
+
+[[words]]
+term = "la boca"
+meaning = "the mouth"
+example = "Tienes que abrir la boca."
+example_en = "You have to open your mouth."
+
+[[words]]
+term = "el diente"
+meaning = "the tooth"
+example = "El bebé tiene dos dientes."
+example_en = "The baby has two teeth."
+
+[[words]]
+term = "la cara"
+meaning = "the face"
+accept = ["el rostro"]
+example = "Me lavo la cara por la mañana."
+example_en = "I wash my face in the morning."
+
+[[words]]
+term = "el corazón"
+meaning = "the heart"
+example = "Caminar es bueno para el corazón."
+example_en = "Walking is good for the heart."
+
+[[words]]
+term = "el pecho"
+meaning = "the chest"
+example = "Me duele el pecho."
+example_en = "My chest hurts."
+
+[[words]]
+term = "la rodilla"
+meaning = "the knee"
+example = "Me duele la rodilla cuando corro."
+example_en = "My knee hurts when I run."
+
+[[words]]
+term = "el hombro"
+meaning = "the shoulder"
+example = "Me duele el hombro izquierdo."
+example_en = "My left shoulder hurts."
+
+[[words]]
+term = "la piel"
+meaning = "the skin"
+example = "El bebé tiene la piel muy suave."
+example_en = "The baby has very soft skin."
+
+[[words]]
+term = "la sangre"
+meaning = "the blood"
+example = "Tienes sangre en la mano."
+example_en = "You have blood on your hand."
+
+[[words]]
+term = "el cuello"
+meaning = "the neck"
+example = "Me duele el cuello."
+example_en = "My neck hurts."
+
+[[words]]
+term = "el hueso"
+meaning = "the bone"
+example = "El perro tiene un hueso."
+example_en = "The dog has a bone."
+
+[[words]]
+term = "la voz"
+meaning = "the voice"
+example = "Tienes una voz muy bonita."
+example_en = "You have a very nice voice."

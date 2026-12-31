@@ -1,0 +1,128 @@
+id = "es-p14"
+order = 14
+after = 12
+level = "A2"
+title = "El año"
+title_en = "The year"
+can_do = "Say dates and seasons"
+
+[[words]]
+term = "el mes"
+meaning = "the month"
+example = "Este mes trabajo mucho."
+example_en = "I'm working a lot this month."
+
+[[words]]
+term = "el año"
+meaning = "the year"
+example = "El año tiene doce meses."
+example_en = "The year has twelve months."
+
+[[words]]
+term = "la fecha"
+meaning = "the date"
+example = "¿Qué fecha es hoy?"
+example_en = "What's the date today?"
+
+[[words]]
+term = "enero"
+meaning = "January"
+example = "El año empieza en enero."
+example_en = "The year starts in January."
+
+[[words]]
+term = "febrero"
+meaning = "February"
+example = "El cumpleaños de Ana es en febrero."
+example_en = "Ana's birthday is in February."
+
+[[words]]
+term = "marzo"
+meaning = "March"
+example = "En marzo tengo mucho trabajo."
+example_en = "I have a lot of work in March."
+
+[[words]]
+term = "abril"
+meaning = "April"
+example = "Mi hermana va a México en abril."
+example_en = "My sister is going to Mexico in April."
+
+[[words]]
+term = "mayo"
+meaning = "May"
+example = "La fiesta es en mayo."
+example_en = "The party is in May."
+
+[[words]]
+term = "junio"
+meaning = "June"
+example = "Hoy es el dos de junio."
+example_en = "Today is the second of June."
+
+[[words]]
+term = "julio"
+meaning = "July"
+example = "En julio no voy a trabajar."
+example_en = "I'm not going to work in July."
+
+[[words]]
+term = "agosto"
+meaning = "August"
+example = "En agosto no hay clases."
+example_en = "There are no classes in August."
+
+[[words]]
+term = "septiembre"
+meaning = "September"
+accept = ["setiembre"]
+example = "La escuela empieza en septiembre."
+example_en = "School starts in September."
+
+[[words]]
+term = "octubre"
+meaning = "October"
+example = "El concierto es en octubre."
+example_en = "The concert is in October."
+
+[[words]]
+term = "noviembre"
+meaning = "November"
+example = "En noviembre voy a Perú."
+example_en = "I'm going to Peru in November."
+
+[[words]]
+term = "diciembre"
+meaning = "December"
+example = "En diciembre vuelvo a casa."
+example_en = "I'm going back home in December."
+
+[[words]]
+term = "la primavera"
+meaning = "spring"
+example = "Me gusta mucho la primavera."
+example_en = "I really like spring."
+
+[[words]]
+term = "el otoño"
+meaning = "autumn, fall"
+example = "Me gustan los colores del otoño."
+example_en = "I like the colors of autumn."
+
+[[words]]
+term = "el invierno"
+meaning = "winter"
+example = "En invierno leo mucho."
+example_en = "I read a lot in winter."
+
+[[words]]
+term = "la semana"
+meaning = "the week"
+example = "Trabajo cinco días a la semana."
+example_en = "I work five days a week."
+
+[[words]]
+term = "pasado mañana"
+meaning = "the day after tomorrow"
+example = "Pasado mañana es viernes."
+example_en = "The day after tomorrow is Friday."

@@ -1,0 +1,140 @@
+id = "es-p03"
+order = 3
+after = 4
+level = "A1"
+title = "¿Cómo eres?"
+title_en = "What are you like?"
+can_do = "Describe people"
+
+[[words]]
+term = "alto"
+meaning = "tall"
+example = "Mi hermano es muy alto."
+example_en = "My brother is very tall."
+
+[[words]]
+term = "bajo"
+meaning = "short (not tall)"
+accept = ["bajito", "chaparro", "petiso"]
+example = "Mi madre es baja."
+example_en = "My mother is short."
+
+[[words]]
+term = "joven"
+meaning = "young"
+example = "Tu padre es muy joven."
+example_en = "Your father is very young."
+
+[[words]]
+term = "viejo"
+meaning = "old"
+accept = ["mayor", "anciano"]
+example = "No soy viejo."
+example_en = "I'm not old."
+
+[[words]]
+term = "guapo"
+meaning = "good-looking, handsome"
+accept = ["atractivo", "lindo", "buen mozo"]
+example = "Tu hijo es muy guapo."
+example_en = "Your son is very good-looking."
+
+[[words]]
+term = "feo"
+meaning = "ugly"
+example = "No es feo, es muy guapo."
+example_en = "He isn't ugly, he's very good-looking."
+
+[[words]]
+term = "bonito"
+meaning = "pretty, nice"
+accept = ["lindo", "hermoso", "precioso"]
+example = "Lima es una ciudad bonita."
+example_en = "Lima is a pretty city."
+
+[[words]]
+term = "simpático"
+meaning = "nice, friendly"
+accept = ["agradable", "majo", "buena onda"]
+example = "Carlos es muy simpático."
+example_en = "Carlos is very nice."
+
+[[words]]
+term = "amable"
+meaning = "kind"
+example = "Gracias, eres muy amable."
+example_en = "Thank you, you're very kind."
+
+[[words]]
+term = "tímido"
+meaning = "shy"
+accept = ["vergonzoso", "penoso"]
+example = "Soy un poco tímida."
+example_en = "I'm a bit shy."
+
+[[words]]
+term = "inteligente"
+meaning = "clever, intelligent"
+accept = ["listo"]
+example = "Tu hija es muy inteligente."
+example_en = "Your daughter is very clever."
+
+[[words]]
+term = "tonto"
+meaning = "silly, stupid"
+accept = ["bobo", "estúpido", "menso"]
+example = "No soy tonto."
+example_en = "I'm not stupid."
+
+[[words]]
+term = "serio"
+meaning = "serious"
+example = "Mi padre es muy serio."
+example_en = "My father is very serious."
+
+[[words]]
+term = "gracioso"
+meaning = "funny"
+accept = ["chistoso", "divertido", "cómico"]
+example = "Pedro es muy gracioso."
+example_en = "Pedro is very funny."
+
+[[words]]
+term = "fuerte"
+meaning = "strong"
+example = "Mi hermana es muy fuerte."
+example_en = "My sister is very strong."
+
+[[words]]
+term = "delgado"
+meaning = "slim, thin"
+accept = ["flaco"]
+example = "Ana es alta y delgada."
+example_en = "Ana is tall and slim."
+
+[[words]]
+term = "gordo"
+meaning = "fat"
+example = "Mi gato es muy gordo."
+example_en = "My cat is very fat."
+
+[[words]]
+term = "el pelo"
+meaning = "the hair"
+accept = ["el cabello"]
+example = "Mi hija tiene el pelo rubio."
+example_en = "My daughter has blond hair."
+
+[[words]]
+term = "rubio"
+meaning = "blond, fair-haired"
+accept = ["güero", "mono"]
+example = "La hermana de Eva es rubia."
+example_en = "Eva's sister is blond."
+
+[[words]]
+term = "moreno"
+meaning = "dark (hair or skin)"
+accept = ["trigueño"]
+example = "Lucía es morena."
+example_en = "Lucía is dark."
