@@ -175,6 +175,7 @@ export default function LessonDone({
             they come back just before you&apos;d forget.{" "}
           </>
         )}
+        {whole && lesson.unit && <>The sentences of this unit join them, a few a day.{" "}</>}
         <span className="dim">
           {graded > 0 && <>Right first time: {rightFirstTime} of {graded}.</>}
         </span>

@@ -3,6 +3,7 @@ id = "ja-s14"
 after = 14
 title = "どちらが はやいですか"
 title_en = "Which is faster?"
+laugh = 6
 about = "Ken takes the train, Yumi the car, Ana her feet."
 
 [[panels]]
@@ -30,8 +31,9 @@ time = "morning"
 who = ["アナ", "ケン"]
 speaker = "アナ"
 mood = "happy"
-text = "いい 天気ですね。わたしは ゆっくり 行きます。"
-en = "Nice weather, isn't it? I'll go slowly."
+text = "いい 天気ですね。わたしは うちに かえって、ゆっくり 行きます。"
+en = "Nice weather, isn't it? I'll go home first, then take my time."
+glossed = [["うち", "my home"]]
 
 [[panels]]
 art = "day"
@@ -67,9 +69,9 @@ time = "morning"
 who = ["アナ", "ケン"]
 speaker = "アナ"
 mood = "happy"
-text = "カフェは わたしの うちの となりです。これは 三つめの コーヒーです。"
-en = "The café is next door to my place. This is my third coffee."
-glossed = [["カフェ", "café"], ["うち", "my home"], ["三つめ", "the third"]]
+text = "カフェは わたしの うちの となりです。コーヒーも もう 飲みました。"
+en = "The café is next door to my place. I've already had my coffee."
+glossed = [["カフェ", "café"], ["うち", "my home"]]
 
 [[questions]]
 text = "だれが いちばん はやいですか。"

@@ -3,6 +3,7 @@ id = "ja-s12"
 after = 12
 title = "うん、うん、ううん"
 title_en = "Uh-huh, uh-huh, uh-uh"
+laugh = 7
 about = "Ken is on the phone. Yumi hears only his half."
 
 [[panels]]

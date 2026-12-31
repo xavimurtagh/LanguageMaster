@@ -145,9 +145,9 @@ def test_each_voice_is_kept_apart_and_spain_has_its_own(client):
     assert language_config("es", "es-ES").tts_voice == "piper:M"
     assert language_config("es", "es-ES", "f").tts_voice == "piper:F"
     assert language_config("ja", None, "m").tts_voice == "jm_kumo"
-    from app.course.api import _cache_path
+    from app.course.sound import cache_path
 
-    paths = {_cache_path(language_config("es", v, g), "hola", 0.8) for v in ("es-419", "es-ES") for g in ("f", "m")}
+    paths = {cache_path(language_config("es", v, g), "hola", 0.8) for v in ("es-419", "es-ES") for g in ("f", "m")}
     assert len(paths) == 4
     assert client.get("/api/audio?lang=es&text=hola&voice=m").status_code == 200
     assert client.get("/api/audio?lang=es&text=hola&voice=x").status_code == 422

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import GoalSection from "@/components/Goals";
-import CardsPanel, { useCardsToday } from "@/components/CardsToday";
+import CardsPanel, { useCardsToday, warmUp } from "@/components/CardsToday";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
 import { RomajiGate } from "@/components/RomajiChoice";
@@ -134,16 +134,22 @@ export default function LearnPage() {
               <Week today={course.today} practised={course.practised} />
             </div>
 
-            <div className="home-day">
-              <UpNext course={course} lang={lang} />
-              <CardsPanel cards={cards} lang={lang} />
-            </div>
+            {/* With enough of them due the cards are the warm-up; else they follow the lesson. */}
+            {cards && warmUp(cards) && <CardsPanel cards={cards} lang={lang} />}
+            <UpNext course={course} lang={lang} />
+            {cards && !warmUp(cards) && <CardsPanel cards={cards} lang={lang} />}
 
             <nav className="side-trips" aria-label="More practice">
               {!started && (
                 <a href={coursePath(lang, "/onboarding")}>
                   <b>Not a beginner?</b>
                   <span>find where to start</span>
+                </a>
+              )}
+              {course.listen !== null && (
+                <a href={coursePath(lang, "/listen")}>
+                  <b>Listen</b>
+                  <span>{course.listen} min of what you know</span>
                 </a>
               )}
               {course.then && (

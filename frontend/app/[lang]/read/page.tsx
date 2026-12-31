@@ -6,7 +6,7 @@ import NavLinks from "@/components/NavLinks";
 import StoryCard from "@/components/StoryCard";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import type { CourseCode } from "@/lib/course";
+import { type CourseCode, coursePath } from "@/lib/course";
 import { GOALS } from "@/lib/goals";
 import { rememberVariant } from "@/lib/learn";
 import type { GoalId, StoryShelfItem } from "@/lib/types";
@@ -43,13 +43,22 @@ function Shelf({ lang }: { lang: CourseCode }) {
     );
   if (!stories) return <p className="muted">Loading…</p>;
   return (
-    <ul className="shelf">
-      {stories.map((s) => (
-        <li key={s.id}>
-          <StoryCard story={s} lang={lang} tag={s.goal && s.goal === goal ? GOALS.find((g) => g.id === goal)?.title : undefined} />
-        </li>
-      ))}
-    </ul>
+    <>
+      {stories.some((s) => s.done) && (
+        <p>
+          <a className="shelf-listen" href={coursePath(lang, "/listen")}>
+            Hear the ones you know again, without the text
+          </a>
+        </p>
+      )}
+      <ul className="shelf">
+        {stories.map((s) => (
+          <li key={s.id}>
+            <StoryCard story={s} lang={lang} tag={s.goal && s.goal === goal ? GOALS.find((g) => g.id === goal)?.title : undefined} />
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 

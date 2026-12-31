@@ -4,6 +4,7 @@ goal = "media"
 title = "¡No me digas el final!"
 title_en = "Don't tell me the ending!"
 about = "Lucía has one episode left. Nobody in this building can keep quiet."
+laugh = 7
 
 [[panels]]
 art = "doorstep"

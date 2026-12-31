@@ -13,15 +13,13 @@ branch of its own, merge this one into it first, and tell the owner which branch
    of those is a two-week trial of Kai by voice message.
 
 4. **The rest of the course is planned and partly written.** Spanish, the cards and the order of building: `COURSE_PLAN.md`. Japanese:
-   `COURSE_PLAN_JA.md`. Drafts wait in `backend/drafts`, where no learner sees them. Before writing anything new, run `backend/scripts/plan.py`
+   `COURSE_PLAN_JA.md`. Drafts wait in `backend/drafts`, where no learner sees them: Spanish units 23–32, 19 Spanish and 4 Japanese stories, 37 word packs,
+   1,460 sentences for the cards, the phrasebooks, 15 sound cards, the outline to B2. Before writing anything new, run `backend/scripts/plan.py`
    (Spanish) or `backend/scripts/plan_ja.py` (Japanese). Don't publish a draft before a native speaker has read it.
-5. **Phrase cards are live** (`PHRASES.md`): 220 Spanish and 190 Japanese sentences with a drawn hint, five new a day, on the home page and at the end of
-   a lesson. The owner asked for them in the app before a native has read them, so they come first for the native reader.
-   The three phrasebook PDFs are in `docs/phrasebook/`.
-6. **Two versions of the cards exist and must become one.** This branch (`project/cool-ramanujan-17igmr`): phrase cards with pictures, both languages.
-   `project/wonderful-turing-k6hea3`: cards from finished units, steps (read, hear, say), the learner's pace, 1,460 drafted Spanish sentences. They were
-   built the same day and change the same files, so merge them before building anything else on either.
-7. **The five testers keep the version they started with** until the test is over. The home page and the end of a lesson have changed.
+5. **The cards are part of the course** (`PHRASES.md`): 220 Spanish and 190 Japanese phrases with a drawn hint, then the sentences of finished units, a few
+   a day. Two chats built this side by side; branch `project/cool-ramanujan-17igmr` joins both. The phrases are live before a native has read them, because the
+   owner asked for them in the app, so they come first for the native reader. The three phrasebook PDFs are in `docs/phrasebook/`.
+6. **The five testers keep the version they started with** until the test is over. The home page, the cards and the end of a lesson have changed.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
@@ -67,6 +65,7 @@ branch of its own, merge this one into it first, and tell the owner which branch
   - reading studio with proofreading
   - pronunciation coach (`/speak`)
   - review, progress
+  - listen (`/listen`): what they have met, as one sound without text
   - guest-first accounts
   - Docker + Caddy deploy (`docs/DEPLOY.md`)
 
@@ -77,6 +76,9 @@ branch of its own, merge this one into it first, and tell the owner which branch
   - `app/course/content.py`: the schema. `exercises.py`: lessons are generated from it, deterministic per seed.
   - `app/course/answers.py`: the answer checker and romaji spacing (`ja_romaji`).
   - `app/course/api.py`: `/api/learn/*` and `/api/audio`, which caches TTS on disk for course text only.
+  - `app/course/deck.py`, `review.py`: what the course puts in Review, how each card is asked, and the Review API.
+  - `app/course/talks.py` (what can be heard, and what comes next), `sound.py` (one file for a round: iPhones won't start a
+    second one with the screen off), `listen.py` (the Listen API). `scripts/make_sound.py` makes all of it ahead.
   - `app/course/placement.py`: the placement test. It keeps nothing between questions: the answers so far lead to the
     next one. `PUT /api/learn/known` saves the result (table `known_items`); known is not finished, so no stamp.
   - `app/tutor/ruby.py`: the furigana engine (Sudachi). Fix misreadings with `READING_OVERRIDES` or the number rules there.

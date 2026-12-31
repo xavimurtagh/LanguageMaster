@@ -4,6 +4,7 @@ after = 13
 goal = "travel"
 title = "はじめての おんせん"
 title_en = "The first hot spring"
+laugh = 7
 about = "Two curtains, one red, one blue. And that is the easy part."
 
 [[panels]]
@@ -50,8 +51,9 @@ time = "afternoon"
 who = ["アナ", "ゆみ"]
 speaker = "アナ"
 mood = "happy"
-text = "いいですね。山も きれいです。"
-en = "This is nice. The mountains are beautiful too."
+text = "いいですね。あ、山に さるが います。"
+en = "This is nice. Oh, there's a monkey on the mountain."
+glossed = [["さる", "monkey"]]
 
 [[panels]]
 art = "onsen"
@@ -79,8 +81,8 @@ time = "afternoon"
 who = ["アナ", "さる"]
 speaker = "アナ"
 mood = "shock"
-text = "あ、さる！ さるの あたまの 上にも タオルが あります！"
-en = "Oh, a monkey! The monkey has a towel on its head too!"
+text = "あ！ さるの あたまの 上にも タオルが あります！"
+en = "Oh! There's a towel on the monkey's head too!"
 glossed = [["さる", "monkey"], ["あたま", "head"], ["タオル", "towel"]]
 
 [[questions]]

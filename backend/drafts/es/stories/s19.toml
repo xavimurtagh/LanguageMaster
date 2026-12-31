@@ -4,6 +4,7 @@ goal = "travel"
 title = "Dos maletas azules"
 title_en = "Two blue suitcases"
 about = "One train, two suitcases, and it isn't the first time."
+laugh = 7
 
 [[panels]]
 art = "station"
@@ -73,9 +74,9 @@ art = "home"
 time = "night"
 who = ["Sofía", "Carlos"]
 speaker = "Sofía"
-text = "¡Otra vez! Necesitamos una maleta roja."
-en = "Again! We need a red suitcase."
-glossed = [["¡otra vez!", "again!"], ["necesitamos", "we need"]]
+text = "¡Otra vez! ¡Quiero una maleta roja!"
+en = "Again! I want a red suitcase!"
+glossed = [["¡otra vez!", "again!"], ["quiero", "I want"]]
 
 [[questions]]
 text = "¿A qué hora sale el tren?"

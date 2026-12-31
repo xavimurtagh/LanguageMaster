@@ -1,0 +1,417 @@
+# Real sentences that found no place in units 1-32, for the units after them: times said in 15 million
+# film lines, family, Spanish [frame], English.
+107	advice	Sé fuerte.	Be strong.
+82	advice	Nadie es perfecto.	Nobody's perfect.
+70	advice	Nunca es tarde.	It's never too late.
+66	advice	Sigue intentándolo.	Keep trying.
+56	advice	No tengas prisa.	Take your time.
+55	advice	No te preocupes tanto.	Don't worry so much.
+52	advice	Mañana será otro día.	Tomorrow is another day.
+35	advice	Sé tú mismo.	Be yourself.
+28	advice	Pregúntale a ella.	Ask her.
+28	advice	Cree en ti.	Believe in yourself.
+27	advice	Cuida de tu madre.	Look after your mother.
+16	advice	Más vale prevenir que curar.	Better safe than sorry.
+9	advice	La práctica hace al maestro.	Practice makes perfect.
+8	advice	Todo tiene solución.	There's a solution to everything.
+57	ando	[Estoy esperando] a alguien.	I'm waiting for somebody.
+40	ando	[Estoy pensando] en ti.	I'm thinking about you.
+35	ando	[Estoy buscando] trabajo.	I'm looking for work.
+21	ando	[Estoy hablando] por teléfono.	I'm on the phone.
+15	ando	[Estoy esperando] a un amigo.	I'm waiting for a friend.
+99	argue	Métete en tus asuntos.	Mind your own business.
+68	argue	No me escuchaste.	You didn't listen to me.
+60	argue	No me tomes el pelo.	Don't pull my leg.
+54	argue	No discutas conmigo.	Don't argue with me.
+40	argue	¿Por qué me mentiste?	Why did you lie to me?
+34	argue	Nunca me escuchas.	You never listen to me.
+32	argue	No hablemos más de eso.	Let's not talk about it any more.
+30	argue	¿Qué te hice yo?	What have I done to you?
+28	argue	Siempre haces lo mismo.	You always do the same thing.
+28	argue	¿Hacemos las paces?	Shall we make up?
+12	argue	¿Cuál es el problema ahora?	What's the problem now?
+114	body	Necesito descansar.	I need to rest.
+112	body	Tengo fiebre.	I have a fever.
+73	body	Necesito un médico.	I need a doctor.
+44	body	Tómate esto.	Take this.
+31	body	Estoy un poco mareado.	I'm a bit dizzy.
+24	body	¿Qué te duele?	Where does it hurt?
+23	body	Me resfrié.	I caught a cold.
+20	body	Tiene mala cara.	He doesn't look well.
+16	body	¿Llamo a un médico?	Shall I call a doctor?
+48	bye	Hablamos luego.	Talk to you later.
+42	bye	Nos vemos el lunes.	See you on Monday.
+12	bye	Nos vemos en un rato.	See you in a bit.
+23	como-q	¿[Cómo] te sientes hoy?	How do you feel today?
+10	como-q	¿[Cómo] estuvo la fiesta?	How was the party?
+23	creo	[Creo que] va a llover.	I think it's going to rain.
+21	creo	[Creo que] es aquí.	I think it's here.
+11	creo	[Creo que] ya lo entiendo.	I think I get it now.
+8	creo	[Creo que] me voy a casa.	I think I'm going home.
+31	cual	¿[Cuál] prefieres?	Which one do you prefer?
+24	cual	¿[Cuál] te gusta más?	Which one do you like best?
+54	cuando-q	¿[Cuándo] pasó?	When did it happen?
+49	cuando-q	¿[Cuándo] empieza?	When does it start?
+38	cuando-q	¿[Cuándo] nos vemos?	When shall we meet?
+28	cuando-q	¿[Cuándo] vas a volver?	When are you coming back?
+28	cuando-q	¿[A qué hora] empieza?	What time does it start?
+14	cuando-q	¿[A qué hora] sale el tren?	What time does the train leave?
+12	cuando-q	¿[Cuándo] es tu cumpleaños?	When is your birthday?
+40	cuanto	¿[Cuánto] tiempo llevas aquí?	How long have you been here?
+32	cuanto	¿[Cuántos] son ustedes?	How many are you?
+28	cuanto	¿[Cuánto] llevas aquí?	How long have you been here?
+27	cuanto	¿[Cuánto] tiempo tienes?	How much time do you have?
+25	cuanto	¿[Cuánto] tiempo necesitas?	How much time do you need?
+215	deberia	[Debería] irme.	I should go.
+59	deberia	[Deberías] descansar.	You should rest.
+40	deberia	[Deberías] intentarlo.	You should try it.
+37	deberia	No [deberías] hacer eso.	You shouldn't do that.
+28	deberia	[Deberías] hablar con él.	You should talk to him.
+24	deberia	No [debí] decir eso.	I shouldn't have said that.
+12	deberia	[Deberías] ir al médico.	You should go to the doctor.
+47	dijo	[Dicen que] sí.	They say so.
+40	dijo	[Dile que] me llame.	Tell him to call me.
+39	dijo	[Me dijo que] sí.	She said yes.
+29	dijo	[Me dijo que] no podía.	She told me she couldn't.
+25	dijo	[Te dije que] vendría.	I told you I'd come.
+10	dijo	[Dice que] está enfermo.	He says he's sick.
+10	dijo	[Dicen que] es muy bueno.	They say it's very good.
+258	dime	[Créeme].	Believe me.
+79	dime	[Dime] qué quieres.	Tell me what you want.
+70	dime	[Cuéntame] todo.	Tell me everything.
+67	dime	[Dime] qué pasó.	Tell me what happened.
+39	dime	[Enséñame].	Show me.
+37	dime	[Dame] un momento.	Give me a moment.
+20	dime	[Pásame] la sal.	Pass me the salt.
+23	donde	¿[Dónde] nos vemos?	Where shall we meet?
+20	donde	¿[Dónde] lo compraste?	Where did you buy it?
+12	donde	¿[Dónde] están mis llaves?	Where are my keys?
+45	duele	[Me duele] todo.	Everything hurts.
+39	duele	¿[Te duele] algo?	Does anything hurt?
+25	duele	[Me duele] aquí.	It hurts here.
+25	duele	[Me duele] la garganta.	I have a sore throat.
+11	duele	No [me duele] nada.	Nothing hurts.
+119	eating	¿Tienes sed?	Are you thirsty?
+63	eating	Está buenísimo.	It's really good.
+62	eating	Estoy a dieta.	I'm on a diet.
+47	eating	Lo mismo para mí.	The same for me.
+45	eating	¿Qué hay para cenar?	What's for dinner?
+40	eating	No como carne.	I don't eat meat.
+23	eating	Un poco más, por favor.	A bit more, please.
+19	eating	Tengo la boca seca.	My mouth is dry.
+11	eating	¿Pedimos algo?	Shall we order something?
+8	eating	Le falta sal.	It needs salt.
+29	entender	Perdona, ¿qué?	Sorry, what?
+16	entender	Más despacio, por favor.	More slowly, please.
+16	entender	No te oigo bien.	I can't hear you well.
+275	es-adj	[Es] mejor así.	It's better this way.
+198	es-adj	No [es] mala idea.	It's not a bad idea.
+194	es-adj	[Es] muy caro.	It's very expensive.
+95	es-adj	No [es] ninguna molestia.	It's no trouble at all.
+27	es-adj	[Es] más fácil decirlo que hacerlo.	It's easier said than done.
+15	es-que	[Es que] no sé qué hacer.	It's just that I don't know what to do.
+13	es-que	[Es que] tengo prisa.	It's just that I'm in a hurry.
+9	es-que	[Es que] no lo sabía.	It's just that I didn't know.
+32	esta	[Está] muy rico.	It's delicious.
+8	esta	El café [está] frío.	The coffee is cold.
+41	estaba	Yo no [quería] venir.	I didn't want to come.
+40	estaba	Eso [quería] decir.	That's what I meant.
+33	estaba	[Estaba] muy cansado.	I was very tired.
+31	estaba	[Estaba] en la ducha.	I was in the shower.
+31	estaba	No [tenía] hambre.	I wasn't hungry.
+14	estaba	[Era] solo una broma.	It was only a joke.
+52	estas	¿[Estás] loco o qué?	Are you crazy or what?
+23	estoy	[Estoy] en el trabajo.	I'm at work.
+11	estoy	[Estoy] muerto de cansancio.	I'm dead tired.
+57	feel	Estoy muy emocionado.	I'm very excited.
+53	feel	Estoy de buen humor.	I'm in a good mood.
+46	feel	Estoy preocupada por ti.	I'm worried about you.
+43	feel	Tengo mucha suerte.	I'm very lucky.
+18	feel	Me siento mucho mejor ahora.	I feel much better now.
+16	feel	Estoy un poco triste.	I'm a bit sad.
+101	friends	¿Tomamos algo?	Shall we get a drink?
+74	friends	Ven a cenar.	Come to dinner.
+67	friends	¿Falta alguien?	Is anyone missing?
+65	friends	¿Ya están todos?	Is everyone here?
+63	friends	¿Te viene bien?	Does that work for you?
+45	friends	Mañana no puedo.	I can't tomorrow.
+41	friends	Hay mucho tráfico.	There's a lot of traffic.
+24	friends	¿Estás libre esta noche?	Are you free tonight?
+19	friends	¿Se te antoja un café?	Do you fancy a coffee?
+19	friends	¿Vienes solo?	Are you coming alone?
+18	friends	¿Qué vas a hacer mañana?	What are you going to do tomorrow?
+16	friends	¿Qué haces mañana?	What are you doing tomorrow?
+13	friends	Lo dejamos para otro día.	Let's leave it for another day.
+231	future	[Volveré].	I'll be back.
+57	future	Lo [haremos] juntos.	We'll do it together.
+33	future	Lo [haré] mañana.	I'll do it tomorrow.
+16	future	¿Quién [será] a estas horas?	Who can it be at this hour?
+15	future	Algún día [volveré].	I'll come back one day.
+10	ganas	[Tengo muchas ganas de] verte.	I can't wait to see you.
+124	go	Ya llegué.	I'm home!
+80	go	¿Cuándo vuelves?	When are you coming back?
+45	go	Vuelvo en un minuto.	I'll be back in a minute.
+22	go	Voy al trabajo.	I'm going to work.
+10	go	Ya casi llego.	I'm almost there.
+98	gustaria	¿[Te gustaría] venir?	Would you like to come?
+80	gustaria	[Me gustaría] ayudarte.	I'd like to help you.
+49	gustaria	[Me gustaría] intentarlo.	I'd like to try.
+24	gustaria	¿Qué [te gustaría] hacer?	What would you like to do?
+23	gustaria	[Me encantaría], pero no puedo.	I'd love to, but I can't.
+19	gustaria	[Me gustaría] ir contigo.	I'd like to go with you.
+37	hace	[Hace] viento.	It's windy.
+28	hay	¿[Hay] algo de comer?	Is there anything to eat?
+21	hay	¿Qué [hay] de cenar?	What's for dinner?
+16	hay	No [hay] leche.	There's no milk.
+70	hello	¿Qué tal el viaje?	How was the trip?
+30	hello	Hace mucho que no nos vemos.	We haven't seen each other for a long time.
+13	hello	Aquí, como siempre.	Same as always.
+29	home	Voy a hacer café.	I'm going to make coffee.
+11	home	¿Dónde está el control?	Where's the remote?
+10	home	¿Vemos una película?	Shall we watch a movie?
+10	home	Hoy te toca a ti.	It's your turn today.
+8	home	Estoy viendo la tele.	I'm watching TV.
+71	idiom	De tal palo, tal astilla.	Like father, like son.
+63	idiom	¿Qué mosca te picó?	What's got into you?
+15	idiom	Está en las nubes.	He's got his head in the clouds.
+13	idiom	Donde hay humo, hay fuego.	There's no smoke without fire.
+11	idiom	Dormí como un tronco.	I slept like a log.
+10	idiom	Eso es pan comido.	That's a piece of cake.
+9	idiom	Se me fue de las manos.	It got out of hand.
+129	little	Lo mismo de siempre.	Same as usual.
+33	little	Cada uno a lo suyo.	Everyone back to their own business.
+12	little	Ni siquiera lo sé.	I don't even know.
+54	lo-la	[La] quiero mucho.	I love her very much.
+39	lo-la	[Lo] vi ayer.	I saw him yesterday.
+10	lo-la	[Lo] necesito para mañana.	I need it for tomorrow.
+121	lo-que	Eso es [lo] importante.	That's what matters.
+88	lo-que	Mira [lo que] encontré.	Look what I found.
+86	lo-que	No es [lo que] piensas.	It's not what you think.
+59	lo-que	No es [lo que] crees.	It's not what you think.
+32	lo-que	No entiendo [lo que] dices.	I don't understand what you're saying.
+13	lo-que	Eso es [lo que] digo yo.	That's what I say.
+88	love	Dame un abrazo.	Give me a hug.
+79	love	¿Me extrañaste?	Did you miss me?
+79	love	Nunca te dejaré.	I'll never leave you.
+46	love	Hacen buena pareja.	They make a good couple.
+36	love	Eres todo para mí.	You're everything to me.
+35	love	¿Sales con alguien?	Are you seeing anyone?
+34	love	Me cae mal.	I can't stand him.
+26	love	Se llevan muy bien.	They get along very well.
+26	love	Se parece a su madre.	She looks like her mother.
+11	love	Es solo un amigo.	He's just a friend.
+13	mas-que	Es [más] fácil así.	It's easier like this.
+33	me-da	[Me da] risa.	It makes me laugh.
+9	me-da	No [me di] cuenta de nada.	I didn't notice a thing.
+33	me-gusta	[Me encanta] bailar.	I love dancing.
+33	me-gusta	[Me encanta] este lugar.	I love this place.
+25	me-gusta	¿[Te gusta] mi vestido?	Do you like my dress?
+24	me-gusta	No [me gusta] esperar.	I don't like waiting.
+20	me-gusta	[Me gustan] los perros.	I like dogs.
+19	me-gusta	[Me gusta] cocinar.	I like cooking.
+17	me-gusta	¿Qué [te gusta] hacer?	What do you like doing?
+13	me-gusta	[Me gusta] tu casa.	I like your house.
+13	me-gusta	[Me encanta] esa canción.	I love that song.
+11	me-gusta	¿A quién no [le gusta]?	Who doesn't like it?
+43	me-lo	Nadie [me lo] dijo.	Nobody told me.
+34	me-lo	¿[Me lo] prestas?	Will you lend it to me?
+26	me-lo	[Me lo] dijo ella.	She told me.
+11	me-lo	[Se lo] dije ayer.	I told her yesterday.
+10	me-lo	¿[Me lo] puedes explicar?	Can you explain it to me?
+93	me-te	[Te] llamo luego.	I'll call you later.
+65	me-te	[Te] tengo una sorpresa.	I have a surprise for you.
+64	me-te	[Te] espero aquí.	I'll wait for you here.
+48	me-te	[Te] invito a cenar.	I'm taking you out to dinner.
+27	me-te	[Me] entiendes, ¿verdad?	You understand me, right?
+125	morning	Vístete.	Get dressed.
+53	morning	Ponte el abrigo.	Put your coat on.
+24	morning	Me levanto temprano.	I get up early.
+22	morning	Necesito un café.	I need a coffee.
+20	morning	¿Dónde está mi ropa?	Where are my clothes?
+19	morning	Me voy a duchar.	I'm going to take a shower.
+79	nada-nadie	[Nadie] me cree.	Nobody believes me.
+71	nada-nadie	[Nadie] me quiere.	Nobody loves me.
+44	nada-nadie	[Nadie] me escucha.	Nobody listens to me.
+24	nada-nadie	[Nunca] tengo tiempo.	I never have time.
+23	nada-nadie	[No] conozco a [nadie] aquí.	I don't know anybody here.
+18	nada-nadie	[Nadie] me entiende.	Nobody understands me.
+9	no-creo	[No creo que] sea verdad.	I don't think it's true.
+489	no-digas	[No vengas].	Don't come.
+335	no-digas	[No bromees].	Don't joke about it.
+250	no-digas	[No te pongas] así.	Don't be like that.
+240	no-digas	[No me mires] así.	Don't look at me like that.
+222	no-digas	[No me hagas] esto.	Don't do this to me.
+199	no-digas	[No hagas] ruido.	Don't make any noise.
+194	no-digas	[No pongas] esa cara.	Don't make that face.
+172	no-digas	[No te pongas] nervioso.	Don't get nervous.
+166	no-digas	[No me hables] así.	Don't talk to me like that.
+149	no-digas	[No pierdas] el tiempo.	Don't waste your time.
+129	no-digas	[No te preocupes] por nada.	Don't worry about a thing.
+129	no-digas	[No te duermas].	Don't fall asleep.
+111	no-digas	[No me digas] eso.	Don't tell me that.
+98	no-digas	[No toques] eso.	Don't touch that.
+89	no-digas	[No me dejes] solo.	Don't leave me alone.
+88	no-digas	[No me llames] así.	Don't call me that.
+46	no-digas	[No te rías] de mí.	Don't laugh at me.
+41	no-digas	[No abras] la puerta.	Don't open the door.
+39	no-digas	[No corras] tanto.	Not so fast.
+80	no-se	¿[Sabes] nadar?	Can you swim?
+57	no-se	[No sé] cómo explicarlo.	I don't know how to explain it.
+44	no-se	[No sé] cómo hacerlo.	I don't know how to do it.
+37	no-se	La verdad es que [no lo sé].	The truth is I don't know.
+34	no-se	[No sé] cocinar.	I can't cook.
+19	ojala	[Ojalá] tengas razón.	I hope you're right.
+17	ojala	[Ojalá] estuvieras aquí.	I wish you were here.
+14	ojala	[Espero que] tengas hambre.	I hope you're hungry.
+43	out	¿Cuánto falta para llegar?	How long until we get there?
+38	out	Me bajo aquí.	I'm getting off here.
+37	out	¿Me deja pasar?	Can I get past?
+25	out	¿Vamos a pie?	Shall we walk?
+25	out	Está cerca de aquí.	It's near here.
+20	out	¿Cuánto cuesta esto?	How much is this?
+12	out	¿Aceptan tarjetas?	Do you take cards?
+11	out	Está al final de la calle.	It's at the end of the street.
+10	out	Está a diez minutos.	It's ten minutes away.
+9	out	Creo que nos perdimos.	I think we're lost.
+8	out	¿Quién es el último?	Who's last in line?
+70	parece	[Parece] fácil.	It looks easy.
+53	parece	[Pareces] cansada.	You look tired.
+30	parece	[Me parece] raro.	I find that strange.
+165	past	¿Te divertiste?	Did you have fun?
+121	past	¿Dormiste bien?	Did you sleep well?
+111	past	Todo salió bien.	Everything went well.
+88	past	Fue muy divertido.	It was a lot of fun.
+60	past	¿Hablaste con ella?	Did you talk to her?
+13	past	¿Te gustó la película?	Did you like the movie?
+11	past	Perdí el autobús.	I missed the bus.
+10	past	¿Viste el partido?	Did you see the game?
+8	past	Me quedé sin palabras.	I was speechless.
+21	pense	[Pensé que] lo sabías.	I thought you knew.
+14	pense	[Pensé que] éramos amigos.	I thought we were friends.
+12	pense	[No sabía que] era tan tarde.	I didn't know it was so late.
+79	phone	Está apagado.	It's switched off.
+38	phone	Te llaman por teléfono.	You're wanted on the phone.
+20	phone	Llámame cuando llegues.	Call me when you get there.
+11	phone	Está sonando el teléfono.	The phone's ringing.
+9	phone	¿Puedo dejar un mensaje?	Can I leave a message?
+18	por-que-no	¿[Por qué no] descansas un poco?	Why don't you rest a bit?
+51	prep-q	¿[Con quién] vas?	Who are you going with?
+164	puedo	¿[Puedo] probarlo?	Can I try it?
+157	puedo	¿No [puedes] dormir?	Can't you sleep?
+114	puedo	No [puedo] esperar más.	I can't wait any longer.
+90	puedo	No [puedo] ir contigo.	I can't go with you.
+48	puedo	¿[Puedo] sentarme aquí?	Can I sit here?
+33	puedo	¿[Puedes] repetirlo?	Can you say that again?
+29	puedo	¿[Puedo] usar tu teléfono?	Can I use your phone?
+29	puedo	¿[Puedes] esperar un momento?	Can you wait a moment?
+22	puedo	¿Me [puedes] hacer un favor?	Can you do me a favor?
+178	que	[¡Qué] miedo!	How scary!
+15	que	[¡Qué] casa tan bonita!	What a pretty house!
+13	que	[¡Qué] grande estás!	You've gotten so big!
+216	que-q	¿[Qué] estás mirando?	What are you looking at?
+137	que-q	¿Por [qué] lo preguntas?	Why do you ask?
+117	que-q	¿Y eso [qué] es?	And what's that?
+106	que-q	¿[Qué] le vamos a hacer?	What can you do?
+88	que-q	¿Y tú [qué] sabes?	What do you know about it?
+86	que-q	¿[Qué] es tan gracioso?	What's so funny?
+25	que-q	¿[Qué] quiere decir esto?	What does this mean?
+11	que-te	[Que] cumplas muchos más.	Many happy returns.
+60	quiero	¿[Quieres] algo de beber?	Do you want something to drink?
+55	quiero	[Quiero] saber la verdad.	I want to know the truth.
+53	quiero	No [quiero] llegar tarde.	I don't want to be late.
+42	quiero	No [quiero] que te preocupes.	I don't want you to worry.
+29	quiero	¿Qué [quieres] comer?	What do you want to eat?
+22	quiero	¿[Quieres] ir a dar un paseo?	Do you want to go for a walk?
+21	quiero	[Quiero] otra cosa.	I want something else.
+18	quiero	¿[Quieres] salir esta noche?	Do you want to go out tonight?
+63	quiero-que	[Quiero que] me escuches.	I want you to listen to me.
+37	quiero-que	[Quiero que] sepas algo.	I want you to know something.
+100	right	Es una buena pregunta.	That's a good question.
+12	se	Aquí no [se] fuma.	No smoking here.
+27	si	¿Y [si] no viene?	What if he doesn't come?
+22	si	¿Y [si] te equivocas?	What if you're wrong?
+21	si	¿Y [si] llueve?	What if it rains?
+21	si	[Si] necesitas algo, llámame.	If you need anything, call me.
+14	si	Si [pudiera], lo haría.	If I could, I would.
+75	sorry	Fue sin querer.	I didn't mean to.
+42	sorry	No quería hacerte daño.	I didn't want to hurt you.
+32	sorry	Perdona que te moleste.	Sorry to bother you.
+160	talk	Pues mira…	Well, look …
+97	talk	Eso lo explica todo.	That explains everything.
+96	talk	Como te decía…	As I was saying …
+94	talk	Cuéntame más.	Tell me more.
+55	talk	¿Por dónde íbamos?	Where were we?
+37	talk	A mí me pasa lo mismo.	It's the same for me.
+34	talk	Digamos que sí.	Let's say yes.
+30	talk	¿Y qué pasó después?	And what happened next?
+26	talk	¿De qué estábamos hablando?	What were we talking about?
+24	talk	Eso me recuerda algo.	That reminds me of something.
+20	talk	La verdad, no lo sé.	To be honest, I don't know.
+20	talk	Es una forma de decir.	It's just a way of putting it.
+13	talk	Oye, una cosa.	Hey, one thing.
+13	talk	Por eso te lo digo.	That's why I'm telling you.
+9	talk	Te voy a decir la verdad.	I'm going to tell you the truth.
+42	te-importa	¿[Me dejas] ver?	Can I see?
+34	te-importa	¿[Me echas] una mano?	Can you give me a hand?
+17	te-importa	¿[Me das] tu número?	Can I have your number?
+11	te-importa	¿[Me das] un vaso de agua?	Can I have a glass of water?
+9	te-importa	¿[Me das] un minuto?	Can you give me a minute?
+9	te-importa	¿[Te importa si] fumo?	Do you mind if I smoke?
+9	te-importa	[Tráeme] un vaso de agua.	Bring me a glass of water.
+8	te-importa	¿[Me pasas] el pan?	Can you pass me the bread?
+154	tengo	[Tengo] mucha hambre.	I'm really hungry.
+106	tengo	[Tengo] calor.	I'm hot.
+73	tengo	No [tengo] todo el día.	I don't have all day.
+46	tengo	No [tengo] nada que ponerme.	I have nothing to wear.
+37	tengo	[Tenemos] tiempo de sobra.	We have plenty of time.
+90	tengo-que	[Tienes que] verlo.	You have to see it.
+65	tengo-que	[Tienes que] descansar.	You need to rest.
+63	tengo-que	[Tienes que] estar bromeando.	You must be joking.
+47	tengo-que	No [tienes que] venir.	You don't have to come.
+39	tengo-que	[Tengo que] levantarme temprano.	I have to get up early.
+14	tengo-que	¿[Tienes que] irte ya?	Do you have to go already?
+40	thanks	Gracias por avisarme.	Thanks for letting me know.
+30	thanks	Gracias por escucharme.	Thanks for listening to me.
+29	thanks	No sé cómo agradecértelo.	I don't know how to thank you.
+73	tienes	¿[Tienes] cambio?	Do you have change?
+51	tienes	¿[Tienes] hermanos?	Do you have any brothers or sisters?
+38	todavia	[Todavía] es temprano.	It's still early.
+28	todavia	[Todavía] no lo entiendo.	I still don't get it.
+20	todavia	¿[Todavía] estás ahí?	Are you still there?
+18	todavia	¿[Todavía] te duele?	Does it still hurt?
+16	todavia	[Todavía] estás a tiempo.	You're still in time.
+14	todavia	[Todavía] no está listo.	It's not ready yet.
+13	todavia	[Todavía] tengo hambre.	I'm still hungry.
+121	usted	¿Me puede ayudar?	Can you help me?
+53	usted	Disculpe la molestia.	Sorry to bother you.
+246	ven	Espérame.	Wait for me.
+239	ven	Piénsalo.	Think about it.
+171	ven	Vuelve pronto.	Come back soon.
+103	ven	Ven a ver esto.	Come and see this.
+78	ven	Cierra la ventana.	Close the window.
+27	ven	Llámame luego.	Call me later.
+14	ven	Ten paciencia conmigo.	Be patient with me.
+139	voy-a	[Voy a] buscarlo.	I'll go and get it.
+105	voy-a	[Vamos a] comer algo.	Let's get something to eat.
+98	voy-a	[Voy a] estar bien.	I'm going to be fine.
+72	voy-a	¿Qué [vas a] tomar?	What are you having?
+38	voy-a	¿Qué [vas a] hacer con eso?	What are you going to do with that?
+35	voy-a	¿Qué [vas a] hacer esta noche?	What are you going to do tonight?
+20	voy-a	[Voy a] pensarlo.	I'm going to think about it.
+20	voy-a	¿Y ahora qué [vamos a] hacer?	And what are we going to do now?
+18	voy-a	Te [voy a] contar un secreto.	I'm going to tell you a secret.
+10	voy-a	[Voy a] preparar la cena.	I'm going to make dinner.
+54	work	Hay que intentarlo.	We have to try.
+28	work	Estoy trabajando en ello.	I'm working on it.
+25	work	¿A qué hora sales?	What time do you finish?
+22	work	Llego tarde al trabajo.	I'm late for work.
+10	work	Necesito vacaciones.	I need a vacation.
+8	work	Hoy es mi día libre.	Today's my day off.
+91	wow	¿Perdiste la cabeza?	Have you lost your mind?
+86	wow	Lo que nos faltaba.	That's all we needed.
+62	wow	Esto es de locos.	This is crazy.
+78	ya	[Ya] comí.	I've already eaten.
+69	ya	[Ya] estamos otra vez.	Here we go again.
+38	ya	¿[Ya] comiste?	Have you eaten?
+36	ya	[Ya] no me duele.	It doesn't hurt any more.
+8	ya	[Ya] no vivo aquí.	I don't live here any more.

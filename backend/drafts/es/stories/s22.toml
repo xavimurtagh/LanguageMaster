@@ -3,6 +3,7 @@ after = 20
 title = "La foto de Eva"
 title_en = "Eva's photo"
 about = "Behind the counter there's a photo nobody has ever looked at closely."
+laugh = 8
 
 [[panels]]
 art = "cafe"
@@ -67,6 +68,13 @@ speaker = "Eva"
 text = "Es muy tarde. Vamos a cerrar. ¡Hasta mañana!"
 en = "It's very late. We're closing. See you tomorrow!"
 glossed = [["cerrar", "to close"], ["vamos a", "we are going to"]]
+
+[[panels]]
+art = "cafe"
+who = ["Ana", "Eva"]
+speaker = "Ana"
+text = "¿Tarde? Eva, ¡son las once de la mañana!"
+en = "Late? Eva, it's eleven in the morning!"
 
 [[questions]]
 text = "¿Quién es la chica del vestido blanco?"

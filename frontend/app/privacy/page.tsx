@@ -27,8 +27,9 @@ export default function PrivacyPage() {
               <strong>Your learning:</strong> what you said to Kai and Kai&apos;s replies (as text),
               corrections, your review cards and their schedule, stories you created, your level
               and goals, a short profile Kai writes so it remembers your interests, which
-              sounds you practised, and the lessons you finished: when, your score, and how many
-              lines you had explained.
+              sounds you practised, the lessons you finished (when, your score, and how many
+              lines you had explained), and the talks you heard in Listen (when, and how many lines
+              you asked about).
             </li>
             <li>
               <strong>Your account:</strong> a username, if you choose one, and your password and

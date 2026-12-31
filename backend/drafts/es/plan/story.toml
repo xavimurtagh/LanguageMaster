@@ -15,6 +15,19 @@ rules = [
   "Nobody on screen drinks to get drunk, smokes to look good, or is saved by a man on a horse.",
 ]
 
+# How to be funny without getting in the way of the Spanish. Why: docs/COURSE_PLAN.md, "Drama with comedy".
+comedy = [
+  "One joke in every episode, and the drama goes on underneath it. Nobody stops the story to be funny.",
+  "The joke comes from what someone wants and can't admit: Pedro and the coffee, Eva and the hotel, Luis and the soup.",
+  "The punchline is made of words the learner has. If you laugh, you understood: that is the whole point. In a story, `laugh` says which panel it is, and a test checks its words.",
+  "The learner is often one step ahead: we know who the boss is, that the cat has four homes, that the shirt is new. That takes understanding, not vocabulary.",
+  "Never a pun, a rhyme or a play on words. They need explaining, and they don't survive Spain and Latin America both.",
+  "Never a joke beside the point. If it isn't about what is happening, it is remembered instead of the Spanish.",
+  "Say it seriously. No laughing voices, no \"ha ha\", no exclamation mark doing the work.",
+  "A running joke comes back changed, not repeated, and one day it pays off: see [[gags]].",
+  "In a sad scene the joke comes first and the silence after it, never the other way round.",
+]
+
 [[people]]
 name = "Ana"
 age = 28
@@ -132,6 +145,48 @@ wants = "To sell it before anyone asks how"
 hides = "The contract of 1975"
 goes = "A name in a letter (unit 30), a hat in the doorway (B1, episode 16), in court against the hotel (B2, episode 14)."
 
+[[gags]]
+who = "Pedro"
+what = "Orders a coffee every morning, and nobody has ever seen him finish one"
+seen = ["es-s1", "es-s7", "es-s13"]
+pays_off = "es-s29"
+how = "On the radio, by mistake: he has never liked coffee. He comes for Eva. (B1, episode 19: he orders tea.)"
+
+[[gags]]
+who = "Eva"
+what = "Offers a coffee, or closes the café, whenever somebody says \"Hotel Sol\". Cups suffer."
+seen = ["es-s12", "es-s14", "es-s17", "es-s22"]
+pays_off = "es-s30"
+how = "No coffee, no closing time: for the first time she says \"open it\"."
+
+[[gags]]
+who = "Luis"
+what = "The soup. Everybody eats it, nobody says it, and he knows."
+seen = ["es-s9", "es-s16", "es-s25", "es-s26"]
+pays_off = "es-b2-12"
+how = "Rosa takes a second plate. She means it."
+
+[[gags]]
+who = "Taco"
+what = "Is somewhere else, under another name"
+seen = ["es-s25", "es-s28"]
+pays_off = "es-s30"
+how = "The guest who plays the guitar at night in a room that doesn't exist (story 28) is the cat. (B1, episode 23: four kittens. He is a she.)"
+
+[[gags]]
+who = "Carlos and Sofía"
+what = "Two blue suitcases"
+seen = ["es-s2", "es-s19"]
+pays_off = "es-b1-16"
+how = "The third blue suitcase is Julián's, and the airline has lost it."
+
+[[gags]]
+who = "Diego"
+what = "Says the important thing last: that he is the boss, that the meeting is over, that he is in the café"
+seen = ["es-s6", "es-s10", "es-s20"]
+pays_off = "es-b2-11"
+how = "He goes in and says it first: no. Then he asks whether that was all right."
+
 [[secrets]]
 what = "The café is the dining room of the Hotel Sol"
 first_hint = "Story 12: a letter with the café's own address"
@@ -158,8 +213,13 @@ first_hint = "Story 10: she studies Japanese"
 told = "B1, episode 18"
 
 [[secrets]]
+what = "Eva wrote the note on Taco's collar"
+first_hint = "Story 25: \"Room seven\". She hears him through the wall at night, and wrote the number without thinking"
+told = "B1, episode 1"
+
+[[secrets]]
 what = "Taco is a she"
-first_hint = "Unit 26: she eats four dinners"
+first_hint = "Unit 26: she eats in four homes"
 told = "B1, episode 23"
 
 [[fixes]]

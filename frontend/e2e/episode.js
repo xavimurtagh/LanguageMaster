@@ -5,7 +5,8 @@ const shot=n=>p.screenshot({path:`${SP}/ep-${w}-${n}.png`,fullPage:true});
 await p.goto(`${B}/es/`);await p.waitForSelector('.variant-gate');await p.request.put(`${B}/api/profile/variant`,{data:{lang:'es',variant}});let steps=0,speaks=0;
 for(const l of ['words1','words2','grammar','phrases','dialogue']){const L=await(await p.request.get(`${B}/api/learn/lesson/es-05/${l}?seed=0`)).json();let sent;p.on('request',r=>{if(r.url().endsWith('/learn/complete'))sent=r.postDataJSON()});
  await p.goto(`${B}/es/learn/?unit=es-05&lesson=${l}`);await p.waitForSelector('.player-body');if(zoom>1)await p.addStyleTag({content:'html{font-size:200%!important}'});let asked=null,first=true,n=0;
- while(!await p.locator('.lesson-done').count()&&n++<70){await p.waitForTimeout(70);steps++;const foot=p.locator('.player-foot button').last();
+ while(!await p.locator('.lesson-done').count()&&n++<70){await p.waitForTimeout(70);if(sent){await p.waitForSelector('.lesson-done');break}steps++; // sent: the old screen is about to go
+  const foot=p.locator('.player-foot button').last();
   if(await p.locator('.task').count()){const M=L.items[0];await check('mission start');await shot('mission');await p.click('.task .primary');
    const say=who==='knows'?['un café con leche','Un té','quiero pan','la cuenta por favor','gracias']:null;
    if(say){await p.click('text=Type it instead');await p.fill('.task-type input','banana');await p.click('text=Send');await p.waitForSelector('.task-again');ok(`${T} not understood: says so and stays`,(await p.innerText('.task-again')).includes('banana')&&played.includes('¿Perdón?'));await check('mission again');await shot('again');await p.fill('.task-type input',say[0]);await p.click('text=Send');

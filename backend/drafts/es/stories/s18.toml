@@ -3,6 +3,7 @@ after = 16
 title = "Pedro está enfermo"
 title_en = "Pedro is ill"
 about = "Pedro can't work today. Can he watch football?"
+laugh = 7
 
 [[panels]]
 art = "home"

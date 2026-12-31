@@ -2,7 +2,8 @@ id = "es-s14"
 after = 12
 title = "La llave número siete"
 title_en = "Key number seven"
-about = "Carlos puts an old key on the table, and Eva drops a cup."
+about = "Carlos puts an old key on the table, and Eva drops a cup. Just the one?"
+laugh = 7
 
 [[panels]]
 art = "cafe"
@@ -21,14 +22,6 @@ speaker = "Carlos"
 text = "Hoy, a las seis. No puedo dormir."
 en = "Today, at six. I can't sleep."
 glossed = [["dormir", "to sleep"]]
-
-[[panels]]
-art = "cafe"
-time = "morning"
-who = ["Ana", "Carlos"]
-speaker = "Ana"
-text = "¿Por qué?"
-en = "Why?"
 
 [[panels]]
 art = "cafe"
@@ -74,23 +67,32 @@ speaker = "Carlos"
 text = "Eva, ¿estás bien?"
 en = "Eva, are you OK?"
 
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Carlos"]
+speaker = "Eva"
+text = "Sí, sí. ¿Un café? ¡Ay! ¡Dos tazas!"
+en = "Yes, yes. A coffee? Oh! Two cups!"
+glossed = [["tazas", "cups"]]
+
 [[questions]]
 text = "¿De quién es la llave?"
 en = "Whose key is it?"
 options = ["Del abuelo de Carlos", "De Ana", "De Eva"]
-panel = 3
+panel = 2
 
 [[questions]]
 text = "¿Dónde está el Hotel Sol?"
 en = "Where is the Hotel Sol?"
 options = ["En esta calle, dice el abuelo", "Cerca del parque", "Lejos de la ciudad"]
-panel = 5
+panel = 4
 
 [[questions]]
 text = "¿Por qué está nerviosa Eva?"
 en = "Why is Eva nervous?"
 options = ["Por la llave", "Por el café", "Por la cuenta"]
-panel = 6
+panel = 5
 
 [turn]
 speaker = "Ana"

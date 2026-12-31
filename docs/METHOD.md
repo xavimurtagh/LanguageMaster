@@ -41,7 +41,7 @@ situation*. Each stage takes one kind of help away.
 
 ## Funny, with a drama under it
 **Does comedy get in the way of learning? No, if the joke is in the situation.** A learner who laughs has understood, and we didn't have to test it.
-The research is thin: small studies, with a modest gain for remembering words ([one](https://ccsenet.org/journal/index.php/elt/article/view/52122)).
+The research is thin and doesn't all agree (`COURSE_PLAN.md`, "Drama with comedy").
 So we do it for the reason we know: people come back to stories they enjoy.
 
 It does get in the way when the learner needs an explanation to laugh. The rules:
@@ -53,6 +53,7 @@ It does get in the way when the learner needs an explanation to laugh. The rules
 5. **Characters laugh at the situation and at themselves.** Never at an accent, a body, a country, or the learner's mistakes.
 6. **One joke per episode, and a straight face for** illness, emergencies and money trouble.
 
+Every story marks its punchline (`laugh`), and a test checks rule 1: nothing in it may need explaining there.
 Faces help: a story picture can set `mood` for the speaker (shock, angry, tired, unsure…). Try it on ja-s11 to ja-s14 in `backend/drafts/ja/stories`.
 
 ## Progress you can feel

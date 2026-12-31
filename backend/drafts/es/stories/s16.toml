@@ -4,6 +4,7 @@ goal = "family"
 title = "El domingo en la montaña"
 title_en = "Sunday in the mountains"
 about = "Luis planned everything. Well, almost everything."
+laugh = 7
 
 [[panels]]
 art = "office"
@@ -67,9 +68,9 @@ art = "office"
 time = "morning"
 who = ["Diego", "Carlos"]
 speaker = "Carlos"
-text = "Comimos en un café y hablamos todo el día. ¡Fue genial!"
-en = "We ate in a café and talked all day. It was great!"
-glossed = [["comimos", "we ate"], ["hablamos", "we talked"]]
+text = "¡Fue genial! Comimos muy bien. ¡Luis no cocinó!"
+en = "It was great! We ate very well. Luis didn't cook!"
+glossed = [["comimos", "we ate"], ["cocinó", "he cooked"]]
 
 [[questions]]
 text = "¿Adónde fue Carlos?"

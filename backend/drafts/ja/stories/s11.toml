@@ -4,6 +4,7 @@ after = 11
 goal = "work"
 title = "ここに すわっても いいですか"
 title_en = "May I sit here?"
+laugh = 4
 about = "Ana's first morning in the office. Every chair belongs to someone."
 
 [[panels]]

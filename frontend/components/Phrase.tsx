@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import Icon from "@/components/Icon";
+import { Ear, HEAR, SAY } from "@/components/ReviewFace";
 import { Md, Target } from "@/components/Target";
 import { CardArt } from "@/components/Scene";
 import { autoPlay, play } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
-import type { LText, PhraseCard, Voice } from "@/lib/types";
+import type { LText, PhraseCard, ReviewCard, Voice } from "@/lib/types";
 
 function Listen({ lang, text, voice }: { lang: string; text: string; voice: Voice }) {
   return (
@@ -127,20 +128,27 @@ export function NewPhrase({ lang, phrase, at, of, onKeep }: {
   );
 }
 
-/** A phrase that comes back. Two ways round: understand it, or say it from the picture. */
-export function PhraseReview({ lang, phrase, ask, revealed, answerRef }: {
+/** A phrase that comes back, with less help each time: read, only heard, then said from its picture. */
+export function PhraseReview({ lang, phrase, stage, revealed, words, hint, onWords, onHint, answerRef }: {
   lang: string;
   phrase: PhraseCard;
-  ask: "understand" | "say";
+  stage: ReviewCard["stage"];
   revealed: boolean;
+  /** They asked to see one they were to hear. */
+  words: boolean;
+  /** They asked for the picture, or for how one they were to say begins. */
+  hint: boolean;
+  onWords: () => void;
+  onHint: () => void;
   answerRef: RefObject<HTMLDivElement | null>;
 }) {
-  const [hint, setHint] = useState(false);
-  const say = ask === "say";
+  const say = stage === SAY;
+  const heard = stage === HEAR && !words && !revealed;
   const first = phrase.words[0];
+  const task = say ? "Your turn: what would you say?" : heard ? "Listen. What does it mean?" : "What does it mean?";
   return (
     <section className="review-card">
-      <span className="label">{revealed ? "Did you know it?" : say ? "Your turn: what would you say?" : "What does it mean?"}</span>
+      <span className="label">{revealed ? "Did you know it?" : task}</span>
       {(say || hint || revealed) && <CardArt picture={phrase.picture} />}
       {(say || revealed) && <p className="phrase-cue">{phrase.cue}</p>}
       {say && !revealed && hint && (
@@ -154,9 +162,10 @@ export function PhraseReview({ lang, phrase, ask, revealed, answerRef }: {
           )}
         </p>
       )}
-      {(!say || revealed) && <Line lang={lang} phrase={phrase} />}
+      {heard && <Ear onPlay={(slow) => play(lang, phrase.line.text, { slow, voice: phrase.voice })} onWords={onWords} />}
+      {((!say && !heard) || revealed) && <Line lang={lang} phrase={phrase} />}
       {!revealed && !hint && (
-        <button className="linklike phrase-hint-btn" onClick={() => setHint(true)}>
+        <button className="linklike phrase-hint-btn" onClick={onHint}>
           {say ? "Give me a hint" : "Hint: show the picture"}
         </button>
       )}

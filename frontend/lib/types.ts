@@ -109,9 +109,16 @@ export interface ReviewCard {
   /** Files that came with a card from the learner's own Anki deck. */
   image: string | null;
   sound: string | null;
-  /** A phrase card: the whole phrase, and which way round it is asked today. */
+  /** How much help is left: 0 read and heard, 1 only heard, 2 said from the English. */
+  stage: 0 | 1 | 2;
+  /** Never met before, not in a lesson either. */
+  first: boolean;
+  /** What the course knows about it; null for the learner's own Anki cards and words from talks. */
+  about: CardAbout | null;
+  /** A phrase with a picture: the course shows it whole, in place of `term`. */
   phrase: PhraseCard | null;
-  ask: "understand" | "say";
+  /** Japanese from the course, with its furigana and romaji. */
+  line: LText | null;
 }
 
 export type Mood = "happy" | "sad" | "shock" | "angry" | "tired" | "love" | "unsure";
@@ -133,6 +140,33 @@ export interface CardsToday {
   due: number;
   new: number;
   peek: CardPicture | null;
+}
+
+export interface CardAbout {
+  kind: "sentence" | "word";
+  /** The sentence (of a word: its example) in pieces, the part to notice marked. */
+  pieces: { t: string; mark?: boolean }[];
+  /** When it is said, if the English alone doesn't tell. */
+  when: string;
+  example_en: string;
+  new: { t: string; en: string }[];
+  accept: string[];
+  /** What it shares with others, and those of them the learner has met. */
+  pattern: { title: string | null; title_en: string; note: string; alike: { t: string; en: string }[] } | null;
+}
+
+export type Pace = "calm" | "steady" | "fast";
+
+/** Where a learner stands in Review, by their own answers. */
+export interface Standing {
+  understand: number;
+  say: number;
+  /** Phrases with a picture beyond today's. */
+  phrases: number;
+  waiting: number;
+  more: number;
+  pace: Pace;
+  paces: Record<Pace, number>;
 }
 
 export type CardPart = "term" | "reading" | "meaning" | "example";
@@ -226,6 +260,8 @@ export interface ActivityDay {
   turns: number;
   reviews: number;
   texts: number;
+  lessons: number;
+  listens: number;
 }
 
 export interface FocusArea {
@@ -256,6 +292,8 @@ export interface ProgressData {
     cards_established: number;
     cards_due: number;
     missions: number;
+    /** Seconds of talk heard in Listen. */
+    listened: number;
   };
   retention: { reviews: number; recalled: number; rate: number | null };
   level_history: { level: string; source: string; changed_at: string }[];
@@ -345,7 +383,7 @@ export interface LessonItemBase {
 }
 
 export type DayTime = "morning" | "afternoon" | "night";
-export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert" | "cinema" | "onsen";
+export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert" | "cinema" | "onsen" | "plain";
 /** One picture: a place and one or two people, `speaker` being the one who talks. */
 export type Picture = { art: SceneArtName; time: DayTime | null; who: string[]; speaker: string; mood?: Mood | null };
 export type SceneLine = LText & {
@@ -356,6 +394,20 @@ export type SceneLine = LText & {
 };
 /** A conversation whose next turn depends on what the learner says; the server decides. */
 export type MissionTurn = LText & { id: string; speaker: string; en: string; say: string; reply: LText; go: string };
+
+/** A talk's own sound: how long it is and when each line begins. */
+export type TalkSound = { key: string; seconds: number; starts: number[] };
+/** Something the learner has met, to be heard without its text. */
+export type Talk = {
+  id: string;
+  kind: "scene" | "talk" | "story";
+  title: string;
+  setting: string;
+  unit: number;
+  lines: (LText & { speaker: string; en: string; picture: Picture })[];
+  sound: TalkSound | null; // null: nobody has heard it before, so it has to be made
+};
+export type ListenRound = { lang: string; variant: string | null; natural: boolean; talks: Talk[] };
 
 export type LessonInfo =
   | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; note?: string | null; example_voice?: Voice }
@@ -465,6 +517,8 @@ export interface Course extends VariantState {
   gift: { unit: string; used: boolean } | null;
   /** An early unit to hear again at full speed, opened by finishing the unit `after`. */
   then: { unit: string; after: string; done: boolean } | null;
+  /** Minutes of talk they have met, ready for Listen; null while there is too little. */
+  listen: number | null;
   /** Null until they say why they are learning. */
   goal: Goal | null;
   recommended:

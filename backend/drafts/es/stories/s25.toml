@@ -3,6 +3,7 @@ after = 26
 title = "La doble vida de Taco"
 title_en = "Taco's double life"
 about = "Carlos's cat disappears every night. Someone is feeding him. Several people are."
+laugh = 4
 
 [[panels]]
 art = "hotel"
@@ -45,9 +46,9 @@ art = "cafe"
 time = "night"
 who = ["Lucía", "Carlos"]
 speaker = "Lucía"
-text = "O sea, tiene cuatro casas y cuatro cenas."
-en = "So he has four homes and four dinners."
-glossed = [["o sea", "so, in other words"], ["cuatro", "four"], ["cenas", "dinners"], ["casas", "homes"]]
+text = "Un momento… ¡Este gato come en cuatro casas!"
+en = "One moment… This cat eats in four homes!"
+glossed = [["un momento", "one moment"], ["cuatro", "four"], ["casas", "homes"]]
 
 [[panels]]
 art = "cafe"
@@ -83,9 +84,9 @@ options = ["Rey", "Canela", "Don Bigotes"]
 panel = 1
 
 [[questions]]
-text = "¿Cuántas cenas tiene Taco?"
-en = "How many dinners does Taco have?"
-options = ["Cuatro", "Dos", "Ninguna"]
+text = "¿En cuántas casas come Taco?"
+en = "In how many homes does Taco eat?"
+options = ["En cuatro", "En dos", "En una"]
 panel = 4
 
 [[questions]]

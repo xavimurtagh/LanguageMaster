@@ -4,6 +4,7 @@ goal = "fun"
 title = "El futuro en una taza"
 title_en = "The future in a cup"
 about = "Eva can read coffee cups. Her predictions are never wrong. Almost never."
+laugh = 7
 
 [[panels]]
 art = "cafe"

@@ -118,6 +118,7 @@ CREATE TABLE IF NOT EXISTS course_settings (
     variant TEXT,
     gift_unit TEXT,                    -- the free unit of a learner placed past the free ones, once used
     goal TEXT,                         -- why they learn: course/goals.py
+    pace TEXT,                         -- new review cards a day: course/deck.py
     updated_at TEXT NOT NULL,
     PRIMARY KEY (user_id, language)
 );
@@ -142,6 +143,16 @@ CREATE TABLE IF NOT EXISTS lessons (
     completed_at TEXT NOT NULL,
     helped INTEGER                     -- lines of its scene they needed explained; NULL: no scene, or not known
 );
+CREATE TABLE IF NOT EXISTS listens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    talk TEXT NOT NULL,                -- course/talks.py: "es-01/words1", "story/es-s1"
+    seconds REAL NOT NULL,
+    helped INTEGER NOT NULL,           -- lines they stopped at to have them explained
+    heard_at TEXT NOT NULL             -- to the end; one they skip isn't kept
+);
+CREATE INDEX IF NOT EXISTS idx_listens_user ON listens (user_id, language, talk);
 -- Units and kana sets the learner knew already, by the placement test (or their own word).
 CREATE TABLE IF NOT EXISTS known_items (
     user_id TEXT NOT NULL,
@@ -180,17 +191,22 @@ _MIGRATIONS = [
     "ALTER TABLE lessons ADD COLUMN helped INTEGER",
     "ALTER TABLE cards ADD COLUMN phrase TEXT",  # the id of a phrase card (course/phrases.py)
     "ALTER TABLE cards ADD COLUMN phrase_at TEXT",  # when it was first met
+    "ALTER TABLE course_settings ADD COLUMN pace TEXT",
+    "ALTER TABLE cards ADD COLUMN given_at TEXT",  # when the course gave it, a few a day (see Store.give)
 ]
 
 _USER_TABLES = [
     "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts",
-    "lessons", "course_settings", "known_items", "decks",
+    "lessons", "listens", "course_settings", "known_items", "decks",
 ]
 
 # Imported cards due now, let in per day: new ones, and ones Anki had already taught. A deck
 # of thousands must not become a day of thousands.
 FEED = {"new": 10, "known": 20}
 FEED_REST = timedelta(hours=18)  # between two lots; a day, for someone who reviews a bit earlier than yesterday
+# With this many cards already due, the course gives no new ones: first the old ones, in peace.
+ENOUGH = 40
+LEARN_AHEAD = timedelta(minutes=20)  # a card still being learned may come back this much early
 WAITING = "9999-12-31T00:00:00+00:00"  # `due` of a card not let in yet
 
 FSRS_STATE_REVIEW = 2  # py-fsrs State.Review: the card has graduated from learning
@@ -551,18 +567,25 @@ class Store:
         language: str,
         now: datetime | None = None,
         limit: int = 20,
+        ahead: bool = False,
     ) -> list[dict]:
-        now_iso = (now or datetime.now(timezone.utc)).isoformat()
+        """The cards to review now, with how each has gone so far (`knew`: times remembered, `last`:
+        the latest grade). `ahead`: instead, the course's own cards still being learned today."""
+        now = now or datetime.now(timezone.utc)
+        until = now + LEARN_AHEAD if ahead else now
         with self._conn() as conn:
             rows = conn.execute(
-                """SELECT id, term, reading, meaning_en, example, due, image, sound, phrase,
-                          (SELECT count(*) FROM reviews WHERE card_id=cards.id) AS seen FROM cards
-                   WHERE user_id=? AND language=? AND due<=? ORDER BY due, id LIMIT ?""",
-                (user_id, language, now_iso, limit),
+                f"""SELECT id, term, reading, meaning_en, example, due, image, sound, deck_id, phrase,
+                          (SELECT count(*) FROM reviews r WHERE r.card_id=cards.id AND r.rating>=3) AS knew,
+                          (SELECT rating FROM reviews r WHERE r.card_id=cards.id ORDER BY r.id DESC LIMIT 1) AS last
+                   FROM cards WHERE user_id=? AND language=? AND due<=?
+                   {"AND deck_id IS NULL AND json_extract(fsrs_json, '$.state')<>?" if ahead else ""}
+                   ORDER BY due, id LIMIT ?""",
+                (user_id, language, until.isoformat(), *([FSRS_STATE_REVIEW] if ahead else []), limit),
             ).fetchall()
         return [dict(r) for r in rows]
 
-    def count_due(self, user_id: str, language: str) -> int:
+    def due_count(self, user_id: str, language: str) -> int:
         with self._conn() as conn:
             return conn.execute(
                 "SELECT count(*) FROM cards WHERE user_id=? AND language=? AND due<=?", (user_id, language, _now_iso())
@@ -618,6 +641,77 @@ class Store:
                 (user_id, language, WAITING, limit),
             ).fetchall()
         return [dict(r) for r in rows]
+
+    # -- cards from the course -------------------------------------------------
+
+    def give(
+        self, user_id: str, language: str, cards: list[tuple[str, str | None, str, str]], per_day: int,
+        more: int = 0, now: datetime | None = None,
+    ) -> int:
+        """Today's new cards from the course: the first of `cards` (term, reading, meaning, example)
+        they don't have, once a day, and fewer when some of their own are still unseen.
+        `more`: the learner asked for that many now."""
+        now = now or datetime.now(timezone.utc)
+        args = (user_id, language)
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")  # two pages at once must not each give a day's worth
+            if not more:
+                last = conn.execute("SELECT max(given_at) FROM cards WHERE user_id=? AND language=?", args).fetchone()[0]
+                if last and datetime.fromisoformat(last) > now - FEED_REST:
+                    return 0
+                due, unseen = conn.execute(
+                    """SELECT count(*), coalesce(sum(deck_id IS NULL AND phrase IS NULL
+                                AND NOT EXISTS (SELECT 1 FROM reviews r WHERE r.card_id=cards.id)), 0)
+                       FROM cards WHERE user_id=? AND language=? AND due<=?""", (*args, now.isoformat()),
+                ).fetchone()
+                if due >= ENOUGH:
+                    return 0
+            room = more or max(0, per_day - unseen)
+            have = {r[0] for r in conn.execute("SELECT term_key FROM cards WHERE user_id=? AND language=?", args)}
+            rows, blank = [], scheduler.new_card_state()  # one for all: py-fsrs waits a millisecond for each new id
+            for term, reading, meaning, example in cards:
+                if len(rows) >= room:
+                    break
+                key = term_key(term, language)
+                if key in have:
+                    continue
+                have.add(key)
+                state = {**blank, "card_id": blank["card_id"] + len(rows), "due": now.isoformat()}
+                rows.append((user_id, language, term, key, reading, meaning, example, json.dumps(state),
+                             now.isoformat(), now.isoformat(), now.isoformat()))
+            conn.executemany(
+                """INSERT OR IGNORE INTO cards (user_id, language, term, term_key, reading, meaning_en, example,
+                                      fsrs_json, due, created_at, given_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                rows,
+            )
+        return len(rows)
+
+    def learned(self, user_id: str, language: str) -> list[dict]:
+        """Every card that isn't from their own deck and has been answered: its text and how it went."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT c.term, sum(r.rating>=3) AS knew,
+                          (SELECT rating FROM reviews l WHERE l.card_id=c.id ORDER BY l.id DESC LIMIT 1) AS last
+                   FROM cards c JOIN reviews r ON r.card_id=c.id
+                   WHERE c.user_id=? AND c.language=? AND c.deck_id IS NULL GROUP BY c.id ORDER BY max(r.id) DESC""",
+                (user_id, language),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_pace(self, user_id: str, language: str) -> str | None:
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT pace FROM course_settings WHERE user_id=? AND language=?", (user_id, language)
+            ).fetchone()
+        return row["pace"] if row else None
+
+    def set_pace(self, user_id: str, language: str, pace: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO course_settings (user_id, language, pace, updated_at) VALUES (?,?,?,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET pace=excluded.pace, updated_at=excluded.updated_at""",
+                (user_id, language, pace, _now_iso()),
+            )
 
     # -- the learner's own Anki decks ----------------------------------------
 
@@ -722,11 +816,13 @@ class Store:
         return {r[0] for r in had if r[0]} - {r[0] for r in left}
 
     def practice_terms(self, user_id: str, language: str, limit: int = 6) -> list[str]:
-        """Deck words worth meeting again in reading: due ones first, then newest."""
+        """Deck words worth meeting again in reading: due ones first, then newest. No whole sentences:
+        a new text can't be woven around those."""
         now_iso = _now_iso()
         with self._conn() as conn:
             rows = conn.execute(
                 """SELECT term FROM cards WHERE user_id=? AND language=? AND due<?
+                     AND substr(term, -1) NOT IN ('.', '?', '!', '。', '？', '！')
                    ORDER BY (due<=?) DESC, id DESC LIMIT ?""",
                 (user_id, language, WAITING, now_iso, limit),
             ).fetchall()
@@ -868,6 +964,23 @@ class Store:
             for r in rows
         }
 
+    def add_listen(self, user_id: str, language: str, talk: str, seconds: float, helped: int) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT INTO listens (user_id, language, talk, seconds, helped, heard_at) VALUES (?,?,?,?,?,?)",
+                (user_id, language, talk, seconds, helped, _now_iso()),
+            )
+
+    def listened(self, user_id: str, language: str) -> dict[str, dict]:
+        """Per talk heard to its end in Listen: how often, when last, and for how long in all."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT talk, COUNT(*) AS times, MAX(heard_at) AS last, SUM(seconds) AS seconds
+                   FROM listens WHERE user_id=? AND language=? GROUP BY talk""",
+                (user_id, language),
+            ).fetchall()
+        return {r["talk"]: {"times": r["times"], "last": r["last"], "seconds": r["seconds"]} for r in rows}
+
     def known_items(self, user_id: str, language: str) -> set[str]:
         """Units and kana sets the learner knew before taking them here."""
         with self._conn() as conn:
@@ -890,7 +1003,7 @@ class Store:
         now: datetime | None = None,
     ) -> list[str]:
         """The learner's local dates (ISO, oldest first) among the last `days` with
-        any practice: a lesson, a review, a conversation turn or a text."""
+        any practice: a lesson, a review, a talk heard, a conversation turn or a text."""
         now = now or datetime.now(timezone.utc)
         today = (now + timedelta(minutes=tz_offset_minutes)).date()
         start = today - timedelta(days=days - 1)
@@ -898,7 +1011,7 @@ class Store:
         stamps: list[str] = []
         with self._conn() as conn:
             for table, column in (("lessons", "completed_at"), ("reviews", "reviewed_at"),
-                                  ("turns", "created_at"), ("texts", "created_at")):
+                                  ("listens", "heard_at"), ("turns", "created_at"), ("texts", "created_at")):
                 stamps += [r[0] for r in conn.execute(
                     f"SELECT {column} FROM {table} WHERE user_id=? AND language=? AND {column}>=?",
                     (user_id, language, since_iso),
@@ -950,6 +1063,9 @@ class Store:
             lesson_rows = conn.execute(
                 "SELECT item, completed_at FROM lessons WHERE user_id=? AND language=?", args
             ).fetchall()
+            listen_rows = conn.execute(
+                "SELECT seconds, heard_at FROM listens WHERE user_id=? AND language=?", args
+            ).fetchall()
             mission_rows = conn.execute(
                 """SELECT scenario, completed_at FROM missions
                    WHERE user_id=? AND language=? ORDER BY id DESC""",
@@ -958,7 +1074,7 @@ class Store:
 
         # Activity calendar: one bucket per local day in the window.
         buckets = {
-            window_start + timedelta(days=i): {"turns": 0, "reviews": 0, "texts": 0, "lessons": 0}
+            window_start + timedelta(days=i): {"turns": 0, "reviews": 0, "texts": 0, "lessons": 0, "listens": 0}
             for i in range(days)
         }
         for r in turn_rows:
@@ -977,6 +1093,10 @@ class Store:
             d = _local_date(r["completed_at"], tz_offset_minutes)
             if d in buckets:
                 buckets[d]["lessons"] += 1
+        for r in listen_rows:
+            d = _local_date(r["heard_at"], tz_offset_minutes)
+            if d in buckets:
+                buckets[d]["listens"] += 1
         activity = [{"date": d.isoformat(), **c} for d, c in sorted(buckets.items())]
         active = {d for d, c in buckets.items() if any(c.values())}
 
@@ -1021,6 +1141,7 @@ class Store:
                 "cards_due": sum(1 for r in card_rows if r["due"] <= now_iso),
                 "missions": len({r["scenario"] for r in mission_rows}),
                 "lessons": len({r["item"] for r in lesson_rows}),
+                "listened": round(sum(r["seconds"] for r in listen_rows)),  # seconds of talk heard in Listen
             },
             "retention": {
                 "reviews": len(review_rows),

@@ -1,15 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Icon from "@/components/Icon";
-import { AnkiAtRest } from "@/components/Anki";
-import { NewPhrase, PhraseReview } from "@/components/Phrase";
-import { SceneArt } from "@/components/Scene";
 import NavLinks from "@/components/NavLinks";
+import { NewPhrase, PhraseReview } from "@/components/Phrase";
+import ReviewFace, { SAY } from "@/components/ReviewFace";
+import ReviewRest, { ReviewPause } from "@/components/ReviewRest";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
-import { COURSES, coursePath } from "@/lib/course";
-import { autoPlay, deckFile, playCard, stopAudio, timeZone } from "@/lib/learn";
+import { autoPlay, playCard, stopAudio, timeZone } from "@/lib/learn";
 import { soundOn } from "@/lib/sfx";
 import { useCourse } from "@/lib/useCourse";
 import type { PhraseCard, ReviewCard } from "@/lib/types";
@@ -27,10 +25,13 @@ export default function ReviewPage() {
   const [queue, setQueue] = useState<ReviewCard[] | null>(null);
   const [fresh, setFresh] = useState<PhraseCard[]>([]); // today's new phrases, met after what is due
   const [met, setMet] = useState(0); // how many of them are kept
-  const [waiting, setWaiting] = useState(0); // open phrases beyond today's
   const [done, setDone] = useState(0); // in this set
-  const [paused, setPaused] = useState(false); // a set is finished, and more words are due
+  const [total, setTotal] = useState(0); // due when the set began, those after it too
+  const [again, setAgain] = useState(false); // this set is today's new ones, for the second time
+  const [paused, setPaused] = useState(false); // a set is finished, and there is more to do
   const [revealed, setRevealed] = useState(false);
+  const [words, setWords] = useState(false); // show what was to be heard
+  const [hint, setHint] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const answerRef = useRef<HTMLDivElement>(null);
@@ -41,16 +42,20 @@ export default function ReviewPage() {
     setError(null);
     try {
       const [due, phrases] = await Promise.all([
-        api(`/api/review/due?lang=${lang}`),
+        api(`/api/review/due?lang=${lang}&tz=${timeZone()}`),
         api(`/api/phrases/new?lang=${lang}&tz=${timeZone()}${more ? "&more=true" : ""}`),
       ]);
       if (!due.ok || !phrases.ok) throw new Error();
-      const cards: ReviewCard[] = (await due.json()).cards;
-      const next: { phrases: PhraseCard[]; waiting: number } = await phrases.json();
+      const got: { cards: ReviewCard[]; again: ReviewCard[]; total: number } = await due.json();
+      const next: { phrases: PhraseCard[] } = await phrases.json();
+      const second = got.cards.length === 0 && next.phrases.length === 0 && got.again.length > 0;
+      const cards = second ? got.again : got.cards;
       setQueue(cards);
       setFresh(next.phrases);
-      setWaiting(next.waiting);
       setMet(0);
+      setTotal(got.total);
+      setAgain(second);
+      if (second) setPaused(true); // nothing has to be done: offer it
       return cards.length;
     } catch {
       setError("Couldn't load your cards. Check your connection and try again.");
@@ -65,7 +70,7 @@ export default function ReviewPage() {
   const current = paused ? undefined : queue?.[0];
   const phrase = paused || current || queue === null ? undefined : fresh[met];
 
-  /** Seen for the first time: it joins the deck, and after the last one they are all asked. */
+  /** Seen for the first time: it joins the cards, and after the last one they are all asked. */
   async function keep(): Promise<boolean> {
     if (!phrase) return false;
     try {
@@ -106,6 +111,8 @@ export default function ReviewPage() {
       }
       const last = queue?.length === 1;
       setRevealed(false);
+      setWords(false);
+      setHint(false);
       setDone((n) => n + 1);
       // After the last one the list is unknown again (not empty) until the server answers.
       setQueue((q) => (q && !last ? q.slice(1) : null));
@@ -115,13 +122,15 @@ export default function ReviewPage() {
     [current, busy, queue, load],
   );
 
-  // Hear the word with the question, and its example with the answer.
+  // Hear the card with the question, and its example with the answer; one they say, only after.
   useEffect(() => {
-    if (current && current.ask !== "say" && soundOn()) playCard(lang, current);
+    if (current && current.stage !== SAY && soundOn()) playCard(lang, current);
   }, [current, lang]);
   useEffect(() => {
-    if (revealed && current?.ask === "say" && soundOn()) playCard(lang, current);
-    else if (revealed && current?.example) autoPlay(lang, current.example);
+    if (!revealed || !current) return;
+    if (current.stage === SAY) {
+      if (soundOn()) playCard(lang, current);
+    } else if (current.example) autoPlay(lang, current.example);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revealed]);
   useEffect(() => () => stopAudio(), []);
@@ -165,57 +174,29 @@ export default function ReviewPage() {
         )}
 
         {queue !== null && paused && (
-          <section className="calm-end">
-            <span className="label">{done} reviewed</span>
-            <h2>Good place for a break</h2>
-            <p>
-              {queue.length === 1 ? "One more card is" : `${queue.length >= 20 ? "At least 20" : queue.length} more cards are`}{" "}
-              ready. They&apos;ll wait if you&apos;d rather stop here.
-            </p>
-            <button
-              className="primary big-btn"
-              onClick={() => {
-                setDone(0);
-                setPaused(false);
-              }}
-            >
-              Keep going
-            </button>
-            <a className="button big-btn" href={coursePath(lang)}>
-              Back to {COURSES[lang].way}
-            </a>
-          </section>
+          <ReviewPause
+            lang={lang}
+            done={done}
+            left={again ? queue.length : total}
+            again={again}
+            onGo={() => {
+              setDone(0);
+              setPaused(false);
+            }}
+          />
         )}
 
         {phrase && <NewPhrase key={phrase.id} lang={lang} phrase={phrase} at={met + 1} of={fresh.length} onKeep={keep} />}
 
         {queue !== null && !paused && !current && !phrase && (
-          <section className="calm-end">
-            <span className="label">{done > 0 ? `${done} reviewed` : "Nothing due"}</span>
-            <h2>All caught up</h2>
-            <p>Your cards come back just before you&apos;d forget them. Each new unit brings words and phrases of its own.</p>
-            <a className="button primary big-btn" href={coursePath(lang)}>
-              Go to your next lesson
-            </a>
-            {waiting > 0 && (
-              <button
-                className="big-btn"
-                onClick={() => {
-                  setDone(0);
-                  load(true);
-                }}
-              >
-                A few more phrases
-              </button>
-            )}
-            <AnkiAtRest
-              lang={lang}
-              onMore={() => {
-                setDone(0);
-                return load();
-              }}
-            />
-          </section>
+          <ReviewRest
+            lang={lang}
+            done={done}
+            onMore={(phrases) => {
+              setDone(0);
+              return load(phrases);
+            }}
+          />
         )}
 
         {current && queue && (
@@ -235,36 +216,29 @@ export default function ReviewPage() {
             </div>
             {current.phrase ? (
               <PhraseReview
-                key={current.id} lang={lang} phrase={current.phrase} ask={current.ask} revealed={revealed} answerRef={answerRef}
+                key={current.id}
+                lang={lang}
+                phrase={current.phrase}
+                stage={current.stage}
+                revealed={revealed}
+                words={words}
+                hint={hint}
+                onWords={() => setWords(true)}
+                onHint={() => setHint(true)}
+                answerRef={answerRef}
               />
             ) : (
-              <section className="review-card" key={current.id}>
-                <span className="label">{revealed ? "Did you know it?" : "Say what it means, then check"}</span>
-                {current.picture && <SceneArt picture={current.picture} />}
-                <div className={`review-front${current.picture ? " line" : ""}`}>
-                  <span lang={lang}>{current.term}</span>
-                  <button
-                    className="icon-btn"
-                    aria-label={`Listen: ${current.term}`}
-                    onClick={() => playCard(lang, current)}
-                  >
-                    <Icon name="sound" size={20} />
-                  </button>
-                </div>
-                {current.reading && current.reading !== current.term && (
-                  <div className="review-reading" lang={lang}>
-                    {current.reading}
-                  </div>
-                )}
-                {revealed && (
-                  <div className="review-back" ref={answerRef} tabIndex={-1}>
-                    <b>{current.meaning_en}</b>
-                    {current.example && <p lang={lang}>{current.example}</p>}
-                    {/* With the answer, not the question: in many decks the picture gives the word away. */}
-                    {current.image && <img className="deck-picture" src={deckFile(current.image)} alt="From your deck" />}
-                  </div>
-                )}
-              </section>
+              <ReviewFace
+                key={current.id}
+                card={current}
+                lang={lang}
+                revealed={revealed}
+                words={words}
+                hint={hint}
+                onWords={() => setWords(true)}
+                onHint={() => setHint(true)}
+                answerRef={answerRef}
+              />
             )}
             {error && (
               <p className="error-text" role="alert">
@@ -287,7 +261,7 @@ export default function ReviewPage() {
               </div>
             ) : (
               <button className="primary big-btn" ref={showRef} disabled={busy} onClick={() => setRevealed(true)}>
-                Show answer
+                {current.stage === SAY ? "I've said it: check" : "Show answer"}
               </button>
             )}
           </>

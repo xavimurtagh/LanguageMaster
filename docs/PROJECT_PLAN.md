@@ -349,7 +349,7 @@ The AI conversation partner becomes the premium tier once people use the app.
   tap-to-gloss, quiz and "Discuss it with Kai"; links/URL import not yet)* paste a link/text or pick from a
   library; the buddy teaches key vocab at your level, then discusses it with you.
 - 🟡 **Listening mode** with click-to-explain. *(Per-paragraph audio in the
-  reader; a dedicated listening-first mode is not built.)*
+  reader. Listen plays what you have met without text and explains a line when asked.)*
 
 ### Phase 4 — Progression, goals & honest motivation
 - 🟡 **CEFR (ES) / JLPT (JA) proficiency tracking** + a **language journal** of

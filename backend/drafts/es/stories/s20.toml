@@ -4,6 +4,7 @@ goal = "work"
 title = "«Estoy trabajando»"
 title_en = "\"I'm working\""
 about = "Diego calls Ana. They are both working very hard."
+laugh = 7
 
 [[panels]]
 art = "office"

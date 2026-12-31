@@ -1,0 +1,504 @@
+# What the sentences have in common. With a `title`, a pattern: the frame is shown in the answer,
+# with the note and other sentences built the same way. Without one, a moment of the day.
+
+[[families]]
+id = "yes"
+title_en = "Saying yes"
+
+[[families]]
+id = "bye"
+title_en = "Saying goodbye"
+
+[[families]]
+id = "hello"
+title_en = "Meeting and greeting"
+
+[[families]]
+id = "no"
+title_en = "Saying no"
+
+[[families]]
+id = "thanks"
+title_en = "Saying thank you"
+
+[[families]]
+id = "right"
+title_en = "When someone is right, or not"
+
+[[families]]
+id = "talk"
+title_en = "Keeping a conversation going"
+
+[[families]]
+id = "donde"
+title = "¿Dónde …?"
+title_en = "Where …?"
+note = "*Está* for things and people, *hay* for \"is there a …\"."
+
+[[families]]
+id = "little"
+title_en = "Small words that carry a lot"
+
+[[families]]
+id = "sorry"
+title_en = "Saying sorry"
+
+[[families]]
+id = "love"
+title_en = "Friends, love and family"
+
+[[families]]
+id = "es-adj"
+title = "Es …"
+title_en = "It's …"
+note = "*Es* says what something is like. No word for \"it\"."
+
+[[families]]
+id = "eating"
+title_en = "Eating and drinking"
+
+[[families]]
+id = "morning"
+title_en = "At home: the morning"
+
+[[families]]
+id = "work"
+title_en = "At work"
+
+[[families]]
+id = "wow"
+title_en = "Surprise"
+
+[[families]]
+id = "que-q"
+title = "¿Qué …?"
+title_en = "What …?"
+note = "The verb comes right after the question word."
+
+[[families]]
+id = "calm"
+title_en = "Calming someone down"
+
+[[families]]
+id = "esta"
+title = "Está …"
+title_en = "It's … (how or where it is now)"
+note = "*Está* is for a state or a place: *está cerrado*, *está aquí*."
+
+[[families]]
+id = "estoy"
+title = "Estoy …"
+title_en = "I'm … (right now)"
+note = "Tired, ready, busy, fed up: how you are now goes with *estar*."
+
+[[families]]
+id = "estas"
+title = "¿Estás …?"
+title_en = "Are you …?"
+note = "The question is the same words in the same order: only your voice goes up."
+
+[[families]]
+id = "que"
+title = "¡Qué …!"
+title_en = "What a …! How …!"
+note = "*Qué* goes straight before the word: no *un*, no *es*."
+
+[[families]]
+id = "argue"
+title_en = "Arguing, and making up"
+
+[[families]]
+id = "feel"
+title_en = "How you feel"
+
+[[families]]
+id = "quien"
+title = "¿Quién …?"
+title_en = "Who …?"
+note = "With *a, de, con* in front: *¿Con quién?*, never at the end."
+
+[[families]]
+id = "tengo"
+title = "Tengo …"
+title_en = "I have …, and I'm hungry, cold, scared …"
+note = "Hungry, thirsty, cold, right and years old are things you *have*."
+
+[[families]]
+id = "tienes"
+title = "¿Tienes …?"
+title_en = "Do you have …? Are you …?"
+note = "No \"do\" in Spanish: just the verb, with your voice going up."
+
+[[families]]
+id = "advice"
+title_en = "Advice and encouragement"
+
+[[families]]
+id = "como-q"
+title = "¿Cómo …?"
+title_en = "How …?"
+note = "It also asks for a name, *¿Cómo te llamas?*, and for something again: *¿Cómo?*"
+
+[[families]]
+id = "puedo"
+title = "Puedo …"
+title_en = "I can …"
+note = "*Puedo, puedes, puede*, but *podemos*. Then the whole verb."
+
+[[families]]
+id = "no-se"
+title = "No sé …"
+title_en = "I don't know …"
+note = "*Qué, dónde, cómo* keep their accent inside a sentence. *Si*, \"if\", has none."
+
+[[families]]
+id = "entender"
+title_en = "Understanding, or not"
+
+[[families]]
+id = "quiero"
+title = "Quiero …"
+title_en = "I want …"
+note = "To want to do something: *quiero* and the whole verb."
+
+[[families]]
+id = "ya"
+title = "Ya …"
+title_en = "Already, now, any more"
+note = "One small word with many jobs: *ya voy, ya no, ya está*."
+
+[[families]]
+id = "cuanto"
+title = "¿Cuánto …?"
+title_en = "How much …? How long …?"
+note = "Agrees with what it counts: *cuánto tiempo, cuántas veces*."
+
+[[families]]
+id = "body"
+title_en = "Feeling ill, feeling better"
+
+[[families]]
+id = "cuando-q"
+title = "¿Cuándo …? ¿A qué hora …?"
+title_en = "When …? What time …?"
+note = "English \"what time\" needs *a* in Spanish: *¿A qué hora?*"
+
+[[families]]
+id = "cual"
+title = "¿Cuál …?"
+title_en = "Which …? What …?"
+note = "*¿Cuál es …?* when there is an answer to pick out: a name, a number, a problem."
+
+[[families]]
+id = "out"
+title_en = "Out and about"
+
+[[families]]
+id = "friends"
+title_en = "Making plans with friends"
+
+[[families]]
+id = "por-que"
+title = "¿Por qué …?"
+title_en = "Why …?"
+note = "*¿Por qué?* asks, *porque* answers."
+
+[[families]]
+id = "prep-q"
+title = "¿De qué …? ¿Con quién …?"
+title_en = "About what …? With who …?"
+note = "The small word goes first, never last."
+
+[[families]]
+id = "creo"
+title = "Creo que …"
+title_en = "I think that …"
+note = "*Que* can't be left out: *Creo que es tarde*."
+
+[[families]]
+id = "se"
+title = "Se puede, se dice …"
+title_en = "You can, they say …"
+note = "*Se* for people in general: signs and rules are full of it."
+
+[[families]]
+id = "hay"
+title = "Hay …"
+title_en = "There is …, there are …"
+note = "One word for \"there is\" and \"there are\"."
+
+[[families]]
+id = "go"
+title_en = "Going and coming"
+
+[[families]]
+id = "me-gusta"
+title = "Me gusta …"
+title_en = "I like …"
+note = "The thing you like does the pleasing: one thing *gusta*, several *gustan*."
+
+[[families]]
+id = "home"
+title_en = "At home: the evening"
+
+[[families]]
+id = "parece"
+title = "Me parece …"
+title_en = "It seems to me …"
+note = "What do you think of it? *¿Qué te parece?*"
+
+[[families]]
+id = "nada-nadie"
+title = "No … nada, nadie, nunca"
+title_en = "Nothing, nobody, never"
+note = "Two noes are right in Spanish: *No veo nada*."
+
+[[families]]
+id = "voy-a"
+title = "Voy a …"
+title_en = "I'm going to …"
+note = "*Voy, vas, va, vamos, van*, then *a* and the whole verb."
+
+[[families]]
+id = "por-que-no"
+title = "¿Por qué no …?"
+title_en = "Why don't you …?"
+note = "A friendly way to suggest something."
+
+[[families]]
+id = "no-creo"
+title = "No creo que …"
+title_en = "I don't think …"
+note = "*Creo que es*, but *no creo que sea*: doubt changes the verb."
+
+[[families]]
+id = "phone"
+title_en = "On the phone and in messages"
+
+[[families]]
+id = "ando"
+title = "Estoy …ando, …iendo"
+title_en = "I'm …ing (right now)"
+note = "Only for this very moment; plans use *voy a*."
+
+[[families]]
+id = "mas-que"
+title = "Más …, menos …, tan …"
+title_en = "More, less, so …"
+note = "*Más* does the work of English \"-er\": *más rápido*, faster."
+
+[[families]]
+id = "alegro"
+title = "Me alegro de que …"
+title_en = "I'm glad that …"
+note = "Feelings change the verb that follows."
+
+[[families]]
+id = "me-te"
+title = "Me, te, nos …"
+title_en = "(to) me, you, us: before the verb"
+note = "English says \"call me\", Spanish \"me call\": *me llama*."
+
+[[families]]
+id = "usted"
+title_en = "To someone you call *usted*"
+
+[[families]]
+id = "ven"
+title = "Ven, mira, espera …"
+title_en = "Come, look, wait …"
+note = "Telling a friend to do something."
+
+[[families]]
+id = "no-digas"
+title = "No …"
+title_en = "Don't …"
+note = "A \"don't\" changes the verb: *dices*, but *no digas*."
+
+[[families]]
+id = "me-da"
+title = "Me da …"
+title_en = "It makes me …, I get …"
+note = "Fear, shame, laziness: Spanish says it *gives* you them."
+
+[[families]]
+id = "lo-la"
+title = "Lo, la, los, las …"
+title_en = "Him, her, it, them: before the verb"
+note = "*Lo tengo*: the \"it\" goes in front."
+
+[[families]]
+id = "dime"
+title = "Dime, dame, déjame …"
+title_en = "Tell me, give me, let me …"
+note = "*Me* sticks to the end of a command."
+
+[[families]]
+id = "tengo-que"
+title = "Tengo que …"
+title_en = "I have to …"
+note = "The verb after *que* stays whole: *irme, trabajar, hacer*."
+
+[[families]]
+id = "quiero-que"
+title = "Quiero que …"
+title_en = "I want you to …"
+note = "Two different people, so *que* and a changed verb."
+
+[[families]]
+id = "future"
+title = "…ré, …rás, …rá"
+title_en = "I'll …, you'll …"
+note = "For promises and guesses; for plans, *voy a* is more usual."
+
+[[families]]
+id = "hace"
+title = "Hace …"
+title_en = "… ago, for …"
+note = "*Hace una hora* is \"an hour ago\", with *hace* in front."
+
+[[families]]
+id = "past"
+title_en = "What happened"
+
+[[families]]
+id = "idiom"
+title_en = "Sayings and figures of speech"
+
+[[families]]
+id = "gustaria"
+title = "Me gustaría …"
+title_en = "I would like …"
+note = "The soft way to want something."
+
+[[families]]
+id = "estaba"
+title = "Estaba …, era …, tenía …"
+title_en = "It was … (the scene, not the event)"
+note = "For how things were; what then happened takes *fue, llegó, dijo*."
+
+[[families]]
+id = "duele"
+title = "Me duele …"
+title_en = "My … hurts"
+note = "The body part does the hurting: one *duele*, several *duelen*."
+
+[[families]]
+id = "hay-que"
+title = "Hay que …"
+title_en = "We have to …, one must …"
+note = "For everyone and no one in particular: *hay que* never changes."
+
+[[families]]
+id = "mejor"
+title = "Mejor …"
+title_en = "Better to …, I'd rather …"
+note = "*Mejor* in front of the verb makes a gentle suggestion."
+
+[[families]]
+id = "te-importa"
+title = "¿Te importa si …? ¿Me das …?"
+title_en = "Asking for small things"
+note = "Softer than *quiero*, and what people really say."
+
+[[families]]
+id = "ganas"
+title = "Tengo ganas de …"
+title_en = "I feel like …"
+note = "After *de*, the whole verb."
+
+[[families]]
+id = "dijo"
+title = "Me dijo que …"
+title_en = "She told me …"
+note = "*Que* again, and it can't be left out."
+
+[[families]]
+id = "pense"
+title = "Pensé que …, no sabía que …"
+title_en = "I thought …, I didn't know …"
+note = "When it turned out differently: *Pensé que venías*."
+
+[[families]]
+id = "para-inf"
+title = "Para …, sin …, antes de …"
+title_en = "To …, without …, before …"
+note = "After these small words the verb stays whole."
+
+[[families]]
+id = "es-que"
+title = "Es que …"
+title_en = "It's just that …"
+note = "The gentle start of every excuse."
+
+[[families]]
+id = "me-lo"
+title = "Me lo, te lo, se lo …"
+title_en = "It to me, it to you, it to him"
+note = "The person comes first, then the thing."
+
+[[families]]
+id = "lo-que"
+title = "Lo que …"
+title_en = "What …, the thing that …"
+note = "\"What\" without a question: *lo que*."
+
+[[families]]
+id = "todavia"
+title = "Todavía …"
+title_en = "Still, yet"
+note = "*Todavía no* is \"not yet\"; *todavía* alone is \"still\"."
+
+[[families]]
+id = "si"
+title = "Si …"
+title_en = "If …"
+note = "*Si* and the present; then the present or the future, never \"if I will\"."
+
+[[families]]
+id = "deberia"
+title = "Deberías …"
+title_en = "You should …"
+note = "Advice without giving orders."
+
+[[families]]
+id = "acabo-de"
+title = "Acabo de …"
+title_en = "I've just …"
+note = "*Acabar de* is \"to finish\", and \"to have just done\"."
+
+[[families]]
+id = "se-me"
+title = "Se me …"
+title_en = "It … on me"
+note = "It just happened, nobody's fault: *Se me olvidó*."
+
+[[families]]
+id = "volver-a"
+title = "Volver a …, dejar de …, seguir …"
+title_en = "To do again, to stop, to keep on"
+note = "Three little helpers in front of another verb."
+
+[[families]]
+id = "llevo"
+title = "Llevo …"
+title_en = "I've been … for …"
+note = "Spanish \"carries\" the time: *Llevo una hora esperando*."
+
+[[families]]
+id = "ojala"
+title = "Ojalá …, espero que …"
+title_en = "I hope …"
+note = "The verb after it changes: *viene*, but *ojalá venga*."
+
+[[families]]
+id = "que-te"
+title = "Que …"
+title_en = "May you …, have a …"
+note = "A wish in one breath: *Que descanses*."
+
+[[families]]
+id = "cuando-subj"
+title = "Cuando …"
+title_en = "When …, whenever …"
+note = "For what hasn't happened yet: *cuando llegues*, not *cuando llegas*."

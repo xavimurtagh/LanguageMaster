@@ -3,6 +3,7 @@ after = 10
 title = "La camisa roja"
 title_en = "The red shirt"
 about = "Pedro never buys clothes. Today he wants a new shirt. Why?"
+laugh = 7
 
 [[panels]]
 art = "street"

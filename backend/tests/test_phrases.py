@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import main as main_module
-from app.course import content, exercises, phrases
+from app.course import content, deck, exercises, phrases
 from app.main import app
 from app.store import term_key
 from tests.conftest import uid
@@ -67,8 +67,8 @@ def test_the_two_spanishes_keep_the_same_cards():
     here, there = content.phrase_cards("es", LATAM), content.phrase_cards("es", SPAIN)
     assert list(here) == list(there)
     texts: dict[str, str] = {}
-    for deck in (here, there):  # someone who changes country never finds two phrases in one card
-        for c in deck.values():
+    for cards in (here, there):  # someone who changes country never finds two phrases in one card
+        for c in cards.values():
             assert texts.setdefault(term_key(c.text, "es"), c.id) == c.id
 
 
@@ -115,7 +115,7 @@ def test_a_day_has_only_so_many_unless_asked(client):
     for p in _new(client)["phrases"]:
         client.post("/api/phrases/keep", json={"lang": "es", "id": p["id"]})
     assert _new(client) == {"phrases": [], "waiting": 5}
-    assert client.get("/api/cards/today?lang=es").json()["new"] == 0
+    assert client.get("/api/review/today?lang=es").json()["new"] == 0
     assert [p["id"] for p in _new(client, more="true")["phrases"]] == [f"es-f01-{n:02}" for n in range(6, 11)]
     with app.state.store._conn() as conn:  # the next morning
         conn.execute("UPDATE cards SET phrase_at='2020-01-01T10:00:00+00:00' WHERE user_id=?", (uid(client),))
@@ -143,7 +143,7 @@ def test_locked_units_keep_their_phrases(client, monkeypatch):
 # -- and back again --------------------------------------------------------------------
 
 
-def test_a_kept_phrase_comes_back_both_ways_round(client):
+def test_a_kept_phrase_is_read_then_heard_then_said(client):
     _learn(client)
     client.post("/api/phrases/keep", json={"lang": "es", "id": "es-f01-01"})
     ways = []
@@ -151,15 +151,15 @@ def test_a_kept_phrase_comes_back_both_ways_round(client):
         with app.state.store._conn() as conn:
             conn.execute("UPDATE cards SET due='2020-01-01T10:00:00+00:00' WHERE user_id=?", (uid(client),))
         card = next(c for c in _due(client) if c["phrase"])
-        ways.append(card["ask"])
+        ways.append(card["stage"])
         client.post("/api/review/grade", json={"card_id": card["id"], "rating": 3})
-    assert ways == ["understand", "understand", "say", "understand", "say", "understand"]
+    assert ways == [deck.READ, deck.HEAR, deck.SAY, deck.SAY, deck.SAY, deck.SAY]
 
 
 def test_words_come_back_as_before(client):
     _learn(client)
     cards = _due(client)
-    assert cards and all(c["phrase"] is None and c["ask"] == "understand" for c in cards)
+    assert cards and all(c["phrase"] is None and c["stage"] == deck.READ for c in cards)
 
 
 def test_a_line_already_in_the_deck_becomes_the_phrase(client):
@@ -181,11 +181,11 @@ def test_a_phrase_follows_the_country_and_outlives_the_course(client, monkeypatc
     app.state.store.set_variant(uid(client), "es", SPAIN)
     assert said() == "¿Qué ha pasado?"
     monkeypatch.setattr(content, "phrase_cards", lambda lang, variant=None: {})
-    assert [(c["term"], c["phrase"]) for c in _due(client)] == [("¿Qué pasó?", None)]
+    assert [c["phrase"] for c in _due(client) if c["term"] == "¿Qué pasó?"] == [None]
 
 
 def test_the_home_page_knows_what_the_cards_hold(client):
-    assert client.get("/api/cards/today?lang=es").json() == {"due": 0, "new": 0, "peek": None}
+    assert client.get("/api/review/today?lang=es").json() == {"due": 0, "new": 0, "peek": None}
     _learn(client)
-    today = client.get("/api/cards/today?lang=es").json()
+    today = client.get("/api/review/today?lang=es").json()
     assert today["due"] == len(_due(client)) > 0 and today["new"] == 5 and today["peek"]["shows"]

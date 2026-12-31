@@ -1,12 +1,8 @@
 """The Learn path API: the course map, lessons, answer checking, completion,
 and cached audio for course content."""
 
-import asyncio
-import hashlib
-import os
 from collections.abc import Collection
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
@@ -14,9 +10,8 @@ from pydantic import BaseModel, Field
 
 from app import billing
 from app.auth import current_user, fair_use
-from app.config import settings
-from app.course import answers, content, exercises, goals, kana, placement
-from app.languages import LANGUAGES, CastVoice, LanguageConfig, find_variant, language_config, tts_speed, variant_state, variants
+from app.course import answers, content, exercises, goals, kana, placement, sound, talks
+from app.languages import LANGUAGES, CastVoice, find_variant, language_config, tts_speed, variant_state, variants
 from app.tutor.ruby import reading_of
 
 router = APIRouter(prefix="/api")
@@ -168,6 +163,8 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
         "goal": _goal(lang, goal, state["variant"], done, access, known) if goal else None,
         # The early unit they can hear again at full speed, and the unit that opened it.
         "then": {"unit": replay, "after": exercises.REPLAYS[replay], "done": f"then/{replay}" in done} if replay else None,
+        # Minutes of what they have met, ready to be heard without text (listen.py).
+        "listen": talks.minutes(talks.open_to(store, user, lang, state["variant"], access)),
         # The last 7 local days with any practice, for the week on the home page.
         "today": today.isoformat(),
         "practised": store.practised_days(user, lang, tz, now=now),
@@ -464,17 +461,6 @@ def set_known(body: KnownIn, request: Request, user: User) -> dict:
 
 # -- audio -------------------------------------------------------------------
 
-_locks: dict[str, asyncio.Lock] = {}
-
-
-_VOICE_VERSION = 7
-
-
-def _cache_path(cfg: LanguageConfig, text: str, speed: float) -> Path:
-    # `_VOICE_VERSION` goes up when the same text is said better, so old audio isn't served.
-    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{cfg.tts_lang}|{cfg.tts_voice}|{cfg.pitch}|{speed}|{text}".encode()).hexdigest()
-    return Path(settings.audio_cache_dir) / cfg.code / f"{key[:2]}" / f"{key}.wav"
-
 
 @router.get("/audio")
 async def audio(
@@ -495,28 +481,9 @@ async def audio(
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
     speed = 0.7 if slow else 1.0 if fast else tts_speed("A1")
     _stt, _llm, tts = request.app.state.providers
-    headers = {"Cache-Control": "private, max-age=604800"}
-
     if text not in exercises.course_texts(lang):
         fair_use("speak", user)
-        wav = await tts.synthesize(text, cfg, speed)
-        return Response(content=wav, media_type="audio/wav")
-
-    if getattr(tts, "stands_in", lambda _cfg: False)(cfg):
-        # Never kept: it would go on sounding wrong after the right voice arrives.
-        return Response(content=await tts.synthesize(text, cfg, speed), media_type="audio/wav",
-                        headers={"Cache-Control": "no-store"})
-
-    path = _cache_path(cfg, text, speed)
-    if path.is_file():
-        return Response(content=path.read_bytes(), media_type="audio/wav", headers=headers)
-    lock = _locks.setdefault(str(path), asyncio.Lock())
-    async with lock:  # two learners asking at once synthesize it once
-        if not path.is_file():
-            wav = await tts.synthesize(text, cfg, speed)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_suffix(f".{os.getpid()}.tmp")
-            tmp.write_bytes(wav)
-            tmp.replace(path)
-    _locks.pop(str(path), None)
-    return Response(content=path.read_bytes(), media_type="audio/wav", headers=headers)
+        return sound.in_parts(request, await sound.passing(tts, cfg, text, speed), "audio/wav", {})
+    # Another voice than the right one isn't kept, here or in the browser.
+    keep = "no-store" if sound.stands_in(tts, cfg) else "private, max-age=604800"
+    return sound.in_parts(request, await sound.line(tts, cfg, text, speed), "audio/wav", {"Cache-Control": keep})

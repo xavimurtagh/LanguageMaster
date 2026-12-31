@@ -3,6 +3,7 @@ after = 18
 title = "La mudanza"
 title_en = "Moving day"
 about = "Lucía is leaving the building. Everyone has come to help. Almost everyone."
+laugh = 7
 
 [[panels]]
 art = "doorstep"

@@ -4,6 +4,7 @@ goal = "travel"
 title = "La habitación más tranquila"
 title_en = "The quietest room"
 about = "A guest would like to change rooms. And again. And again."
+laugh = 6
 
 [[panels]]
 art = "hotel"

@@ -1,6 +1,6 @@
 # Phrase cards
 
-Whole sentences people really say, a few a day, each with a picture. They are the second half of the day, beside the lesson.
+Whole sentences people really say, a few a day, each with a picture. With the sentences of the units they make the other half of the day, beside the lesson.
 Most learners will never bring an Anki deck, so the app has to bring the cards.
 
 | | Spanish | Japanese |
@@ -16,21 +16,25 @@ Most learners will never bring an Anki deck, so the app has to bring the cards.
 1. **A new phrase.** Picture, sentence and sound. "What could it mean?" They guess first.
 2. **The meaning,** word by word, so the order of the words and the shape of the verb are visible. Then one or two sentences built the same way
    (*¿Qué tal el viaje?*, *¿Qué tal el café?*), to hear with a tap. No grammar terms.
-3. **The first recall,** right after the five new ones. The picture is gone. "Hint: show the picture" brings it back.
-4. **Later, the other way round.** From the third time on, every second time the picture asks: "You bump into Lucía on the street. Greet her and
-   ask how things are." They say it, then compare. The hint gives the English and the first word.
+3. **Read it.** Right after the new ones, the picture is gone. "Hint: show the picture" brings it back.
+4. **Hear it.** The same day or the next, only the voice. "Slower", "Show the words" and the picture are there for whoever asks.
+5. **Say it.** From then on the picture asks: "You bump into Lucía on the street. Greet her and ask how things are." They say it, then
+   compare. The hint gives the English and the first word.
 
-After that the scheduler (FSRS) decides when a card returns, as for words.
+"Again" takes a card one step back. Every card of the course climbs the same three steps, words and sentences too; those have no picture, so they are
+said from the English. Units a learner knew before coming here start at the last step. The scheduler (FSRS) decides when a card returns.
 
 ## How the cards became part of the course
-- The home page shows the next lesson and, right under it, "Your cards today", with the first new picture.
+- With five or more due, the home page begins with them: "First, a warm-up". With fewer, they follow the lesson.
 - A lesson ends with "Then your cards" while there are new phrases left that day.
 - The tab is called **Cards**. A card fills the screen, and the buttons stay within reach under a long answer.
 - Anki import still works. It is one small line at the end of the cards, and nowhere else.
 
 ## How many
-Five new phrases a day; more only if asked for ("A few more phrases"). A simulation of our scheduler gives about 23 cards a day after a month and
-39 after half a year at five new cards a day, and 43 and 82 at ten. Words from lessons come on top, so five is already plenty.
+**One number covers everything new:** Calm 5, Steady 8 (the start), Fast 12 a day. Phrases with a picture come first, up to five; sentences from finished units
+fill the rest. The words of a new lesson come on top. "5 more new ones now" is there for a good day. No new sentences while 40 or more cards wait.
+A line that is both a phrase with a picture and a sentence of a unit comes only once, with its picture.
+The code: `backend/app/course/phrases.py` (phrases), `deck.py` (the rest, and the steps), `review.py` (the API).
 
 ## Which phrases, and how we know people say them
 We counted whole lines in film and TV subtitles: 9.25 million pairs with Spanish, 7.8 million lines or blocks of Japanese. We only counted; no

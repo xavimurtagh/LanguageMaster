@@ -27,7 +27,7 @@ run() {
   echo "$1: exit $code, $(grep -c PASS "$out/$1.txt") passed, $(grep -c FAIL "$out/$1.txt") failed"
   grep FAIL "$out/$1.txt" | head -5; [ $code = 0 ] && ! grep -q FAIL "$out/$1.txt" || touch "$out/failed"
 }
-all=(look done edge st unit1 player notes tap place goal gift known anki trip2 place2 now episode then phrases)
+all=(look done edge st unit1 player notes tap place goal gift known anki trip2 place2 now episode then phrases review listen)
 names=("${@:-${all[@]}}"); [ $# = 0 ] && names=("${all[@]}")
 for ((i = 0; i < ${#names[@]}; i += 6)); do
   tests=(); for n in "${names[@]:i:6}"; do run "$n" & tests+=($!); done; wait "${tests[@]}"
