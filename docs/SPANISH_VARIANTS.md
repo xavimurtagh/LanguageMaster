@@ -24,7 +24,10 @@ America learns *ustedes* and *he estado* for things done in your life, and keeps
 is decided.
 
 **Unit 20, "Nuestras vacaciones" (Dec 2026)** adds the plural of the past and *nuestro*: Spain learns *comisteis* and *vuestro*, Latin America
-*comieron* and *su* for several people. **Not taught yet:** *nos levantamos, os levantáis, se levantan*, and *nos / os / les*.
+*comieron* and *su* for several people.
+
+**Unit 21, "¿Nos vemos el sábado?" (Dec 2026)** adds *nos levantamos*, *nos* and *les*: Spain learns *os levantáis* and *os*, Latin America
+*se levantan* and *los / les* for several people. **Not taught yet:** two of these together (*se lo doy*), commands (*ven, dime*) and the future.
 
 ## Principle: one course, two variants
 

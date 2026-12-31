@@ -19,7 +19,8 @@ SPAIN, LATAM = "es-ES", "es-419"
 LATAM_ONLY = {"celular", "carro", "computadora", "boleto", "mesero", "jugo", "papas", "manejar"}
 SPAIN_ONLY = {"móvil", "coche", "ordenador", "billete", "camarero", "zumo", "patatas", "conducir",
               "vosotros", "habéis", "tenéis", "sois", "estáis",
-              "vuestro", "vuestra", "vuestros", "vuestras", "hicisteis", "comisteis", "fuisteis"}
+              "vuestro", "vuestra", "vuestros", "vuestras", "hicisteis", "comisteis", "fuisteis",
+              "os", "levantáis", "acostáis", "ayudáis", "quedamos"}
 
 
 def _taught(unit):
@@ -267,3 +268,10 @@ def test_what_several_people_did_differs():
     assert {"comimos", "comieron", "nuestro"} <= latam & spain
     assert {"comisteis", "hicisteis", "fuisteis", "vuestras"} <= spain - latam
     assert "ustedes" in latam - spain
+
+
+def test_us_and_them_differ_only_where_spain_says_os():
+    latam, spain = (_words(content.unit("es-21", v)) for v in (LATAM, SPAIN))
+    assert {"nos", "les", "le", "levantamos"} <= latam & spain
+    assert {"os", "levantáis", "ayudáis"} <= spain - latam
+    assert {"ustedes", "ayudan"} <= latam - spain
