@@ -334,6 +334,53 @@ class Pack(Overridable):
     variant: str | None = Field(default=None, exclude=True)  # set when resolved
 
 
+Mood = Literal["happy", "sad", "shock", "angry", "tired", "love", "unsure"]
+
+
+class CardPicture(BaseModel):
+    """The hint on a phrase card: who says it, where, how they feel, and what it is about."""
+
+    art: Art
+    time: Literal["morning", "afternoon", "night"] | None = None
+    who: list[str] = Field(min_length=1, max_length=2)  # left to right; the first one speaks
+    mood: Mood
+    shows: list[str] = Field(min_length=1, max_length=2)  # drawings in the bubble (frontend/public/pics)
+
+
+class PhraseCard(Overridable):
+    """A whole sentence people really say, learnt in Review: seen in a picture first, then taken
+    apart, and later said from the picture alone (docs/PHRASES.md)."""
+
+    id: str  # learners' cards point at it, so it never changes
+    text: str
+    en: str
+    words: list[tuple[str, str]] = Field(min_length=1)  # the sentence piece by piece, with what each says
+    cue: str  # the situation to say it in
+    swaps: list[tuple[str, str]] = Field(default_factory=list, max_length=2)  # the same pattern, other words
+    note: str = ""
+    picture: CardPicture
+
+    @model_validator(mode="after")
+    def _words_make_the_sentence(self):
+        if "".join(w for w, _ in self.words).replace(" ", "") != self.text.replace(" ", ""):
+            raise ValueError(f"{self.id}: the words don't make “{self.text}”")
+        return self
+
+
+class PhraseSet(BaseModel):
+    """Ten phrase cards that open together, with the first lesson of the unit `after`."""
+
+    id: str
+    after: int
+    title: str
+    title_en: str
+    phrases: list[PhraseCard] = Field(min_length=5, max_length=12)
+
+
+class PhraseDeck(BaseModel):
+    sets: list[PhraseSet] = Field(min_length=1)
+
+
 class Reply(Overridable):
     """What you may hear back. Only to understand, so it can go further than the phrase."""
 
@@ -413,7 +460,7 @@ def _authored(lang: str) -> tuple[Unit, ...]:
 
 
 # What a learner might type for an item, used to accept the other variant's words.
-_ANSWER_FIELDS = {"Word": ("term", "accept"), "Phrase": ("text", "accept"), "BookPhrase": ("text", "accept")}
+_ANSWER_FIELDS = {"Word": ("term", "accept"), "Phrase": ("text", "accept"), "PhraseCard": ("text",), "BookPhrase": ("text", "accept")}
 
 
 def _answers(model: type[BaseModel], data: dict) -> list[str]:
@@ -488,6 +535,22 @@ def packs(lang: str, variant: str | None = None) -> tuple[Pack, ...]:
 
 
 @lru_cache(maxsize=None)
+def phrase_sets(lang: str, variant: str | None = None) -> tuple[PhraseSet, ...]:
+    """The phrase cards of a course, in the order they are learnt."""
+    v = find_variant(lang, variant)
+    others = tuple(o for o in variants(lang) if v and o.code != v.code)
+    sets = [s for data in _read(lang, "phrases.toml") for s in PhraseDeck.model_validate(data).sets]
+    if v is None:
+        return tuple(sets)
+    return tuple(s.model_copy(update={"phrases": _resolve(s.phrases, v, others)}) for s in sets)
+
+
+@lru_cache(maxsize=None)
+def phrase_cards(lang: str, variant: str | None = None) -> dict[str, PhraseCard]:
+    return {p.id: p for s in phrase_sets(lang, variant) for p in s.phrases}
+
+
+@lru_cache(maxsize=None)
 def phrasebook(lang: str, variant: str | None = None) -> tuple[BookSection, ...]:
     """The survival phrasebook, section by section; empty for a course without one."""
     v = find_variant(lang, variant)
@@ -510,7 +573,7 @@ def sounds(lang: str, variant: str | None = None) -> tuple[SoundCard, ...]:
 def try_drafts(on: bool = True) -> None:
     """Read the drafts as part of the course, or stop: for the plan tool and the tests."""
     settings.drafts = on
-    for loaded in (_authored, units, stories, packs, phrasebook, sounds):
+    for loaded in (_authored, units, stories, packs, phrase_sets, phrase_cards, phrasebook, sounds):
         loaded.cache_clear()
 
 

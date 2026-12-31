@@ -8,7 +8,7 @@ Learners never see these files; the app loads only `app/course/content/`.
 | `units.toml` | one entry per unit: what the learner can do, grammar, words, phrases, episode, mission, culture note |
 | `packs.toml` | word packs by theme, for the Words page; `after` is the unit that opens them |
 | `stories.toml` | who is who, and one idea per picture story, with its twist |
-| `phrasebook.toml` | the free survival phrasebook, by situation |
+| `../phrasebook.toml` | the free survival phrasebook, by situation, with what you may hear back |
 | `kanji.toml` | meaning and readings of every kanji the units teach |
 
 ## Write a unit

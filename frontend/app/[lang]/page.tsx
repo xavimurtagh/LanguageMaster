@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import GoalSection from "@/components/Goals";
+import CardsPanel, { useCardsToday } from "@/components/CardsToday";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
 import { RomajiGate } from "@/components/RomajiChoice";
@@ -16,7 +17,7 @@ import { COURSES, coursePath } from "@/lib/course";
 import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { useKai } from "@/lib/useKai";
-import { rememberVariant, thenHref } from "@/lib/learn";
+import { rememberVariant, thenHref, timeZone } from "@/lib/learn";
 import type { Course } from "@/lib/types";
 
 const LEVEL_NAMES: Record<string, string> = {
@@ -75,7 +76,7 @@ function Week({ today, practised }: { today: string; practised: string[] }) {
 export default function LearnPage() {
   const lang = useCourse();
   const [course, setCourse] = useState<Course | null>(null);
-  const [due, setDue] = useState<number | null>(null);
+  const cards = useCardsToday(lang);
   const [error, setError] = useState<string | null>(null);
   const [round, setRound] = useState(0); // reloads the course after a choice
 
@@ -83,8 +84,7 @@ export default function LearnPage() {
     let live = true; // a slower, older answer must not replace a newer one
     setCourse(null);
     setError(null);
-    const tz = -new Date().getTimezoneOffset();
-    api(`/api/learn/course?lang=${lang}&tz=${tz}`)
+    api(`/api/learn/course?lang=${lang}&tz=${timeZone()}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((c: Course) => {
         if (!live) return;
@@ -96,18 +96,6 @@ export default function LearnPage() {
       live = false;
     };
   }, [lang, round]);
-
-  useEffect(() => {
-    let live = true;
-    setDue(null);
-    api(`/api/review/due?lang=${lang}&limit=100`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => live && setDue(d.cards.length))
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, [lang]);
 
   const [romaji, setRomaji] = useRomaji();
   const kai = useKai();
@@ -146,21 +134,16 @@ export default function LearnPage() {
               <Week today={course.today} practised={course.practised} />
             </div>
 
-            <UpNext course={course} lang={lang} />
+            <div className="home-day">
+              <UpNext course={course} lang={lang} />
+              <CardsPanel cards={cards} lang={lang} />
+            </div>
 
             <nav className="side-trips" aria-label="More practice">
               {!started && (
                 <a href={coursePath(lang, "/onboarding")}>
                   <b>Not a beginner?</b>
                   <span>find where to start</span>
-                </a>
-              )}
-              {due !== null && due > 0 && (
-                <a href={coursePath(lang, "/review")}>
-                  <b>Review</b>
-                  <span>
-                    {due} word{due === 1 ? "" : "s"} due
-                  </span>
                 </a>
               )}
               {course.then && (

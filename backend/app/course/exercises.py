@@ -126,6 +126,9 @@ def _t(lang: str, text: str) -> dict:
     return out
 
 
+said = _t  # for the parts of the course outside the lessons (phrases.py)
+
+
 def _en(text: str) -> dict:
     return {"text": text, "lang": "en", "roma": None}
 
@@ -1054,6 +1057,8 @@ def course_texts(lang: str) -> frozenset[str]:
             out.update({*told, " ".join(told), u.mission.again, u.mission.ending.text})
             out.update(x for t in u.mission.turns for x in (t.text, t.reply))
         out |= _answers_read_aloud(u)
+    for p in (p for v in variants for p in content.phrase_cards(lang, v).values()):
+        out.update({p.text, *(t for t, _ in p.swaps)})
     for s in (s for v in variants for s in content.stories(lang, v)):
         out.update(p.text for p in s.panels)
         for q in s.questions:

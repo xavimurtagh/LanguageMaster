@@ -160,6 +160,7 @@ CREATE TABLE IF NOT EXISTS decks (
 );
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards (user_id, language, due);
 CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews (user_id, language, reviewed_at);
+CREATE INDEX IF NOT EXISTS idx_reviews_card ON reviews (card_id);
 """
 
 _MIGRATIONS = [
@@ -177,6 +178,8 @@ _MIGRATIONS = [
     "ALTER TABLE cards ADD COLUMN feed TEXT",  # "new" or "known", until its first review here
     "ALTER TABLE cards ADD COLUMN let_in_at TEXT",
     "ALTER TABLE lessons ADD COLUMN helped INTEGER",
+    "ALTER TABLE cards ADD COLUMN phrase TEXT",  # the id of a phrase card (course/phrases.py)
+    "ALTER TABLE cards ADD COLUMN phrase_at TEXT",  # when it was first met
 ]
 
 _USER_TABLES = [
@@ -552,11 +555,37 @@ class Store:
         now_iso = (now or datetime.now(timezone.utc)).isoformat()
         with self._conn() as conn:
             rows = conn.execute(
-                """SELECT id, term, reading, meaning_en, example, due, image, sound FROM cards
+                """SELECT id, term, reading, meaning_en, example, due, image, sound, phrase,
+                          (SELECT count(*) FROM reviews WHERE card_id=cards.id) AS seen FROM cards
                    WHERE user_id=? AND language=? AND due<=? ORDER BY due, id LIMIT ?""",
                 (user_id, language, now_iso, limit),
             ).fetchall()
         return [dict(r) for r in rows]
+
+    def count_due(self, user_id: str, language: str) -> int:
+        with self._conn() as conn:
+            return conn.execute(
+                "SELECT count(*) FROM cards WHERE user_id=? AND language=? AND due<=?", (user_id, language, _now_iso())
+            ).fetchone()[0]
+
+    def keep_phrase(self, user_id: str, language: str, phrase_id: str, text: str, en: str) -> None:
+        """Put a phrase the learner has met into review. If the deck has the same words already
+        (a line kept from a story), that card becomes the phrase and keeps its dates."""
+        self.add_card(user_id, language, text, None, en, "")
+        with self._conn() as conn:
+            conn.execute(
+                """UPDATE cards SET phrase=?, phrase_at=? WHERE user_id=? AND language=? AND term_key=? AND phrase IS NULL""",
+                (phrase_id, _now_iso(), user_id, language, term_key(text, language)),
+            )
+
+    def kept_phrases(self, user_id: str, language: str, since: datetime) -> tuple[set[str], int]:
+        """The phrases met so far, and how many of them since `since`."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT phrase, phrase_at FROM cards WHERE user_id=? AND language=? AND phrase IS NOT NULL",
+                (user_id, language),
+            ).fetchall()
+        return {r["phrase"] for r in rows}, sum(datetime.fromisoformat(r["phrase_at"]) >= since for r in rows)
 
     def grade_card(self, card_id: int, rating: int, user_id: str) -> str | None:
         """Apply an FSRS review; returns the new due date, or None if the card

@@ -503,7 +503,7 @@ export default function ConversationPage() {
             </div>
             {vocab.length > 0 && (
               <div className="side-box">
-                <h2>Added to Review</h2>
+                <h2>Added to your cards</h2>
                 <ul className="word-list">
                   {vocab.map((v, i) => (
                     <li key={i}>

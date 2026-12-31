@@ -32,7 +32,7 @@ function under(path: string, prefix: string): boolean {
 // bottom tab bar in the thumb zone; on wider screens it sits in the top bar.
 const TABS: { section: string; label: string; icon: IconName; also: string[] }[] = [
   { section: "/", label: "Learn", icon: "learn", also: ["/learn", "/talk"] },
-  { section: "/review", label: "Review", icon: "review", also: ["/anki"] },
+  { section: "/review", label: "Cards", icon: "review", also: ["/anki"] },
   { section: "/speak", label: "Speak", icon: "speak", also: [] },
   { section: "/read", label: "Stories", icon: "story", also: [] },
   { section: "/progress", label: "Me", icon: "me", also: ["/onboarding", "/account", "/login", "/privacy"] },

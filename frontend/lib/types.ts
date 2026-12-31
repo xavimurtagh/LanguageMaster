@@ -109,6 +109,30 @@ export interface ReviewCard {
   /** Files that came with a card from the learner's own Anki deck. */
   image: string | null;
   sound: string | null;
+  /** A phrase card: the whole phrase, and which way round it is asked today. */
+  phrase: PhraseCard | null;
+  ask: "understand" | "say";
+}
+
+export type Mood = "happy" | "sad" | "shock" | "angry" | "tired" | "love" | "unsure";
+/** The drawn hint of a phrase card; `shows` names files in public/pics. */
+export type CardPicture = Picture & { mood: Mood; shows: string[] };
+export interface PhraseCard {
+  id: string;
+  line: LText & { text: string };
+  en: string;
+  words: (LText & { text: string; en: string })[];
+  cue: string;
+  note: string | null;
+  swaps: (LText & { text: string; en: string })[];
+  picture: CardPicture;
+  voice: Voice;
+}
+/** What the cards hold today. */
+export interface CardsToday {
+  due: number;
+  new: number;
+  peek: CardPicture | null;
 }
 
 export type CardPart = "term" | "reading" | "meaning" | "example";

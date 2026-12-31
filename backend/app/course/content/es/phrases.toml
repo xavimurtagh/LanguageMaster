@@ -1,0 +1,2152 @@
+# Phrase cards (docs/PHRASES.md): whole sentences people really say, for Review, a few a day. A set opens when the unit
+# `after` has its first lesson done. `words` explains the sentence piece by piece, `swaps` are the same pattern with other words,
+# `cue` is the situation to say it in, and the rest is the picture: where, who (the first one speaks), how they feel,
+# and what is in the bubble. Ids stay: learners' cards point at them.
+# Written by Claude, checked by machine, not read by a native speaker.
+
+[[sets]]
+id = "es-f01"
+after = 1
+title = "Hola y gracias"
+title_en = "Hello and thanks"
+
+[[sets.phrases]]
+id = "es-f01-01"
+text = "Hola, ¿qué tal?"
+en = "Hi, how's it going?"
+words = [["Hola,", "hello"], ["¿qué", "what"], ["tal?", "such"]]
+cue = "You bump into Lucía on the street. Greet her and ask how things are."
+swaps = [["¿Qué tal el viaje?", "How was the trip?"], ["¿Qué tal el café?", "How's the coffee?"]]
+note = "*¿Qué tal…?* asks how anything is or was."
+picture = { art = "street", time = "morning", who = ["Ana", "Lucía"], mood = "happy", shows = ["waving-hand", "white-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f01-02"
+text = "Muchas gracias."
+en = "Thank you very much."
+words = [["Muchas", "many"], ["gracias.", "thanks"]]
+cue = "Your neighbor carried your fridge up four floors."
+swaps = [["Muchas gracias por todo.", "Thank you very much for everything."]]
+picture = { art = "doorstep", who = ["Ana", "Pedro"], mood = "happy", shows = ["folded-hands", "red-heart"] }
+
+[[sets.phrases]]
+id = "es-f01-03"
+text = "Lo siento."
+en = "I'm sorry."
+words = [["Lo", "it"], ["siento.", "I feel"]]
+cue = "You stepped on Pedro's foot. The good foot."
+swaps = [["Lo siento mucho.", "I'm very sorry."]]
+note = "Word for word: \"I feel it\"."
+picture = { art = "street", who = ["Carlos", "Pedro"], mood = "sad", shows = ["foot", "pensive-face"] }
+
+[[sets.phrases]]
+id = "es-f01-04"
+text = "No pasa nada."
+en = "It's OK. No problem."
+words = [["No", "not"], ["pasa", "happens"], ["nada.", "nothing"]]
+cue = "Diego spilled water on your shoe. You don't mind at all."
+swaps = [["Aquí no pasa nada.", "Nothing happens here."]]
+note = "Spanish says no twice: *no … nada*."
+picture = { art = "cafe", who = ["Lucía", "Diego"], mood = "happy", shows = ["droplet", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "es-f01-05"
+text = "Con permiso."
+en = "Excuse me. (to get past)"
+words = [["Con", "with"], ["permiso.", "permission"]]
+cue = "People are blocking the door of the bus. You need to get out."
+note = "In Spain, *Perdón* or *¿Me dejas pasar?* is more common."
+picture = { art = "station", who = ["Sofía"], mood = "happy", shows = ["bus", "running-shoe"] }
+es_ES = { text = "Perdón, ¿me dejas pasar?", words = [["Perdón,", "sorry"], ["¿me", "me"], ["dejas", "do you let"], ["pasar?", "to pass"]] }
+
+[[sets.phrases]]
+id = "es-f01-06"
+text = "Perdón."
+en = "Sorry. Excuse me."
+words = [["Perdón.", "pardon"]]
+cue = "You bumped into someone in the café. It was the queen of the pastry line."
+swaps = [["Perdón, ¿qué hora es?", "Excuse me, what time is it?"]]
+note = "Also the way to get someone's attention."
+picture = { art = "cafe", who = ["Diego", "Eva"], mood = "sad", shows = ["downcast-face-with-sweat"] }
+
+[[sets.phrases]]
+id = "es-f01-07"
+text = "Un momento, por favor."
+en = "One moment, please."
+words = [["Un", "a"], ["momento,", "moment"], ["por", "for"], ["favor.", "favor"]]
+cue = "You're looking for your keys. The whole line behind you is looking at you."
+swaps = [["Un café, por favor.", "A coffee, please."]]
+picture = { art = "doorstep", who = ["Carlos"], mood = "unsure", shows = ["key", "hourglass-not-done"] }
+
+[[sets.phrases]]
+id = "es-f01-08"
+text = "Nos vemos."
+en = "See you."
+words = [["Nos", "each other"], ["vemos.", "we see"]]
+cue = "You leave work. You'll see Diego again tomorrow, like it or not."
+swaps = [["Nos vemos mañana.", "See you tomorrow."]]
+picture = { art = "office", who = ["Ana", "Diego"], mood = "happy", shows = ["waving-hand", "calendar"] }
+
+[[sets.phrases]]
+id = "es-f01-09"
+text = "Hasta mañana."
+en = "See you tomorrow."
+words = [["Hasta", "until"], ["mañana.", "tomorrow"]]
+cue = "The café closes. You come here every single day."
+swaps = [["Hasta luego.", "See you later."], ["Hasta el lunes.", "See you on Monday."]]
+note = "*Hasta* + when you'll meet again."
+picture = { art = "cafe", time = "night", who = ["Pedro", "Eva"], mood = "happy", shows = ["waving-hand", "sunrise"] }
+
+[[sets.phrases]]
+id = "es-f01-10"
+text = "Buena suerte."
+en = "Good luck."
+words = [["Buena", "good"], ["suerte.", "luck"]]
+cue = "Ana has a job interview in five minutes. Her shoes don't match."
+swaps = [["¡Buen viaje!", "Have a good trip!"], ["¡Buena idea!", "Good idea!"]]
+picture = { art = "street", time = "morning", who = ["Lucía", "Ana"], mood = "happy", shows = ["four-leaf-clover", "crossed-fingers"] }
+
+[[sets]]
+id = "es-f02"
+after = 2
+title = "No entiendo"
+title_en = "I don't understand"
+
+[[sets.phrases]]
+id = "es-f02-01"
+text = "¿Cómo?"
+en = "Sorry? What was that?"
+words = [["¿Cómo?", "how"]]
+cue = "A plane flew over just as Pedro told you the secret."
+note = "More polite than *¿Qué?*"
+picture = { art = "street", who = ["Ana", "Pedro"], mood = "unsure", shows = ["ear", "airplane"] }
+
+[[sets.phrases]]
+id = "es-f02-02"
+text = "No entiendo."
+en = "I don't understand."
+words = [["No", "not"], ["entiendo.", "I understand"]]
+cue = "The instructions for your new shelf are only in Swedish."
+swaps = [["No entiendo nada.", "I don't understand anything."]]
+picture = { art = "home", who = ["Carlos"], mood = "unsure", shows = ["page-facing-up", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f02-03"
+text = "No lo sé."
+en = "I don't know."
+words = [["No", "not"], ["lo", "it"], ["sé.", "I know"]]
+cue = "A tourist asks you where the oldest bank in the city is."
+swaps = [["No sé dónde está.", "I don't know where it is."]]
+picture = { art = "street", who = ["Lucía", "Diego"], mood = "unsure", shows = ["bank", "person-shrugging"] }
+
+[[sets.phrases]]
+id = "es-f02-04"
+text = "¿Quién es?"
+en = "Who is it?"
+words = [["¿Quién", "who"], ["es?", "is"]]
+cue = "Someone knocks on your door at midnight."
+swaps = [["¿Quién es él?", "Who is he?"]]
+picture = { art = "home", time = "night", who = ["Sofía"], mood = "shock", shows = ["door", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f02-05"
+text = "¿Qué es esto?"
+en = "What is this?"
+words = [["¿Qué", "what"], ["es", "is"], ["esto?", "this"]]
+cue = "Luis serves you something gray. It moves."
+swaps = [["¿Qué es eso?", "What's that?"]]
+picture = { art = "home", who = ["Carlos", "Luis"], mood = "shock", shows = ["pot-of-food", "octopus"] }
+
+[[sets.phrases]]
+id = "es-f02-06"
+text = "Soy yo."
+en = "It's me."
+words = [["Soy", "I am"], ["yo.", "I"]]
+cue = "You ring the bell. \"Who is it?\""
+swaps = [["Soy Ana.", "I'm Ana."], ["Soy nuevo aquí.", "I'm new here."]]
+picture = { art = "doorstep", who = ["Ana"], mood = "happy", shows = ["bell", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "es-f02-07"
+text = "¿De verdad?"
+en = "Really?"
+words = [["¿De", "of"], ["verdad?", "truth"]]
+cue = "Your neighbor says her cat speaks French."
+swaps = [["De verdad.", "Really, honestly."]]
+picture = { art = "street", who = ["Pedro", "Lucía"], mood = "shock", shows = ["cat", "flushed-face"] }
+
+[[sets.phrases]]
+id = "es-f02-08"
+text = "Es verdad."
+en = "It's true."
+words = [["Es", "it is"], ["verdad.", "truth"]]
+cue = "Nobody believes that you ate eleven tacos. You did."
+swaps = [["No es verdad.", "It's not true."]]
+picture = { art = "cafe", who = ["Carlos", "Ana"], mood = "happy", shows = ["taco", "hundred-points"] }
+
+[[sets.phrases]]
+id = "es-f02-09"
+text = "Yo también."
+en = "Me too."
+words = [["Yo", "I"], ["también.", "also"]]
+cue = "\"I'm from Mexico!\" says the stranger. So are you."
+swaps = [["Yo también quiero.", "I want some too."]]
+picture = { art = "party", who = ["Ana", "Carlos"], mood = "happy", shows = ["raising-hands", "two-hearts"] }
+
+[[sets.phrases]]
+id = "es-f02-10"
+text = "Está bien."
+en = "OK. That's fine."
+words = [["Está", "it is"], ["bien.", "well"]]
+cue = "They have no window table, only one next to the kitchen. You don't mind."
+swaps = [["¿Está bien?", "Is that OK?"]]
+picture = { art = "cafe", who = ["Lucía", "Eva"], mood = "happy", shows = ["ok-hand", "chair"] }
+es_ES = { text = "Vale, está bien.", words = [["Vale,", "OK"], ["está", "it is"], ["bien.", "well"]] }
+
+[[sets]]
+id = "es-f03"
+after = 3
+title = "¿Estás bien?"
+title_en = "Are you OK?"
+
+[[sets.phrases]]
+id = "es-f03-01"
+text = "¿Estás bien?"
+en = "Are you OK?"
+words = [["¿Estás", "you are"], ["bien?", "well"]]
+cue = "Pedro fell off his bicycle. In front of everyone."
+swaps = [["¿Estás listo?", "Are you ready?"], ["¿Estás en casa?", "Are you home?"]]
+picture = { art = "street", who = ["Lucía", "Pedro"], mood = "shock", shows = ["bicycle", "collision"] }
+
+[[sets.phrases]]
+id = "es-f03-02"
+text = "Estoy bien, gracias."
+en = "I'm fine, thank you."
+words = [["Estoy", "I am"], ["bien,", "well"], ["gracias.", "thanks"]]
+cue = "You've just fallen off your bicycle. You're a little red, but whole."
+swaps = [["Estoy aquí.", "I'm here."]]
+picture = { art = "street", who = ["Pedro", "Lucía"], mood = "happy", shows = ["bicycle", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "es-f03-03"
+text = "Todo bien."
+en = "All good."
+words = [["Todo", "everything"], ["bien.", "well"]]
+cue = "Your boss asks how the new job is going. It's going well."
+swaps = [["¿Todo bien?", "Is everything OK?"]]
+note = "One phrase, question and answer."
+picture = { art = "office", who = ["Ana", "Diego"], mood = "happy", shows = ["thumbs-up", "sparkles"] }
+
+[[sets.phrases]]
+id = "es-f03-04"
+text = "¿Qué te pasa?"
+en = "What's wrong? What's the matter?"
+words = [["¿Qué", "what"], ["te", "to you"], ["pasa?", "happens"]]
+cue = "Carlos is hiding under the table."
+swaps = [["¿Qué pasa?", "What's going on?"], ["¿Qué le pasa?", "What's wrong with him?"]]
+picture = { art = "home", who = ["Ana", "Carlos"], mood = "shock", shows = ["crying-face", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f03-05"
+text = "Tengo hambre."
+en = "I'm hungry."
+words = [["Tengo", "I have"], ["hambre.", "hunger"]]
+cue = "Your stomach just answered the phone for you."
+swaps = [["Tengo sed.", "I'm thirsty."], ["Tengo frío.", "I'm cold."]]
+note = "In Spanish you *have* hunger, thirst, cold and fear."
+picture = { art = "street", who = ["Carlos"], mood = "tired", shows = ["fork-and-knife-with-plate", "hamburger"] }
+
+[[sets.phrases]]
+id = "es-f03-06"
+text = "Tengo sueño."
+en = "I'm sleepy."
+words = [["Tengo", "I have"], ["sueño.", "sleepiness"]]
+cue = "The film started five minutes ago. You've already missed four."
+swaps = [["Tengo mucho sueño.", "I'm very sleepy."]]
+picture = { art = "cinema", who = ["Lucía"], mood = "tired", shows = ["bed", "zzz"] }
+
+[[sets.phrases]]
+id = "es-f03-07"
+text = "Tengo miedo."
+en = "I'm scared."
+words = [["Tengo", "I have"], ["miedo.", "fear"]]
+cue = "Something is moving inside the wardrobe."
+swaps = [["No tengas miedo.", "Don't be scared."]]
+picture = { art = "home", time = "night", who = ["Diego"], mood = "shock", shows = ["ghost", "face-screaming-in-fear"] }
+
+[[sets.phrases]]
+id = "es-f03-08"
+text = "Tengo prisa."
+en = "I'm in a hurry."
+words = [["Tengo", "I have"], ["prisa.", "hurry"]]
+cue = "Your train leaves in three minutes. Pedro wants to tell you about his knee."
+swaps = [["No tengo prisa.", "I'm not in a hurry."]]
+picture = { art = "station", time = "morning", who = ["Ana", "Pedro"], mood = "shock", shows = ["stopwatch", "running-shoe"] }
+
+[[sets.phrases]]
+id = "es-f03-09"
+text = "No me siento bien."
+en = "I don't feel well."
+words = [["No", "not"], ["me", "myself"], ["siento", "I feel"], ["bien.", "well"]]
+cue = "You tried Luis's soup. Twice."
+swaps = [["Me siento mejor.", "I feel better."]]
+picture = { art = "home", who = ["Carlos"], mood = "sad", shows = ["nauseated-face", "pot-of-food"] }
+
+[[sets.phrases]]
+id = "es-f03-10"
+text = "No te preocupes."
+en = "Don't worry."
+words = [["No", "not"], ["te", "yourself"], ["preocupes.", "worry"]]
+cue = "Ana is nervous before her trip."
+swaps = [["No se preocupe.", "Don't worry. (polite)"]]
+picture = { art = "home", who = ["Lucía", "Ana"], mood = "happy", shows = ["people-hugging", "relieved-face"] }
+
+[[sets]]
+id = "es-f04"
+after = 4
+title = "En casa"
+title_en = "At home"
+
+[[sets.phrases]]
+id = "es-f04-01"
+text = "Ven aquí."
+en = "Come here."
+words = [["Ven", "come"], ["aquí.", "here"]]
+cue = "You've found the cat. The cat has found the fish."
+swaps = [["Ven conmigo.", "Come with me."], ["Ven a ver esto.", "Come and see this."]]
+picture = { art = "home", who = ["Carlos"], mood = "happy", shows = ["cat", "fish"] }
+
+[[sets.phrases]]
+id = "es-f04-02"
+text = "Ya voy."
+en = "Coming!"
+words = [["Ya", "already"], ["voy.", "I go"]]
+cue = "Dinner is ready and they're calling you."
+swaps = [["Ya voy, un momento.", "Coming, one moment."]]
+note = "English *comes*, Spanish *goes*: never *vengo* here."
+picture = { art = "home", who = ["Ana"], mood = "happy", shows = ["running-shoe", "fork-and-knife-with-plate"] }
+
+[[sets.phrases]]
+id = "es-f04-03"
+text = "Aquí tienes."
+en = "Here you are."
+words = [["Aquí", "here"], ["tienes.", "you have"]]
+cue = "Lucía asked for the salt."
+swaps = [["Aquí tiene.", "Here you are. (polite)"]]
+picture = { art = "home", who = ["Carlos", "Lucía"], mood = "happy", shows = ["salt"] }
+
+[[sets.phrases]]
+id = "es-f04-04"
+text = "¿Dónde estás?"
+en = "Where are you?"
+words = [["¿Dónde", "where"], ["estás?", "you are"]]
+cue = "You've been waiting outside the cinema for twenty minutes. You call him."
+swaps = [["¿Dónde están mis llaves?", "Where are my keys?"]]
+picture = { art = "cinema", who = ["Sofía"], mood = "angry", shows = ["mobile-phone", "round-pushpin"] }
+
+[[sets.phrases]]
+id = "es-f04-05"
+text = "¿Qué haces?"
+en = "What are you doing?"
+words = [["¿Qué", "what"], ["haces?", "you do"]]
+cue = "Your brother is wearing your coat and your hat."
+swaps = [["¿Qué haces aquí?", "What are you doing here?"], ["¿Qué haces mañana?", "What are you doing tomorrow?"]]
+picture = { art = "home", who = ["Ana", "Mateo"], mood = "shock", shows = ["coat", "top-hat"] }
+
+[[sets.phrases]]
+id = "es-f04-06"
+text = "Mira esto."
+en = "Look at this."
+words = [["Mira", "look at"], ["esto.", "this"]]
+cue = "The cat is asleep in the salad bowl."
+swaps = [["Mira eso.", "Look at that."]]
+picture = { art = "home", who = ["Lucía", "Carlos"], mood = "happy", shows = ["eyes", "cat"] }
+
+[[sets.phrases]]
+id = "es-f04-07"
+text = "¿Qué es eso?"
+en = "What's that?"
+words = [["¿Qué", "what"], ["es", "is"], ["eso?", "that"]]
+cue = "There's a noise coming from Pedro's suitcase."
+swaps = [["¿Qué es esto?", "What's this?"]]
+note = "*esto* is near me, *eso* near you."
+picture = { art = "hotel", who = ["Lucía", "Pedro"], mood = "unsure", shows = ["luggage", "ear"] }
+
+[[sets.phrases]]
+id = "es-f04-08"
+text = "Está en la mesa."
+en = "It's on the table."
+words = [["Está", "it is"], ["en", "in"], ["la", "the"], ["mesa.", "table"]]
+cue = "\"Where's my phone?\" You can see it from here."
+swaps = [["Está en la cocina.", "It's in the kitchen."]]
+picture = { art = "home", who = ["Sofía", "Luis"], mood = "happy", shows = ["mobile-phone", "down-arrow"] }
+
+[[sets.phrases]]
+id = "es-f04-09"
+text = "Es mi hermano."
+en = "He's my brother."
+words = [["Es", "he is"], ["mi", "my"], ["hermano.", "brother"]]
+cue = "\"Who's that man dancing on the chair?\" You have to admit it."
+swaps = [["Es mi amiga.", "She's my friend."]]
+picture = { art = "party", who = ["Ana", "Mateo"], mood = "happy", shows = ["man-dancing", "chair"] }
+
+[[sets.phrases]]
+id = "es-f04-10"
+text = "Esta es tu casa."
+en = "Make yourself at home."
+words = [["Esta", "this"], ["es", "is"], ["tu", "your"], ["casa.", "house"]]
+cue = "Your friend sits on the edge of the sofa and doesn't dare move."
+swaps = [["Esta es mi casa.", "This is my house."]]
+note = "Literally \"this is your house\". In Mexico *mi casa* can even mean *your* house, as an invitation."
+picture = { art = "home", who = ["Eva", "Diego"], mood = "happy", shows = ["house-with-garden", "red-heart"] }
+es_ES = { text = "Estás en tu casa.", words = [["Estás", "you are"], ["en", "in"], ["tu", "your"], ["casa.", "house"]] }
+
+[[sets]]
+id = "es-f05"
+after = 5
+title = "En la mesa"
+title_en = "At the table"
+
+[[sets.phrases]]
+id = "es-f05-01"
+text = "Quiero un café, por favor."
+en = "I'd like a coffee, please."
+words = [["Quiero", "I want"], ["un", "a"], ["café,", "coffee"], ["por", "for"], ["favor.", "favor"]]
+cue = "It's seven in the morning. You can't speak yet, except for this."
+swaps = [["Quiero agua, por favor.", "I'd like some water, please."]]
+picture = { art = "cafe", time = "morning", who = ["Carlos", "Eva"], mood = "tired", shows = ["hot-beverage"] }
+
+[[sets.phrases]]
+id = "es-f05-02"
+text = "¿Qué quieres?"
+en = "What do you want?"
+words = [["¿Qué", "what"], ["quieres?", "you want"]]
+cue = "The cat has been looking at you for ten minutes."
+swaps = [["¿Quieres un té?", "Would you like a tea?"], ["¿Qué quieres comer?", "What do you want to eat?"]]
+picture = { art = "home", who = ["Carlos"], mood = "unsure", shows = ["cat", "fork-and-knife-with-plate"] }
+
+[[sets.phrases]]
+id = "es-f05-03"
+text = "Nada más, gracias."
+en = "Nothing else, thank you."
+words = [["Nada", "nothing"], ["más,", "more"], ["gracias.", "thanks"]]
+cue = "You have your coffee, your cake and your second cake."
+swaps = [["¿Algo más?", "Anything else?"]]
+picture = { art = "cafe", who = ["Lucía", "Eva"], mood = "happy", shows = ["shortcake", "raised-hand"] }
+
+[[sets.phrases]]
+id = "es-f05-04"
+text = "La cuenta, por favor."
+en = "The check, please."
+words = [["La", "the"], ["cuenta,", "bill"], ["por", "for"], ["favor.", "favor"]]
+cue = "You've finished. The waiter is studying the ceiling."
+swaps = [["La carta, por favor.", "The menu, please."]]
+picture = { art = "cafe", who = ["Diego", "Eva"], mood = "happy", shows = ["receipt", "credit-card"] }
+
+[[sets.phrases]]
+id = "es-f05-05"
+text = "Está muy bueno."
+en = "It's very good."
+words = [["Está", "it is"], ["muy", "very"], ["bueno.", "good"]]
+cue = "You try Eva's cake."
+swaps = [["Está muy frío.", "It's very cold."]]
+picture = { art = "cafe", who = ["Pedro", "Eva"], mood = "happy", shows = ["shortcake", "face-savoring-food"] }
+
+[[sets.phrases]]
+id = "es-f05-06"
+text = "¡Buen provecho!"
+en = "Enjoy your meal!"
+words = [["¡Buen", "good"], ["provecho!", "benefit"]]
+cue = "Everyone at the next table has just been served."
+note = "You can say it to strangers. The answer is *Gracias*."
+picture = { art = "cafe", who = ["Ana", "Pedro"], mood = "happy", shows = ["fork-and-knife-with-plate", "sparkles"] }
+es_ES = { text = "¡Que aproveche!", words = [["¡Que", "may"], ["aproveche!", "it do you good"]] }
+
+[[sets.phrases]]
+id = "es-f05-07"
+text = "¡Salud!"
+en = "Cheers! / Bless you!"
+words = [["¡Salud!", "health"]]
+cue = "Two uses: you raise your glass, or Pedro sneezes into his."
+note = "In Spain *¡Jesús!* is also said after a sneeze."
+picture = { art = "party", who = ["Carlos", "Lucía"], mood = "happy", shows = ["clinking-glasses", "sneezing-face"] }
+
+[[sets.phrases]]
+id = "es-f05-08"
+text = "Yo invito."
+en = "It's on me."
+words = [["Yo", "I"], ["invito.", "invite"]]
+cue = "You and Sofía reach for the check. You're faster."
+swaps = [["Hoy invito yo.", "Today it's on me."]]
+picture = { art = "cafe", who = ["Carlos", "Sofía"], mood = "happy", shows = ["receipt", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "es-f05-09"
+text = "¿Cuánto es?"
+en = "How much is it?"
+words = [["¿Cuánto", "how much"], ["es?", "is it"]]
+cue = "You like the hat. It has no price on it, and that is never good."
+swaps = [["¿Cuánto es todo?", "How much is everything?"]]
+picture = { art = "street", who = ["Lucía"], mood = "unsure", shows = ["womans-hat", "money-bag"] }
+
+[[sets.phrases]]
+id = "es-f05-10"
+text = "Un poco más, por favor."
+en = "A little more, please."
+words = [["Un", "a"], ["poco", "little"], ["más,", "more"], ["por", "for"], ["favor.", "favor"]]
+cue = "Grandma's portion looked big. You were wrong about yourself."
+swaps = [["Un poco de agua.", "A little water."]]
+picture = { art = "home", who = ["Mateo", "Eva"], mood = "happy", shows = ["pot-of-food", "pinching-hand"] }
+
+[[sets]]
+id = "es-f06"
+after = 6
+title = "A tiempo"
+title_en = "On time"
+
+[[sets.phrases]]
+id = "es-f06-01"
+text = "¿Qué hora es?"
+en = "What time is it?"
+words = [["¿Qué", "what"], ["hora", "hour"], ["es?", "is"]]
+cue = "You wake up on the bus, in a neighborhood you've never seen."
+swaps = [["¿A qué hora es?", "What time is it at?"]]
+picture = { art = "street", time = "night", who = ["Diego"], mood = "shock", shows = ["mantelpiece-clock", "bus"] }
+
+[[sets.phrases]]
+id = "es-f06-02"
+text = "Es tarde."
+en = "It's late."
+words = [["Es", "it is"], ["tarde.", "late"]]
+cue = "The guests have been putting on their coats for an hour."
+swaps = [["Es muy tarde.", "It's very late."], ["Es temprano.", "It's early."]]
+picture = { art = "party", time = "night", who = ["Lucía"], mood = "tired", shows = ["crescent-moon", "mantelpiece-clock"] }
+
+[[sets.phrases]]
+id = "es-f06-03"
+text = "Un minuto."
+en = "Just a minute."
+words = [["Un", "a"], ["minuto.", "minute"]]
+cue = "They knock at the bathroom door."
+swaps = [["Dos minutos más.", "Two more minutes."]]
+picture = { art = "home", who = ["Carlos"], mood = "unsure", shows = ["shower", "hourglass-not-done"] }
+
+[[sets.phrases]]
+id = "es-f06-04"
+text = "Ahora no."
+en = "Not now."
+words = [["Ahora", "now"], ["no.", "not"]]
+cue = "Your brother wants to play the trumpet. You're on a call."
+swaps = [["Ahora no puedo.", "I can't right now."]]
+picture = { art = "office", who = ["Ana", "Mateo"], mood = "angry", shows = ["trumpet", "telephone-receiver"] }
+
+[[sets.phrases]]
+id = "es-f06-05"
+text = "Ahora vuelvo."
+en = "I'll be right back."
+words = [["Ahora", "now"], ["vuelvo.", "I return"]]
+cue = "You forgot your umbrella inside."
+swaps = [["Vuelvo a las ocho.", "I'll be back at eight."]]
+picture = { art = "cafe", who = ["Pedro", "Eva"], mood = "happy", shows = ["umbrella", "left-arrow-curving-right"] }
+
+[[sets.phrases]]
+id = "es-f06-06"
+text = "Todavía no."
+en = "Not yet."
+words = [["Todavía", "still"], ["no.", "not"]]
+cue = "\"Is the cake ready?\" You can smell it, but no."
+swaps = [["Todavía no está listo.", "It's not ready yet."]]
+picture = { art = "cafe", who = ["Eva", "Pedro"], mood = "happy", shows = ["shortcake", "hourglass-not-done"] }
+
+[[sets.phrases]]
+id = "es-f06-07"
+text = "Ya está."
+en = "Done! There we go."
+words = [["Ya", "already"], ["está.", "it is"]]
+cue = "You've been fixing the lamp since noon. Light!"
+swaps = [["Ya está aquí.", "It's here now."]]
+picture = { art = "home", who = ["Luis", "Sofía"], mood = "happy", shows = ["light-bulb", "hammer-and-wrench"] }
+
+[[sets.phrases]]
+id = "es-f06-08"
+text = "Otra vez."
+en = "Again. One more time."
+words = [["Otra", "another"], ["vez.", "time"]]
+cue = "The magician's trick was too fast. You want to see it twice."
+swaps = [["¡Otra vez no!", "Not again!"]]
+picture = { art = "party", who = ["Lucía"], mood = "happy", shows = ["top-hat", "counterclockwise-arrows-button"] }
+
+[[sets.phrases]]
+id = "es-f06-09"
+text = "Hoy no puedo."
+en = "I can't today."
+words = [["Hoy", "today"], ["no", "not"], ["puedo.", "I can"]]
+cue = "Lucía wants you to help her move. A piano. On the fourth floor."
+swaps = [["Mañana sí puedo.", "I can tomorrow."]]
+picture = { art = "doorstep", who = ["Diego", "Lucía"], mood = "sad", shows = ["musical-keyboard", "cross-mark"] }
+
+[[sets.phrases]]
+id = "es-f06-10"
+text = "¡Rápido!"
+en = "Quick!"
+words = [["¡Rápido!", "quick"]]
+cue = "It's starting to rain and all the clothes are on the balcony."
+swaps = [["Más rápido.", "Faster."]]
+picture = { art = "home", who = ["Sofía", "Luis"], mood = "shock", shows = ["cloud-with-rain", "t-shirt"] }
+
+[[sets]]
+id = "es-f07"
+after = 7
+title = "Tengo que irme"
+title_en = "I have to go"
+
+[[sets.phrases]]
+id = "es-f07-01"
+text = "Tengo que irme."
+en = "I have to go."
+words = [["Tengo", "I have"], ["que", "that"], ["irme.", "to leave"]]
+cue = "Your boss is telling his holiday story again. You've found a way out."
+swaps = [["Tengo que trabajar.", "I have to work."], ["Tengo que comer algo.", "I have to eat something."]]
+note = "*Tengo que* + verb: have to."
+picture = { art = "office", who = ["Lucía", "Diego"], mood = "happy", shows = ["door", "watch"] }
+
+[[sets.phrases]]
+id = "es-f07-02"
+text = "Me voy."
+en = "I'm leaving."
+words = [["Me", "myself"], ["voy.", "I go"]]
+cue = "The party is over for you. There are only olives left."
+swaps = [["Me voy a casa.", "I'm going home."]]
+picture = { art = "party", time = "night", who = ["Pedro", "Eva"], mood = "tired", shows = ["door", "olive"] }
+
+[[sets.phrases]]
+id = "es-f07-03"
+text = "Vamos."
+en = "Let's go."
+words = [["Vamos.", "we go"]]
+cue = "Everybody's ready. The taxi's outside."
+swaps = [["¿Nos vamos?", "Shall we go?"], ["Vamos a comer.", "Let's eat."]]
+picture = { art = "doorstep", time = "morning", who = ["Ana", "Carlos"], mood = "happy", shows = ["taxi", "right-arrow"] }
+
+[[sets.phrases]]
+id = "es-f07-04"
+text = "No puedo."
+en = "I can't."
+words = [["No", "not"], ["puedo.", "I can"]]
+cue = "They ask you to eat one more plate. You can hardly breathe."
+swaps = [["No puedo dormir.", "I can't sleep."]]
+picture = { art = "home", who = ["Diego", "Luis"], mood = "tired", shows = ["pot-of-food", "raised-hand"] }
+
+[[sets.phrases]]
+id = "es-f07-05"
+text = "¿Puedo pasar?"
+en = "May I come in?"
+words = [["¿Puedo", "can I"], ["pasar?", "to pass"]]
+cue = "You put your head round the boss's door."
+swaps = [["¿Puedo ayudar?", "Can I help?"], ["¿Puedo ver?", "Can I see?"]]
+picture = { art = "office", who = ["Lucía", "Diego"], mood = "unsure", shows = ["door", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f07-06"
+text = "Hablo un poco de español."
+en = "I speak a little Spanish."
+words = [["Hablo", "I speak"], ["un", "a"], ["poco", "little"], ["de", "of"], ["español.", "Spanish"]]
+cue = "You asked for a coffee. They answered with a speech."
+swaps = [["No hablo francés.", "I don't speak French."]]
+picture = { art = "cafe", who = ["Diego", "Eva"], mood = "happy", shows = ["speaking-head", "pinching-hand"] }
+
+[[sets.phrases]]
+id = "es-f07-07"
+text = "Más despacio, por favor."
+en = "Slower, please."
+words = [["Más", "more"], ["despacio,", "slowly"], ["por", "for"], ["favor.", "favor"]]
+cue = "He speaks as if the words were on fire."
+picture = { art = "street", who = ["Ana", "Mateo"], mood = "unsure", shows = ["turtle", "speech-balloon"] }
+
+[[sets.phrases]]
+id = "es-f07-08"
+text = "¿Qué significa esto?"
+en = "What does this mean?"
+words = [["¿Qué", "what"], ["significa", "means"], ["esto?", "this"]]
+cue = "There's a note on your car. It has three exclamation marks."
+swaps = [["¿Qué significa «vale»?", "What does \"vale\" mean?"]]
+picture = { art = "street", who = ["Carlos"], mood = "unsure", shows = ["memo", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f07-09"
+text = "Estoy trabajando."
+en = "I'm working."
+words = [["Estoy", "I am"], ["trabajando.", "working"]]
+cue = "Mom calls to ask why you don't answer the phone."
+swaps = [["Estoy comiendo.", "I'm eating."]]
+picture = { art = "office", who = ["Mateo"], mood = "unsure", shows = ["laptop", "telephone-receiver"] }
+
+[[sets.phrases]]
+id = "es-f07-10"
+text = "Buen trabajo."
+en = "Good job."
+words = [["Buen", "good"], ["trabajo.", "work"]]
+cue = "The report is finished, and it's even true."
+swaps = [["¡Muy bien!", "Very good!"]]
+picture = { art = "office", who = ["Diego", "Ana"], mood = "happy", shows = ["clapping-hands", "page-facing-up"] }
+
+[[sets]]
+id = "es-f08"
+after = 8
+title = "Por la calle"
+title_en = "Out on the street"
+
+[[sets.phrases]]
+id = "es-f08-01"
+text = "¿Dónde está el baño?"
+en = "Where's the bathroom?"
+words = [["¿Dónde", "where"], ["está", "is"], ["el", "the"], ["baño?", "bathroom"]]
+cue = "You've had three coffees and a long walk."
+swaps = [["¿Dónde está la salida?", "Where's the exit?"]]
+picture = { art = "cafe", who = ["Ana", "Eva"], mood = "unsure", shows = ["toilet", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f08-02"
+text = "Por aquí."
+en = "This way."
+words = [["Por", "by"], ["aquí.", "here"]]
+cue = "You know where the table is. They don't."
+swaps = [["Por aquí, por favor.", "This way, please."], ["¿Hay un banco por aquí?", "Is there a bank around here?"]]
+picture = { art = "cafe", who = ["Eva", "Diego"], mood = "happy", shows = ["index-pointing-up", "right-arrow"] }
+
+[[sets.phrases]]
+id = "es-f08-03"
+text = "¿Adónde vas?"
+en = "Where are you going?"
+words = [["¿Adónde", "to where"], ["vas?", "you go"]]
+cue = "Pedro is leaving the house with a ladder, at night."
+swaps = [["¿Adónde vamos?", "Where are we going?"]]
+picture = { art = "street", time = "night", who = ["Lucía", "Pedro"], mood = "unsure", shows = ["ladder", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f08-04"
+text = "Voy a casa."
+en = "I'm going home."
+words = [["Voy", "I go"], ["a", "to"], ["casa.", "house"]]
+cue = "It's six o'clock. You're done with today."
+swaps = [["Voy al trabajo.", "I'm going to work."]]
+picture = { art = "street", who = ["Diego"], mood = "happy", shows = ["house", "right-arrow"] }
+
+[[sets.phrases]]
+id = "es-f08-05"
+text = "Está cerca."
+en = "It's close."
+words = [["Está", "it is"], ["cerca.", "near"]]
+cue = "\"Do we need a taxi to the park?\" You can see the trees."
+swaps = [["Está muy lejos.", "It's very far."]]
+picture = { art = "street", who = ["Lucía", "Ana"], mood = "happy", shows = ["deciduous-tree", "footprints"] }
+
+[[sets.phrases]]
+id = "es-f08-06"
+text = "Estoy perdido."
+en = "I'm lost."
+words = [["Estoy", "I am"], ["perdido.", "lost"]]
+cue = "You've passed the same dog three times."
+swaps = [["Estoy perdida.", "I'm lost. (a woman)"]]
+note = "A man says *perdido*, a woman *perdida*."
+picture = { art = "street", who = ["Diego"], mood = "sad", shows = ["world-map", "dog"] }
+
+[[sets.phrases]]
+id = "es-f08-07"
+text = "Espera un momento."
+en = "Wait a moment."
+words = [["Espera", "wait"], ["un", "a"], ["momento.", "moment"]]
+cue = "Everyone's leaving and you have one shoe on."
+swaps = [["¡Espera!", "Wait!"]]
+picture = { art = "doorstep", who = ["Ana", "Carlos"], mood = "shock", shows = ["running-shoe", "hourglass-not-done"] }
+
+[[sets.phrases]]
+id = "es-f08-08"
+text = "¡Cuidado!"
+en = "Careful! Watch out!"
+words = [["¡Cuidado!", "care"]]
+cue = "Pedro is walking backwards with the cake."
+swaps = [["Cuidado con el perro.", "Beware of the dog."]]
+picture = { art = "party", who = ["Eva", "Pedro"], mood = "shock", shows = ["birthday-cake", "warning"] }
+
+[[sets.phrases]]
+id = "es-f08-09"
+text = "No hay nadie."
+en = "There's nobody there."
+words = [["No", "not"], ["hay", "there is"], ["nadie.", "nobody"]]
+cue = "You're the first at the party. By two hours."
+swaps = [["No hay problema.", "No problem."], ["No hay café.", "There's no coffee."]]
+picture = { art = "party", who = ["Diego"], mood = "sad", shows = ["house", "person-shrugging"] }
+
+[[sets.phrases]]
+id = "es-f08-10"
+text = "¿Hay alguien?"
+en = "Is anybody there?"
+words = [["¿Hay", "is there"], ["alguien?", "somebody"]]
+cue = "The hotel desk is empty. A radio is playing."
+swaps = [["¿Hay algo más?", "Is there anything else?"]]
+picture = { art = "hotel", time = "night", who = ["Carlos"], mood = "unsure", shows = ["bellhop-bell", "radio"] }
+
+[[sets]]
+id = "es-f09"
+after = 9
+title = "Me gusta"
+title_en = "I like it"
+
+[[sets.phrases]]
+id = "es-f09-01"
+text = "Me gusta."
+en = "I like it."
+words = [["Me", "to me"], ["gusta.", "it pleases"]]
+cue = "You put on Pedro's hat. You look in the mirror. Well, well."
+swaps = [["Me gusta el café.", "I like coffee."], ["Me gusta mucho.", "I like it a lot."]]
+note = "The thing you like does the work: \"it pleases me\"."
+picture = { art = "home", who = ["Carlos"], mood = "happy", shows = ["top-hat", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "es-f09-02"
+text = "No me gusta."
+en = "I don't like it."
+words = [["No", "not"], ["me", "to me"], ["gusta.", "it pleases"]]
+cue = "Sofía painted the kitchen. Purple. All of it."
+swaps = [["No me gusta nada.", "I don't like it at all."]]
+picture = { art = "home", who = ["Luis", "Sofía"], mood = "sad", shows = ["purple-square", "thumbs-down"] }
+
+[[sets.phrases]]
+id = "es-f09-03"
+text = "Me encanta."
+en = "I love it."
+words = [["Me", "to me"], ["encanta.", "it enchants"]]
+cue = "It's exactly the present you wanted. It's a hammock."
+swaps = [["Me encanta esta canción.", "I love this song."]]
+picture = { art = "party", who = ["Lucía"], mood = "happy", shows = ["wrapped-gift", "smiling-face-with-heart-eyes"] }
+
+[[sets.phrases]]
+id = "es-f09-04"
+text = "¿Te gusta?"
+en = "Do you like it?"
+words = [["¿Te", "to you"], ["gusta?", "it pleases"]]
+cue = "You cooked for the first time in your life. You're watching her face."
+swaps = [["¿Te gusta bailar?", "Do you like dancing?"]]
+picture = { art = "home", who = ["Carlos", "Ana"], mood = "unsure", shows = ["cooking", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f09-05"
+text = "A mí también."
+en = "Me too."
+words = [["A", "to"], ["mí", "me"], ["también.", "also"]]
+cue = "\"I love cheese!\" So do you. You love it too much."
+swaps = [["A mí no.", "Not me."]]
+note = "After *me gusta* it's *a mí también*, not *yo también*."
+picture = { art = "cafe", who = ["Diego", "Ana"], mood = "happy", shows = ["cheese-wedge", "raising-hands"] }
+
+[[sets.phrases]]
+id = "es-f09-06"
+text = "Me da igual."
+en = "I don't mind. It's all the same to me."
+words = [["Me", "to me"], ["da", "it gives"], ["igual.", "equal"]]
+cue = "Pizza or pasta? You'd eat the box."
+swaps = [["¿Te da igual?", "Don't you mind?"]]
+picture = { art = "home", who = ["Mateo", "Ana"], mood = "happy", shows = ["pizza", "spaghetti"] }
+
+[[sets.phrases]]
+id = "es-f09-07"
+text = "¡Qué bonito!"
+en = "How pretty!"
+words = [["¡Qué", "what"], ["bonito!", "pretty"]]
+cue = "The sun is setting over the sea."
+swaps = [["¡Qué caro!", "How expensive!"], ["¡Qué bien!", "How nice!"]]
+note = "*¡Qué…!* + any adjective."
+picture = { art = "street", who = ["Ana"], mood = "happy", shows = ["sunset", "sparkles"] }
+
+[[sets.phrases]]
+id = "es-f09-08"
+text = "¡Qué rico!"
+en = "How delicious!"
+words = [["¡Qué", "what"], ["rico!", "tasty"]]
+cue = "You open the pot. It isn't Luis's soup."
+note = "In Spain, *¡Qué bueno!* is just as common."
+picture = { art = "home", who = ["Pedro", "Eva"], mood = "happy", shows = ["pot-of-food", "face-savoring-food"] }
+
+[[sets.phrases]]
+id = "es-f09-09"
+text = "¿Cuál prefieres?"
+en = "Which one do you prefer?"
+words = [["¿Cuál", "which"], ["prefieres?", "you prefer"]]
+cue = "Two shirts. The party started an hour ago."
+swaps = [["Prefiero este.", "I prefer this one."]]
+picture = { art = "home", who = ["Carlos", "Lucía"], mood = "unsure", shows = ["t-shirt", "necktie"] }
+
+[[sets.phrases]]
+id = "es-f09-10"
+text = "Es increíble."
+en = "It's incredible."
+words = [["Es", "it is"], ["increíble.", "incredible"]]
+cue = "Pedro can whistle with his ears."
+swaps = [["Es imposible.", "It's impossible."]]
+picture = { art = "party", who = ["Sofía", "Pedro"], mood = "shock", shows = ["ear", "star-struck"] }
+
+[[sets]]
+id = "es-f10"
+after = 10
+title = "De compras"
+title_en = "Shopping"
+
+[[sets.phrases]]
+id = "es-f10-01"
+text = "Solo estoy mirando."
+en = "I'm just looking."
+words = [["Solo", "only"], ["estoy", "I am"], ["mirando.", "looking"]]
+cue = "The salesperson has been following you since the socks."
+picture = { art = "street", who = ["Ana", "Marta"], mood = "happy", shows = ["eyes", "socks"] }
+
+[[sets.phrases]]
+id = "es-f10-02"
+text = "¿Me lo das?"
+en = "Can you give it to me?"
+words = [["¿Me", "to me"], ["lo", "it"], ["das?", "you give"]]
+cue = "Your brother has your phone. He's laughing."
+swaps = [["¿Me das agua?", "Can you give me some water?"]]
+picture = { art = "home", who = ["Ana", "Mateo"], mood = "angry", shows = ["mobile-phone", "palm-up-hand"] }
+
+[[sets.phrases]]
+id = "es-f10-03"
+text = "Dame eso."
+en = "Give me that."
+words = [["Dame", "give me"], ["eso.", "that"]]
+cue = "The cat has your train ticket in its mouth."
+swaps = [["Dame un minuto.", "Give me a minute."], ["Dame la mano.", "Give me your hand."]]
+note = "Between friends. To a stranger: *¿Me da…?*"
+picture = { art = "home", who = ["Carlos"], mood = "angry", shows = ["cat", "ticket"] }
+
+[[sets.phrases]]
+id = "es-f10-04"
+text = "Quiero este."
+en = "I want this one."
+words = [["Quiero", "I want"], ["este.", "this one"]]
+cue = "Forty kinds of cake. You know."
+swaps = [["Quiero dos.", "I want two."]]
+picture = { art = "cafe", who = ["Sofía", "Eva"], mood = "happy", shows = ["shortcake", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "es-f10-05"
+text = "Es muy caro."
+en = "It's very expensive."
+words = [["Es", "it is"], ["muy", "very"], ["caro.", "expensive"]]
+cue = "It's a white shirt. It costs more than your bicycle."
+swaps = [["No es caro.", "It isn't expensive."]]
+picture = { art = "street", who = ["Diego", "Marta"], mood = "shock", shows = ["t-shirt", "money-with-wings"] }
+
+[[sets.phrases]]
+id = "es-f10-06"
+text = "Es demasiado."
+en = "It's too much."
+words = [["Es", "it is"], ["demasiado.", "too much"]]
+cue = "One salad. Eleven spoons of oil."
+swaps = [["Es demasiado grande.", "It's too big."]]
+picture = { art = "cafe", who = ["Ana", "Luis"], mood = "shock", shows = ["green-salad", "olive"] }
+
+[[sets.phrases]]
+id = "es-f10-07"
+text = "¿Eso es todo?"
+en = "Is that all?"
+words = [["¿Eso", "that"], ["es", "is"], ["todo?", "everything"]]
+cue = "One tomato. In a very large bag."
+swaps = [["Eso es todo.", "That's all."]]
+picture = { art = "street", who = ["Marta", "Pedro"], mood = "happy", shows = ["tomato", "shopping-bags"] }
+
+[[sets.phrases]]
+id = "es-f10-08"
+text = "No lo necesito."
+en = "I don't need it."
+words = [["No", "not"], ["lo", "it"], ["necesito.", "I need"]]
+cue = "They offer you an umbrella for your hat."
+swaps = [["Necesito ayuda.", "I need help."]]
+picture = { art = "street", who = ["Lucía"], mood = "happy", shows = ["umbrella", "cross-mark"] }
+
+[[sets.phrases]]
+id = "es-f10-09"
+text = "Me lo llevo."
+en = "I'll take it."
+words = [["Me", "myself"], ["lo", "it"], ["llevo.", "I carry"]]
+cue = "It fits. It's cheap. It has pockets."
+swaps = [["Me llevo dos.", "I'll take two."]]
+note = "What you say in a shop when you decide to buy."
+picture = { art = "street", who = ["Sofía", "Marta"], mood = "happy", shows = ["dress", "shopping-bags"] }
+
+[[sets.phrases]]
+id = "es-f10-10"
+text = "No tengo dinero."
+en = "I don't have any money."
+words = [["No", "not"], ["tengo", "I have"], ["dinero.", "money"]]
+cue = "Your card says no. Your pockets agree."
+swaps = [["No tengo tiempo.", "I don't have time."], ["No tengo ni idea.", "I have no idea."]]
+picture = { art = "street", who = ["Mateo"], mood = "sad", shows = ["money-with-wings", "credit-card"] }
+
+[[sets]]
+id = "es-f11"
+after = 11
+title = "¿Qué vamos a hacer?"
+title_en = "What shall we do?"
+
+[[sets.phrases]]
+id = "es-f11-01"
+text = "¿Qué vas a hacer?"
+en = "What are you going to do?"
+words = [["¿Qué", "what"], ["vas", "you go"], ["a", "to"], ["hacer?", "to do"]]
+cue = "Sofía won a goat in a raffle. She lives on the third floor."
+swaps = [["¿Qué vamos a hacer?", "What are we going to do?"]]
+note = "*Ir a* + verb: the easiest future."
+picture = { art = "street", who = ["Ana", "Sofía"], mood = "shock", shows = ["goat", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f11-02"
+text = "Vamos a ver."
+en = "Let's see."
+words = [["Vamos", "we go"], ["a", "to"], ["ver.", "to see"]]
+cue = "\"Do we have eggs?\" You open the fridge."
+swaps = [["A ver.", "Let's see."]]
+picture = { art = "home", who = ["Luis", "Sofía"], mood = "unsure", shows = ["egg", "eyes"] }
+
+[[sets.phrases]]
+id = "es-f11-03"
+text = "¿Quieres venir?"
+en = "Do you want to come?"
+words = [["¿Quieres", "you want"], ["venir?", "to come"]]
+cue = "You're going to the beach and there's one free seat."
+swaps = [["¿Quieres bailar?", "Do you want to dance?"], ["¿Quieres probar?", "Do you want to try some?"]]
+picture = { art = "street", time = "morning", who = ["Carlos", "Sofía"], mood = "happy", shows = ["beach-with-umbrella", "automobile"] }
+
+[[sets.phrases]]
+id = "es-f11-04"
+text = "Claro que sí."
+en = "Of course!"
+words = [["Claro", "clear"], ["que", "that"], ["sí.", "yes"]]
+cue = "\"Would you like some chocolate?\" What a question."
+swaps = [["Claro que no.", "Of course not."]]
+picture = { art = "home", who = ["Mateo", "Ana"], mood = "happy", shows = ["chocolate-bar", "hundred-points"] }
+
+[[sets.phrases]]
+id = "es-f11-05"
+text = "Por supuesto."
+en = "Of course."
+words = [["Por", "for"], ["supuesto.", "supposed"]]
+cue = "The boss asks if you'll be on time tomorrow."
+swaps = [["Por supuesto que sí.", "Of course I do."]]
+picture = { art = "office", who = ["Diego", "Ana"], mood = "happy", shows = ["watch", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "es-f11-06"
+text = "Me encantaría."
+en = "I'd love to."
+words = [["Me", "to me"], ["encantaría.", "it would enchant"]]
+cue = "\"Dinner on Saturday?\" You'd already chosen the shirt."
+swaps = [["Me encantaría ir.", "I'd love to go."]]
+picture = { art = "street", who = ["Pedro", "Eva"], mood = "happy", shows = ["fork-and-knife-with-plate", "red-heart"] }
+
+[[sets.phrases]]
+id = "es-f11-07"
+text = "Buena idea."
+en = "Good idea."
+words = [["Buena", "good"], ["idea.", "idea"]]
+cue = "It's boiling hot. Someone says \"ice cream\"."
+swaps = [["Tengo una idea.", "I have an idea."]]
+picture = { art = "street", who = ["Lucía", "Mateo"], mood = "happy", shows = ["ice-cream", "light-bulb"] }
+
+[[sets.phrases]]
+id = "es-f11-08"
+text = "Creo que sí."
+en = "I think so."
+words = [["Creo", "I believe"], ["que", "that"], ["sí.", "yes"]]
+cue = "\"Did you lock the door?\" You're ninety percent sure."
+swaps = [["Creo que no.", "I don't think so."], ["Creo que es aquí.", "I think it's here."]]
+picture = { art = "street", who = ["Carlos", "Ana"], mood = "unsure", shows = ["locked", "thinking-face"] }
+
+[[sets.phrases]]
+id = "es-f11-09"
+text = "Nos vamos."
+en = "We're leaving."
+words = [["Nos", "ourselves"], ["vamos.", "we go"]]
+cue = "The band has started its third drum solo."
+swaps = [["Nos vamos mañana.", "We're leaving tomorrow."]]
+picture = { art = "concert", who = ["Ana", "Lucía"], mood = "tired", shows = ["drum", "door"] }
+
+[[sets.phrases]]
+id = "es-f11-10"
+text = "Hasta el lunes."
+en = "See you on Monday."
+words = [["Hasta", "until"], ["el", "the"], ["lunes.", "Monday"]]
+cue = "It's Friday, five o'clock. Best moment of the week."
+swaps = [["Hasta pronto.", "See you soon."]]
+picture = { art = "office", who = ["Mateo", "Diego"], mood = "happy", shows = ["calendar", "waving-hand"] }
+
+[[sets]]
+id = "es-f12"
+after = 12
+title = "Todos los días"
+title_en = "Every day"
+
+[[sets.phrases]]
+id = "es-f12-01"
+text = "¡Despierta!"
+en = "Wake up!"
+words = [["¡Despierta!", "wake up"]]
+cue = "It's ten o'clock. The exam was at nine."
+swaps = [["¡Despierta, es tarde!", "Wake up, it's late!"]]
+picture = { art = "home", time = "morning", who = ["Ana", "Mateo"], mood = "shock", shows = ["alarm-clock", "bed"] }
+
+[[sets.phrases]]
+id = "es-f12-02"
+text = "¡Apúrate!"
+en = "Hurry up!"
+words = [["¡Apúrate!", "hurry up"]]
+cue = "The taxi has been waiting for ten minutes. Diego is combing his hair."
+picture = { art = "doorstep", who = ["Sofía", "Diego"], mood = "angry", shows = ["taxi", "stopwatch"] }
+es_ES = { text = "¡Date prisa!", words = [["¡Date", "give yourself"], ["prisa!", "hurry"]] }
+
+[[sets.phrases]]
+id = "es-f12-03"
+text = "Estoy cansado."
+en = "I'm tired."
+words = [["Estoy", "I am"], ["cansado.", "tired"]]
+cue = "You ran for the bus. It was the wrong bus."
+swaps = [["Estoy cansada.", "I'm tired. (a woman)"]]
+note = "A man says *cansado*, a woman *cansada*."
+picture = { art = "street", who = ["Carlos"], mood = "tired", shows = ["bus", "sweat-droplets"] }
+
+[[sets.phrases]]
+id = "es-f12-04"
+text = "Estoy ocupado."
+en = "I'm busy."
+words = [["Estoy", "I am"], ["ocupado.", "busy"]]
+cue = "You're counting the ceiling tiles, but they don't have to know."
+swaps = [["Estoy ocupada.", "I'm busy. (a woman)"]]
+picture = { art = "office", who = ["Diego", "Lucía"], mood = "unsure", shows = ["laptop", "raised-hand"] }
+
+[[sets.phrases]]
+id = "es-f12-05"
+text = "Estoy listo."
+en = "I'm ready."
+words = [["Estoy", "I am"], ["listo.", "ready"]]
+cue = "Hat, sunglasses, snorkel. It's only a swimming pool."
+swaps = [["¿Estás lista?", "Are you ready? (to a woman)"]]
+picture = { art = "doorstep", who = ["Pedro"], mood = "happy", shows = ["diving-mask", "sunglasses"] }
+
+[[sets.phrases]]
+id = "es-f12-06"
+text = "Buenas noches, que descanses."
+en = "Good night, sleep well."
+words = [["Buenas", "good"], ["noches,", "nights"], ["que", "that"], ["descanses.", "you rest"]]
+cue = "Everyone's going to bed."
+swaps = [["¡Que te vaya bien!", "All the best!"]]
+note = "*Que* + this verb form is a wish."
+picture = { art = "home", time = "night", who = ["Eva", "Sofía"], mood = "tired", shows = ["crescent-moon", "bed"] }
+
+[[sets.phrases]]
+id = "es-f12-07"
+text = "Como siempre."
+en = "As always."
+words = [["Como", "like"], ["siempre.", "always"]]
+cue = "\"What are you having, Pedro?\""
+swaps = [["Tarde, como siempre.", "Late, as always."]]
+picture = { art = "cafe", time = "morning", who = ["Pedro", "Eva"], mood = "happy", shows = ["hot-beverage", "repeat-button"] }
+
+[[sets.phrases]]
+id = "es-f12-08"
+text = "A veces."
+en = "Sometimes."
+words = [["A", "to"], ["veces.", "times"]]
+cue = "\"Do you sing in the shower?\""
+swaps = [["A veces sí, a veces no.", "Sometimes yes, sometimes no."]]
+picture = { art = "home", who = ["Lucía"], mood = "happy", shows = ["shower", "musical-notes"] }
+
+[[sets.phrases]]
+id = "es-f12-09"
+text = "Más o menos."
+en = "More or less. So-so."
+words = [["Más", "more"], ["o", "or"], ["menos.", "less"]]
+cue = "\"Did you understand the film?\" It was in Finnish."
+swaps = [["Son más o menos las tres.", "It's around three."]]
+picture = { art = "cinema", who = ["Mateo", "Ana"], mood = "unsure", shows = ["film-frames", "pinching-hand"] }
+
+[[sets.phrases]]
+id = "es-f12-10"
+text = "Tengo que trabajar."
+en = "I have to work."
+words = [["Tengo", "I have"], ["que", "that"], ["trabajar.", "to work"]]
+cue = "Everyone's going to the beach. Look at them go."
+swaps = [["Tengo que estudiar.", "I have to study."]]
+picture = { art = "office", who = ["Ana"], mood = "sad", shows = ["laptop", "beach-with-umbrella"] }
+
+[[sets]]
+id = "es-f13"
+after = 13
+title = "¿Qué pasó?"
+title_en = "What happened?"
+
+[[sets.phrases]]
+id = "es-f13-01"
+text = "¿Qué pasó?"
+en = "What happened?"
+words = [["¿Qué", "what"], ["pasó?", "happened"]]
+cue = "You come home. The sofa is outside."
+swaps = [["¿Qué te pasó?", "What happened to you?"]]
+picture = { art = "doorstep", who = ["Ana", "Carlos"], mood = "shock", shows = ["couch-and-lamp", "red-question-mark"] }
+es_ES = { text = "¿Qué ha pasado?", words = [["¿Qué", "what"], ["ha", "has"], ["pasado?", "happened"]] }
+
+[[sets.phrases]]
+id = "es-f13-02"
+text = "¿Qué dijiste?"
+en = "What did you say?"
+words = [["¿Qué", "what"], ["dijiste?", "you said"]]
+cue = "The music's too loud. She may have said \"I love you\" or \"olive juice\"."
+swaps = [["¿Qué dijo?", "What did he say?"]]
+picture = { art = "concert", who = ["Pedro", "Eva"], mood = "unsure", shows = ["musical-notes", "ear"] }
+es_ES = { text = "¿Qué has dicho?", words = [["¿Qué", "what"], ["has", "you have"], ["dicho?", "said"]] }
+
+[[sets.phrases]]
+id = "es-f13-03"
+text = "No lo sabía."
+en = "I didn't know."
+words = [["No", "not"], ["lo", "it"], ["sabía.", "I knew"]]
+cue = "It turns out that today is a holiday. You're the only one at the office."
+swaps = [["No sabía que era hoy.", "I didn't know it was today."]]
+picture = { art = "office", time = "morning", who = ["Diego"], mood = "shock", shows = ["office-building", "calendar"] }
+
+[[sets.phrases]]
+id = "es-f13-04"
+text = "Me olvidé."
+en = "I forgot."
+words = [["Me", "myself"], ["olvidé.", "I forgot"]]
+cue = "\"And the milk?\" You went out only for the milk."
+swaps = [["Me olvidé de llamar.", "I forgot to call."]]
+picture = { art = "home", who = ["Luis", "Sofía"], mood = "sad", shows = ["glass-of-milk", "person-facepalming"] }
+es_ES = { text = "Se me olvidó.", words = [["Se", "itself"], ["me", "to me"], ["olvidó.", "it forgot"]] }
+
+[[sets.phrases]]
+id = "es-f13-05"
+text = "Lo perdí."
+en = "I lost it."
+words = [["Lo", "it"], ["perdí.", "I lost"]]
+cue = "\"Where's the other glove?\""
+swaps = [["Perdí el tren.", "I missed the train."]]
+note = "The same verb for losing keys and missing trains."
+picture = { art = "street", who = ["Mateo", "Ana"], mood = "sad", shows = ["gloves", "person-shrugging"] }
+es_ES = { text = "Lo he perdido.", words = [["Lo", "it"], ["he", "I have"], ["perdido.", "lost"]] }
+
+[[sets.phrases]]
+id = "es-f13-06"
+text = "Ya lo sé."
+en = "I know."
+words = [["Ya", "already"], ["lo", "it"], ["sé.", "I know"]]
+cue = "Your mother says, for the fifth time, that it's cold outside."
+swaps = [["Ya lo sabía.", "I already knew."]]
+picture = { art = "doorstep", who = ["Ana"], mood = "tired", shows = ["snowflake", "scarf"] }
+
+[[sets.phrases]]
+id = "es-f13-07"
+text = "Ya veo."
+en = "I see."
+words = [["Ya", "already"], ["veo.", "I see"]]
+cue = "Pedro shows you, with drawings, why he was late."
+swaps = [["Ya veremos.", "We'll see."]]
+picture = { art = "cafe", who = ["Eva", "Pedro"], mood = "unsure", shows = ["memo", "eyes"] }
+
+[[sets.phrases]]
+id = "es-f13-08"
+text = "Te lo dije."
+en = "I told you so."
+words = [["Te", "to you"], ["lo", "it"], ["dije.", "I said"]]
+cue = "\"It's going to rain.\" He took his sandals."
+swaps = [["Te lo dije ayer.", "I told you yesterday."]]
+picture = { art = "street", who = ["Lucía", "Mateo"], mood = "happy", shows = ["cloud-with-rain", "thong-sandal"] }
+
+[[sets.phrases]]
+id = "es-f13-09"
+text = "¿Dónde estabas?"
+en = "Where were you?"
+words = [["¿Dónde", "where"], ["estabas?", "you were"]]
+cue = "He went to buy bread. Three hours ago."
+swaps = [["¿Con quién estabas?", "Who were you with?"]]
+picture = { art = "home", who = ["Sofía", "Carlos"], mood = "angry", shows = ["bread", "mantelpiece-clock"] }
+
+[[sets.phrases]]
+id = "es-f13-10"
+text = "Se acabó."
+en = "It's over. That's it."
+words = [["Se", "itself"], ["acabó.", "it finished"]]
+cue = "You turn the ketchup bottle upside down. Silence."
+swaps = [["Se acabó el café.", "We're out of coffee."]]
+picture = { art = "home", who = ["Mateo"], mood = "sad", shows = ["tomato", "cross-mark"] }
+
+[[sets]]
+id = "es-f14"
+after = 14
+title = "El fin de semana"
+title_en = "The weekend"
+
+[[sets.phrases]]
+id = "es-f14-01"
+text = "¿Cómo te fue?"
+en = "How did it go?"
+words = [["¿Cómo", "how"], ["te", "to you"], ["fue?", "it went"]]
+cue = "Ana comes out of the interview."
+swaps = [["Me fue bien.", "It went well for me."]]
+picture = { art = "street", who = ["Lucía", "Ana"], mood = "unsure", shows = ["briefcase", "red-question-mark"] }
+es_ES = { text = "¿Qué tal te ha ido?", words = [["¿Qué", "what"], ["tal", "such"], ["te", "to you"], ["ha", "has"], ["ido?", "gone"]] }
+
+[[sets.phrases]]
+id = "es-f14-02"
+text = "Fue genial."
+en = "It was great."
+words = [["Fue", "it was"], ["genial.", "great"]]
+cue = "\"How was the concert?\" You have no voice left."
+swaps = [["Fue horrible.", "It was horrible."]]
+picture = { art = "street", who = ["Lucía", "Carlos"], mood = "happy", shows = ["musical-notes", "star-struck"] }
+
+[[sets.phrases]]
+id = "es-f14-03"
+text = "¡Qué divertido!"
+en = "What fun!"
+words = [["¡Qué", "what"], ["divertido!", "fun"]]
+cue = "You've gone down the slide four times. You're forty-one."
+swaps = [["¡Qué aburrido!", "How boring!"]]
+picture = { art = "street", who = ["Diego"], mood = "happy", shows = ["playground-slide", "grinning-face-with-big-eyes"] }
+
+[[sets.phrases]]
+id = "es-f14-04"
+text = "¡Qué lástima!"
+en = "What a shame!"
+words = [["¡Qué", "what"], ["lástima!", "pity"]]
+cue = "The picnic was today. So was the storm."
+swaps = [["¡Qué pena!", "What a pity!"]]
+picture = { art = "street", who = ["Eva", "Pedro"], mood = "sad", shows = ["basket", "cloud-with-lightning"] }
+
+[[sets.phrases]]
+id = "es-f14-05"
+text = "Hace calor."
+en = "It's hot."
+words = [["Hace", "it makes"], ["calor.", "heat"]]
+cue = "The candles on the cake are melting, and nobody has lit them."
+swaps = [["Hace frío.", "It's cold."], ["Hace mucho calor.", "It's very hot."]]
+note = "The weather *makes* heat and cold."
+picture = { art = "street", who = ["Luis"], mood = "tired", shows = ["sun", "hot-face"] }
+
+[[sets.phrases]]
+id = "es-f14-06"
+text = "Me lo pasé muy bien."
+en = "I had a great time."
+words = [["Me", "myself"], ["lo", "it"], ["pasé", "I passed"], ["muy", "very"], ["bien.", "well"]]
+cue = "You danced until they turned off the lights."
+swaps = [["¡Pásalo bien!", "Have fun!"]]
+picture = { art = "party", time = "night", who = ["Sofía", "Carlos"], mood = "happy", shows = ["mirror-ball", "woman-dancing"] }
+es_ES = { text = "Me lo he pasado muy bien.", words = [["Me", "myself"], ["lo", "it"], ["he", "I have"], ["pasado", "passed"], ["muy", "very"], ["bien.", "well"]] }
+
+[[sets.phrases]]
+id = "es-f14-07"
+text = "Estuvo muy rico."
+en = "It was delicious."
+words = [["Estuvo", "it was"], ["muy", "very"], ["rico.", "tasty"]]
+cue = "You're holding an empty plate. It was full a minute ago."
+swaps = [["Estuvo muy bien.", "It was very good."]]
+picture = { art = "home", who = ["Pedro", "Eva"], mood = "happy", shows = ["fork-and-knife-with-plate", "face-savoring-food"] }
+es_ES = { text = "Estaba muy bueno.", words = [["Estaba", "it was"], ["muy", "very"], ["bueno.", "good"]] }
+
+[[sets.phrases]]
+id = "es-f14-08"
+text = "Feliz cumpleaños."
+en = "Happy birthday."
+words = [["Feliz", "happy"], ["cumpleaños.", "birthday"]]
+cue = "There's a cake, and it's not for you."
+swaps = [["¡Feliz Navidad!", "Merry Christmas!"]]
+picture = { art = "party", who = ["Lucía", "Ana"], mood = "happy", shows = ["birthday-cake", "party-popper"] }
+
+[[sets.phrases]]
+id = "es-f14-09"
+text = "¡Felicidades!"
+en = "Congratulations!"
+words = [["¡Felicidades!", "congratulations"]]
+cue = "Mateo has passed his driving test. The sixth time."
+note = "In Spain, *¡Enhorabuena!* for an achievement, *¡Felicidades!* for a birthday."
+picture = { art = "street", who = ["Ana", "Mateo"], mood = "happy", shows = ["automobile", "party-popper"] }
+
+[[sets.phrases]]
+id = "es-f14-10"
+text = "Hasta la próxima."
+en = "Until next time."
+words = [["Hasta", "until"], ["la", "the"], ["próxima.", "next"]]
+cue = "The holiday's over. The hotel cat is sad to see you go."
+swaps = [["La próxima vez.", "Next time."]]
+picture = { art = "hotel", time = "morning", who = ["Pedro", "Marta"], mood = "happy", shows = ["luggage", "waving-hand"] }
+
+[[sets]]
+id = "es-f15"
+after = 15
+title = "Me acuerdo"
+title_en = "I remember"
+
+[[sets.phrases]]
+id = "es-f15-01"
+text = "¿Te acuerdas?"
+en = "Do you remember?"
+words = [["¿Te", "yourself"], ["acuerdas?", "you remember"]]
+cue = "You find a photo. You both had the same haircut."
+swaps = [["¿Te acuerdas de mí?", "Do you remember me?"]]
+picture = { art = "home", who = ["Ana", "Mateo"], mood = "happy", shows = ["framed-picture", "thought-balloon"] }
+
+[[sets.phrases]]
+id = "es-f15-02"
+text = "No me acuerdo."
+en = "I don't remember."
+words = [["No", "not"], ["me", "myself"], ["acuerdo.", "I remember"]]
+cue = "\"What's my name?\" asks a man who hugs you."
+swaps = [["No me acuerdo de su nombre.", "I don't remember her name."]]
+picture = { art = "party", who = ["Diego"], mood = "unsure", shows = ["thinking-face", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f15-03"
+text = "Hace mucho tiempo."
+en = "A long time ago."
+words = [["Hace", "it makes"], ["mucho", "much"], ["tiempo.", "time"]]
+cue = "\"When did you last go to the gym?\""
+swaps = [["Hace dos años.", "Two years ago."]]
+picture = { art = "street", who = ["Pedro"], mood = "unsure", shows = ["flexed-biceps", "hourglass-done"] }
+
+[[sets.phrases]]
+id = "es-f15-04"
+text = "¡Cuánto tiempo!"
+en = "It's been ages!"
+words = [["¡Cuánto", "how much"], ["tiempo!", "time"]]
+cue = "You run into your old teacher. She remembers the frog."
+swaps = [["¿Cuánto tiempo?", "How long?"]]
+picture = { art = "street", who = ["Lucía", "Eva"], mood = "happy", shows = ["frog", "people-hugging"] }
+
+[[sets.phrases]]
+id = "es-f15-05"
+text = "Era broma."
+en = "I was joking."
+words = [["Era", "it was"], ["broma.", "joke"]]
+cue = "You told Diego there was a spider on his head."
+swaps = [["No es broma.", "I'm not joking."]]
+picture = { art = "office", who = ["Mateo", "Diego"], mood = "happy", shows = ["spider", "face-with-tears-of-joy"] }
+
+[[sets.phrases]]
+id = "es-f15-06"
+text = "Es para ti."
+en = "It's for you."
+words = [["Es", "it is"], ["para", "for"], ["ti.", "you"]]
+cue = "You kept it behind your back all evening. It's a cactus."
+swaps = [["¿Es para mí?", "Is it for me?"]]
+picture = { art = "party", who = ["Carlos", "Sofía"], mood = "happy", shows = ["cactus", "wrapped-gift"] }
+
+[[sets.phrases]]
+id = "es-f15-07"
+text = "Nunca."
+en = "Never."
+words = [["Nunca.", "never"]]
+cue = "\"Will you ever eat Luis's soup again?\""
+swaps = [["Nunca digo eso.", "I never say that."]]
+picture = { art = "home", who = ["Mateo"], mood = "angry", shows = ["pot-of-food", "prohibited"] }
+
+[[sets.phrases]]
+id = "es-f15-08"
+text = "Depende."
+en = "It depends."
+words = [["Depende.", "it depends"]]
+cue = "\"Do you like dogs?\" The dog is as big as a horse."
+swaps = [["Depende del día.", "It depends on the day."]]
+picture = { art = "street", who = ["Lucía"], mood = "unsure", shows = ["dog", "balance-scale"] }
+
+[[sets.phrases]]
+id = "es-f15-09"
+text = "Es lo mismo."
+en = "It's the same thing."
+words = [["Es", "it is"], ["lo", "the"], ["mismo.", "same"]]
+cue = "Tomato sauce, says one. Ketchup, says the other."
+swaps = [["No es lo mismo.", "It's not the same."]]
+picture = { art = "home", who = ["Luis", "Mateo"], mood = "happy", shows = ["tomato", "heavy-equals-sign"] }
+
+[[sets.phrases]]
+id = "es-f15-10"
+text = "Me haces reír."
+en = "You make me laugh."
+words = [["Me", "me"], ["haces", "you make"], ["reír.", "to laugh"]]
+cue = "He's trying to be serious with spaghetti on his chin."
+swaps = [["No me hagas reír.", "Don't make me laugh."]]
+picture = { art = "cafe", who = ["Eva", "Pedro"], mood = "happy", shows = ["spaghetti", "face-with-tears-of-joy"] }
+
+[[sets]]
+id = "es-f16"
+after = 16
+title = "Ayuda"
+title_en = "Help"
+
+[[sets.phrases]]
+id = "es-f16-01"
+text = "¡Ayuda!"
+en = "Help!"
+words = [["¡Ayuda!", "help"]]
+cue = "The shelf is falling, and you're the only thing holding it up."
+swaps = [["Necesito ayuda.", "I need help."]]
+picture = { art = "home", who = ["Carlos"], mood = "shock", shows = ["books", "sos-button"] }
+
+[[sets.phrases]]
+id = "es-f16-02"
+text = "¿Me puedes ayudar?"
+en = "Can you help me?"
+words = [["¿Me", "me"], ["puedes", "you can"], ["ayudar?", "to help"]]
+cue = "You, two suitcases, and stairs with no end."
+swaps = [["¿Me puedes llamar?", "Can you call me?"], ["¿Me puedes esperar?", "Can you wait for me?"]]
+picture = { art = "station", who = ["Ana", "Diego"], mood = "sad", shows = ["luggage", "ladder"] }
+
+[[sets.phrases]]
+id = "es-f16-03"
+text = "¿Qué te duele?"
+en = "What hurts?"
+words = [["¿Qué", "what"], ["te", "to you"], ["duele?", "it hurts"]]
+cue = "The boy is holding his ear."
+swaps = [["Me duele la cabeza.", "My head hurts."]]
+picture = { art = "street", who = ["Sofía", "Mateo"], mood = "sad", shows = ["ear", "anger-symbol"] }
+
+[[sets.phrases]]
+id = "es-f16-04"
+text = "Me duele aquí."
+en = "It hurts here."
+words = [["Me", "to me"], ["duele", "it hurts"], ["aquí.", "here"]]
+cue = "The doctor asks. You point at your knee."
+swaps = [["Me duele el pie.", "My foot hurts."]]
+picture = { art = "street", who = ["Pedro", "Marta"], mood = "sad", shows = ["leg", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "es-f16-05"
+text = "Llama a un médico."
+en = "Call a doctor."
+words = [["Llama", "call"], ["a", "to"], ["un", "a"], ["médico.", "doctor"]]
+cue = "A man in the café has turned the color of the milk."
+swaps = [["Llama a la policía.", "Call the police."]]
+picture = { art = "cafe", who = ["Eva", "Diego"], mood = "shock", shows = ["telephone-receiver", "stethoscope"] }
+
+[[sets.phrases]]
+id = "es-f16-06"
+text = "Estoy enfermo."
+en = "I'm sick."
+words = [["Estoy", "I am"], ["enfermo.", "sick"]]
+cue = "You call the office. You cough once more than you need to."
+swaps = [["Estoy enferma.", "I'm sick. (a woman)"]]
+picture = { art = "home", who = ["Mateo"], mood = "sad", shows = ["telephone-receiver", "face-with-thermometer"] }
+
+[[sets.phrases]]
+id = "es-f16-07"
+text = "Tienes que descansar."
+en = "You have to rest."
+words = [["Tienes", "you have"], ["que", "that"], ["descansar.", "to rest"]]
+cue = "Luis has a fever and is climbing on the roof."
+swaps = [["Tienes que comer.", "You have to eat."]]
+picture = { art = "home", who = ["Sofía", "Luis"], mood = "angry", shows = ["thermometer", "bed"] }
+
+[[sets.phrases]]
+id = "es-f16-08"
+text = "Con cuidado."
+en = "Carefully."
+words = [["Con", "with"], ["cuidado.", "care"]]
+cue = "You're helping carry a glass table."
+swaps = [["Ten cuidado.", "Be careful."]]
+picture = { art = "doorstep", who = ["Pedro", "Carlos"], mood = "unsure", shows = ["mirror", "warning"] }
+
+[[sets.phrases]]
+id = "es-f16-09"
+text = "Todo va a salir bien."
+en = "Everything will be fine."
+words = [["Todo", "everything"], ["va", "goes"], ["a", "to"], ["salir", "to come out"], ["bien.", "well"]]
+cue = "Ana flies tomorrow. She's already packed, unpacked and packed."
+swaps = [["Va a llover.", "It's going to rain."]]
+picture = { art = "home", time = "night", who = ["Lucía", "Ana"], mood = "happy", shows = ["airplane", "people-hugging"] }
+
+[[sets.phrases]]
+id = "es-f16-10"
+text = "Ya estoy mejor."
+en = "I'm better now."
+words = [["Ya", "already"], ["estoy", "I am"], ["mejor.", "better"]]
+cue = "Three days in bed, and suddenly you want pizza."
+swaps = [["Mucho mejor.", "Much better."]]
+picture = { art = "home", who = ["Sofía"], mood = "happy", shows = ["pizza", "flexed-biceps"] }
+
+[[sets]]
+id = "es-f17"
+after = 17
+title = "De viaje"
+title_en = "On a trip"
+
+[[sets.phrases]]
+id = "es-f17-01"
+text = "¿A qué hora sale el tren?"
+en = "What time does the train leave?"
+words = [["¿A", "at"], ["qué", "what"], ["hora", "hour"], ["sale", "leaves"], ["el", "the"], ["tren?", "train"]]
+cue = "You're at the station with a sandwich and no ticket."
+swaps = [["¿A qué hora abre?", "What time does it open?"]]
+picture = { art = "station", who = ["Diego"], mood = "unsure", shows = ["train", "mantelpiece-clock"] }
+
+[[sets.phrases]]
+id = "es-f17-02"
+text = "¿Está lejos?"
+en = "Is it far?"
+words = [["¿Está", "is it"], ["lejos?", "far"]]
+cue = "The map says \"a short walk\". The map has lied before."
+swaps = [["¿Está lejos de aquí?", "Is it far from here?"]]
+picture = { art = "street", who = ["Ana", "Mateo"], mood = "unsure", shows = ["world-map", "footprints"] }
+
+[[sets.phrases]]
+id = "es-f17-03"
+text = "Tengo una reserva."
+en = "I have a reservation."
+words = [["Tengo", "I have"], ["una", "a"], ["reserva.", "reservation"]]
+cue = "You reach the hotel at two in the morning, with one shoe wet."
+swaps = [["Tengo una pregunta.", "I have a question."]]
+note = "*Reservación* is also common in Mexico."
+picture = { art = "hotel", time = "night", who = ["Lucía", "Marta"], mood = "tired", shows = ["hotel", "spiral-calendar"] }
+
+[[sets.phrases]]
+id = "es-f17-04"
+text = "Aquí está mi pasaporte."
+en = "Here's my passport."
+words = [["Aquí", "here"], ["está", "is"], ["mi", "my"], ["pasaporte.", "passport"]]
+cue = "In the photo you look like a criminal."
+swaps = [["Aquí está mi amigo.", "Here's my friend."]]
+picture = { art = "station", who = ["Carlos"], mood = "happy", shows = ["passport-control", "camera"] }
+
+[[sets.phrases]]
+id = "es-f17-05"
+text = "¿Dónde estamos?"
+en = "Where are we?"
+words = [["¿Dónde", "where"], ["estamos?", "we are"]]
+cue = "Diego said he knew a shortcut."
+picture = { art = "street", time = "night", who = ["Ana", "Diego"], mood = "shock", shows = ["compass", "evergreen-tree"] }
+
+[[sets.phrases]]
+id = "es-f17-06"
+text = "Ya llegamos."
+en = "We're here."
+words = [["Ya", "already"], ["llegamos.", "we arrived"]]
+cue = "Nine hours in a bus. Finally: the sea."
+swaps = [["Llegamos tarde.", "We're late."]]
+picture = { art = "station", who = ["Sofía", "Carlos"], mood = "happy", shows = ["bus", "water-wave"] }
+es_ES = { text = "Ya hemos llegado.", words = [["Ya", "already"], ["hemos", "we have"], ["llegado.", "arrived"]] }
+
+[[sets.phrases]]
+id = "es-f17-07"
+text = "¡Buen viaje!"
+en = "Have a good trip!"
+words = [["¡Buen", "good"], ["viaje!", "trip"]]
+cue = "The train's moving. You're waving from the platform."
+picture = { art = "station", who = ["Pedro", "Ana"], mood = "happy", shows = ["train", "waving-hand"] }
+
+[[sets.phrases]]
+id = "es-f17-08"
+text = "No funciona."
+en = "It doesn't work."
+words = [["No", "not"], ["funciona.", "it works"]]
+cue = "You press the shower. It makes a sound like a goose."
+swaps = [["El wifi no funciona.", "The wifi doesn't work."]]
+picture = { art = "hotel", who = ["Diego", "Marta"], mood = "sad", shows = ["shower", "cross-mark"] }
+
+[[sets.phrases]]
+id = "es-f17-09"
+text = "Hay un problema."
+en = "There's a problem."
+words = [["Hay", "there is"], ["un", "a"], ["problema.", "problem"]]
+cue = "They've booked your room for two. The other one is already asleep in it."
+swaps = [["No hay problema.", "No problem."]]
+picture = { art = "hotel", time = "night", who = ["Mateo", "Marta"], mood = "shock", shows = ["bed", "warning"] }
+
+[[sets.phrases]]
+id = "es-f17-10"
+text = "¿Me puede ayudar?"
+en = "Can you help me? (polite)"
+words = [["¿Me", "to me"], ["puede", "can you"], ["ayudar?", "to help"]]
+cue = "You need someone in uniform. You stop the station guard."
+swaps = [["¿Me puede decir la hora?", "Can you tell me the time?"]]
+note = "*Puede* for strangers, *puedes* for friends."
+picture = { art = "station", who = ["Sofía"], mood = "unsure", shows = ["information", "palms-up-together"] }
+
+[[sets]]
+id = "es-f18"
+after = 18
+title = "¿Qué estás haciendo?"
+title_en = "What are you doing?"
+
+[[sets.phrases]]
+id = "es-f18-01"
+text = "¿Qué estás haciendo?"
+en = "What are you doing?"
+words = [["¿Qué", "what"], ["estás", "you are"], ["haciendo?", "doing"]]
+cue = "He's putting the phone in a bag of rice."
+swaps = [["¿Qué estás comiendo?", "What are you eating?"]]
+picture = { art = "home", who = ["Sofía", "Carlos"], mood = "shock", shows = ["mobile-phone", "cooked-rice"] }
+
+[[sets.phrases]]
+id = "es-f18-02"
+text = "¿De qué estás hablando?"
+en = "What are you talking about?"
+words = [["¿De", "of"], ["qué", "what"], ["estás", "you are"], ["hablando?", "talking"]]
+cue = "Pedro has been explaining something about owls for ten minutes."
+swaps = [["¿Con quién estás hablando?", "Who are you talking to?"]]
+picture = { art = "cafe", who = ["Lucía", "Pedro"], mood = "unsure", shows = ["owl", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "es-f18-03"
+text = "Estoy en camino."
+en = "I'm on my way."
+words = [["Estoy", "I am"], ["en", "in"], ["camino.", "road"]]
+cue = "They call you from the restaurant. You're still in the shower."
+picture = { art = "home", who = ["Diego"], mood = "unsure", shows = ["telephone-receiver", "shower"] }
+
+[[sets.phrases]]
+id = "es-f18-04"
+text = "Llámame."
+en = "Call me."
+words = [["Llámame.", "call me"]]
+cue = "The train doors are closing and you've just met."
+swaps = [["Llámame mañana.", "Call me tomorrow."], ["Escríbeme.", "Write to me."]]
+picture = { art = "station", who = ["Ana", "Carlos"], mood = "happy", shows = ["telephone-receiver", "red-heart"] }
+
+[[sets.phrases]]
+id = "es-f18-05"
+text = "Estoy buscando mis llaves."
+en = "I'm looking for my keys."
+words = [["Estoy", "I am"], ["buscando", "looking for"], ["mis", "my"], ["llaves.", "keys"]]
+cue = "They're in your hand. Nobody has the heart to say it."
+swaps = [["Estoy buscando trabajo.", "I'm looking for a job."]]
+picture = { art = "doorstep", who = ["Pedro", "Lucía"], mood = "unsure", shows = ["key", "magnifying-glass-tilted-left"] }
+
+[[sets.phrases]]
+id = "es-f18-06"
+text = "Déjame ver."
+en = "Let me see."
+words = [["Déjame", "let me"], ["ver.", "to see"]]
+cue = "Your friend says he has a tooth like a shark."
+swaps = [["Déjame pensar.", "Let me think."], ["Déjame en paz.", "Leave me alone."]]
+picture = { art = "street", who = ["Lucía", "Mateo"], mood = "unsure", shows = ["tooth", "eyes"] }
+
+[[sets.phrases]]
+id = "es-f18-07"
+text = "Escucha."
+en = "Listen."
+words = [["Escucha.", "listen"]]
+cue = "There's music coming from the wall."
+swaps = [["Escúchame.", "Listen to me."]]
+picture = { art = "home", time = "night", who = ["Carlos", "Ana"], mood = "unsure", shows = ["ear", "musical-notes"] }
+
+[[sets.phrases]]
+id = "es-f18-08"
+text = "¿Me oyes?"
+en = "Can you hear me?"
+words = [["¿Me", "me"], ["oyes?", "you hear"]]
+cue = "Video call. She's moving her lips like a fish."
+swaps = [["No te oigo.", "I can't hear you."]]
+picture = { art = "office", who = ["Lucía", "Diego"], mood = "unsure", shows = ["laptop", "speaker-low-volume"] }
+
+[[sets.phrases]]
+id = "es-f18-09"
+text = "Te llamo luego."
+en = "I'll call you later."
+words = [["Te", "to you"], ["llamo", "I call"], ["luego.", "later"]]
+cue = "Your phone is at one percent."
+swaps = [["Te veo luego.", "I'll see you later."]]
+picture = { art = "street", who = ["Mateo"], mood = "sad", shows = ["low-battery", "telephone-receiver"] }
+
+[[sets.phrases]]
+id = "es-f18-10"
+text = "¿Quién sabe?"
+en = "Who knows?"
+words = [["¿Quién", "who"], ["sabe?", "knows"]]
+cue = "\"What's inside this empanada?\""
+swaps = [["Nunca se sabe.", "You never know."]]
+picture = { art = "cafe", who = ["Pedro", "Eva"], mood = "happy", shows = ["dumpling", "person-shrugging"] }
+
+[[sets]]
+id = "es-f19"
+after = 19
+title = "Juntos"
+title_en = "Together"
+
+[[sets.phrases]]
+id = "es-f19-01"
+text = "Juntos."
+en = "Together."
+words = [["Juntos.", "together"]]
+cue = "\"One check or two?\" You look at each other. Finally."
+swaps = [["¿Vamos juntos?", "Shall we go together?"]]
+picture = { art = "cafe", who = ["Pedro", "Eva"], mood = "love", shows = ["receipt", "two-hearts"] }
+
+[[sets.phrases]]
+id = "es-f19-02"
+text = "Estoy de acuerdo."
+en = "I agree."
+words = [["Estoy", "I am"], ["de", "of"], ["acuerdo.", "agreement"]]
+cue = "\"This meeting could have been an email.\""
+swaps = [["No estoy de acuerdo.", "I don't agree."]]
+picture = { art = "office", who = ["Lucía", "Ana"], mood = "happy", shows = ["e-mail", "handshake"] }
+
+[[sets.phrases]]
+id = "es-f19-03"
+text = "Tienes razón."
+en = "You're right."
+words = [["Tienes", "you have"], ["razón.", "reason"]]
+cue = "He said turn left. You turned right. You're looking at a lake."
+swaps = [["Tienes suerte.", "You're lucky."], ["Tienes tiempo.", "You have time."]]
+note = "In Spanish you *have* reason."
+picture = { art = "street", who = ["Ana", "Mateo"], mood = "sad", shows = ["world-map", "left-arrow"] }
+
+[[sets.phrases]]
+id = "es-f19-04"
+text = "¿Y tú?"
+en = "And you?"
+words = [["¿Y", "and"], ["tú?", "you"]]
+cue = "They've asked how you are. Give the ball back."
+swaps = [["¿Y ahora qué?", "And now what?"]]
+picture = { art = "street", who = ["Diego", "Lucía"], mood = "happy", shows = ["speech-balloon", "right-arrow"] }
+
+[[sets.phrases]]
+id = "es-f19-05"
+text = "¿Tú crees?"
+en = "You think so?"
+words = [["¿Tú", "you"], ["crees?", "believe"]]
+cue = "Pedro says the red shirt makes him look younger. He wants to hear it again."
+swaps = [["¿Tú qué crees?", "What do you think?"]]
+picture = { art = "cafe", who = ["Pedro", "Eva"], mood = "happy", shows = ["t-shirt", "sparkles"] }
+
+[[sets.phrases]]
+id = "es-f19-06"
+text = "¿Has visto mis gafas?"
+en = "Have you seen my glasses?"
+words = [["¿Has", "you have"], ["visto", "seen"], ["mis", "my"], ["gafas?", "glasses"]]
+cue = "They're on your head."
+swaps = [["¿Has visto esta película?", "Have you seen this movie?"]]
+note = "*Lentes* is the everyday word in much of Latin America."
+picture = { art = "home", who = ["Pedro", "Lucía"], mood = "unsure", shows = ["glasses", "magnifying-glass-tilted-left"] }
+
+[[sets.phrases]]
+id = "es-f19-07"
+text = "Todavía estoy aquí."
+en = "I'm still here."
+words = [["Todavía", "still"], ["estoy", "I am"], ["aquí.", "here"]]
+cue = "They turned off the lights of the library. With you in it."
+swaps = [["Todavía hay tiempo.", "There's still time."]]
+picture = { art = "school", time = "night", who = ["Mateo"], mood = "unsure", shows = ["books", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "es-f19-08"
+text = "Es la primera vez."
+en = "It's the first time."
+words = [["Es", "it is"], ["la", "the"], ["primera", "first"], ["vez.", "time"]]
+cue = "\"Have you eaten this before?\" It has eight legs."
+swaps = [["Es la última vez.", "It's the last time."]]
+picture = { art = "cafe", who = ["Diego", "Ana"], mood = "unsure", shows = ["octopus", "1st-place-medal"] }
+
+[[sets.phrases]]
+id = "es-f19-09"
+text = "Me alegro de verte."
+en = "I'm glad to see you."
+words = [["Me", "myself"], ["alegro", "I gladden"], ["de", "of"], ["verte.", "to see you"]]
+cue = "You were alone at a wedding, and here comes Lucía."
+swaps = [["Me alegro mucho.", "I'm very glad."]]
+picture = { art = "party", who = ["Ana", "Lucía"], mood = "happy", shows = ["people-hugging", "wedding"] }
+
+[[sets.phrases]]
+id = "es-f19-10"
+text = "Uno para todos."
+en = "One for all."
+words = [["Uno", "one"], ["para", "for"], ["todos.", "all"]]
+cue = "There's one spoon and one ice cream."
+swaps = [["Hay para todos.", "There's enough for everyone."]]
+picture = { art = "street", who = ["Mateo", "Ana"], mood = "happy", shows = ["ice-cream", "spoon"] }
+
+[[sets]]
+id = "es-f20"
+after = 20
+title = "¡No me digas!"
+title_en = "You don't say!"
+
+[[sets.phrases]]
+id = "es-f20-01"
+text = "¡No me digas!"
+en = "No way! You don't say!"
+words = [["¡No", "not"], ["me", "to me"], ["digas!", "tell"]]
+cue = "Eva tells you who's moving into the third floor."
+note = "Literally \"don't tell me\", and it means the opposite."
+picture = { art = "cafe", who = ["Lucía", "Eva"], mood = "shock", shows = ["house", "astonished-face"] }
+
+[[sets.phrases]]
+id = "es-f20-02"
+text = "No puedo creerlo."
+en = "I can't believe it."
+words = [["No", "not"], ["puedo", "I can"], ["creerlo.", "to believe it"]]
+cue = "You've won. After nineteen years of buying the ticket."
+swaps = [["No lo creo.", "I don't think so."]]
+picture = { art = "street", who = ["Pedro"], mood = "shock", shows = ["ticket", "trophy"] }
+
+[[sets.phrases]]
+id = "es-f20-03"
+text = "¿En serio?"
+en = "Seriously?"
+words = [["¿En", "in"], ["serio?", "serious"]]
+cue = "The parking ticket is dated tomorrow."
+swaps = [["Lo digo en serio.", "I mean it."]]
+picture = { art = "street", who = ["Carlos"], mood = "shock", shows = ["page-facing-up", "automobile"] }
+
+[[sets.phrases]]
+id = "es-f20-04"
+text = "No puede ser."
+en = "It can't be."
+words = [["No", "not"], ["puede", "it can"], ["ser.", "to be"]]
+cue = "The suitcase is blue. It's full of someone else's shoes."
+swaps = [["Puede ser.", "Maybe, it could be."]]
+picture = { art = "hotel", who = ["Carlos"], mood = "shock", shows = ["luggage", "high-heeled-shoe"] }
+
+[[sets.phrases]]
+id = "es-f20-05"
+text = "¡Qué raro!"
+en = "How strange!"
+words = [["¡Qué", "what"], ["raro!", "strange"]]
+cue = "The café is closed on a Tuesday. In twenty years it has never closed."
+swaps = [["¡Qué frío!", "It's so cold!"]]
+picture = { art = "street", time = "morning", who = ["Pedro"], mood = "unsure", shows = ["hot-beverage", "locked"] }
+
+[[sets.phrases]]
+id = "es-f20-06"
+text = "¿Y qué pasó después?"
+en = "And what happened then?"
+words = [["¿Y", "and"], ["qué", "what"], ["pasó", "happened"], ["después?", "afterwards"]]
+cue = "Lucía stopped her story at the best part to drink water."
+swaps = [["¿Y después?", "And then?"]]
+picture = { art = "cafe", who = ["Ana", "Lucía"], mood = "shock", shows = ["tumbler-glass", "ear"] }
+
+[[sets.phrases]]
+id = "es-f20-07"
+text = "Por fin."
+en = "At last."
+words = [["Por", "for"], ["fin.", "end"]]
+cue = "The bus. Two at the same time."
+swaps = [["¡Por fin llegaste!", "You're here at last!"]]
+picture = { art = "street", who = ["Lucía"], mood = "happy", shows = ["bus", "hourglass-done"] }
+
+[[sets.phrases]]
+id = "es-f20-08"
+text = "Menos mal."
+en = "Thank goodness."
+words = [["Menos", "less"], ["mal.", "bad"]]
+cue = "You touch your pocket. The passport's there."
+swaps = [["Menos mal que viniste.", "Thank goodness you came."]]
+picture = { art = "station", who = ["Diego"], mood = "happy", shows = ["passport-control", "relieved-face"] }
+
+[[sets.phrases]]
+id = "es-f20-09"
+text = "Lo mejor fue la comida."
+en = "The best part was the food."
+words = [["Lo", "the"], ["mejor", "best"], ["fue", "was"], ["la", "the"], ["comida.", "food"]]
+cue = "\"How was the wedding?\" You didn't know anybody."
+swaps = [["Lo peor fue el viaje.", "The worst part was the trip."]]
+picture = { art = "street", who = ["Mateo", "Ana"], mood = "happy", shows = ["wedding", "fork-and-knife-with-plate"] }
+
+[[sets.phrases]]
+id = "es-f20-10"
+text = "Tengo ganas de verte."
+en = "I'm looking forward to seeing you."
+words = [["Tengo", "I have"], ["ganas", "desires"], ["de", "of"], ["verte.", "to see you"]]
+cue = "You write to your best friend. You arrive on Friday."
+swaps = [["Tengo ganas de comer pizza.", "I feel like eating pizza."]]
+picture = { art = "home", time = "night", who = ["Ana"], mood = "happy", shows = ["e-mail", "people-hugging"] }
+
+[[sets]]
+id = "es-f21"
+after = 21
+title = "Quedamos"
+title_en = "It's a plan"
+
+[[sets.phrases]]
+id = "es-f21-01"
+text = "¿Dónde nos vemos?"
+en = "Where shall we meet?"
+words = [["¿Dónde", "where"], ["nos", "each other"], ["vemos?", "we see"]]
+cue = "You've agreed on the day and the hour. Something's missing."
+swaps = [["¿A qué hora nos vemos?", "What time shall we meet?"]]
+picture = { art = "street", who = ["Carlos", "Sofía"], mood = "happy", shows = ["round-pushpin", "calendar"] }
+es_ES = { text = "¿Dónde quedamos?", words = [["¿Dónde", "where"], ["quedamos?", "we agree"]] }
+
+[[sets.phrases]]
+id = "es-f21-02"
+text = "¿Te parece bien?"
+en = "Does that sound good?"
+words = [["¿Te", "to you"], ["parece", "it seems"], ["bien?", "well"]]
+cue = "Saturday at eight, in front of the cinema. You're waiting for the answer."
+swaps = [["Me parece bien.", "That sounds good to me."]]
+picture = { art = "street", who = ["Pedro", "Eva"], mood = "unsure", shows = ["cinema", "calendar"] }
+
+[[sets.phrases]]
+id = "es-f21-03"
+text = "Trato hecho."
+en = "It's a deal."
+words = [["Trato", "deal"], ["hecho.", "done"]]
+cue = "He cooks, you wash up. You shake on it."
+picture = { art = "home", who = ["Lucía", "Luis"], mood = "happy", shows = ["handshake", "cooking"] }
+
+[[sets.phrases]]
+id = "es-f21-04"
+text = "Como quieras."
+en = "As you like."
+words = [["Como", "as"], ["quieras.", "you may want"]]
+cue = "\"Window or corridor?\" You're too tired to have opinions."
+swaps = [["Cuando quieras.", "Whenever you like."]]
+picture = { art = "station", who = ["Diego", "Ana"], mood = "tired", shows = ["window", "person-shrugging"] }
+
+[[sets.phrases]]
+id = "es-f21-05"
+text = "Voy a llegar tarde."
+en = "I'm going to be late."
+words = [["Voy", "I go"], ["a", "to"], ["llegar", "to arrive"], ["tarde.", "late"]]
+cue = "The bus has broken down. The driver is having a snack."
+swaps = [["Siempre llegas tarde.", "You're always late."]]
+picture = { art = "street", who = ["Ana"], mood = "sad", shows = ["bus", "mantelpiece-clock"] }
+
+[[sets.phrases]]
+id = "es-f21-06"
+text = "Te estoy esperando."
+en = "I'm waiting for you."
+words = [["Te", "you"], ["estoy", "I am"], ["esperando.", "waiting for"]]
+cue = "You're outside, it's raining, and you're holding flowers."
+swaps = [["Te estoy hablando a ti.", "I'm talking to you."]]
+picture = { art = "street", time = "night", who = ["Pedro"], mood = "sad", shows = ["umbrella-with-rain-drops", "bouquet"] }
+
+[[sets.phrases]]
+id = "es-f21-07"
+text = "Dile que sí."
+en = "Tell him yes."
+words = [["Dile", "tell him"], ["que", "that"], ["sí.", "yes"]]
+cue = "Eva covers the phone with her hand. It's Pedro. What should she say?"
+swaps = [["Dile que no estoy.", "Tell him I'm not here."]]
+picture = { art = "cafe", who = ["Lucía", "Eva"], mood = "happy", shows = ["telephone-receiver", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "es-f21-08"
+text = "¿Qué te parece?"
+en = "What do you think of it?"
+words = [["¿Qué", "what"], ["te", "to you"], ["parece?", "it seems"]]
+cue = "You cut your own hair."
+swaps = [["¿Qué te parece si vamos al cine?", "How about going to the movies?"]]
+picture = { art = "home", who = ["Mateo", "Ana"], mood = "unsure", shows = ["scissors", "mirror"] }
+
+[[sets.phrases]]
+id = "es-f21-09"
+text = "Es un secreto."
+en = "It's a secret."
+words = [["Es", "it is"], ["un", "a"], ["secreto.", "secret"]]
+cue = "You know what Eva is getting for her birthday."
+swaps = [["Es una sorpresa.", "It's a surprise."]]
+picture = { art = "cafe", who = ["Lucía", "Pedro"], mood = "happy", shows = ["shushing-face", "wrapped-gift"] }
+
+[[sets.phrases]]
+id = "es-f21-10"
+text = "Te lo prometo."
+en = "I promise you."
+words = [["Te", "to you"], ["lo", "it"], ["prometo.", "I promise"]]
+cue = "\"You won't tell anyone?\" You cross your heart."
+swaps = [["Te lo juro.", "I swear."]]
+picture = { art = "home", who = ["Sofía", "Ana"], mood = "happy", shows = ["raised-hand", "red-heart"] }
+
+[[sets]]
+id = "es-f22"
+after = 22
+title = "Dime"
+title_en = "Tell me"
+
+[[sets.phrases]]
+id = "es-f22-01"
+text = "Dime la verdad."
+en = "Tell me the truth."
+words = [["Dime", "tell me"], ["la", "the"], ["verdad.", "truth"]]
+cue = "\"How do I look?\" She wants an answer. A brave one."
+swaps = [["Dime algo.", "Say something."], ["Dime tu nombre.", "Tell me your name."]]
+picture = { art = "home", who = ["Sofía", "Carlos"], mood = "unsure", shows = ["dress", "mirror"] }
+
+[[sets.phrases]]
+id = "es-f22-02"
+text = "Siéntate, por favor."
+en = "Sit down, please."
+words = [["Siéntate,", "sit down"], ["por", "for"], ["favor.", "favor"]]
+cue = "Your guest has been standing since he came in."
+swaps = [["Siéntese, por favor.", "Please sit down. (polite)"]]
+picture = { art = "home", who = ["Eva", "Mateo"], mood = "happy", shows = ["chair", "palm-down-hand"] }
+
+[[sets.phrases]]
+id = "es-f22-03"
+text = "Quédate un poco más."
+en = "Stay a little longer."
+words = [["Quédate", "stay"], ["un", "a"], ["poco", "little"], ["más.", "more"]]
+cue = "He's already at the door. You've just opened the good cheese."
+swaps = [["Quédate aquí.", "Stay here."]]
+picture = { art = "home", time = "night", who = ["Eva", "Pedro"], mood = "happy", shows = ["cheese-wedge", "door"] }
+
+[[sets.phrases]]
+id = "es-f22-04"
+text = "Cierra la puerta."
+en = "Close the door."
+words = [["Cierra", "close"], ["la", "the"], ["puerta.", "door"]]
+cue = "The cat has seen the street."
+swaps = [["Abre la ventana.", "Open the window."]]
+picture = { art = "doorstep", who = ["Carlos", "Ana"], mood = "shock", shows = ["cat", "door"] }
+
+[[sets.phrases]]
+id = "es-f22-05"
+text = "No te vayas."
+en = "Don't go."
+words = [["No", "not"], ["te", "yourself"], ["vayas.", "go"]]
+cue = "The film's last scene. You're crying into the popcorn."
+swaps = [["No te muevas.", "Don't move."]]
+note = "*No* + this form: telling a friend not to."
+picture = { art = "cinema", who = ["Diego"], mood = "sad", shows = ["popcorn", "crying-face"] }
+
+[[sets.phrases]]
+id = "es-f22-06"
+text = "No te oigo bien."
+en = "I can't hear you well."
+words = [["No", "not"], ["te", "to you"], ["oigo", "I hear"], ["bien.", "well"]]
+cue = "She's calling you from a concert."
+swaps = [["No te entiendo.", "I don't understand you."]]
+picture = { art = "street", who = ["Mateo"], mood = "unsure", shows = ["telephone-receiver", "drum"] }
+
+[[sets.phrases]]
+id = "es-f22-07"
+text = "Ten paciencia."
+en = "Be patient."
+words = [["Ten", "have"], ["paciencia.", "patience"]]
+cue = "The computer says \"two minutes\". It's said it for an hour."
+swaps = [["Ten cuidado.", "Be careful."]]
+picture = { art = "office", who = ["Lucía", "Diego"], mood = "happy", shows = ["laptop", "hourglass-not-done"] }
+
+[[sets.phrases]]
+id = "es-f22-08"
+text = "Hazme un favor."
+en = "Do me a favor."
+words = [["Hazme", "do me"], ["un", "a"], ["favor.", "favor"]]
+cue = "You're cooking with both hands and there's something on your nose."
+swaps = [["Hazme caso.", "Listen to me, do as I say."]]
+picture = { art = "home", who = ["Luis", "Sofía"], mood = "happy", shows = ["cooking", "nose"] }
+
+[[sets.phrases]]
+id = "es-f22-09"
+text = "Cuéntame todo."
+en = "Tell me everything."
+words = [["Cuéntame", "tell me"], ["todo.", "everything"]]
+cue = "Eva had dinner with Pedro. She's come to work singing."
+swaps = [["Cuéntame qué pasó.", "Tell me what happened."]]
+picture = { art = "cafe", time = "morning", who = ["Lucía", "Eva"], mood = "love", shows = ["musical-notes", "ear"] }
+
+[[sets.phrases]]
+id = "es-f22-10"
+text = "Te quiero."
+en = "I love you."
+words = [["Te", "you"], ["quiero.", "I want"]]
+cue = "For your mother, your friend, your dog, and one other person."
+swaps = [["Te quiero mucho.", "I love you very much."]]
+note = "*Te amo* is stronger, for the love of your life."
+picture = { art = "home", who = ["Ana"], mood = "love", shows = ["red-heart", "dog"] }

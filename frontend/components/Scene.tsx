@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { play, playThrough, stopAudio } from "@/lib/learn";
-import type { DayTime, LessonInfo, Picture, SceneArtName, SceneLine } from "@/lib/types";
+import type { CardPicture, Mood, DayTime, LessonInfo, Picture, SceneArtName, SceneLine } from "@/lib/types";
 
 type SceneInfo = Extract<LessonInfo, { type: "scene" }>;
 
@@ -43,8 +43,34 @@ Object.assign(CAST, {
 } satisfies Record<string, Look>);
 const SOMEONE: Look = { skin: "#d29a6e", hair: INK, top: SUN, style: "short" };
 
+/** How the face of a phrase card says it: eyes, brows and mouth. */
+function Face({ mood, ink }: { mood: Mood; ink: string }) {
+  const eyes = mood === "tired" ? (
+    <path d="M38 52q5 3 10 0M55 52q5 3 10 0" fill="none" />
+  ) : mood === "love" ? (
+    <path d="M43 55c-8-5-5-10 0-6 5-4 8 1 0 6zM60 55c-8-5-5-10 0-6 5-4 8 1 0 6z" fill={RED} strokeWidth="1" />
+  ) : mood === "shock" ? (
+    <g strokeWidth="1.5"><circle cx="43" cy="51" r="5" fill={PAPER} /><circle cx="60" cy="51" r="5" fill={PAPER} /><circle cx="43" cy="51" r="1.8" fill={INK} /><circle cx="60" cy="51" r="1.8" fill={INK} /></g>
+  ) : (
+    <g fill={INK} stroke="none"><circle cx="43" cy="51" r="2.6" /><circle cx="60" cy="51" r="2.6" /></g>
+  );
+  const brows: Partial<Record<Mood, string>> = {
+    sad: "M37 46l8-4M66 46l-8-4", angry: "M37 41l9 4M66 41l-9 4", shock: "M38 42q5-4 9-1M65 42q-5-4-9-1", unsure: "M38 44h9M56 41q5-4 10 0",
+  };
+  const mouths: Record<Mood, string> = {
+    happy: "M46 64c4 4 8 4 12 0", love: "M45 63c4 6 10 6 14 0", sad: "M46 68c4-5 8-5 12 0", angry: "M46 67c4-3 8-3 12 0", tired: "M48 66h8", unsure: "M46 66c3-3 5 2 8-1 2-1 3-1 4 0", shock: "",
+  };
+  return (
+    <>
+      {eyes}
+      {brows[mood] && <path d={brows[mood]} fill="none" strokeWidth="2.5" />}
+      {mood === "shock" ? <ellipse cx="52" cy="67" rx="4.5" ry="6" fill={ink === PAPER ? PAPER : RED} /> : <path d={mouths[mood]} fill="none" stroke={ink} />}
+    </>
+  );
+}
+
 /** Head and shoulders, 100 wide, feet of the drawing at y = 120. */
-export function Person({ name, talking = false, flip = false }: { name: string; talking?: boolean; flip?: boolean }) {
+export function Person({ name, talking = false, flip = false, mood }: { name: string; talking?: boolean; flip?: boolean; mood?: Mood }) {
   const p = CAST[name] ?? SOMEONE;
   return (
     <g transform={flip ? "translate(100 0) scale(-1 1)" : undefined} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
@@ -62,10 +88,14 @@ export function Person({ name, talking = false, flip = false }: { name: string; 
       {p.style === "short" && <path d="M27 48c-2-20 8-30 24-30 15 0 24 9 22 30-3-3-4-8-5-12-12 2-25 1-35-1-1 5-2 9-6 13z" fill={p.hair} />}
       {p.style === "curls" && <path d="M29 46c3-9 9-13 21-13s18 4 21 13v-5a21 21 0 0 0-42 0z" fill={p.hair} />}
       {p.style === "bun" && <path d="M28 47c0-19 9-27 22-27s22 8 22 27c-6-3-11-8-13-14-7 7-18 12-31 14z" fill={p.hair} />}
-      <g fill={INK} stroke="none">
-        <circle cx="43" cy="51" r="2.6" />
-        <circle cx="60" cy="51" r="2.6" />
-      </g>
+      {mood ? (
+        <Face mood={mood} ink={p.beard ? PAPER : INK} />
+      ) : (
+        <g fill={INK} stroke="none">
+          <circle cx="43" cy="51" r="2.6" />
+          <circle cx="60" cy="51" r="2.6" />
+        </g>
+      )}
       {p.glasses && (
         <g fill="none" strokeWidth="2">
           <circle cx="42" cy="51" r="7" />
@@ -73,7 +103,7 @@ export function Person({ name, talking = false, flip = false }: { name: string; 
           <path d="M49 50h5" />
         </g>
       )}
-      {talking ? <ellipse cx="52" cy="65" rx="5" ry="4.5" fill={p.beard ? PAPER : RED} /> : <path d="M46 64c4 4 8 4 12 0" fill="none" stroke={p.beard ? PAPER : INK} />}
+      {mood ? null : talking ? <ellipse cx="52" cy="65" rx="5" ry="4.5" fill={p.beard ? PAPER : RED} /> : <path d="M46 64c4 4 8 4 12 0" fill="none" stroke={p.beard ? PAPER : INK} />}
     </g>
   );
 }
@@ -439,6 +469,41 @@ export function SceneArt({ picture, talking = false }: { picture: Picture; talki
         </g>
       )}
       <Front art={art} />
+    </svg>
+  );
+}
+
+/** The hint on a phrase card: who says it, how they feel, and in the bubble what it is about. */
+export function CardArt({ picture }: { picture: CardPicture }) {
+  const { art, time, who, mood, shows } = picture;
+  const [speaker, other] = who;
+  const box = other ? { x: 128, w: 144, h: shows.length > 1 ? 74 : 84 } : { x: 158, w: 214, h: 108 };
+  const size = other ? (shows.length > 1 ? 58 : 66) : 84;
+  const gap = (box.w - size * shows.length) / (shows.length + 1);
+  const words = shows.map((s) => s.replace(/-/g, " ")).join(", ");
+  return (
+    <svg className="scene-art card-art" viewBox="0 0 400 200" role="img" aria-label={`${who.join(" and ")}. In the bubble: ${words}`}>
+      <g transform="scale(1.053)">
+        <Backdrop art={art} time={time ?? "afternoon"} />
+      </g>
+      <rect width="400" height="200" fill={PAPER} opacity="0.35" />
+      <g transform="translate(6 54) scale(1.24)">
+        <Person name={speaker} mood={mood} />
+      </g>
+      {other && (
+        <g transform="translate(270 54) scale(1.24)">
+          <Person name={other} flip />
+        </g>
+      )}
+      <g transform="translate(0 12)">
+        <path
+          d={`M${box.x + 14} 0h${box.w - 28}a14 14 0 0 1 14 14v${box.h - 28}a14 14 0 0 1-14 14h${-(box.w - 62)}l-32 20 8-20h-4a14 14 0 0 1-14-14V14a14 14 0 0 1 14-14z`}
+          fill={PAPER} stroke={INK} strokeWidth="3" strokeLinejoin="round"
+        />
+        {shows.map((s, i) => (
+          <image key={s} href={`/pics/${s}.svg`} x={box.x + gap + i * (size + gap)} y={(box.h - size) / 2} width={size} height={size} />
+        ))}
+      </g>
     </svg>
   );
 }

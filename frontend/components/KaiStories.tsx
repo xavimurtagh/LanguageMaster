@@ -217,7 +217,7 @@ export default function KaiStories({ kaiThere }: { kaiThere: boolean | null }) {
                 <ol className="read-how">
                   <li>Pick a topic below, or type your own.</li>
                   <li>Kai writes a short story about it, at your level, using words you&apos;ve been learning.</li>
-                  <li>Read it or listen. Tap any word to see what it means and save it to Review.</li>
+                  <li>Read it or listen. Tap any word to see what it means and save it to your cards.</li>
                 </ol>
                 <label htmlFor="story-topic" className="read-topic-label">
                   What should it be about?

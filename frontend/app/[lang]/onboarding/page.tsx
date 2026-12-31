@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import AboutYou from "@/components/AboutYou";
 import Icon from "@/components/Icon";
-import { Choose, FuriganaContext, Prompt, Tiles, TypeIt } from "@/components/LessonPlayer";
+import { Choose, Prompt, Tiles, TypeIt } from "@/components/LessonPlayer";
+import { FuriganaContext } from "@/components/Target";
 import NavLinks from "@/components/NavLinks";
 import UpNext from "@/components/UpNext";
 import { api, errorText } from "@/lib/api";

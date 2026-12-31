@@ -1,0 +1,784 @@
+# The survival phrasebook (docs/COURSE_PLAN_JA.md): ready sentences for real places, and what you may hear back.
+# With its normal kanji, shown with furigana and romaji. … stands for a word of your own.
+# A draft by Claude, checked by machine, not read by a native speaker.
+
+[[sections]]
+title = "最初の 十の 言葉"
+title_en = "The first ten"
+
+[[sections.phrases]]
+text = "すみません。"
+en = "Excuse me. / Sorry."
+hear = [{ text = "はい、何でしょうか。", en = "Yes, what is it?" }]
+note = "Your most useful word: to call a waiter, to stop someone in the street, to say sorry, and to thank someone for going out of their way."
+
+[[sections.phrases]]
+text = "ありがとうございます。"
+en = "Thank you."
+hear = [{ text = "いいえ、とんでもないです。", en = "Not at all." }, { text = "こちらこそ、ありがとうございます。", en = "Thank *you*." }]
+note = "To friends just *ありがとう*. After something is finished: *ありがとうございました*."
+
+[[sections.phrases]]
+text = "はい。"
+en = "Yes."
+note = "Said while someone is talking, it often only means \"I'm listening\"."
+
+[[sections.phrases]]
+text = "いいえ。"
+en = "No."
+note = "A flat *いいえ* can sound hard. To turn something down, *大丈夫です* with a small wave of the hand is softer."
+
+[[sections.phrases]]
+text = "お願いします。"
+en = "Please."
+hear = [{ text = "かしこまりました。", en = "Certainly. (staff)" }]
+note = "Say it with anything you point at or hand over: a menu item, an address, a ticket."
+
+[[sections.phrases]]
+text = "こんにちは。"
+en = "Hello."
+note = "From late morning until dusk."
+
+[[sections.phrases]]
+text = "分かりません。"
+en = "I don't understand."
+hear = [{ text = "大丈夫ですよ。", en = "That's all right." }]
+
+[[sections.phrases]]
+text = "英語を 話せますか。"
+en = "Do you speak English?"
+hear = [{ text = "少しだけなら。", en = "Only a little." }, { text = "すみません、話せません。", en = "Sorry, I don't." }]
+
+[[sections.phrases]]
+text = "トイレは どこですか。"
+en = "Where is the restroom?"
+hear = [{ text = "あちらです。", en = "Over there." }, { text = "突き当たりを 右です。", en = "At the end, on the right." }]
+note = "On the door: 男 is men, 女 is women. *お手洗い* is the more elegant word."
+
+[[sections.phrases]]
+text = "いくらですか。"
+en = "How much is it?"
+hear = [{ text = "千二百円です。", en = "It's 1,200 yen." }, { text = "税込みで 五百五十円です。", en = "550 yen, tax included." }]
+note = "Prices are often shown twice: 税抜 without tax, 税込 with tax. You pay the second."
+
+[[sections]]
+title = "分からない とき"
+title_en = "When you don't understand"
+
+[[sections.phrases]]
+text = "ゆっくり お願いします。"
+en = "Slowly, please."
+hear = [{ text = "はい、分かりました。", en = "Yes, of course." }]
+
+[[sections.phrases]]
+text = "もう一度 お願いします。"
+en = "Once more, please."
+note = "With friends: *もう一回!*"
+
+[[sections.phrases]]
+text = "日本語で 何と 言いますか。"
+en = "How do you say that in Japanese?"
+hear = [{ text = "「かさ」と 言います。", en = "It's called \"kasa\"." }]
+note = "Point at the thing."
+
+[[sections.phrases]]
+text = "これは どういう 意味ですか。"
+en = "What does this mean?"
+
+[[sections.phrases]]
+text = "書いて ください。"
+en = "Please write it down."
+hear = [{ text = "ここに 書きますね。", en = "I'll write it here." }]
+note = "Good for prices, times and platform numbers."
+
+[[sections.phrases]]
+text = "日本語が 少し 話せます。"
+en = "I speak a little Japanese."
+hear = [{ text = "日本語、お上手ですね。", en = "Your Japanese is very good!" }]
+note = "You will hear *お上手ですね* after your first word. It is kindness more than a verdict. Answer *いえいえ、まだまだです* (no, no, I've a long way to go)."
+
+[[sections.phrases]]
+text = "日本語を 勉強しています。"
+en = "I'm learning Japanese."
+hear = [{ text = "へえ、すごいですね。", en = "Oh, that's great!" }, { text = "どのくらい 勉強して いますか。", en = "How long have you been studying?" }]
+
+[[sections.phrases]]
+text = "知りません。"
+en = "I don't know."
+note = "It can sound as if you don't care. *ちょっと 分かりません* is softer."
+
+[[sections.phrases]]
+text = "ちょっと 待って ください。"
+en = "One moment, please."
+hear = [{ text = "はい、ごゆっくり どうぞ。", en = "Sure, take your time." }]
+
+[[sections.phrases]]
+text = "分かりました。"
+en = "I understand. / Got it."
+
+[[sections]]
+title = "人に 会う"
+title_en = "Meeting people"
+
+[[sections.phrases]]
+text = "おはようございます。"
+en = "Good morning."
+note = "To friends *おはよう*. At many workplaces it is the first greeting of the day, whatever the time."
+
+[[sections.phrases]]
+text = "こんばんは。"
+en = "Good evening."
+
+[[sections.phrases]]
+text = "おやすみなさい。"
+en = "Good night."
+note = "Only before bed or at the end of a late evening."
+
+[[sections.phrases]]
+text = "はじめまして。"
+en = "Nice to meet you."
+hear = [{ text = "はじめまして。田中です。", en = "Nice to meet you. I'm Tanaka." }]
+note = "A small bow, no handshake needed."
+
+[[sections.phrases]]
+text = "…です。"
+en = "I'm … (your name)"
+note = "Your name, never with *さん*. *さん* is for other people."
+
+[[sections.phrases]]
+text = "お名前は 何ですか。"
+en = "What is your name?"
+note = "Politer, and heard more: *お名前は?* with a rising voice."
+
+[[sections.phrases]]
+text = "…から 来ました。"
+en = "I'm from …"
+hear = [{ text = "いいですね。行って みたいです。", en = "How nice, I'd like to go there." }, { text = "日本は 初めてですか。", en = "Is this your first time in Japan?" }]
+note = "アメリカ, イギリス, カナダ, オーストラリア, スペイン, メキシコ."
+
+[[sections.phrases]]
+text = "どうぞ よろしく お願いします。"
+en = "Pleased to meet you. (said after your name)"
+hear = [{ text = "こちらこそ、よろしく お願いします。", en = "Likewise, pleased to meet you." }]
+
+[[sections.phrases]]
+text = "お元気ですか。"
+en = "How are you?"
+note = "For someone you haven't seen in a while. It isn't an everyday hello."
+
+[[sections.phrases]]
+text = "おかげさまで、元気です。"
+en = "I'm fine, thank you."
+
+[[sections.phrases]]
+text = "旅行で 来ました。"
+en = "I'm here on vacation."
+hear = [{ text = "いつまで いますか。", en = "Until when are you here?" }]
+
+[[sections.phrases]]
+text = "失礼します。"
+en = "Goodbye. (polite) / Excuse me."
+note = "Also when you enter an office, squeeze past, or hang up the phone."
+
+[[sections.phrases]]
+text = "また 会いましょう。"
+en = "Let's meet again."
+
+[[sections]]
+title = "食べる、飲む"
+title_en = "Eating and drinking"
+
+[[sections.phrases]]
+text = "二人です。"
+en = "There are two of us."
+hear = [{ text = "こちらへ どうぞ。", en = "This way, please." }, { text = "カウンターでも よろしいですか。", en = "Is the counter all right?" }]
+note = "You'll be asked *何名様ですか* (how many?). One: *一人です*. Three: *三人です*. Fingers work too."
+
+[[sections.phrases]]
+text = "英語の メニューは ありますか。"
+en = "Do you have an English menu?"
+hear = [{ text = "はい、ございます。", en = "Yes, we do." }, { text = "すみません、日本語だけです。", en = "Sorry, only in Japanese." }]
+
+[[sections.phrases]]
+text = "これを ください。"
+en = "This one, please."
+hear = [{ text = "お一つですか。", en = "Just one?" }, { text = "以上で よろしいですか。", en = "Will that be all?" }]
+note = "Point at the picture or the plastic model in the window."
+
+[[sections.phrases]]
+text = "お勧めは 何ですか。"
+en = "What do you recommend?"
+hear = [{ text = "この 定食が 人気です。", en = "This set meal is popular." }]
+
+[[sections.phrases]]
+text = "お水を ください。"
+en = "Some water, please."
+hear = [{ text = "はい、ただいま。", en = "Right away." }]
+note = "Water and often tea are free."
+
+[[sections.phrases]]
+text = "ビールを 一つ ください。"
+en = "One beer, please."
+hear = [{ text = "生で よろしいですか。", en = "Draft beer?" }]
+
+[[sections.phrases]]
+text = "肉は 食べません。"
+en = "I don't eat meat."
+hear = [{ text = "魚は 大丈夫ですか。", en = "Is fish OK?" }]
+note = "Broth often holds fish or meat. Ask: *だしに 魚は 入って いますか* (is there fish in the broth?)."
+
+[[sections.phrases]]
+text = "魚も 食べません。"
+en = "I don't eat fish either."
+
+[[sections.phrases]]
+text = "…アレルギーが あります。"
+en = "I have a … allergy."
+hear = [{ text = "確認して まいります。", en = "I'll go and check." }]
+note = "卵 egg, 牛乳 milk, 小麦 wheat, そば buckwheat, えび shrimp, ピーナッツ peanut. With a serious allergy, show it in writing."
+
+[[sections.phrases]]
+text = "辛いですか。"
+en = "Is it spicy?"
+hear = [{ text = "少し 辛いです。", en = "It's a bit spicy." }, { text = "辛くないですよ。", en = "It isn't spicy." }]
+
+[[sections.phrases]]
+text = "いただきます。"
+en = "(said before eating)"
+note = "Something like \"I gratefully receive\"."
+
+[[sections.phrases]]
+text = "おいしいです。"
+en = "It's delicious."
+
+[[sections.phrases]]
+text = "ごちそうさまでした。"
+en = "(said after eating, also when you leave)"
+hear = [{ text = "ありがとうございました。", en = "Thank you very much. (staff)" }]
+
+[[sections.phrases]]
+text = "お会計 お願いします。"
+en = "The check, please."
+hear = [{ text = "お会計は ご一緒で よろしいですか。", en = "All together?" }, { text = "レジで お願いします。", en = "At the register, please." }]
+note = "Often you take the slip to the register. No tips, anywhere."
+
+[[sections.phrases]]
+text = "カードで 払えますか。"
+en = "Can I pay by card?"
+hear = [{ text = "はい、使えます。", en = "Yes, you can." }, { text = "すみません、現金だけです。", en = "Sorry, cash only." }]
+note = "Small places may take cash only."
+
+[[sections]]
+title = "町を 移動する"
+title_en = "Getting around"
+
+[[sections.phrases]]
+text = "駅は どこですか。"
+en = "Where is the station?"
+hear = [{ text = "まっすぐ 行って、二つ目の 信号を 左です。", en = "Straight ahead, then left at the second light." }]
+
+[[sections.phrases]]
+text = "…は どこですか。"
+en = "Where is …?"
+
+[[sections.phrases]]
+text = "遠いですか。"
+en = "Is it far?"
+hear = [{ text = "すぐ そこです。", en = "It's just there." }, { text = "歩いて 十分ぐらいです。", en = "About ten minutes on foot." }]
+
+[[sections.phrases]]
+text = "歩いて 行けますか。"
+en = "Can I walk there?"
+hear = [{ text = "バスの ほうが いいですよ。", en = "The bus is better." }]
+
+[[sections.phrases]]
+text = "まっすぐです。"
+en = "It's straight ahead."
+
+[[sections.phrases]]
+text = "右です。"
+en = "It's on the right."
+
+[[sections.phrases]]
+text = "左です。"
+en = "It's on the left."
+
+[[sections.phrases]]
+text = "この 電車は 東京に 行きますか。"
+en = "Does this train go to Tokyo?"
+hear = [{ text = "はい、行きます。", en = "Yes, it does." }, { text = "いいえ、反対側です。", en = "No, the other side." }]
+
+[[sections.phrases]]
+text = "何番線ですか。"
+en = "Which platform is it?"
+hear = [{ text = "三番線です。", en = "Platform three." }]
+
+[[sections.phrases]]
+text = "次の 電車は 何時ですか。"
+en = "What time is the next train?"
+hear = [{ text = "五時 十五分です。", en = "At 5:15." }]
+
+[[sections.phrases]]
+text = "どこで 乗り換えますか。"
+en = "Where do I change trains?"
+hear = [{ text = "次の 駅で 乗り換えて ください。", en = "Change at the next station." }]
+
+[[sections.phrases]]
+text = "切符は どこで 買えますか。"
+en = "Where can I buy a ticket?"
+hear = [{ text = "あちらの 券売機です。", en = "At the machine over there." }]
+note = "With a travel card (Suica, ICOCA) you just tap."
+
+[[sections.phrases]]
+text = "この 住所まで お願いします。"
+en = "To this address, please."
+hear = [{ text = "はい、分かりました。", en = "Yes, of course." }, { text = "シートベルトを お願いします。", en = "Your seat belt, please." }]
+note = "In a taxi. The door opens and closes by itself."
+
+[[sections.phrases]]
+text = "ここで いいです。"
+en = "Here is fine."
+
+[[sections.phrases]]
+text = "道に 迷いました。"
+en = "I'm lost."
+hear = [{ text = "どちらへ 行きますか。", en = "Where are you going?" }]
+
+[[sections]]
+title = "ホテル"
+title_en = "At the hotel"
+
+[[sections.phrases]]
+text = "予約して います。"
+en = "I have a reservation."
+hear = [{ text = "お名前を お願いします。", en = "Your name, please." }, { text = "パスポートを お願いします。", en = "Your passport, please." }]
+
+[[sections.phrases]]
+text = "部屋は 空いて いますか。"
+en = "Do you have a room available?"
+hear = [{ text = "申し訳ございません、満室です。", en = "I'm very sorry, we're full." }, { text = "何泊ですか。", en = "How many nights?" }]
+
+[[sections.phrases]]
+text = "二泊です。"
+en = "Two nights."
+note = "One night: *一泊です*. Three: *三泊です*."
+
+[[sections.phrases]]
+text = "朝食は 付いて いますか。"
+en = "Is breakfast included?"
+hear = [{ text = "はい、七時から 九時までです。", en = "Yes, from seven to nine." }]
+
+[[sections.phrases]]
+text = "Wi-Fiの パスワードは 何ですか。"
+en = "What's the wifi password?"
+
+[[sections.phrases]]
+text = "お湯が 出ません。"
+en = "There's no hot water."
+hear = [{ text = "すぐに 確認いたします。", en = "We'll check right away." }]
+
+[[sections.phrases]]
+text = "エアコンが 動きません。"
+en = "The air conditioning doesn't work."
+hear = [{ text = "お部屋を 変えましょうか。", en = "Shall we change your room?" }]
+note = "冷房 is cooling, 暖房 is heating."
+
+[[sections.phrases]]
+text = "チェックアウトは 何時ですか。"
+en = "What time is checkout?"
+hear = [{ text = "十時までです。", en = "By ten." }]
+
+[[sections.phrases]]
+text = "荷物を 預かって もらえますか。"
+en = "Could you keep my luggage?"
+hear = [{ text = "はい、こちらに お名前を お願いします。", en = "Yes, your name here, please." }]
+
+[[sections.phrases]]
+text = "タクシーを 呼んで ください。"
+en = "Please call a taxi."
+
+[[sections.phrases]]
+text = "鍵を 無くしました。"
+en = "I lost my key."
+
+[[sections]]
+title = "買い物と お金"
+title_en = "Shopping and money"
+
+[[sections.phrases]]
+text = "見て いるだけです。"
+en = "I'm just looking."
+hear = [{ text = "ごゆっくり どうぞ。", en = "Take your time." }]
+note = "*いらっしゃいませ* means welcome. You don't have to answer it."
+
+[[sections.phrases]]
+text = "これは ありますか。"
+en = "Do you have this? (showing a picture)"
+hear = [{ text = "こちらに ございます。", en = "It's over here." }, { text = "売り切れです。", en = "It's sold out." }]
+
+[[sections.phrases]]
+text = "もっと 大きい サイズは ありますか。"
+en = "Do you have a larger size?"
+hear = [{ text = "少々 お待ち ください。", en = "One moment, please." }]
+note = "Smaller: *もっと 小さい サイズ*."
+
+[[sections.phrases]]
+text = "試着しても いいですか。"
+en = "May I try it on?"
+hear = [{ text = "試着室は こちらです。", en = "The fitting room is this way." }]
+note = "Shoes off before you step in."
+
+[[sections.phrases]]
+text = "これに します。"
+en = "I'll take this one."
+hear = [{ text = "ありがとうございます。", en = "Thank you." }]
+
+[[sections.phrases]]
+text = "もっと 安い ものは ありますか。"
+en = "Do you have something cheaper?"
+
+[[sections.phrases]]
+text = "袋を ください。"
+en = "A bag, please."
+hear = [{ text = "一枚 五円ですが、よろしいですか。", en = "It's five yen, is that all right?" }]
+note = "Bags cost a few yen."
+
+[[sections.phrases]]
+text = "袋は いりません。"
+en = "I don't need a bag."
+note = "The question you'll hear at every register: *袋は ご利用ですか* (do you need a bag?)."
+
+[[sections.phrases]]
+text = "レシートを ください。"
+en = "The receipt, please."
+
+[[sections.phrases]]
+text = "免税に なりますか。"
+en = "Is it tax-free?"
+hear = [{ text = "パスポートを お持ちですか。", en = "Do you have your passport?" }]
+
+[[sections.phrases]]
+text = "ATMは どこですか。"
+en = "Where is an ATM?"
+hear = [{ text = "コンビニに ありますよ。", en = "There's one in the convenience store." }]
+
+[[sections.phrases]]
+text = "何時までですか。"
+en = "Until what time are you open?"
+hear = [{ text = "夜 九時までです。", en = "Until nine in the evening." }]
+
+[[sections]]
+title = "体と 病気"
+title_en = "Health"
+
+[[sections.phrases]]
+text = "気分が 悪いです。"
+en = "I feel ill."
+hear = [{ text = "大丈夫ですか。座って ください。", en = "Are you all right? Please sit down." }]
+
+[[sections.phrases]]
+text = "ここが 痛いです。"
+en = "It hurts here."
+hear = [{ text = "いつから 痛いですか。", en = "Since when does it hurt?" }]
+note = "Point."
+
+[[sections.phrases]]
+text = "お腹が 痛いです。"
+en = "I have a stomachache."
+
+[[sections.phrases]]
+text = "熱が あります。"
+en = "I have a fever."
+hear = [{ text = "何度ですか。", en = "What's your temperature?" }]
+note = "In Celsius: 38 is about 100 in Fahrenheit."
+
+[[sections.phrases]]
+text = "病院に 行きたいです。"
+en = "I'd like to go to a hospital."
+hear = [{ text = "救急車を 呼びますか。", en = "Shall I call an ambulance?" }]
+
+[[sections.phrases]]
+text = "薬局は どこですか。"
+en = "Where is a pharmacy?"
+
+[[sections.phrases]]
+text = "この 薬を 飲んで います。"
+en = "I take this medicine."
+note = "Show the box or the prescription."
+
+[[sections.phrases]]
+text = "妊娠して います。"
+en = "I'm pregnant."
+
+[[sections.phrases]]
+text = "糖尿病です。"
+en = "I have diabetes."
+
+[[sections.phrases]]
+text = "一日に 何回ですか。"
+en = "How many times a day?"
+hear = [{ text = "一日 三回、食後に 飲んで ください。", en = "Three times a day, after meals." }]
+
+[[sections.phrases]]
+text = "保険が あります。"
+en = "I have insurance."
+hear = [{ text = "保険証を 見せて ください。", en = "Please show me your insurance card." }]
+
+[[sections.phrases]]
+text = "英語の 分かる 先生は いますか。"
+en = "Is there a doctor who understands English?"
+
+[[sections]]
+title = "緊急の とき"
+title_en = "Emergencies"
+
+[[sections.phrases]]
+text = "助けて ください！"
+en = "Help!"
+note = "Quick and loud: *助けて!*"
+
+[[sections.phrases]]
+text = "救急車を 呼んで ください！"
+en = "Call an ambulance!"
+hear = [{ text = "住所は どこですか。", en = "What is the address?" }]
+note = "The number for ambulance and fire is **119**."
+
+[[sections.phrases]]
+text = "警察を 呼んで ください！"
+en = "Call the police!"
+note = "The number for the police is **110**. A small police post on a corner is a 交番."
+
+[[sections.phrases]]
+text = "火事です！"
+en = "Fire!"
+
+[[sections.phrases]]
+text = "財布を 盗まれました。"
+en = "My wallet was stolen."
+hear = [{ text = "いつ、どこでですか。", en = "When and where?" }]
+note = "If you may only have lost it: *財布を 落としました*. Ask at the 交番, a great deal is handed in."
+
+[[sections.phrases]]
+text = "パスポートを 無くしました。"
+en = "I lost my passport."
+hear = [{ text = "この 紙に 書いて ください。", en = "Please fill in this form." }]
+
+[[sections.phrases]]
+text = "大使館は どこですか。"
+en = "Where is the embassy?"
+
+[[sections.phrases]]
+text = "やめて ください！"
+en = "Stop it!"
+
+[[sections.phrases]]
+text = "子どもが いなくなりました。"
+en = "My child is missing."
+hear = [{ text = "何歳ですか。何を 着て いますか。", en = "How old? What are they wearing?" }]
+
+[[sections.phrases]]
+text = "電話を 貸して ください。"
+en = "Please let me use your phone."
+
+[[sections.phrases]]
+text = "避難所は どこですか。"
+en = "Where is the evacuation shelter?"
+hear = [{ text = "あの 小学校です。", en = "That elementary school." }]
+
+[[sections.phrases]]
+text = "どこへ 逃げれば いいですか。"
+en = "Where should I go to be safe?"
+
+[[sections.phrases]]
+text = "地震ですか。"
+en = "Is this an earthquake?"
+hear = [{ text = "はい。机の 下に 入って ください。", en = "Yes. Get under a desk." }, { text = "落ち着いて ください。", en = "Stay calm, please." }]
+note = "Phones sound an alarm: 地震です. Stay away from windows. By the sea, go up to high ground at once."
+
+[[sections]]
+title = "友だちを 作る"
+title_en = "Making friends"
+
+[[sections.phrases]]
+text = "どこから 来ましたか。"
+en = "Where are you from?"
+hear = [{ text = "大阪です。", en = "From Osaka." }]
+
+[[sections.phrases]]
+text = "お仕事は 何ですか。"
+en = "What do you do?"
+hear = [{ text = "会社員です。", en = "I work for a company." }]
+
+[[sections.phrases]]
+text = "日本が 大好きです。"
+en = "I love Japan."
+
+[[sections.phrases]]
+text = "いっしょに 飲みませんか。"
+en = "Shall we have a drink together?"
+hear = [{ text = "いいですね。行きましょう。", en = "Good idea, let's go." }, { text = "今日は ちょっと…", en = "Today is a bit… (no)" }]
+
+[[sections.phrases]]
+text = "乾杯！"
+en = "Cheers!"
+note = "Wait until everyone has a glass, then all together."
+
+[[sections.phrases]]
+text = "写真を いっしょに 撮りませんか。"
+en = "Shall we take a photo together?"
+hear = [{ text = "いいですよ。はい、チーズ！", en = "Sure. Say cheese!" }]
+
+[[sections.phrases]]
+text = "連絡先を 教えて ください。"
+en = "Please give me your contact details."
+hear = [{ text = "LINE、やって いますか。", en = "Are you on LINE?" }]
+note = "LINE is the app nearly everyone uses."
+
+[[sections.phrases]]
+text = "とても 楽しかったです。"
+en = "I had a great time."
+
+[[sections.phrases]]
+text = "優しいですね。"
+en = "You're very kind."
+hear = [{ text = "いえいえ、そんな こと ないです。", en = "No, no, not at all." }]
+
+[[sections.phrases]]
+text = "そろそろ 帰ります。"
+en = "I should be going."
+hear = [{ text = "もう 帰りますか。", en = "Going already?" }, { text = "気を つけて。", en = "Take care." }]
+
+[[sections.phrases]]
+text = "また あした。"
+en = "See you tomorrow."
+
+[[sections]]
+title = "短い 返事"
+title_en = "Small answers"
+
+[[sections.phrases]]
+text = "もちろんです。"
+en = "Of course."
+
+[[sections.phrases]]
+text = "大丈夫です。"
+en = "It's fine. / No, thank you."
+note = "Careful, it goes both ways. Offered a bag, *大丈夫です* means no."
+
+[[sections.phrases]]
+text = "結構です。"
+en = "No, thank you. (more formal)"
+
+[[sections.phrases]]
+text = "そうですね。"
+en = "That's right. / Let me see…"
+note = "Drawn out, *そうですねえ…*, it buys you time to think."
+
+[[sections.phrases]]
+text = "本当ですか。"
+en = "Really?"
+
+[[sections.phrases]]
+text = "いいですね。"
+en = "That sounds good."
+
+[[sections.phrases]]
+text = "どういたしまして。"
+en = "You're welcome."
+note = "Correct, but people more often say *いえいえ*."
+
+[[sections.phrases]]
+text = "ごめんなさい。"
+en = "I'm sorry."
+hear = [{ text = "いいですよ、気に しないで ください。", en = "It's fine, don't worry about it." }]
+note = "More personal than *すみません*. With strangers *すみません* is enough."
+
+[[sections.phrases]]
+text = "わたしもです。"
+en = "Me too."
+
+[[sections.phrases]]
+text = "たぶん。"
+en = "Maybe."
+
+[[sections.phrases]]
+text = "どうぞ。"
+en = "Here you are. / After you."
+
+[[sections.phrases]]
+text = "ちょっと…"
+en = "I'm afraid not… (a soft no)"
+note = "The sentence is left hanging on purpose. If someone says it to you, the answer is no."
+
+[[sections]]
+title = "時間と 予定"
+title_en = "Time and plans"
+
+[[sections.phrases]]
+text = "今 何時ですか。"
+en = "What time is it?"
+hear = [{ text = "三時半です。", en = "Half past three." }]
+
+[[sections.phrases]]
+text = "今日です。"
+en = "It's today."
+
+[[sections.phrases]]
+text = "明日です。"
+en = "It's tomorrow."
+
+[[sections.phrases]]
+text = "昨日でした。"
+en = "It was yesterday."
+
+[[sections.phrases]]
+text = "今晩です。"
+en = "It's tonight."
+
+[[sections.phrases]]
+text = "何時からですか。"
+en = "From what time are you open?"
+hear = [{ text = "十時からです。", en = "From ten." }]
+
+[[sections.phrases]]
+text = "少し 遅れます。"
+en = "I'm running a little late."
+hear = [{ text = "分かりました。気を つけて 来て ください。", en = "All right. Come safely." }]
+
+[[sections.phrases]]
+text = "予約は 必要ですか。"
+en = "Do I need to book?"
+hear = [{ text = "予約なしでも 大丈夫です。", en = "It's fine without one." }]
+
+[[sections.phrases]]
+text = "大人 二枚 お願いします。"
+en = "Two adult tickets, please."
+hear = [{ text = "三千円に なります。", en = "That will be 3,000 yen." }]
+note = "Children: *子ども 一枚*."
+
+[[sections.phrases]]
+text = "写真を 撮っても いいですか。"
+en = "May I take a photo?"
+hear = [{ text = "はい、どうぞ。", en = "Yes, go ahead." }, { text = "ここは 撮影禁止です。", en = "No photos here." }]
+
+[[sections.phrases]]
+text = "入っても いいですか。"
+en = "May I come in?"
+hear = [{ text = "どうぞ、お入り ください。", en = "Please come in." }]
+
+[[sections.phrases]]
+text = "靴を 脱ぎますか。"
+en = "Should I take off my shoes?"
+hear = [{ text = "はい、こちらで お願いします。", en = "Yes, here, please." }]
+note = "If there's a step up and a shelf, yes."
+
+[[sections.phrases]]
+text = "どこで 待てば いいですか。"
+en = "Where should I wait?"
+hear = [{ text = "こちらで お待ち ください。", en = "Please wait here." }]
+
+[[sections.phrases]]
+text = "また 来ます。"
+en = "I'll come again."
+hear = [{ text = "お待ちして おります。", en = "We look forward to it." }]
+note = "The nicest thing to say as you leave a small restaurant."

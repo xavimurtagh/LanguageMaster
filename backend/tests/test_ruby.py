@@ -137,6 +137,8 @@ def test_kana_numbers_before_yen(text, roma):
     ("一時間 待ちます。", "いちじかんまちます。"),
     ("三日間 泊まります。", "みっかかんとまります。"),
     ("カレーは 辛いです。", "かれーはからいです。"),
+    ("辛くないですよ。", "からくないですよ。"),
+    ("何泊ですか。", "なんぱくですか。"),
 ])
 def test_words_the_dictionary_reads_wrong(text, reading):
     from app.tutor.ruby import _to_hiragana, annotate

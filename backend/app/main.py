@@ -17,7 +17,7 @@ from pydantic import BaseModel
 from app import auth, billing, decks
 from app.auth import current_user, fair_use
 from app.course import api as learn
-from app.course import exercises
+from app.course import exercises, phrases
 from app.config import settings
 from app.languages import LANGUAGES, LEVELS, LanguageConfig, Voice, language_config, tts_speed, variant_state, variants
 from app.models import GradeIn, OnboardingIn
@@ -93,6 +93,7 @@ app.include_router(auth.router)
 app.include_router(learn.router)
 app.include_router(billing.router)
 app.include_router(decks.router)
+app.include_router(phrases.router)
 
 
 @app.get("/api/health")
@@ -258,6 +259,8 @@ def review_due(user: User, lang: str = "es", limit: int = 20) -> dict:
     pictures = exercises.pictures(lang) if lang in LANGUAGES else {}
     app.state.store.let_in(user, lang)
     cards = app.state.store.due_cards(user, lang, limit=limit)
+    if lang in LANGUAGES:
+        cards = phrases.with_phrases(cards, lang, app.state.store.get_variant(user, lang))
     return {"cards": [{**c, "picture": pictures.get(c["term"])} for c in cards]}
 
 

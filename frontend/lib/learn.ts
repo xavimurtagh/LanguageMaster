@@ -91,6 +91,9 @@ function playUrl(url: string): Promise<boolean> {
   });
 }
 
+/** Minutes east of UTC, so the server's "today" is the learner's. */
+export const timeZone = (): number => -new Date().getTimezoneOffset() || 0;
+
 /** A file from the learner's own Anki deck: its picture or its sound. */
 export function deckFile(name: string): string {
   return `${BACKEND_URL}/api/anki/media/${name}`;
@@ -98,6 +101,7 @@ export function deckFile(name: string): string {
 
 /** The front of a review card: the deck's own sound if it has one, otherwise our voice. */
 export async function playCard(lang: string, card: ReviewCard): Promise<void> {
+  if (card.phrase) return play(lang, card.phrase.line.text, { voice: card.phrase.voice });
   if (card.sound) {
     const mine = playUrl(deckFile(card.sound));
     const audio = current;

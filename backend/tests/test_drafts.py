@@ -149,13 +149,15 @@ def test_drafts_keep_to_one_variant(variant, foreign):
     assert not clash
 
 
-def test_the_phrasebook_is_ready_sentences():
-    for variant in (SPAIN, LATAM):
-        phrases = [p for s in content.phrasebook("es", variant) for p in s.phrases]
-        texts = [p.text for p in phrases]
-        assert len(texts) >= 150 and len(set(texts)) == len(texts)
-        assert all(p.en and all(r.en for r in p.hear) for p in phrases)
-        assert sum(bool(p.hear) for p in phrases) > 100  # what you may hear back is half of it
+@pytest.mark.parametrize(("lang", "variant", "enough", "answered"), [
+    ("es", SPAIN, 150, 100), ("es", LATAM, 150, 100), ("ja", None, 145, 80),
+])
+def test_the_phrasebook_is_ready_sentences(lang, variant, enough, answered):
+    phrases = [p for s in content.phrasebook(lang, variant) for p in s.phrases]
+    texts = [p.text for p in phrases]
+    assert len(texts) >= enough and len(set(texts)) == len(texts)
+    assert all(p.en and all(r.en for r in p.hear) for p in phrases)
+    assert sum(bool(p.hear) for p in phrases) > answered  # what you may hear back is half of it
 
 
 @pytest.mark.parametrize("variant", [SPAIN, LATAM])

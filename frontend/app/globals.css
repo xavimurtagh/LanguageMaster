@@ -305,6 +305,52 @@ ruby rt { font-size: 0.55em; color: var(--dim); }
 .review-grades small { font-size: 0.85rem; font-weight: 400; }
 @media (max-width: 520px) { .review-grades { grid-template-columns: 1fr 1fr; } }
 
+/* Cards fill the screen: on a phone the card takes the height that is left, on a desk it is wide. */
+.cards-page { max-width: 46rem; min-height: calc(100dvh - 9.5rem); }
+.cards-page .review-card { flex: 1 0 auto; min-height: 22rem; padding: 1.25rem 1.25rem 1.5rem; }
+.cards-page .calm-end { flex: 1; justify-content: center; padding: 0; }
+.cards-page .review-front { font-size: clamp(2rem, 10vw, 3.4rem); }
+.cards-page .review-front.line, .cards-page .review-front.phrase { font-size: clamp(1.7rem, 7.6vw, 2.9rem); line-height: 1.2; }
+.cards-page .review-back b { font-size: 1.5rem; }
+.cards-page .card-art, .cards-page .scene-art { max-height: 44dvh; }
+/* On a phone the buttons stay in reach under a long answer (not with very large text: they would cover it). */
+@media (max-width: 820px) and (min-height: 40rem) {
+  .cards-page > .review-grades, .cards-page > .review-card + .big-btn {
+    position: sticky; bottom: calc(4.6rem + env(safe-area-inset-bottom)); z-index: 2;
+  }
+  .cards-page > .review-grades { background: var(--paper); padding: 0.5rem 0 0.4rem; margin-bottom: -0.4rem; }
+}
+.review-front .target .romaji { display: block; font-family: var(--font-body); font-weight: 400; font-size: 1.05rem; }
+.new-phrase .review-front { margin-top: 0.4rem; }
+.phrase-ask, .phrase-cue, .phrase-hint { margin: 0; font-size: 1.15rem; }
+.phrase-ask { color: var(--dim); }
+.phrase-hint { background: var(--sun-bg); border-radius: var(--radius); padding: 0.6rem 0.8rem; }
+.phrase-hint-btn { align-self: flex-start; min-height: 44px; }
+.phrase-words { list-style: none; margin: 0.8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.phrase-words li { display: grid; align-content: start; gap: 0.1rem; padding: 0.4rem 0.7rem; border: 2px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.phrase-words .target { font-weight: 700; font-size: 1.15rem; }
+.phrase-words small, .phrase-swaps small { display: block; color: var(--dim); font-size: 0.95rem; }
+.phrase-swaps { margin-top: 1rem; }
+.phrase-swaps ul { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.phrase-swaps li { display: flex; align-items: center; gap: 0.7rem; overflow-wrap: anywhere; }
+.phrase-swaps .icon-btn { flex: none; }
+.phrase-swaps .target { font-weight: 700; font-size: 1.1rem; }
+
+/* The day on the home page: the next lesson, and the cards. */
+.cards-today {
+  background: var(--card); border: 2px solid var(--outline); border-radius: 14px; box-shadow: 0 5px 0 var(--outline);
+  margin-bottom: 1.1rem; overflow: hidden; display: grid;
+}
+.cards-today > div { padding: 1rem 1.1rem 1.2rem; display: grid; gap: 0.35rem; align-content: center; }
+.cards-today .card-art { border: 0; border-bottom: 2px solid var(--outline); border-radius: 0; }
+.cards-today h2 { margin: 0; font-size: 1.6rem; line-height: 1.1; }
+.cards-today p { margin: 0; }
+.cards-today .big-btn { margin-top: 0.6rem; }
+@media (min-width: 700px) {
+  .cards-today:not(.plain) { grid-template-columns: 1.2fr 1fr; }
+  .cards-today .card-art { border-bottom: 0; border-right: 2px solid var(--outline); height: 100%; }
+}
+
 /* An episode with less help: words to tap in the text, pictures to tell it from, a mission. */
 .read-line { overflow-wrap: anywhere; }
 .tap-word { display: inline; min-height: 0; padding: 0 0.1rem; font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dotted var(--outline); border-radius: 0; box-shadow: none; line-height: 1.9; }

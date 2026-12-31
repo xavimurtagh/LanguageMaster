@@ -65,8 +65,8 @@ export function AnkiAtRest({ lang, onMore }: { lang: CourseCode; onMore: () => P
       {waiting > 0 ? (
         <MoreCards lang={lang} waiting={waiting} onMore={onMore} />
       ) : (
-        <p>
-          Have a deck in Anki? <a href={coursePath(lang, "/anki")}>Bring your cards here</a>
+        <p className="dim">
+          Coming from Anki? <a href={coursePath(lang, "/anki")}>Bring your deck</a>
         </p>
       )}
     </div>

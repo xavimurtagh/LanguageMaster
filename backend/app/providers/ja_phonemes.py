@@ -34,6 +34,8 @@ _SPELLED_OUT = (
     (re.compile("(?<!いつの)(?<=[うくぐすつぬぶむるいの])( ?)間(?=に(?!合)|は|、|。|$)"), r"\1あいだ"),
     (re.compile("太陽光"), "たいようこう"),
     (re.compile("搭乗口"), "とうじょうぐち"),
+    (re.compile("十分(?=[ぐく]らい|ほど|間|前|後)"), "じゅっぷん"),  # ten minutes; alone it is "enough"
+    (re.compile("お入り"), "おはいり"),
 )
 _KANA_ONLY = re.compile(r"[^\u3040-\u30ffー]")
 _KANA = re.compile(r"[ぁ-ゖァ-ヺ]")

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
@@ -9,16 +9,15 @@ import { Portrait, SceneArt, SceneCard } from "@/components/Scene";
 import LessonDone, { NextStep } from "@/components/LessonDone";
 import Replay from "@/components/Replay";
 import ThenNow from "@/components/ThenNow";
+import { Furi, FuriganaContext, Md, Target } from "@/components/Target";
 import { api, errorText } from "@/lib/api";
 import { COURSES, coursePath, isCourse } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
-import { autoPlay, autoPlayAll, inlineMarkdown, play, stopAudio } from "@/lib/learn";
+import { autoPlay, autoPlayAll, play, stopAudio } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
 import { chime, setSoundOn, soundOn } from "@/lib/sfx";
 import { useRecorder } from "@/lib/useRecorder";
-import type { CheckResult, Course, LText, Lesson, LessonInfo, LessonItem, LessonPlace, PronAssessment, RubySeg, Voice } from "@/lib/types";
-
-export const FuriganaContext = createContext(true);
+import type { CheckResult, Course, LText, Lesson, LessonInfo, LessonItem, LessonPlace, PronAssessment, Voice } from "@/lib/types";
 
 // "error": the answer couldn't be checked (no connection); nothing is counted.
 type Tone = "right" | "almost" | "wrong" | "error";
@@ -41,48 +40,6 @@ function Audio({ lang, text, label = "Play", voice, by }: { lang: string; text: 
         Slow
       </button>
     </span>
-  );
-}
-
-/** Furigana over kanji; plain text when there is none (or it's switched off). */
-function Furi({ text, ruby }: { text: string; ruby?: RubySeg[] | null }) {
-  const on = useContext(FuriganaContext);
-  if (!ruby || !on) return <>{text}</>;
-  return (
-    <>
-      {ruby.map((seg, i) =>
-        seg.furi ? (
-          <ruby key={i}>
-            {seg.t}
-            <rt>{seg.furi}</rt>
-          </ruby>
-        ) : (
-          <span key={i}>{seg.t}</span>
-        ),
-      )}
-    </>
-  );
-}
-
-function Target({ t, showRoma, big }: { t: LText; showRoma: boolean; big?: boolean }) {
-  if (!t.text) return null;
-  return (
-    <span className={`target${big || t.big ? " big" : ""}`}>
-      <span lang={t.lang === "en" ? "en" : t.lang}>
-        <Furi text={t.text} ruby={t.ruby} />
-      </span>
-      {showRoma && t.roma && <span className="romaji">{t.roma}</span>}
-    </span>
-  );
-}
-
-function Md({ text }: { text: string }) {
-  return (
-    <>
-      {inlineMarkdown(text).map((p, i) =>
-        p.b ? <b key={i}>{p.t}</b> : p.i ? <i key={i}>{p.t}</i> : <span key={i}>{p.t}</span>,
-      )}
-    </>
   );
 }
 
@@ -138,7 +95,7 @@ function PanelCard({ info, lang, showRoma }: { info: Extract<LessonInfo, { type:
         )}
       </div>
       <button className="panel-keep" onClick={keep} disabled={kept === "saving" || kept === "yes"}>
-        {kept === "yes" ? "Kept: it comes back in Review" : kept === "failed" ? "Not saved. Try again" : "Keep this picture for Review"}
+        {kept === "yes" ? "Kept: it comes back in your cards" : kept === "failed" ? "Not saved. Try again" : "Keep this picture as a card"}
       </button>
     </div>
   );
@@ -823,7 +780,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
       return (
         <div className="lesson-done">
           <h2>That&apos;s them all</h2>
-          <p className="done-cando">The ones you missed will come back in Review too.</p>
+          <p className="done-cando">The ones you missed will come back in your cards too.</p>
           <div className="done-actions">
             <NextStep course={course} unit={lesson.unit?.id} next={next} />
           </div>

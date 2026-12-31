@@ -65,7 +65,7 @@ function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
   if (!rec)
     return {
       kicker: "All done", title: done, en: null, lesson: "", mark: null, go: null,
-      text: "More units are on the way. Keep your words fresh in Review, and read the stories again.",
+      text: "More units are on the way. Keep your words fresh with your cards, and read the stories again.",
     };
   const node = course.path.find((n) => n.id === rec.id);
   const here = groups.findIndex((g) => (g.kind === "unit" ? g.node.id === rec.id : g.nodes.some((n) => n.id === rec.id)));
@@ -82,8 +82,8 @@ function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
       ...base,
       kicker: !course.gift ? "Free basics complete" : gift?.type === "unit" && gift.stamped_at ? "Free unit complete" : "Your next unit", en: node?.type === "unit" ? node.title_en : null, lesson: "",
       text: course.gift
-        ? "This one is part of Plus. The units you have free stay open, and Review keeps your words fresh."
-        : "Your next unit is part of Plus. Everything so far stays free, and Review keeps your words fresh.",
+        ? "This one is part of Plus. The units you have free stay open, and your cards keep your words fresh."
+        : "Your next unit is part of Plus. Everything so far stays free, and your cards keep your words fresh.",
       go: { href: coursePath(lang, "/plus"), label: "See Plus" },
     };
   }

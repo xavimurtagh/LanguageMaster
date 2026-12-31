@@ -30,7 +30,7 @@ _NUM_COUNTER_RE = re.compile(rf"(?P<num>{NUMERAL_RE.pattern}|何)(?P<counter>{_C
 
 # Multi-token compounds Sudachi splits, with their reading.
 _COMPOUNDS = {
-    "何曜日": "なんようび",
+    "何曜日": "なんようび", "何泊": "なんぱく", "三泊": "さんぱく",
     "日本中": "にほんじゅう",
     "一日中": "いちにちじゅう",
     "一年中": "いちねんじゅう",
@@ -61,7 +61,7 @@ READING_OVERRIDES = {
     "鶏肉": "とりにく",
     "数日間": "すうにちかん",
     "言う": "いう",
-    "辛い": "からい",  # spicy; つらい is mostly written in kana
+    "辛い": "からい", "辛く": "からく",  # spicy; つらい is mostly written in kana
 }
 # 何 is なに before these particles, なん elsewhere.
 _NANI_BEFORE = {"を", "が", "も", "か", "に"}

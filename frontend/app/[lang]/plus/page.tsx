@@ -168,7 +168,7 @@ export default function PlusPage() {
             <li>
               Units 1–{offer.free_units}
               {offer.gift_unit && `, unit ${offer.gift_unit}`}
-              {lang === "ja" && " and all the kana"}, your words and Review
+              {lang === "ja" && " and all the kana"}, your words and your cards
             </li>
             <li>Practice with the pronunciation coach</li>
           </ul>

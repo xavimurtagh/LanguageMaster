@@ -69,7 +69,7 @@ def texts() -> list[str]:
         found |= {w.term for w in g.words if w.term not in plan.TWO_READINGS}
         found |= {p[0] for p in plan.pairs(g.raw.get("phrases", ""))}
     found |= {t.strip() for t in OTHERS.replace("\n", "|").split("|") if t.strip()}
-    found |= {p[0] for t in plan.phrasebook("ja") for p in plan.pairs(t["phrases"])}
+    found |= {text for _, text in plan.book_lines("ja")}
     return sorted(t for t in found if not re.search(r"[A-Za-z…]", t))
 
 

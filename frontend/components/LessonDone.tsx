@@ -5,6 +5,7 @@ import Icon from "@/components/Icon";
 import { COURSES, type CourseCode, coursePath } from "@/lib/course";
 import { lessonHref, play, thenHref } from "@/lib/learn";
 import { BigKeepsake, type Place } from "@/components/Keepsake";
+import { inWords, useCardsToday } from "@/components/CardsToday";
 import { chime } from "@/lib/sfx";
 import type { Course, Lesson, LessonItem, LessonPlace } from "@/lib/types";
 
@@ -103,6 +104,7 @@ export default function LessonDone({
   onRestart: () => void;
 }) {
   useEffect(() => chime("stamp"), []);
+  const today = useCardsToday(course);
   const stamped = place?.stamped_now ?? false;
   const where = lesson.unit?.title ?? lesson.title;
   const story = lesson.story;
@@ -118,6 +120,8 @@ export default function LessonDone({
       : stamped ? "Set complete" : "Lesson complete";
   // This unit opened Then and now: that comes first, while it's fresh.
   const replay = then && !then.done && whole && then.after === lesson.unit?.id ? then : null;
+
+  const phrases = (today?.new ?? 0) > 0 && place !== null;
 
   return (
     <div className="lesson-done">
@@ -167,7 +171,7 @@ export default function LessonDone({
       <p className="done-facts">
         {cards > 0 && (
           <>
-            {cards} new word{cards === 1 ? "" : "s"} in your <a href={coursePath(course, "/review")}>review deck</a>:
+            {cards} new word{cards === 1 ? "" : "s"} in your <a href={coursePath(course, "/review")}>cards</a>:
             they come back just before you&apos;d forget.{" "}
           </>
         )}
@@ -183,7 +187,14 @@ export default function LessonDone({
             <small>Full speed, no text. See how far you&apos;ve come.</small>
           </a>
         )}
-        <NextStep course={course} unit={lesson.unit?.id} next={next} second={replay !== null} />
+        {/* New phrases go with the lesson: a few minutes now, while the day's words are warm. */}
+        {phrases && (
+          <a className={`button${replay ? "" : " primary"} then-offer`} href={coursePath(course, "/review")}>
+            <span>Then your cards</span>
+            <small>{inWords(today!)}</small>
+          </a>
+        )}
+        <NextStep course={course} unit={lesson.unit?.id} next={next} second={replay !== null || phrases} />
         {missed > 0 && (
           <button onClick={onPractiseMissed}>
             Practise the {missed} you missed

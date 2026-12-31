@@ -23,6 +23,7 @@ from app.course import content  # noqa: E402
 from app.course.goals import GOALS  # noqa: E402
 
 PLAN = BACKEND / "drafts" / "ja" / "plan"
+BOOK = PLAN.parent / "phrasebook.toml"
 LANGS = ("ja",)
 UNIT_WORDS = {"A2": 12, "B1": 20}
 PACK_WORDS = {"A": 20, "B1": 25}
@@ -115,8 +116,14 @@ def cast(lang: str) -> dict[str, str]:
 
 
 @lru_cache(maxsize=None)
-def phrasebook(lang: str) -> tuple[dict, ...]:
-    return tuple(_load(lang, "phrasebook")["topics"])
+def phrasebook(lang: str) -> tuple[content.BookSection, ...]:
+    with open(BOOK, "rb") as f:
+        return tuple(content.Phrasebook.model_validate(tomllib.load(f)).sections)
+
+
+def book_lines(lang: str) -> list[tuple[str, str]]:
+    """Every line of the phrasebook with the section it is in: what you say and what you hear."""
+    return [(s.title_en, x.text) for s in phrasebook(lang) for p in s.phrases for x in (p, *p.hear)]
 
 
 @lru_cache(maxsize=None)
@@ -384,15 +391,12 @@ def check_stories(lang: str) -> list[str]:
 
 def check_phrasebook(lang: str) -> list[str]:
     out, seen = [], [{}, {}]  # in the language, in English
-    for t in phrasebook(lang):
-        for p in pairs(t["phrases"]):
-            if len(p) != 2:
-                out.append(f"{t['title']}: can't read {' | '.join(p)}")
-                continue
-            for text, where in zip(p, seen, strict=True):
+    for section in phrasebook(lang):
+        for p in section.phrases:
+            for text, where in zip((p.text, p.en), seen, strict=True):
                 if text in where:
-                    out.append(f"{t['title']}: “{text}” is already in {where[text]}")
-                where[text] = t["title"]
+                    out.append(f"{section.title_en}: “{text}” is already in {where[text]}")
+                where[text] = section.title_en
     return out
 
 
@@ -400,7 +404,7 @@ def check_sentences(lang: str) -> list[str]:
     """Spanish opens its questions and exclamations; Japanese ends its sentences and is spaced."""
     out = []
     texts = [(u.id, p[0]) for u in planned_units(lang) for p in pairs(u.raw["phrases"])]
-    texts += [(t["title"], p[0]) for t in phrasebook(lang) for p in pairs(t["phrases"])]
+    texts += book_lines(lang)
     for place, text in texts:
         if lang == "es":
             for form in filter(None, in_spain(text)):
@@ -563,7 +567,7 @@ def status() -> str:
                 f"  planned   {len(todo):3} units, {n_units} words",
                 f"            {len(ps):3} word packs, {n_packs} words",
                 f"            {len(planned_stories(lang)):3} stories,"
-                f" {sum(len(lines(t['phrases'])) for t in phrasebook(lang))} phrasebook phrases",
+                f" {sum(len(s.phrases) for s in phrasebook(lang))} phrasebook phrases",
                 f"  together      {len(have) + n_units + n_packs} words"]
         for level in ("A2", "B1"):
             last = max(u.order for u in planned_units(lang) if u.raw["level"] == level)

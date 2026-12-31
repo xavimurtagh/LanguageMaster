@@ -1,0 +1,1823 @@
+# Phrase cards (docs/PHRASES.md): whole sentences people really say, for Review, a few a day. A set opens when the unit
+# `after` has its first lesson done. `words` explains the sentence piece by piece, `swaps` are the same pattern with other words,
+# `cue` is the situation to say it in, and the rest is the picture: where, who (the first one speaks), how they feel,
+# and what is in the bubble. Ids stay: learners' cards point at them.
+# Written by Claude, checked by machine, not read by a native speaker.
+
+[[sets]]
+id = "ja-f01"
+after = 1
+title = "あいさつ"
+title_en = "Greetings"
+
+[[sets.phrases]]
+id = "ja-f01-01"
+text = "すみません。"
+en = "Excuse me. / Sorry."
+words = [["すみません。", "excuse me, sorry"]]
+cue = "You need to get past Mr. Tanaka, who has fallen asleep standing up."
+note = "One word for getting past, calling the waiter, and saying sorry."
+picture = { art = "station", who = ["アナ", "たなか"], mood = "happy", shows = ["zzz", "person-running"] }
+
+[[sets.phrases]]
+id = "ja-f01-02"
+text = "どうも ありがとうございます。"
+en = "Thank you very much."
+words = [["どうも ", "very"], ["ありがとうございます。", "thank you"]]
+cue = "Ken ran after you for two streets with your umbrella."
+swaps = [["ありがとう。", "Thanks. (to a friend)"]]
+picture = { art = "street", who = ["アナ", "けん"], mood = "happy", shows = ["umbrella", "red-heart"] }
+
+[[sets.phrases]]
+id = "ja-f01-03"
+text = "だいじょうぶです。"
+en = "I'm fine. It's OK."
+words = [["だいじょうぶです。", "it's all right"]]
+cue = "You walked into a glass door. Everyone saw."
+swaps = [["だいじょうぶ？", "Are you OK? (to a friend)"]]
+note = "Offered something, it also means \"no, thank you\"."
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "happy", shows = ["door", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "ja-f01-04"
+text = "おねがいします。"
+en = "Please. (when you ask for something)"
+words = [["おねがいします。", "please"]]
+cue = "\"Shall I heat up your rice?\" asks the clerk."
+swaps = [["これ、おねがいします。", "This one, please."]]
+picture = { art = "konbini", who = ["けん", "てんいん"], mood = "happy", shows = ["bento-box", "folded-hands"] }
+
+[[sets.phrases]]
+id = "ja-f01-05"
+text = "どうぞ。"
+en = "Go ahead. / Here you are."
+words = [["どうぞ。", "please, go ahead"]]
+cue = "One seat on the train. The lady has more bags than hands."
+note = "Said while you offer something: a seat, a cake, the door."
+picture = { art = "station", who = ["けん", "おかあさん"], mood = "happy", shows = ["seat", "palm-up-hand"] }
+
+[[sets.phrases]]
+id = "ja-f01-06"
+text = "どういたしまして。"
+en = "You're welcome."
+words = [["どういたしまして。", "you're welcome"]]
+cue = "You gave her your seat. She thanks you for the third time."
+note = "People also just say *いえいえ*."
+picture = { art = "station", who = ["けん", "おかあさん"], mood = "happy", shows = ["seat", "smiling-face-with-smiling-eyes"] }
+
+[[sets.phrases]]
+id = "ja-f01-07"
+text = "ごめんなさい。"
+en = "I'm sorry."
+words = [["ごめんなさい。", "I'm sorry"]]
+cue = "You ate Yumi's pudding. It had her name on it."
+swaps = [["ごめん。", "Sorry. (to a friend)"]]
+picture = { art = "home", who = ["けん", "ゆみ"], mood = "sad", shows = ["custard", "downcast-face-with-sweat"] }
+
+[[sets.phrases]]
+id = "ja-f01-08"
+text = "おやすみなさい。"
+en = "Good night."
+words = [["おやすみなさい。", "good night"]]
+cue = "The film's over. Everybody's yawning."
+swaps = [["おやすみ。", "Night! (to a friend)"]]
+picture = { art = "home", time = "night", who = ["アナ", "ゆみ"], mood = "tired", shows = ["crescent-moon", "bed"] }
+
+[[sets.phrases]]
+id = "ja-f01-09"
+text = "いただきます。"
+en = "(said before you eat)"
+words = [["いただきます。", "I receive"]]
+cue = "The noodles are here. Hands together."
+note = "And afterwards: *ごちそうさまでした*."
+picture = { art = "cafe", who = ["ゆみ", "けん"], mood = "happy", shows = ["steaming-bowl", "folded-hands"] }
+
+[[sets.phrases]]
+id = "ja-f01-10"
+text = "また あした。"
+en = "See you tomorrow."
+words = [["また ", "again"], ["あした。", "tomorrow"]]
+cue = "You leave the office. You'll be back in fourteen hours."
+swaps = [["じゃあ、また。", "See you, then."]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "happy", shows = ["waving-hand", "sunrise"] }
+
+[[sets]]
+id = "ja-f02"
+after = 2
+title = "はい、いいえ"
+title_en = "Yes and no"
+
+[[sets.phrases]]
+id = "ja-f02-01"
+text = "はい、そうです。"
+en = "Yes, that's right."
+words = [["はい、", "yes"], ["そうです。", "it is so"]]
+cue = "\"Are you Ana?\" She's holding a sign with your name on it."
+swaps = [["そうですか。", "I see. Is that so?"]]
+note = "Agreeing with anything said about you."
+picture = { art = "station", who = ["アナ", "ゆみ"], mood = "happy", shows = ["placard", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "ja-f02-02"
+text = "いいえ、ちがいます。"
+en = "No, that's not right."
+words = [["いいえ、", "no"], ["ちがいます。", "it differs"]]
+cue = "\"Are you Mr. Sato?\" You're Ana."
+swaps = [["ちがいます。", "That's wrong."]]
+picture = { art = "hotel", who = ["アナ", "フロント"], mood = "unsure", shows = ["cross-mark", "name-badge"] }
+
+[[sets.phrases]]
+id = "ja-f02-03"
+text = "わかりました。"
+en = "I see. Got it."
+words = [["わかりました。", "understood"]]
+cue = "The hotel explains the bath rules. You mustn't bring the duck."
+swaps = [["わかった。", "Got it. (to a friend)"]]
+picture = { art = "hotel", who = ["アナ", "フロント"], mood = "happy", shows = ["duck", "ok-hand"] }
+
+[[sets.phrases]]
+id = "ja-f02-04"
+text = "わかりません。"
+en = "I don't understand."
+words = [["わかりません。", "not understood"]]
+cue = "The machine has forty buttons. All of them talk."
+swaps = [["よくわかりません。", "I don't really understand."]]
+picture = { art = "station", who = ["アナ", "えきいん"], mood = "unsure", shows = ["ticket", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f02-05"
+text = "ほんとうですか。"
+en = "Really?"
+words = [["ほんとうですか。", "is it true"]]
+cue = "\"My cat is older than I am,\" says Mr. Tanaka."
+swaps = [["ほんとう？", "Really? (to a friend)"]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "shock", shows = ["cat", "flushed-face"] }
+
+[[sets.phrases]]
+id = "ja-f02-06"
+text = "そうですね。"
+en = "Yes, isn't it? / Let me see…"
+words = [["そうですね。", "it is so, isn't it"]]
+cue = "\"It's cold today, isn't it?\" The only possible answer."
+note = "Drawn out, *そうですねえ…*, it gives you time to think."
+picture = { art = "street", time = "morning", who = ["アナ", "たなか"], mood = "happy", shows = ["snowflake", "scarf"] }
+
+[[sets.phrases]]
+id = "ja-f02-07"
+text = "いいですね。"
+en = "That sounds good."
+words = [["いいですね。", "it's good, isn't it"]]
+cue = "\"Ramen?\" says Ken. It's as if he could read minds."
+swaps = [["いいね。", "Nice! (to a friend)"]]
+picture = { art = "street", who = ["アナ", "けん"], mood = "happy", shows = ["steaming-bowl", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "ja-f02-08"
+text = "もちろんです。"
+en = "Of course."
+words = [["もちろんです。", "of course"]]
+cue = "\"Do you like sushi?\" What a question."
+swaps = [["もちろん！", "Of course! (to a friend)"]]
+picture = { art = "cafe", who = ["アナ", "ゆみ"], mood = "happy", shows = ["sushi", "hundred-points"] }
+
+[[sets.phrases]]
+id = "ja-f02-09"
+text = "どうしてですか。"
+en = "Why?"
+words = [["どうして", "why"], ["ですか。", "is it"]]
+cue = "The meeting is on Sunday. At six. In the park."
+swaps = [["どうして？", "Why? (to a friend)"]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "shock", shows = ["calendar", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f02-10"
+text = "わたしもです。"
+en = "Me too."
+words = [["わたしも", "I too"], ["です。", "am"]]
+cue = "\"I'm new here.\" So are you!"
+swaps = [["わたしも！", "Me too! (to a friend)"]]
+picture = { art = "office", who = ["アナ", "けん"], mood = "happy", shows = ["raising-hands", "japanese-symbol-for-beginner"] }
+
+[[sets]]
+id = "ja-f03"
+after = 3
+title = "これ、なに？"
+title_en = "What's this?"
+
+[[sets.phrases]]
+id = "ja-f03-01"
+text = "これは なんですか。"
+en = "What is this?"
+words = [["これは ", "this (topic)"], ["なんですか。", "what is it"]]
+cue = "It came in a box. It has a face."
+swaps = [["それはなんですか。", "What's that?"]]
+picture = { art = "home", who = ["アナ", "ゆみ"], mood = "unsure", shows = ["package", "oden"] }
+
+[[sets.phrases]]
+id = "ja-f03-02"
+text = "これを ください。"
+en = "This one, please."
+words = [["これを ", "this (object)"], ["ください。", "please give me"]]
+cue = "You can't read the menu, but you have a finger."
+swaps = [["おみずをください。", "Some water, please."]]
+note = "*…を ください*: any thing you'd like."
+picture = { art = "cafe", who = ["アナ", "てんいん"], mood = "happy", shows = ["index-pointing-up", "steaming-bowl"] }
+
+[[sets.phrases]]
+id = "ja-f03-03"
+text = "トイレは どこですか。"
+en = "Where's the restroom?"
+words = [["トイレは ", "toilet (topic)"], ["どこですか。", "where is it"]]
+cue = "Three green teas. Very big ones."
+swaps = [["えきはどこですか。", "Where's the station?"]]
+note = "*…は どこですか*: finds anything."
+picture = { art = "cafe", who = ["アナ", "てんいん"], mood = "unsure", shows = ["toilet", "teacup-without-handle"] }
+
+[[sets.phrases]]
+id = "ja-f03-04"
+text = "だれですか。"
+en = "Who is it?"
+words = [["だれですか。", "who is it"]]
+cue = "Somebody rings your bell at eleven at night."
+swaps = [["あれはだれですか。", "Who's that over there?"]]
+picture = { art = "home", time = "night", who = ["アナ"], mood = "shock", shows = ["bell", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f03-05"
+text = "わたしのです。"
+en = "It's mine."
+words = [["わたしのです。", "it's mine"]]
+cue = "Two identical umbrellas, one of them dry. You reach for it."
+swaps = [["ゆみさんのです。", "It's Yumi's."]]
+picture = { art = "konbini", who = ["アナ", "けん"], mood = "happy", shows = ["closed-umbrella", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "ja-f03-06"
+text = "はい、どうぞ。"
+en = "Here you are."
+words = [["はい、", "yes"], ["どうぞ。", "go ahead"]]
+cue = "Yumi asks for a pen. You have eleven."
+swaps = [["おちゃ、どうぞ。", "Have some tea."]]
+picture = { art = "office", who = ["アナ", "ゆみ"], mood = "happy", shows = ["pen", "palm-up-hand"] }
+
+[[sets.phrases]]
+id = "ja-f03-07"
+text = "どれですか。"
+en = "Which one?"
+words = [["どれですか。", "which one is it"]]
+cue = "\"My suitcase is the black one.\" There are fifty."
+swaps = [["これですか。", "This one?"]]
+picture = { art = "station", who = ["えきいん", "アナ"], mood = "unsure", shows = ["luggage", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f03-08"
+text = "ここです。"
+en = "It's here."
+words = [["ここです。", "here it is"]]
+cue = "\"Where's the café?\" You're leaning on its door."
+swaps = [["あそこです。", "It's over there."]]
+picture = { art = "street", who = ["けん", "アナ"], mood = "happy", shows = ["round-pushpin", "hot-beverage"] }
+
+[[sets.phrases]]
+id = "ja-f03-09"
+text = "いいですか。"
+en = "Is it OK? May I?"
+words = [["いいです", "good"], ["か。", "(question)"]]
+cue = "The last piece of cake. You already have the fork in your hand."
+swaps = [["これでいいですか。", "Is this all right?"]]
+picture = { art = "home", who = ["けん", "ゆみ"], mood = "happy", shows = ["shortcake", "fork-and-knife"] }
+
+[[sets.phrases]]
+id = "ja-f03-10"
+text = "なんでも ないです。"
+en = "It's nothing."
+words = [["なんでも ", "anything"], ["ないです。", "there isn't"]]
+cue = "\"Why are you laughing?\" He has rice on his nose."
+swaps = [["なんでもない。", "It's nothing. (to a friend)"]]
+picture = { art = "cafe", who = ["ゆみ", "けん"], mood = "happy", shows = ["rice-ball", "face-with-hand-over-mouth"] }
+
+[[sets]]
+id = "ja-f04"
+after = 4
+title = "おみせで"
+title_en = "In the shop"
+
+[[sets.phrases]]
+id = "ja-f04-01"
+text = "いくらですか。"
+en = "How much is it?"
+words = [["いくらですか。", "how much is it"]]
+cue = "A melon in a wooden box. With a ribbon."
+swaps = [["これはいくらですか。", "How much is this?"]]
+picture = { art = "street", who = ["アナ", "てんいん"], mood = "shock", shows = ["melon", "yen-banknote"] }
+
+[[sets.phrases]]
+id = "ja-f04-02"
+text = "もういちど おねがいします。"
+en = "Once more, please."
+words = [["もういちど ", "once more"], ["おねがいします。", "please"]]
+cue = "The clerk said it at the speed of light."
+swaps = [["もういちど。", "Again!"]]
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "unsure", shows = ["ear", "repeat-button"] }
+
+[[sets.phrases]]
+id = "ja-f04-03"
+text = "コーヒーを おねがいします。"
+en = "A coffee, please."
+words = [["コーヒーを ", "coffee (object)"], ["おねがいします。", "please"]]
+cue = "It's morning, and you haven't fully arrived yet."
+swaps = [["おかいけいをおねがいします。", "The check, please."]]
+picture = { art = "cafe", time = "morning", who = ["けん", "てんいん"], mood = "tired", shows = ["hot-beverage", "folded-hands"] }
+
+[[sets.phrases]]
+id = "ja-f04-04"
+text = "これと これ。"
+en = "This one and this one."
+words = [["これと ", "this and"], ["これ。", "this"]]
+cue = "The bakery. Your willpower stayed at home."
+swaps = [["パンとコーヒー。", "Bread and coffee."]]
+picture = { art = "cafe", who = ["アナ", "てんいん"], mood = "happy", shows = ["croissant", "melon"] }
+
+[[sets.phrases]]
+id = "ja-f04-05"
+text = "ふくろは いりません。"
+en = "I don't need a bag."
+words = [["ふくろは ", "bag (topic)"], ["いりません。", "I don't need"]]
+cue = "One rice ball. You have a pocket."
+swaps = [["いりません。", "I don't need it."]]
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "happy", shows = ["shopping-bags", "cross-mark"] }
+
+[[sets.phrases]]
+id = "ja-f04-06"
+text = "カードで いいですか。"
+en = "Can I pay by card?"
+words = [["カードで ", "by card"], ["いいですか。", "is it OK"]]
+cue = "You're holding ten coins, and nine of them are from another country."
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "unsure", shows = ["credit-card", "coin"] }
+
+[[sets.phrases]]
+id = "ja-f04-07"
+text = "ちょっと まって ください。"
+en = "One moment, please."
+words = [["ちょっと ", "a little"], ["まって ", "wait"], ["ください。", "please"]]
+cue = "You're looking for your wallet. In the third bag."
+swaps = [["まって！", "Wait! (to a friend)"]]
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "unsure", shows = ["purse", "hourglass-not-done"] }
+
+[[sets.phrases]]
+id = "ja-f04-08"
+text = "それだけです。"
+en = "That's all."
+words = [["それだけです。", "only that"]]
+cue = "One battery. You came for the week's shopping."
+swaps = [["これだけです。", "Just this."]]
+picture = { art = "konbini", who = ["けん", "てんいん"], mood = "happy", shows = ["battery", "shopping-cart"] }
+
+[[sets.phrases]]
+id = "ja-f04-09"
+text = "おいしいです。"
+en = "It's delicious."
+words = [["おいしい", "tasty"], ["です。", "is"]]
+cue = "You don't know what it is. You don't want to know. You want more."
+swaps = [["とてもおいしいです。", "It's very good."]]
+picture = { art = "cafe", who = ["アナ", "てんいん"], mood = "happy", shows = ["octopus", "face-savoring-food"] }
+
+[[sets.phrases]]
+id = "ja-f04-10"
+text = "ごちそうさまでした。"
+en = "Thank you for the meal."
+words = [["ごちそうさまでした。", "it was a feast"]]
+cue = "You leave the little restaurant. The cook looks up."
+picture = { art = "cafe", who = ["アナ", "てんいん"], mood = "happy", shows = ["steaming-bowl", "folded-hands"] }
+
+[[sets]]
+id = "ja-f05"
+after = 5
+title = "じかん"
+title_en = "Time"
+
+[[sets.phrases]]
+id = "ja-f05-01"
+text = "いま 何時ですか。"
+en = "What time is it now?"
+words = [["いま ", "now"], ["何時ですか。", "what time is it"]]
+cue = "You wake up on the train. Everyone else has left it."
+swaps = [["何時からですか。", "From what time?"]]
+picture = { art = "station", who = ["アナ", "えきいん"], mood = "shock", shows = ["mantelpiece-clock", "train"] }
+
+[[sets.phrases]]
+id = "ja-f05-02"
+text = "もう じかんです。"
+en = "It's time."
+words = [["もう ", "already"], ["じかんです。", "it's time"]]
+cue = "The bus is outside. Ken is still choosing socks."
+swaps = [["三時です。", "It's three o'clock."]]
+picture = { art = "home", who = ["ゆみ", "けん"], mood = "angry", shows = ["bus", "socks"] }
+
+[[sets.phrases]]
+id = "ja-f05-03"
+text = "まだです。"
+en = "Not yet."
+words = [["まだです。", "not yet"]]
+cue = "\"Is the rice ready?\" He asks every minute."
+swaps = [["まだ？", "Not yet? (to a friend)"]]
+picture = { art = "home", who = ["おかあさん", "けん"], mood = "happy", shows = ["cooked-rice", "hourglass-not-done"] }
+
+[[sets.phrases]]
+id = "ja-f05-04"
+text = "いま 行きます。"
+en = "I'm coming."
+words = [["いま ", "now"], ["行きます。", "I go"]]
+cue = "Dinner's ready. They've called you twice."
+swaps = [["えきに行きます。", "I'm going to the station."]]
+picture = { art = "home", who = ["けん", "おかあさん"], mood = "happy", shows = ["running-shoe", "fork-and-knife-with-plate"] }
+
+[[sets.phrases]]
+id = "ja-f05-05"
+text = "いってきます。"
+en = "(said when you leave home)"
+words = [["いってきます。", "I go and come back"]]
+cue = "Shoes on, bag, door."
+swaps = [["いってらっしゃい。", "(the answer: go, and come back)"]]
+picture = { art = "doorstep", time = "morning", who = ["けん", "おかあさん"], mood = "happy", shows = ["house", "backpack"] }
+
+[[sets.phrases]]
+id = "ja-f05-06"
+text = "ただいま。"
+en = "I'm home!"
+words = [["ただいま。", "just now"]]
+cue = "You open the door. It smells of curry."
+swaps = [["おかえりなさい。", "Welcome home."]]
+note = "The answer is *おかえりなさい*."
+picture = { art = "doorstep", time = "night", who = ["けん", "おかあさん"], mood = "happy", shows = ["house", "curry-rice"] }
+
+[[sets.phrases]]
+id = "ja-f05-07"
+text = "何を 食べますか。"
+en = "What will you have?"
+words = [["何を ", "what (object)"], ["食べますか。", "do you eat"]]
+cue = "The menu has a hundred and twelve pages."
+swaps = [["何を飲みますか。", "What would you like to drink?"]]
+picture = { art = "cafe", who = ["ゆみ", "アナ"], mood = "happy", shows = ["open-book", "sushi"] }
+
+[[sets.phrases]]
+id = "ja-f05-08"
+text = "おなかが すきました。"
+en = "I'm hungry."
+words = [["おなかが ", "belly (subject)"], ["すきました。", "got empty"]]
+cue = "Your stomach just spoke in the middle of the meeting."
+swaps = [["のどがかわきました。", "I'm thirsty."]]
+picture = { art = "office", who = ["けん", "たなか"], mood = "sad", shows = ["rice-ball", "speaker-high-volume"] }
+
+[[sets.phrases]]
+id = "ja-f05-09"
+text = "あさごはんを 食べません。"
+en = "I don't eat breakfast."
+words = [["あさごはんを ", "breakfast (object)"], ["食べません。", "I don't eat"]]
+cue = "It's six o'clock. They put a whole fish in front of you."
+swaps = [["にくを食べません。", "I don't eat meat."]]
+picture = { art = "hotel", time = "morning", who = ["アナ", "フロント"], mood = "tired", shows = ["fish", "sunrise"] }
+
+[[sets.phrases]]
+id = "ja-f05-10"
+text = "はやく！"
+en = "Hurry!"
+words = [["はやく！", "quickly"]]
+cue = "The doors are closing."
+swaps = [["はやくおきます。", "I get up early."]]
+picture = { art = "station", who = ["ゆみ", "けん"], mood = "shock", shows = ["train", "person-running"] }
+
+[[sets]]
+id = "ja-f06"
+after = 5
+title = "まいにちの ことば"
+title_en = "Said every day"
+
+[[sets.phrases]]
+id = "ja-f06-01"
+text = "おかえりなさい。"
+en = "Welcome home."
+words = [["おかえりなさい。", "you came back"]]
+cue = "Ken comes in, soaked, with half an umbrella."
+swaps = [["おかえり！", "You're home!"]]
+picture = { art = "home", who = ["おかあさん", "けん"], mood = "happy", shows = ["house", "umbrella-with-rain-drops"] }
+
+[[sets.phrases]]
+id = "ja-f06-02"
+text = "いってらっしゃい。"
+en = "Have a good day."
+words = [["いってらっしゃい。", "go and come back"]]
+cue = "He's leaving. In his slippers. Say it anyway."
+picture = { art = "doorstep", time = "morning", who = ["おかあさん", "けん"], mood = "happy", shows = ["backpack", "waving-hand"] }
+
+[[sets.phrases]]
+id = "ja-f06-03"
+text = "おつかれさまです。"
+en = "Good work today."
+words = [["おつかれさまです。", "you must be tired"]]
+cue = "Six o'clock. You pass a colleague in the corridor."
+swaps = [["おつかれさまでした。", "Thanks for your work today."]]
+note = "There's no English for it. At work it's hello, thank you and goodbye."
+picture = { art = "office", who = ["アナ", "たなか"], mood = "tired", shows = ["briefcase", "waving-hand"] }
+
+[[sets.phrases]]
+id = "ja-f06-04"
+text = "よろしくおねがいします。"
+en = "Thank you in advance. / Pleased to meet you."
+words = [["よろしくおねがいします。", "please treat me well"]]
+cue = "Your first day. Everyone's looking at you, and you're holding a plant."
+picture = { art = "office", time = "morning", who = ["アナ", "たなか"], mood = "happy", shows = ["potted-plant", "person-bowing"] }
+
+[[sets.phrases]]
+id = "ja-f06-05"
+text = "もしもし。"
+en = "Hello? (on the phone)"
+words = [["もしもし。", "hello"]]
+cue = "The phone rings. You don't know the number."
+swaps = [["もしもし、アナです。", "Hello, this is Ana."]]
+note = "Only on the phone, or to see if someone's listening."
+picture = { art = "home", who = ["アナ"], mood = "unsure", shows = ["telephone-receiver", "ear"] }
+
+[[sets.phrases]]
+id = "ja-f06-06"
+text = "だいじょうぶですか。"
+en = "Are you all right?"
+words = [["だいじょうぶですか。", "is it all right"]]
+cue = "Mr. Tanaka is lying on the meeting table."
+picture = { art = "office", who = ["アナ", "たなか"], mood = "shock", shows = ["knocked-out-face", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f06-07"
+text = "そろそろ かえります。"
+en = "I should be going."
+words = [["そろそろ ", "soon, about time"], ["かえります。", "I return"]]
+cue = "The guests are yawning. You're the guest."
+picture = { art = "home", time = "night", who = ["アナ", "ゆみ"], mood = "tired", shows = ["yawning-face", "house"] }
+
+[[sets.phrases]]
+id = "ja-f06-08"
+text = "ねむいです。"
+en = "I'm sleepy."
+words = [["ねむいです。", "sleepy"]]
+cue = "The slides have been the same gray for an hour."
+swaps = [["ねむい！", "I'm so sleepy!"]]
+picture = { art = "office", who = ["けん"], mood = "tired", shows = ["zzz", "desktop-computer"] }
+
+[[sets.phrases]]
+id = "ja-f06-09"
+text = "もう ねます。"
+en = "I'm going to bed."
+words = [["もう ", "already"], ["ねます。", "I sleep"]]
+cue = "It's nine o'clock. You're thirty. Nobody can stop you."
+swaps = [["十時にねます。", "I go to bed at ten."]]
+picture = { art = "home", time = "night", who = ["けん", "ゆみ"], mood = "tired", shows = ["bed", "crescent-moon"] }
+
+[[sets.phrases]]
+id = "ja-f06-10"
+text = "やった！"
+en = "Yes! I did it!"
+words = [["やった！", "did it"]]
+cue = "The machine finally let go of the teddy bear. It cost you 4,000 yen."
+picture = { art = "party", who = ["アナ", "けん"], mood = "happy", shows = ["teddy-bear", "party-popper"] }
+
+[[sets]]
+id = "ja-f07"
+after = 6
+title = "どこですか"
+title_en = "Where is it?"
+
+[[sets.phrases]]
+id = "ja-f07-01"
+text = "どこに ありますか。"
+en = "Where is it?"
+words = [["どこに ", "where at"], ["ありますか。", "is there"]]
+cue = "You've been looking for the bath for ten minutes. In a bathrobe."
+swaps = [["コンビニはどこにありますか。", "Where is there a convenience store?"]]
+note = "*あります* for things, *います* for people and animals."
+picture = { art = "hotel", who = ["アナ", "フロント"], mood = "unsure", shows = ["hot-springs", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f07-02"
+text = "ここに います。"
+en = "I'm here."
+words = [["ここに ", "here"], ["います。", "I am"]]
+cue = "They're all calling your name. You're behind the plant."
+swaps = [["どこにいますか。", "Where are you?"]]
+picture = { art = "party", who = ["けん", "ゆみ"], mood = "happy", shows = ["potted-plant", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "ja-f07-03"
+text = "だれも いません。"
+en = "There's nobody here."
+words = [["だれも ", "nobody"], ["いません。", "is not there"]]
+cue = "The party starts at seven. It's seven."
+swaps = [["何もありません。", "There's nothing."]]
+picture = { art = "party", who = ["アナ"], mood = "sad", shows = ["balloon", "mantelpiece-clock"] }
+
+[[sets.phrases]]
+id = "ja-f07-04"
+text = "だれか いますか。"
+en = "Is anybody there?"
+words = [["だれか ", "somebody"], ["いますか。", "is there"]]
+cue = "The inn's front desk is empty. There's a cat on it."
+swaps = [["何かありますか。", "Is there anything?"]]
+picture = { art = "hotel", time = "night", who = ["アナ"], mood = "unsure", shows = ["bellhop-bell", "cat"] }
+
+[[sets.phrases]]
+id = "ja-f07-05"
+text = "まっすぐ 行って ください。"
+en = "Go straight ahead, please."
+words = [["まっすぐ ", "straight"], ["行って ", "go"], ["ください。", "please"]]
+cue = "The taxi driver looks at you in the mirror."
+swaps = [["みぎに行ってください。", "Go right, please."]]
+picture = { art = "street", who = ["アナ"], mood = "unsure", shows = ["taxi", "up-arrow"] }
+
+[[sets.phrases]]
+id = "ja-f07-06"
+text = "こっちです。"
+en = "It's this way."
+words = [["こっちです。", "this way"]]
+cue = "You know the shortcut. Nobody trusts you."
+swaps = [["あっちです。", "It's that way."]]
+picture = { art = "street", who = ["けん", "アナ"], mood = "happy", shows = ["index-pointing-up", "right-arrow"] }
+
+[[sets.phrases]]
+id = "ja-f07-07"
+text = "ちかいですか。"
+en = "Is it near?"
+words = [["ちかいですか。", "is it near"]]
+cue = "It's raining and your shoes are made of paper."
+swaps = [["とおいですか。", "Is it far?"]]
+picture = { art = "street", who = ["アナ", "ゆみ"], mood = "unsure", shows = ["cloud-with-rain", "footprints"] }
+
+[[sets.phrases]]
+id = "ja-f07-08"
+text = "みちに まよいました。"
+en = "I'm lost."
+words = [["みちに ", "road at"], ["まよいました。", "got lost"]]
+cue = "You've passed the same vending machine four times."
+picture = { art = "street", time = "night", who = ["アナ"], mood = "sad", shows = ["world-map", "cup-with-straw"] }
+
+[[sets.phrases]]
+id = "ja-f07-09"
+text = "その 前です。"
+en = "It's in front of that."
+words = [["その ", "that"], ["前です。", "in front"]]
+cue = "\"Where's the bus stop?\" Behind you there's a pink elephant."
+swaps = [["えきの前です。", "It's in front of the station."]]
+picture = { art = "street", who = ["けん", "アナ"], mood = "happy", shows = ["elephant", "bus-stop"] }
+
+[[sets.phrases]]
+id = "ja-f07-10"
+text = "ありますか。"
+en = "Do you have any?"
+words = [["あります", "there is"], ["か。", "(question)"]]
+cue = "\"Umbrellas…?\" The rain has started and so has the queue."
+swaps = [["みずはありますか。", "Do you have water?"]]
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "unsure", shows = ["umbrella", "cloud-with-rain"] }
+
+[[sets]]
+id = "ja-f08"
+after = 7
+title = "すき！"
+title_en = "I like it!"
+
+[[sets.phrases]]
+id = "ja-f08-01"
+text = "すきです。"
+en = "I like it."
+words = [["すきです。", "it is liked"]]
+cue = "Eel, seaweed, plum. Everyone's waiting for your face."
+swaps = [["ねこがすきです。", "I like cats."], ["うみがすきです。", "I like the sea."]]
+note = "*…が すきです*. Said to a person, it means \"I'm in love with you\"."
+picture = { art = "cafe", who = ["アナ", "ゆみ"], mood = "happy", shows = ["sushi", "smiling-face-with-heart-eyes"] }
+
+[[sets.phrases]]
+id = "ja-f08-02"
+text = "だいすき！"
+en = "I love it!"
+words = [["だいすき！", "greatly liked"]]
+cue = "A present. It's a hat with ears."
+swaps = [["だいすきです。", "I love it."]]
+picture = { art = "party", who = ["アナ", "ゆみ"], mood = "happy", shows = ["wrapped-gift", "red-heart"] }
+
+[[sets.phrases]]
+id = "ja-f08-03"
+text = "あまり すきじゃないです。"
+en = "I don't like it much."
+words = [["あまり ", "not much"], ["すきじゃないです。", "not liked"]]
+cue = "Ken made a sandwich. With custard and tuna."
+picture = { art = "home", who = ["ゆみ", "けん"], mood = "unsure", shows = ["sandwich", "thumbs-down"] }
+
+[[sets.phrases]]
+id = "ja-f08-04"
+text = "すごい！"
+en = "Wow! Amazing!"
+words = [["すごい！", "amazing"]]
+cue = "Mr. Tanaka takes off his jacket. He juggles."
+swaps = [["すごいですね。", "That's amazing."]]
+picture = { art = "party", who = ["アナ", "たなか"], mood = "shock", shows = ["star-struck", "red-apple"] }
+
+[[sets.phrases]]
+id = "ja-f08-05"
+text = "かわいい！"
+en = "How cute!"
+words = [["かわいい！", "cute"]]
+cue = "The cake looks at you. It's a panda."
+swaps = [["かわいいですね。", "It's cute, isn't it?"]]
+picture = { art = "cafe", who = ["ゆみ", "アナ"], mood = "happy", shows = ["panda", "shortcake"] }
+
+[[sets.phrases]]
+id = "ja-f08-06"
+text = "高いですね。"
+en = "It's expensive, isn't it?"
+words = [["高いですね。", "it's expensive, isn't it"]]
+cue = "One strawberry. One."
+swaps = [["安いですね。", "It's cheap, isn't it?"]]
+note = "*ね* asks the other person to agree."
+picture = { art = "street", who = ["アナ", "てんいん"], mood = "shock", shows = ["strawberry", "yen-banknote"] }
+
+[[sets.phrases]]
+id = "ja-f08-07"
+text = "もう すこし。"
+en = "A little more."
+words = [["もう ", "more"], ["すこし。", "a little"]]
+cue = "They're pouring your tea. Your glass is as big as a bucket."
+swaps = [["もういい。", "That's enough."]]
+picture = { art = "cafe", who = ["けん", "ゆみ"], mood = "happy", shows = ["teapot", "pinching-hand"] }
+
+[[sets.phrases]]
+id = "ja-f08-08"
+text = "どんな 本ですか。"
+en = "What kind of book is it?"
+words = [["どんな ", "what kind of"], ["本ですか。", "book is it"]]
+cue = "Mr. Tanaka is reading and crying."
+swaps = [["どんな人ですか。", "What's he like?"]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "unsure", shows = ["open-book", "crying-face"] }
+
+[[sets.phrases]]
+id = "ja-f08-09"
+text = "これが いいです。"
+en = "I want this one."
+words = [["これが ", "this (subject)"], ["いいです。", "is good"]]
+cue = "Twenty umbrellas. One has frogs on it."
+swaps = [["これでいいです。", "This one will do."]]
+note = "*が* it's the one I want; *で* I'll settle for it."
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "happy", shows = ["umbrella", "frog"] }
+
+[[sets.phrases]]
+id = "ja-f08-10"
+text = "おもしろいですね。"
+en = "That's interesting. / That's funny."
+words = [["おもしろいですね。", "it's interesting, isn't it"]]
+cue = "Your colleague collects traffic signs. He has photos."
+swaps = [["おもしろい！", "Ha, that's funny!"]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "happy", shows = ["stop-sign", "camera"] }
+
+[[sets]]
+id = "ja-f09"
+after = 8
+title = "かいもの"
+title_en = "Shopping"
+
+[[sets.phrases]]
+id = "ja-f09-01"
+text = "これに します。"
+en = "I'll take this one."
+words = [["これに ", "to this"], ["します。", "I do"]]
+cue = "You came for socks. You're holding a samurai helmet."
+swaps = [["コーヒーにします。", "I'll have coffee."]]
+note = "The words for deciding: in shops and at the table."
+picture = { art = "street", who = ["アナ", "てんいん"], mood = "happy", shows = ["shopping-bags", "crown"] }
+
+[[sets.phrases]]
+id = "ja-f09-02"
+text = "みて いるだけです。"
+en = "I'm just looking."
+words = [["みて ", "looking"], ["いるだけです。", "only"]]
+cue = "You touched one scarf. She's already wrapping it."
+picture = { art = "street", who = ["アナ", "てんいん"], mood = "unsure", shows = ["scarf", "eyes"] }
+
+[[sets.phrases]]
+id = "ja-f09-03"
+text = "一つ ください。"
+en = "One, please."
+words = [["一つ ", "one"], ["ください。", "please give me"]]
+cue = "They're small. They're hot. You'll be back in a minute."
+swaps = [["二つください。", "Two, please."]]
+picture = { art = "street", who = ["けん", "てんいん"], mood = "happy", shows = ["dumpling", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "ja-f09-04"
+text = "もっと 安いのは ありますか。"
+en = "Do you have a cheaper one?"
+words = [["もっと ", "more"], ["安いのは ", "cheap one (topic)"], ["ありますか。", "is there"]]
+cue = "The clock costs more than your apartment."
+swaps = [["もっと大きいのはありますか。", "Do you have a bigger one?"]]
+picture = { art = "street", who = ["アナ", "てんいん"], mood = "shock", shows = ["mantelpiece-clock", "money-with-wings"] }
+
+[[sets.phrases]]
+id = "ja-f09-05"
+text = "ちょっと 高いです。"
+en = "It's a bit expensive."
+words = [["ちょっと ", "a little"], ["高いです。", "expensive"]]
+cue = "A paper fan for forty thousand yen."
+swaps = [["ちょっと小さいです。", "It's a bit small."]]
+picture = { art = "street", who = ["アナ", "てんいん"], mood = "unsure", shows = ["folding-hand-fan", "yen-banknote"] }
+
+[[sets.phrases]]
+id = "ja-f09-06"
+text = "お金が ありません。"
+en = "I don't have any money."
+words = [["お金が ", "money (subject)"], ["ありません。", "there isn't"]]
+cue = "You bought the helmet."
+swaps = [["じかんがありません。", "I don't have time."]]
+picture = { art = "street", who = ["アナ", "ゆみ"], mood = "sad", shows = ["purse", "money-with-wings"] }
+
+[[sets.phrases]]
+id = "ja-f09-07"
+text = "ぜんぶで いくらですか。"
+en = "How much is it all together?"
+words = [["ぜんぶで ", "in total"], ["いくらですか。", "how much is it"]]
+cue = "Your basket needs its own seat on the train."
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "unsure", shows = ["shopping-cart", "receipt"] }
+
+[[sets.phrases]]
+id = "ja-f09-08"
+text = "これも ください。"
+en = "This one too, please."
+words = [["これも ", "this too"], ["ください。", "please give me"]]
+cue = "Next to the register there's chocolate. They know what they're doing."
+swaps = [["わたしもください。", "Me too, please."]]
+picture = { art = "konbini", who = ["けん", "てんいん"], mood = "happy", shows = ["chocolate-bar", "credit-card"] }
+
+[[sets.phrases]]
+id = "ja-f09-09"
+text = "また きます。"
+en = "I'll come again."
+words = [["また ", "again"], ["きます。", "I come"]]
+cue = "The noodles were perfect. The cook bows. You bow. The cook bows."
+picture = { art = "cafe", who = ["アナ", "てんいん"], mood = "happy", shows = ["steaming-bowl", "waving-hand"] }
+
+[[sets.phrases]]
+id = "ja-f09-10"
+text = "プレゼントです。"
+en = "It's a present."
+words = [["プレゼントです。", "it's a present"]]
+cue = "\"For you?\" asks the clerk, and looks at the size of the pajamas."
+swaps = [["ゆみさんにプレゼントです。", "It's a present for Yumi."]]
+picture = { art = "street", who = ["けん", "てんいん"], mood = "happy", shows = ["wrapped-gift", "ribbon"] }
+
+[[sets]]
+id = "ja-f10"
+after = 9
+title = "しゅうまつ"
+title_en = "The weekend"
+
+[[sets.phrases]]
+id = "ja-f10-01"
+text = "いっしょに 行きませんか。"
+en = "Would you like to come with me?"
+words = [["いっしょに ", "together"], ["行きませんか。", "won't you go"]]
+cue = "You have two tickets, and one friend who likes robots."
+swaps = [["いっしょに食べませんか。", "Shall we eat together?"]]
+note = "*…ませんか* leaves the other person room to say no."
+picture = { art = "street", who = ["けん", "アナ"], mood = "happy", shows = ["ticket", "robot"] }
+
+[[sets.phrases]]
+id = "ja-f10-02"
+text = "行きましょう。"
+en = "Let's go."
+words = [["行きましょう。", "let's go"]]
+cue = "Lunchtime. The whole office is standing by the elevator."
+swaps = [["食べましょう。", "Let's eat."]]
+picture = { art = "office", who = ["たなか", "アナ"], mood = "happy", shows = ["elevator", "bento-box"] }
+
+[[sets.phrases]]
+id = "ja-f10-03"
+text = "いいですよ。"
+en = "Sure, OK."
+words = [["いいですよ。", "it's good"]]
+cue = "\"Could you take our photo?\" All nineteen of us?"
+note = "*よ* gives the other person the news: yes, it's fine."
+picture = { art = "street", who = ["アナ", "けん"], mood = "happy", shows = ["camera", "ok-hand"] }
+
+[[sets.phrases]]
+id = "ja-f10-04"
+text = "すみません、ちょっと…"
+en = "I'm sorry, I'm afraid not…"
+words = [["すみません、", "sorry"], ["ちょっと…", "a little"]]
+cue = "\"Karaoke until five in the morning?\" It's Monday."
+swaps = [["日曜日はちょっと…", "Sunday is a bit difficult…"]]
+note = "The sentence stops there on purpose. Everyone understands no."
+picture = { art = "office", who = ["アナ", "けん"], mood = "sad", shows = ["microphone", "mantelpiece-clock"] }
+
+[[sets.phrases]]
+id = "ja-f10-05"
+text = "何を しましたか。"
+en = "What did you do?"
+words = [["何を ", "what (object)"], ["しましたか。", "did you do"]]
+cue = "It's Monday. Ken has sand in his hair and a crab in his bag."
+swaps = [["きのう何をしましたか。", "What did you do yesterday?"]]
+picture = { art = "office", who = ["アナ", "けん"], mood = "shock", shows = ["crab", "beach-with-umbrella"] }
+
+[[sets.phrases]]
+id = "ja-f10-06"
+text = "たのしかったです。"
+en = "It was fun."
+words = [["たのしかったです。", "it was fun"]]
+cue = "Your voice is gone, and somebody has your shoes."
+swaps = [["おいしかったです。", "It was delicious."]]
+note = "*-い* words: *-かった* for the past."
+picture = { art = "party", time = "night", who = ["アナ", "ゆみ"], mood = "happy", shows = ["microphone", "party-popper"] }
+
+[[sets.phrases]]
+id = "ja-f10-07"
+text = "どうでしたか。"
+en = "How was it?"
+words = [["どうでしたか。", "how was it"]]
+cue = "Yumi comes out of the cinema. Her eyes are red."
+swaps = [["えいがはどうでしたか。", "How was the movie?"]]
+picture = { art = "cinema", who = ["けん", "ゆみ"], mood = "unsure", shows = ["film-frames", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f10-08"
+text = "つかれました。"
+en = "I'm tired."
+words = [["つかれました。", "I got tired"]]
+cue = "Four temples, two castles, one wrong bus."
+swaps = [["つかれた！", "I'm exhausted! (to a friend)"]]
+picture = { art = "street", who = ["アナ", "けん"], mood = "tired", shows = ["japanese-castle", "sweat-droplets"] }
+
+[[sets.phrases]]
+id = "ja-f10-09"
+text = "うちに かえります。"
+en = "I'm going home."
+words = [["うちに ", "home to"], ["かえります。", "I return"]]
+cue = "The fourth karaoke bar. You've heard that song."
+swaps = [["もうかえります。", "I'm leaving now."]]
+picture = { art = "party", time = "night", who = ["アナ", "けん"], mood = "tired", shows = ["house", "microphone"] }
+
+[[sets.phrases]]
+id = "ja-f10-10"
+text = "また らいしゅう。"
+en = "See you next week."
+words = [["また ", "again"], ["らいしゅう。", "next week"]]
+cue = "Friday, six o'clock. Mr. Tanaka almost smiles."
+swaps = [["また月曜日に。", "See you on Monday."]]
+picture = { art = "office", who = ["たなか", "アナ"], mood = "happy", shows = ["calendar", "waving-hand"] }
+
+[[sets]]
+id = "ja-f11"
+after = 9
+title = "どうですか"
+title_en = "How is it?"
+
+[[sets.phrases]]
+id = "ja-f11-01"
+text = "どうですか。"
+en = "How is it?"
+words = [["どうですか。", "how is it"]]
+cue = "Mom made soup. She hasn't blinked."
+swaps = [["コーヒーはどうですか。", "How about a coffee?"]]
+note = "Also the way to offer something."
+picture = { art = "home", who = ["おかあさん", "けん"], mood = "unsure", shows = ["pot-of-food", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f11-02"
+text = "あついです！"
+en = "It's hot!"
+words = [["あついです！", "it's hot"]]
+cue = "The dumplings have just come out. You didn't wait."
+picture = { art = "street", who = ["けん", "てんいん"], mood = "shock", shows = ["dumpling", "fire"] }
+
+[[sets.phrases]]
+id = "ja-f11-03"
+text = "からい！"
+en = "It's spicy!"
+words = [["からい！", "spicy"]]
+cue = "\"Only a little,\" they said."
+swaps = [["からいですか。", "Is it spicy?"]]
+picture = { art = "cafe", who = ["アナ", "けん"], mood = "shock", shows = ["hot-pepper", "glass-of-milk"] }
+
+[[sets.phrases]]
+id = "ja-f11-04"
+text = "もう いいです。"
+en = "That's enough, thank you."
+words = [["もう ", "already"], ["いいです。", "it's good"]]
+cue = "They're filling your plate for the fourth time."
+swaps = [["けっこうです。", "No, thank you. (more formal)"]]
+picture = { art = "home", who = ["アナ", "おかあさん"], mood = "tired", shows = ["cooked-rice", "raised-hand"] }
+
+[[sets.phrases]]
+id = "ja-f11-05"
+text = "おなかが いっぱいです。"
+en = "I'm full."
+words = [["おなかが ", "belly (subject)"], ["いっぱいです。", "is full"]]
+cue = "Eleven little dishes. You ate them all to be polite."
+picture = { art = "hotel", who = ["アナ", "フロント"], mood = "tired", shows = ["bento-box", "balloon"] }
+
+[[sets.phrases]]
+id = "ja-f11-06"
+text = "何が いいですか。"
+en = "What would you like?"
+words = [["何が ", "what (subject)"], ["いいですか。", "is good"]]
+cue = "Ice cream after the test. They let you choose."
+swaps = [["何がすきですか。", "What do you like?"]]
+picture = { art = "street", who = ["おかあさん", "けん"], mood = "happy", shows = ["ice-cream", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f11-07"
+text = "何でも いいです。"
+en = "Anything's fine."
+words = [["何でも ", "anything"], ["いいです。", "is good"]]
+cue = "You've been hungry since Tuesday."
+swaps = [["どこでもいいです。", "Anywhere is fine."]]
+picture = { art = "cafe", who = ["けん", "ゆみ"], mood = "tired", shows = ["fork-and-knife-with-plate", "person-shrugging"] }
+
+[[sets.phrases]]
+id = "ja-f11-08"
+text = "しかたが ない。"
+en = "It can't be helped."
+words = [["しかたが ", "way of doing (subject)"], ["ない。", "there isn't"]]
+cue = "The mountain is behind a cloud. You came nine thousand kilometers to see it."
+swaps = [["しょうがない。", "Oh well. (to a friend)"]]
+note = "Said with a sigh, and then you go for noodles."
+picture = { art = "street", who = ["アナ", "けん"], mood = "sad", shows = ["mount-fuji", "cloud"] }
+
+[[sets.phrases]]
+id = "ja-f11-09"
+text = "よかった！"
+en = "Thank goodness! / That's great!"
+words = [["よかった！", "it was good"]]
+cue = "The passport was in the other bag."
+swaps = [["よかったですね。", "I'm glad for you."]]
+picture = { art = "station", who = ["アナ", "けん"], mood = "happy", shows = ["passport-control", "relieved-face"] }
+
+[[sets.phrases]]
+id = "ja-f11-10"
+text = "ざんねんですね。"
+en = "That's a shame."
+words = [["ざんねんですね。", "it's a pity, isn't it"]]
+cue = "The museum's closed. For eleven years."
+picture = { art = "street", who = ["アナ", "けん"], mood = "sad", shows = ["classical-building", "locked"] }
+
+[[sets]]
+id = "ja-f12"
+after = 10
+title = "ちょっと まって！"
+title_en = "Wait a moment!"
+
+[[sets.phrases]]
+id = "ja-f12-01"
+text = "見て ください。"
+en = "Please look."
+words = [["見て ", "look"], ["ください。", "please"]]
+cue = "There's a deer in the train station. It's reading the timetable."
+swaps = [["見て！", "Look! (to a friend)"]]
+note = "The *て* form alone is enough between friends."
+picture = { art = "station", who = ["アナ", "えきいん"], mood = "shock", shows = ["deer", "eyes"] }
+
+[[sets.phrases]]
+id = "ja-f12-02"
+text = "ゆっくり 話して ください。"
+en = "Please speak slowly."
+words = [["ゆっくり ", "slowly"], ["話して ", "speak"], ["ください。", "please"]]
+cue = "He's telling you the way. It sounds like a drum solo."
+swaps = [["ここに書いてください。", "Please write it here."]]
+picture = { art = "street", who = ["アナ", "けん"], mood = "unsure", shows = ["turtle", "speech-balloon"] }
+
+[[sets.phrases]]
+id = "ja-f12-03"
+text = "きいて ください。"
+en = "Please listen."
+words = [["きいて ", "listen"], ["ください。", "please"]]
+cue = "You've found out why the printer is crying."
+swaps = [["ねえ、きいて！", "Hey, listen!"]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "shock", shows = ["printer", "ear"] }
+
+[[sets.phrases]]
+id = "ja-f12-04"
+text = "たすけて ください！"
+en = "Help me, please!"
+words = [["たすけて ", "help"], ["ください！", "please"]]
+cue = "You wanted to feed one pigeon."
+swaps = [["てつだってください。", "Please give me a hand."]]
+picture = { art = "street", who = ["アナ", "けん"], mood = "shock", shows = ["dove", "sos-button"] }
+
+[[sets.phrases]]
+id = "ja-f12-05"
+text = "きを つけて。"
+en = "Take care. / Be careful."
+words = [["きを ", "spirit (object)"], ["つけて。", "attach"]]
+cue = "Yumi's going home by bicycle. In the snow."
+swaps = [["きをつけてください。", "Please be careful."]]
+picture = { art = "doorstep", time = "night", who = ["アナ", "ゆみ"], mood = "happy", shows = ["bicycle", "snowflake"] }
+
+[[sets.phrases]]
+id = "ja-f12-06"
+text = "何を していますか。"
+en = "What are you doing?"
+words = [["何を ", "what (object)"], ["していますか。", "are you doing"]]
+cue = "Ken is talking to the rice cooker."
+swaps = [["何を見ていますか。", "What are you looking at?"]]
+picture = { art = "home", who = ["ゆみ", "けん"], mood = "shock", shows = ["cooked-rice", "speech-balloon"] }
+
+[[sets.phrases]]
+id = "ja-f12-07"
+text = "いま 食べています。"
+en = "I'm eating right now."
+words = [["いま ", "now"], ["食べています。", "I'm eating"]]
+cue = "The phone rings. You have a noodle in your mouth that doesn't end."
+swaps = [["いま話しています。", "I'm talking right now."]]
+picture = { art = "home", who = ["けん"], mood = "unsure", shows = ["steaming-bowl", "telephone-receiver"] }
+
+[[sets.phrases]]
+id = "ja-f12-08"
+text = "おしえて ください。"
+en = "Please tell me."
+words = [["おしえて ", "teach, tell"], ["ください。", "please"]]
+cue = "Everyone laughed at the joke. You laughed too. You didn't get it."
+swaps = [["なまえをおしえてください。", "Please tell me your name."]]
+picture = { art = "office", who = ["アナ", "ゆみ"], mood = "unsure", shows = ["face-with-tears-of-joy", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f12-09"
+text = "すわって ください。"
+en = "Please sit down."
+words = [["すわって ", "sit"], ["ください。", "please"]]
+cue = "Your guest has been bowing since he came in."
+swaps = [["まってください。", "Please wait."]]
+picture = { art = "home", who = ["ゆみ", "たなか"], mood = "happy", shows = ["chair", "palm-down-hand"] }
+
+[[sets.phrases]]
+id = "ja-f12-10"
+text = "でんわして ください。"
+en = "Please call me."
+words = [["でんわして ", "phone"], ["ください。", "please"]]
+cue = "You write your number on a napkin. It's a very good napkin."
+swaps = [["メールしてください。", "Please send me a message."]]
+picture = { art = "cafe", who = ["けん", "アナ"], mood = "happy", shows = ["telephone-receiver", "memo"] }
+
+[[sets]]
+id = "ja-f13"
+after = 10
+title = "これ、できる？"
+title_en = "Can you do it?"
+
+[[sets.phrases]]
+id = "ja-f13-01"
+text = "できます。"
+en = "I can do it."
+words = [["できます。", "can do"]]
+cue = "\"Can you cook?\" You can boil an egg. You say it with pride."
+swaps = [["にほんごができます。", "I can speak Japanese."]]
+picture = { art = "home", who = ["けん", "アナ"], mood = "happy", shows = ["egg", "flexed-biceps"] }
+
+[[sets.phrases]]
+id = "ja-f13-02"
+text = "できません。"
+en = "I can't."
+words = [["できません。", "can't do"]]
+cue = "Nine strings, four knots, and now your arm is inside it."
+swaps = [["できない！", "I can't! (to a friend)"]]
+picture = { art = "hotel", who = ["アナ", "フロント"], mood = "sad", shows = ["kimono", "knot"] }
+
+[[sets.phrases]]
+id = "ja-f13-03"
+text = "やってみます。"
+en = "I'll give it a try."
+words = [["やってみます。", "I do and see"]]
+cue = "Chopsticks and one single green pea."
+swaps = [["食べてみます。", "I'll try a bite."]]
+note = "*…てみます*: do it and see what happens."
+picture = { art = "cafe", who = ["アナ", "ゆみ"], mood = "unsure", shows = ["chopsticks", "pea-pod"] }
+
+[[sets.phrases]]
+id = "ja-f13-04"
+text = "おなじです。"
+en = "It's the same."
+words = [["おなじです。", "it's the same"]]
+cue = "You both turned up in the frog raincoat."
+swaps = [["おなじものをください。", "The same for me, please."]]
+picture = { art = "street", who = ["アナ", "ゆみ"], mood = "happy", shows = ["frog", "heavy-equals-sign"] }
+
+[[sets.phrases]]
+id = "ja-f13-05"
+text = "わたしが します。"
+en = "I'll do it."
+words = [["わたしが ", "I (subject)"], ["します。", "do"]]
+cue = "Someone has to tell Mr. Tanaka about the mustache."
+picture = { art = "office", who = ["ゆみ", "アナ"], mood = "happy", shows = ["raised-hand", "index-pointing-up"] }
+
+[[sets.phrases]]
+id = "ja-f13-06"
+text = "にほんごで 何ですか。"
+en = "What is it in Japanese?"
+words = [["にほんごで ", "in Japanese"], ["何ですか。", "what is it"]]
+cue = "You hold up a corkscrew and look hopeful."
+swaps = [["えいごで何ですか。", "What is it in English?"]]
+picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "unsure", shows = ["bottle-with-popping-cork", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f13-07"
+text = "どういう いみですか。"
+en = "What does it mean?"
+words = [["どういう ", "what kind of"], ["いみですか。", "meaning is it"]]
+cue = "The sign has a bear on it, and four exclamation marks."
+picture = { art = "street", who = ["アナ", "けん"], mood = "shock", shows = ["bear", "warning"] }
+
+[[sets.phrases]]
+id = "ja-f13-08"
+text = "見せて ください。"
+en = "Please show me."
+words = [["見せて ", "show"], ["ください。", "please"]]
+cue = "Mr. Tanaka says his cat plays the piano."
+picture = { art = "office", who = ["アナ", "たなか"], mood = "happy", shows = ["cat", "musical-keyboard"] }
+
+[[sets.phrases]]
+id = "ja-f13-09"
+text = "もう おわりました。"
+en = "It's finished."
+words = [["もう ", "already"], ["おわりました。", "finished"]]
+cue = "You arrive at the festival with a fan and a smile. They're sweeping."
+swaps = [["おわった！", "Done! (to a friend)"]]
+picture = { art = "street", time = "night", who = ["ゆみ", "アナ"], mood = "sad", shows = ["broom", "fireworks"] }
+
+[[sets.phrases]]
+id = "ja-f13-10"
+text = "よく できました。"
+en = "Well done!"
+words = [["よく ", "well"], ["できました。", "could do"]]
+cue = "You folded a paper crane. It looks like a shoe. A good shoe."
+picture = { art = "school", who = ["たなか", "アナ"], mood = "happy", shows = ["clapping-hands", "bird"] }
+
+[[sets]]
+id = "ja-f14"
+after = 11
+title = "いいですか"
+title_en = "May I?"
+
+[[sets.phrases]]
+id = "ja-f14-01"
+text = "入っても いいですか。"
+en = "May I come in?"
+words = [["入っても ", "even if I enter"], ["いいですか。", "is it good"]]
+cue = "You put your head round Mr. Tanaka's door. He's hiding a cake."
+swaps = [["食べてもいいですか。", "May I eat this?"]]
+note = "*…ても いいですか*: asks permission for anything."
+picture = { art = "office", who = ["アナ", "たなか"], mood = "unsure", shows = ["door", "shortcake"] }
+
+[[sets.phrases]]
+id = "ja-f14-02"
+text = "しゃしんを とっても いいですか。"
+en = "May I take a photo?"
+words = [["しゃしんを ", "photo (object)"], ["とっても ", "even if I take"], ["いいですか。", "is it good"]]
+cue = "The dog is wearing a raincoat, boots and a hat."
+picture = { art = "street", who = ["アナ", "ゆみ"], mood = "happy", shows = ["camera", "dog"] }
+
+[[sets.phrases]]
+id = "ja-f14-03"
+text = "ここに すわっても いいですか。"
+en = "May I sit here?"
+words = [["ここに ", "here"], ["すわっても ", "even if I sit"], ["いいですか。", "is it good"]]
+cue = "One free chair, and a teddy bear on it."
+picture = { art = "cafe", who = ["けん", "ゆみ"], mood = "unsure", shows = ["chair", "teddy-bear"] }
+
+[[sets.phrases]]
+id = "ja-f14-04"
+text = "しつれいします。"
+en = "Excuse me. (going in, going out)"
+words = [["しつれいします。", "I'm being rude"]]
+cue = "You enter the boss's office. You leave the boss's office."
+swaps = [["おさきにしつれいします。", "Goodbye, I'm off before you."]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "happy", shows = ["door", "person-bowing"] }
+
+[[sets.phrases]]
+id = "ja-f14-05"
+text = "しっています。"
+en = "I know."
+words = [["しっています。", "I know"]]
+cue = "\"The elevator is broken.\" You carried the piano up."
+swaps = [["しりません。", "I don't know."]]
+note = "*しっています* yes, *しりません* no: they don't match, and that's normal."
+picture = { art = "office", who = ["けん", "たなか"], mood = "tired", shows = ["elevator", "musical-keyboard"] }
+
+[[sets.phrases]]
+id = "ja-f14-06"
+text = "すんでいます。"
+en = "I live there."
+words = [["すんでいます。", "I live"]]
+cue = "\"What do you do in that castle?\" It's a love hotel turned into flats."
+swaps = [["とうきょうにすんでいます。", "I live in Tokyo."]]
+picture = { art = "street", who = ["けん", "アナ"], mood = "happy", shows = ["japanese-castle", "key"] }
+
+[[sets.phrases]]
+id = "ja-f14-07"
+text = "だめです。"
+en = "No. You can't do that."
+words = [["だめです。", "no good"]]
+cue = "Ken wants to bring the crab into the office."
+swaps = [["だめ！", "No! Don't! (to a friend, a child, a cat)"]]
+picture = { art = "office", who = ["ゆみ", "けん"], mood = "angry", shows = ["crab", "prohibited"] }
+
+[[sets.phrases]]
+id = "ja-f14-08"
+text = "休みです。"
+en = "I'm off today. / It's closed."
+words = [["休みです。", "it's a day off"]]
+cue = "It's Wednesday, and you're in pajamas, on purpose."
+swaps = [["あしたは休みです。", "Tomorrow's my day off."]]
+picture = { art = "home", who = ["けん"], mood = "happy", shows = ["bed", "calendar"] }
+
+[[sets.phrases]]
+id = "ja-f14-09"
+text = "ちょっと 休みましょう。"
+en = "Let's take a little break."
+words = [["ちょっと ", "a little"], ["休みましょう。", "let's rest"]]
+cue = "Step three hundred. There are nine hundred."
+picture = { art = "street", who = ["アナ", "けん"], mood = "tired", shows = ["shinto-shrine", "sweat-droplets"] }
+
+[[sets.phrases]]
+id = "ja-f14-10"
+text = "どう しましたか。"
+en = "What's wrong? What happened?"
+words = [["どう ", "how"], ["しましたか。", "did it do"]]
+cue = "Yumi is sitting on the stairs with one shoe."
+swaps = [["どうしたの？", "What's up? (to a friend)"]]
+picture = { art = "station", who = ["アナ", "ゆみ"], mood = "unsure", shows = ["high-heeled-shoe", "red-question-mark"] }
+
+[[sets]]
+id = "ja-f15"
+after = 12
+title = "友だちと"
+title_en = "With friends"
+
+[[sets.phrases]]
+id = "ja-f15-01"
+text = "ひさしぶり！"
+en = "Long time no see!"
+words = [["ひさしぶり！", "after a long time"]]
+cue = "You haven't seen her since school. Same laugh."
+swaps = [["おひさしぶりです。", "It's been a long time. (polite)"]]
+picture = { art = "street", who = ["ゆみ", "アナ"], mood = "happy", shows = ["people-hugging", "hourglass-done"] }
+
+[[sets.phrases]]
+id = "ja-f15-02"
+text = "げんき？"
+en = "How are you? (to a friend)"
+words = [["げんき？", "healthy"]]
+cue = "You run into Ken at the pool."
+swaps = [["げんきだよ。", "I'm fine."]]
+picture = { art = "street", who = ["アナ", "けん"], mood = "happy", shows = ["waving-hand", "flexed-biceps"] }
+
+[[sets.phrases]]
+id = "ja-f15-03"
+text = "どうしたの？"
+en = "What's wrong? What's up?"
+words = [["どうしたの？", "how did it do"]]
+cue = "Ken is wearing two different shoes and no expression."
+picture = { art = "street", who = ["ゆみ", "けん"], mood = "unsure", shows = ["mans-shoe", "running-shoe"] }
+
+[[sets.phrases]]
+id = "ja-f15-04"
+text = "何してるの？"
+en = "What are you doing? (to a friend)"
+words = [["何してるの？", "doing what"]]
+cue = "He's looking at the wall. Very closely."
+swaps = [["何食べてるの？", "What are you eating?"]]
+note = "*している* shrinks to *してる* when people talk."
+picture = { art = "home", who = ["ゆみ", "けん"], mood = "unsure", shows = ["brick", "magnifying-glass-tilted-left"] }
+
+[[sets.phrases]]
+id = "ja-f15-05"
+text = "うそ！"
+en = "No way!"
+words = [["うそ！", "a lie"]]
+cue = "Yumi got married. On Tuesday. In a hot-air balloon."
+swaps = [["うそでしょ？", "You're kidding, right?"]]
+picture = { art = "cafe", who = ["アナ", "ゆみ"], mood = "shock", shows = ["ring", "balloon"] }
+
+[[sets.phrases]]
+id = "ja-f15-06"
+text = "マジで？"
+en = "Seriously?"
+words = [["マジで？", "serious"]]
+cue = "The store is giving away free curry."
+swaps = [["マジ？", "For real?"]]
+note = "Very casual: friends only."
+picture = { art = "street", who = ["けん", "アナ"], mood = "shock", shows = ["curry-rice", "wrapped-gift"] }
+
+[[sets.phrases]]
+id = "ja-f15-07"
+text = "だいじょうぶ？"
+en = "Are you OK?"
+words = [["だいじょうぶ？", "all right"]]
+cue = "Ken laughed so much that he fell off the chair."
+swaps = [["だいじょうぶだよ。", "I'm OK."]]
+picture = { art = "cafe", who = ["アナ", "けん"], mood = "shock", shows = ["chair", "face-with-tears-of-joy"] }
+
+[[sets.phrases]]
+id = "ja-f15-08"
+text = "いいと 思います。"
+en = "I think it's good."
+words = [["いいと ", "good (quote)"], ["思います。", "I think"]]
+cue = "Mr. Tanaka has grown a mustache. He's asking everyone."
+swaps = [["おいしいと思います。", "I think it's delicious."]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "unsure", shows = ["disguised-face", "thumbs-up"] }
+
+[[sets.phrases]]
+id = "ja-f15-09"
+text = "たぶんね。"
+en = "Maybe. Probably."
+words = [["たぶんね。", "probably"]]
+cue = "\"Will you get up at five to see the sun?\""
+picture = { art = "hotel", time = "night", who = ["けん", "ゆみ"], mood = "tired", shows = ["sunrise", "alarm-clock"] }
+
+[[sets.phrases]]
+id = "ja-f15-10"
+text = "またね。"
+en = "See you!"
+words = [["またね。", "again"]]
+cue = "The train's here. Four hugs, and one more."
+swaps = [["じゃあね。", "Bye!"]]
+picture = { art = "station", who = ["ゆみ", "アナ"], mood = "happy", shows = ["train", "waving-hand"] }
+
+[[sets]]
+id = "ja-f16"
+after = 12
+title = "ほんとうの はなし"
+title_en = "How people really talk"
+
+[[sets.phrases]]
+id = "ja-f16-01"
+text = "ねえ、きいて！"
+en = "Hey, listen!"
+words = [["ねえ、", "hey"], ["きいて！", "listen"]]
+cue = "You know something about Mr. Tanaka and a karaoke contest."
+picture = { art = "cafe", who = ["ゆみ", "アナ"], mood = "happy", shows = ["microphone", "shushing-face"] }
+
+[[sets.phrases]]
+id = "ja-f16-02"
+text = "何？"
+en = "What?"
+words = [["何？", "what"]]
+cue = "Ken is looking at you and smiling. That's never good."
+swaps = [["何、これ？", "What on earth is this?"]]
+picture = { art = "home", who = ["ゆみ", "けん"], mood = "unsure", shows = ["smirking-face", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f16-03"
+text = "わかった。"
+en = "OK, got it."
+words = [["わかった。", "understood"]]
+cue = "\"Milk, eggs, and no more crabs.\""
+swaps = [["わかってる。", "I know, I know."]]
+picture = { art = "home", who = ["けん", "ゆみ"], mood = "happy", shows = ["egg", "cross-mark"] }
+
+[[sets.phrases]]
+id = "ja-f16-04"
+text = "しらない。"
+en = "I don't know."
+words = [["しらない。", "I don't know"]]
+cue = "\"Who ate the pudding?\" You have some on your chin."
+swaps = [["しらなかった。", "I didn't know."]]
+picture = { art = "home", who = ["けん", "ゆみ"], mood = "unsure", shows = ["custard", "person-shrugging"] }
+
+[[sets.phrases]]
+id = "ja-f16-05"
+text = "いいよ。"
+en = "Sure. / It's fine."
+words = [["いいよ。", "it's good"]]
+cue = "\"Can I borrow your umbrella?\" It isn't raining yet."
+swaps = [["いいの？", "Is it really OK?"]]
+picture = { art = "street", who = ["ゆみ", "けん"], mood = "happy", shows = ["umbrella", "ok-hand"] }
+
+[[sets.phrases]]
+id = "ja-f16-06"
+text = "やめて！"
+en = "Stop it!"
+words = [["やめて！", "stop"]]
+cue = "He's singing. In the library."
+swaps = [["やめてください。", "Please stop."]]
+picture = { art = "school", who = ["ゆみ", "けん"], mood = "angry", shows = ["musical-notes", "books"] }
+
+[[sets.phrases]]
+id = "ja-f16-07"
+text = "うるさい！"
+en = "Be quiet! Too loud!"
+words = [["うるさい！", "noisy"]]
+cue = "It's three in the morning. Your neighbor has bought a drum."
+note = "Strong. Shout it at the drum, not at the neighbor."
+picture = { art = "home", time = "night", who = ["ゆみ"], mood = "angry", shows = ["drum", "sleepy-face"] }
+
+[[sets.phrases]]
+id = "ja-f16-08"
+text = "どこ 行くの？"
+en = "Where are you going?"
+words = [["どこ ", "where"], ["行くの？", "going"]]
+cue = "Ken's leaving with a net, a bucket and a serious face."
+swaps = [["だれと行くの？", "Who are you going with?"]]
+picture = { art = "street", who = ["ゆみ", "けん"], mood = "unsure", shows = ["bucket", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f16-09"
+text = "ちがうよ。"
+en = "No, that's not it."
+words = [["ちがうよ。", "it differs"]]
+cue = "\"Is that your boyfriend?\" It's your brother, with a wig."
+picture = { art = "party", who = ["ゆみ", "アナ"], mood = "unsure", shows = ["cross-mark", "disguised-face"] }
+
+[[sets.phrases]]
+id = "ja-f16-10"
+text = "なんで？"
+en = "Why? How come?"
+words = [["なんで？", "for what"]]
+cue = "He put soy sauce on the ice cream."
+swaps = [["なんでもない。", "It's nothing."]]
+picture = { art = "cafe", who = ["ゆみ", "けん"], mood = "shock", shows = ["soft-ice-cream", "red-question-mark"] }
+
+[[sets]]
+id = "ja-f17"
+after = 13
+title = "はじめて"
+title_en = "The first time"
+
+[[sets.phrases]]
+id = "ja-f17-01"
+text = "はじめてです。"
+en = "It's my first time."
+words = [["はじめてです。", "it's the first time"]]
+cue = "They hand you a kimono. It has nine strings."
+swaps = [["日本ははじめてです。", "It's my first time in Japan."]]
+picture = { art = "hotel", who = ["アナ", "フロント"], mood = "unsure", shows = ["kimono", "japanese-symbol-for-beginner"] }
+
+[[sets.phrases]]
+id = "ja-f17-02"
+text = "行きたいです。"
+en = "I want to go."
+words = [["行きたいです。", "I want to go"]]
+cue = "On the poster: monkeys in a hot spring."
+swaps = [["うみに行きたいです。", "I want to go to the sea."], ["ねたい！", "I want to sleep!"]]
+note = "*…たい* on a verb: I want to."
+picture = { art = "station", who = ["アナ", "けん"], mood = "happy", shows = ["monkey", "hot-springs"] }
+
+[[sets.phrases]]
+id = "ja-f17-03"
+text = "食べた ことが あります。"
+en = "I've eaten it before."
+words = [["食べた ", "ate"], ["ことが ", "the fact (subject)"], ["あります。", "there is"]]
+cue = "\"Careful, that green stuff is hot.\" You remember. You remember it well."
+swaps = [["行ったことがあります。", "I've been there."]]
+picture = { art = "cafe", who = ["アナ", "けん"], mood = "shock", shows = ["sushi", "fire"] }
+
+[[sets.phrases]]
+id = "ja-f17-04"
+text = "見た ことが ありません。"
+en = "I've never seen one."
+words = [["見た ", "saw"], ["ことが ", "the fact (subject)"], ["ありません。", "there isn't"]]
+cue = "\"Look, a train that's on time to the second.\""
+swaps = [["飲んだことがありません。", "I've never drunk it."]]
+picture = { art = "station", who = ["アナ", "けん"], mood = "shock", shows = ["bullet-train", "stopwatch"] }
+
+[[sets.phrases]]
+id = "ja-f17-05"
+text = "ぜひ！"
+en = "I'd love to!"
+words = [["ぜひ！", "by all means"]]
+cue = "\"Would you like to hold the baby penguin?\""
+swaps = [["ぜひ行きましょう。", "We really must go."]]
+picture = { art = "street", who = ["アナ", "ゆみ"], mood = "happy", shows = ["penguin", "smiling-face-with-heart-eyes"] }
+
+[[sets.phrases]]
+id = "ja-f17-06"
+text = "やっと つきました。"
+en = "We're here at last."
+words = [["やっと ", "finally"], ["つきました。", "arrived"]]
+cue = "Eleven hours in the air, two trains, one bus, one hill."
+picture = { art = "hotel", time = "night", who = ["アナ", "けん"], mood = "tired", shows = ["airplane", "luggage"] }
+
+[[sets.phrases]]
+id = "ja-f17-07"
+text = "わすれました。"
+en = "I forgot."
+words = [["わすれました。", "I forgot"]]
+cue = "The present, the card, and whose birthday it is."
+swaps = [["さいふをわすれました。", "I forgot my wallet."]]
+picture = { art = "party", who = ["けん", "ゆみ"], mood = "sad", shows = ["wrapped-gift", "birthday-cake"] }
+
+[[sets.phrases]]
+id = "ja-f17-08"
+text = "なくしました。"
+en = "I lost it."
+words = [["なくしました。", "I lost"]]
+cue = "You had a ticket. You had it a minute ago."
+swaps = [["かぎをなくしました。", "I lost my key."]]
+picture = { art = "station", who = ["アナ", "えきいん"], mood = "sad", shows = ["ticket", "magnifying-glass-tilted-left"] }
+
+[[sets.phrases]]
+id = "ja-f17-09"
+text = "おぼえて いますか。"
+en = "Do you remember?"
+words = [["おぼえて ", "remember"], ["いますか。", "are you"]]
+cue = "You both danced on this table. Ten years ago."
+swaps = [["おぼえていません。", "I don't remember."]]
+picture = { art = "cafe", who = ["ゆみ", "けん"], mood = "happy", shows = ["woman-dancing", "thought-balloon"] }
+
+[[sets.phrases]]
+id = "ja-f17-10"
+text = "びっくりしました。"
+en = "That surprised me!"
+words = [["びっくりしました。", "I was surprised"]]
+cue = "You opened the cupboard. Ken was in it."
+swaps = [["びっくりした！", "You scared me! (to a friend)"]]
+picture = { art = "home", who = ["アナ", "けん"], mood = "shock", shows = ["ghost", "exclamation-question-mark"] }
+
+[[sets]]
+id = "ja-f18"
+after = 13
+title = "たすけて！"
+title_en = "When things go wrong"
+
+[[sets.phrases]]
+id = "ja-f18-01"
+text = "どう しよう！"
+en = "What am I going to do!"
+words = [["どう ", "how"], ["しよう！", "shall I do"]]
+cue = "You sent the message to the whole company. It ends with \"love, Ken\"."
+swaps = [["どうしよう…", "What should I do…"]]
+picture = { art = "office", who = ["けん"], mood = "shock", shows = ["incoming-envelope", "red-heart"] }
+
+[[sets.phrases]]
+id = "ja-f18-02"
+text = "やばい！"
+en = "Oh no! / Oh wow!"
+words = [["やばい！", "risky"]]
+cue = "You're on the wrong train. It's an express."
+note = "For disaster and for delicious food. Friends only."
+picture = { art = "station", who = ["けん", "アナ"], mood = "shock", shows = ["high-speed-train", "face-screaming-in-fear"] }
+
+[[sets.phrases]]
+id = "ja-f18-03"
+text = "おそく なりました。"
+en = "I'm sorry I'm late."
+words = [["おそく ", "late"], ["なりました。", "became"]]
+cue = "You ran. Then you noticed it's on the other side of town."
+swaps = [["おまたせしました。", "Sorry to keep you waiting."]]
+picture = { art = "cafe", who = ["けん", "ゆみ"], mood = "sad", shows = ["mantelpiece-clock", "sweat-droplets"] }
+
+[[sets.phrases]]
+id = "ja-f18-04"
+text = "いたい！"
+en = "Ouch!"
+words = [["いたい！", "it hurts"]]
+cue = "The table was there yesterday too."
+swaps = [["あたまがいたいです。", "My head hurts."]]
+picture = { art = "home", who = ["けん"], mood = "sad", shows = ["leg", "collision"] }
+
+[[sets.phrases]]
+id = "ja-f18-05"
+text = "ぐあいが わるいです。"
+en = "I don't feel well."
+words = [["ぐあいが ", "condition (subject)"], ["わるいです。", "is bad"]]
+cue = "It was the sixth bowl."
+picture = { art = "home", who = ["けん", "ゆみ"], mood = "sad", shows = ["nauseated-face", "steaming-bowl"] }
+
+[[sets.phrases]]
+id = "ja-f18-06"
+text = "びょういんは どこですか。"
+en = "Where's the hospital?"
+words = [["びょういんは ", "hospital (topic)"], ["どこですか。", "where is it"]]
+cue = "You tried to do the splits."
+picture = { art = "street", who = ["アナ", "けん"], mood = "sad", shows = ["hospital", "red-question-mark"] }
+
+[[sets.phrases]]
+id = "ja-f18-07"
+text = "だれか よんで ください。"
+en = "Please call somebody."
+words = [["だれか ", "somebody"], ["よんで ", "call"], ["ください。", "please"]]
+cue = "The elevator has stopped. Between two floors. With Mr. Tanaka, who sings."
+swaps = [["けいさつをよんでください。", "Please call the police."]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "shock", shows = ["elevator", "telephone-receiver"] }
+
+[[sets.phrases]]
+id = "ja-f18-08"
+text = "こまりました。"
+en = "I have a problem."
+words = [["こまりました。", "I got into trouble"]]
+cue = "The key's inside. You're outside. In a towel."
+swaps = [["こまったなあ。", "Oh dear, what now?"]]
+picture = { art = "hotel", time = "night", who = ["アナ", "フロント"], mood = "sad", shows = ["key", "door"] }
+
+[[sets.phrases]]
+id = "ja-f18-09"
+text = "しんぱいしないで。"
+en = "Don't worry."
+words = [["しんぱいしないで。", "don't worry"]]
+cue = "It's only a small spider. With a small hat."
+swaps = [["しんぱいしないでください。", "Please don't worry."]]
+note = "*…ないで*: don't do it."
+picture = { art = "home", who = ["ゆみ", "アナ"], mood = "happy", shows = ["spider", "top-hat"] }
+
+[[sets.phrases]]
+id = "ja-f18-10"
+text = "もう だいじょうぶです。"
+en = "I'm all right now."
+words = [["もう ", "already"], ["だいじょうぶです。", "it's all right"]]
+cue = "Two days of rice soup and you want pizza."
+picture = { art = "home", who = ["けん", "ゆみ"], mood = "happy", shows = ["pizza", "thumbs-up"] }
+
+[[sets]]
+id = "ja-f19"
+after = 14
+title = "どちらが いい？"
+title_en = "Which one?"
+
+[[sets.phrases]]
+id = "ja-f19-01"
+text = "どっちが いい？"
+en = "Which one's better?"
+words = [["どっちが ", "which of two"], ["いい？", "good"]]
+cue = "The red tie or the one with ducks. It's a funeral. No, a wedding."
+swaps = [["どちらがいいですか。", "Which one would you like? (polite)"]]
+picture = { art = "home", who = ["けん", "ゆみ"], mood = "unsure", shows = ["necktie", "duck"] }
+
+[[sets.phrases]]
+id = "ja-f19-02"
+text = "どちらでも いいです。"
+en = "Either is fine."
+words = [["どちらでも ", "either one"], ["いいです。", "is good"]]
+cue = "Fish or chicken? You'd eat the tray."
+swaps = [["どっちでもいいよ。", "Either's fine. (to a friend)"]]
+picture = { art = "station", who = ["アナ", "フロント"], mood = "happy", shows = ["fish", "poultry-leg"] }
+
+[[sets.phrases]]
+id = "ja-f19-03"
+text = "いちばん すきです。"
+en = "It's my favorite."
+words = [["いちばん ", "number one"], ["すきです。", "liked"]]
+cue = "You've tried all thirty-one flavors. For science."
+swaps = [["いちばん高いです。", "It's the most expensive."]]
+picture = { art = "street", who = ["アナ", "てんいん"], mood = "happy", shows = ["ice-cream", "1st-place-medal"] }
+
+[[sets.phrases]]
+id = "ja-f19-04"
+text = "あついですね。"
+en = "It's hot, isn't it?"
+words = [["あついですね。", "it's hot, isn't it"]]
+cue = "The ice cream has given up. So has Mr. Tanaka."
+swaps = [["さむいですね。", "It's cold, isn't it?"]]
+picture = { art = "street", who = ["アナ", "たなか"], mood = "tired", shows = ["hot-face", "soft-ice-cream"] }
+
+[[sets.phrases]]
+id = "ja-f19-05"
+text = "雨ですね。"
+en = "It's raining."
+words = [["雨ですね。", "it's rain, isn't it"]]
+cue = "You washed the car this morning."
+swaps = [["いい天気ですね。", "Lovely weather, isn't it?"]]
+picture = { art = "street", who = ["けん", "ゆみ"], mood = "sad", shows = ["cloud-with-rain", "automobile"] }
+
+[[sets.phrases]]
+id = "ja-f19-06"
+text = "でも、いいですね。"
+en = "It's nice, though."
+words = [["でも、", "but"], ["いいですね。", "it's good, isn't it"]]
+cue = "The hotel's old, small and leaning. And then you see the garden."
+picture = { art = "hotel", who = ["アナ", "けん"], mood = "happy", shows = ["derelict-house", "cherry-blossom"] }
+
+[[sets.phrases]]
+id = "ja-f19-07"
+text = "なるほど。"
+en = "Oh, I see!"
+words = [["なるほど。", "I see, that makes sense"]]
+cue = "So *that's* why nobody else sat under the bird's nest."
+swaps = [["なるほどね。", "Ah, right."]]
+picture = { art = "station", who = ["アナ", "けん"], mood = "happy", shows = ["nest-with-eggs", "light-bulb"] }
+
+[[sets.phrases]]
+id = "ja-f19-08"
+text = "むりです。"
+en = "I can't. No way."
+words = [["むりです。", "it's impossible"]]
+cue = "\"Just one more bowl!\" It would be the sixth."
+swaps = [["むり！", "No way! (to a friend)"]]
+picture = { art = "cafe", who = ["けん", "ゆみ"], mood = "tired", shows = ["steaming-bowl", "raised-hand"] }
+
+[[sets.phrases]]
+id = "ja-f19-09"
+text = "がんばって！"
+en = "You can do it!"
+words = [["がんばって！", "do your best"]]
+cue = "Ana is standing in front of the big spicy ramen. Everyone's watching."
+swaps = [["がんばります。", "I'll do my best."]]
+picture = { art = "cafe", who = ["けん", "アナ"], mood = "happy", shows = ["hot-pepper", "flexed-biceps"] }
+
+[[sets.phrases]]
+id = "ja-f19-10"
+text = "おめでとうございます！"
+en = "Congratulations!"
+words = [["おめでとう", "congratulations"], ["ございます！", "(polite)"]]
+cue = "Mr. Tanaka is a grandfather. He has two hundred photos."
+swaps = [["おたんじょうびおめでとう！", "Happy birthday!"]]
+picture = { art = "office", who = ["アナ", "たなか"], mood = "happy", shows = ["baby", "party-popper"] }

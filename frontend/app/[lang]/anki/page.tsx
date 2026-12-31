@@ -260,7 +260,7 @@ export default function AnkiPage() {
           <>
             <h2>Bring your Anki cards</h2>
             <p>
-              Your {COURSES[lang].name} deck joins Review here, with its pictures, its sound and the progress you&apos;ve
+              Your {COURSES[lang].name} deck joins your cards here, with its pictures, its sound and the progress you&apos;ve
               made. About {limits.new_a_day} new cards come in a day, however big the deck is.
             </p>
             <ol className="deck-how">
@@ -365,7 +365,7 @@ export default function AnkiPage() {
               {added.added > 0 ? `${count(added.added, "card")} added` : "Nothing new in this deck"}
             </h2>
             {added.added > 0 && (
-              <p>The first ones are in Review now. A few more come in each day, and faster if you ask for them there.</p>
+              <p>The first ones are in your cards now. A few more come in each day, and faster if you ask for them there.</p>
             )}
             {(added.skipped.had > 0 || added.skipped.empty > 0 || added.skipped.long > 0 || added.no_room > 0) && (
               <ul className="deck-left">
