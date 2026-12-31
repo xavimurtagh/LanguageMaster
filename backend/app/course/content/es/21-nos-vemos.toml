@@ -1,0 +1,293 @@
+id = "es-21"
+order = 21
+level = "A2"
+title = "¿Nos vemos el sábado?"
+title_en = "Shall we meet on Saturday?"
+can_do = "Talk about routines you share, ask for help together, and say what you do for others"
+
+[[words]]
+term = "nos"
+meaning = "us, to us"
+example = "Ana nos llama todos los días."
+example_en = "Ana calls us every day."
+
+[[words]]
+term = "les"
+meaning = "to them, to you (several people)"
+example = "Siempre les escribo a mis abuelos."
+example_en = "I always write to my grandparents."
+note = "In Spain, \"to you\" for several friends is *os*: *Os escribo mañana.*"
+es_ES = { meaning = "to them", note = "\"To you\" for several friends is *os*: *Os escribo mañana.* In Latin America that is *les* too." }
+
+[[words]]
+term = "verse"
+meaning = "to meet, to see each other"
+accept = ["encontrarse"]
+example = "¿Nos vemos mañana?"
+example_en = "Shall we meet tomorrow?"
+es_ES = { accept = ["encontrarse", "quedar"], note = "To arrange to meet, friends in Spain also say *quedar*: *¿Quedamos mañana?*" }
+
+[[words]]
+term = "ayudar"
+meaning = "to help"
+example = "¿Puedes ayudar a mi hermano?"
+example_en = "Can you help my brother?"
+
+[[words]]
+term = "el vecino"
+meaning = "the neighbor"
+accept = ["la vecina"]
+example = "Nuestros vecinos son de Chile."
+example_en = "Our neighbors are from Chile."
+
+[[words]]
+term = "tarde"
+meaning = "late"
+example = "Pedro siempre llega tarde."
+example_en = "Pedro always arrives late."
+
+[[words]]
+term = "el cumpleaños"
+meaning = "the birthday"
+example = "Hoy es el cumpleaños de mi madre."
+example_en = "Today is my mother's birthday."
+note = "One birthday also ends in -s: *el cumpleaños, los cumpleaños*."
+
+[[words]]
+term = "el regalo"
+meaning = "the present, the gift"
+accept = ["el obsequio"]
+example = "Tengo un regalo para Ana."
+example_en = "I have a present for Ana."
+
+[[words]]
+term = "regalar"
+meaning = "to give (as a present)"
+accept = ["obsequiar"]
+example = "Mis abuelos siempre me regalan libros."
+example_en = "My grandparents always give me books."
+
+[[words]]
+term = "dar"
+meaning = "to give"
+example = "¿Me das la maleta, por favor?"
+example_en = "Can you give me the suitcase, please?"
+note = "\"I give\" is *doy*: *Te doy mi libro.*"
+
+[[words]]
+term = "contar"
+meaning = "to tell (a story, some news)"
+example = "Mi abuela me cuenta cómo era el pueblo."
+example_en = "My grandmother tells me what the village was like."
+
+[[words]]
+term = "la sorpresa"
+meaning = "the surprise"
+example = "La fiesta es una sorpresa."
+example_en = "The party is a surprise."
+
+[[grammar]]
+title = "Nos levantamos, se levantan"
+explanation = """
+You know *me levanto, te levantas, se levanta*. For "we" the small word is **nos**: *nos \
+levantamos*. For **ustedes** and **ellos / ellas** it is **se**: *se levantan*. These words can \
+also mean "each other": *nos vemos* is "we see each other", so *¿Nos vemos mañana?* means \
+"Shall we meet tomorrow?".
+"""
+examples = [
+  ["Los lunes nos levantamos temprano.", "On Mondays we get up early."],
+  ["¿A qué hora se acuestan ustedes?", "What time do you all go to bed?"],
+  ["Ana y Carlos se ven todos los días.", "Ana and Carlos see each other every day."],
+]
+[grammar.es_ES]
+title = "Nos levantamos, os levantáis, se levantan"
+explanation = """
+You know *me levanto, te levantas, se levanta*. For "we" the small word is **nos**: *nos \
+levantamos*. For **vosotros** it is **os**: *os levantáis*. For **ellos / ellas** and formal \
+*ustedes* it is **se**: *se levantan*. These words can also mean "each other": *nos vemos* is \
+"we see each other", so *¿Nos vemos mañana?* means "Shall we meet tomorrow?".
+"""
+examples = [
+  ["Los lunes nos levantamos temprano.", "On Mondays we get up early."],
+  ["¿A qué hora os acostáis?", "What time do you all go to bed?"],
+  ["Ana y Carlos se ven todos los días.", "Ana and Carlos see each other every day."],
+]
+
+[[grammar.practice]]
+sentence = "Mi hermano y yo ___ a las siete."
+options = ["nos levantamos", "se levantan", "me levanto"]
+answer = 0
+en = "My brother and I get up at seven."
+explain = "Mi hermano y yo = nosotros → nos levantamos."
+
+[[grammar.practice]]
+sentence = "¿A qué hora ___ ustedes?"
+options = ["se levantan", "nos levantamos", "se levanta"]
+answer = 0
+en = "What time do you all get up?"
+explain = "Ustedes → se levantan."
+es_ES = { sentence = "¿A qué hora ___ vosotros?", options = ["os levantáis", "nos levantamos", "se levantan"], explain = "Vosotros → os levantáis." }
+
+[[grammar.practice]]
+sentence = "Los domingos mis hijos ___ levantan tarde."
+options = ["se", "nos", "me"]
+answer = 0
+en = "On Sundays my children get up late."
+explain = "Mis hijos = ellos → se."
+
+[[grammar]]
+title = "Ana nos llama: me, te, nos"
+explanation = """
+**Me**, **te** and **nos** mean "me", "you" and "us", and also "to me", "to you" and "to us". \
+They go **before** the verb: *Ana nos llama*. When a second verb follows, they can go at its end \
+instead: *¿Nos puedes ayudar?* or *¿Puedes ayudarnos?* To say you will see or call several \
+people you are talking to, use **los** or **las**: *Los llamo mañana*.
+"""
+examples = [
+  ["¿Nos ayudas?", "Will you help us?"],
+  ["Mis padres nos llaman los domingos.", "My parents call us on Sundays."],
+  ["¿Puedes ayudarnos mañana?", "Can you help us tomorrow?"],
+]
+[grammar.es_ES]
+title = "Ana nos llama: me, te, nos, os"
+explanation = """
+**Me**, **te**, **nos** and **os** mean "me", "you", "us" and "you" for several friends, and \
+also "to me", "to you", "to us". They go **before** the verb: *Ana nos llama, os llamo mañana*. \
+When a second verb follows, they can go at its end instead: *¿Nos puedes ayudar?* or *¿Puedes \
+ayudarnos?*
+"""
+examples = [
+  ["¿Nos ayudas?", "Will you help us?"],
+  ["Os llamamos mañana.", "We'll call you all tomorrow."],
+  ["¿Puedes ayudarnos mañana?", "Can you help us tomorrow?"],
+]
+
+[[grammar.practice]]
+sentence = "Somos tus vecinos. ¿___ ayudas, por favor?"
+options = ["Nos", "Te", "Se"]
+answer = 0
+en = "We're your neighbors. Can you help us, please?"
+explain = "Help us → nos."
+
+[[grammar.practice]]
+sentence = "Mi abuela siempre ___ cuenta cómo era el pueblo. Somos tres hermanos."
+options = ["nos", "te", "se"]
+answer = 0
+en = "My grandmother always tells us what the village was like. There are three of us."
+explain = "She tells it to us → nos."
+
+[[grammar.practice]]
+sentence = "Ana y Carlos, ___ llamo mañana."
+options = ["los", "nos", "lo"]
+answer = 0
+en = "Ana and Carlos, I'll call you tomorrow."
+explain = "Two people you're talking to → los."
+es_ES = { options = ["os", "nos", "te"], explain = "Two friends you're talking to → os." }
+
+[[grammar]]
+title = "Le and les: to him, to her, to them"
+explanation = """
+When someone **receives** something (a message, a present, some news), use **le** for one person \
+and **les** for several: *le escribo* (to him or her), *les escribo* (to them, or to you all). \
+Spanish usually names the person as well: *Les escribo a mis padres*. *Gustar* works the same \
+way: *A Ana le gusta, a mis padres les gusta, nos gusta*.
+"""
+examples = [
+  ["Les mando un mensaje a los vecinos.", "I'm sending the neighbors a message."],
+  ["A mis hijos les gusta el mar.", "My children like the sea."],
+  ["¿A ustedes les gusta bailar?", "Do you all like dancing?"],
+]
+[grammar.es_ES]
+explanation = """
+When someone **receives** something (a message, a present, some news), use **le** for one person \
+and **les** for several: *le escribo* (to him or her), *les escribo* (to them). Spanish usually \
+names the person as well: *Les escribo a mis padres*. For several friends you're talking to, it \
+is **os**. *Gustar* works the same way: *a Ana le gusta, a mis padres les gusta, nos gusta, os \
+gusta*.
+"""
+examples = [
+  ["Les mando un mensaje a los vecinos.", "I'm sending the neighbors a message."],
+  ["A mis hijos les gusta el mar.", "My children like the sea."],
+  ["¿Os gusta bailar?", "Do you all like dancing?"],
+]
+
+[[grammar.practice]]
+sentence = "Mis abuelos viven en Perú. Siempre ___ escribo."
+options = ["les", "nos", "me"]
+answer = 0
+en = "My grandparents live in Peru. I always write to them."
+explain = "To them → les."
+
+[[grammar.practice]]
+sentence = "Hoy es el cumpleaños de Ana. ___ regalo un libro."
+options = ["Le", "Les", "Me"]
+answer = 0
+en = "Today is Ana's birthday. I'm giving her a book."
+explain = "To one person, her → le."
+
+[[grammar.practice]]
+sentence = "¿A ustedes ___ gusta viajar?"
+options = ["les", "le", "nos"]
+answer = 0
+en = "Do you all like traveling?"
+explain = "A ustedes → les gusta."
+es_ES = { sentence = "¿A vosotros ___ gusta viajar?", options = ["os", "les", "nos"], explain = "A vosotros → os gusta." }
+
+[[phrases]]
+text = "Los domingos nos levantamos tarde."
+en = "On Sundays we get up late."
+accept = ["Nos levantamos tarde los domingos.", "Los domingos nosotros nos levantamos tarde.", "Nosotros nos levantamos tarde los domingos."]
+
+[[phrases]]
+text = "¿A qué hora se levantan ustedes?"
+en = "What time do you all get up?"
+accept = ["¿A qué hora se levantan?", "¿Ustedes a qué hora se levantan?", "¿A qué hora ustedes se levantan?"]
+es_ES = { text = "¿A qué hora os levantáis?", accept = ["¿A qué hora os levantáis vosotros?", "¿Vosotros a qué hora os levantáis?", "¿A qué hora os levantáis todos?"] }
+
+[[phrases]]
+text = "¿Nos ayudas, por favor?"
+en = "Can you help us, please?"
+accept = ["¿Nos puedes ayudar, por favor?", "¿Puedes ayudarnos, por favor?", "Por favor, ¿nos ayudas?", "Por favor, ¿nos puedes ayudar?", "Por favor, ¿puedes ayudarnos?", "¿Nos ayuda, por favor?", "¿Nos puede ayudar, por favor?", "¿Puede ayudarnos, por favor?"]
+
+[[phrases]]
+text = "Ayer les mandé un mensaje a mis vecinos."
+en = "Yesterday I sent my neighbors a message."
+accept = ["Les mandé un mensaje a mis vecinos ayer.", "Ayer mandé un mensaje a mis vecinos.", "Ayer les envié un mensaje a mis vecinos.", "Ayer envié un mensaje a mis vecinos.", "Ayer les mandé a mis vecinos un mensaje.", "Ayer yo les mandé un mensaje a mis vecinos."]
+
+[[phrases]]
+text = "¿Nos vemos el sábado?"
+en = "Shall we meet on Saturday?"
+accept = ["¿Nos encontramos el sábado?", "¿Nos vemos este sábado?"]
+es_ES = { accept = ["¿Quedamos el sábado?", "¿Nos encontramos el sábado?", "¿Nos vemos este sábado?", "¿Quedamos este sábado?"] }
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¡Hola! ¿Nos ayudan? El sábado es el cumpleaños de Pedro."
+en = "Hi! Can you two help us? Saturday is Pedro's birthday."
+es_ES = { text = "¡Hola! ¿Nos ayudáis? El sábado es el cumpleaños de Pedro." }
+
+[[dialogue]]
+speaker = "Carlos"
+text = "¡Claro! ¿Ya tienen un regalo?"
+en = "Of course! Do you already have a present?"
+es_ES = { text = "¡Claro! ¿Ya tenéis un regalo?" }
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Sí, ayer le compramos un libro. ¡La fiesta es una sorpresa!"
+en = "Yes, we bought him a book yesterday. The party is a surprise!"
+
+[[dialogue]]
+speaker = "Ana"
+text = "¡Genial! Les mandamos un mensaje a los vecinos."
+en = "Great! We'll send the neighbors a message."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Perfecto. ¿Nos vemos en mi casa a las siete?"
+en = "Perfect. Shall we meet at my place at seven?"
+
+[[dialogue]]
+speaker = "Carlos"
+text = "Sí, nos vemos a las siete. ¡Pedro siempre llega tarde!"
+en = "Yes, see you at seven. Pedro is always late!"

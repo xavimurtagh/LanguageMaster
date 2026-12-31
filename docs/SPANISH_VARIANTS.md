@@ -21,7 +21,17 @@ and 6 after the learner test; *vos* only to understand, later.
 
 **Unit 19, "¿Vamos juntos?" (Dec 2026)** is the first with plural verbs. Spain learns *vosotros* and *he comido* (also for today); Latin
 America learns *ustedes* and *he estado* for things done in your life, and keeps *hoy comí*. It is in the old lesson form until the learner test
-is decided. **Not taught yet:** the plural of the past (*comimos, comieron, comisteis*), *os* and *nuestro / vuestro*.
+is decided.
+
+**Unit 20, "Nuestras vacaciones" (Dec 2026)** adds the plural of the past and *nuestro*: Spain learns *comisteis* and *vuestro*, Latin America
+*comieron* and *su* for several people.
+
+**Unit 21, "¿Nos vemos el sábado?" (Dec 2026)** adds *nos levantamos*, *nos* and *les*: Spain learns *os levantáis* and *os*, Latin America
+*se levantan* and *los / les* for several people.
+
+**Unit 22, "¡Ven a mi casa!" (Dec 2026)** adds commands: *ven, dime, espera* in both; to several friends Spain learns *venid*, Latin America
+*vengan*. *Vos* forms (*vení, decime*) are only in the notes. **Not taught yet:** "don't" (*no vengas*; only *no te preocupes*, as a phrase),
+two small words together (*se lo doy*), and the future.
 
 ## Principle: one course, two variants
 

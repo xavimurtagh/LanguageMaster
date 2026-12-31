@@ -29,6 +29,7 @@ const DRAWINGS = {
   camera: <><path d="M3 7h5l2-3h4l2 3h5v13H3z" /><circle cx="12" cy="13" r="4" /></>,
   friends: <><path d="M2 3h13v8H8l-3 3v-3H2z" /><path d="M18 9h4v8h-3v3l-3-3H9v-3" /></>,
   mountain: <><path d="M2 20L10 5h4l8 15z" /><path d="M7.5 10l2.5 2 2-2 2 2 2.5-2" /></>,
+  door: <><path d="M5 21V3h11v18M2 21h20" /><path d="M16 5l4 2v14M12.5 12v.5" /></>,
   scales: <><path d="M12 3v18M7 21h10M4 6h16" /><path d="M4 6l-2.5 7h5zM20 6l-2.5 7h5z" /></>,
   book: <path d="M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14" />,
 } satisfies Record<string, ReactNode>;
@@ -37,7 +38,7 @@ type Drawing = keyof typeof DRAWINGS;
 
 /** In unit order. */
 const UNITS: Record<string, Drawing[]> = {
-  es: ["hello", "globe", "face", "family", "cup", "clock", "sun", "pin", "heart", "bag", "calendar", "alarm", "moon", "ball", "kite", "plaster", "suitcase", "music", "friends"],
+  es: ["hello", "globe", "face", "family", "cup", "clock", "sun", "pin", "heart", "bag", "calendar", "alarm", "moon", "ball", "kite", "plaster", "suitcase", "music", "friends", "camera", "gift", "door"],
   ja: ["hello", "globe", "gift", "yen", "rice", "pin", "heart", "bag", "onigiri", "hourglass", "camera", "friends", "mountain", "scales"],
 };
 

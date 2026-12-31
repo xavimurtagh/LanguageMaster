@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
 import Mission from "@/components/Mission";
@@ -450,11 +451,10 @@ export function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, {
                 const input = ref.current;
                 const start = input?.selectionStart ?? value.length;
                 const end = input?.selectionEnd ?? value.length;
-                setValue(value.slice(0, start) + k + value.slice(end));
-                requestAnimationFrame(() => {
-                  input?.focus();
-                  input?.setSelectionRange(start + k.length, start + k.length);
-                });
+                // Drawn at once, so the caret is back before anything else is typed.
+                flushSync(() => setValue(value.slice(0, start) + k + value.slice(end)));
+                input?.focus();
+                input?.setSelectionRange(start + k.length, start + k.length);
               }}
             >
               {k}
