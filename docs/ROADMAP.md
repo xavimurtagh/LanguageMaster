@@ -5,7 +5,7 @@ step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 **After the first learner test, how lessons change as people improve is in `METHOD.md`; it comes first.**
 **Decided on 30 Dec 2026:** Mono is for beginners and for people who know a bit but are stuck, with equal weight. See `FLUENCY.md`.
 
-**31 Dec 2026:** what every coming unit, word pack and story should hold is in `MASTER_PLAN.md`.
+**31 Dec 2026:** what every coming unit, word pack and story should hold is in `COURSE_PLAN.md` (Spanish) and `COURSE_PLAN_JA.md`.
 
 ## Where we are, honestly
 - **Course size:** 22 Spanish units teach 264 words; 14 Japanese units teach 168 words plus kana and 65 kanji.
@@ -62,6 +62,8 @@ A card is a moment, not a word: a picture, a voice and a line on the front; mean
   Archive" is no proof. Each clip needs its film, year, country and copy checked and written down.
 
 ## 5. The course, level by level
+The plan word by word and episode by episode, with measured numbers, is in [COURSE_PLAN.md](COURSE_PLAN.md).
+
 Word counts are planning targets: published figures per level disagree.
 
 | Stage | Adds | Words, total | You can |

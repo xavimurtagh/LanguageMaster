@@ -127,3 +127,38 @@ term = "la voz"
 meaning = "the voice"
 example = "Tienes una voz muy bonita."
 example_en = "You have a very nice voice."
+
+[[listen]]
+speaker = "Médica"
+text = "¿Qué le duele, señor?"
+en = "What hurts, sir?"
+
+[[listen]]
+speaker = "Pedro"
+text = "¡Todo! Pongo el dedo en la rodilla y me duele."
+en = "Everything! I put my finger on my knee and it hurts."
+
+[[listen]]
+speaker = "Médica"
+text = "¿Y en el hombro?"
+en = "And on your shoulder?"
+
+[[listen]]
+speaker = "Pedro"
+text = "También. ¡Y en la nariz!"
+en = "That too. And on my nose!"
+
+[[listen]]
+speaker = "Médica"
+text = "A ver la mano… Señor, su rodilla está muy bien."
+en = "Let me see your hand… Sir, your knee is fine."
+
+[[listen]]
+speaker = "Pedro"
+text = "¿En serio?"
+en = "Really?"
+
+[[listen]]
+speaker = "Médica"
+text = "Sí. Usted tiene el dedo roto."
+en = "Yes. You have a broken finger."

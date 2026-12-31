@@ -10,6 +10,7 @@ title = "朝の したく"
 title_en = "Getting ready in the morning"
 can_do = "Tell your morning step by step"
 grammar = ["〜て、〜て、〜 - one thing after another", "〜てから - after doing"]
+also = ["〜から - because: 雨ですから、行きません"]
 kanji = "朝昼夜毎起帰着服顔洗早始終"
 words = """
 朝ごはん | あさごはん | breakfast
@@ -43,6 +44,7 @@ title = "わたしの 家族"
 title_en = "My family"
 can_do = "Talk about your family and ask about someone else's"
 grammar = ["父 or お父さん - my father, your father", "〜くて、〜で - joining descriptions"]
+also = ["たかかったです・しずかでした - how it was"]
 kanji = "家族父母兄姉弟妹子男女私"
 words = """
 家族 | かぞく | family
@@ -76,6 +78,7 @@ title = "どう しましたか"
 title_en = "What's the matter?"
 can_do = "Say what hurts and follow a doctor's advice"
 grammar = ["〜んです - explaining", "〜ないで ください - please don't"]
+also = ["どうして - why, and an answer with から"]
 kanji = "体頭薬熱病院医者目口手足"
 words = """
 頭 | あたま | head
@@ -109,6 +112,7 @@ title = "しなければ なりません"
 title_en = "I have to"
 can_do = "Say what you have to do and what you don't have to do"
 grammar = ["〜なければ なりません - must", "〜なくても いいです - no need to"]
+also = ["もう 〜ました・まだ 〜て いません - already, not yet"]
 kanji = "仕事勉強宿題試験漢字図校館"
 words = """
 仕事 | しごと | work, job
@@ -142,6 +146,7 @@ title = "プレゼントを あげます"
 title_en = "Giving presents"
 can_do = "Talk about giving and getting, and buy a present"
 grammar = ["あげます・くれます - to give: away from me, or to me", "もらいます - to get from someone"]
+also = ["〜を ください or 〜が ほしいです - wanting a thing"]
 kanji = "花紙計店買売去年色赤青黒"
 words = """
 あげます | to give (to someone)
@@ -175,6 +180,7 @@ title = "手伝って もらいました"
 title_en = "They helped me"
 can_do = "Ask for help, offer it, and say who helped you"
 grammar = ["〜て くれます・〜て もらいます - doing something for me", "〜て あげます・〜ましょうか - doing it for someone, offering"]
+also = ["〜たり 〜たり します - things like this and that"]
 kanji = "部屋荷物運貸借教重軽親切"
 words = """
 引っ越します | ひっこします | to move house
@@ -208,6 +214,7 @@ title = "歌えますか"
 title_en = "Can you sing?"
 can_do = "Say what you can and can't do, and praise others"
 grammar = ["The can-form: 話せます・食べられます", "〜ことが できます; 上手・下手"]
+also = ["〜方 - how to: 読み方"]
 kanji = "歌走料理作使習少全然音楽"
 words = """
 歌います | うたいます | to sing
@@ -274,6 +281,7 @@ title = "もし 雨が 降ったら"
 title_en = "If it rains"
 can_do = "Talk about the weather and make plans that depend on it"
 grammar = ["〜たら - if, when", "〜ば - if (and what would be good)"]
+also = ["〜と - whenever: 春に なると…"]
 kanji = "風雪春夏秋冬空海公園暑寒止"
 words = """
 もし | if
@@ -340,6 +348,7 @@ title = "なくして しまいました"
 title_en = "I've lost it"
 can_do = "Say what went wrong, and get help"
 grammar = ["〜て しまいました - oh no, it happened", "〜とき - when"]
+also = ["〜だけ・〜しか - only, nothing but"]
 kanji = "忘落困道交番遅持待度座悪"
 words = """
 忘れます | わすれます | to forget
@@ -373,6 +382,7 @@ title = "おいしそうですね"
 title_en = "That looks delicious"
 can_do = "Say how things look and what is likely"
 grammar = ["〜そうです - it looks…", "〜でしょう・〜かもしれません - probably, maybe"]
+also = ["〜やすい・〜にくい - easy to, hard to"]
 kanji = "元悲眠忙疲笑泣心配当写真"
 words = """
 元気 | げんき | well, lively
@@ -406,6 +416,7 @@ title = "ごはんの 前に"
 title_en = "Before dinner"
 can_do = "Describe an ordinary day at home: before, after and at the same time"
 grammar = ["〜前に・〜あとで - before, after", "〜ながら - while"]
+also = ["〜に します - I'll go for…"]
 kanji = "歩聞組消開閉窓最夕方午週"
 words = """
 散歩します | さんぽします | to go for a walk
@@ -439,6 +450,7 @@ title = "ここは 生まれた 町です"
 title_en = "The town where I was born"
 can_do = "Describe places, people and things with a whole sentence"
 grammar = ["きのう 買った 本 - the book I bought yesterday", "〜のが すきです・〜のは - doing as a thing"]
+also = ["〜の - the one: 赤いのを ください"]
 kanji = "町村有名場所建橋住知集絵映"
 words = """
 生まれます | うまれます | to be born
@@ -472,6 +484,7 @@ title = "パーティーの 準備"
 title_en = "Getting ready for a party"
 can_do = "Prepare something together: try it, do it ahead, and not overdo it"
 grammar = ["〜て おきます・〜て みます - ahead of time; give it a try", "〜すぎます - too much"]
+also = ["〜でも - even; or something: お茶でも"]
 kanji = "肉魚野菜台並呼酒牛茶飯鳥"
 words = """
 準備します | じゅんびします | to prepare
@@ -505,6 +518,7 @@ title = "話せるように なりました"
 title_en = "Now I can speak"
 can_do = "Talk about how you and things have changed, and about what comes next"
 grammar = ["〜く なります・〜に なります - to become", "〜ように なりました - now I can, now I do"]
+also = ["〜に 慣れます - to get used to"]
 kanji = "夢将続変増卒業留世界自北南西"
 words = """
 夢 | ゆめ | dream

@@ -1,0 +1,97 @@
+id = "es-s13"
+after = 10
+title = "La camisa roja"
+title_en = "The red shirt"
+about = "Pedro never buys clothes. Today he wants a new shirt. Why?"
+
+[[panels]]
+art = "street"
+who = ["Pedro", "Ana"]
+speaker = "Pedro"
+text = "Ana, quiero una camisa. ¡Ayúdame, por favor!"
+en = "Ana, I want a shirt. Help me, please!"
+glossed = [["ayúdame", "help me"]]
+
+[[panels]]
+art = "street"
+who = ["Pedro", "Ana"]
+speaker = "Ana"
+text = "¿Una camisa? ¿Para el trabajo?"
+en = "A shirt? For work?"
+glossed = [["para", "for"]]
+
+[[panels]]
+art = "street"
+who = ["Pedro", "Ana"]
+speaker = "Pedro"
+text = "No, no. Para… un café."
+en = "No, no. For… a coffee."
+
+[[panels]]
+art = "street"
+who = ["Pedro", "Ana"]
+speaker = "Ana"
+text = "Mmm. Esta camisa negra es muy bonita."
+en = "Hmm. This black shirt is very nice."
+glossed = [["mmm", "hmm"], ["negra", "black (la camisa)"]]
+
+[[panels]]
+art = "street"
+who = ["Pedro", "Ana"]
+speaker = "Pedro"
+text = "No me gusta el negro. Me gusta la roja."
+en = "I don't like black. I like the red one."
+glossed = [["la roja", "the red one"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Pedro"]
+speaker = "Pedro"
+text = "Buenos días, Eva. Un café con leche, por favor."
+en = "Good morning, Eva. A coffee with milk, please."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Pedro"]
+speaker = "Eva"
+text = "¡Qué camisa tan bonita, Pedro! El rojo te queda muy bien."
+en = "What a nice shirt, Pedro! Red really suits you."
+glossed = [["¡qué … tan …!", "what a … !"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Pedro"]
+speaker = "Pedro"
+text = "¿Esta camisa? ¡No es nueva!"
+en = "This shirt? It isn't new!"
+glossed = [["nueva", "new"]]
+
+[[questions]]
+text = "¿Qué camisa le gusta a Pedro?"
+en = "Which shirt does Pedro like?"
+options = ["La roja", "La negra", "La blanca"]
+panel = 4
+
+[[questions]]
+text = "¿Le gusta la camisa a Eva?"
+en = "Does Eva like the shirt?"
+options = ["Sí, mucho", "No, no mucho", "No, es muy cara"]
+panel = 6
+
+[[questions]]
+text = "¿Es nueva la camisa?"
+en = "Is the shirt new?"
+options = ["Sí, es nueva", "No, no es nueva", "No, es de Ana"]
+panel = 1
+
+[turn]
+speaker = "Eva"
+text = "¿Te gusta el rojo?"
+en = "Do you like red?"
+say = "No, I like blue more."
+reply = "No, me gusta más el azul."
+after = "¡El azul te queda muy bien!"
+after_en = "Blue suits you very well!"

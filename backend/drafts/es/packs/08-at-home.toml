@@ -140,3 +140,40 @@ meaning = "the balcony"
 accept = ["la terraza"]
 example = "Mi casa tiene un balcón muy grande."
 example_en = "My home has a very big balcony."
+
+[[listen]]
+speaker = "Mateo"
+text = "Hay una cocina, un baño y una sala."
+en = "There's a kitchen, a bathroom and a living room."
+es_ES = { text = "Hay una cocina, un baño y un salón." }
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Y dónde está el dormitorio?"
+en = "And where's the bedroom?"
+
+[[listen]]
+speaker = "Mateo"
+text = "En la sala."
+en = "In the living room."
+es_ES = { text = "En el salón." }
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Y la ventana?"
+en = "And the window?"
+
+[[listen]]
+speaker = "Mateo"
+text = "En el baño."
+en = "In the bathroom."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Hay ascensor?"
+en = "Is there an elevator?"
+
+[[listen]]
+speaker = "Mateo"
+text = "Hay una escalera muy bonita."
+en = "There's a very pretty staircase."

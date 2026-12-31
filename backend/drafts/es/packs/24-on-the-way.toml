@@ -140,3 +140,33 @@ accept = ["estacionarse", "parquear"]
 example = "No puedo estacionar aquí."
 example_en = "I can't park here."
 es_ES = { term = "aparcar", example = "No puedo aparcar aquí.", accept = [] }
+
+[[listen]]
+speaker = "Sofía"
+text = "El vuelo sale en una hora. ¿Tienes los pasaportes?"
+en = "The flight leaves in an hour. Do you have the passports?"
+
+[[listen]]
+speaker = "Carlos"
+text = "Sí. Están en la maleta."
+en = "Yes. They're in the suitcase."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Y dónde está la maleta?"
+en = "And where's the suitcase?"
+
+[[listen]]
+speaker = "Carlos"
+text = "En el avión, con el equipaje."
+en = "On the plane, with the luggage."
+
+[[listen]]
+speaker = "Sofía"
+text = "Carlos… ¿y dónde estás tú?"
+en = "Carlos… and where are you?"
+
+[[listen]]
+speaker = "Carlos"
+text = "En el aeropuerto. Sin pasaporte."
+en = "At the airport. Without a passport."

@@ -68,12 +68,15 @@ situation*. Each stage takes one kind of help away.
 4. **Ready: the test** with 5 people who know a little Spanish, in [METHOD_TEST.md](METHOD_TEST.md). Some do unit 5 first,
    some unit 6, which still has the old form; the next day they swap. **Keep it if** at least 4 of 5 prefer unit 5 *and* they can say at
    least as much of it the next day without help. Otherwise change it before converting more units.
-5. Units 2–4 as scenes, 6–10 as stage 2, then 11–22 as stage 3.
+5. Units 2–4 as scenes, 6–10 as stage 2, then 11–22 as stage 3. What happens in each is outlined in
+   `backend/drafts/es/plan/beats.toml`.
 
 **What the evidence says:** reading and listening to a lot of understandable language, spaced practice, and
 repeated retelling each have research behind them. No study tests this exact mix, so step 4 matters.
 
 ## Pronunciation help
+*The 15 Spanish sound cards are drafted (`backend/drafts/es/sounds.toml`); the screen isn't built.*
+
 Hearing the difference comes first, then making it.
 1. **Sound cards**, about 12 for Spanish and 10 for Japanese: a drawing of the mouth, the nearest English
    sound, a memory hook, two words that differ only in that sound (*pero / perro*). Examples: Spanish *r* is the

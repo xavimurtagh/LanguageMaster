@@ -60,6 +60,7 @@ example_en = "I'd like a coffee before class."
 [[words]]
 term = "entonces"
 meaning = "then, so"
+accept = ["luego"]
 example = "Entonces, ¿quieres un té?"
 example_en = "So, would you like a tea?"
 
@@ -132,3 +133,28 @@ term = "por eso"
 meaning = "that's why"
 example = "Tengo dos hijos. Por eso estoy cansado."
 example_en = "I have two children. That's why I'm tired."
+
+[[listen]]
+speaker = "Ana"
+text = "¿Quieres un café ahora, o antes de la clase?"
+en = "Do you want a coffee now, or before the class?"
+
+[[listen]]
+speaker = "Carlos"
+text = "Ahora no. Antes de la clase."
+en = "Not now. Before the class."
+
+[[listen]]
+speaker = "Ana"
+text = "Carlos, son las nueve. La clase es a las nueve y cuarto."
+en = "Carlos, it's nine. The class is at a quarter past nine."
+
+[[listen]]
+speaker = "Carlos"
+text = "Entonces… ¡ahora!"
+en = "Then… now!"
+
+[[listen]]
+speaker = "Ana"
+text = "Ahora son las nueve y cuarto. Tal vez otro día."
+en = "Now it's a quarter past nine. Maybe another day."

@@ -1,0 +1,47 @@
+# The Japanese course: plan to B1
+
+Written 31 Dec 2026. The Spanish course, the cards, the order of building and what the learner test decides are in
+[COURSE_PLAN.md](COURSE_PLAN.md); they hold for Japanese too. This page says what only Japanese needs.
+The plan itself is data: `backend/drafts/ja/plan/` (its README says how to use it).
+
+**Written by Claude, checked by machine. No native speaker has read it.** Spanish to B1 comes first, as decided.
+
+## Where we stand
+
+| Japanese | Live | Planned |
+|---|---|---|
+| Units | 14 | 40 more, to unit 54: words, grammar, phrases, episode, mission, culture note |
+| Words | 168 | 2,550 in all: 672 in units, 1,710 in 76 word packs |
+| Kanji | 65 | 625 in all |
+| Picture stories | 10 | 24 more, as ideas with a twist |
+
+- 1,120 words and 265 kanji by the end of A2 (unit 30); 2,550 and 625 by the end of unit 54.
+- 625 kanji is about the size often given for the N3 exam ([unofficial](https://nihondex.com/learn/kanji/jlpt)); our words fall short of it.
+  **Don't promise an exam level.**
+
+## What is different from Spanish
+- **Politeness is grammar.** Polite *desu/masu* first, casual among friends from unit 12, honorific and humble speech in units 39–41. Learners
+  always know who may say a line to whom.
+- **Romaji** is a crutch. My proposal: offer to turn it off at unit 5, and keep it one tap away.
+- **Kanji** come about 12 a unit up to A2 and 15 after, each in a word you already know, in two short steps. Up to A2 a word shows its kanji only once
+  all of them are taught. From B1 all words have their normal kanji, with furigana; only taught ones are tested. Who only wants to talk may skip them.
+- **Grammar:** two points a unit with a lesson, and one "in passing" that a scene shows and one line explains.
+
+| Units | Main new things |
+|---|---|
+| 15–22, A2 | one thing after another, must, giving and receiving, can do, quoting; because, already and not yet, how it was |
+| 23–30, A2 | if and when, plans, "it looks", while, describing with a sentence, change; only, easy to, how to |
+| 31–38, B1 | it was done to me, let and make, "the more… the more", in order to, should, it seems, although |
+| 39–46, B1 | honorific and humble speech, presenting, casual contractions, reasons and excuses, regrets |
+| 47–54, B1 | states left behind, before it's too late, so much that, "must be", slow change |
+
+- **Three seasons** from unit 31, eight episodes each: 「海の 民宿」 (grandmother's inn), 「新入社員 アナ」 (the new employee), 「なぞの 手紙」 (a letter to
+  someone who waited on a bridge). In the Spanish story Ana leaves for Osaka at the end of season 3. Here she lives in Tokyo and visits
+  Osaka in unit 43. **One of the two has to move** before either is written.
+
+## The voices
+- What the voice reads is compared with what the lessons show, for every line of the course and the plan: `scripts/check_voice.py`.
+- **Not solved:** in single words that start with a vowel, a soft consonant slips in (あお sounds like "nao"). Details: `REAL_MODELS.md`.
+
+## Not checked
+Whether the lines sound natural, whether the jokes work, whether people want 54 units. That takes people.

@@ -18,7 +18,7 @@ from pathlib import Path
 BACKEND = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BACKEND), str(BACKEND / "scripts")]
 
-import plan  # noqa: E402
+import plan_ja as plan  # noqa: E402
 
 from app.course import exercises  # noqa: E402
 from app.providers.ja_phonemes import japanese_reading  # noqa: E402

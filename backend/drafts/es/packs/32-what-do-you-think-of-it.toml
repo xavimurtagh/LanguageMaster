@@ -1,0 +1,163 @@
+id = "es-p32"
+order = 32
+after = 23
+level = "A2"
+title = "¿Qué te parece?"
+title_en = "What do you think of it?"
+can_do = "Say what you think of a thing, an idea or a person"
+
+[[words]]
+term = "importante"
+meaning = "important"
+example = "Es una pregunta muy importante."
+example_en = "It's a very important question."
+
+[[words]]
+term = "interesante"
+meaning = "interesting"
+example = "El museo es muy interesante."
+example_en = "The museum is very interesting."
+
+[[words]]
+term = "posible"
+meaning = "possible"
+example = "¿Es posible cambiar la fecha?"
+example_en = "Is it possible to change the date?"
+
+[[words]]
+term = "normal"
+meaning = "normal"
+example = "Es normal estar nervioso."
+example_en = "It's normal to be nervous."
+
+[[words]]
+term = "necesario"
+meaning = "necessary"
+example = "No es necesario pagar hoy."
+example_en = "It isn't necessary to pay today."
+
+[[words]]
+term = "perfecto"
+meaning = "perfect"
+example = "El vestido es perfecto para la fiesta."
+example_en = "The dress is perfect for the party."
+
+[[words]]
+term = "excelente"
+meaning = "excellent"
+accept = ["buenísimo"]
+example = "La comida estuvo excelente."
+example_en = "The food was excellent."
+
+[[words]]
+term = "horrible"
+meaning = "horrible, awful"
+accept = ["terrible", "espantoso", "feísimo"]
+example = "¡Qué ruido tan horrible!"
+example_en = "What an awful noise!"
+
+[[words]]
+term = "hermoso"
+meaning = "beautiful"
+accept = ["precioso", "lindo", "bello"]
+example = "¡Qué cielo tan hermoso!"
+example_en = "What a beautiful sky!"
+
+[[words]]
+term = "alegre"
+meaning = "cheerful"
+example = "Es una canción muy alegre."
+example_en = "It's a very cheerful song."
+
+[[words]]
+term = "curioso"
+meaning = "curious"
+example = "Los gatos son muy curiosos."
+example_en = "Cats are very curious."
+
+[[words]]
+term = "justo"
+meaning = "fair"
+example = "¡Eso no es justo!"
+example_en = "That isn't fair!"
+
+[[words]]
+term = "loco"
+meaning = "crazy"
+example = "¿Estás loco? ¡Hace mucho frío!"
+example_en = "Are you crazy? It's very cold!"
+
+[[words]]
+term = "útil"
+meaning = "useful"
+example = "Es una aplicación muy útil."
+example_en = "It's a very useful app."
+
+[[words]]
+term = "inútil"
+meaning = "useless"
+example = "Este mapa es inútil."
+example_en = "This map is useless."
+
+[[words]]
+term = "lento"
+meaning = "slow"
+example = "El internet está muy lento hoy."
+example_en = "The internet is very slow today."
+es_ES = { example = "Internet va muy lento hoy." }
+
+[[words]]
+term = "correcto"
+meaning = "correct, right"
+example = "La respuesta correcta es la segunda."
+example_en = "The correct answer is the second one."
+
+[[words]]
+term = "romántico"
+meaning = "romantic"
+example = "Fue una cena muy romántica."
+example_en = "It was a very romantic dinner."
+
+[[words]]
+term = "actual"
+meaning = "current, present-day"
+example = "Mi trabajo actual es muy interesante."
+example_en = "My current job is very interesting."
+note = "Careful: it looks like \"actual\", but that is *real*."
+
+[[words]]
+term = "complicado"
+meaning = "complicated"
+accept = ["difícil"]
+example = "Es una historia muy complicada."
+example_en = "It's a very complicated story."
+
+[[listen]]
+speaker = "Luis"
+text = "¿Qué te parece mi sopa nueva?"
+en = "What do you think of my new soup?"
+
+[[listen]]
+speaker = "Eva"
+text = "Es… muy interesante."
+en = "It's… very interesting."
+
+[[listen]]
+speaker = "Luis"
+text = "¡Sofía dice que es perfecta!"
+en = "Sofía says it's perfect!"
+
+[[listen]]
+speaker = "Eva"
+text = "Es posible."
+en = "It's possible."
+
+[[listen]]
+speaker = "Luis"
+text = "¿Crees que necesita sal?"
+en = "Do you think it needs salt?"
+
+[[listen]]
+speaker = "Eva"
+text = "Creo que necesita un médico."
+en = "I think it needs a doctor."

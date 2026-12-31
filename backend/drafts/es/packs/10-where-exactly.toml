@@ -121,3 +121,35 @@ meaning = "everywhere"
 accept = ["en todas partes", "por todos lados", "en todos lados", "en todas partes"]
 example = "Hay libros por todas partes."
 example_en = "There are books everywhere."
+
+[[listen]]
+speaker = "Carlos"
+text = "¿Dónde está Taco? No está debajo de la cama."
+en = "Where's Taco? He isn't under the bed."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Está detrás del sofá?"
+en = "Is he behind the sofa?"
+
+[[listen]]
+speaker = "Carlos"
+text = "No. Y tampoco está encima del refrigerador."
+en = "No. And he isn't on top of the refrigerator either."
+es_ES = { text = "No. Y tampoco está encima de la nevera." }
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Está afuera?"
+en = "Is he outside?"
+es_ES = { text = "¿Está fuera?" }
+
+[[listen]]
+speaker = "Carlos"
+text = "No sé. ¡Por todas partes hay pelo, pero no hay Taco!"
+en = "I don't know. There's hair everywhere, but no Taco!"
+
+[[listen]]
+speaker = "Sofía"
+text = "Carlos… está en el sofá, entre tú y yo."
+en = "Carlos… he's on the sofa, between you and me."

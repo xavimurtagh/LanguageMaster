@@ -1,9 +1,8 @@
 # LanguageMaster: handoff for a new session
 
 Read this first in a new chat, then the two or three docs it names for your task. Repo: `xavimurtagh/LanguageMaster`.
-**The newest work is on two branches** (31 Dec 2026): `project/cool-ramanujan-17igmr` (the master plan, the Japanese review, the voices; it
-includes everything up to Spanish unit 22) and `project/wonderful-turing-k6hea3` (Spanish, may have moved on). Merge both into yours first,
-and tell the owner which branch holds the newest work. No pull request unless asked. Last updated 31 Dec 2026.
+**The newest work is on branch `project/cool-ramanujan-17igmr`** (31 Dec 2026): both languages, both plans, all drafts. If your chat has a
+branch of its own, merge this one into it first, and tell the owner which branch holds the newest work. No pull request unless asked.
 
 ## Now
 1. **The owner is testing** unit 5 against unit 6 with five people (`METHOD_TEST.md`). Ask for the score sheet and decide with
@@ -13,10 +12,9 @@ and tell the owner which branch holds the newest work. No pull request unless as
    (`FLUENCY.md`). After the test, take turns: a step for beginners (`METHOD.md`), a step for people who are stuck. The first
    of those is a two-week trial of Kai by voice message.
 
-4. **What comes after is planned:** `docs/MASTER_PLAN.md` (read it before adding anything) and `backend/plan/` (every unit from es-23 and
-   ja-15 to 54, word packs, stories, phrasebooks). Start a unit with `scripts/plan.py brief ja-15`, then `new ja-15`.
-   **Spanish 23–32 and 31 packs are drafted** in `backend/drafts/es` (shown with `LM_DRAFTS=true`): those count, the plan starts at es-33 and
-   covers all of Japanese. Section 1 of the master plan says how the two fit. Don't write a second course plan: change that one.
+4. **The rest of the course is planned and partly written.** Spanish, the cards and the order of building: `COURSE_PLAN.md`. Japanese:
+   `COURSE_PLAN_JA.md`. Drafts wait in `backend/drafts`, where no learner sees them. Before writing anything new, run `backend/scripts/plan.py`
+   (Spanish) or `backend/scripts/plan_ja.py` (Japanese). Don't publish a draft before a native speaker has read it.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
@@ -68,6 +66,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
 ## Map of the code
 - **Backend** (`backend/`, FastAPI, SQLite): run `cd backend && .venv/bin/pytest`.
   - `app/course/content/<lang>/NN-*.toml`: the course (units). `content/ja/kana.toml`: kana sets and memory aids.
+  - `drafts/<lang>/`: the same kind of files, not in the app yet; `drafts/<lang>/plan/` is the outline.
   - `app/course/content.py`: the schema. `exercises.py`: lessons are generated from it, deterministic per seed.
   - `app/course/answers.py`: the answer checker and romaji spacing (`ja_romaji`).
   - `app/course/api.py`: `/api/learn/*` and `/api/audio`, which caches TTS on disk for course text only.
@@ -92,7 +91,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
   - Check with `npx tsc --noEmit && npm run build`.
 - **Browser checks** (`frontend/e2e/`): one script per feature, run by `run.sh` against three servers with made-up voices.
 - **Lines to read or review:** `scripts/content_sheet.py` prints any unit, story or course as plain text.
-- **Docs:** `README.md`, `docs/MASTER_PLAN.md` (what comes next), `docs/PROJECT_PLAN.md` (the first research), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.
+- **Docs:** `README.md`, `docs/COURSE_PLAN.md` and `docs/COURSE_PLAN_JA.md` (what comes next), `docs/PROJECT_PLAN.md` (the first research), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.
 
 ## How to add content (the cheap, high-value work)
 - Copy an existing unit TOML. Each unit has:
@@ -174,6 +173,7 @@ new names to `VOICES`. Audio made while the Spain voice is missing isn't kept. T
 tapping (it stops when the learner does) or holding; every question has "I don't know", every speaking step "Skip this one".
 
 ## After the test
+Build order, and what each test result changes: `COURSE_PLAN.md`.
 1. **If unit 5 wins:** units 2–4 as scenes, 6–10 like unit 5 (`METHOD.md`, step 5). 11–18 come later.
    **Taking turns with** the Kai trial, then the "where are you stuck?" check (`FLUENCY.md`, Order).
 2. **Pronunciation help**, then **moving screen texts into files** so the app can be translated (`METHOD.md`).

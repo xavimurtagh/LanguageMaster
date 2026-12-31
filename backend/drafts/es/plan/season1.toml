@@ -1,0 +1,594 @@
+# Season outline (docs/COURSE_PLAN.md): what each episode is about and must teach, before it is written.
+# `words` are its own words, `field` the words of its topic: both as [Spanish, English];
+# `more` (B2) are frequent words that no unit, pack or episode had yet.
+
+id = "es-1"
+level = "B1"
+title = "El café de Eva"
+title_en = "Eva's café"
+about = "The café has sixty days left. The neighbors want to save it, and Eva has a secret she can't tell yet."
+
+[[episodes]]
+id = "es-b1-01"
+title = "Quiero que me escuchen"
+title_en = "I want you to listen to me"
+can_do = "Say what you want and need other people to do"
+happens = "The morning after the storm. Eva calls everybody together: nobody must say a word about room seven until she has talked to her mother. And there is a letter from Mr. Vega: the contract ends in sixty days. Everyone promises. Lucía goes pale."
+ends_on = "Lucía already told the whole neighborhood about the door, live on the radio."
+grammar = ["querer que, necesitar que + present subjunctive (regular verbs)", "the same person or two: quiero ir, quiero que vayas", "pedir que"]
+sound = "How the new forms sound: hable, coma, escriba, and the beat in hablemos"
+region = "ustedes escuchen in Latin America, vosotros escuchéis in Spain"
+mission = "Lead the neighbors' meeting: ask three people to do three things, and get a yes from the one who always says no"
+again = ["commands from units 22 and 28", "se lo digo from unit 25"]
+words = [
+  ["pedir permiso", "to ask permission"],
+  ["guardar silencio", "to keep quiet"],
+  ["tratar de", "to try to"],
+  ["de momento", "for the time being"],
+  ["en cuanto a", "as for"],
+  ["ponerse de acuerdo", "to come to an agreement"],
+  ["hacer falta", "to be needed"],
+  ["contar con", "to count on"],
+  ["el plazo", "the deadline"],
+  ["vencer", "to expire"],
+  ["en voz alta", "out loud"],
+  ["en vivo", "live (on air)"],
+  ["darse prisa", "to hurry"],
+  ["por si acaso", "just in case"],
+  ["ojalá", "let's hope"],
+]
+field_title = "Homes and contracts"
+field = [
+  ["el propietario", "the property owner"],
+  ["el inquilino", "the tenant"],
+  ["la propiedad", "the property"],
+  ["el documento", "the document"],
+  ["la firma", "the signature"],
+  ["el derecho", "the right"],
+  ["el deber", "the duty"],
+  ["obligatorio", "compulsory"],
+  ["la reparación", "the repair"],
+  ["la tubería", "the pipe"],
+  ["el techo", "the ceiling, the roof"],
+  ["el sótano", "the basement"],
+  ["el almacén", "the storeroom"],
+  ["la entrada", "the entrance"],
+  ["la reja", "the gate, the bars"],
+  ["la cerradura", "the lock"],
+  ["el candado", "the padlock"],
+  ["la alarma", "the alarm"],
+  ["el ladrillo", "the brick"],
+  ["la madera", "the wood"],
+  ["el vidrio", "the glass (material)"],
+  ["el mueble", "the piece of furniture"],
+  ["la estufa", "the heater, the stove"],
+  ["el estante", "the shelf"],
+  ["el cajón", "the drawer"],
+  ["la cortina", "the curtain"],
+  ["la alfombra", "the rug"],
+  ["la lámpara", "the lamp"],
+  ["el enchufe", "the socket"],
+  ["el cable", "the cable"],
+  ["la mudanza", "the move (house)"],
+  ["alquilar", "to rent"],
+  ["reparar", "to repair"],
+  ["construido", "built"],
+  ["amueblado", "furnished"],
+  ["amplio", "spacious"],
+  ["acogedor", "cozy"],
+  ["antiguo", "old, ancient"],
+  ["moderno", "modern"],
+  ["ruidoso", "noisy"],
+]
+
+[[episodes]]
+id = "es-b1-02"
+title = "Ojalá venga mucha gente"
+title_en = "I hope lots of people come"
+can_do = "Say what you hope for, and organize something with other people"
+happens = "Everyone wants to see the door. The café is full for the first time in years, and the neighbors have an idea: a big concert to pay for a lawyer. Pedro, still red in the face since the open microphone, offers to do the posters."
+ends_on = "A woman in a gray suit takes photos of the walls, not of the door. She leaves a card: Hotel Luna."
+grammar = ["ojalá and esperar que + subjunctive", "irregular subjunctives: sea, vaya, haga, tenga, venga, haya", "que + subjunctive as a wish: ¡que te vaya bien!"]
+sound = "The ll and y in vaya and haya, and why haya sounds like halla"
+region = "¡Que te vaya bonito! in Mexico; ¡que vaya bien! in Spain"
+mission = "Ask for the town hall's permission for the concert: say what it is, when, and how many people you hope will come"
+again = ["the future from unit 29", "plans from unit 11"]
+words = [
+  ["ofrecerse", "to volunteer"],
+  ["encargarse de", "to take charge of"],
+  ["el cartel publicitario", "the advertising poster"],
+  ["el ayuntamiento", "the town hall"],
+  ["el permiso", "the permit"],
+  ["recaudar", "to raise (money)"],
+  ["la entrada gratuita", "free entry"],
+  ["el escenario", "the stage"],
+  ["el público", "the audience"],
+  ["tener éxito", "to be successful"],
+  ["hacer ilusión", "to excite, to delight"],
+  ["valer la pena", "to be worth it"],
+  ["por ahora", "for now"],
+  ["la esperanza", "the hope"],
+  ["el apoyo", "the support"],
+]
+field_title = "Organizing"
+field = [
+  ["organizar", "to organize"],
+  ["el horario", "the schedule"],
+  ["el presupuesto", "the budget"],
+  ["la tarea", "the task"],
+  ["el voluntario", "the volunteer"],
+  ["el comité", "the committee"],
+  ["la reserva", "the reservation"],
+  ["confirmar", "to confirm"],
+  ["apuntar", "to write down"],
+  ["apuntarse", "to sign up"],
+  ["repartir", "to hand out, to share out"],
+  ["colocar", "to place"],
+  ["montar", "to set up"],
+  ["decorar", "to decorate"],
+  ["el altavoz", "the loudspeaker"],
+  ["el volumen", "the volume"],
+  ["la cola", "the line, the queue"],
+  ["el detalle", "the detail"],
+  ["el resultado", "the result"],
+  ["el objetivo", "the goal"],
+  ["la meta", "the finish line, the goal"],
+  ["el esfuerzo", "the effort"],
+  ["el entusiasmo", "the enthusiasm"],
+  ["la energía", "the energy"],
+  ["participar", "to take part"],
+  ["colaborar", "to help, to work together"],
+  ["unirse", "to join"],
+  ["atraer", "to attract"],
+  ["publicar", "to publish"],
+  ["anunciar", "to announce"],
+  ["el anuncio", "the ad, the announcement"],
+  ["la publicidad", "the advertising"],
+  ["la red social", "the social network"],
+  ["el seguidor", "the follower"],
+  ["la encuesta", "the survey"],
+  ["la recompensa", "the reward"],
+  ["el premio", "the prize"],
+  ["el concurso", "the contest"],
+  ["aplaudir", "to applaud"],
+  ["el aplauso", "the applause"],
+]
+
+[[episodes]]
+id = "es-b1-03"
+title = "Te aconsejo que no firmes"
+title_en = "My advice is not to sign"
+can_do = "Give advice, ask for it, and say what is necessary"
+happens = "Everybody has advice for Eva, and no two people agree. Lucía finds a lawyer, who reads the contract slowly, twice, and asks a strange question: \"Is this building older than it looks?\""
+ends_on = "If the building is historic, nobody can pull it down. But they need proof that the Hotel Sol existed."
+grammar = ["aconsejar, recomendar and sugerir que + subjunctive", "es mejor, es importante, es necesario que", "the same without a person: es mejor esperar"]
+sound = "Reading a long sentence aloud: where to breathe"
+region = "The lawyer is el licenciado in Mexico, el doctor in Colombia"
+mission = "See the lawyer: explain the problem, understand three pieces of advice, and ask about the price"
+again = ["deberías and yo en tu lugar from unit 30"]
+words = [
+  ["aconsejar", "to advise"],
+  ["recomendar", "to recommend"],
+  ["sugerir", "to suggest"],
+  ["el consejo", "the advice"],
+  ["la prueba", "the proof"],
+  ["demostrar", "to prove"],
+  ["conviene", "it's a good idea to"],
+  ["con calma", "calmly"],
+  ["a primera vista", "at first sight"],
+  ["en realidad", "actually"],
+  ["tomar una decisión", "to make a decision"],
+  ["hacer caso", "to pay attention, to do as told"],
+  ["derribar", "to pull down"],
+  ["de sobra", "more than enough"],
+  ["la ley", "the law"],
+]
+field_title = "Law and offices"
+field = [
+  ["el juez", "the judge"],
+  ["el juicio", "the trial"],
+  ["el testigo", "the witness"],
+  ["la declaración", "the statement"],
+  ["la denuncia", "the report (to the police)"],
+  ["denunciar", "to report"],
+  ["legal", "legal"],
+  ["ilegal", "illegal"],
+  ["la multa", "the fine"],
+  ["el delito", "the crime"],
+  ["el culpable", "the guilty person"],
+  ["inocente", "innocent"],
+  ["la justicia", "the justice"],
+  ["el caso", "the case"],
+  ["el trámite", "the paperwork"],
+  ["el formulario", "the form"],
+  ["rellenar", "to fill in"],
+  ["el sello", "the stamp"],
+  ["la copia", "the copy"],
+  ["el original", "the original"],
+  ["la identificación", "the ID"],
+  ["la oficina de correos", "the post office"],
+  ["el funcionario", "the civil servant"],
+  ["la ventanilla", "the counter window"],
+  ["el turno", "the turn"],
+  ["el requisito", "the requirement"],
+  ["la solicitud", "the application"],
+  ["solicitar", "to apply for"],
+  ["entregar", "to hand in"],
+  ["rechazar", "to reject"],
+  ["aceptar", "to accept"],
+  ["aprobar", "to approve, to pass"],
+  ["revisar", "to check"],
+  ["comprobar", "to check, to verify"],
+  ["garantizar", "to guarantee"],
+  ["el acuerdo", "the agreement"],
+  ["la condición", "the condition"],
+  ["la cláusula", "the clause"],
+  ["vigente", "in force"],
+  ["la comisaría", "the police station"],
+]
+
+[[episodes]]
+id = "es-b1-04"
+title = "Me molesta que hagan ruido"
+title_en = "It bothers me that they make noise"
+can_do = "Say how you feel about what other people do, and settle an argument"
+happens = "The neighbors' meeting. Luis can't stand Pedro's drums, Pedro can't stand Luis's soup, and nobody can stand the elevator. Ana keeps the peace, until somebody asks who her company is working for."
+ends_on = "Ana's office is making the advertising for the new Hotel Luna."
+grammar = ["me molesta, me alegra, me da pena, me sorprende que + subjunctive", "alegrarse de que", "me molesta el ruido, me molesta que hagan ruido"]
+sound = "The voice goes up for a complaint and down for a peace offer"
+region = "me da coraje (Mexico), me da rabia (Spain), me da bronca (Argentina)"
+mission = "Settle the argument on the stairs: listen to both, say what bothers each of them, propose a deal"
+again = ["quejarse and discutir from the packs", "feelings from pack 20"]
+words = [
+  ["molestar", "to bother"],
+  ["soportar", "to stand, to put up with"],
+  ["me da igual", "I don't mind"],
+  ["ponerse nervioso", "to get nervous"],
+  ["pelearse", "to fight, to fall out"],
+  ["hacer las paces", "to make up"],
+  ["echar la culpa", "to blame"],
+  ["la reunión de vecinos", "the neighbors' meeting"],
+  ["estar harto de", "to be fed up with"],
+  ["tener paciencia", "to be patient"],
+  ["el malentendido", "the misunderstanding"],
+  ["la confianza", "the trust"],
+  ["confiar en", "to trust"],
+  ["de una vez", "once and for all"],
+  ["a propósito", "on purpose"],
+]
+field_title = "Character and getting on"
+field = [
+  ["el carácter", "the character, the temper"],
+  ["la personalidad", "the personality"],
+  ["paciente", "patient"],
+  ["impaciente", "impatient"],
+  ["generoso", "generous"],
+  ["egoísta", "selfish"],
+  ["honesto", "honest"],
+  ["mentiroso", "lying"],
+  ["sincero", "sincere"],
+  ["maleducado", "rude"],
+  ["educado", "polite"],
+  ["cobarde", "cowardly"],
+  ["valiente", "brave"],
+  ["terco", "stubborn"],
+  ["perezoso", "lazy"],
+  ["trabajador", "hardworking"],
+  ["sensible", "sensitive"],
+  ["sensato", "sensible"],
+  ["el orgullo", "the pride"],
+  ["el respeto", "the respect"],
+  ["respetar", "to respect"],
+  ["la amistad", "the friendship"],
+  ["la envidia", "the envy"],
+  ["el odio", "the hatred"],
+  ["la vergüenza", "the embarrassment, the shame"],
+  ["el miedo", "the fear"],
+  ["la rabia", "the rage"],
+  ["la alegría", "the joy"],
+  ["la tristeza", "the sadness"],
+  ["el humor", "the mood, the humor"],
+  ["el enojo", "the anger"],
+  ["aguantar", "to put up with, to hold on"],
+  ["ofender", "to offend"],
+  ["insultar", "to insult"],
+  ["burlarse de", "to make fun of"],
+  ["disculparse", "to apologize"],
+  ["arrepentirse", "to regret"],
+  ["tranquilizar", "to calm down"],
+  ["convencer", "to convince"],
+  ["reconciliarse", "to make up"],
+]
+
+[[episodes]]
+id = "es-b1-05"
+title = "Para que no cierre"
+title_en = "So that it doesn't close"
+can_do = "Say what you are doing something for, and what must happen before"
+happens = "Posters, soup, rehearsals: three weeks to go. Ana has to choose. She can finish the hotel's advertising without telling anyone, or tell her boss the truth. She walks into Diego's office."
+ends_on = "Diego isn't angry. He slides a paper across the table: an offer, from an office in Osaka."
+grammar = ["para que, sin que, antes de que, a menos que + subjunctive", "the same person: para ayudar", "two people: para que me ayudes"]
+sound = "Three quick words that become one: para que no → paque no"
+region = "renunciar (Latin America) and dimitir (Spain) for leaving a job"
+mission = "Tell the boss: explain a problem at work, say what you need, and what for"
+again = ["para and por from unit 24"]
+words = [
+  ["renunciar", "to resign"],
+  ["ofrecer", "to offer"],
+  ["el conflicto", "the conflict"],
+  ["ponerse del lado de", "to side with"],
+  ["decir la verdad", "to tell the truth"],
+  ["a escondidas", "in secret"],
+  ["el ensayo", "the rehearsal"],
+  ["ensayar", "to rehearse"],
+  ["dar vueltas", "to go round and round"],
+  ["estar a punto de", "to be about to"],
+  ["echar de menos", "to miss"],
+  ["aprovechar", "to make the most of"],
+  ["rendirse", "to give up"],
+  ["llevarse bien", "to get on well"],
+  ["el puesto de trabajo", "the post, the job"],
+]
+field_title = "Working life"
+field = [
+  ["el empleo", "the employment"],
+  ["el empleado", "the employee"],
+  ["la secretaria", "the secretary"],
+  ["el currículum", "the CV, the résumé"],
+  ["el candidato", "the candidate"],
+  ["contratar", "to hire"],
+  ["despedir", "to fire"],
+  ["el despido", "the dismissal"],
+  ["jubilarse", "to retire"],
+  ["ascender", "to be promoted"],
+  ["el aumento", "the raise"],
+  ["la carrera", "the career, the degree"],
+  ["la profesión", "the profession"],
+  ["el oficio", "the trade"],
+  ["la habilidad", "the skill"],
+  ["el talento", "the talent"],
+  ["la responsabilidad", "the responsibility"],
+  ["responsable", "responsible"],
+  ["dirigir", "to run, to direct"],
+  ["la jornada", "the working day"],
+  ["tiempo completo", "full time"],
+  ["medio tiempo", "part time"],
+  ["las horas extra", "the overtime"],
+  ["el descanso", "the break"],
+  ["la huelga", "the strike"],
+  ["el sindicato", "the union"],
+  ["el informe", "the report"],
+  ["la carpeta", "the folder"],
+  ["el archivo", "the file"],
+  ["la impresora", "the printer"],
+  ["imprimir", "to print"],
+  ["adjuntar", "to attach"],
+  ["la fábrica", "the factory"],
+  ["el taller", "the workshop"],
+  ["el negocio", "the business"],
+  ["el socio", "the partner"],
+  ["invertir", "to invest"],
+  ["la ganancia", "the profit"],
+  ["la deuda", "the debt"],
+  ["exitoso", "successful"],
+]
+
+[[episodes]]
+id = "es-b1-06"
+title = "Cuando venga mi madre"
+title_en = "When my mother comes"
+can_do = "Talk about what will happen when something else happens"
+happens = "Eva must phone her mother. She cleans the kitchen, twice. She calls. Rosa, eighty-two, listens in silence, and then says she will come to the concert. She has only one condition."
+ends_on = "\"Don't open the letters until I arrive.\" But Carlos has already opened one."
+grammar = ["cuando, en cuanto, hasta que, después de que + subjunctive for the future", "cuando llego (always), cuando llegué (then), cuando llegue (one day)"]
+sound = "llegué and llegue: the beat decides if it is past or future"
+region = "mamá, mami, mamita, madre: who says what to whom"
+mission = "Phone someone's mother: be polite, explain why you are calling, and arrange when she will arrive"
+again = ["childhood and the imperfect from unit 15"]
+words = [
+  ["en cuanto", "as soon as"],
+  ["hasta que", "until"],
+  ["mientras tanto", "in the meantime"],
+  ["gran", "great (before a noun)"],
+  ["colgar el teléfono", "to hang up"],
+  ["marcar", "to dial"],
+  ["quedarse callado", "to stay silent"],
+  ["con cariño", "with love"],
+  ["el pueblo natal", "the home town"],
+  ["hacerse mayor", "to grow old"],
+  ["único", "only, unique"],
+  ["dar un paseo", "to go for a walk"],
+  ["el papel de carta", "the writing paper"],
+  ["abrir una carta", "to open a letter"],
+  ["sin querer", "by accident"],
+  ["tarde o temprano", "sooner or later"],
+]
+field_title = "Families and the years of a life"
+field = [
+  ["el matrimonio", "the marriage, the married couple"],
+  ["el divorcio", "the divorce"],
+  ["divorciarse", "to get divorced"],
+  ["separarse", "to separate"],
+  ["el viudo", "the widower"],
+  ["la viuda", "the widow"],
+  ["soltero", "single"],
+  ["casado", "married"],
+  ["el nieto", "the grandson"],
+  ["la nieta", "the granddaughter"],
+  ["el sobrino", "the nephew"],
+  ["la sobrina", "the niece"],
+  ["el cuñado", "the brother-in-law"],
+  ["el suegro", "the father-in-law"],
+  ["la suegra", "the mother-in-law"],
+  ["el gemelo", "the twin"],
+  ["el pariente", "the relative"],
+  ["la infancia", "the childhood"],
+  ["la juventud", "the youth"],
+  ["la vejez", "the old age"],
+  ["el adulto", "the adult"],
+  ["el anciano", "the old man"],
+  ["el adolescente", "the teenager"],
+  ["el nacimiento", "the birth"],
+  ["la muerte", "the death"],
+  ["el entierro", "the funeral"],
+  ["la herencia", "the inheritance"],
+  ["heredar", "to inherit"],
+  ["criar", "to bring up"],
+  ["adoptar", "to adopt"],
+  ["parecerse a", "to look like"],
+  ["la generación", "the generation"],
+  ["la tradición", "the tradition"],
+  ["el apellido", "the surname"],
+  ["el antepasado", "the ancestor"],
+  ["la edad", "the age"],
+  ["mayor", "older, elderly"],
+  ["menor", "younger"],
+  ["el embarazo", "the pregnancy"],
+  ["cariñoso", "affectionate"],
+]
+
+[[episodes]]
+id = "es-b1-07"
+title = "No creo que sea verdad"
+title_en = "I don't think it's true"
+can_do = "Say what you doubt, what you're sure of, and where you heard it"
+happens = "A rumor runs through the neighbors' chat: Eva has taken the hotel's money. Everyone has seen \"proof\". Pedro doesn't believe a word. Since the radio they haven't really talked, so he goes to the café to ask her."
+ends_on = "Through the window, he sees Eva signing a paper in front of the woman in the gray suit."
+grammar = ["no creo que, dudo que, no es verdad que + subjunctive against creo que, es verdad que + indicative", "quizás and tal vez with either", "puede que"]
+sound = "Doubt is in the tune: ¿tú crees? up, sí, claro down"
+region = "a lo mejor everywhere, capaz que in Argentina, Uruguay and Peru"
+mission = "Check a rumor: call three neighbors, find out who saw what, and decide whether you believe it"
+again = ["decir que and rumors from unit 23"]
+words = [
+  ["dudar", "to doubt"],
+  ["la duda", "the doubt"],
+  ["puede que", "it may be that"],
+  ["a lo mejor", "maybe"],
+  ["quizás", "perhaps"],
+  ["de hecho", "in fact"],
+  ["por lo visto", "apparently"],
+  ["darse por vencido", "to give up"],
+  ["meterse en", "to get involved in"],
+  ["correr el rumor", "for a rumor to spread"],
+  ["la imagen", "the image"],
+  ["creerse", "to believe, to fall for"],
+  ["desconfiar", "to be suspicious"],
+  ["aclarar", "to clear up"],
+  ["ni hablar", "no way"],
+]
+field_title = "News and the internet"
+field = [
+  ["los medios", "the media"],
+  ["el titular", "the headline"],
+  ["el artículo", "the article"],
+  ["el reportaje", "the report, the feature"],
+  ["la fuente de información", "the source (of news)"],
+  ["el lector", "the reader"],
+  ["la prensa", "the press"],
+  ["controlar", "to control"],
+  ["el canal", "the channel"],
+  ["el presentador", "the presenter"],
+  ["la publicación", "the post"],
+  ["el comentario", "the comment"],
+  ["comentar", "to comment"],
+  ["el enlace", "the link"],
+  ["el usuario", "the user"],
+  ["el sistema", "the system"],
+  ["la privacidad", "the privacy"],
+  ["los datos", "the data"],
+  ["el virus", "the virus"],
+  ["el correo basura", "the spam"],
+  ["la estafa", "the scam"],
+  ["engañar", "to deceive"],
+  ["falso", "false"],
+  ["verdadero", "true"],
+  ["real", "real"],
+  ["exagerar", "to exaggerate"],
+  ["la opinión", "the opinion"],
+  ["opinar", "to think, to give an opinion"],
+  ["criticar", "to criticize"],
+  ["la crítica", "the criticism, the review"],
+  ["el debate", "the debate"],
+  ["la realidad", "the reality"],
+  ["el hecho", "the fact"],
+  ["investigar", "to investigate"],
+  ["averiguar", "to find out"],
+  ["descubrir", "to discover"],
+  ["confirmado", "confirmed"],
+  ["actualizar", "to update"],
+  ["reenviar", "to forward"],
+  ["bloquear", "to block"],
+]
+
+[[episodes]]
+id = "es-b1-08"
+title = "Aunque llueva"
+title_en = "Even if it rains"
+can_do = "Say what you'll do no matter what, and enjoy a big night"
+happens = "The night of the concert. It rains, the lights hold, and Eva sings for the first time in years: her mother's song. In the second verse, another voice joins in from the door. Rosa has arrived. And the paper Eva signed? The town hall's: nobody may touch the building until they know what it was."
+ends_on = "Carlos shows Rosa a photo on his phone. She sits down. \"Julián? He's alive?\""
+grammar = ["aunque + indicative for facts, + subjunctive for \"even if\"", "everything the season taught, in one evening", "¡qué bien que…! + subjunctive"]
+sound = "Singing it: how a song joins its words"
+region = "Verses and choruses: la copla, el corrido, el vals peruano"
+mission = "Present the concert: welcome people, introduce Eva, and say what must happen for the café to stay"
+again = ["the whole season", "music from pack 11"]
+words = [
+  ["aunque llueva", "even if it rains"],
+  ["pase lo que pase", "whatever happens"],
+  ["de todas maneras", "in any case"],
+  ["emocionarse", "to be moved"],
+  ["la lágrima", "the tear"],
+  ["el silencio", "the silence"],
+  ["reconocer", "to recognize"],
+  ["ponerse de pie", "to stand up"],
+  ["al oído", "in someone's ear"],
+  ["por última vez", "for the last time"],
+  ["hacerse realidad", "to come true"],
+  ["temblar", "to tremble"],
+  ["jamás", "never ever"],
+  ["salvar", "to save"],
+  ["conmover", "to move, to touch"],
+]
+field_title = "Music and shows"
+field = [
+  ["el cantante", "the singer"],
+  ["el músico", "the musician"],
+  ["el actor", "the actor"],
+  ["la actriz", "the actress"],
+  ["el artista", "the artist"],
+  ["el bailarín", "the dancer"],
+  ["el director", "the director"],
+  ["la orquesta", "the orchestra"],
+  ["la banda", "the band"],
+  ["el piano", "the piano"],
+  ["el violín", "the violin"],
+  ["la trompeta", "the trumpet"],
+  ["el tambor", "the drum"],
+  ["la letra de la canción", "the lyrics"],
+  ["el ritmo", "the rhythm"],
+  ["la melodía", "the melody"],
+  ["el coro", "the chorus, the choir"],
+  ["el disco", "the record"],
+  ["el estribillo", "the chorus (of a song)"],
+  ["la obra", "the play, the work"],
+  ["la comedia", "the comedy"],
+  ["la tragedia", "the tragedy"],
+  ["el personaje", "the character"],
+  ["la belleza", "the beauty"],
+  ["la escena", "the scene"],
+  ["el estreno", "the premiere"],
+  ["la función", "the performance"],
+  ["el espectáculo", "the show"],
+  ["el telón", "the curtain (theater)"],
+  ["la fila", "the row"],
+  ["la butaca", "the seat (theater)"],
+  ["la taquilla", "the box office"],
+  ["agotado", "sold out"],
+  ["el espectador", "the spectator"],
+  ["famoso", "famous"],
+  ["emocionante", "exciting, moving"],
+  ["impresionante", "impressive"],
+  ["maravilloso", "wonderful"],
+  ["terrible", "terrible"],
+  ["actuar", "to act, to perform"],
+]

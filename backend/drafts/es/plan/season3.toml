@@ -1,0 +1,593 @@
+# Season outline (docs/COURSE_PLAN.md): what each episode is about and must teach, before it is written.
+# `words` are its own words, `field` the words of its topic: both as [Spanish, English];
+# `more` (B2) are frequent words that no unit, pack or episode had yet.
+
+id = "es-3"
+level = "B1"
+title = "Si yo fuera tú"
+title_en = "If I were you"
+about = "The café can be theirs. But everyone has a decision to make, and Ana's is the biggest."
+
+[[episodes]]
+id = "es-b1-17"
+title = "Si tuviera el dinero"
+title_en = "If I had the money"
+can_do = "Imagine: say what you would do if things were different"
+happens = "Mr. Vega will sell for less than the hotel offers, on one condition: ninety days. The neighbors do sums on a napkin. If fifty people each put in a little… Everyone says what they would do with a million. Only Ana says nothing."
+ends_on = "\"If I had a job in Osaka, would you come to see me?\""
+grammar = ["si + past subjunctive + conditional: si tuviera, compraría", "the past subjunctive of tener, ser, poder, ir", "si llueve against si lloviera"]
+sound = "tuviera, fuera, pudiera: the same tune every time"
+region = "si pudiese in Spain; \"si tendría\" is heard, and wrong in class"
+mission = "At the bank: ask for a loan, say what you would do with it, and what happens if you can't pay"
+again = ["the conditional from unit 30", "si from unit 29"]
+words = [
+  ["si yo fuera tú", "if I were you"],
+  ["imaginarse", "to imagine"],
+  ["hacer cuentas", "to do the sums"],
+  ["poner dinero", "to chip in"],
+  ["en caso de que", "in case"],
+  ["siempre que", "as long as"],
+  ["a cambio de", "in exchange for"],
+  ["correr un riesgo", "to take a risk"],
+  ["la cooperativa", "the cooperative"],
+  ["ser dueño de", "to own"],
+  ["entre todos", "between all of us"],
+  ["por persona", "per person"],
+  ["alcanzar", "to reach, to be enough"],
+  ["la posibilidad", "the possibility"],
+  ["apostar por", "to bet on"],
+]
+field_title = "Money and banks"
+field = [
+  ["el préstamo", "the loan"],
+  ["la hipoteca", "the mortgage"],
+  ["el interés", "the interest"],
+  ["la cuenta bancaria", "the bank account"],
+  ["la transferencia", "the transfer"],
+  ["el depósito", "the deposit"],
+  ["retirar", "to withdraw"],
+  ["ingresar", "to pay in, to be admitted"],
+  ["el cheque", "the check"],
+  ["la factura", "the invoice, the bill"],
+  ["el impuesto", "the tax"],
+  ["el gasto", "the expense"],
+  ["el ingreso", "the income"],
+  ["el crédito", "the credit"],
+  ["cobrar", "to charge, to get paid"],
+  ["endeudado", "in debt"],
+  ["la crisis", "the crisis"],
+  ["la economía", "the economy"],
+  ["económico", "economical, cheap"],
+  ["costoso", "costly"],
+  ["el tesorero", "the treasurer"],
+  ["la riqueza", "the wealth"],
+  ["la pobreza", "the poverty"],
+  ["el consumidor", "the consumer"],
+  ["el consumo", "the consumption"],
+  ["la rebaja", "the sale, the reduction"],
+  ["la garantía", "the guarantee"],
+  ["el producto", "the product"],
+  ["la marca", "the brand"],
+  ["la calidad", "the quality"],
+  ["la cantidad", "the quantity"],
+  ["el valor", "the value, the courage"],
+  ["el fondo", "the fund, the bottom"],
+  ["la lotería", "the lottery"],
+  ["la venta", "the sale, the selling"],
+  ["regatear", "to haggle"],
+  ["la subasta", "the auction"],
+  ["obtener", "to obtain"],
+  ["valioso", "valuable"],
+  ["rentable", "profitable"],
+]
+
+[[episodes]]
+id = "es-b1-18"
+title = "Me gustaría que vinieras"
+title_en = "I'd like you to come"
+can_do = "Say what you'd like other people to do, gently"
+happens = "Osaka wants to see Ana on video, at three in the morning. Only Diego knows. She practices her answers in the café with Pedro as the boss, and he asks better questions than the real one."
+ends_on = "She gets the job. Now she has to tell her brother, who has just painted her room."
+grammar = ["me gustaría que, preferiría que + past subjunctive", "ojalá tuviera", "quiero que vengas against me gustaría que vinieras"]
+sound = "Polite Spanish goes down at the end, not up"
+region = "quisiera everywhere, ¿no quisieras…? to invite in Peru"
+mission = "The job interview: talk about yourself, your strengths and one weakness, and ask two questions of your own"
+again = ["the interview words from unit 24"]
+words = [
+  ["preferiría que", "I'd rather that"],
+  ["destacar", "to stand out"],
+  ["el punto fuerte", "the strong point"],
+  ["el punto débil", "the weak point"],
+  ["estar a la altura", "to be up to it"],
+  ["ponerse en el lugar de", "to put yourself in someone's place"],
+  ["dar una noticia", "to break news"],
+  ["callarse algo", "to keep something to oneself"],
+  ["tener pensado", "to be planning"],
+  ["a medianoche", "at midnight"],
+  ["la disculpa", "the apology"],
+  ["apoyar", "to support"],
+  ["animar", "to encourage"],
+  ["el nudo en la garganta", "the lump in the throat"],
+  ["dar ánimos", "to cheer on"],
+]
+field_title = "Learning and studying"
+field = [
+  ["la universidad", "the university"],
+  ["el instituto", "the high school"],
+  ["la asignatura", "the subject"],
+  ["las matemáticas", "the math"],
+  ["la física", "the physics"],
+  ["la química", "the chemistry"],
+  ["la biología", "the biology"],
+  ["el arte", "the art"],
+  ["el título", "the degree, the title"],
+  ["la beca", "the scholarship"],
+  ["la educación", "the education"],
+  ["suspender", "to fail"],
+  ["la dificultad", "the difficulty"],
+  ["matricularse", "to enroll"],
+  ["el curso", "the course"],
+  ["la formación", "the training"],
+  ["el conocimiento", "the knowledge"],
+  ["el nivel", "the level"],
+  ["el certificado", "the certificate"],
+  ["los apuntes", "the notes"],
+  ["subrayar", "to underline"],
+  ["el resumen", "the summary"],
+  ["resumir", "to sum up"],
+  ["la presentación", "the presentation"],
+  ["la teoría", "the theory"],
+  ["el científico", "the scientist"],
+  ["el laboratorio", "the laboratory"],
+  ["el experimento", "the experiment"],
+  ["el invento", "the invention"],
+  ["inventar", "to invent"],
+  ["la tecnología", "the technology"],
+  ["el robot", "the robot"],
+  ["el teclado", "the keyboard"],
+  ["la ciencia", "the science"],
+  ["el bolígrafo", "the pen"],
+  ["el cuaderno", "the notebook"],
+  ["la pizarra", "the board"],
+  ["el diccionario", "the dictionary"],
+  ["la capacidad", "the capacity, the ability"],
+  ["memorizar", "to memorize"],
+]
+
+[[episodes]]
+id = "es-b1-19"
+title = "Como si nada"
+title_en = "As if nothing had happened"
+can_do = "Compare with something imaginary, and get through a first date"
+happens = "Everyone is hiding something, and behaving as if nothing were happening. Ana smiles too much. Carlos and Sofía whisper. And Pedro and Eva go out to dinner, for the first time in twelve years of coffee. He orders tea."
+ends_on = "At the next table: Carlos and Sofía, looking at a list of apartments. For three."
+grammar = ["como si + past subjunctive", "parecer and parecer que", "ni que fuera: a joke with the same grammar"]
+sound = "Irony: the same words with another tune"
+region = "salir con everywhere, quedar con in Spain, andar con in Mexico"
+mission = "A first dinner: order for two, keep the conversation going, and get out of an awkward silence"
+again = ["the café and the table from unit 5 and pack 5"]
+words = [
+  ["como si", "as if"],
+  ["comportarse", "to behave"],
+  ["disimular", "to hide it, to act natural"],
+  ["la primera cita", "the first date"],
+  ["ponerse rojo", "to blush"],
+  ["el silencio incómodo", "the awkward silence"],
+  ["hacerse el tonto", "to play dumb"],
+  ["darle vergüenza", "to be embarrassed"],
+  ["notar", "to notice"],
+  ["dejar de lado", "to leave aside"],
+  ["en broma", "as a joke"],
+  ["fingir", "to pretend"],
+  ["atento", "attentive"],
+  ["romper el hielo", "to break the ice"],
+  ["mutuo", "mutual"],
+]
+field_title = "Cooking and eating out"
+field = [
+  ["el aperitivo", "the appetizer"],
+  ["el plato principal", "the main course"],
+  ["la especialidad", "the specialty"],
+  ["el alcohol", "the alcohol"],
+  ["el marisco", "the seafood"],
+  ["el camarón", "the shrimp"],
+  ["el salmón", "the salmon"],
+  ["el atún", "the tuna"],
+  ["la ternera", "the beef"],
+  ["el cordero", "the lamb"],
+  ["el jamón", "the ham"],
+  ["la salchicha", "the sausage"],
+  ["el frijol", "the bean"],
+  ["la lenteja", "the lentil"],
+  ["el maíz", "the corn"],
+  ["la zanahoria", "the carrot"],
+  ["la lechuga", "the lettuce"],
+  ["el pepino", "the cucumber"],
+  ["el pimiento", "the pepper"],
+  ["la espinaca", "the spinach"],
+  ["el champiñón", "the mushroom"],
+  ["el aguacate", "the avocado"],
+  ["el limón", "the lemon"],
+  ["la fresa", "the strawberry"],
+  ["el plátano", "the banana"],
+  ["la uva", "the grape"],
+  ["la piña", "the pineapple"],
+  ["la sandía", "the watermelon"],
+  ["el helado", "the ice cream"],
+  ["la galleta", "the cookie"],
+  ["la mermelada", "the jam"],
+  ["la miel", "the honey"],
+  ["la harina", "the flour"],
+  ["el aceite", "the oil"],
+  ["el vinagre", "the vinegar"],
+  ["la salsa", "the sauce"],
+  ["freír", "to fry"],
+  ["hervir", "to boil"],
+  ["al horno", "baked"],
+  ["crudo", "raw"],
+]
+
+[[episodes]]
+id = "es-b1-20"
+title = "Cuanto más lo pienso, menos lo sé"
+title_en = "The more I think about it, the less I know"
+can_do = "Compare in detail, and talk about pros and cons"
+happens = "Ana makes a list: reasons to go, reasons to stay. It has two sides and coffee stains. Everyone adds a line. Mateo reads it before she can hide it."
+ends_on = "He takes the pencil and writes under \"reasons to go\": \"Because you want to.\""
+grammar = ["cuanto más, más", "tan… que, tanto que", "el más… de, el mejor que he visto", "lo bueno, lo malo, lo mejor"]
+sound = "lo bueno es que: four beats, one breath"
+region = "lo chévere, lo guay, lo padre: the good thing, by country"
+mission = "Help someone decide: compare two cities on three points and say which you'd choose, and why"
+again = ["más que and tan como from unit 17"]
+words = [
+  ["cuanto más", "the more"],
+  ["la ventaja", "the advantage"],
+  ["la desventaja", "the disadvantage"],
+  ["por un lado", "on the one hand"],
+  ["por otro lado", "on the other hand"],
+  ["pesar", "to weigh"],
+  ["dar pena", "to make sad"],
+  ["darse cuenta de que", "to realize that"],
+  ["tener en cuenta", "to bear in mind"],
+  ["lo mejor", "the best thing"],
+  ["lo peor", "the worst thing"],
+  ["en comparación con", "compared with"],
+  ["costar trabajo", "to be hard work"],
+  ["a la larga", "in the long run"],
+  ["la ocasión", "the occasion"],
+]
+field_title = "City life and the planet"
+field = [
+  ["la vía", "the track, the way"],
+  ["las afueras", "the outskirts"],
+  ["el rascacielos", "the skyscraper"],
+  ["la contaminación", "the pollution"],
+  ["el medio ambiente", "the environment"],
+  ["el cambio climático", "the climate change"],
+  ["el clima", "the climate"],
+  ["la temperatura", "the temperature"],
+  ["la sequía", "the drought"],
+  ["reciclar", "to recycle"],
+  ["el reciclaje", "the recycling"],
+  ["el contenedor", "the bin, the container"],
+  ["el desperdicio", "the waste"],
+  ["desperdiciar", "to waste"],
+  ["la energía solar", "the solar energy"],
+  ["el carbón", "the coal"],
+  ["el petróleo", "the oil"],
+  ["renovable", "renewable"],
+  ["la especie", "the species"],
+  ["en peligro de extinción", "endangered"],
+  ["la selva", "the rainforest"],
+  ["el desierto", "the desert"],
+  ["la costa", "the coast"],
+  ["la orilla", "the shore"],
+  ["la ola", "the wave"],
+  ["la cascada", "the waterfall"],
+  ["el volcán", "the volcano"],
+  ["la colina", "the hill"],
+  ["el valle", "the valley"],
+  ["el sendero", "the path"],
+  ["la hoja", "the leaf"],
+  ["la semilla", "the seed"],
+  ["plantar", "to plant"],
+  ["la cosecha", "the harvest"],
+  ["el agricultor", "the farmer"],
+  ["la granja", "the farm"],
+  ["el transporte público", "the public transport"],
+  ["el atasco", "the traffic jam"],
+  ["la acera", "the sidewalk"],
+  ["el peatón", "the pedestrian"],
+]
+
+[[episodes]]
+id = "es-b1-21"
+title = "Te has vuelto famosa"
+title_en = "You've become famous"
+can_do = "Say how people change"
+happens = "\"Radio Esquina\" has half a million listeners, and a big station in the capital wants Lucía. She has become careful, tired, a little proud. Pedro tells her so, live. It is the best program she has ever made."
+ends_on = "The capital wants the program without Pedro."
+grammar = ["ponerse for a moment, volverse and hacerse for good, quedarse after something, convertirse en, llegar a ser", "ir + -ndo: va mejorando"]
+sound = "Diminutives and big words: cafecito, cochazo"
+region = "ponerse bravo (Colombia, Cuba), ponerse enojado, ponerse enfadado"
+mission = "Tell an old friend how life has changed since you last met, and ask about theirs"
+again = ["feelings from pack 20"]
+words = [
+  ["volverse", "to become (for good)"],
+  ["hacerse famoso", "to become famous"],
+  ["convertirse en", "to turn into"],
+  ["quedarse solo", "to be left alone"],
+  ["llegar a ser", "to become, in the end"],
+  ["ir mejorando", "to be getting better"],
+  ["el oyente", "the listener"],
+  ["la audiencia", "the audience (numbers)"],
+  ["subirse a la cabeza", "to go to one's head"],
+  ["tener los pies en la tierra", "to be down to earth"],
+  ["la fama", "the fame"],
+  ["cambiar de opinión", "to change one's mind"],
+  ["ser fiel a", "to be true to"],
+  ["la oferta de trabajo", "the job offer"],
+  ["merecer", "to deserve"],
+]
+field_title = "Books, films and imagination"
+field = [
+  ["la novela", "the novel"],
+  ["el cuento", "the short story"],
+  ["el poema", "the poem"],
+  ["el poeta", "the poet"],
+  ["el escritor", "the writer"],
+  ["el autor", "the author"],
+  ["el capítulo", "the chapter"],
+  ["el protagonista", "the main character"],
+  ["el narrador", "the narrator"],
+  ["el argumento", "the plot"],
+  ["el final feliz", "the happy ending"],
+  ["la magia", "the magic"],
+  ["la película de terror", "the horror movie"],
+  ["el dibujo animado", "the cartoon"],
+  ["el documental", "the documentary"],
+  ["los subtítulos", "the subtitles"],
+  ["doblado", "dubbed"],
+  ["el guion", "the script"],
+  ["la sospecha", "the suspicion"],
+  ["el fantasma", "the ghost"],
+  ["el monstruo", "the monster"],
+  ["el héroe", "the hero"],
+  ["el villano", "the villain"],
+  ["la bruja", "the witch"],
+  ["el dragón", "the dragon"],
+  ["la espada", "the sword"],
+  ["el tesoro", "the treasure"],
+  ["el pirata", "the pirate"],
+  ["el detective", "the detective"],
+  ["el asesino", "the murderer"],
+  ["fantástico", "fantastic"],
+  ["el misterio", "the mystery"],
+  ["misterioso", "mysterious"],
+  ["la imaginación", "the imagination"],
+  ["la fantasía", "the fantasy"],
+  ["la pesadilla", "the nightmare"],
+  ["increíble", "incredible"],
+  ["ridículo", "ridiculous"],
+  ["aburrirse", "to get bored"],
+  ["recomendable", "recommendable"],
+]
+
+[[episodes]]
+id = "es-b1-22"
+title = "Buscamos a alguien que sepa cocinar"
+title_en = "We're looking for someone who can cook"
+can_do = "Describe the person or thing you're looking for, even if it may not exist"
+happens = "The café needs a cook, Carlos and Sofía need an apartment, and nobody finds what they are looking for. The candidates: one has never cooked, one is allergic to onions, one is Luis."
+ends_on = "The perfect apartment is Lucía's. \"If I go to the capital,\" she says."
+grammar = ["busco a alguien que sepa, un apartamento que tenga against tengo un apartamento que tiene", "no hay nadie que…, ¿conoces a alguien que…?", "lo que quieras, donde sea, cuando puedas"]
+sound = "sepa, quepa: strange verbs, same tune"
+region = "departamento, apartamento, piso: the same three rooms"
+mission = "Look for an apartment: say what it must have, ask about three things, and turn one down politely"
+again = ["alguien and nadie from unit 26", "the home from pack 8"]
+words = [
+  ["se busca", "wanted"],
+  ["que valga la pena", "that's worth it"],
+  ["lo que sea", "whatever it is"],
+  ["donde sea", "wherever"],
+  ["cuando puedas", "when you can"],
+  ["hacer una oferta", "to make an offer"],
+  ["ideal", "ideal"],
+  ["la referencia", "the reference"],
+  ["exigir", "to demand"],
+  ["compartir piso", "to share an apartment"],
+  ["hacerse cargo de", "to take over, to take charge of"],
+  ["dar con", "to come across"],
+  ["quedarse con", "to keep, to take"],
+  ["de acuerdo con", "according to"],
+  ["mudarse juntos", "to move in together"],
+]
+field_title = "Hobbies and sports"
+field = [
+  ["la afición", "the hobby"],
+  ["el pasatiempo", "the pastime"],
+  ["la jardinería", "the gardening"],
+  ["la costura", "the sewing"],
+  ["la fotografía", "the photography"],
+  ["la cerámica", "the pottery"],
+  ["el ajedrez", "the chess"],
+  ["las cartas de juego", "the playing cards"],
+  ["los videojuegos", "the video games"],
+  ["el rompecabezas", "the puzzle"],
+  ["coleccionar", "to collect"],
+  ["la colección", "the collection"],
+  ["pescar", "to fish"],
+  ["acampar", "to camp"],
+  ["la tienda de campaña", "the tent"],
+  ["escalar", "to climb"],
+  ["el senderismo", "the hiking"],
+  ["esquiar", "to ski"],
+  ["patinar", "to skate"],
+  ["montar a caballo", "to ride a horse"],
+  ["entrenar", "to train"],
+  ["el entrenador", "the coach"],
+  ["el jugador", "the player"],
+  ["el campeón", "the champion"],
+  ["el campeonato", "the championship"],
+  ["la derrota", "the defeat"],
+  ["la victoria", "the victory"],
+  ["el empate", "the tie"],
+  ["empatar", "to tie"],
+  ["atacar", "to attack"],
+  ["marcar un gol", "to score a goal"],
+  ["el árbitro", "the referee"],
+  ["el aficionado", "the fan"],
+  ["la pelota", "the ball"],
+  ["la cancha", "the court, the field"],
+  ["el estadio", "the stadium"],
+  ["lanzar", "to throw, to launch"],
+  ["la natación", "the swimming"],
+  ["el ciclismo", "the cycling"],
+  ["el yoga", "the yoga"],
+]
+
+[[episodes]]
+id = "es-b1-23"
+title = "¿Dónde estará Taco?"
+title_en = "Where can Taco be?"
+can_do = "Guess: say what may be, must be or must have been"
+happens = "Taco has been gone for two days. Nobody eats. Is he at the hotel? Did he get on the train? The whole neighborhood goes out at night with flashlights, calling four different names."
+ends_on = "In Ana's open suitcase, under her coat: Taco, and four kittens. Taco is a she."
+grammar = ["the future to guess now: estará en casa", "the conditional to guess the past: serían las tres", "deber de, tener que: debe de estar", "quizás esté"]
+sound = "Guessing goes up: ¿estará…?"
+region = "gato, michi, minino: what people call a cat"
+mission = "The search: ask people on the street, guess with them, and put the clues together"
+again = ["the future from unit 29", "animals from pack 19"]
+words = [
+  ["estará", "he must be, he's probably"],
+  ["debe de", "must (I suppose)"],
+  ["la hipótesis", "the hypothesis"],
+  ["descartar", "to rule out"],
+  ["dar pistas", "to give clues"],
+  ["por ningún lado", "nowhere"],
+  ["asomarse", "to look out"],
+  ["arañar", "to scratch"],
+  ["maullar", "to meow"],
+  ["a ciegas", "blindly, in the dark"],
+  ["ni rastro", "no trace"],
+  ["tranquilizarse", "to calm down"],
+  ["el gatito", "the kitten"],
+  ["confundir", "to confuse, to mistake"],
+  ["con razón", "no wonder"],
+]
+field_title = "Animals and nature"
+field = [
+  ["la mascota", "the pet"],
+  ["el conejo", "the rabbit"],
+  ["la gallina", "the hen"],
+  ["el gallo", "the rooster"],
+  ["el pato", "the duck"],
+  ["la oveja", "the sheep"],
+  ["la cabra", "the goat"],
+  ["el burro", "the donkey"],
+  ["el toro", "the bull"],
+  ["el lobo", "the wolf"],
+  ["el zorro", "the fox"],
+  ["el oso", "the bear"],
+  ["el león", "the lion"],
+  ["el tigre", "the tiger"],
+  ["el elefante", "the elephant"],
+  ["el mono", "the monkey"],
+  ["la serpiente", "the snake"],
+  ["la rana", "the frog"],
+  ["la tortuga", "the turtle"],
+  ["el tiburón", "the shark"],
+  ["la ballena", "the whale"],
+  ["el delfín", "the dolphin"],
+  ["la mariposa", "the butterfly"],
+  ["la abeja", "the bee"],
+  ["la mosca", "the fly"],
+  ["el mosquito", "the mosquito"],
+  ["la hormiga", "the ant"],
+  ["la araña", "the spider"],
+  ["el gusano", "the worm"],
+  ["el águila", "the eagle"],
+  ["la pluma", "the feather"],
+  ["el rabo", "the tail"],
+  ["la pata", "the paw, the leg (animal)"],
+  ["el nido", "the nest"],
+  ["la jaula", "the cage"],
+  ["el veterinario", "the vet"],
+  ["salvaje", "wild"],
+  ["manso", "tame"],
+  ["ladrar", "to bark"],
+  ["morder", "to bite"],
+]
+
+[[episodes]]
+id = "es-b1-24"
+title = "Si me lo hubieras dicho…"
+title_en = "If you had told me…"
+can_do = "Look back at what could have been, and say goodbye"
+happens = "The airport. Mateo is angry for one minute and then carries everything. Rosa and Julián sing, very badly, because they are laughing. Lucía has said no to the capital: the capital can listen. The café opens again tomorrow, with a new name on an old sign: Café Hotel Sol."
+ends_on = "Ana opens her suitcase in Osaka. Inside: a key with the number seven. (The Japanese course begins here for those who want to follow her.)"
+grammar = ["si hubiera sabido, habría venido: to understand, and to say in ready phrases", "everything the three seasons taught"]
+sound = "A goodbye that takes twenty minutes: linking everything"
+region = "Goodbyes: chao, nos vemos, hasta la vista, adiosito"
+mission = "Say goodbye at the airport: remember one thing that happened, promise one, and wish one"
+again = ["all of B1"]
+words = [
+  ["si lo hubiera sabido", "if I had known"],
+  ["habría", "I would have"],
+  ["de haber podido", "if I'd been able to"],
+  ["echar una mano", "to lend a hand"],
+  ["hasta siempre", "farewell"],
+  ["la distancia", "the distance"],
+  ["de ahora en adelante", "from now on"],
+  ["seguir en contacto", "to stay in touch"],
+  ["empezar de cero", "to start from scratch"],
+  ["el comienzo", "the beginning"],
+  ["valer", "to be worth"],
+  ["la nostalgia", "the nostalgia"],
+  ["llevar consigo", "to carry with you"],
+  ["el cartel nuevo", "the new sign"],
+  ["nada es para siempre", "nothing lasts forever"],
+]
+field_title = "Ideas and big words"
+field = [
+  ["la libertad", "the freedom"],
+  ["la felicidad", "the happiness"],
+  ["la soledad", "the loneliness"],
+  ["la voluntad", "the will"],
+  ["el fracaso", "the failure"],
+  ["la oportunidad", "the opportunity"],
+  ["el sacrificio", "the sacrifice"],
+  ["la obligación", "the obligation"],
+  ["la fe", "the faith"],
+  ["la creencia", "the belief"],
+  ["la religión", "the religion"],
+  ["rezar", "to pray"],
+  ["el alma", "the soul"],
+  ["el espíritu", "the spirit"],
+  ["el ángel", "the angel"],
+  ["el diablo", "the devil"],
+  ["el infierno", "the hell"],
+  ["la paz", "the peace"],
+  ["la humanidad", "the humanity"],
+  ["la sociedad", "the society"],
+  ["la igualdad", "the equality"],
+  ["la importancia", "the importance"],
+  ["la lucha", "the struggle"],
+  ["luchar", "to fight, to struggle"],
+  ["la violencia", "the violence"],
+  ["la seguridad", "the safety"],
+  ["la conciencia", "the conscience"],
+  ["la memoria", "the memory"],
+  ["la necesidad", "the need"],
+  ["el instante", "the instant"],
+  ["eterno", "eternal"],
+  ["breve", "brief"],
+  ["profundamente", "deeply"],
+  ["simplemente", "simply"],
+  ["probablemente", "probably"],
+  ["seguramente", "surely"],
+  ["exactamente", "exactly"],
+  ["completamente", "completely"],
+  ["últimamente", "lately"],
+  ["finalmente", "finally"],
+]

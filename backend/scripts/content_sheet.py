@@ -4,6 +4,9 @@
     python scripts/content_sheet.py es-05 --meaning    with the English we meant, and the answers
     python scripts/content_sheet.py ja                 the whole course: units, stories, kana words
 
+    python scripts/content_sheet.py es-p01 --drafts    something not in the app yet: a unit, a story, a word
+                                                       pack, "phrasebook", a sound card, or everything (es)
+
 Spanish is printed as Latin America says it; `--variant es-ES` prints Spain's. Add
 `--only-different` to see just the lines where Spain's differ.
 """
@@ -32,6 +35,12 @@ TAUGHT = {
     "Moment": ("text",),
     "Mission": ("again",),
     "MissionTurn": ("text", "reply"),
+    "Pack": ("title",),
+    "BookSection": ("title",),
+    "BookPhrase": ("text", "accept"),
+    "Reply": ("text",),
+    "SoundCard": ("spelled", "line"),
+    "SoundPair": ("a", "b"),
 }
 ENGLISH = {
     "Unit": ("title_en", "can_do"),
@@ -50,6 +59,12 @@ ENGLISH = {
     "Grammar": ("title", "explanation"),
     "MissionGoal": ("text",),
     "Kanji": ("meaning",),
+    "Pack": ("title_en", "can_do"),
+    "BookSection": ("title_en",),
+    "BookPhrase": ("en", "note"),
+    "Reply": ("en",),
+    "SoundCard": ("title", "like", "how", "hook", "line_en"),
+    "SoundPair": ("a_en", "b_en"),
 }
 
 
@@ -83,9 +98,9 @@ def lines(item: BaseModel, where: str, meaning: bool) -> list[str]:
     if meaning:
         for field in ENGLISH.get(kind, ()):
             add(field, getattr(item, field))
-    if kind == "Grammar":
-        for n, (text, english) in enumerate(item.examples):
-            out.append(f"{where}.examples[{n}]: {text}" + (f"  = {english}" if meaning else ""))
+    pairs = {"Grammar": "examples", "SoundCard": "words"}.get(kind)
+    for n, (text, english) in enumerate(getattr(item, pairs) if pairs else ()):
+        out.append(f"{where}.{pairs}[{n}]: {text}" + (f"  = {english}" if meaning else ""))
     for text, english in getattr(item, "glossed", ()):
         out.append(f"{where}.glossed: {text}" + (f"  = {english}" if meaning else ""))
     for field in type(item).model_fields:
@@ -100,15 +115,19 @@ def lines(item: BaseModel, where: str, meaning: bool) -> list[str]:
 
 
 def sheet(what: str, variant: str | None = None, meaning: bool = False) -> list[str]:
-    """The lines of a unit, a story, or a whole course ("es", "ja")."""
-    lang = what[:2]
+    """The lines of a unit, a story, or a whole course ("es", "ja"). Packs, the phrasebook and
+    sound cards are only there with the drafts switched on (content.try_drafts)."""
+    lang = "es" if what == "phrasebook" else what[:2]
     if lang not in ("es", "ja"):
         raise SystemExit(f"Say es, ja, a unit (es-05) or a story (es-s1), not {what!r}.")
-    items = [*content.units(lang, variant), *content.stories(lang, variant)]
-    chosen = [i for i in items if what in (lang, i.id)]
+    whole = (*content.units(lang, variant), *content.stories(lang, variant), *content.packs(lang, variant),
+             *content.sounds(lang, variant))
+    items = [(i.id, i.id, i) for i in whole]
+    items += [("phrasebook", f"phrasebook[{n}]", s) for n, s in enumerate(content.phrasebook(lang, variant))]
+    chosen = [(where, item) for name, where, item in items if what in (lang, name)]
     if not chosen:
-        raise SystemExit(f"There is no {what}. There are: {', '.join(i.id for i in items)}")
-    out = [line for item in chosen for line in lines(item, item.id, meaning)]
+        raise SystemExit(f"There is no {what}. There are: {', '.join(dict.fromkeys(i[0] for i in items))}")
+    out = [line for where, item in chosen for line in lines(item, where, meaning)]
     if what == "ja":
         hints, sets = content.kana_content()
         for name, kana in sets.items():
@@ -125,7 +144,9 @@ def main() -> int:
     ask.add_argument("--meaning", action="store_true")
     ask.add_argument("--variant", choices=("es-419", "es-ES"))
     ask.add_argument("--only-different", action="store_true")
+    ask.add_argument("--drafts", action="store_true", help="read what isn't in the app yet too")
     args = ask.parse_args()
+    content.try_drafts(args.drafts)
     sys.stdout.reconfigure(encoding="utf-8")  # Windows windows aren't by default
     out = sheet(args.what, args.variant, args.meaning)
     if args.only_different:

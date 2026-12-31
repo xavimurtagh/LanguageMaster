@@ -141,3 +141,28 @@ meaning = "to wear; to carry"
 accept = ["usar", "traer", "llevar puesto"]
 example = "Ana lleva un vestido rojo."
 example_en = "Ana is wearing a red dress."
+
+[[listen]]
+speaker = "Diego"
+text = "Tengo una reunión. ¿Llevo la corbata roja o la azul?"
+en = "I have a meeting. Do I wear the red tie or the blue one?"
+
+[[listen]]
+speaker = "Ana"
+text = "La azul. El traje es muy bonito. ¿Y los calcetines?"
+en = "The blue one. The suit is very nice. And the socks?"
+
+[[listen]]
+speaker = "Diego"
+text = "También son azules."
+en = "They're blue too."
+
+[[listen]]
+speaker = "Ana"
+text = "Diego… un calcetín es azul y el otro es negro."
+en = "Diego… one sock is blue and the other one is black."
+
+[[listen]]
+speaker = "Diego"
+text = "Sí. ¡Y en casa tengo dos más! También azul y negro."
+en = "Yes. And I have two more at home! Blue and black too."

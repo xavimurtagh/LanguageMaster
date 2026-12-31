@@ -94,7 +94,7 @@ example_en = "My umbrella is broken."
 [[words]]
 term = "el grado"
 meaning = "the degree"
-example = "Hoy estamos a treinta grados."
+example = "Hoy hace treinta grados."
 example_en = "It's thirty degrees today."
 
 [[words]]
@@ -127,3 +127,38 @@ meaning = "to sunbathe"
 accept = ["asolearse", "tomar sol"]
 example = "Me gusta tomar el sol en la playa."
 example_en = "I like sunbathing on the beach."
+
+[[listen]]
+speaker = "Carlos"
+text = "¡Qué sol! Hoy no necesito paraguas."
+en = "What sunshine! I don't need an umbrella today."
+
+[[listen]]
+speaker = "Eva"
+text = "Va a llover, Carlos."
+en = "It's going to rain, Carlos."
+
+[[listen]]
+speaker = "Carlos"
+text = "¿Llover? ¡No hay nubes!"
+en = "Rain? There are no clouds!"
+
+[[listen]]
+speaker = "Eva"
+text = "Hace viento. ¿Quieres mi paraguas?"
+en = "It's windy. Do you want my umbrella?"
+
+[[listen]]
+speaker = "Carlos"
+text = "No, gracias. ¡Hasta luego!"
+en = "No, thanks. See you later!"
+
+[[listen]]
+speaker = "Eva"
+text = "Uno… dos… tres…"
+en = "One… two… three…"
+
+[[listen]]
+speaker = "Carlos"
+text = "Eva… estoy mojado. ¿Dónde está el paraguas?"
+en = "Eva… I'm wet. Where's the umbrella?"

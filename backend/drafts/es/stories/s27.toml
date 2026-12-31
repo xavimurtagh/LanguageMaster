@@ -1,0 +1,105 @@
+id = "es-s27"
+after = 29
+goal = "fun"
+title = "El futuro en una taza"
+title_en = "The future in a cup"
+about = "Eva can read coffee cups. Her predictions are never wrong. Almost never."
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Ana"]
+speaker = "Eva"
+text = "Dame tu taza, Ana. Mmm… Harás un viaje muy largo."
+en = "Give me your cup, Ana. Hmm… You'll go on a very long trip."
+glossed = [["tu taza", "your cup"], ["harás", "you will do"], ["largo", "long"], ["dame", "give me"], ["mmm", "hmm"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Ana"]
+speaker = "Ana"
+text = "¿A Japón? ¿Viajaré a Japón?"
+en = "To Japan? Will I travel to Japan?"
+glossed = [["viajaré", "I will travel"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Ana"]
+speaker = "Eva"
+text = "Veo mucha agua. Y un hombre con un pez."
+en = "I see a lot of water. And a man with a fish."
+glossed = [["un hombre", "a man"], ["un pez", "a fish"], ["veo", "I see"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Mateo"]
+speaker = "Eva"
+text = "Mateo, mañana perderás algo azul."
+en = "Mateo, tomorrow you'll lose something blue."
+glossed = [["perderás", "you will lose"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Mateo"]
+speaker = "Mateo"
+text = "¡Mi bicicleta es azul! ¡No saldré de casa!"
+en = "My bicycle is blue! I won't leave the house!"
+glossed = [["saldré", "I will leave, go out"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Pedro"]
+speaker = "Pedro"
+text = "¿Y yo? ¿Qué ves en mi taza?"
+en = "And me? What do you see in my cup?"
+glossed = [["mi taza", "my cup"], ["ves", "you see"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Pedro"]
+speaker = "Eva"
+text = "Veo una mujer. Trabaja mucho y tiene un delantal verde…"
+en = "I see a woman. She works a lot and has a green apron…"
+glossed = [["una mujer", "a woman"], ["verde", "green"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Pedro"]
+speaker = "Pedro"
+text = "¡Otra taza, por favor!"
+en = "Another cup, please!"
+glossed = [["otra taza", "another cup"]]
+
+[[questions]]
+text = "¿Qué hará Ana?"
+en = "What will Ana do?"
+options = ["Un viaje muy largo", "Una fiesta", "Una entrevista"]
+panel = 0
+
+[[questions]]
+text = "¿Qué perderá Mateo?"
+en = "What will Mateo lose?"
+options = ["Algo azul", "Su trabajo", "El tren"]
+panel = 3
+
+[[questions]]
+text = "¿Quién es la mujer del delantal verde?"
+en = "Who is the woman in the green apron?"
+options = ["Eva", "Ana", "Lucía"]
+panel = 6
+
+[turn]
+speaker = "Eva"
+text = "¿Qué harás el año que viene?"
+en = "What will you do next year?"
+say = "Next year I'll travel to Mexico."
+reply = "El año que viene viajaré a México."
+after = "¡Lo veo en tu taza!"
+after_en = "I can see it in your cup!"

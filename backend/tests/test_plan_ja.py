@@ -1,4 +1,4 @@
-"""The plan for the lessons still to be written (backend/plan/) stays usable: scripts/plan.py."""
+"""The plan for the lessons still to be written (backend/drafts/ja/plan/) stays usable: scripts/plan_ja.py."""
 
 import sys
 import tomllib
@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import plan  # noqa: E402
+import plan_ja as plan  # noqa: E402
 
 from app.course import content  # noqa: E402
 
@@ -24,7 +24,7 @@ def _fresh(monkeypatch, tmp_path, lang, name, change):
     import shutil
 
     shutil.copytree(plan.PLAN, tmp_path / "plan")
-    path = tmp_path / "plan" / lang / f"{name}.toml"
+    path = tmp_path / "plan" / f"{name}.toml"
     before = path.read_text(encoding="utf-8")
     after = change(before)
     assert after != before
@@ -37,12 +37,8 @@ def _fresh(monkeypatch, tmp_path, lang, name, change):
 
 
 @pytest.mark.parametrize("lang, name, old, new, says", [
-    ("es", "units", "el tono | the tone", "gracias | the tone", "is already in es-01"),
-    ("es", "units", "el tono | the tone", "el tono | in advance", "both mean"),
     ("ja", "units", "再会 | さいかい |", "再会 | ざいかい |", "the furigana for 再会"),
     ("ja", "units", "再会 | さいかい |", "再会 |", "needs a reading"),
-    ("es", "stories", 'art = ["street", "party"]', 'art = ["moon"]', "no picture called moon"),
-    ("es", "phrasebook", "¿Dónde está el baño?", "Dónde está el baño?", "don't open and close"),
 ])
 def test_slips_are_caught(monkeypatch, tmp_path, lang, name, old, new, says):
     cached = _fresh(monkeypatch, tmp_path, lang, name, lambda text: text.replace(old, new, 1))
@@ -70,41 +66,33 @@ def test_a_unit_can_be_started_from_the_plan(unit_id):
 
 
 def test_a_draft_is_not_a_lesson_and_is_never_overwritten(monkeypatch, tmp_path):
-    (tmp_path / "es").mkdir()
+    (tmp_path / "ja").mkdir()
+    plan.skeleton("ja-54")  # reads the course before its folder is swapped
     monkeypatch.setattr(content, "CONTENT_DIR", tmp_path)
-    monkeypatch.setattr(plan, "written", lambda lang: {})
-    monkeypatch.setattr(plan, "find", lambda uid, found=plan.find("es-54"): found)
-    path = plan.new("es-54")
-    assert not list((tmp_path / "es").glob("[0-9]*.toml"))
+    monkeypatch.setattr(plan, "find", lambda uid, found=plan.find("ja-54"): found)
+    path = plan.new("ja-54")
+    assert not list((tmp_path / "ja").glob("[0-9]*.toml"))
     path.write_text("my work", encoding="utf-8")
     with pytest.raises(SystemExit):
-        plan.new("es-54")
+        plan.new("ja-54")
     assert path.read_text(encoding="utf-8") == "my work"
 
 
 def test_a_unit_in_the_drafts_drawer_is_not_started_again(monkeypatch, tmp_path):
-    (tmp_path / "es").mkdir()
-    (tmp_path / "es" / "54-fin.toml").write_text("", encoding="utf-8")
+    (tmp_path / "ja").mkdir()
+    (tmp_path / "ja" / "54-fin.toml").write_text("", encoding="utf-8")
     monkeypatch.setattr(content, "DRAFTS_DIR", tmp_path)
     with pytest.raises(SystemExit, match="already drafted"):
-        plan.new("es-54")
-    assert "54-fin.toml" in plan.brief("es-54")
-
-
-def test_publishing_the_drafts_does_not_break_the_plan():
-    content.try_drafts()
-    try:
-        assert plan.check("es") == []
-    finally:
-        content.try_drafts(False)
+        plan.new("ja-54")
+    assert "54-fin.toml" in plan.brief("ja-54")
 
 
 def test_the_writer_hears_when_a_word_was_taught_earlier(monkeypatch, tmp_path):
-    word = plan.find("es-54").words[0].term
-    (tmp_path / "es").mkdir()
-    (tmp_path / "es" / "23-x.toml").write_text(f'id = "es-23"\n[[words]]\nterm = "{word}"\n', encoding="utf-8")
+    word = plan.find("ja-54").words[0].term
+    (tmp_path / "ja").mkdir()
+    (tmp_path / "ja" / "23-x.toml").write_text(f'id = "ja-23"\n[[words]]\nterm = "{word}"\n', encoding="utf-8")
     monkeypatch.setattr(content, "DRAFTS_DIR", tmp_path)
-    assert plan.brief("es-54").count("es-23 teaches this already") == 1
+    assert plan.brief("ja-54").count("ja-23 teaches this already") == 1
 
 
 def test_status_counts_everything():

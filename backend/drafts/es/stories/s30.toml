@@ -1,0 +1,103 @@
+id = "es-s30"
+after = 32
+title = "Detrás de la pared"
+title_en = "Behind the wall"
+about = "The lights are out. There's a door nobody has opened for fifty years, and Carlos has a key."
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Eva"]
+speaker = "Carlos"
+text = "Hotel Sol… ¡Estaba aquí! ¡Siempre estuvo aquí!"
+en = "Hotel Sol… It was here! It was here all the time!"
+glossed = [["sol", "sun"], ["estaba", "it was"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Ana", "Carlos"]
+speaker = "Ana"
+text = "Carlos, ¡tu llave! La número siete."
+en = "Carlos, your key! Number seven."
+glossed = [["tu llave", "your key"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Eva"]
+speaker = "Eva"
+text = "Espera. Le prometí a mi madre que nunca… Bueno. Ábrela."
+en = "Wait. I promised my mother that I'd never… Well. Open it."
+glossed = [["prometí", "I promised"], ["bueno", "well, all right"], ["ábrela", "open it"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Ana"]
+speaker = "Carlos"
+text = "Tengo la linterna. Hay una cama, una guitarra vieja y… cartas."
+en = "I have the flashlight. There's a bed, an old guitar and… letters."
+glossed = [["una cama", "a bed"], ["una guitarra", "a guitar"], ["vieja", "old"], ["cartas", "letters"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Ana"]
+speaker = "Ana"
+text = "¡Muchas cartas! Todas están cerradas."
+en = "Lots of letters! They're all closed."
+glossed = [["todas", "all of them"], ["cerradas", "closed"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Ana"]
+speaker = "Carlos"
+text = "Es la letra de mi abuelo. «Para Rosa»."
+en = "It's my grandfather's handwriting. \"For Rosa.\""
+glossed = [["la letra", "the handwriting"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Eva"]
+speaker = "Carlos"
+text = "¿Quién es Rosa?"
+en = "Who is Rosa?"
+glossed = [["¿quién?", "who?"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Eva"]
+speaker = "Eva"
+text = "Rosa es mi madre."
+en = "Rosa is my mother."
+
+[[questions]]
+text = "¿Qué abre la llave de Carlos?"
+en = "What does Carlos's key open?"
+options = ["La habitación siete", "El Hotel Luna", "Su casa"]
+panel = 1
+
+[[questions]]
+text = "¿Qué hay en la habitación?"
+en = "What's in the room?"
+options = ["Una guitarra y muchas cartas", "Un gato", "Nada"]
+panel = 3
+
+[[questions]]
+text = "¿Quién es Rosa?"
+en = "Who is Rosa?"
+options = ["La madre de Eva", "La abuela de Carlos", "Una clienta"]
+panel = 7
+
+[turn]
+speaker = "Ana"
+text = "¿Qué hay en la habitación siete?"
+en = "What's in room seven?"
+say = "A bed, an old guitar and lots of letters."
+reply = "Una cama, una guitarra vieja y muchas cartas."
+after = "¿Y quién es Rosa?"
+after_en = "And who is Rosa?"

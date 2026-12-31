@@ -1,0 +1,418 @@
+# Everyday phrases by what they do (docs/COURSE_PLAN.md). Plan only: no screen reads this yet. Pick from here
+# when writing units and episodes, and later as cards in Review. Each line: [Spanish, English, stage, where
+# or how it is said]; an empty last part means everywhere and with anyone.
+
+[[functions]]
+id = "greet"
+title = "Meeting and parting"
+why = "Saying hello, and leaving without being abrupt"
+phrases = [
+  ["¿Qué tal?", "How are you?", "A1", ""],
+  ["¿Cómo te va?", "How's it going?", "A2", ""],
+  ["¿Qué hay de nuevo?", "What's new?", "A2", ""],
+  ["¡Cuánto tiempo!", "It's been a long time!", "A2", ""],
+  ["¡Qué gusto verte!", "How lovely to see you!", "A2", ""],
+  ["¿Cómo has estado?", "How have you been?", "A2", ""],
+  ["Aquí, como siempre.", "Same as always.", "A2", ""],
+  ["Aquí andamos.", "Getting by.", "B1", "casual"],
+  ["Saludos a tu familia.", "Say hello to your family.", "A2", ""],
+  ["Que te vaya bien.", "Take care, all the best.", "A2", ""],
+  ["Nos vemos.", "See you.", "A2", "casual"],
+  ["Hasta pronto.", "See you soon.", "A1", ""],
+  ["Cuídate.", "Take care.", "A2", ""],
+  ["¿Qué onda?", "What's up?", "A2", "Mexico"],
+  ["¿Qué más?", "How's it going?", "A2", "Colombia"],
+  ["¿Qué pasa, tío?", "What's up, man?", "A2", "Spain"],
+  ["Bueno, me voy yendo.", "Well, I should get going.", "B1", "casual"],
+  ["Fue un gusto.", "It was a pleasure.", "A2", ""],
+]
+
+[[functions]]
+id = "thank"
+title = "Thanking and answering thanks"
+why = "More than gracias and de nada"
+phrases = [
+  ["Muchísimas gracias.", "Thank you so much.", "A1", ""],
+  ["Gracias por todo.", "Thanks for everything.", "A2", ""],
+  ["Te lo agradezco mucho.", "I really appreciate it.", "B1", ""],
+  ["No sé cómo agradecértelo.", "I don't know how to thank you.", "B1", ""],
+  ["Muy amable.", "That's very kind.", "A1", ""],
+  ["No hay de qué.", "Don't mention it.", "A2", ""],
+  ["No es nada.", "It's nothing.", "A2", ""],
+  ["Para eso estamos.", "That's what we're here for.", "B1", ""],
+  ["Con mucho gusto.", "My pleasure.", "A2", "Colombia, Central America"],
+  ["A la orden.", "At your service.", "A2", "Colombia, Venezuela"],
+  ["Igualmente.", "Likewise, you too.", "A1", ""],
+]
+
+[[functions]]
+id = "sorry"
+title = "Apologizing"
+why = "From stepping on a foot to breaking a promise"
+phrases = [
+  ["Perdón.", "Sorry.", "A1", ""],
+  ["Lo siento mucho.", "I'm very sorry.", "A1", ""],
+  ["Fue sin querer.", "It was an accident, I didn't mean to.", "A2", ""],
+  ["No era mi intención.", "I didn't mean to.", "B1", ""],
+  ["Fue culpa mía.", "It was my fault.", "A2", ""],
+  ["Me equivoqué.", "I made a mistake.", "A2", ""],
+  ["No volverá a pasar.", "It won't happen again.", "B1", ""],
+  ["Perdona la molestia.", "Sorry to bother you.", "A2", ""],
+  ["Perdón por la tardanza.", "Sorry for the delay.", "B1", ""],
+  ["No te preocupes.", "Don't worry.", "A2", ""],
+  ["No pasa nada.", "It's OK.", "A1", ""],
+  ["No es para tanto.", "It's not that big a deal.", "B1", ""],
+]
+
+[[functions]]
+id = "good"
+title = "Good news"
+why = "What to say when someone tells you something nice"
+phrases = [
+  ["¡Qué bien!", "How nice!", "A1", ""],
+  ["¡Qué suerte!", "How lucky!", "A2", ""],
+  ["¡Qué alegría!", "How wonderful!", "A2", ""],
+  ["¡Enhorabuena!", "Congratulations!", "A2", "Spain"],
+  ["¡Felicidades!", "Congratulations!", "A1", ""],
+  ["¡Me alegro mucho!", "I'm so glad!", "A2", ""],
+  ["¡Me alegro por ti!", "I'm happy for you!", "A2", ""],
+  ["¡Te lo mereces!", "You deserve it!", "B1", ""],
+  ["¡Qué emoción!", "How exciting!", "A2", ""],
+  ["¡Qué padre!", "How cool!", "A2", "Mexico"],
+  ["¡Qué chévere!", "How cool!", "A2", "Colombia, Peru, the Caribbean"],
+  ["¡Qué guay!", "How cool!", "A2", "Spain"],
+  ["¡Ya era hora!", "About time!", "B1", ""],
+]
+
+[[functions]]
+id = "bad"
+title = "Bad news"
+why = "Sympathy, small and large"
+phrases = [
+  ["¡Qué pena!", "What a shame!", "A2", ""],
+  ["¡Qué lástima!", "What a pity!", "A2", ""],
+  ["¡Qué mala suerte!", "What bad luck!", "A2", ""],
+  ["Lo siento mucho.", "I'm so sorry.", "A1", ""],
+  ["Ánimo.", "Cheer up, hang in there.", "A2", ""],
+  ["Todo va a salir bien.", "Everything will be fine.", "A2", ""],
+  ["¿Puedo hacer algo por ti?", "Can I do anything for you?", "A2", ""],
+  ["Aquí estoy para lo que necesites.", "I'm here for anything you need.", "B1", ""],
+  ["¡Qué rabia!", "How annoying!", "B1", ""],
+  ["No me lo puedo creer.", "I can't believe it.", "A2", ""],
+  ["Te acompaño en el sentimiento.", "My condolences.", "B1", "formal"],
+  ["Ya pasó.", "It's over now.", "A2", ""],
+]
+
+[[functions]]
+id = "surprise"
+title = "Surprise and disbelief"
+why = "Keep the other person talking"
+phrases = [
+  ["¿En serio?", "Seriously?", "A2", ""],
+  ["¿De verdad?", "Really?", "A2", ""],
+  ["¡No me digas!", "No way!", "A2", ""],
+  ["¡Qué raro!", "How strange!", "A2", ""],
+  ["¿Cómo es posible?", "How is that possible?", "A2", ""],
+  ["¡Qué va!", "No way, not at all!", "B1", "Spain"],
+  ["¡No manches!", "You're kidding!", "B1", "Mexico, casual"],
+  ["¡Anda ya!", "Oh, come on!", "B1", "Spain, casual"],
+  ["¡Mentira!", "No! You're kidding!", "B1", "casual"],
+  ["¿Y entonces?", "And then?", "A2", ""],
+  ["¿Y qué pasó?", "And what happened?", "A2", ""],
+  ["¡No puede ser!", "It can't be!", "A2", ""],
+]
+
+[[functions]]
+id = "agree"
+title = "Agreeing"
+why = "Yes, in all its sizes"
+phrases = [
+  ["Claro que sí.", "Of course.", "A1", ""],
+  ["Por supuesto.", "Of course.", "A2", ""],
+  ["Tienes razón.", "You're right.", "A2", ""],
+  ["Estoy de acuerdo.", "I agree.", "A2", ""],
+  ["Yo pienso lo mismo.", "I think the same.", "A2", ""],
+  ["Eso es.", "That's it.", "A2", ""],
+  ["Exacto.", "Exactly.", "A2", ""],
+  ["Ya lo creo.", "You bet.", "B1", ""],
+  ["Sin duda.", "Without a doubt.", "B1", ""],
+  ["Vale.", "OK.", "A1", "Spain"],
+  ["Está bien.", "OK, that's fine.", "A1", ""],
+  ["Dale.", "OK, go on.", "A2", "Argentina, the Caribbean, casual"],
+  ["Órale.", "OK, all right!", "A2", "Mexico, casual"],
+  ["Me parece bien.", "That sounds good to me.", "A2", ""],
+  ["¡Cómo no!", "Of course!", "A2", ""],
+]
+
+[[functions]]
+id = "disagree"
+title = "Disagreeing kindly"
+why = "No, without a fight"
+phrases = [
+  ["No estoy de acuerdo.", "I don't agree.", "A2", ""],
+  ["No creo.", "I don't think so.", "A2", ""],
+  ["Depende.", "It depends.", "A2", ""],
+  ["Puede ser, pero…", "Maybe, but…", "A2", ""],
+  ["Sí, pero…", "Yes, but…", "A1", ""],
+  ["No lo veo así.", "I don't see it like that.", "B1", ""],
+  ["No estoy tan seguro.", "I'm not so sure.", "A2", ""],
+  ["Más bien al contrario.", "Quite the opposite.", "B2", ""],
+  ["Hasta cierto punto.", "Up to a point.", "B2", ""],
+  ["Entiendo lo que dices, pero…", "I understand what you're saying, but…", "B1", ""],
+  ["¡Ni hablar!", "No way!", "B1", ""],
+  ["Para nada.", "Not at all.", "A2", ""],
+  ["Tampoco es eso.", "It's not quite that, either.", "B1", ""],
+]
+
+[[functions]]
+id = "fill"
+title = "Buying time"
+why = "The little words that keep your turn while you think"
+phrases = [
+  ["Pues…", "Well…", "A2", ""],
+  ["Bueno…", "Well…", "A1", ""],
+  ["A ver…", "Let's see…", "A2", ""],
+  ["Este…", "Um…", "A2", "Latin America"],
+  ["Es que…", "The thing is…", "A2", ""],
+  ["O sea…", "I mean…", "B1", ""],
+  ["Mira…", "Look…", "A2", ""],
+  ["Déjame pensar.", "Let me think.", "A2", ""],
+  ["¿Cómo te diría?", "How can I put it?", "B1", ""],
+  ["Es decir…", "That is…", "B1", ""],
+  ["Digamos que…", "Let's say that…", "B1", ""],
+  ["La verdad es que…", "The truth is that…", "A2", ""],
+  ["¿Cómo se dice?", "How do you say it?", "A1", ""],
+  ["No sé cómo explicarlo.", "I don't know how to explain it.", "A2", ""],
+  ["Lo tengo en la punta de la lengua.", "It's on the tip of my tongue.", "B1", ""],
+]
+
+[[functions]]
+id = "steer"
+title = "Steering the conversation"
+why = "Changing the subject, checking, coming back"
+phrases = [
+  ["Por cierto…", "By the way…", "A2", ""],
+  ["Cambiando de tema…", "Changing the subject…", "B1", ""],
+  ["Volviendo a lo de antes…", "Going back to what we were saying…", "B1", ""],
+  ["¿Me explico?", "Do you know what I mean?", "B1", ""],
+  ["¿Entiendes?", "Do you understand?", "A1", ""],
+  ["¿Sabes qué?", "You know what?", "A2", ""],
+  ["Como te decía…", "As I was saying…", "B1", ""],
+  ["En resumen…", "In short…", "B1", ""],
+  ["En otras palabras…", "In other words…", "B1", ""],
+  ["¿Qué quieres decir?", "What do you mean?", "A2", ""],
+  ["¿Por dónde iba?", "Where was I?", "B1", ""],
+  ["Oye…", "Hey, listen…", "A2", ""],
+  ["Dime.", "Tell me, go ahead.", "A2", ""],
+  ["Perdona que te interrumpa.", "Sorry to interrupt you.", "B1", ""],
+  ["Una cosa.", "One thing.", "A2", ""],
+]
+
+[[functions]]
+id = "opinion"
+title = "Giving your opinion"
+why = "From I think so to it's obvious"
+phrases = [
+  ["Creo que sí.", "I think so.", "A2", ""],
+  ["Me parece que…", "It seems to me that…", "A2", ""],
+  ["En mi opinión…", "In my opinion…", "A2", ""],
+  ["Para mí…", "For me…", "A2", ""],
+  ["Yo diría que…", "I'd say that…", "B1", ""],
+  ["Desde mi punto de vista…", "From my point of view…", "B1", ""],
+  ["A mí me da igual.", "I don't mind either way.", "A2", ""],
+  ["No tengo ni idea.", "I have no idea.", "A2", ""],
+  ["Supongo que sí.", "I suppose so.", "A2", ""],
+  ["Que yo sepa…", "As far as I know…", "B1", ""],
+  ["Está claro que…", "It's clear that…", "B1", ""],
+  ["Vale la pena.", "It's worth it.", "A2", ""],
+  ["No vale la pena.", "It's not worth it.", "A2", ""],
+  ["Lo que pasa es que…", "What happens is that…", "B1", ""],
+  ["Tiene sentido.", "It makes sense.", "B1", ""],
+]
+
+[[functions]]
+id = "ask"
+title = "Asking favors"
+why = "Softly, and more softly"
+phrases = [
+  ["¿Me haces un favor?", "Can you do me a favor?", "A2", ""],
+  ["¿Puedes ayudarme?", "Can you help me?", "A1", ""],
+  ["¿Te importa si…?", "Do you mind if…?", "A2", ""],
+  ["¿Te importaría…?", "Would you mind…?", "B1", ""],
+  ["¿Me echas una mano?", "Can you give me a hand?", "A2", ""],
+  ["¿Me pasas la sal?", "Can you pass me the salt?", "A2", ""],
+  ["Cuando puedas.", "When you can.", "B1", ""],
+  ["Si no es mucha molestia.", "If it's not too much trouble.", "B1", ""],
+  ["Necesito que me ayudes.", "I need you to help me.", "B1", ""],
+  ["¿Podrías…?", "Could you…?", "A2", ""],
+  ["¿Sería posible…?", "Would it be possible to…?", "B1", "formal"],
+  ["Te debo una.", "I owe you one.", "A2", ""],
+]
+
+[[functions]]
+id = "invite"
+title = "Inviting, saying yes, saying no"
+why = "The part of social life that books skip"
+phrases = [
+  ["¿Te apetece un café?", "Do you feel like a coffee?", "A2", "Spain"],
+  ["¿Se te antoja un café?", "Do you feel like a coffee?", "A2", "Mexico"],
+  ["¿Tienes planes?", "Do you have plans?", "A2", ""],
+  ["¿Qué te parece si…?", "How about if we…?", "A2", ""],
+  ["¿Y si vamos al cine?", "What if we go to the movies?", "A2", ""],
+  ["Yo invito.", "It's on me.", "A2", ""],
+  ["Me encantaría.", "I'd love to.", "A2", ""],
+  ["Me apunto.", "Count me in.", "A2", "casual"],
+  ["Cuenta conmigo.", "Count on me.", "A2", ""],
+  ["Hoy no puedo.", "I can't today.", "A1", ""],
+  ["Otro día.", "Another day.", "A1", ""],
+  ["Ya tengo planes.", "I already have plans.", "A2", ""],
+  ["Lo dejamos para otro día.", "Let's leave it for another day.", "A2", ""],
+  ["Te aviso.", "I'll let you know.", "A2", ""],
+  ["Me encantaría, pero no puedo.", "I'd love to, but I can't.", "A2", ""],
+]
+
+[[functions]]
+id = "plan"
+title = "Making plans"
+why = "Where, when, and who is late"
+phrases = [
+  ["¿Quedamos a las ocho?", "Shall we meet at eight?", "A2", "Spain"],
+  ["¿Nos vemos a las ocho?", "Shall we meet at eight?", "A2", ""],
+  ["¿Dónde nos vemos?", "Where shall we meet?", "A2", ""],
+  ["Ya voy.", "I'm coming.", "A1", ""],
+  ["Voy en camino.", "I'm on my way.", "A2", ""],
+  ["Estoy llegando.", "I'm almost there.", "A2", ""],
+  ["Llego en cinco minutos.", "I'll be there in five minutes.", "A2", ""],
+  ["Voy a llegar tarde.", "I'm going to be late.", "A2", ""],
+  ["¿Te viene bien?", "Does that suit you?", "A2", ""],
+  ["Me da igual.", "I don't mind.", "A2", ""],
+  ["Como quieras.", "As you like.", "B1", ""],
+  ["Cuando quieras.", "Whenever you like.", "B1", ""],
+  ["Lo que tú digas.", "Whatever you say.", "B1", ""],
+  ["Quedamos en eso.", "It's settled, then.", "B1", ""],
+]
+
+[[functions]]
+id = "advice"
+title = "Advice"
+why = "Kinder than an order"
+phrases = [
+  ["¿Por qué no hablas con ella?", "Why don't you talk to her?", "A2", ""],
+  ["Deberías descansar.", "You should rest.", "A2", ""],
+  ["Yo en tu lugar…", "If I were you…", "A2", ""],
+  ["Yo que tú…", "If I were you…", "B1", ""],
+  ["Te recomiendo que vayas.", "I recommend that you go.", "B1", ""],
+  ["Lo mejor es que…", "The best thing is to…", "B1", ""],
+  ["Hazme caso.", "Listen to me.", "B1", ""],
+  ["No te rindas.", "Don't give up.", "B1", ""],
+  ["Piénsalo.", "Think about it.", "A2", ""],
+  ["Tómatelo con calma.", "Take it easy.", "A2", ""],
+  ["Más vale tarde que nunca.", "Better late than never.", "B1", ""],
+  ["Ten cuidado.", "Be careful.", "A2", ""],
+]
+
+[[functions]]
+id = "feel"
+title = "How you feel"
+why = "Past bien and mal"
+phrases = [
+  ["Estoy de buen humor.", "I'm in a good mood.", "A2", ""],
+  ["Estoy hecho polvo.", "I'm worn out.", "B1", "Spain, casual"],
+  ["Me da vergüenza.", "I'm embarrassed.", "A2", ""],
+  ["Me da miedo.", "It scares me.", "A2", ""],
+  ["Me da pena.", "It makes me sad.", "A2", "In Mexico, Colombia and Central America it also means \"I'm embarrassed\"."],
+  ["Me pone nervioso.", "It makes me nervous.", "A2", ""],
+  ["Estoy harto.", "I'm fed up.", "B1", ""],
+  ["Tengo ganas de verte.", "I'm looking forward to seeing you.", "A2", ""],
+  ["Echo de menos mi casa.", "I miss my home.", "A2", "Spain"],
+  ["Extraño mi casa.", "I miss my home.", "A2", "Latin America"],
+  ["Me siento mejor.", "I feel better.", "A2", ""],
+  ["No estoy de humor.", "I'm not in the mood.", "B1", ""],
+  ["Me hace ilusión.", "I'm excited about it.", "B1", "Spain"],
+  ["Me cae bien.", "I like him, he seems nice.", "A2", ""],
+  ["Me cae mal.", "I don't like her.", "A2", ""],
+]
+
+[[functions]]
+id = "complain"
+title = "Complaining and settling it"
+why = "Firm, calm, and with a way out"
+phrases = [
+  ["Hay un problema.", "There's a problem.", "A1", ""],
+  ["Esto no funciona.", "This doesn't work.", "A2", ""],
+  ["No es lo que pedí.", "It's not what I ordered.", "A2", ""],
+  ["Llevo una hora esperando.", "I've been waiting for an hour.", "A2", ""],
+  ["Quiero hablar con el encargado.", "I want to speak to the manager.", "A2", ""],
+  ["Quisiera poner una queja.", "I'd like to make a complaint.", "B1", ""],
+  ["¿Cómo lo solucionamos?", "How do we solve this?", "B1", ""],
+  ["No es justo.", "It's not fair.", "A2", ""],
+  ["Ya basta.", "That's enough.", "A2", ""],
+  ["Esto no puede seguir así.", "This can't go on like this.", "B1", ""],
+  ["Me prometieron que…", "They promised me that…", "B1", ""],
+  ["Espero que se resuelva pronto.", "I hope it gets solved soon.", "B1", ""],
+]
+
+[[functions]]
+id = "story"
+title = "Telling a story"
+why = "The frame that holds it up"
+phrases = [
+  ["¿Sabes lo que me pasó?", "Do you know what happened to me?", "A2", ""],
+  ["El otro día…", "The other day…", "A2", ""],
+  ["De repente…", "Suddenly…", "A2", ""],
+  ["Resulta que…", "It turns out that…", "A2", ""],
+  ["Total, que…", "Anyway, to cut it short…", "B1", ""],
+  ["Al final…", "In the end…", "A2", ""],
+  ["Menos mal.", "Thank goodness.", "A2", ""],
+  ["¿Te acuerdas de…?", "Do you remember…?", "A2", ""],
+  ["No te lo vas a creer.", "You're not going to believe it.", "A2", ""],
+  ["Me quedé sin palabras.", "I was speechless.", "B1", ""],
+  ["Y eso fue todo.", "And that was it.", "A2", ""],
+  ["Casi me muero de risa.", "I almost died laughing.", "B1", ""],
+  ["¿A que no sabes…?", "I bet you don't know…", "B1", ""],
+  ["Fue increíble.", "It was incredible.", "A2", ""],
+]
+
+[[functions]]
+id = "emphasis"
+title = "Saying it with feeling"
+why = "More than muy"
+phrases = [
+  ["Muchísimo.", "Very, very much.", "A2", ""],
+  ["Un montón.", "A lot, loads.", "A2", "casual"],
+  ["Para siempre.", "Forever.", "A2", ""],
+  ["¡Qué frío hace!", "It's so cold!", "A2", ""],
+  ["¡Claro que no!", "Of course not!", "A2", ""],
+  ["Ni siquiera.", "Not even.", "B1", ""],
+  ["Sobre todo.", "Above all.", "A2", ""],
+  ["De todas formas.", "Anyway.", "B1", ""],
+  ["Por lo menos.", "At least.", "A2", ""],
+  ["Más o menos.", "More or less.", "A1", ""],
+  ["Poco a poco.", "Little by little.", "A2", ""],
+  ["Cada vez más.", "More and more.", "B1", ""],
+  ["Tarde o temprano.", "Sooner or later.", "B1", ""],
+  ["De vez en cuando.", "From time to time.", "A2", ""],
+  ["Casi siempre.", "Almost always.", "A2", ""],
+]
+
+[[functions]]
+id = "work"
+title = "At work"
+why = "Meetings, messages and Mondays"
+phrases = [
+  ["¿Tienes un minuto?", "Do you have a minute?", "A2", ""],
+  ["Estoy en una reunión.", "I'm in a meeting.", "A2", ""],
+  ["Te llamo en un rato.", "I'll call you in a while.", "A2", ""],
+  ["¿Para cuándo lo necesitas?", "When do you need it by?", "A2", ""],
+  ["Lo tengo listo mañana.", "I'll have it ready tomorrow.", "A2", ""],
+  ["Quedo pendiente.", "I'll wait to hear from you.", "B1", "Latin America, formal"],
+  ["Quedo a la espera de su respuesta.", "I look forward to your reply.", "B1", "formal"],
+  ["Le escribo para…", "I am writing to…", "B1", "formal"],
+  ["Estimada señora López:", "Dear Mrs. López,", "B1", "formal"],
+  ["Un saludo cordial,", "Kind regards,", "B1", "formal"],
+  ["Tenemos que hablar.", "We need to talk.", "A2", ""],
+  ["Buen trabajo.", "Good work.", "A2", ""],
+  ["¿En qué quedamos?", "So what did we agree on?", "B1", ""],
+  ["Me encargo yo.", "I'll take care of it.", "B1", ""],
+  ["Manos a la obra.", "Let's get to work.", "B1", ""],
+]

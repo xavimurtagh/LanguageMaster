@@ -1,0 +1,102 @@
+id = "es-s14"
+after = 12
+title = "La llave número siete"
+title_en = "Key number seven"
+about = "Carlos puts an old key on the table, and Eva drops a cup."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Ana", "Carlos"]
+speaker = "Ana"
+text = "¡Qué temprano, Carlos! ¿A qué hora te levantas?"
+en = "You're early, Carlos! What time do you get up?"
+glossed = [["te levantas", "you get up"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Ana", "Carlos"]
+speaker = "Carlos"
+text = "Hoy, a las seis. No puedo dormir."
+en = "Today, at six. I can't sleep."
+glossed = [["dormir", "to sleep"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Ana", "Carlos"]
+speaker = "Ana"
+text = "¿Por qué?"
+en = "Why?"
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Ana", "Carlos"]
+speaker = "Carlos"
+text = "Mira esta llave. Es de mi abuelo."
+en = "Look at this key. It's my grandfather's."
+glossed = [["mira", "look at"], ["la llave", "the key"], ["mi abuelo", "my grandfather"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Ana", "Carlos"]
+speaker = "Ana"
+text = "«Hotel Sol, 7». ¿Dónde está ese hotel?"
+en = "\"Hotel Sol, 7.\" Where is that hotel?"
+glossed = [["ese", "that"], ["hotel", "hotel"], ["sol", "sun"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Ana", "Carlos"]
+speaker = "Carlos"
+text = "Mi abuelo dice que está en esta calle. Pero no está."
+en = "My grandfather says it's on this street. But it isn't."
+glossed = [["dice que", "says that"], ["pero", "but"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Carlos"]
+speaker = "Eva"
+text = "¡Ay! ¡La taza!"
+en = "Oh! The cup!"
+glossed = [["la taza", "the cup"], ["¡ay!", "oh!"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Carlos"]
+speaker = "Carlos"
+text = "Eva, ¿estás bien?"
+en = "Eva, are you OK?"
+
+[[questions]]
+text = "¿De quién es la llave?"
+en = "Whose key is it?"
+options = ["Del abuelo de Carlos", "De Ana", "De Eva"]
+panel = 3
+
+[[questions]]
+text = "¿Dónde está el Hotel Sol?"
+en = "Where is the Hotel Sol?"
+options = ["En esta calle, dice el abuelo", "Cerca del parque", "Lejos de la ciudad"]
+panel = 5
+
+[[questions]]
+text = "¿Por qué está nerviosa Eva?"
+en = "Why is Eva nervous?"
+options = ["Por la llave", "Por el café", "Por la cuenta"]
+panel = 6
+
+[turn]
+speaker = "Ana"
+text = "¿A qué hora te levantas?"
+en = "What time do you get up?"
+say = "I get up at seven."
+reply = "Me levanto a las siete."
+after = "¡Yo también!"
+after_en = "Me too!"

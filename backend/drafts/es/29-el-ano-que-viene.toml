@@ -225,9 +225,8 @@ es_ES = { text = "¡Son casi las doce! ¿Cuáles son vuestros deseos?" }
 
 [[dialogue]]
 speaker = "Pedro"
-text = "El año que viene llegaré siempre temprano."
-en = "Next year I'll always be on time."
-es_ES = { text = "El año que viene llegaré siempre pronto." }
+text = "El año que viene no llegaré tarde. ¡Lo prometo!"
+en = "Next year I won't be late. I promise!"
 
 [[dialogue]]
 speaker = "Lucía"

@@ -1,0 +1,99 @@
+id = "es-s15"
+after = 13
+goal = "media"
+title = "¡No me digas el final!"
+title_en = "Don't tell me the ending!"
+about = "Lucía has one episode left. Nobody in this building can keep quiet."
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["Lucía", "Ana"]
+speaker = "Lucía"
+text = "Anoche vi mi serie hasta las dos."
+en = "Last night I watched my series until two."
+glossed = [["vi", "I watched"], ["mi serie", "my series"]]
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["Lucía", "Ana"]
+speaker = "Ana"
+text = "¿«Amor en Lima»? ¡Yo la terminé ayer!"
+en = "\"Love in Lima\"? I finished it yesterday!"
+glossed = [["la", "it"], ["amor", "love"], ["terminé", "I finished"]]
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["Lucía", "Ana"]
+speaker = "Lucía"
+text = "¡No, no! ¡No me digas el final!"
+en = "No, no! Don't tell me the ending!"
+glossed = [["no me digas", "don't tell me"], ["el final", "the ending"]]
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Lucía"]
+speaker = "Eva"
+text = "Lucía, ¿ya sabes? ¡El médico es su hermano!"
+en = "Lucía, have you heard? The doctor is her brother!"
+glossed = [["¿ya sabes?", "do you know already?"], ["el médico", "the doctor"]]
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Lucía"]
+speaker = "Lucía"
+text = "¡¿Qué?! ¡Eva, no!"
+en = "What?! Eva, no!"
+
+[[panels]]
+art = "street"
+who = ["Pedro", "Lucía"]
+speaker = "Pedro"
+text = "Hola, Lucía. Lloré mucho con el final."
+en = "Hi, Lucía. I cried a lot at the ending."
+glossed = [["lloré", "I cried"]]
+
+[[panels]]
+art = "street"
+who = ["Pedro", "Lucía"]
+speaker = "Lucía"
+text = "¡Pedro! ¡No escucho nada!"
+en = "Pedro! I'm not listening to anything!"
+glossed = [["no escucho nada", "I'm not listening to anything"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Lucía", "Ana"]
+speaker = "Lucía"
+text = "Por fin, el final… ¿Qué? ¿No es su hermano?"
+en = "At last, the ending… What? He isn't her brother?"
+
+[[questions]]
+text = "¿Qué terminó Ana ayer?"
+en = "What did Ana finish yesterday?"
+options = ["La serie", "El libro", "El trabajo"]
+panel = 1
+
+[[questions]]
+text = "¿Quién habla del médico?"
+en = "Who talks about the doctor?"
+options = ["Eva", "Pedro", "Diego"]
+panel = 3
+
+[[questions]]
+text = "¿Quién lloró con el final?"
+en = "Who cried at the ending?"
+options = ["Pedro", "Lucía", "Ana"]
+panel = 5
+
+[turn]
+speaker = "Ana"
+text = "¿Terminaste la serie?"
+en = "Did you finish the series?"
+say = "Yes, I finished it last night."
+reply = "Sí, la terminé anoche."
+after = "¿Y? ¿Es su hermano?"
+after_en = "And? Is he her brother?"

@@ -136,3 +136,41 @@ term = "la lista"
 meaning = "the list"
 example = "Haz una lista para el supermercado."
 example_en = "Make a list for the supermarket."
+
+[[listen]]
+speaker = "Ana"
+text = "Mateo, lava los platos, por favor."
+en = "Mateo, wash the dishes, please."
+es_ES = { text = "Mateo, friega los platos, por favor." }
+
+[[listen]]
+speaker = "Mateo"
+text = "Ya los lavé."
+en = "I've already washed them."
+es_ES = { text = "Ya los he fregado." }
+
+[[listen]]
+speaker = "Ana"
+text = "¿Y la olla?"
+en = "And the pot?"
+
+[[listen]]
+speaker = "Mateo"
+text = "La guardé en el horno."
+en = "I put it away in the oven."
+es_ES = { text = "La he guardado en el horno." }
+
+[[listen]]
+speaker = "Ana"
+text = "¿Está limpia?"
+en = "Is it clean?"
+
+[[listen]]
+speaker = "Mateo"
+text = "Mmm… está escondida."
+en = "Mmm… it's hidden."
+
+[[listen]]
+speaker = "Ana"
+text = "Saca la olla del horno, Mateo. ¡Ahora!"
+en = "Take the pot out of the oven, Mateo. Now!"

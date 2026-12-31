@@ -79,6 +79,12 @@ example = "La clase de español es a las siete."
 example_en = "The Spanish class is at seven."
 
 [[words]]
+term = "la lección"
+meaning = "the lesson"
+example = "La lección es muy fácil."
+example_en = "The lesson is very easy."
+
+[[words]]
 term = "el examen"
 meaning = "the exam"
 accept = ["la prueba"]
@@ -113,6 +119,7 @@ example_en = "I speak two languages."
 [[words]]
 term = "enseñar"
 meaning = "to teach; to show"
+accept = ["mostrar"]
 example = "Mi madre enseña español."
 example_en = "My mother teaches Spanish."
 
@@ -133,3 +140,33 @@ term = "ocupado"
 meaning = "busy"
 example = "Hoy estoy muy ocupada."
 example_en = "I'm very busy today."
+
+[[listen]]
+speaker = "Diego"
+text = "¿Estás ocupada, Ana?"
+en = "Are you busy, Ana?"
+
+[[listen]]
+speaker = "Ana"
+text = "Sí, mucho. Tengo un examen hoy."
+en = "Yes, very. I have an exam today."
+
+[[listen]]
+speaker = "Diego"
+text = "¿Estudias en la oficina?"
+en = "You study at the office?"
+
+[[listen]]
+speaker = "Ana"
+text = "Sí, porque el jefe no está aquí."
+en = "Yes, because the boss isn't here."
+
+[[listen]]
+speaker = "Diego"
+text = "Ana… yo soy el jefe."
+en = "Ana… I'm the boss."
+
+[[listen]]
+speaker = "Ana"
+text = "Ah. Entonces… ¿tienes un lápiz?"
+en = "Ah. Then… do you have a pencil?"

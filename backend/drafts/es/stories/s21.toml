@@ -1,0 +1,100 @@
+id = "es-s21"
+after = 18
+title = "La mudanza"
+title_en = "Moving day"
+about = "Lucía is leaving the building. Everyone has come to help. Almost everyone."
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["Lucía", "Ana"]
+speaker = "Lucía"
+text = "¡Hoy es el día! Tengo un apartamento nuevo."
+en = "Today's the day! I have a new apartment."
+glossed = [["un apartamento nuevo", "a new apartment"]]
+es_ES = { text = "¡Hoy es el día! Tengo un piso nuevo.", glossed = [["un piso nuevo", "a new flat"]] }
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["Lucía", "Ana"]
+speaker = "Ana"
+text = "¡Ay, Lucía! ¿Está muy lejos?"
+en = "Oh, Lucía! Is it very far?"
+glossed = [["ay", "oh"]]
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["Lucía", "Ana"]
+speaker = "Lucía"
+text = "No, está cerca de aquí. Al lado de un restaurante mexicano."
+en = "No, it's near here. Next to a Mexican restaurant."
+glossed = [["aquí", "here"], ["al lado de", "next to"], ["un restaurante", "a restaurant"]]
+
+[[panels]]
+art = "street"
+who = ["Carlos", "Mateo"]
+speaker = "Carlos"
+text = "¡Qué maleta tan grande! ¿Qué hay aquí?"
+en = "What a big suitcase! What's in here?"
+glossed = [["¡qué … tan …!", "what a … !"], ["aquí", "here"]]
+
+[[panels]]
+art = "street"
+who = ["Carlos", "Mateo"]
+speaker = "Mateo"
+text = "Libros. ¡Cien libros!"
+en = "Books. A hundred books!"
+glossed = [["libros", "books"]]
+
+[[panels]]
+art = "home"
+who = ["Lucía", "Ana"]
+speaker = "Lucía"
+text = "¿Y Pedro? Lo estoy llamando y no contesta."
+en = "And Pedro? I'm calling him and he isn't answering."
+glossed = [["lo", "him"], ["llamando", "calling"], ["contesta", "he answers"]]
+
+[[panels]]
+art = "home"
+who = ["Lucía", "Ana"]
+speaker = "Ana"
+text = "Mira. Pedro ya está en tu casa nueva."
+en = "Look. Pedro is already in your new home."
+glossed = [["mira", "look"], ["ya", "already"], ["nueva", "new"]]
+
+[[panels]]
+art = "home"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "¡Está durmiendo en mi sofá!"
+en = "He's sleeping on my sofa!"
+glossed = [["sofá", "sofa"]]
+
+[[questions]]
+text = "¿Dónde está la casa nueva?"
+en = "Where is the new home?"
+options = ["Cerca de aquí", "Muy lejos", "Al lado del café"]
+panel = 2
+
+[[questions]]
+text = "¿Qué hay en la maleta?"
+en = "What's in the suitcase?"
+options = ["Libros", "Zapatos", "Comida"]
+panel = 4
+
+[[questions]]
+text = "¿Qué está haciendo Pedro?"
+en = "What is Pedro doing?"
+options = ["Está durmiendo", "Está limpiando", "Está cocinando"]
+panel = 7
+
+[turn]
+speaker = "Lucía"
+text = "¡Hola! ¿Dónde está Pedro?"
+en = "Hi! Where is Pedro?"
+say = "He's sleeping on your sofa."
+reply = "Está durmiendo en tu sofá."
+after = "¡En mi casa nueva!"
+after_en = "In my new home!"

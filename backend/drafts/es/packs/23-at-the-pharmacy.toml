@@ -136,3 +136,38 @@ meaning = "get well soon!"
 accept = ["¡mejórate!", "¡que te recuperes!"]
 example = "Adiós, Ana. ¡Que te mejores!"
 example_en = "Bye, Ana. Get well soon!"
+
+[[listen]]
+speaker = "Carlos"
+text = "Buenas tardes. Necesito una medicina, por favor."
+en = "Good afternoon. I need a medicine, please."
+
+[[listen]]
+speaker = "Paula"
+text = "¿Es un resfriado? ¿La gripe?"
+en = "Is it a cold? The flu?"
+
+[[listen]]
+speaker = "Carlos"
+text = "No, es una alergia. A los gatos."
+en = "No, it's an allergy. To cats."
+
+[[listen]]
+speaker = "Paula"
+text = "¿Tiene gato en casa?"
+en = "Do you have a cat at home?"
+
+[[listen]]
+speaker = "Carlos"
+text = "Sí. Se llama Taco."
+en = "Yes. His name is Taco."
+
+[[listen]]
+speaker = "Paula"
+text = "Señor… tal vez no necesita una medicina."
+en = "Sir… maybe you don't need a medicine."
+
+[[listen]]
+speaker = "Carlos"
+text = "No, no. ¡Quiero la medicina, por favor!"
+en = "No, no. I want the medicine, please!"

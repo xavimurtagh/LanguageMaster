@@ -1,0 +1,96 @@
+id = "es-s26"
+after = 28
+goal = "family"
+title = "No le digas nada a mi padre"
+title_en = "Don't tell my father"
+about = "Luis has made his soup. Everyone has a secret plan to fix it."
+
+[[panels]]
+art = "home"
+who = ["Sofía", "Carlos"]
+speaker = "Sofía"
+text = "Carlos, la sopa no tiene sal. Añade un poco, ¡y no le digas nada a mi padre!"
+en = "Carlos, the soup has no salt. Add a little, and don't tell my father!"
+glossed = [["sal", "salt"]]
+
+[[panels]]
+art = "home"
+who = ["Carlos"]
+speaker = "Carlos"
+text = "Un poco de sal… Listo."
+en = "A little salt… Done."
+
+[[panels]]
+art = "home"
+who = ["Mateo", "Carlos"]
+speaker = "Mateo"
+text = "Oye, Carlos, he puesto sal en la sopa. No se lo digas a Luis."
+en = "Hey, Carlos, I've put salt in the soup. Don't tell Luis."
+glossed = [["oye", "hey"], ["sal", "salt"]]
+
+[[panels]]
+art = "home"
+who = ["Lucía", "Carlos"]
+speaker = "Lucía"
+text = "Shhh. No tenía sal, así que añadí un poco."
+en = "Shh. It had no salt, so I added a little."
+glossed = [["shhh", "shh"], ["sal", "salt"], ["añadí", "I added"]]
+
+[[panels]]
+art = "home"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "¡La cena está lista! No sean tímidos, coman."
+en = "Dinner's ready! Don't be shy, eat."
+glossed = [["no sean tímidos", "don't be shy"], ["coman", "eat (to several)"]]
+es_ES = { text = "¡La cena está lista! No seáis tímidos, comed.", glossed = [["no seáis tímidos", "don't be shy"], ["comed", "eat (to several)"]] }
+
+[[panels]]
+art = "home"
+who = ["Sofía", "Carlos"]
+speaker = "Carlos"
+text = "¡Agua! ¡Por favor, agua!"
+en = "Water! Please, water!"
+
+[[panels]]
+art = "home"
+who = ["Luis", "Sofía"]
+speaker = "Luis"
+text = "¡Qué raro! Esta mañana puse mucha sal, pero ahora hay más."
+en = "How strange! I put in a lot of salt this morning, but now there's more."
+glossed = [["¡qué raro!", "how strange!"], ["puse", "I put in"], ["pero", "but"]]
+
+[[panels]]
+art = "home"
+who = ["Luis", "Sofía"]
+speaker = "Sofía"
+text = "No te preocupes, papá. ¿Pedimos una pizza?"
+en = "Don't worry, Dad. Shall we order a pizza?"
+glossed = [["papá", "Dad"], ["una pizza", "a pizza"], ["¿pedimos…?", "shall we order…?"]]
+
+[[questions]]
+text = "¿Qué añade Carlos?"
+en = "What does Carlos add?"
+options = ["Sal", "Ajo", "Leche"]
+panel = 1
+
+[[questions]]
+text = "¿Quién más pone sal?"
+en = "Who else puts in salt?"
+options = ["Mateo y Lucía", "Ana y Pedro", "Solo Luis"]
+panel = 3
+
+[[questions]]
+text = "¿Qué piden al final?"
+en = "What do they order in the end?"
+options = ["Una pizza", "Otra sopa", "Un café"]
+panel = 7
+
+[turn]
+speaker = "Luis"
+text = "¿Te gusta mi sopa? ¡Dime la verdad!"
+en = "Do you like my soup? Tell me the truth!"
+say = "Yes, but it has a lot of salt."
+reply = "Sí, pero tiene mucha sal."
+after = "¿Mucha sal? ¡Qué raro!"
+after_en = "A lot of salt? How strange!"

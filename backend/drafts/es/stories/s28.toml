@@ -1,0 +1,104 @@
+id = "es-s28"
+after = 30
+goal = "travel"
+title = "La habitación más tranquila"
+title_en = "The quietest room"
+about = "A guest would like to change rooms. And again. And again."
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Cliente"]
+speaker = "Cliente"
+text = "Buenas noches. Me gustaría cambiar de habitación."
+en = "Good evening. I'd like to change rooms."
+glossed = [["cambiar de", "to change"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Cliente"]
+speaker = "Marta"
+text = "Lo siento mucho, señor. ¿Cuál es el problema?"
+en = "I'm very sorry, sir. What's the problem?"
+glossed = [["¿cuál?", "what?, which?"], ["el problema", "the problem"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Cliente"]
+speaker = "Cliente"
+text = "Hay mucho ruido. Alguien toca la guitarra en la siete."
+en = "There's a lot of noise. Someone's playing the guitar in room seven."
+glossed = [["ruido", "noise"], ["toca la guitarra", "plays the guitar"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Cliente"]
+speaker = "Marta"
+text = "¿En la siete? Señor, no tenemos habitación siete."
+en = "In room seven? Sir, we don't have a room seven."
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Cliente"]
+speaker = "Cliente"
+text = "¿Podría darme otra habitación, por favor?"
+en = "Could you give me another room, please?"
+glossed = [["darme", "give me"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Cliente"]
+speaker = "Marta"
+text = "Enseguida, señor. La quince es la más tranquila del hotel."
+en = "Right away, sir. Fifteen is the quietest in the hotel."
+glossed = [["la más tranquila", "the quietest"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Cliente"]
+speaker = "Cliente"
+text = "Señorita… En la quince hay un gato en la cama."
+en = "Miss… There's a cat in the bed in fifteen."
+glossed = [["señorita", "Miss"], ["un gato", "a cat"], ["la cama", "the bed"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Cliente"]
+speaker = "Marta"
+text = "¡Rey! Perdone, señor. ¿Le gustaría un café?"
+en = "King! I'm sorry, sir. Would you like a coffee?"
+glossed = [["rey", "king"], ["perdone", "I'm sorry"]]
+
+[[questions]]
+text = "¿Por qué quiere cambiar de habitación?"
+en = "Why does he want to change rooms?"
+options = ["Hay ruido", "Es muy cara", "Es muy grande"]
+panel = 2
+
+[[questions]]
+text = "¿Tiene el Hotel Luna una habitación siete?"
+en = "Does the Hotel Luna have a room seven?"
+options = ["No", "Sí, muy tranquila", "Sí, con un gato"]
+panel = 3
+
+[[questions]]
+text = "¿Quién está en la habitación quince?"
+en = "Who is in room fifteen?"
+options = ["Un gato", "Marta", "Carlos"]
+panel = 6
+
+[turn]
+speaker = "Marta"
+text = "Buenas noches. ¿Hay algún problema?"
+en = "Good evening. Is there a problem?"
+say = "Yes. Could you give me another room, please?"
+reply = "Sí. ¿Podría darme otra habitación, por favor?"
+after = "Claro. Enseguida."
+after_en = "Of course. Right away."

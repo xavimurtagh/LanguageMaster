@@ -129,3 +129,33 @@ term = "peruano"
 meaning = "Peruvian"
 example = "Lucía y Sofía son peruanas."
 example_en = "Lucía and Sofía are Peruvian."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Has vivido en el extranjero, Tom?"
+en = "Have you lived abroad, Tom?"
+
+[[listen]]
+speaker = "Tom"
+text = "Sí, en la frontera. Mi casa estaba en el norte y el jardín en el sur."
+en = "Yes, on the border. My house was in the north and the garden in the south."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Y qué idioma hablabas?"
+en = "And what language did you speak?"
+
+[[listen]]
+speaker = "Tom"
+text = "En la cocina, francés. En el jardín, italiano."
+en = "In the kitchen, French. In the garden, Italian."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Y con el perro?"
+en = "And with the dog?"
+
+[[listen]]
+speaker = "Tom"
+text = "El perro tenía otra cultura. Nunca me escuchaba."
+en = "The dog had a different culture. He never listened to me."

@@ -1,0 +1,99 @@
+id = "es-s16"
+after = 14
+goal = "family"
+title = "El domingo en la montaña"
+title_en = "Sunday in the mountains"
+about = "Luis planned everything. Well, almost everything."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Carlos"]
+speaker = "Diego"
+text = "¡Hola, Carlos! ¿Qué tal el domingo?"
+en = "Hi, Carlos! How was Sunday?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Carlos"]
+speaker = "Carlos"
+text = "Fui a la montaña con la familia de Sofía."
+en = "I went to the mountains with Sofía's family."
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["Luis", "Sofía"]
+speaker = "Luis"
+text = "¡Hoy hace muy buen tiempo! ¡Vamos!"
+en = "The weather's lovely today! Let's go!"
+glossed = [["¡vamos!", "let's go!"]]
+
+[[panels]]
+art = "street"
+who = ["Luis", "Carlos"]
+speaker = "Carlos"
+text = "Luis… ¿y la comida?"
+en = "Luis… and the food?"
+glossed = [["la comida", "the food"]]
+
+[[panels]]
+art = "street"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "¡Ay, no! ¡Está en casa!"
+en = "Oh no! It's at home!"
+glossed = [["¡ay, no!", "oh no!"]]
+
+[[panels]]
+art = "street"
+who = ["Sofía", "Carlos"]
+speaker = "Sofía"
+text = "Papá, ¡y mira el tiempo! ¡Qué frío!"
+en = "Dad, and look at the weather! It's so cold!"
+glossed = [["papá", "Dad"], ["mira", "look at"], ["¡qué frío!", "how cold it is!"]]
+
+[[panels]]
+art = "cafe"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "Una mesa para tres, por favor. ¡Y tres sopas!"
+en = "A table for three, please. And three soups!"
+glossed = [["una mesa", "a table"], ["para", "for"], ["tres", "three"], ["sopas", "soups"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Diego", "Carlos"]
+speaker = "Carlos"
+text = "Comimos en un café y hablamos todo el día. ¡Fue genial!"
+en = "We ate in a café and talked all day. It was great!"
+glossed = [["comimos", "we ate"], ["hablamos", "we talked"]]
+
+[[questions]]
+text = "¿Adónde fue Carlos?"
+en = "Where did Carlos go?"
+options = ["A la montaña", "A la playa", "Al museo"]
+panel = 1
+
+[[questions]]
+text = "¿Dónde está la comida?"
+en = "Where is the food?"
+options = ["En casa", "En la montaña", "En la calle"]
+panel = 4
+
+[[questions]]
+text = "¿Qué tal el día?"
+en = "How was the day?"
+options = ["Genial", "Aburrido", "Muy malo"]
+panel = 7
+
+[turn]
+speaker = "Diego"
+text = "¿Qué tal el fin de semana?"
+en = "How was your weekend?"
+say = "Great! I went to the beach."
+reply = "¡Genial! Fui a la playa."
+after = "¡Qué bien! ¿Hizo buen tiempo?"
+after_en = "How nice! Was the weather good?"

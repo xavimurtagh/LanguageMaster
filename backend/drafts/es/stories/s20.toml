@@ -1,0 +1,94 @@
+id = "es-s20"
+after = 18
+goal = "work"
+title = "«Estoy trabajando»"
+title_en = "\"I'm working\""
+about = "Diego calls Ana. They are both working very hard."
+
+[[panels]]
+art = "office"
+who = ["Diego"]
+speaker = "Diego"
+text = "Hola, Ana. ¿Qué estás haciendo?"
+en = "Hi, Ana. What are you doing?"
+glossed = [["haciendo", "doing"]]
+
+[[panels]]
+art = "cafe"
+who = ["Ana"]
+speaker = "Ana"
+text = "Estoy trabajando, Diego. Estoy en casa."
+en = "I'm working, Diego. I'm at home."
+glossed = [["trabajando", "working"]]
+
+[[panels]]
+art = "office"
+who = ["Diego"]
+speaker = "Diego"
+text = "¡Qué bien! ¿Qué es esa música?"
+en = "Great! What's that music?"
+glossed = [["esa", "that"]]
+
+[[panels]]
+art = "cafe"
+who = ["Ana"]
+speaker = "Ana"
+text = "Es… la tele. Mi hermano la está viendo."
+en = "It's… the TV. My brother is watching it."
+glossed = [["la", "it"]]
+
+[[panels]]
+art = "office"
+who = ["Diego"]
+speaker = "Diego"
+text = "Yo también estoy trabajando. Estoy en la oficina."
+en = "I'm working too. I'm at the office."
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Diego"]
+speaker = "Eva"
+text = "Señor Diego, ¡su café con leche!"
+en = "Mr. Diego, your coffee with milk!"
+glossed = [["señor", "Mr."]]
+
+[[panels]]
+art = "cafe"
+who = ["Ana", "Diego"]
+speaker = "Ana"
+text = "¿Diego? ¿Estás en el café de Eva?"
+en = "Diego? Are you at Eva's café?"
+
+[[panels]]
+art = "cafe"
+who = ["Ana", "Diego"]
+speaker = "Diego"
+text = "Ana… ¿Tú no estás en casa?"
+en = "Ana… Aren't you at home?"
+
+[[questions]]
+text = "¿Dónde está Ana?"
+en = "Where is Ana?"
+options = ["En el café", "En casa", "En la oficina"]
+panel = 6
+
+[[questions]]
+text = "¿Qué está haciendo el hermano de Ana, dice ella?"
+en = "What does Ana say her brother is doing?"
+options = ["Está viendo la tele", "Está durmiendo", "Está cocinando"]
+panel = 3
+
+[[questions]]
+text = "¿Quién quiere un café con leche?"
+en = "Who wants a coffee with milk?"
+options = ["Diego", "Ana", "Eva"]
+panel = 5
+
+[turn]
+speaker = "Diego"
+text = "¿Qué estás haciendo?"
+en = "What are you doing?"
+say = "I'm working at home."
+reply = "Estoy trabajando en casa."
+after = "¡Muy bien! Te llamo mañana."
+after_en = "Very good! I'll call you tomorrow."

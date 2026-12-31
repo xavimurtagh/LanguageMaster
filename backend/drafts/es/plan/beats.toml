@@ -1,0 +1,243 @@
+# The running story, unit by unit (docs/METHOD.md, docs/COURSE_PLAN.md): what to write when a unit is turned
+# into scenes or an episode. Units 1 and 5 are already told this way. `shape` follows METHOD.md:
+# "scenes" (units 1-4), "episode" (heard first, then retold and used), "on your own" (almost no help).
+
+[[beats]]
+unit = 2
+shape = "scenes"
+people = ["Ana", "Carlos", "Lucía"]
+happens = "A new face on the stairs, three accents. Everyone guesses where everyone is from, and everyone is wrong."
+ends_on = "Carlos says he came to this city to look for something. He doesn't say what."
+mission = "Meet a neighbor: say where you're from, ask back, and guess right the second time."
+
+[[beats]]
+unit = 3
+shape = "scenes"
+people = ["Ana", "Pedro", "Lucía"]
+happens = "Monday morning in the elevator. Everybody says \"bien\". Nobody is."
+ends_on = "Pedro says the truth: \"Mal. Muy mal.\" It turns out he has had no coffee."
+mission = "Ask three neighbors how they are, and notice who isn't telling the truth."
+
+[[beats]]
+unit = 4
+shape = "scenes"
+people = ["Ana", "Mateo", "Carlos"]
+happens = "Ana's brother arrives with boxes and family photos. Carlos has photos too: two sisters, three brothers, and one old man with a guitar."
+ends_on = "\"My grandfather,\" says Carlos, and puts that photo away quickly."
+mission = "Show your family photos and ask about theirs."
+
+[[beats]]
+unit = 6
+shape = "episode"
+people = ["Ana", "Luis", "Diego"]
+happens = "Ana's language class moves from room to room, and the clock on the wall is wrong. She meets Luis, who is learning English to talk to his grandchildren one day."
+ends_on = "It is half past eleven. It has been half past eleven all morning."
+mission = "Find the class: ask the time, ask when, and understand three numbers."
+
+[[beats]]
+unit = 7
+shape = "episode"
+people = ["Ana", "Diego", "Mateo"]
+happens = "A day in the office, and a day on Mateo's postal round. They compare them in the evening."
+ends_on = "Mateo has a letter for a hotel that isn't on his list. (story s12)"
+mission = "Tell a colleague what you do all day, and find out what they do."
+
+[[beats]]
+unit = 8
+shape = "episode"
+people = ["Lucía", "Mateo", "Carlos"]
+happens = "Carlos asks four people the way to the Hotel Sol and gets four different answers, all of them kind."
+ends_on = "The four arrows on his map cross at one point: Eva's café. He thinks the map is wrong."
+mission = "Get from the station to the café with no map, asking twice."
+
+[[beats]]
+unit = 9
+shape = "episode"
+people = ["Sofía", "Diego", "Pedro"]
+happens = "Movie night: four people, one screen, no agreement."
+ends_on = "They agree on popcorn."
+mission = "Find something you both like, and something neither of you does."
+
+[[beats]]
+unit = 10
+shape = "episode"
+people = ["Ana", "Pedro", "a shop assistant"]
+happens = "Pedro needs a shirt. He won't say why. Ana thinks it is for work."
+ends_on = "It is for a coffee. (story s13)"
+mission = "Buy a shirt: color, size, price, and one polite no."
+
+[[beats]]
+unit = 11
+shape = "on your own"
+people = ["Carlos", "Sofía"]
+happens = "Two calendars that never match. Carlos wants to see Sofía again; she works every evening but one."
+ends_on = "\"Sunday?\" \"Sunday.\" Then it turns out her father is coming too."
+mission = "Arrange to meet: suggest, say no to one day and yes to another."
+
+[[beats]]
+unit = 12
+shape = "on your own"
+people = ["Mateo", "Sofía", "Ana"]
+happens = "Mateo gets up at half past six, Sofía at eight, Pedro at noon. One bathroom, one weekend at Ana's."
+ends_on = "At six in the morning Carlos is already at the café, turning an old key over in his hand. (story s14)"
+mission = "Agree on the bathroom: who gets up when, and who goes first."
+
+[[beats]]
+unit = 13
+shape = "on your own"
+people = ["Marta", "Luis", "Lucía"]
+happens = "Yesterday, told twice: once as Luis says it was, once as Marta saw it."
+ends_on = "Something arrived at the hotel yesterday, addressed to someone who died fifty years ago."
+mission = "Reconstruct yesterday: ask questions until the two stories match."
+
+[[beats]]
+unit = 14
+shape = "on your own"
+people = ["Carlos", "Diego", "Luis"]
+happens = "Monday at the office: whose weekend was worse?"
+ends_on = "Nobody can beat Carlos: a mountain, no food, his girlfriend's father. (story s16)"
+mission = "Tell your weekend, and react to someone else's."
+
+[[beats]]
+unit = 15
+shape = "on your own"
+people = ["Carlos", "Lucía", "Eva"]
+happens = "An evening of childhoods: Lima, Veracruz, a café with a piano. Everyone used to do something they miss."
+ends_on = "Eva finishes a song that only Carlos's family knows. (story s17)"
+mission = "Find out what someone was like at ten, and tell them what you were like."
+
+[[beats]]
+unit = 16
+shape = "on your own"
+people = ["Pedro", "Lucía", "a doctor"]
+happens = "Pedro is ill on the day of the final. Really ill, this time. Nobody believes him."
+ends_on = "The doctor supports the other team."
+mission = "At the doctor's: say what hurts, since when, and understand what to do."
+
+[[beats]]
+unit = 17
+shape = "on your own"
+people = ["Carlos", "Sofía", "Marta"]
+happens = "A weekend away, by train because the plane is dearer and by train because it is slower."
+ends_on = "Two blue suitcases. Again. (story s19)"
+mission = "Choose how to travel, buy the ticket and check in."
+
+[[beats]]
+unit = 18
+shape = "on your own"
+people = ["Ana", "Diego", "Lucía"]
+happens = "Everybody is on the phone, and nobody is doing what they say they are doing."
+ends_on = "Lucía is packing boxes. (stories s20 and s21)"
+mission = "Take a call: say what you're doing, and leave a message for someone else."
+
+[[beats]]
+unit = 19
+shape = "on your own"
+people = ["Ana", "Carlos", "Lucía"]
+happens = "Lucía's new street, her favorite restaurant, and a first dinner for three."
+ends_on = "At the next table someone from the Hotel Luna is measuring the wall."
+mission = "Choose a restaurant for four people who have all eaten different things."
+
+[[beats]]
+unit = 20
+shape = "on your own"
+people = ["Ana", "Carlos", "Pedro", "Eva"]
+happens = "Holiday photos on the café table. Eva takes one down from the wall to make room."
+ends_on = "Behind her mother, over a door, are the letters \"…EL SOL\". (story s22)"
+mission = "Show your holiday photos and ask three good questions about theirs."
+
+[[beats]]
+unit = 21
+shape = "on your own"
+people = ["Lucía", "Carlos", "Ana", "Pedro"]
+happens = "A surprise party for a man who hates surprises and always arrives late."
+ends_on = "He arrives early."
+mission = "Plan the surprise: who brings what, who tells him, and who doesn't."
+
+[[beats]]
+unit = 22
+shape = "on your own"
+people = ["Carlos", "Lucía", "Luis", "Sofía"]
+happens = "Everybody is lost on the way to Lucía's. (story s23)"
+ends_on = "Dinner starts at eleven and is the best one yet."
+mission = "Bring someone to your door by phone."
+
+[[beats]]
+unit = 23
+shape = "on your own"
+people = ["Ana", "Lucía", "Eva"]
+happens = "A note on the café door, and a rumor that gets bigger on every floor."
+ends_on = "Eva hasn't sung since Monday."
+mission = "Find out what is true: ask two people what they were told, and by whom."
+
+[[beats]]
+unit = 24
+shape = "on your own"
+people = ["Lucía", "Pedro", "Javier"]
+happens = "Lucía has an interview at the radio. Pedro plays the boss, and is much worse to her than the real one."
+ends_on = "The stranger in the elevator. (story s24)"
+mission = "The interview, for real: why, what for, and one question of your own."
+
+[[beats]]
+unit = 25
+shape = "on your own"
+people = ["Lucía", "Pedro", "Mateo", "Carlos"]
+happens = "One borrowed microphone goes through four pairs of hands in one afternoon."
+ends_on = "It was in her bag the whole time. It still has Pedro's recording on it: she doesn't listen. Yet."
+mission = "Get back something you lent, without losing the friend."
+
+[[beats]]
+unit = 26
+shape = "on your own"
+people = ["Carlos", "Marta", "Lucía"]
+happens = "Has anyone seen a gray cat? Everyone has. He has a different name in every house."
+ends_on = "A note on his collar, from a room that doesn't exist. (story s25)"
+mission = "Report a lost cat at the hotel desk."
+
+[[beats]]
+unit = 27
+shape = "on your own"
+people = ["Pedro", "Lucía", "Eva"]
+happens = "Pedro didn't come to dinner. He has an excuse, a better excuse, and then the truth."
+ends_on = "He had stopped outside the café, and couldn't go in."
+mission = "Say sorry properly: what happened, why, and what you'll do next time."
+
+[[beats]]
+unit = 28
+shape = "on your own"
+people = ["Eva", "Luis", "Carlos"]
+happens = "Luis cooks in Eva's kitchen, under rules. He breaks all of them except one."
+ends_on = "The one he keeps is the secret of the recipe. (story s26)"
+mission = "Follow a recipe from someone who mostly tells you what not to do."
+
+[[beats]]
+unit = 29
+shape = "on your own"
+people = ["everyone"]
+happens = "New Year's Eve at the café. Twelve grapes, twelve wishes, one that nobody says aloud."
+ends_on = "\"I don't know if there will be a café next year.\" (story s27)"
+mission = "Make a promise, a prediction, and a toast."
+
+[[beats]]
+unit = 30
+shape = "on your own"
+people = ["Lucía", "Marta"]
+happens = "Nobody at the owner's office will say who is buying the building. Lucía keeps calling, politely, in five different voices."
+ends_on = "\"Hotel Luna, good morning.\" (story s28)"
+mission = "Phone the office: be polite, be patient, and get the name."
+
+[[beats]]
+unit = 31
+shape = "on your own"
+people = ["Lucía", "Eva", "Pedro"]
+happens = "The first program: Eva, thirty years at the café. She answers everything except one question."
+ends_on = "A microphone left open, and Pedro. (story s29)"
+mission = "Interview a neighbor: how long, since when, and what they gave up."
+
+[[beats]]
+unit = 32
+shape = "on your own"
+people = ["everyone"]
+happens = "The storm. The lights go. A picture falls."
+ends_on = "Behind the wall there is a door, and Carlos has the key. (story s30)"
+mission = "Tell someone who wasn't there what happened last night."

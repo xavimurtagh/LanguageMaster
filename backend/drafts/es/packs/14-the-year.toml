@@ -126,3 +126,33 @@ term = "pasado mañana"
 meaning = "the day after tomorrow"
 example = "Pasado mañana es viernes."
 example_en = "The day after tomorrow is Friday."
+
+[[listen]]
+speaker = "Diego"
+text = "La reunión es pasado mañana."
+en = "The meeting is the day after tomorrow."
+
+[[listen]]
+speaker = "Ana"
+text = "Pasado mañana es domingo."
+en = "The day after tomorrow is Sunday."
+
+[[listen]]
+speaker = "Diego"
+text = "Entonces, el lunes."
+en = "Then Monday."
+
+[[listen]]
+speaker = "Ana"
+text = "¿El lunes? ¡Es Año Nuevo!"
+en = "Monday? It's New Year's Day!"
+
+[[listen]]
+speaker = "Diego"
+text = "¿En serio? En enero no tengo un día libre. En febrero tampoco. ¡En marzo!"
+en = "Seriously? I don't have a free day in January. Not in February either. In March!"
+
+[[listen]]
+speaker = "Ana"
+text = "¡Qué pena! Entonces, hasta marzo."
+en = "What a pity! See you in March, then."

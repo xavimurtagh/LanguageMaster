@@ -1,0 +1,111 @@
+# The grammar shelf (docs/COURSE_PLAN.md): every point of Spanish grammar from A1 to B2, where it is taught, and
+# where it comes back. es-NN is a unit, es-b1-NN and es-b2-NN an episode; the first place teaches it.
+# Each line: [point, what it lets you say, places].
+
+[[groups]]
+title = "People and things"
+points = [
+  ["el, la and a noun's gender", "name things", ["es-04", "es-10"]],
+  ["adjectives that agree", "describe things", ["es-02", "es-10"]],
+  ["este, ese, aquel; esto, eso", "point at things", ["es-10", "es-26"]],
+  ["mi, tu, su, nuestro", "say whose it is", ["es-04", "es-20"]],
+  ["mío, tuyo, suyo", "it's mine", ["es-25"]],
+  ["más que, menos que, tan como", "compare", ["es-17", "es-b1-20"]],
+  ["mejor, peor, el más… de", "say what is best", ["es-17", "es-b1-20"]],
+  ["cuanto más, más; tanto que", "the more, the more", ["es-b1-20"]],
+  ["lo bueno, lo que, lo difícil que es", "talk about ideas", ["es-26", "es-b1-20", "es-b2-02"]],
+  ["alguien, nadie, alguno, ninguno", "somebody, nobody", ["es-26", "es-b1-22"]],
+  ["-ito, -azo, -ón", "small, big and with feeling", ["es-b1-21", "es-b2-07"]],
+]
+
+[[groups]]
+title = "Small words that stand for others"
+points = [
+  ["yo, tú, usted, ustedes, vosotros", "choose how to speak to someone", ["es-01", "es-03", "es-19"]],
+  ["lo, la, los, las", "it, him, her, them", ["es-18", "es-22"]],
+  ["me, te, nos", "me, you, us", ["es-21"]],
+  ["le, les", "to him, to them", ["es-21", "es-25"]],
+  ["me lo, te la, se lo", "give it to me", ["es-25"]],
+  ["conmigo, contigo, para mí", "with me, for me", ["es-24"]],
+  ["me levanto, se van", "do it to yourself", ["es-12", "es-21"]],
+  ["se construyó, se dice", "say it without saying who", ["es-b1-12", "es-b2-01"]],
+  ["se me cayó", "it wasn't my fault", ["es-b1-16"]],
+  ["que, quien, el que, donde", "the one that…", ["es-26", "es-b1-13", "es-b2-16"]],
+  ["vos", "understand Argentina and Central America", ["es-b2-22", "es-b2-19"]],
+]
+
+[[groups]]
+title = "Now"
+points = [
+  ["soy, estoy", "be, in two ways", ["es-02", "es-03", "es-b1-14"]],
+  ["hay and está", "there is, it is", ["es-08"]],
+  ["hablo, como, vivo", "say what you do", ["es-07", "es-19"]],
+  ["quiero, puedo, empiezo", "verbs that change inside", ["es-05", "es-12"]],
+  ["me gusta, me duele", "it pleases me, it hurts me", ["es-09", "es-16"]],
+  ["estoy hablando", "right now", ["es-18"]],
+  ["voy a hablar", "plans", ["es-11"]],
+  ["tengo que, debo, hay que", "what must be done", ["es-16", "es-b2-11"]],
+  ["llevo dos años, desde hace", "for two years now", ["es-31"]],
+  ["acabo de, vuelvo a, dejo de, sigo", "just did, again, stop, go on", ["es-31", "es-b2-15"]],
+  ["ponerse, volverse, hacerse, quedarse", "become", ["es-b1-21"]],
+]
+
+[[groups]]
+title = "Before now"
+points = [
+  ["compré, comí", "what happened", ["es-13", "es-20"]],
+  ["fui, hice, tuve, estuve", "the most common past verbs", ["es-14"]],
+  ["dije, pude, vine, traje", "more verbs with a new stem", ["es-23", "es-27"]],
+  ["jugaba, vivía", "how it used to be", ["es-15", "es-20"]],
+  ["jugaba or jugué", "the scene and the event", ["es-15", "es-32", "es-b1-10"]],
+  ["he comido", "what you have done", ["es-19"]],
+  ["había comido", "what had already happened", ["es-b1-09"]],
+  ["dijo que iba, que había ido, que iría", "pass on what someone said", ["es-23", "es-b1-11", "es-b1-15"]],
+  ["fue plantado por", "the passive of news and history", ["es-b2-13", "es-b2-01"]],
+]
+
+[[groups]]
+title = "Not yet, and maybe"
+points = [
+  ["hablaré, tendré", "promise and predict", ["es-29", "es-b1-23"]],
+  ["me gustaría, podría, debería", "be polite, advise", ["es-30"]],
+  ["si llueve, me quedo", "real conditions", ["es-29"]],
+  ["si tuviera, compraría", "imagine", ["es-b1-17", "es-b1-19"]],
+  ["si hubiera sabido", "look back", ["es-b1-24", "es-b2-14"]],
+  ["estará, serían", "guess", ["es-b1-23"]],
+  ["con tal de que, a menos que", "set conditions", ["es-b1-05", "es-b2-09"]],
+]
+
+[[groups]]
+title = "Wishes, feelings and orders"
+points = [
+  ["habla, ven, dime", "tell a friend what to do", ["es-22"]],
+  ["vengan, espere", "tell a stranger, or several people", ["es-22", "es-28"]],
+  ["no toques, no vayas", "tell someone not to", ["es-28"]],
+  ["quiero que vengas", "want someone else to", ["es-b1-01"]],
+  ["ojalá, espero que, ¡que te vaya bien!", "wish", ["es-b1-02", "es-b2-16"]],
+  ["te aconsejo que, es mejor que", "advise", ["es-b1-03", "es-b2-04"]],
+  ["me alegra que, me molesta que", "react", ["es-b1-04", "es-b2-04"]],
+  ["para que, antes de que, sin que", "so that, before, without", ["es-b1-05"]],
+  ["cuando llegues", "when it happens", ["es-b1-06"]],
+  ["no creo que, quizás", "doubt", ["es-b1-07"]],
+  ["aunque llueva", "even if", ["es-b1-08", "es-b2-03"]],
+  ["busco a alguien que sepa", "look for what may not exist", ["es-b1-22"]],
+  ["me pidió que viniera, me gustaría que vinieras", "the same, one step back", ["es-b1-15", "es-b1-18"]],
+  ["como si nada", "as if", ["es-b1-19"]],
+  ["me alegro de que hayas venido", "react to what has happened", ["es-b2-04"]],
+]
+
+[[groups]]
+title = "Joining it all up"
+points = [
+  ["y, pero, porque, así que", "join two ideas", ["es-24"]],
+  ["por and para", "why and what for", ["es-24"]],
+  ["primero, después, al final", "tell things in order", ["es-12", "es-32"]],
+  ["de repente, mientras, resulta que", "hold a listener", ["es-32"]],
+  ["sin embargo, en cambio, por lo tanto", "argue", ["es-b2-03", "es-b2-05"]],
+  ["debido a, puesto que, de ahí que", "explain causes", ["es-b2-05"]],
+  ["con el fin de, de modo que", "aims and results", ["es-b2-13"]],
+  ["al llegar, de haber sabido", "say more with less", ["es-b2-05", "es-b2-10"]],
+  ["le agradecería que", "write to an office", ["es-b2-10"]],
+]
