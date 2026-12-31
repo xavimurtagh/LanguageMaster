@@ -26,7 +26,8 @@ Open a new chat on this repository and paste:
 - **`lib/player.ts` and `useRecorder.ts`**: one player for all sound, and recording that works on older iPhones. Use them; don't make a new `Audio`.
 
 ## What we know
-1. **The coach can't tell *pero* from *perro*.** The sound recogniser writes both as the same r, so the coach accepts both (REAL_MODELS.md §11). rr needs a check of its own.
+1. **The coach accepts *pero* for *perro***, because `pronunciation/align.py` treats the two as one sound. REAL_MODELS.md §11 says the recogniser can't tell
+   them apart; the test of 31 Dec 2026 below says it mostly can. The coach itself is unchanged.
 2. **The Latin American voice says single words unclearly.** A speech recogniser understood 23 of 46 at normal speed and 11 of 46 at lesson speed; whole
    sentences 77 of 83. Sound practice lives on single words, so this comes first. Spain's voice was fine on single words.
 3. **Counting the taps of rr from the sound looks possible, but isn't proven.** A quick try on 31 Dec 2026, eight pairs like *pero / perro* with four voices, counting short
@@ -39,6 +40,27 @@ Open a new chat on this repository and paste:
    [less clear](https://pubs.asha.org/doi/10.1044/2021_JSLHR-21-00181).
 5. **Tap and trill can be trained**: in [a study with American learners](https://core.ac.uk/download/213394009.pdf) all three kinds of training helped. We found nothing that settles which way is best for rr.
    (4 and 5 too: summaries only.)
+
+## Tongue counter: result of step 2 (31 Dec 2026)
+1,355 sounds between vowels (550 *rr*, 805 *r*) in sentences read by 105 people from Argentina, Chile and Colombia. "Right" means it agrees with the spelling; nobody listened. Settings were
+always chosen on other speakers than the ones scored.
+
+| Check | *rr* right | *r* right | Both, averaged | Gives an answer |
+|---|---|---|---|---|
+| Count alone (two or more closures = *rr*) | 87.6% | 92.9% | 90.3% (range 88.0–92.4) | always |
+| The recogniser, hearing only that sound | 90.7% | 92.3% | 91.5% | always |
+| **Both agree, otherwise silent** | **98.6%** | **98.7%** | **98.7%** (97.8–99.4) | 85% |
+
+- **The count alone misses the 9-in-10 rule** for *rr* (1 in 8 good ones is called *r*; about 1 in 4 with men from Argentina, 1 in 5 with men from Chile). Don't show it alone.
+- **The two together pass on native speakers.** The pairing was chosen after seeing the results, so confirm it on new recordings.
+- **English r** (40 English speakers, 271 sounds): the count alone calls 16% *rr*; both together 0.4%. The quick *butter* sound: 4% (181 sounds).
+- **Noise** (300 of the sounds): at phone quality with light noise, 2.5% of all *rr* get a wrong answer from the pair; with loud noise 8%, and *rr* gets fewer answers. It needs a quiet room.
+- **Computer voices** (11 pairs, 4 voices): with single words the count finds *rr* in only 20 of 44, in sentences 29 of 44. *r* is right in 37 and 43 of 44. The voices, Spain's woman above all, often don't roll it
+  on single words, so they are poor models for *rr*. Somebody has to listen.
+- **Not tested:** learners, single words said by real people, real phones, speakers from Spain or Mexico. The study in item 3 is still unread (arxiv.org is blocked).
+- **Data:** the three Google sets are CC BY-SA 4.0 (OpenSLR 61, 71, 72), LibriSpeech is CC BY 4.0. Only measured, nothing of it is in the app. Scripts: `backend/experiments/tongue_counter/`.
+
+**Recommendation:** no counter that stands on the count alone. Before step 3 shows any verdict, try "both agree, otherwise silent" on the owner's and a Spanish speaker's recordings.
 
 ## What a learner sees
 A page **Sounds** inside Speak: a tile for every sound met so far, and one suggestion for today. A sound takes one to two minutes:
@@ -68,7 +90,7 @@ Some native speakers never roll it, and nobody needs it to be understood in a se
 | Sounds | Check | State |
 |---|---|---|
 | vowels, d, b, g, j, ll, ñ, l, z in Spain | the coach's recogniser: did it hear the sound, or the English one? | exists; measure per sound how often it is right before showing a verdict |
-| rr against r | count the closures | to be built |
+| rr against r | closures counted and the recogniser, only where both agree | works on native speakers reading; not tried on learners |
 | p, t, k without a puff | length of the breath after the sound, in ms | to be tried |
 | stress (*hablo, habló*) | which beat is longest, loudest, highest | to be tried |
 | silent h | the recogniser hears an h | exists |
