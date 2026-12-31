@@ -1,0 +1,104 @@
+id = "es-s17"
+after = 15
+title = "La canción del abuelo"
+title_en = "Grandfather's song"
+about = "Carlos sings a song only his family knows. Then somebody else joins in."
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Ana"]
+speaker = "Ana"
+text = "¿Qué cantas, Carlos? ¡Es muy bonita!"
+en = "What are you singing, Carlos? It's lovely!"
+glossed = [["cantas", "you sing, are singing"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Ana"]
+speaker = "Carlos"
+text = "Es una canción de mi abuelo. De niño, la escuchaba todos los días."
+en = "It's a song of my grandfather's. As a child, I used to hear it every day."
+glossed = [["una canción", "a song"], ["la escuchaba", "I used to hear it"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Ana"]
+speaker = "Ana"
+text = "¿Tu abuelo era cantante?"
+en = "Was your grandfather a singer?"
+glossed = [["cantante", "a singer"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Ana"]
+speaker = "Carlos"
+text = "No. Tocaba la guitarra en un hotel, cuando era joven."
+en = "No. He played the guitar in a hotel when he was young."
+glossed = [["tocaba la guitarra", "he played the guitar"], ["un hotel", "a hotel"], ["joven", "young"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Ana"]
+speaker = "Carlos"
+text = "Siempre decía: «Esta canción no está en ningún libro»."
+en = "He always said, \"This song isn't in any book.\""
+glossed = [["decía", "he used to say"], ["ningún", "any, not one"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Eva"]
+speaker = "Eva"
+text = "La, la, la… «y el sol vuelve a tu puerta»."
+en = "La, la, la… \"and the sun comes back to your door.\""
+glossed = [["el sol", "the sun"], ["vuelve a", "comes back to"], ["tu puerta", "your door"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Eva"]
+speaker = "Carlos"
+text = "¡Eva! ¿Cómo conoces la canción?"
+en = "Eva! How do you know the song?"
+glossed = [["conoces", "you know"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Carlos", "Eva"]
+speaker = "Eva"
+text = "Mi madre la cantaba. Bueno… ¿más café?"
+en = "My mother used to sing it. Well… more coffee?"
+glossed = [["la", "it"], ["bueno", "well"], ["cantaba", "used to sing"]]
+
+[[questions]]
+text = "¿De quién es la canción?"
+en = "Whose song is it?"
+options = ["Del abuelo de Carlos", "De Ana", "Del padre de Eva"]
+panel = 1
+
+[[questions]]
+text = "¿Dónde tocaba la guitarra el abuelo?"
+en = "Where did the grandfather play the guitar?"
+options = ["En un hotel", "En la escuela", "En la calle"]
+panel = 3
+
+[[questions]]
+text = "¿Quién cantaba la canción en casa de Eva?"
+en = "Who used to sing the song in Eva's home?"
+options = ["Su madre", "Su abuela", "Su hermana"]
+panel = 7
+
+[turn]
+speaker = "Eva"
+text = "¿Qué música escuchaba tu madre?"
+en = "What music did your mother listen to?"
+say = "My mother always sang at home."
+reply = "Mi madre siempre cantaba en casa."
+after = "¡Qué bonito!"
+after_en = "How lovely!"

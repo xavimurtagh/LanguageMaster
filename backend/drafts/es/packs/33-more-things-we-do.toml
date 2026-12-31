@@ -1,0 +1,134 @@
+id = "es-p33"
+order = 33
+after = 25
+level = "A2"
+title = "Más cosas que hacemos"
+title_en = "More things we do"
+can_do = "Tell what people do for, to and with each other"
+
+[[words]]
+term = "acompañar"
+meaning = "to go with, to accompany"
+example = "Te acompaño a la estación."
+example_en = "I'll go with you to the station."
+
+[[words]]
+term = "acercarse"
+meaning = "to come closer"
+example = "El perro se acercó a la mesa."
+example_en = "The dog came up to the table."
+
+[[words]]
+term = "cruzar"
+meaning = "to cross"
+accept = ["atravesar"]
+example = "Cruza la calle con cuidado."
+example_en = "Cross the street carefully."
+
+[[words]]
+term = "visitar"
+meaning = "to visit"
+example = "El domingo visitamos a mis abuelos."
+example_en = "We visited my grandparents on Sunday."
+
+[[words]]
+term = "recoger"
+meaning = "to pick up"
+accept = ["pasar por", "buscar"]
+example = "Te recojo a las ocho."
+example_en = "I'll pick you up at eight."
+
+[[words]]
+term = "durar"
+meaning = "to last"
+example = "La película dura dos horas."
+example_en = "The movie lasts two hours."
+
+[[words]]
+term = "desear"
+meaning = "to wish"
+example = "Te deseo un buen viaje."
+example_en = "I wish you a good trip."
+
+[[words]]
+term = "encantar"
+meaning = "to love (a thing)"
+example = "¡Me encanta esta canción!"
+example_en = "I love this song!"
+
+[[words]]
+term = "existir"
+meaning = "to exist"
+example = "Ese hotel ya no existe."
+example_en = "That hotel doesn't exist anymore."
+
+[[words]]
+term = "asustar"
+meaning = "to frighten, to scare"
+accept = ["dar miedo", "espantar"]
+example = "¡Me asustaste!"
+example_en = "You scared me!"
+es_ES = { example = "¡Me has asustado!" }
+
+[[words]]
+term = "pasear"
+meaning = "to go for a stroll"
+accept = ["dar un paseo"]
+example = "Los domingos paseamos por el parque."
+example_en = "On Sundays we stroll in the park."
+
+[[words]]
+term = "besar"
+meaning = "to kiss"
+accept = ["dar un beso"]
+example = "Besó a su abuela en la cara."
+example_en = "He kissed his grandmother on the cheek."
+
+[[words]]
+term = "interesar"
+meaning = "to interest"
+example = "No me interesa el fútbol."
+example_en = "I'm not interested in football."
+
+[[words]]
+term = "pegar"
+meaning = "to stick; to hit"
+example = "Pega la foto aquí."
+example_en = "Stick the photo here."
+
+[[words]]
+term = "adivinar"
+meaning = "to guess"
+example = "¡Adivina quién viene!"
+example_en = "Guess who's coming!"
+
+[[words]]
+term = "defender"
+meaning = "to defend"
+example = "Siempre defiende a su hermana."
+example_en = "He always defends his sister."
+
+[[words]]
+term = "sufrir"
+meaning = "to suffer"
+example = "Mi equipo pierde y yo sufro mucho."
+example_en = "My team loses and I suffer a lot."
+
+[[words]]
+term = "oler"
+meaning = "to smell"
+example = "¡Qué bien huele la sopa!"
+example_en = "The soup smells so good!"
+
+[[words]]
+term = "alegrarse"
+meaning = "to be glad"
+example = "Me alegro mucho por ti."
+example_en = "I'm very glad for you."
+
+[[words]]
+term = "llenar"
+meaning = "to fill"
+accept = ["rellenar"]
+example = "Llena la botella de agua, por favor."
+example_en = "Fill the bottle with water, please."

@@ -1,0 +1,266 @@
+# Sound cards (docs/COURSE_PLAN.md): one sound at a time, shown once the unit in `after` is done.
+# `phones` are written as the pronunciation coach writes them (app/pronunciation/es_g2p.py), so a card can
+# be offered when the coach hears that sound go wrong; [] for a lesson that isn't about one sound.
+
+[[sounds]]
+id = "es-n-vowels"
+title = "Five clean vowels"
+spelled = ["a", "e", "i", "o", "u"]
+phones = ["a", "e", "i", "o", "u"]
+after = 1
+like = "The vowels in father, bet, machine, more and rule, but shorter."
+how = "Hold your mouth still while you say each one. English vowels slide (no becomes no-oo); Spanish ones don't."
+hook = "Five letters, five sounds, always the same. If you can read it, you can say it."
+words = [["hola", "hello"], ["noche", "night"], ["uno", "one"], ["café", "coffee"], ["mi", "my"]]
+pairs = [
+  { a = "peso", a_en = "weight", b = "piso", b_en = "floor" },
+  { a = "mesa", a_en = "table", b = "misa", b_en = "mass (in church)" },
+  { a = "dedo", a_en = "finger", b = "dudo", b_en = "I doubt" },
+]
+line = "Hola, Ana. Un café, por favor."
+line_en = "Hi, Ana. A coffee, please."
+
+[[sounds]]
+id = "es-n-h"
+title = "The letter that says nothing"
+spelled = ["h"]
+phones = []
+after = 1
+like = "The h in hour and honest."
+how = "Skip it completely. Go straight to the vowel."
+hook = "H is for hush."
+words = [["hola", "hello"], ["hasta", "until"], ["hermano", "brother"], ["ahora", "now"]]
+line = "Hola, hermano. ¿Ahora o a las ocho?"
+line_en = "Hi, brother. Now, or at eight?"
+
+[[sounds]]
+id = "es-n-d"
+title = "The soft d"
+spelled = ["d"]
+phones = ["d"]
+after = 1
+like = "Between vowels, the th in this and mother."
+how = "Touch the back of your front teeth with your tongue. Between two vowels, barely touch them and let the air through."
+hook = "Nada is closer to nah-tha than to nah-dah."
+words = [["nada", "nothing"], ["adiós", "goodbye"], ["cansado", "tired"], ["ciudad", "city"], ["todo", "everything"]]
+pairs = [
+  { a = "todo", a_en = "everything", b = "toro", b_en = "bull" },
+  { a = "cada", a_en = "each", b = "cara", b_en = "face" },
+  { a = "mudo", a_en = "mute", b = "muro", b_en = "wall" },
+]
+line = "De nada. ¡Adiós, buenas tardes!"
+line_en = "You're welcome. Goodbye, good afternoon!"
+
+[[sounds]]
+id = "es-n-r"
+title = "The quick r"
+spelled = ["r"]
+phones = ["ɾ"]
+after = 1
+like = "The tt in the American way of saying butter or water."
+how = "One quick tap of the tongue tip just behind your top teeth. Don't curl your tongue back."
+hook = "Say \"pot o' tea\" fast: you have just said para ti."
+words = [["gracias", "thank you"], ["tardes", "afternoon"], ["pero", "but"], ["cuatro", "four"], ["por favor", "please"]]
+pairs = [
+  { a = "cara", a_en = "face", b = "cada", b_en = "each" },
+  { a = "pero", a_en = "but", b = "pelo", b_en = "hair" },
+  { a = "hora", a_en = "hour", b = "hola", b_en = "hello" },
+]
+line = "Buenas tardes. Tres cafés, por favor."
+line_en = "Good afternoon. Three coffees, please."
+
+[[sounds]]
+id = "es-n-ll"
+title = "Ll and y"
+spelled = ["ll", "y"]
+phones = ["ʝ"]
+after = 1
+like = "The y in yes, with a little more push. Some people make it almost the j in jeans."
+how = "Raise the middle of your tongue close to the roof of your mouth and let your voice buzz through."
+hook = "One l is an l. Two together are a y: a llama is a yama."
+words = [["me llamo", "my name is"], ["calle", "street"], ["llave", "key"], ["yo", "I"], ["ella", "she"]]
+pairs = [
+  { a = "pollo", a_en = "chicken", b = "polo", b_en = "pole" },
+  { a = "llama", a_en = "flame; llama", b = "lama", b_en = "lama (monk)" },
+  { a = "valle", a_en = "valley", b = "vale", b_en = "it is worth; OK" },
+]
+line = "Yo me llamo Lucía. ¿Y ella?"
+line_en = "My name is Lucía. And she?"
+
+[[sounds]]
+id = "es-n-z"
+title = "Z, and c before e and i"
+spelled = ["z", "ce", "ci"]
+phones = ["s"]
+after = 1
+like = "A plain English s, as in sun. Never the buzzing z of zoo."
+how = "Say s. That's all: casa and caza sound the same."
+hook = "Zapato starts like sun, not like zoo."
+words = [["gracias", "thank you"], ["diez", "ten"], ["cerca", "near"], ["zapatos", "shoes"], ["ciudad", "city"]]
+line = "Gracias. Diez zapatos y cinco camisas."
+line_en = "Thank you. Ten shoes and five shirts."
+[sounds.es_ES]
+phones = ["θ"]
+like = "The th in think. In Latin America, the Canary Islands and parts of the south, people say s instead."
+how = "Put the tip of your tongue between your teeth and blow gently. The letter s stays an s."
+hook = "Gracias is gra-thias in Madrid and gra-sias in Mexico. Both are right."
+pairs = [
+  { a = "caza", a_en = "hunting", b = "casa", b_en = "house" },
+  { a = "cocer", a_en = "to boil", b = "coser", b_en = "to sew" },
+  { a = "cien", a_en = "a hundred", b = "sien", b_en = "temple (of the head)" },
+]
+
+[[sounds]]
+id = "es-n-enye"
+title = "Ñ"
+spelled = ["ñ"]
+phones = ["ɲ"]
+after = 2
+like = "The ny in canyon."
+how = "Flatten your tongue against the roof of your mouth and say n and y at the same time."
+hook = "The wave on top is a second n that lay down for a rest."
+words = [["mañana", "tomorrow"], ["señor", "sir, Mr."], ["español", "Spanish"], ["baño", "bathroom"], ["año", "year"]]
+pairs = [
+  { a = "caña", a_en = "cane", b = "cana", b_en = "gray hair" },
+  { a = "uña", a_en = "fingernail", b = "una", b_en = "a, one" },
+  { a = "moño", a_en = "bun (hair)", b = "mono", b_en = "monkey" },
+]
+line = "Mañana, señor, a las diez."
+line_en = "Tomorrow, sir, at ten."
+
+[[sounds]]
+id = "es-n-link"
+title = "Words hold hands"
+spelled = []
+phones = []
+after = 3
+like = "An apple, said as a-napple."
+how = "When a word ends in a vowel and the next begins with one, say them in one breath. A last consonant jumps to the next word."
+hook = "You read three words. You hear one long one."
+words = [["¿cómo estás?", "how are you?"], ["mi hermano", "my brother"], ["un amigo", "a friend"], ["la una", "one o'clock"]]
+line = "¿Cómo está usted? Yo estoy un poco enfermo."
+line_en = "How are you? I'm a little ill."
+
+[[sounds]]
+id = "es-n-b"
+title = "B and v are twins"
+spelled = ["b", "v"]
+phones = ["b"]
+after = 3
+like = "At the start, the b in boy. Between vowels, a b where your lips don't quite close."
+how = "Never bite your lip for v. Bring both lips together; between vowels, leave a thin gap."
+hook = "Even people from Spain and Mexico have to ask: \"Is that with a b or a v?\""
+words = [["bien", "well"], ["vivir", "to live"], ["trabajo", "work"], ["nuevo", "new"], ["bueno", "good"]]
+pairs = [
+  { a = "vino", a_en = "wine", b = "pino", b_en = "pine tree" },
+  { a = "beso", a_en = "kiss", b = "peso", b_en = "weight" },
+  { a = "boca", a_en = "mouth", b = "poca", b_en = "little, not much" },
+]
+line = "Vivo bien, pero trabajo mucho."
+line_en = "I live well, but I work a lot."
+
+[[sounds]]
+id = "es-n-rr"
+title = "The rolling rr"
+spelled = ["rr", "r"]
+phones = ["r"]
+after = 4
+like = "A cat purring, or a child playing with a toy car."
+how = "Same place as the quick r. Relax the tip of your tongue, push the air, and let it flutter. Also for an r at the start of a word."
+hook = "Start with a whispered \"tr… tr… tr…\" and blow harder. It takes weeks, and people understand you meanwhile."
+words = [["perro", "dog"], ["rojo", "red"], ["arroz", "rice"], ["radio", "radio"], ["correr", "to run"]]
+pairs = [
+  { a = "perro", a_en = "dog", b = "pero", b_en = "but" },
+  { a = "carro", a_en = "car, cart", b = "caro", b_en = "expensive" },
+  { a = "ahorra", a_en = "she saves", b = "ahora", b_en = "now" },
+]
+line = "El perro rojo corre rápido."
+line_en = "The red dog runs fast."
+
+[[sounds]]
+id = "es-n-j"
+title = "J, ge and gi"
+spelled = ["j", "ge", "gi"]
+phones = ["x"]
+after = 4
+like = "An English h with a little friction, as if you were cleaning your glasses with your breath."
+how = "Raise the back of your tongue and breathe out through the narrow gap. In Mexico and Peru it scrapes a little; in the Caribbean and Colombia it is a soft h."
+hook = "Jalapeño: you already know this one."
+words = [["hijo", "son"], ["trabajo", "work"], ["gente", "people"], ["viejo", "old"], ["jueves", "Thursday"]]
+pairs = [
+  { a = "hijo", a_en = "son", b = "higo", b_en = "fig" },
+  { a = "ajo", a_en = "garlic", b = "hago", b_en = "I do" },
+  { a = "jota", a_en = "the letter j", b = "gota", b_en = "drop" },
+]
+line = "El hijo de Jorge trabaja los jueves."
+line_en = "Jorge's son works on Thursdays."
+[sounds.es_ES]
+like = "The ch in Scottish loch, stronger than in most of Latin America."
+how = "Raise the back of your tongue and let the air scrape through. In the south and the Canary Islands it is a soft h."
+
+[[sounds]]
+id = "es-n-ptk"
+title = "P, t and k without a puff"
+spelled = ["p", "t", "c", "qu"]
+phones = ["p", "t", "k"]
+after = 5
+like = "The p in spin, the t in stop, the k in skin."
+how = "Hold your hand in front of your mouth: you should feel no air. For t, touch the back of your teeth."
+hook = "If a candle would go out, it's English. If it only shivers, it's Spanish."
+words = [["pan", "bread"], ["té", "tea"], ["café", "coffee"], ["quiero", "I want"], ["tengo", "I have"]]
+pairs = [
+  { a = "peso", a_en = "weight", b = "beso", b_en = "kiss" },
+  { a = "tía", a_en = "aunt", b = "día", b_en = "day" },
+  { a = "cama", a_en = "bed", b = "gama", b_en = "range" },
+]
+line = "Quiero pan, té y un café."
+line_en = "I want bread, tea and a coffee."
+
+[[sounds]]
+id = "es-n-g"
+title = "The soft g"
+spelled = ["g", "gu"]
+phones = ["ɡ"]
+after = 7
+like = "The g in go; between vowels, a lazy g that never quite closes."
+how = "Between vowels, bring the back of your tongue near the roof of your mouth and don't let it touch. The u in gue and gui is silent."
+hook = "Amigo said slowly and sleepily is just right."
+words = [["amigo", "friend"], ["luego", "later"], ["algo", "something"], ["guitarra", "guitar"], ["agua", "water"]]
+pairs = [
+  { a = "pago", a_en = "I pay", b = "pavo", b_en = "turkey" },
+  { a = "gato", a_en = "cat", b = "dato", b_en = "fact" },
+  { a = "gasa", a_en = "gauze", b = "casa", b_en = "house" },
+]
+line = "Luego tomo agua con mi amigo."
+line_en = "Later I'll have some water with my friend."
+
+[[sounds]]
+id = "es-n-l"
+title = "A light l"
+spelled = ["l"]
+phones = ["l"]
+after = 9
+like = "The l in light, even at the end of a word."
+how = "Keep the tip of your tongue up behind your teeth, and don't let the back of it sink as in full or cold."
+hook = "Hotel ends the way light begins."
+words = [["hotel", "hotel"], ["mal", "badly"], ["español", "Spanish"], ["fútbol", "football"], ["sol", "sun"]]
+line = "El hotel del sol es español."
+line_en = "The Sun Hotel is Spanish."
+
+[[sounds]]
+id = "es-n-stress"
+title = "The beat that changes the meaning"
+spelled = ["á", "é", "í", "ó", "ú"]
+phones = []
+after = 13
+like = "REcord and reCORD."
+how = "No accent mark: words ending in a vowel, n or s are strong on the second-to-last beat, the rest on the last. An accent mark means: strong here instead."
+hook = "Hablo, I speak. Habló, she spoke. One little line, another person and another time."
+words = [["trabajo", "I work"], ["trabajó", "he worked"], ["está", "is"], ["esta", "this"], ["música", "music"]]
+pairs = [
+  { a = "hablo", a_en = "I speak", b = "habló", b_en = "he spoke" },
+  { a = "papa", a_en = "potato; pope", b = "papá", b_en = "dad" },
+  { a = "llamo", a_en = "I call", b = "llamó", b_en = "she called" },
+]
+line = "Hoy trabajo yo. Ayer trabajó él."
+line_en = "Today I'm working. Yesterday he worked."

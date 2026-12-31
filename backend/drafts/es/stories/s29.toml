@@ -1,0 +1,104 @@
+id = "es-s29"
+after = 31
+goal = "media"
+title = "En el aire"
+title_en = "On the air"
+about = "It's Lucía's first program. She has forgotten one small button."
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "Buenas noches, vecinos. ¡Por primera vez, esto es «Radio Esquina»!"
+en = "Good evening, neighbors. For the first time, this is \"Corner Radio\"!"
+glossed = [["esquina", "corner"]]
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "Ahora, un poco de música."
+en = "And now, a little music."
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "¡Uf! Llevo veinte años escuchando la radio y es mi primer programa."
+en = "Phew! I've been listening to the radio for twenty years and it's my first program."
+glossed = [["¡uf!", "phew!"], ["escuchando", "listening to"], ["mi primer programa", "my first program"], ["llevo … años", "I have been … for years"]]
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "Pedro, llevas doce años tomando café con Eva. ¿Por qué?"
+en = "Pedro, you've been having coffee at Eva's for twelve years. Why?"
+glossed = [["llevas … años", "you have been … for years"], ["tomando café", "having coffee"]]
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "¿El café? No me gusta el café, Lucía. Nunca me ha gustado."
+en = "Coffee? I don't like coffee, Lucía. I never have."
+glossed = [["me ha gustado", "I have liked"]]
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Pedro"
+text = "Voy por Eva. Llevo doce años enamorado de ella."
+en = "I go for Eva. I've been in love with her for twelve years."
+glossed = [["enamorado de", "in love with"]]
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["Lucía", "Pedro"]
+speaker = "Lucía"
+text = "Pedro… El micrófono está abierto."
+en = "Pedro… The microphone is on."
+glossed = [["abierto", "open, on"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva"]
+speaker = "Eva"
+text = "¿Has oído eso, Taco?"
+en = "Did you hear that, Taco?"
+glossed = [["has oído", "have you heard"], ["Taco", "Taco (the cat)"]]
+
+[[questions]]
+text = "¿Cómo se llama el programa?"
+en = "What's the program called?"
+options = ["Radio Esquina", "Radio Sol", "El café de Eva"]
+panel = 0
+
+[[questions]]
+text = "¿Le gusta el café a Pedro?"
+en = "Does Pedro like coffee?"
+options = ["No, nunca", "Sí, mucho", "Solo con leche"]
+panel = 4
+
+[[questions]]
+text = "¿Quién escucha a Pedro?"
+en = "Who hears Pedro?"
+options = ["Eva y todo el barrio", "Nadie", "Solo Lucía"]
+panel = 6
+
+[turn]
+speaker = "Lucía"
+text = "¡Hola, vecino! ¿Cuánto tiempo llevas aquí?"
+en = "Hello, neighbor! How long have you been here?"
+say = "I've been here for two years."
+reply = "Llevo dos años aquí."
+after = "¡Y hablas muy bien español!"
+after_en = "And you speak very good Spanish!"

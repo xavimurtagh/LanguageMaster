@@ -1,0 +1,105 @@
+id = "es-s19"
+after = 17
+goal = "travel"
+title = "Dos maletas azules"
+title_en = "Two blue suitcases"
+about = "One train, two suitcases, and it isn't the first time."
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["Sofía", "Carlos"]
+speaker = "Sofía"
+text = "¡Rápido, Carlos! El tren sale a las nueve."
+en = "Quick, Carlos! The train leaves at nine."
+glossed = [["sale", "leaves"]]
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["Sofía", "Carlos"]
+speaker = "Carlos"
+text = "Tengo los boletos y las maletas. ¡Vamos!"
+en = "I have the tickets and the suitcases. Let's go!"
+glossed = [["los boletos", "the tickets"], ["las maletas", "the suitcases"], ["¡vamos!", "let's go!"]]
+es_ES = { glossed = [["los billetes", "the tickets"], ["las maletas", "the suitcases"], ["¡vamos!", "let's go!"]], text = "Tengo los billetes y las maletas. ¡Vamos!" }
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["Sofía", "Carlos"]
+speaker = "Sofía"
+text = "¡Qué cómodo! Prefiero el tren."
+en = "It's so comfortable! I prefer the train."
+glossed = [["prefiero", "I prefer"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Carlos"
+text = "Buenas noches. Tenemos una habitación reservada."
+en = "Good evening. We have a room booked."
+glossed = [["tenemos", "we have"], ["reservada", "booked"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Marta"
+text = "Hotel Luna, ¡bienvenidos! Habitación doce."
+en = "Hotel Luna, welcome! Room twelve."
+glossed = [["bienvenidos", "welcome"], ["Luna", "Moon"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Sofía", "Carlos"]
+speaker = "Sofía"
+text = "Carlos… En mi maleta hay zapatos grandes y una camisa de fútbol."
+en = "Carlos… There are big shoes and a football shirt in my suitcase."
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Sofía", "Carlos"]
+speaker = "Carlos"
+text = "Y en mi maleta hay tres vestidos."
+en = "And there are three dresses in my suitcase."
+glossed = [["vestidos", "dresses"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Sofía", "Carlos"]
+speaker = "Sofía"
+text = "¡Otra vez! Necesitamos una maleta roja."
+en = "Again! We need a red suitcase."
+glossed = [["¡otra vez!", "again!"], ["necesitamos", "we need"]]
+
+[[questions]]
+text = "¿A qué hora sale el tren?"
+en = "What time does the train leave?"
+options = ["A las nueve", "A las doce", "A las diez"]
+panel = 0
+
+[[questions]]
+text = "¿Qué habitación tienen?"
+en = "Which room do they have?"
+options = ["La doce", "La siete", "La cien"]
+panel = 4
+
+[[questions]]
+text = "¿Qué hay en la maleta de Carlos?"
+en = "What's in Carlos's suitcase?"
+options = ["Tres vestidos", "Una camisa de fútbol", "Zapatos grandes"]
+panel = 6
+
+[turn]
+speaker = "Marta"
+text = "¡Buenas noches! ¿Tiene una habitación reservada?"
+en = "Good evening! Do you have a room booked?"
+say = "Yes, I have a room booked."
+reply = "Sí, tengo una habitación reservada."
+after = "Muy bien. ¡Buenas noches!"
+after_en = "Very good. Good night!"

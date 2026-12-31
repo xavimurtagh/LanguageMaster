@@ -1,0 +1,102 @@
+id = "es-s12"
+after = 7
+title = "Una carta para el Hotel Sol"
+title_en = "A letter for the Hotel Sol"
+about = "Mateo has a letter for a hotel that isn't there."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Eva"
+text = "¡Buenos días, Mateo! ¿Quieres un café?"
+en = "Good morning, Mateo! Do you want a coffee?"
+glossed = [["quieres", "you want"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Mateo"
+text = "No, gracias. Hoy trabajo mucho."
+en = "No, thanks. I'm working a lot today."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Mateo"
+text = "Tengo una carta."
+en = "I have a letter."
+glossed = [["una carta", "a letter"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Eva"
+text = "¿Para mí? ¡Qué bien!"
+en = "For me? How nice!"
+glossed = [["para mí", "for me"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Mateo"
+text = "No… Es para el Hotel Sol. ¿Es aquí?"
+en = "No… It's for the Hotel Sol. Is it here?"
+glossed = [["para", "for"], ["aquí", "here"], ["el Hotel Sol", "the Hotel Sol (Sun Hotel)"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Eva"
+text = "No, no. Aquí no hay un hotel. Es mi café."
+en = "No, no. There's no hotel here. It's my café."
+glossed = [["hay", "there is"], ["un hotel", "a hotel"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Mateo"
+text = "Pero es tu calle, y es tu número. ¡El siete!"
+en = "But it's your street, and it's your number. Seven!"
+glossed = [["pero", "but"], ["la calle", "the street"], ["el número", "the number"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Eva"
+text = "¡Hasta luego, Mateo!"
+en = "See you later, Mateo!"
+
+[[questions]]
+text = "¿Qué tiene Mateo?"
+en = "What does Mateo have?"
+options = ["Una carta", "Un libro", "Un café"]
+panel = 2
+
+[[questions]]
+text = "¿Es para Eva?"
+en = "Is it for Eva?"
+options = ["No, es para el Hotel Sol", "Sí, es para Eva", "No, es para Mateo"]
+panel = 4
+
+[[questions]]
+text = "¿Hay un hotel aquí?"
+en = "Is there a hotel here?"
+options = ["No, es un café", "Sí, el Hotel Sol", "Sí, en el café"]
+panel = 5
+
+[turn]
+speaker = "Eva"
+text = "¡Buenos días! ¿Trabajas hoy?"
+en = "Good morning! Are you working today?"
+say = "Yes, I'm working a lot today."
+reply = "Sí, hoy trabajo mucho."
+after = "¿Quieres un café?"
+after_en = "Do you want a coffee?"

@@ -116,7 +116,8 @@ term = "el tío"
 meaning = "the uncle"
 example = "Mi tío tiene dos hijos."
 example_en = "My uncle has two children."
-es_ES = { note = "In Spain, *tío* is also slang for \"guy\" or \"mate\"." }
+note = "*La tía* is the aunt."
+es_ES = { note = "*La tía* is the aunt. In Spain, *tío* is also slang for \"guy\" or \"mate\"." }
 
 [[words]]
 term = "la prima"

@@ -1,0 +1,104 @@
+id = "es-s24"
+after = 24
+goal = "work"
+title = "En el ascensor"
+title_en = "In the elevator"
+about = "Lucía has two minutes to talk to a stranger. She doesn't know who he is."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Lucía", "Javier"]
+speaker = "Lucía"
+text = "Buenos días. ¿Va usted a la radio también?"
+en = "Good morning. Are you going to the radio station too?"
+glossed = [["va usted a", "are you going to"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Lucía", "Javier"]
+speaker = "Javier"
+text = "Sí. ¿Tiene una entrevista?"
+en = "Yes. Do you have an interview?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Lucía", "Javier"]
+speaker = "Lucía"
+text = "Sí, y estoy muy nerviosa. No tengo mucha experiencia."
+en = "Yes, and I'm very nervous. I don't have much experience."
+glossed = [["nerviosa", "nervous"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Lucía", "Javier"]
+speaker = "Javier"
+text = "¿Y por qué quiere el puesto?"
+en = "And why do you want the job?"
+glossed = [["quiere", "you want (formal)"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Lucía", "Javier"]
+speaker = "Lucía"
+text = "Porque la radio de hoy es aburrida. ¡Nadie cuenta historias!"
+en = "Because radio today is boring. Nobody tells stories!"
+glossed = [["porque", "because"], ["nadie", "nobody"], ["cuenta", "tells"], ["historias", "stories"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Lucía", "Javier"]
+speaker = "Lucía"
+text = "En mi café hay una mujer que canta, un gato, una llave…"
+en = "At my café there's a woman who sings, a cat, a key…"
+glossed = [["una mujer", "a woman"], ["un gato", "a cat"], ["una llave", "a key"], ["canta", "sings"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Lucía", "Javier"]
+speaker = "Javier"
+text = "Es aquí. Venga conmigo, por favor."
+en = "This is it. Come with me, please."
+glossed = [["aquí", "here"], ["venga", "come (formal)"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["Lucía", "Javier"]
+speaker = "Javier"
+text = "Soy Javier, el jefe. ¿Qué historia tiene para el lunes?"
+en = "I'm Javier, the boss. What story do you have for Monday?"
+glossed = [["el jefe", "the boss"], ["historia", "story"]]
+
+[[questions]]
+text = "¿Por qué está nerviosa Lucía?"
+en = "Why is Lucía nervous?"
+options = ["Tiene una entrevista", "No tiene trabajo", "Está enferma"]
+panel = 2
+
+[[questions]]
+text = "¿Cómo es la radio de hoy, dice Lucía?"
+en = "What does Lucía say radio is like today?"
+options = ["Aburrida", "Divertida", "Muy cara"]
+panel = 4
+
+[[questions]]
+text = "¿Quién es Javier?"
+en = "Who is Javier?"
+options = ["El jefe", "Un vecino", "El médico"]
+panel = 7
+
+[turn]
+speaker = "Javier"
+text = "¿Por qué quiere trabajar aquí?"
+en = "Why do you want to work here?"
+say = "Because I like talking to people."
+reply = "Porque me gusta hablar con la gente."
+after = "Muy bien. El puesto es para usted."
+after_en = "Very good. The job is yours."

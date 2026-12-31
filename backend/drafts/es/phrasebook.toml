@@ -1,0 +1,855 @@
+# The survival phrasebook (docs/COURSE_PLAN.md): ready sentences for real places, and what you may
+# hear back. `es_ES` holds what Spain says differently.
+
+[[sections]]
+title = "Lo primero"
+title_en = "First words"
+
+[[sections.phrases]]
+text = "Buenos días."
+en = "Good morning."
+note = "Until lunch. Then *Buenas tardes*, and after dark *Buenas noches*. A simple *¡Buenas!* works all day."
+
+[[sections.phrases]]
+text = "Hola, ¿qué tal?"
+en = "Hi, how are you?"
+hear = [{ text = "Bien, ¿y tú?", en = "Fine, and you?" }, { text = "Todo bien, gracias.", en = "All good, thanks." }]
+
+[[sections.phrases]]
+text = "Por favor."
+en = "Please."
+
+[[sections.phrases]]
+text = "Gracias, muy amable."
+en = "Thank you, that's very kind."
+hear = [{ text = "De nada.", en = "You're welcome." }, { text = "Con mucho gusto.", en = "My pleasure." }, { text = "No hay de qué.", en = "Don't mention it." }]
+
+[[sections.phrases]]
+text = "Perdón, ¿me deja pasar?"
+en = "Excuse me, may I get past?"
+hear = [{ text = "Claro, pase.", en = "Of course, go ahead." }]
+note = "In Mexico and Colombia people also say *Con permiso*."
+es_ES = { note = "" }
+
+[[sections.phrases]]
+text = "Disculpe, una pregunta."
+en = "Excuse me, a question."
+hear = [{ text = "Sí, dígame.", en = "Yes, go ahead." }]
+note = "The way to stop a stranger politely."
+
+[[sections.phrases]]
+text = "Lo siento."
+en = "I'm sorry."
+hear = [{ text = "No pasa nada.", en = "It's OK." }, { text = "No se preocupe.", en = "Don't worry." }]
+
+[[sections.phrases]]
+text = "No, gracias."
+en = "No, thank you."
+
+[[sections.phrases]]
+text = "Está bien."
+en = "That's fine."
+
+[[sections.phrases]]
+text = "¿Dónde está el baño?"
+en = "Where is the bathroom?"
+hear = [{ text = "Al fondo, a la derecha.", en = "At the back, on the right." }, { text = "Es solo para clientes.", en = "It's for customers only." }]
+note = "On the door you may read *Servicios* or *Sanitarios*."
+es_ES = { note = "In Spain, *el servicio* or *los servicios* is just as common." }
+
+[[sections.phrases]]
+text = "¿Se puede?"
+en = "May I?"
+hear = [{ text = "Adelante.", en = "Come in, go ahead." }, { text = "Sí, claro.", en = "Yes, of course." }]
+note = "For anything: before sitting down, opening a door, taking a photo."
+
+[[sections.phrases]]
+text = "Hasta luego."
+en = "See you later, goodbye."
+note = "You say it when leaving any shop, even if you won't be back."
+hear = [{ text = "Que le vaya bien.", en = "All the best." }, { text = "Hasta luego.", en = "Goodbye." }]
+es_ES = { hear = [{ text = "Hasta luego.", en = "Goodbye." }, { text = "Adiós, buenas tardes.", en = "Goodbye, good afternoon." }] }
+
+[[sections]]
+title = "Cuando no entiendes"
+title_en = "When you don't understand"
+
+[[sections.phrases]]
+text = "No entiendo."
+en = "I don't understand."
+
+[[sections.phrases]]
+text = "Hablo un poco de español."
+en = "I speak a little Spanish."
+hear = [{ text = "¡Habla muy bien!", en = "You speak very well!" }, { text = "¿De dónde es?", en = "Where are you from?" }]
+
+[[sections.phrases]]
+text = "¿Puede hablar más despacio, por favor?"
+en = "Can you speak more slowly, please?"
+hear = [{ text = "Sí, claro, perdón.", en = "Yes, of course, sorry." }]
+
+[[sections.phrases]]
+text = "¿Puede repetir, por favor?"
+en = "Can you repeat that, please?"
+
+[[sections.phrases]]
+text = "¿Cómo se dice «receipt» en español?"
+en = "How do you say \"receipt\" in Spanish?"
+hear = [{ text = "Se dice «recibo».", en = "You say \"recibo\"." }]
+es_ES = { hear = [{ text = "Se dice «recibo» o «ticket».", en = "You say \"recibo\" or \"ticket\"." }] }
+
+[[sections.phrases]]
+text = "¿Qué significa esta palabra?"
+en = "What does this word mean?"
+
+[[sections.phrases]]
+text = "¿Me lo puede escribir?"
+en = "Can you write it down for me?"
+note = "Very useful for prices, times and addresses."
+
+[[sections.phrases]]
+text = "¿Cómo?"
+en = "Sorry? What was that?"
+hear = [{ text = "Que si quiere una bolsa.", en = "I said, do you want a bag?" }]
+note = "More polite than *¿Qué?* In Mexico you'll also hear *¿Mande?*"
+es_ES = { note = "More polite than *¿Qué?* In Spain you'll also hear *¿Perdona?*" }
+
+[[sections.phrases]]
+text = "¿Habla inglés?"
+en = "Do you speak English?"
+hear = [{ text = "Un poquito.", en = "A little bit." }, { text = "No, lo siento.", en = "No, sorry." }]
+
+[[sections.phrases]]
+text = "Estoy aprendiendo español."
+en = "I'm learning Spanish."
+hear = [{ text = "¡Qué bien! ¿Desde cuándo?", en = "Great! Since when?" }]
+
+[[sections.phrases]]
+text = "¿Podemos seguir en español?"
+en = "Can we carry on in Spanish?"
+note = "For when someone kindly switches to English."
+hear = [{ text = "¡Claro que sí!", en = "Of course!" }]
+
+[[sections.phrases]]
+text = "Un momento, lo estoy buscando."
+en = "One moment, I'm looking for it."
+note = "Buys you time while you find a word, a ticket or your card."
+
+[[sections]]
+title = "En el café y el restaurante"
+title_en = "At the café and the restaurant"
+
+[[sections.phrases]]
+text = "Una mesa para dos, por favor."
+en = "A table for two, please."
+hear = [{ text = "¿Tienen reserva?", en = "Do you have a reservation?" }, { text = "¿Adentro o afuera?", en = "Inside or outside?" }]
+es_ES = { hear = [{ text = "¿Tenéis reserva?", en = "Do you have a reservation?" }, { text = "¿Dentro o en la terraza?", en = "Inside or on the terrace?" }] }
+
+[[sections.phrases]]
+text = "¿Me trae la carta, por favor?"
+en = "Can you bring me the menu, please?"
+hear = [{ text = "Enseguida.", en = "Right away." }, { text = "Está en este código.", en = "It's on this code." }]
+note = "In Latin America also *el menú*."
+es_ES = { note = "In Spain, *el menú* usually means *el menú del día*: two courses, bread and a drink for one price." }
+
+[[sections.phrases]]
+text = "Quisiera un café con leche."
+en = "I'd like a coffee with milk."
+hear = [{ text = "¿Grande o chico?", en = "Large or small?" }, { text = "¿Para tomar aquí o para llevar?", en = "To have here or to go?" }]
+es_ES = { hear = [{ text = "¿Algo más?", en = "Anything else?" }, { text = "¿Para tomar aquí o para llevar?", en = "To have here or to take away?" }] }
+
+[[sections.phrases]]
+text = "¿Qué me recomienda?"
+en = "What do you recommend?"
+hear = [{ text = "El pescado está muy bueno hoy.", en = "The fish is very good today." }]
+
+[[sections.phrases]]
+text = "¿Qué lleva este plato?"
+en = "What's in this dish?"
+hear = [{ text = "Lleva pollo, arroz y verduras.", en = "It has chicken, rice and vegetables." }]
+
+[[sections.phrases]]
+text = "Soy vegetariano."
+en = "I'm vegetarian. (a man)"
+note = "A woman says *vegetariana*. *Sin carne* may still come with ham or chicken: ask."
+hear = [{ text = "¿Come pescado?", en = "Do you eat fish?" }]
+
+[[sections.phrases]]
+text = "Tengo alergia a los frutos secos."
+en = "I'm allergic to nuts."
+hear = [{ text = "Voy a preguntar en la cocina.", en = "I'll ask in the kitchen." }]
+note = "Peanuts are *maní*, or *cacahuates* in Mexico."
+es_ES = { note = "Peanuts are *cacahuetes*." }
+
+[[sections.phrases]]
+text = "¿Lleva gluten?"
+en = "Does it have gluten in it?"
+hear = [{ text = "Creo que no. Voy a preguntar.", en = "I don't think so. I'll ask." }]
+
+[[sections.phrases]]
+text = "Sin picante, por favor."
+en = "Not spicy, please."
+hear = [{ text = "No pica nada.", en = "It isn't hot at all." }, { text = "Pica un poquito.", en = "It's a little hot." }]
+
+[[sections.phrases]]
+text = "Para mí, la sopa."
+en = "The soup for me."
+hear = [{ text = "¿Y de segundo?", en = "And for your main course?" }, { text = "¿Y de tomar?", en = "And to drink?" }]
+es_ES = { hear = [{ text = "¿Y de segundo?", en = "And for your main course?" }, { text = "¿Y para beber?", en = "And to drink?" }] }
+
+[[sections.phrases]]
+text = "Otra cerveza, por favor."
+en = "Another beer, please."
+
+[[sections.phrases]]
+text = "Estaba riquísimo."
+en = "That was delicious."
+hear = [{ text = "Me alegro.", en = "I'm glad." }]
+es_ES = { text = "Estaba buenísimo." }
+
+[[sections.phrases]]
+text = "La cuenta, por favor."
+en = "The check, please."
+hear = [{ text = "¿Juntos o separados?", en = "Together or separate?" }, { text = "¿Con tarjeta o en efectivo?", en = "By card or in cash?" }]
+es_ES = { en = "The bill, please." }
+
+[[sections.phrases]]
+text = "¿Está incluida la propina?"
+en = "Is the tip included?"
+hear = [{ text = "No, es voluntaria.", en = "No, it's up to you." }]
+note = "Around ten percent is usual in much of Latin America; in Mexico, ten to fifteen."
+es_ES = { note = "In Spain a tip is small: some coins, or nothing." }
+
+[[sections]]
+title = "Comprar y pagar"
+title_en = "Shopping and paying"
+
+[[sections.phrases]]
+text = "¿Cuánto cuesta?"
+en = "How much is it?"
+hear = [{ text = "Son doce con cincuenta.", en = "It's twelve fifty." }]
+
+[[sections.phrases]]
+text = "Solo estoy mirando, gracias."
+en = "I'm just looking, thanks."
+hear = [{ text = "Muy bien, cualquier cosa me dice.", en = "Fine, let me know if you need anything." }]
+es_ES = { hear = [{ text = "Vale, cualquier cosa me dices.", en = "OK, let me know if you need anything." }] }
+
+[[sections.phrases]]
+text = "¿Me lo puedo probar?"
+en = "Can I try it on?"
+hear = [{ text = "Sí, los probadores están al fondo.", en = "Yes, the fitting rooms are at the back." }]
+
+[[sections.phrases]]
+text = "¿Tiene una talla más grande?"
+en = "Do you have a bigger size?"
+hear = [{ text = "¿Qué talla usa?", en = "What size are you?" }, { text = "Es la última.", en = "It's the last one." }]
+
+[[sections.phrases]]
+text = "Me lo llevo."
+en = "I'll take it."
+hear = [{ text = "¿Es para regalo?", en = "Is it a present?" }]
+
+[[sections.phrases]]
+text = "¿Puedo pagar con tarjeta?"
+en = "Can I pay by card?"
+hear = [{ text = "Solo efectivo.", en = "Cash only." }, { text = "Sí, acerque la tarjeta aquí.", en = "Yes, tap your card here." }]
+
+[[sections.phrases]]
+text = "¿Tiene cambio?"
+en = "Do you have change?"
+hear = [{ text = "¿No tiene más chico?", en = "Don't you have anything smaller?" }]
+es_ES = { hear = [{ text = "¿No tiene más pequeño?", en = "Don't you have anything smaller?" }] }
+
+[[sections.phrases]]
+text = "¿Me da un recibo, por favor?"
+en = "Can I have a receipt, please?"
+
+[[sections.phrases]]
+text = "No necesito bolsa."
+en = "I don't need a bag."
+hear = [{ text = "¿Quiere bolsa?", en = "Do you want a bag?" }]
+
+[[sections.phrases]]
+text = "¿Dónde hay un cajero automático?"
+en = "Where is there an ATM?"
+hear = [{ text = "Hay uno en la esquina.", en = "There's one on the corner." }]
+es_ES = { en = "Where is there a cash machine?" }
+
+[[sections.phrases]]
+text = "Quisiera devolver esto."
+en = "I'd like to return this."
+hear = [{ text = "¿Tiene el recibo?", en = "Do you have the receipt?" }]
+
+[[sections.phrases]]
+text = "Es un poco caro. ¿Me hace un descuento?"
+en = "It's a bit expensive. Can you give me a discount?"
+note = "Fine at a market. In shops, the price is the price."
+hear = [{ text = "Se lo dejo en diez.", en = "I'll let you have it for ten." }]
+
+[[sections]]
+title = "Cómo llegar"
+title_en = "Finding your way"
+
+[[sections.phrases]]
+text = "¿Cómo llego al centro?"
+en = "How do I get to the center?"
+hear = [{ text = "Siga derecho dos cuadras.", en = "Go straight for two blocks." }, { text = "Está lejos. Mejor en autobús.", en = "It's far. Better by bus." }]
+es_ES = { hear = [{ text = "Siga recto dos calles.", en = "Go straight for two streets." }, { text = "Está lejos. Mejor en autobús.", en = "It's far. Better by bus." }] }
+
+[[sections.phrases]]
+text = "¿Está lejos a pie?"
+en = "Is it far on foot?"
+hear = [{ text = "Está a diez minutos.", en = "It's ten minutes away." }, { text = "Está aquí mismo.", en = "It's right here." }]
+es_ES = { text = "¿Está lejos andando?" }
+
+[[sections.phrases]]
+text = "¿Me lo puede mostrar en el mapa?"
+en = "Can you show me on the map?"
+hear = [{ text = "Estamos aquí.", en = "We're here." }]
+es_ES = { text = "¿Me lo puede enseñar en el mapa?" }
+
+[[sections.phrases]]
+text = "Estoy perdido."
+en = "I'm lost. (a man)"
+note = "A woman says *perdida*."
+hear = [{ text = "¿Adónde quiere ir?", en = "Where do you want to go?" }]
+
+[[sections.phrases]]
+text = "Busco esta dirección."
+en = "I'm looking for this address."
+hear = [{ text = "Es la segunda calle a la izquierda.", en = "It's the second street on the left." }]
+
+[[sections.phrases]]
+text = "¿Hay una farmacia por aquí?"
+en = "Is there a pharmacy around here?"
+hear = [{ text = "Sí, al lado del banco.", en = "Yes, next to the bank." }, { text = "Está cerrada hoy.", en = "It's closed today." }]
+
+[[sections.phrases]]
+text = "¿Es seguro caminar por aquí de noche?"
+en = "Is it safe to walk around here at night?"
+hear = [{ text = "Mejor tome un taxi.", en = "Better take a taxi." }]
+es_ES = { hear = [{ text = "Sí, es muy tranquilo.", en = "Yes, it's very quiet." }] }
+
+[[sections.phrases]]
+text = "¿A qué hora cierra?"
+en = "What time does it close?"
+hear = [{ text = "Cierra a las ocho.", en = "It closes at eight." }, { text = "Los lunes no abrimos.", en = "We're closed on Mondays." }]
+
+[[sections.phrases]]
+text = "¿Tengo que girar aquí?"
+en = "Do I have to turn here?"
+hear = [{ text = "No, en el semáforo.", en = "No, at the traffic light." }, { text = "Sí, a la derecha.", en = "Yes, to the right." }]
+
+[[sections.phrases]]
+text = "¿Dónde estamos?"
+en = "Where are we?"
+hear = [{ text = "En la plaza mayor.", en = "In the main square." }]
+
+[[sections]]
+title = "Autobús, tren y taxi"
+title_en = "Bus, train and taxi"
+
+[[sections.phrases]]
+text = "Un boleto para Cusco, por favor."
+en = "A ticket to Cusco, please."
+hear = [{ text = "¿Solo ida o ida y vuelta?", en = "One way or round trip?" }]
+es_ES = { text = "Un billete para Sevilla, por favor.", en = "A ticket to Seville, please.", hear = [{ text = "¿Solo ida o ida y vuelta?", en = "Single or return?" }] }
+
+[[sections.phrases]]
+text = "¿A qué hora sale el próximo tren?"
+en = "What time does the next train leave?"
+hear = [{ text = "Sale en diez minutos.", en = "It leaves in ten minutes." }, { text = "Tiene retraso.", en = "It's running late." }]
+
+[[sections.phrases]]
+text = "¿De qué andén sale?"
+en = "Which platform does it leave from?"
+hear = [{ text = "Del andén dos.", en = "From platform two." }]
+
+[[sections.phrases]]
+text = "¿Este autobús va al centro?"
+en = "Does this bus go to the center?"
+hear = [{ text = "Sí, suba.", en = "Yes, get on." }, { text = "No, es el otro.", en = "No, it's the other one." }]
+
+[[sections.phrases]]
+text = "¿Me avisa cuando lleguemos?"
+en = "Will you tell me when we get there?"
+hear = [{ text = "Sí, yo le aviso.", en = "Yes, I'll let you know." }]
+note = "Drivers and passengers are happy to do this."
+
+[[sections.phrases]]
+text = "¿Dónde tengo que bajar?"
+en = "Where do I have to get off?"
+hear = [{ text = "En la próxima parada.", en = "At the next stop." }]
+
+[[sections.phrases]]
+text = "¿Está ocupado este asiento?"
+en = "Is this seat taken?"
+hear = [{ text = "No, está libre.", en = "No, it's free." }]
+
+[[sections.phrases]]
+text = "A esta dirección, por favor."
+en = "To this address, please."
+note = "Show it on your phone."
+
+[[sections.phrases]]
+text = "¿Cuánto me cobra hasta el aeropuerto?"
+en = "How much will you charge me to the airport?"
+note = "Agree on the price before you get in if the taxi has no meter."
+hear = [{ text = "Son quince dólares.", en = "That's fifteen dollars." }]
+es_ES = { text = "¿Cuánto cuesta más o menos hasta el aeropuerto?", en = "How much is it, more or less, to the airport?", note = "Taxis have a meter; many cities have a fixed price to the airport.", hear = [{ text = "Unos treinta euros.", en = "About thirty euros." }] }
+
+[[sections.phrases]]
+text = "Puede dejarme aquí."
+en = "You can drop me here."
+hear = [{ text = "¿Aquí mismo?", en = "Right here?" }]
+
+[[sections.phrases]]
+text = "Quédese con el cambio."
+en = "Keep the change."
+
+[[sections.phrases]]
+text = "Perdí el tren."
+en = "I've missed the train."
+hear = [{ text = "El próximo sale a las cinco.", en = "The next one leaves at five." }]
+es_ES = { text = "He perdido el tren." }
+
+[[sections]]
+title = "Hotel y aeropuerto"
+title_en = "Hotel and airport"
+
+[[sections.phrases]]
+text = "Tengo una reserva a nombre de López."
+en = "I have a reservation in the name of López."
+hear = [{ text = "¿Me permite su pasaporte?", en = "May I have your passport?" }]
+note = "In Latin America you'll also hear *reservación*."
+
+[[sections.phrases]]
+text = "¿Tiene una habitación libre para esta noche?"
+en = "Do you have a room free for tonight?"
+hear = [{ text = "¿Para cuántas personas?", en = "For how many people?" }, { text = "Lo siento, está completo.", en = "Sorry, we're full." }]
+
+[[sections.phrases]]
+text = "¿Está incluido el desayuno?"
+en = "Is breakfast included?"
+hear = [{ text = "Sí, de siete a diez.", en = "Yes, from seven to ten." }]
+
+[[sections.phrases]]
+text = "¿Cuál es la clave del wifi?"
+en = "What's the wifi password?"
+hear = [{ text = "Está en la tarjeta.", en = "It's on the card." }]
+es_ES = { text = "¿Cuál es la contraseña del wifi?" }
+
+[[sections.phrases]]
+text = "¿Puedo dejar aquí la maleta?"
+en = "Can I leave my suitcase here?"
+hear = [{ text = "Sí, sin problema.", en = "Yes, no problem." }]
+
+[[sections.phrases]]
+text = "El aire acondicionado no funciona."
+en = "The air conditioning isn't working."
+hear = [{ text = "Ahora mismo subimos.", en = "We'll come up right away." }]
+
+[[sections.phrases]]
+text = "¿Me puede cambiar de habitación?"
+en = "Can you change my room?"
+hear = [{ text = "¿Hay algún problema?", en = "Is there a problem?" }]
+
+[[sections.phrases]]
+text = "¿A qué hora hay que dejar la habitación?"
+en = "What time do we have to check out?"
+hear = [{ text = "Antes de las doce.", en = "Before twelve." }]
+
+[[sections.phrases]]
+text = "¿Me puede pedir un taxi?"
+en = "Can you call me a taxi?"
+hear = [{ text = "¿Para qué hora?", en = "For what time?" }]
+
+[[sections.phrases]]
+text = "Mi maleta no ha llegado."
+en = "My suitcase hasn't arrived."
+hear = [{ text = "Llene este formulario, por favor.", en = "Fill in this form, please." }]
+es_ES = { hear = [{ text = "Rellene este formulario, por favor.", en = "Fill in this form, please." }] }
+
+[[sections.phrases]]
+text = "Estoy aquí de vacaciones."
+en = "I'm here on vacation."
+hear = [{ text = "¿Cuánto tiempo se queda?", en = "How long are you staying?" }]
+es_ES = { en = "I'm here on holiday." }
+
+[[sections.phrases]]
+text = "Me quedo una semana."
+en = "I'm staying for a week."
+
+[[sections]]
+title = "Conocer gente"
+title_en = "Meeting people"
+
+[[sections.phrases]]
+text = "Me llamo Sam. ¿Y tú?"
+en = "My name's Sam. And you?"
+hear = [{ text = "Soy Valeria. Mucho gusto.", en = "I'm Valeria. Nice to meet you." }]
+es_ES = { hear = [{ text = "Soy Valeria. Encantada.", en = "I'm Valeria. Nice to meet you." }] }
+
+[[sections.phrases]]
+text = "Soy de Canadá."
+en = "I'm from Canada."
+hear = [{ text = "¡Ah, qué frío!", en = "Oh, so cold!" }, { text = "¿De qué parte?", en = "From which part?" }]
+
+[[sections.phrases]]
+text = "¿Eres de aquí?"
+en = "Are you from here?"
+hear = [{ text = "Sí, de toda la vida.", en = "Yes, all my life." }, { text = "No, vine por trabajo.", en = "No, I came for work." }]
+
+[[sections.phrases]]
+text = "¿A qué te dedicas?"
+en = "What do you do for a living?"
+hear = [{ text = "Soy enfermera.", en = "I'm a nurse." }, { text = "Estoy buscando trabajo.", en = "I'm looking for work." }]
+
+[[sections.phrases]]
+text = "Trabajo en una oficina."
+en = "I work in an office."
+
+[[sections.phrases]]
+text = "¿Qué te gusta hacer?"
+en = "What do you like doing?"
+hear = [{ text = "Me encanta bailar.", en = "I love dancing." }]
+
+[[sections.phrases]]
+text = "¿Te puedo invitar a un café?"
+en = "Can I buy you a coffee?"
+hear = [{ text = "¡Claro, gracias!", en = "Sure, thanks!" }, { text = "Hoy no puedo, otro día.", en = "I can't today, another day." }]
+
+[[sections.phrases]]
+text = "¿Me das tu número?"
+en = "Can I have your number?"
+hear = [{ text = "Sí, apunta.", en = "Yes, write it down." }]
+
+[[sections.phrases]]
+text = "Me encanta este lugar."
+en = "I love this place."
+es_ES = { text = "Me encanta este sitio." }
+
+[[sections.phrases]]
+text = "¿Nos tomamos una foto?"
+en = "Shall we take a photo?"
+hear = [{ text = "¡Dale!", en = "Sure!" }, { text = "Yo la tomo.", en = "I'll take it." }]
+es_ES = { text = "¿Nos hacemos una foto?", hear = [{ text = "¡Venga!", en = "Come on, then!" }, { text = "Ya la hago yo.", en = "I'll take it." }] }
+
+[[sections.phrases]]
+text = "Fue un placer conocerte."
+en = "It was a pleasure to meet you."
+hear = [{ text = "Igualmente.", en = "Likewise." }]
+es_ES = { text = "Ha sido un placer conocerte." }
+
+[[sections.phrases]]
+text = "Seguimos en contacto."
+en = "Let's keep in touch."
+hear = [{ text = "¡Sí, escríbeme!", en = "Yes, write to me!" }]
+
+[[sections]]
+title = "En casa de alguien"
+title_en = "At someone's home"
+
+[[sections.phrases]]
+text = "Gracias por invitarme."
+en = "Thank you for inviting me."
+hear = [{ text = "¡Pasa, pasa! Estás en tu casa.", en = "Come in, come in! Make yourself at home." }]
+
+[[sections.phrases]]
+text = "Te traje algo."
+en = "I brought you something."
+hear = [{ text = "¡Ay, no era necesario!", en = "Oh, you shouldn't have!" }]
+es_ES = { text = "Te he traído algo.", hear = [{ text = "¡Pero si no hacía falta!", en = "Oh, you shouldn't have!" }] }
+
+[[sections.phrases]]
+text = "¿Te ayudo?"
+en = "Can I help you?"
+hear = [{ text = "No, no, siéntate.", en = "No, no, sit down." }]
+
+[[sections.phrases]]
+text = "¡Qué casa tan bonita!"
+en = "What a lovely home!"
+hear = [{ text = "Gracias. Te la enseño.", en = "Thank you. I'll show you around." }]
+
+[[sections.phrases]]
+text = "¡Qué rico! ¿Qué es?"
+en = "This is delicious! What is it?"
+hear = [{ text = "Es una receta de mi abuela.", en = "It's my grandmother's recipe." }]
+es_ES = { text = "¡Qué bueno! ¿Qué es?" }
+
+[[sections.phrases]]
+text = "Un poco más, por favor."
+en = "A little more, please."
+
+[[sections.phrases]]
+text = "Estoy lleno, gracias."
+en = "I'm full, thank you. (a man)"
+note = "A woman says *llena*. You may have to say it twice!"
+hear = [{ text = "¿Seguro? Come un poquito más.", en = "Sure? Have a little more." }]
+
+[[sections.phrases]]
+text = "No como carne."
+en = "I don't eat meat."
+hear = [{ text = "¿Pero pollo sí?", en = "But chicken's OK, right?" }]
+
+[[sections.phrases]]
+text = "¡Buen provecho!"
+en = "Enjoy your meal!"
+note = "You say it to people who are eating, even strangers in a restaurant."
+es_ES = { text = "¡Que aproveche!", note = "You say it to people who are eating, even strangers in a restaurant." }
+
+[[sections.phrases]]
+text = "¡Salud!"
+en = "Cheers!"
+note = "Also \"bless you\" when someone sneezes."
+hear = [{ text = "¡Salud!", en = "Cheers!" }]
+es_ES = { note = "For a sneeze, people in Spain usually say *¡Jesús!*" }
+
+[[sections.phrases]]
+text = "Ya me tengo que ir."
+en = "I have to go now."
+hear = [{ text = "¿Ya? ¡Quédate un rato más!", en = "Already? Stay a bit longer!" }]
+note = "Leaving takes a while: say this, then talk for another half hour."
+
+[[sections.phrases]]
+text = "La próxima vez, en mi casa."
+en = "Next time, at my place."
+
+[[sections]]
+title = "Teléfono e internet"
+title_en = "Phone and internet"
+
+[[sections.phrases]]
+text = "Hola, soy Sam. ¿Está Ana?"
+en = "Hello, it's Sam. Is Ana there?"
+hear = [{ text = "¿De parte de quién?", en = "Who's calling?" }, { text = "Un momento, ya se la paso.", en = "One moment, I'll put her on." }]
+
+[[sections.phrases]]
+text = "Se corta. ¿Me escuchas?"
+en = "You're breaking up. Can you hear me?"
+hear = [{ text = "Ahora sí.", en = "Now I can." }]
+es_ES = { text = "Se corta. ¿Me oyes?" }
+
+[[sections.phrases]]
+text = "Te llamo más tarde."
+en = "I'll call you later."
+hear = [{ text = "Dale, hablamos.", en = "Sure, talk later." }]
+es_ES = { hear = [{ text = "Vale, hablamos.", en = "OK, talk later." }] }
+
+[[sections.phrases]]
+text = "¿Me mandas la ubicación?"
+en = "Can you send me the location?"
+hear = [{ text = "Ya te la mandé.", en = "I've just sent it to you." }]
+es_ES = { hear = [{ text = "Ya te la he mandado.", en = "I've just sent it to you." }] }
+
+[[sections.phrases]]
+text = "Me quedé sin batería."
+en = "My battery died."
+hear = [{ text = "¿Quieres un cargador?", en = "Do you want a charger?" }]
+es_ES = { text = "Me he quedado sin batería." }
+
+[[sections.phrases]]
+text = "¿Puedo cargar el celular aquí?"
+en = "Can I charge my phone here?"
+hear = [{ text = "Sí, ahí hay un enchufe.", en = "Yes, there's a socket there." }]
+es_ES = { text = "¿Puedo cargar el móvil aquí?" }
+
+[[sections.phrases]]
+text = "Quisiera un chip con datos."
+en = "I'd like a SIM card with data."
+hear = [{ text = "¿Para cuántos días?", en = "For how many days?" }]
+es_ES = { text = "Quisiera una tarjeta SIM con datos." }
+
+[[sections.phrases]]
+text = "No tengo señal."
+en = "I have no signal."
+es_ES = { text = "No tengo cobertura." }
+
+[[sections]]
+title = "Médico y farmacia"
+title_en = "Doctor and pharmacy"
+
+[[sections.phrases]]
+text = "No me siento bien."
+en = "I don't feel well."
+hear = [{ text = "¿Qué le duele?", en = "Where does it hurt?" }]
+es_ES = { text = "No me encuentro bien." }
+
+[[sections.phrases]]
+text = "Me duele aquí."
+en = "It hurts here."
+hear = [{ text = "¿Desde cuándo?", en = "Since when?" }, { text = "¿Le duele si toco?", en = "Does it hurt if I touch it?" }]
+
+[[sections.phrases]]
+text = "Tengo fiebre."
+en = "I have a fever."
+hear = [{ text = "¿Cuánto tiene?", en = "How high is it?" }]
+
+[[sections.phrases]]
+text = "¿Tiene algo para el dolor de cabeza?"
+en = "Do you have anything for a headache?"
+hear = [{ text = "Una pastilla cada ocho horas.", en = "One pill every eight hours." }]
+
+[[sections.phrases]]
+text = "Soy alérgico a la penicilina."
+en = "I'm allergic to penicillin. (a man)"
+note = "A woman says *alérgica*."
+
+[[sections.phrases]]
+text = "Tomo este medicamento."
+en = "I take this medicine."
+note = "Show the box."
+
+[[sections.phrases]]
+text = "Estoy embarazada."
+en = "I'm pregnant."
+note = "Careful: *embarazada* is not \"embarrassed\". That is *Me da vergüenza*."
+
+[[sections.phrases]]
+text = "¿Es grave?"
+en = "Is it serious?"
+hear = [{ text = "No, no es nada.", en = "No, it's nothing." }]
+
+[[sections.phrases]]
+text = "Necesito ver a un médico."
+en = "I need to see a doctor."
+hear = [{ text = "¿Es urgente?", en = "Is it urgent?" }, { text = "¿Tiene seguro?", en = "Do you have insurance?" }]
+
+[[sections.phrases]]
+text = "¿Cuántas veces al día?"
+en = "How many times a day?"
+hear = [{ text = "Tres veces, después de comer.", en = "Three times, after meals." }]
+
+[[sections.phrases]]
+text = "Tengo seguro médico."
+en = "I have health insurance."
+hear = [{ text = "¿Me permite su tarjeta?", en = "May I have your card?" }]
+
+[[sections]]
+title = "Emergencias"
+title_en = "Emergencies"
+
+[[sections.phrases]]
+text = "¡Ayuda!"
+en = "Help!"
+note = "Shout this one. *¡Auxilio!* is also common."
+es_ES = { text = "¡Socorro!", note = "*¡Ayuda!* is understood too." }
+
+[[sections.phrases]]
+text = "¡Llame a una ambulancia!"
+en = "Call an ambulance!"
+hear = [{ text = "¿Qué ha pasado?", en = "What has happened?" }]
+note = "In Mexico and much of the region the number is 911, but it changes by country: check it before you travel."
+es_ES = { note = "The number is 112, for everything, everywhere in the European Union." }
+
+[[sections.phrases]]
+text = "¡Llame a la policía!"
+en = "Call the police!"
+
+[[sections.phrases]]
+text = "Me robaron la bolsa."
+en = "My bag was stolen."
+hear = [{ text = "¿Cómo era?", en = "What did it look like?" }, { text = "¿Dónde pasó?", en = "Where did it happen?" }]
+es_ES = { text = "Me han robado el bolso.", hear = [{ text = "¿Cómo era?", en = "What did it look like?" }, { text = "¿Dónde ha pasado?", en = "Where did it happen?" }] }
+
+[[sections.phrases]]
+text = "Perdí el pasaporte."
+en = "I've lost my passport."
+hear = [{ text = "Tiene que hacer una denuncia.", en = "You have to file a report." }]
+es_ES = { text = "He perdido el pasaporte.", hear = [{ text = "Tiene que poner una denuncia.", en = "You have to file a report." }] }
+
+[[sections.phrases]]
+text = "Hubo un accidente."
+en = "There's been an accident."
+hear = [{ text = "¿Hay heridos?", en = "Is anyone hurt?" }]
+es_ES = { text = "Ha habido un accidente." }
+
+[[sections.phrases]]
+text = "Está herido."
+en = "He's hurt."
+note = "For a woman, *Está herida*."
+
+[[sections.phrases]]
+text = "¡Cuidado!"
+en = "Watch out!"
+
+[[sections.phrases]]
+text = "¡Fuego!"
+en = "Fire!"
+
+[[sections.phrases]]
+text = "Déjeme en paz."
+en = "Leave me alone."
+note = "Said firmly, it is enough."
+
+[[sections.phrases]]
+text = "¿Dónde está la embajada?"
+en = "Where is the embassy?"
+hear = [{ text = "En la capital.", en = "In the capital." }]
+
+[[sections.phrases]]
+text = "Es una emergencia."
+en = "It's an emergency."
+
+[[sections]]
+title = "Quedar bien"
+title_en = "Being polite, and saying no"
+
+[[sections.phrases]]
+text = "¿Le importa si me siento aquí?"
+en = "Do you mind if I sit here?"
+hear = [{ text = "No, para nada.", en = "No, not at all." }]
+
+[[sections.phrases]]
+text = "Me encantaría, pero no puedo."
+en = "I'd love to, but I can't."
+hear = [{ text = "Otro día, entonces.", en = "Another day, then." }]
+
+[[sections.phrases]]
+text = "Gracias, pero no me interesa."
+en = "Thank you, but I'm not interested."
+note = "For sellers in the street. A smile and *No, gracias* while you keep walking works best."
+
+[[sections.phrases]]
+text = "Prefiero que no."
+en = "I'd rather not."
+
+[[sections.phrases]]
+text = "Tienes razón."
+en = "You're right."
+
+[[sections.phrases]]
+text = "No estoy de acuerdo."
+en = "I don't agree."
+note = "Soften it: *Bueno, no estoy muy de acuerdo.*"
+
+[[sections.phrases]]
+text = "¡Felicidades!"
+en = "Congratulations!"
+note = "Also \"happy birthday\"."
+
+[[sections.phrases]]
+text = "¡Buen viaje!"
+en = "Have a good trip!"
+hear = [{ text = "¡Gracias, igualmente!", en = "Thanks, you too!" }]
+
+[[sections.phrases]]
+text = "Lo siento mucho."
+en = "I'm very sorry (for your loss)."
+note = "Said on its own, slowly, it is what people say at a hard moment."
+
+[[sections.phrases]]
+text = "No se preocupe, no pasa nada."
+en = "Don't worry, it's nothing."
+
+[[sections.phrases]]
+text = "¿Me permite?"
+en = "May I?"
+note = "Before taking a chair, or helping someone with a bag."
+hear = [{ text = "Adelante.", en = "Go ahead." }]
+
+[[sections.phrases]]
+text = "¡Que tenga un buen día!"
+en = "Have a nice day!"
+hear = [{ text = "Igualmente, gracias.", en = "You too, thank you." }]

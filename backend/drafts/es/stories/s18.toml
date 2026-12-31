@@ -1,0 +1,98 @@
+id = "es-s18"
+after = 16
+title = "Pedro está enfermo"
+title_en = "Pedro is ill"
+about = "Pedro can't work today. Can he watch football?"
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["Pedro", "Lucía"]
+speaker = "Pedro"
+text = "Ay, Lucía… Estoy muy enfermo."
+en = "Oh, Lucía… I'm very ill."
+glossed = [["ay", "oh"]]
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["Pedro", "Lucía"]
+speaker = "Lucía"
+text = "¿Qué te duele?"
+en = "What hurts?"
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["Pedro", "Lucía"]
+speaker = "Pedro"
+text = "Me duele todo. La cabeza, la espalda, la garganta…"
+en = "Everything hurts. My head, my back, my throat…"
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["Pedro", "Lucía"]
+speaker = "Lucía"
+text = "¿Tienes fiebre?"
+en = "Do you have a fever?"
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["Pedro", "Lucía"]
+speaker = "Pedro"
+text = "Sí, un poco. No puedo trabajar. Tengo que descansar."
+en = "Yes, a little. I can't work. I have to rest."
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["Pedro", "Lucía"]
+speaker = "Lucía"
+text = "¡Qué pena! Hoy hay fútbol en el café."
+en = "What a shame! There's football at the café today."
+glossed = [["¡qué pena!", "what a shame!"]]
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["Pedro", "Lucía"]
+speaker = "Pedro"
+text = "¿Fútbol? ¿A qué hora?"
+en = "Football? What time?"
+
+[[panels]]
+art = "cafe"
+who = ["Eva", "Pedro"]
+speaker = "Eva"
+text = "¡Hola, Pedro! ¿Ya no estás enfermo?"
+en = "Hi, Pedro! Aren't you ill anymore?"
+glossed = [["ya no", "not anymore"]]
+
+[[questions]]
+text = "¿Qué le duele a Pedro?"
+en = "What hurts Pedro?"
+options = ["Todo", "Nada", "La pierna"]
+panel = 2
+
+[[questions]]
+text = "¿Por qué no trabaja hoy?"
+en = "Why isn't he working today?"
+options = ["Está enfermo", "Es domingo", "Está de viaje"]
+panel = 4
+
+[[questions]]
+text = "¿Dónde está Pedro al final?"
+en = "Where is Pedro at the end?"
+options = ["En el café", "En el trabajo", "En casa del médico"]
+panel = 7
+
+[turn]
+speaker = "Lucía"
+text = "¿Qué te duele?"
+en = "What hurts?"
+say = "I have a headache."
+reply = "Me duele la cabeza."
+after = "Tienes que descansar."
+after_en = "You have to rest."

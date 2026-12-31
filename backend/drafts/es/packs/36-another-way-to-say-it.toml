@@ -1,0 +1,147 @@
+id = "es-p36"
+order = 36
+after = 28
+level = "A2"
+title = "Otra manera de decirlo"
+title_en = "Another way to say it"
+can_do = "Recognize the other everyday word for things you can already say"
+
+[[words]]
+term = "regresar"
+meaning = "to come back, to return"
+accept = ["volver"]
+example = "¿Cuándo regresas a casa?"
+example_en = "When are you coming back home?"
+
+[[words]]
+term = "comenzar"
+meaning = "to begin"
+accept = ["empezar"]
+example = "La clase comienza a las nueve."
+example_en = "The class begins at nine."
+
+[[words]]
+term = "enviar"
+meaning = "to send"
+accept = ["mandar"]
+example = "Te envío la dirección ahora."
+example_en = "I'm sending you the address now."
+
+[[words]]
+term = "comprender"
+meaning = "to understand"
+accept = ["entender"]
+example = "No comprendo esta palabra."
+example_en = "I don't understand this word."
+
+[[words]]
+term = "utilizar"
+meaning = "to use"
+accept = ["usar"]
+example = "¿Puedo utilizar el baño?"
+example_en = "Can I use the bathroom?"
+
+[[words]]
+term = "continuar"
+meaning = "to continue"
+accept = ["seguir"]
+example = "Continúa por esta calle."
+example_en = "Continue down this street."
+
+[[words]]
+term = "ocurrir"
+meaning = "to happen"
+accept = ["pasar", "suceder"]
+example = "¿Qué ocurrió anoche?"
+example_en = "What happened last night?"
+es_ES = { example = "¿Qué ocurrió ayer por la noche?" }
+
+[[words]]
+term = "escoger"
+meaning = "to choose"
+accept = ["elegir"]
+example = "Escoge el color que más te guste."
+example_en = "Choose the color you like best."
+
+[[words]]
+term = "el sitio"
+meaning = "the place, the spot"
+accept = ["el lugar"]
+example = "Es un sitio muy tranquilo."
+example_en = "It's a very quiet place."
+
+[[words]]
+term = "el hogar"
+meaning = "the home"
+accept = ["la casa"]
+example = "No hay nada como el hogar."
+example_en = "There's no place like home."
+
+[[words]]
+term = "el doctor"
+meaning = "the doctor"
+accept = ["el médico"]
+example = "El doctor llega a las diez."
+example_en = "The doctor arrives at ten."
+
+[[words]]
+term = "el colegio"
+meaning = "the school"
+accept = ["la escuela"]
+example = "Los niños están en el colegio."
+example_en = "The children are at school."
+
+[[words]]
+term = "el muchacho"
+meaning = "the boy, the young man"
+accept = ["el chico", "el joven"]
+example = "Ese muchacho trabaja con Diego."
+example_en = "That young man works with Diego."
+
+[[words]]
+term = "el asunto"
+meaning = "the matter, the business"
+accept = ["el tema"]
+example = "No es asunto tuyo."
+example_en = "It's none of your business."
+
+[[words]]
+term = "la bebida"
+meaning = "the drink"
+example = "¿Quién trae las bebidas?"
+example_en = "Who's bringing the drinks?"
+
+[[words]]
+term = "quizá"
+meaning = "maybe, perhaps"
+accept = ["quizás", "tal vez", "a lo mejor"]
+example = "Quizá mañana."
+example_en = "Maybe tomorrow."
+
+[[words]]
+term = "allá"
+meaning = "over there, back there"
+accept = ["allí"]
+example = "Allá en mi pueblo hace mucho calor."
+example_en = "Back there in my village it's very hot."
+
+[[words]]
+term = "el aspecto"
+meaning = "the look, the appearance"
+accept = ["la apariencia"]
+example = "Tiene muy buen aspecto."
+example_en = "It looks very good."
+
+[[words]]
+term = "simple"
+meaning = "simple"
+accept = ["sencillo", "fácil"]
+example = "Es una pregunta muy simple."
+example_en = "It's a very simple question."
+
+[[words]]
+term = "deprisa"
+meaning = "fast, in a hurry"
+accept = ["rápido"]
+example = "Siempre comes muy deprisa."
+example_en = "You always eat so fast."

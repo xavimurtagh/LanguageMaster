@@ -1,0 +1,104 @@
+id = "es-s25"
+after = 26
+title = "La doble vida de Taco"
+title_en = "Taco's double life"
+about = "Carlos's cat disappears every night. Someone is feeding him. Several people are."
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Carlos"
+text = "Marta, ¿has visto a mi gato? Es ese, el gris."
+en = "Marta, have you seen my cat? He's that one, the gray one."
+glossed = [["gato", "cat"], ["gris", "gray"]]
+
+[[panels]]
+art = "hotel"
+time = "night"
+who = ["Marta", "Carlos"]
+speaker = "Marta"
+text = "¿Ese? Se llama Rey. Come aquí todas las noches."
+en = "That one? His name's King. He eats here every night."
+glossed = [["rey", "king"], ["todas las noches", "every night"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Eva", "Carlos"]
+speaker = "Eva"
+text = "No, no. Es mi Canela. Siempre toma leche conmigo."
+en = "No, no. That's my Cinnamon. He always has milk with me."
+glossed = [["canela", "cinnamon"], ["toma", "drinks, has"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Luis", "Carlos"]
+speaker = "Luis"
+text = "¡Es Don Bigotes! Le gusta mi sopa. ¡A él sí!"
+en = "It's Mr. Whiskers! He likes my soup. He does!"
+glossed = [["Don Bigotes", "Mr. Whiskers"], ["mi sopa", "my soup"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Lucía", "Carlos"]
+speaker = "Lucía"
+text = "O sea, tiene cuatro casas y cuatro cenas."
+en = "So he has four homes and four dinners."
+glossed = [["o sea", "so, in other words"], ["cuatro", "four"], ["cenas", "dinners"], ["casas", "homes"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Lucía", "Carlos"]
+speaker = "Carlos"
+text = "¡Y conmigo no come nada! Pensé que estaba enfermo."
+en = "And with me he doesn't eat anything! I thought he was ill."
+glossed = [["pensé que", "I thought that"], ["estaba", "he was"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Lucía", "Carlos"]
+speaker = "Lucía"
+text = "Hay algo en su collar. Es una nota."
+en = "There's something on his collar. It's a note."
+glossed = [["su collar", "his collar"], ["collar", "collar"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["Lucía", "Carlos"]
+speaker = "Carlos"
+text = "«No le dé más comida, por favor. Habitación siete». ¿Siete?"
+en = "\"Please don't give him any more food. Room seven.\" Seven?"
+glossed = [["no le dé", "don't give him"]]
+
+[[questions]]
+text = "¿Cómo se llama el gato en el hotel?"
+en = "What's the cat called at the hotel?"
+options = ["Rey", "Canela", "Don Bigotes"]
+panel = 1
+
+[[questions]]
+text = "¿Cuántas cenas tiene Taco?"
+en = "How many dinners does Taco have?"
+options = ["Cuatro", "Dos", "Ninguna"]
+panel = 4
+
+[[questions]]
+text = "¿Qué hay en el collar?"
+en = "What's on the collar?"
+options = ["Una nota", "Una llave", "Una foto"]
+panel = 6
+
+[turn]
+speaker = "Marta"
+text = "¿Cómo es tu gato?"
+en = "What does your cat look like?"
+say = "He's gray and has a white spot."
+reply = "Es gris y tiene una mancha blanca."
+after = "¡Es Rey! Está aquí."
+after_en = "It's King! He's here."

@@ -367,12 +367,12 @@ class SoundPair(BaseModel):
 
 
 class SoundCard(Overridable):
-    """One sound: how to make it, what it is near in English, and words to try it in."""
+    """One sound (or a habit, like running words together): how to make it, and words to try it in."""
 
     id: str
     title: str
-    spelled: list[str] = Field(min_length=1)  # the letters that make it
-    phones: list[str] = Field(min_length=1)  # as the pronunciation coach writes it (es_g2p.py)
+    spelled: list[str]  # the letters that make it
+    phones: list[str]  # as the pronunciation coach writes it (es_g2p.py); none for a silent letter
     after: int  # shown once this unit is done: the first with words that need it
     like: str  # the nearest thing in English
     how: str  # what the mouth does

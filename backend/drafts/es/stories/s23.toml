@@ -1,0 +1,94 @@
+id = "es-s23"
+after = 22
+title = "¡Gira ahora!"
+title_en = "Turn now!"
+about = "Luis has a map from 1998. Sofía has a phone. Neither will give in."
+
+[[panels]]
+art = "street"
+who = ["Luis", "Sofía"]
+speaker = "Sofía"
+text = "Papá, sigue todo derecho."
+en = "Dad, go straight ahead."
+glossed = [["papá", "Dad"]]
+es_ES = { text = "Papá, sigue todo recto." }
+
+[[panels]]
+art = "street"
+who = ["Luis", "Sofía"]
+speaker = "Luis"
+text = "No, no. Conozco una calle más rápida."
+en = "No, no. I know a faster street."
+glossed = [["conozco", "I know"], ["rápida", "quick, fast"]]
+
+[[panels]]
+art = "street"
+who = ["Luis", "Sofía"]
+speaker = "Sofía"
+text = "¡Gira a la izquierda! ¡Ahora!"
+en = "Turn left! Now!"
+
+[[panels]]
+art = "street"
+who = ["Luis", "Sofía"]
+speaker = "Luis"
+text = "¡Espera! Mira, el parque está a la derecha."
+en = "Wait! Look, the park is on the right."
+
+[[panels]]
+art = "street"
+who = ["Luis", "Sofía"]
+speaker = "Sofía"
+text = "Papá, ya hemos visto ese parque tres veces."
+en = "Dad, we've already seen that park three times."
+glossed = [["hemos visto", "we've seen"], ["ese", "that"]]
+
+[[panels]]
+art = "street"
+who = ["Luis", "Sofía"]
+speaker = "Luis"
+text = "No te preocupes. Llama a Lucía."
+en = "Don't worry. Call Lucía."
+
+[[panels]]
+art = "street"
+who = ["Lucía", "Sofía"]
+speaker = "Lucía"
+text = "¡Hola! Abre la puerta del carro. ¡Están en mi calle!"
+en = "Hi! Open the car door. You're on my street!"
+es_ES = { text = "¡Hola! Abre la puerta del coche. ¡Estáis en mi calle!", glossed = [["estáis", "you are (you all)"]] }
+
+[[panels]]
+art = "street"
+who = ["Luis", "Sofía"]
+speaker = "Luis"
+text = "¿Ves? Mi calle es más rápida."
+en = "See? My street is faster."
+glossed = [["¿ves?", "see?"]]
+
+[[questions]]
+text = "¿Cuántas veces han visto el parque?"
+en = "How many times have they seen the park?"
+options = ["Tres", "Una", "Diez"]
+panel = 4
+
+[[questions]]
+text = "¿Qué dice Luis?"
+en = "What does Luis say?"
+options = ["«No te preocupes»", "«Ten cuidado»", "«Lo siento»"]
+panel = 5
+
+[[questions]]
+text = "¿Dónde están al final?"
+en = "Where are they at the end?"
+options = ["En la calle de Lucía", "Muy lejos", "En el parque"]
+panel = 6
+
+[turn]
+speaker = "Lucía"
+text = "¡Hola! ¿Dónde estás?"
+en = "Hi! Where are you?"
+say = "I'm in the park. Wait!"
+reply = "Estoy en el parque. ¡Espera!"
+after = "¡Ven! Estoy en la puerta."
+after_en = "Come! I'm at the door."

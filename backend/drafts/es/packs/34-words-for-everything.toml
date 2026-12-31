@@ -1,0 +1,136 @@
+id = "es-p34"
+order = 34
+after = 27
+level = "A2"
+title = "Palabras para todo"
+title_en = "Words for everything"
+can_do = "Keep talking when you don't know the exact word"
+
+[[words]]
+term = "el minuto"
+meaning = "the minute"
+example = "Espera un minuto, por favor."
+example_en = "Wait a minute, please."
+
+[[words]]
+term = "la hora"
+meaning = "the hour, the time"
+example = "Trabajo ocho horas al día."
+example_en = "I work eight hours a day."
+
+[[words]]
+term = "el color"
+meaning = "the color"
+example = "¿De qué color es tu carro?"
+example_en = "What color is your car?"
+es_ES = { example = "¿De qué color es tu coche?" }
+
+[[words]]
+term = "la dirección"
+meaning = "the address; the direction"
+accept = ["el domicilio"]
+example = "¿Cuál es tu dirección?"
+example_en = "What's your address?"
+
+[[words]]
+term = "el rato"
+meaning = "the while, a short time"
+accept = ["el momento"]
+example = "Te llamo en un rato."
+example_en = "I'll call you in a while."
+
+[[words]]
+term = "la llamada"
+meaning = "the call"
+example = "Tienes tres llamadas de tu madre."
+example_en = "You have three calls from your mother."
+
+[[words]]
+term = "el cuadro"
+meaning = "the picture (on a wall)"
+accept = ["la pintura"]
+example = "El cuadro se cayó de la pared."
+example_en = "The picture fell off the wall."
+
+[[words]]
+term = "el servicio"
+meaning = "the service"
+example = "El servicio aquí es muy bueno."
+example_en = "The service here is very good."
+
+[[words]]
+term = "el resto"
+meaning = "the rest"
+accept = ["lo demás"]
+example = "Guarda el resto para mañana."
+example_en = "Keep the rest for tomorrow."
+
+[[words]]
+term = "el tipo"
+meaning = "the kind, the type"
+accept = ["la clase"]
+example = "¿Qué tipo de música te gusta?"
+example_en = "What kind of music do you like?"
+
+[[words]]
+term = "el tema"
+meaning = "the topic, the subject"
+example = "¿Podemos cambiar de tema?"
+example_en = "Can we change the subject?"
+
+[[words]]
+term = "la situación"
+meaning = "the situation"
+example = "Es una situación muy difícil."
+example_en = "It's a very difficult situation."
+
+[[words]]
+term = "la información"
+meaning = "the information"
+example = "Necesito más información."
+example_en = "I need more information."
+
+[[words]]
+term = "la diferencia"
+meaning = "the difference"
+example = "No veo la diferencia."
+example_en = "I don't see the difference."
+
+[[words]]
+term = "el ejemplo"
+meaning = "the example"
+example = "Dame un ejemplo, por favor."
+example_en = "Give me an example, please."
+
+[[words]]
+term = "la parte"
+meaning = "the part"
+example = "La mejor parte es el final."
+example_en = "The best part is the ending."
+
+[[words]]
+term = "el lado"
+meaning = "the side"
+example = "Mi casa está al otro lado del río."
+example_en = "My house is on the other side of the river."
+
+[[words]]
+term = "el final"
+meaning = "the end, the ending"
+accept = ["el fin"]
+example = "No me cuentes el final."
+example_en = "Don't tell me the ending."
+
+[[words]]
+term = "la vez"
+meaning = "the time (once, twice)"
+example = "Fui a Lima solo una vez."
+example_en = "I went to Lima only once."
+es_ES = { example = "He ido a Lima solo una vez.", example_en = "I've been to Lima only once." }
+
+[[words]]
+term = "la razón"
+meaning = "the reason"
+accept = ["el motivo", "la causa"]
+example = "No entiendo la razón."
+example_en = "I don't understand the reason."

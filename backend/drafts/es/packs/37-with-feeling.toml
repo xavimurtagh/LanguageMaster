@@ -1,0 +1,139 @@
+id = "es-p37"
+order = 37
+after = 32
+level = "A2"
+title = "Con sentimiento"
+title_en = "With feeling"
+can_do = "React the way people really do, from joy to disaster"
+
+[[words]]
+term = "¡Dios mío!"
+meaning = "oh my God!"
+accept = ["madre mía"]
+example = "¡Dios mío, qué frío!"
+example_en = "Oh my God, it's so cold!"
+
+[[words]]
+term = "mamá"
+meaning = "mom"
+accept = ["mami", "ma"]
+example = "Mamá, ¿dónde están mis zapatos?"
+example_en = "Mom, where are my shoes?"
+
+[[words]]
+term = "papá"
+meaning = "dad"
+accept = ["papi", "pa"]
+example = "Mi papá cocina muy bien."
+example_en = "My dad cooks very well."
+
+[[words]]
+term = "la tontería"
+meaning = "the silly thing, the nonsense"
+accept = ["la bobada"]
+example = "No digas tonterías."
+example_en = "Don't talk nonsense."
+
+[[words]]
+term = "la lástima"
+meaning = "the pity, the shame"
+accept = ["la pena"]
+example = "¡Qué lástima! No puedo ir."
+example_en = "What a pity! I can't go."
+
+[[words]]
+term = "el placer"
+meaning = "the pleasure"
+accept = ["el gusto"]
+example = "Es un placer trabajar contigo."
+example_en = "It's a pleasure to work with you."
+
+[[words]]
+term = "la locura"
+meaning = "the madness"
+example = "¡Es una locura! ¡Me encanta!"
+example_en = "It's madness! I love it!"
+
+[[words]]
+term = "el encanto"
+meaning = "the charm"
+example = "El café tiene mucho encanto."
+example_en = "The café has a lot of charm."
+
+[[words]]
+term = "encantador"
+meaning = "charming"
+example = "Tu abuela es encantadora."
+example_en = "Your grandmother is charming."
+
+[[words]]
+term = "agradable"
+meaning = "pleasant"
+example = "Fue una noche muy agradable."
+example_en = "It was a very pleasant evening."
+
+[[words]]
+term = "desagradable"
+meaning = "unpleasant"
+example = "¡Qué olor tan desagradable!"
+example_en = "What an unpleasant smell!"
+
+[[words]]
+term = "extraño"
+meaning = "strange"
+accept = ["raro"]
+example = "Oigo un ruido extraño."
+example_en = "I hear a strange noise."
+
+[[words]]
+term = "absurdo"
+meaning = "absurd"
+accept = ["ridículo"]
+example = "¡Eso es absurdo!"
+example_en = "That's absurd!"
+
+[[words]]
+term = "urgente"
+meaning = "urgent"
+example = "¿Es urgente? Estoy en una reunión."
+example_en = "Is it urgent? I'm in a meeting."
+
+[[words]]
+term = "adorar"
+meaning = "to adore"
+example = "Los niños adoran a su perro."
+example_en = "The children adore their dog."
+
+[[words]]
+term = "temer"
+meaning = "to fear"
+accept = ["tener miedo de"]
+example = "No temas, todo va a salir bien."
+example_en = "Don't be afraid, everything will be fine."
+
+[[words]]
+term = "lamentar"
+meaning = "to be sorry, to regret"
+accept = ["sentir"]
+example = "Lamento mucho lo que pasó."
+example_en = "I'm very sorry about what happened."
+es_ES = { example = "Lamento mucho lo que ha pasado.", example_en = "I'm very sorry about what has happened." }
+
+[[words]]
+term = "obligar"
+meaning = "to force, to oblige"
+example = "Nadie te obliga a venir."
+example_en = "Nobody is forcing you to come."
+
+[[words]]
+term = "arruinar"
+meaning = "to ruin"
+accept = ["estropear"]
+example = "La lluvia arruinó la fiesta."
+example_en = "The rain ruined the party."
+
+[[words]]
+term = "la mala suerte"
+meaning = "the bad luck"
+example = "¡Qué mala suerte!"
+example_en = "What bad luck!"

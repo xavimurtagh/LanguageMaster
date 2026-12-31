@@ -1,0 +1,96 @@
+id = "es-s22"
+after = 20
+title = "La foto de Eva"
+title_en = "Eva's photo"
+about = "Behind the counter there's a photo nobody has ever looked at closely."
+
+[[panels]]
+art = "cafe"
+who = ["Ana", "Eva"]
+speaker = "Ana"
+text = "¡Mira, Eva! Son las fotos de nuestras vacaciones."
+en = "Look, Eva! They're the photos of our vacation."
+glossed = [["¡mira!", "look!"]]
+es_ES = { en = "Look, Eva! They're the photos of our holidays." }
+
+[[panels]]
+art = "cafe"
+who = ["Ana", "Eva"]
+speaker = "Eva"
+text = "¡Qué bonitas! ¡Y qué mar tan azul!"
+en = "They're lovely! And the sea is so blue!"
+glossed = [["bonitas", "pretty, lovely"], ["¡qué … tan …!", "what a … !"]]
+
+[[panels]]
+art = "cafe"
+who = ["Carlos", "Eva"]
+speaker = "Carlos"
+text = "Eva, ¿y esta foto? ¿Quiénes son?"
+en = "Eva, and this photo? Who are they?"
+glossed = [["¿quiénes?", "who? (more than one)"]]
+
+[[panels]]
+art = "cafe"
+who = ["Carlos", "Eva"]
+speaker = "Eva"
+text = "Es mi familia. Mi madre es la chica del vestido blanco."
+en = "It's my family. My mother is the girl in the white dress."
+glossed = [["la chica", "the girl"]]
+
+[[panels]]
+art = "cafe"
+who = ["Carlos", "Ana"]
+speaker = "Carlos"
+text = "Ana, mira la puerta. Hay letras: «…EL SOL»."
+en = "Ana, look at the door. There are letters: \"…EL SOL.\""
+glossed = [["mira", "look at"], ["la puerta", "the door"], ["letras", "letters"], ["sol", "sun"]]
+
+[[panels]]
+art = "cafe"
+who = ["Carlos", "Ana"]
+speaker = "Ana"
+text = "¡Es la puerta de este café!"
+en = "It's the door of this café!"
+
+[[panels]]
+art = "cafe"
+who = ["Carlos", "Eva"]
+speaker = "Carlos"
+text = "Eva, ¿dónde encontraste la foto?"
+en = "Eva, where did you find the photo?"
+glossed = [["encontraste", "you found"]]
+
+[[panels]]
+art = "cafe"
+who = ["Carlos", "Eva"]
+speaker = "Eva"
+text = "Es muy tarde. Vamos a cerrar. ¡Hasta mañana!"
+en = "It's very late. We're closing. See you tomorrow!"
+glossed = [["cerrar", "to close"], ["vamos a", "we are going to"]]
+
+[[questions]]
+text = "¿Quién es la chica del vestido blanco?"
+en = "Who is the girl in the white dress?"
+options = ["La madre de Eva", "La hermana de Eva", "Ana"]
+panel = 3
+
+[[questions]]
+text = "¿Dónde hay letras?"
+en = "Where are there letters?"
+options = ["En la puerta", "En el vestido", "En el mar"]
+panel = 4
+
+[[questions]]
+text = "¿Qué puerta es?"
+en = "Which door is it?"
+options = ["La puerta del café", "La puerta de Ana", "La puerta del Hotel Luna"]
+panel = 5
+
+[turn]
+speaker = "Ana"
+text = "¿Qué tal las vacaciones?"
+en = "How was your vacation?"
+say = "Great! I went to the beach with my family."
+reply = "¡Genial! Fui a la playa con mi familia."
+after = "¿Tienes fotos?"
+after_en = "Do you have photos?"

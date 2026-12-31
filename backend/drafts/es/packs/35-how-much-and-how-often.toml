@@ -1,0 +1,140 @@
+id = "es-p35"
+order = 35
+after = 30
+level = "A2"
+title = "Cuánto y cada cuánto"
+title_en = "How much and how often"
+can_do = "Say how often, how much and how completely"
+
+[[words]]
+term = "realmente"
+meaning = "really, truly"
+accept = ["de verdad"]
+example = "Es realmente difícil."
+example_en = "It's really difficult."
+
+[[words]]
+term = "normalmente"
+meaning = "normally, usually"
+accept = ["generalmente", "por lo general"]
+example = "Normalmente ceno a las ocho."
+example_en = "I usually have dinner at eight."
+
+[[words]]
+term = "especialmente"
+meaning = "especially"
+example = "Me gusta la fruta, especialmente la naranja."
+example_en = "I like fruit, especially oranges."
+
+[[words]]
+term = "totalmente"
+meaning = "totally, completely"
+accept = ["completamente"]
+example = "Estoy totalmente de acuerdo."
+example_en = "I totally agree."
+
+[[words]]
+term = "alrededor de"
+meaning = "around"
+example = "Hay árboles alrededor de la casa."
+example_en = "There are trees around the house."
+
+[[words]]
+term = "varios"
+meaning = "several"
+accept = ["algunos"]
+example = "Te llamé varias veces."
+example_en = "I called you several times."
+es_ES = { example = "Te he llamado varias veces.", example_en = "I've called you several times." }
+
+[[words]]
+term = "ambos"
+meaning = "both"
+accept = ["los dos"]
+example = "Ambos equipos jugaron muy bien."
+example_en = "Both teams played very well."
+
+[[words]]
+term = "entero"
+meaning = "whole, entire"
+accept = ["completo", "todo"]
+example = "¡Se comió la pizza entera!"
+example_en = "He ate the whole pizza!"
+
+[[words]]
+term = "segundo"
+meaning = "second"
+example = "Vivo en el segundo piso."
+example_en = "I live on the second floor."
+note = "In Latin America, *el primer piso* is often the ground floor."
+es_ES = { note = "In Spain, *la planta baja* is the ground floor and *el primer piso* is one flight up." }
+
+[[words]]
+term = "tercero"
+meaning = "third"
+example = "Es la tercera calle a la derecha."
+example_en = "It's the third street on the right."
+
+[[words]]
+term = "a menudo"
+meaning = "often"
+accept = ["muchas veces", "seguido", "con frecuencia"]
+example = "Voy al cine a menudo."
+example_en = "I often go to the movies."
+
+[[words]]
+term = "de vez en cuando"
+meaning = "now and then"
+accept = ["a veces"]
+example = "De vez en cuando comemos afuera."
+example_en = "Now and then we eat out."
+es_ES = { example = "De vez en cuando comemos fuera." }
+
+[[words]]
+term = "el mediodía"
+meaning = "noon, midday"
+example = "Nos vemos al mediodía."
+example_en = "See you at noon."
+
+[[words]]
+term = "la medianoche"
+meaning = "midnight"
+example = "El tren llega a medianoche."
+example_en = "The train arrives at midnight."
+
+[[words]]
+term = "todavía"
+meaning = "still"
+accept = ["aún"]
+example = "¿Todavía vives en Lima?"
+example_en = "Do you still live in Lima?"
+
+[[words]]
+term = "ya no"
+meaning = "not anymore"
+example = "Ya no trabajo allí."
+example_en = "I don't work there anymore."
+
+[[words]]
+term = "ni… ni…"
+meaning = "neither… nor…"
+example = "No como ni carne ni pescado."
+example_en = "I eat neither meat nor fish."
+
+[[words]]
+term = "cada vez más"
+meaning = "more and more"
+example = "Cada vez entiendo más."
+example_en = "I understand more and more."
+
+[[words]]
+term = "poco a poco"
+meaning = "little by little"
+example = "Aprendo poco a poco."
+example_en = "I'm learning little by little."
+
+[[words]]
+term = "sobre todo"
+meaning = "above all, mostly"
+example = "Leo mucho, sobre todo novelas."
+example_en = "I read a lot, mostly novels."
