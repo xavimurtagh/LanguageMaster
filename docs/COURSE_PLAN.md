@@ -1,0 +1,239 @@
+# The whole course: plan and drafts
+
+Written 31 Dec 2026, when the owner asked for a plan of everything the app should still have, with the heavy work done
+now so that it can be switched on after the learner tests. How lessons work is in [METHOD.md](METHOD.md); who the app is for
+and Kai are in [FLUENCY.md](FLUENCY.md). This page says **what the course teaches, from the first word to B2.**
+
+**Three words used here**
+- **Live:** in the app now.
+- **Drafted:** written out in full and checked by computer, but no learner sees it. It waits in `backend/drafts`, the
+  "drawer". Publishing a draft means moving its file.
+- **Outlined:** decided (story, grammar, words, mission), but the lines still have to be written.
+
+## Where we stand
+
+| Spanish | Live | Drafted now | Outlined now |
+|---|---|---|---|
+| Units (A1–A2) | 22 | 10: the end of A2 | a story beat for each unit that changes form |
+| Episodes (B1–B2) | 0 | 0 | 48, in six seasons |
+| Words to learn | 264 | 860: 120 in units, 740 in word packs | 2,647 |
+| Stories | 11 | 19 | inside the episodes |
+| Short talks to listen to | 0 | 37, one per word pack | |
+| Survival phrasebook | 0 | 151 sentences and 148 answers you may hear | |
+| Sound cards | 0 | 15 | one sound per episode |
+| Everyday phrases | in units | | 275, sorted by what they do |
+| "What's written, what you hear" | 0 | | 41 |
+
+Japanese: units 15 to 40 are outlined (312 words, 187 kanji, about JLPT N4). Nothing in the Japanese course was changed.
+
+**Nobody whose first language is Spanish has read any of the drafts.** What the computer checked is listed at the end.
+
+## What we found by measuring
+Counted on 400,000 lines of film dialogue. Films are close to speech, but hold more guns and fewer kitchens than life.
+
+1. **Words are the biggest hole.** Someone who knows every word of today's 22 units, the ones in the sentences included, knows
+   68% of the words said in films. The drafts bring that to 85%, B1 to 90%, and the 5,000 words of B2 to 95%. A study of
+   Spanish found about the same: 3,000 to 4,000 words for 95% ([Davies, 2005](http://www.lingref.com/cpp/hls/7/paper1091.pdf)).
+2. **The first thousand words do most of the work,** so they come first, by how common they are and not only by topic.
+   Of the 1,000 most common words, all but 19 now have a place; what is left is mostly film talk (*sargento, comisario*).
+3. **The present is 64% of all verbs,** the simple past 10%, the present subjunctive 7%, the future 7%, the imperfect 6%. So the
+   subjunctive isn't an "advanced extra": it opens B1.
+4. **Five new words a day fit in 15 minutes.** A simulation of our Review gives about 23 cards a day after a month and 39 after
+   half a year. With 10 a day it is 43 and 82, too many for 15 minutes. At five a day, the word packs last about five months.
+5. **Lessons alone aren't enough hours.** [Cambridge](https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours)
+   gives 180 to 200 hours for A2, 350 to 400 for B1 and 500 to 600 for B2 as a guideline. Our 32 units are under 30 hours, at about
+   50 minutes each. Review adds perhaps 60 in a year. The rest has to be listening and talking, which is where the app is
+   thinnest today.
+
+## The road
+
+| | A1 | A2 | B1 | B2 |
+|---|---|---|---|---|
+| **You can** | meet, order, buy, find your way | tell what happened, arrange, solve small problems by phone | say what you want, feel, doubt and imagine | argue, joke, follow news and most films |
+| **Made of** | units 1–12, packs 1–16 | units 13–32, packs 17–37 | seasons 1–3 (24 episodes) | seasons 4–6 (24 episodes) |
+| **Words by the end** | 460 | 1,120 | 2,440 | 3,770 from us, 5,000 with your own |
+| **Of film dialogue** | 72% | 85% | 90% | 95% |
+| **Hours in total** | 60–100 | 160–200 | 360–400 | 560–650 |
+| **The proof** | 2 minutes with a stranger | tell a story in 5 minutes | 15 minutes, no English | 30 minutes, any subject |
+
+The hours are the usual estimates for a whole level, from zero; schools differ.
+
+**Be honest about time.** Half an hour a day is about 180 hours a year: A2 in one year, B1 in two, B2 in three to four. With 15
+minutes it takes twice as long. No app shortens this; a good one makes people stay.
+
+## What gets taught
+
+### Words
+- **Units** carry the 12 words their story needs. **Word packs** carry the rest: about 20 words on one topic, each in a sentence
+  with at most one other new word, and a short talk between two people that uses only words met by then. A test checks both.
+- **How a pack works:** hear the talk first, guess, tap what you didn't get. Those words go into Review, five a day. Words you
+  know are skipped. The app already feeds imported Anki decks into Review this way, so the engine exists.
+- **B1 and B2** episodes have about 15 words of their own and 40 on their topic. B2 stops being ours alone: people collect words from
+  what they read, watch and talk about.
+- **Always with its article** (*la mano*), always in a sentence, always with a voice.
+
+### Phrases
+Fluent people don't build every sentence; they reach for ready ones. Studies link this to fluency, though not yet which way of
+teaching works best ([review](https://eric.ed.gov/?id=EJ1253795)). So we teach phrases by **what they do**: win time (*a ver…*), react
+(*¡no me digas!*), disagree kindly, invite, complain, keep a story going. The first useful ones come in A1, not at the end.
+
+### Grammar
+In the order people need it, a little at a time, always for something you want to say. The full order and where each point comes back
+is in `drafts/es/plan/grammar.toml`.
+- **A2 ends with** *me lo das*, *no toques*, *hablaré*, *me gustaría*, *llevo dos años*.
+- **B1:** wishes and feelings (*quiero que vengas*), then the past in layers (*había comido*, *dijo que vendría*), then *si tuviera…*
+- **B2:** linking and softening ideas, formal Spanish, *vos*, and each country's own way.
+
+### Sounds and listening
+- **Sound cards:** how the mouth makes it, the nearest English sound, a memory hook, and word pairs that differ only there (*pero, perro*).
+  They appear the first time a word needs one, and when the coach hears that sound go wrong.
+- **What's written, what you hear:** *para allá* becomes *pa'llá*. One at a time, from A2.
+- **Speed:** slow voices are for the first hearing only. From unit 5, natural speed first; from B2, news speed, noise and bad phone lines.
+- **Accents:** Latin America or Spain as the home accent, as now. From B1, one new accent an episode, only to understand.
+
+### People and places
+Something true about a country in every episode, told by someone from there: who pays, how late is late, when *usted* is warm.
+Never as a joke about an accent or a people.
+
+## One story, from unit 1 to the last episode
+**La casa del Hotel Sol.** Carlos moves into a house full of neighbors, looking for a hotel that everyone says was never there. His
+grandfather has written it a letter every year since 1968. The café downstairs *is* the hotel. Eva knows, and won't say why.
+
+| | What happens | What it teaches |
+|---|---|---|
+| **Units 1–32** | The neighbors, the letters, the key number seven, the door behind the wall | A1 and A2 |
+| **Season 1: Eva's café** | Sixty days to save it; Eva has to tell her mother | *quiero que…*, *ojalá*, advice, doubt |
+| **Season 2: Hotel Sol** | 1968: why the letters never arrived, and who hid them | telling the past in layers |
+| **Season 3: If I were you** | They could buy it. Ana could leave. Pedro could finally say it | *si yo fuera*, *si hubiera* |
+| **Season 4: Corner Radio** | Lucía's program: news, debate, a scam, a comedy night, a flood | speed, opinion, humor |
+| **Season 5: The neighborhood** | Rents, red tape, a trial, new neighbors, a wedding | arguing, formal Spanish, tact |
+| **Season 6: The journey** | Veracruz, Havana, Bogotá, Lima, Santiago, Buenos Aires, Seville, and a goodbye in Osaka | the Spanish of seven places |
+
+Ana leaves for Osaka at the end of season 3. She is アナ in the Japanese course, so one story joins the two.
+Who everyone is, what they hide and when it comes out is in `plan/story.toml`. **Read it before writing any scene.**
+
+**Every episode has the same bones:** hear it (2 minutes, no text) → what did you get? → read it, tap what you missed → one thing about
+the language → say it back, three times, faster → a mission where something goes wrong → what you can say now that you couldn't before.
+
+## Cards in Review
+
+| Card | Front | Back | State |
+|---|---|---|---|
+| Word | the word, seen and heard | what it means, in a sentence | live |
+| **Word, the other way** | what it means | say it or type it | to build first: today Review only asks one way |
+| Moment | a line from a story, with its picture | what it means | live |
+| Your own Anki cards | yours | yours | live |
+| **Phrase** | the situation: "You need a second to think" | *A ver… déjame pensar* | 275 collected |
+| **Sound** | a voice: *pero* or *perro*? | the word, and how to make the sound | 15 cards drafted |
+| **Heard** | a voice: *¿pa' qué?* | *¿para qué?* | 41 collected |
+| **Verb** | "yesterday, I, *tener*" | *tuve*, in a sentence | to build |
+| **Which one?** | *por* or *para*, *ser* or *estar*, in a sentence | the answer, and why in one line | to build; the sentences exist in the units |
+| **Couldn't say** | what you wanted to say to Kai, in English | how to say it | with Kai |
+
+**Build the other way round first,** and only for words people need to say: understanding a word and finding it in time are two
+skills, and a word asked both ways costs twice the time. Then Phrase and Sound. More kinds make Review harder to understand, not better.
+
+## A day, 15 minutes
+Review (5) · one new thing: a scene, part of an episode or a pack (6) · say something aloud (2) · listen to something you already know (2).
+
+**The part that is missing: Listen.** One button that plays a few minutes of what you have already met (scenes, stories, pack talks) at
+natural speed, without text, for the bus or the dishes. "Wait, what?" stops and shows the line. It needs no new writing, it adds the
+hours that lessons can't, and it shows people how much they understand now. After the word packs, this is what I would build first.
+
+## What Duolingo's learners miss, and our answer
+From two long reviews ([one](https://testprepinsight.com/reviews/duolingo-spanish-review/),
+[two](https://alphes-corner.com/2025/11/10/i-finished-the-duolingo-spanish-course-my-honest-thoughts/)). Two people aren't a survey, but our first
+testers also said the app felt too much like Duolingo: the same thing again and again, and little sense of progress.
+
+| They miss | We have, or plan |
+|---|---|
+| Explanations, and a way to look them up again | A **grammar shelf**: every note you have met, searchable, with the line of the story where you met it. The notes exist; the page doesn't |
+| Speaking | An answer aloud in every scene, a retelling and a mission in every episode |
+| Producing, not only recognizing | Words you'll need to say are asked from English; the rest only have to be understood |
+| Real speed | Natural voices at natural speed, then faster |
+| A reason for the sentences | One story, and people in it |
+
+## Free, Plus, Pro
+As in [BUSINESS_MODEL.md](BUSINESS_MODEL.md): **free** is units 1–5 and the phrasebook, **Plus** is everything else that is written, **Pro** adds Kai.
+**My suggestion, for you to decide:** make packs 1–5 and the sound cards free too. The packs need only units 1–5, and Review is what brings
+people back the next day.
+
+## What to build, in this order
+Nothing here waits for a programmer to invent something; the content for steps 1 to 6 is in the drawer.
+
+| | Step | Needs first |
+|---|---|---|
+| 1 | **The test** with five people, and a decision about how lessons work | you |
+| 2 | **A native reader** for the drafts, phrasebook first (list below) | a person |
+| 3 | **Word packs in Review**, and words asked both ways. Small to build, and the biggest gain: 264 words become 1,124 | 2 |
+| 4 | **Phrasebook page**, free, with sound. A reason to open the app before a trip | 2 |
+| 5 | **Listen** | nothing |
+| 6 | **Units 23–32 and the 19 stories**, a few at a time; sound cards in Speak | 1 and 2, ten drawings |
+| 7 | **The Kai trial**, as decided in FLUENCY.md | a rented graphics card |
+| 8 | **"Where are you stuck?"**, then **season 1** | 1, 7, more voices |
+| 9 | Grammar shelf, phrase cards, monthly "same question, one month later" | nothing |
+| 10 | Seasons 2 and 3, then Japanese, then B2 | people who finish season 1 |
+
+**What the test changes**
+
+| If | Then |
+|---|---|
+| **People prefer unit 5** and remember as much | Turn units 2–4 and 6–10 into scenes and episodes. `plan/beats.toml` says what happens in each. Units 23–32 are published as they are and converted last |
+| **They like it but forget more** | Keep the story, add a little more practice of new words after it, test again with three people |
+| **They prefer unit 6** | Keep the units as they are. Packs, stories, phrasebook and Listen don't depend on this. The seasons become stories with exercises |
+| **They get lost in the mission** | Give more help in the first two missions before writing any others |
+
+## For whoever builds it
+
+```bash
+cd backend
+.venv/bin/python scripts/plan.py                 # live, drafted, outlined
+.venv/bin/python scripts/plan.py check           # words planned twice, places that don't exist
+.venv/bin/python scripts/plan.py where dejar     # is a word taken?
+.venv/bin/python scripts/plan.py gaps 1500       # common words nobody teaches
+.venv/bin/python scripts/plan.py new es-33       # start an episode from its outline
+.venv/bin/python scripts/plan.py publish es-23   # move a draft into the course, and what to do next
+.venv/bin/python scripts/content_sheet.py es-p01 --drafts --meaning   # print it for a reader
+```
+
+- On Windows, write `.venv\Scripts\python` instead of `.venv/bin/python`.
+- **To try the drafts** on your own computer, start the server with `LM_DRAFTS=true` (never while testing with learners). Units and stories then show up in the app; packs,
+  the phrasebook and sound cards have no screen yet. Never set it on the real server.
+- **Drafts obey the course's tests** (`tests/test_drafts.py`): the course, variant, story and sheet tests run on them too.
+- **Packs:** `content.packs()`, unlocked by `after`; put them in with `store.add_deck` and `let_in`, which already deals out a few a
+  day. `FEED` lets in 10 a day; packs should have their own line there, with 5.
+- **Files:** `drafts/es/*.toml` units, `packs/`, `stories/`, `phrasebook.toml`, `sounds.toml`; in `plan/`: `stages`, `story`, `beats`, `grammar`,
+  `phrases`, `spoken`, `regional`, `season1` to `season6`, `frequent.txt`. Japanese: `drafts/ja/plan/units.toml`.
+- **Before the seasons:** Eva and Sofía share a voice, and so do Ana and Marta, Luis and Pedro, Diego and Mateo. They can't be in one
+  scene until they have their own. Rosa, Julián and Mr. Vega need a voice and a drawing.
+
+## For a native reader, in this order
+Print with `content_sheet.py … --drafts`. Ask two people: one from Latin America, one from Spain (`--variant es-ES`).
+1. **The phrasebook:** 151 sentences and 148 answers. People will say these to strangers.
+2. **Units 23–32.**
+3. **Word packs:** 740 sentences and 37 short talks. Which sound translated? Which jokes don't work?
+4. **The 19 stories.**
+5. **`plan/regional.toml` and `plan/phrases.toml`:** is each word really said there, and is it as casual as we say?
+6. **Season 6:** its slang comes from general knowledge. Ask someone from each country before writing its episode.
+
+**Doubts we already have:** slang ages fast (*chido, bacán, guay*); which *usted* is warm in Bogotá; Cuban and Chilean forms; what a hotel in
+each country calls the ground floor.
+
+## Checked, and not checked
+**Checked by computer:** spelling in Mexican and Spain dictionaries; *el* or *la* against how films use each noun; that every word a
+pack talk uses has come up before, and that a pack sentence holds at most one other new word; that no word is taught twice; that Spain's words stay out of the Latin American course and the other way round; that
+each sound card's words hold their sound; that word pairs in sentences and phrases occur in film dialogue, with the rare ones read again.
+
+**Not checked:** whether it sounds natural to a native; whether it is funny; how the voices say it; whether people learn from it. The level
+labels follow common course outlines and published word counts ([Milton and Alexiou](https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf));
+the Instituto Cervantes' own list couldn't be opened from here. Hours and review loads are estimates.
+
+## Decided while planning
+Say so if you disagree; each is easy to change now.
+1. **32 units end A2**, not 30, because *conmigo*, *por/para* and *se lo di* didn't fit in fewer.
+2. **From B1 there are episodes, not units,** eight to a season, so there is an end to look forward to.
+3. **Word packs belong to Review, not to the path.** The street of units stays short and about the story.
+4. **Japanese goes to about N4 on paper only.** Spanish to B1 comes first, as decided before.
+5. **Packs, phrasebook and Listen come before the Kai trial** in the list above, because they help beginners and stuck people alike and most
+   of the work is done. `FLUENCY.md` puts Kai right after the test; both orders work, and it is your call.
+6. **No exam training.** The grammar follows the same levels, but passing an exam (DELE) needs its own practice.

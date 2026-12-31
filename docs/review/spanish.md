@@ -112,6 +112,8 @@ Lines 1–12 matter most: people are about to test that unit.
 **Units 19 to 22 are new** (written after this review): please read all of them. Print them with `scripts/content_sheet.py es-19 --meaning`,
 `es-20`, `es-21` and `es-22`, and again with `--variant es-ES`.
 
+**Drafts, not in the app yet:** what to read, and in which order, is in [COURSE_PLAN.md](../COURSE_PLAN.md) ("For a native reader").
+
 ## 3. What was read, and what wasn't
 
 - **Read:** all 18 units and 11 stories: 1,243 Spanish lines, and the same again with the English and the answers (2,349).

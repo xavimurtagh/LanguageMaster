@@ -2,7 +2,7 @@
 
 Read this first in a new chat, then the two or three docs it names for your task. Repo: `xavimurtagh/LanguageMaster`.
 **All work is on branch `project/bold-galileo-egd90k`.** If your chat has a branch of its own, merge that one into it first,
-and tell the owner which branch holds the newest work. No pull request unless asked. Last updated 30 Dec 2026.
+and tell the owner which branch holds the newest work. No pull request unless asked. Last updated 31 Dec 2026.
 
 ## Now
 1. **The owner is testing** unit 5 against unit 6 with five people (`METHOD_TEST.md`). Ask for the score sheet and decide with
@@ -11,6 +11,9 @@ and tell the owner which branch holds the newest work. No pull request unless as
 3. **Decided:** Mono helps everyone. People who know a bit but are stuck are a target too, **not instead of beginners**
    (`FLUENCY.md`). After the test, take turns: a step for beginners (`METHOD.md`), a step for people who are stuck. The first
    of those is a two-week trial of Kai by voice message.
+4. **The rest of the course is planned and partly written** (`COURSE_PLAN.md`; branch `project/wonderful-turing-k6hea3`). Drafts wait in
+   `backend/drafts`, where no learner sees them: units 23–32, 19 stories, 37 word packs, the phrasebook, 15 sound cards, the outline to B2.
+   Before writing anything new, run `backend/scripts/plan.py`. Don't publish a draft before a native speaker has read it.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
@@ -62,6 +65,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
 ## Map of the code
 - **Backend** (`backend/`, FastAPI, SQLite): run `cd backend && .venv/bin/pytest`.
   - `app/course/content/<lang>/NN-*.toml`: the course (units). `content/ja/kana.toml`: kana sets and memory aids.
+  - `drafts/<lang>/`: the same kind of files, not in the app yet; `drafts/<lang>/plan/` is the outline. `scripts/plan.py` checks and publishes them.
   - `app/course/content.py`: the schema. `exercises.py`: lessons are generated from it, deterministic per seed.
   - `app/course/answers.py`: the answer checker and romaji spacing (`ja_romaji`).
   - `app/course/api.py`: `/api/learn/*` and `/api/audio`, which caches TTS on disk for course text only.
@@ -167,6 +171,7 @@ new names to `VOICES`. Audio made while the Spain voice is missing isn't kept. T
 tapping (it stops when the learner does) or holding; every question has "I don't know", every speaking step "Skip this one".
 
 ## After the test
+Build order, and what each test result changes: `COURSE_PLAN.md`.
 1. **If unit 5 wins:** units 2–4 as scenes, 6–10 like unit 5 (`METHOD.md`, step 5). 11–18 come later.
    **Taking turns with** the Kai trial, then the "where are you stuck?" check (`FLUENCY.md`, Order).
 2. **Pronunciation help**, then **moving screen texts into files** so the app can be translated (`METHOD.md`).

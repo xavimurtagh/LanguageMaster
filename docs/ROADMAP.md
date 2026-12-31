@@ -60,6 +60,8 @@ A card is a moment, not a word: a picture, a voice and a line on the front; mean
   Archive" is no proof. Each clip needs its film, year, country and copy checked and written down.
 
 ## 5. The course, level by level
+The plan word by word and episode by episode, with measured numbers, is in [COURSE_PLAN.md](COURSE_PLAN.md).
+
 Word counts are planning targets: published figures per level disagree.
 
 | Stage | Adds | Words, total | You can |

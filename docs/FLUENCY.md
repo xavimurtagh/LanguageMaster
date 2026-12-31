@@ -104,7 +104,8 @@ change apps. **When choosing what to build next, prefer what helps both.**
    weeks, Spanish: three who are stuck, two who have just finished units 1 to 5. Kai must pass the 100-reply gate first. **Go on if** at least 3 of 5 talk to Kai on 8 or more of the 14
    days without a reminder, and at least 3 of 5 can say most of their "couldn't say" list at the end.
 3. **"Where are you stuck?"** and the repair weeks. Together with Kai, this is the first thing to charge for.
-4. **Season one, Spanish B1:** 8 episodes in the unit 5 format, real speed, several accents.
+4. **Season one, Spanish B1:** 8 episodes in the unit 5 format, real speed, several accents. Outlined, with five more seasons,
+   in [COURSE_PLAN.md](COURSE_PLAN.md).
 5. **On the phone:** installable, voice messages with a notification you asked for, then the app stores.
 6. **Live calls**, if people ask for them.
 7. **The same for Japanese**, with a first Japanese speaker to check it.
