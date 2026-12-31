@@ -108,6 +108,28 @@ function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
   return { ...base, kicker, go, en: null, text: "", lesson: "" };
 }
 
+/** From this many cards on, a day begins with Review. */
+export const WORTH_IT = 5;
+const SET = 20; // cards in one sitting: the review page stops there and asks
+
+/** Review before the lesson: what is about to be forgotten comes first, and it warms up. */
+export function ReviewFirst({ lang, due }: { lang: CourseCode; due: number }) {
+  const minutes = Math.max(1, Math.round((Math.min(due, SET) * 9) / 60)); // 9 seconds a card
+  return (
+    <section className="review-first" aria-labelledby="review-first-title">
+      <div>
+        <h2 id="review-first-title">First, a warm-up</h2>
+        <p>
+          {due <= SET ? due : `${SET} of ${due}`} cards · {minutes} min
+        </p>
+      </div>
+      <a className="button" href={coursePath(lang, "/review")}>
+        Review
+      </a>
+    </section>
+  );
+}
+
 /** The one thing to do now, drawn as the course's own place. */
 export default function UpNext({ course, lang }: { course: Course; lang: CourseCode }) {
   const groups = legs(course.path).flatMap((l) => l.groups);

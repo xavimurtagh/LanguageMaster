@@ -95,7 +95,8 @@ def test_a_finished_unit_comes_back_as_sentences_a_few_a_day(client):
     clear(client)
     today = due(client)["cards"]
     assert len(today) == deck.PACES[deck.PACE] and {c["term"] for c in today} <= of(*UNITS)
-    assert all(c["stage"] == deck.READ and c["first"] and c["about"]["kind"] == "sentence" for c in today)
+    assert all(c["stage"] == deck.READ and c["about"]["kind"] == "sentence" for c in today)
+    assert not any(c["first"] for c in today)  # a lesson taught them
     clear(client)
     assert due(client)["cards"] == []  # not another lot the same day
     a_day_passes(client)
@@ -109,8 +110,9 @@ def test_cards_left_unseen_make_room_for_fewer_new_ones(client):
     for card in today[:3]:
         grade(client, card)
     a_day_passes(client)
-    new = [c for c in due(client)["cards"] if c["first"]]
-    assert len(new) == len(today)  # 3 more, not 8
+    left = {c["term"] for c in today[3:]}
+    tomorrow = {c["term"] for c in due(client)["cards"]}
+    assert left < tomorrow and len(tomorrow) == len(today)  # 3 more, not 8
 
 
 def test_no_new_cards_while_many_old_ones_wait(client):
@@ -216,7 +218,7 @@ def test_an_answer_shows_its_pattern_with_sentences_they_know(client, drafts):
         met.append(card["term"])
     assert any(c["about"]["pattern"]["alike"] for c in seen if c["about"]["pattern"])  # so the check above says something
     framed = [c for c in seen if any(p.get("mark") for p in c["about"]["pieces"])]
-    assert framed and any(c["about"]["new"] for c in seen)
+    assert framed and any(c["about"]["new"] for c in seen) and any(c["first"] for c in seen)
 
 
 @pytest.mark.parametrize("lang", ["es", "ja"])

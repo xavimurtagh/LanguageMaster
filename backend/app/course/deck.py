@@ -31,6 +31,7 @@ class Item:
     when: str = ""
     new: tuple[tuple[str, str], ...] = ()
     accept: tuple[str, ...] = ()
+    taught: bool = False  # met in a lesson, so nothing new when it comes to Review
 
 
 def stage(knew: int, last: int | None) -> int:
@@ -71,10 +72,10 @@ def _marked(lang: str, term: str, example: str) -> tuple[dict, ...]:
 
 def _of_unit(lang: str, unit: content.Unit) -> list[Item]:
     """The sentences a unit taught: its phrases, and the examples of its grammar, which share a pattern."""
-    taught = [Item(t, en, "sentence", unit.order, reading=_reading(lang, t), family=f"{unit.id}/{i}", pieces=({"t": t},))
+    taught = [Item(t, en, "sentence", unit.order, reading=_reading(lang, t), family=f"{unit.id}/{i}", pieces=({"t": t},), taught=True)
               for i, g in enumerate(unit.grammar) for t, en in g.examples if len(t.split()) > 1]
     return taught + [Item(p.text, p.en, "sentence", unit.order, reading=_reading(lang, p.text),
-                          pieces=({"t": p.text},), accept=tuple(p.accept)) for p in unit.phrases]
+                          pieces=({"t": p.text},), accept=tuple(p.accept), taught=True) for p in unit.phrases]
 
 
 def _in_turn(*rows: list[Item]) -> list[Item]:
@@ -110,7 +111,8 @@ def details(lang: str) -> dict[str, Item]:
         for u in content.units(lang, v):
             for w in u.words:
                 out.setdefault(w.term, Item(w.term, w.meaning, "word", u.order, w.example, w.example_en,
-                                            pieces=_marked(lang, w.term, w.example), accept=tuple(w.accept)))
+                                            pieces=_marked(lang, w.term, w.example), accept=tuple(w.accept),
+                                            taught=True))
     return out
 
 

@@ -109,6 +109,37 @@ export interface ReviewCard {
   /** Files that came with a card from the learner's own Anki deck. */
   image: string | null;
   sound: string | null;
+  /** How much help is left: 0 read and heard, 1 only heard, 2 said from the English. */
+  stage: 0 | 1 | 2;
+  /** Never met before, not in a lesson either. */
+  first: boolean;
+  /** What the course knows about it; null for the learner's own Anki cards and words from talks. */
+  about: CardAbout | null;
+}
+
+export interface CardAbout {
+  kind: "sentence" | "word";
+  /** The sentence (of a word: its example) in pieces, the part to notice marked. */
+  pieces: { t: string; mark?: boolean }[];
+  /** When it is said, if the English alone doesn't tell. */
+  when: string;
+  example_en: string;
+  new: { t: string; en: string }[];
+  accept: string[];
+  /** What it shares with others, and those of them the learner has met. */
+  pattern: { title: string | null; title_en: string; note: string; alike: { t: string; en: string }[] } | null;
+}
+
+export type Pace = "calm" | "steady" | "fast";
+
+/** Where a learner stands in Review, by their own answers. */
+export interface Standing {
+  understand: number;
+  say: number;
+  waiting: number;
+  more: number;
+  pace: Pace;
+  paces: Record<Pace, number>;
 }
 
 export type CardPart = "term" | "reading" | "meaning" | "example";

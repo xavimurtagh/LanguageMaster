@@ -52,7 +52,7 @@ def _pace(request: Request, user: str, lang: str) -> str:
 def _card(card: dict, lang: str, before: set[int], met: list[str], pictures: dict) -> dict:
     """A card as the app shows it. Their own Anki cards stay as they made them: read, then the answer."""
     knew, last, own = card.pop("knew"), card.pop("last"), card.pop("deck_id") is not None
-    out = {**card, "picture": pictures.get(card["term"]), "stage": deck.READ, "first": last is None, "about": None}
+    out = {**card, "picture": pictures.get(card["term"]), "stage": deck.READ, "first": False, "about": None}
     if own:
         return out
     item = deck.details(lang).get(card["term"])
@@ -62,6 +62,7 @@ def _card(card: dict, lang: str, before: set[int], met: list[str], pictures: dic
         out["stage"] = deck.READ
     if item is None:
         return out
+    out["first"] = last is None and not item.taught
     pattern = deck.patterns(lang).get(item.family or "")
     details = deck.details(lang)
     alike = [t for t in met if t != item.term and t in details and details[t].family == item.family] if pattern else []

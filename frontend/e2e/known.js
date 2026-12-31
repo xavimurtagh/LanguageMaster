@@ -5,7 +5,8 @@ await p.goto(`${B}/${lang}/`);await p.waitForTimeout(300);if(lang==='es')await p
 const L=await(await p.request.get(`${B}/api/learn/lesson/${unit}/words1?seed=0`)).json();await p.goto(`${B}/${lang}/learn/?unit=${unit}&lesson=words1`);await p.waitForSelector('.player-body');if(zoom>1)await p.addStyleTag({content:'html{font-size:200%!important}'});
 let steps=0,typed=0,done=0,lucky=0,shot={},fit=true,q=[...L.items],asked=new Set();
 const snap=async n=>{fit=fit&&await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);if(!shot[n]){shot[n]=1;await p.screenshot({path:`${SP}/known-${unit}-${w}-${n}.png`,fullPage:true})}};
-while(!await p.locator('.lesson-done').count()&&steps<80){steps++;await p.waitForTimeout(40);const h=await p.locator('.instruction').count()?await p.innerText('.instruction'):'';
+while(!await p.locator('.lesson-done').count()&&steps<80){await p.waitForTimeout(40);if(sent){await p.waitForSelector('.lesson-done');break} // the last answer is in: the old screen is about to go
+ steps++;const h=await p.locator('.instruction').count()?await p.innerText('.instruction'):'';
  if(await p.locator('.info-card').count()){if((await p.innerText('.info-card')).toLowerCase().includes('new to you'))await snap('card');await p.click('.player-foot .primary');await p.waitForTimeout(40);continue}
  // which item is this? match by its prompt and choices
  const text=await p.innerText('.player-body');

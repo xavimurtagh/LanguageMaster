@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { count } from "@/components/Anki";
 import GoalSection from "@/components/Goals";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
@@ -8,7 +9,7 @@ import { RomajiGate } from "@/components/RomajiChoice";
 import RailLine from "@/components/RailLine";
 import Street from "@/components/Street";
 import { spotOf } from "@/components/UnitDetail";
-import UpNext, { legs } from "@/components/UpNext";
+import UpNext, { ReviewFirst, WORTH_IT, legs } from "@/components/UpNext";
 import { VariantGate } from "@/components/VariantChoice";
 import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
@@ -100,9 +101,9 @@ export default function LearnPage() {
   useEffect(() => {
     let live = true;
     setDue(null);
-    api(`/api/review/due?lang=${lang}&limit=100`)
+    api(`/api/review/due?lang=${lang}&limit=1`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => live && setDue(d.cards.length))
+      .then((d) => live && setDue(d.total))
       .catch(() => undefined);
     return () => {
       live = false;
@@ -146,6 +147,7 @@ export default function LearnPage() {
               <Week today={course.today} practised={course.practised} />
             </div>
 
+            {due !== null && due >= WORTH_IT && <ReviewFirst lang={lang} due={due} />}
             <UpNext course={course} lang={lang} />
 
             <nav className="side-trips" aria-label="More practice">
@@ -155,12 +157,10 @@ export default function LearnPage() {
                   <span>find where to start</span>
                 </a>
               )}
-              {due !== null && due > 0 && (
+              {due !== null && due < WORTH_IT && (due > 0 || started) && (
                 <a href={coursePath(lang, "/review")}>
                   <b>Review</b>
-                  <span>
-                    {due} word{due === 1 ? "" : "s"} due
-                  </span>
+                  <span>{due === 0 ? "all caught up" : `${count(due, "card")} due`}</span>
                 </a>
               )}
               {course.then && (

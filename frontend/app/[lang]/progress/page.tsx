@@ -193,7 +193,7 @@ export default function ProgressPage() {
                 <div className="stat-sub">this week · {data.days_active_30} in the last 30</div>
               </div>
               <div className="stat">
-                <div className="stat-label">Your words</div>
+                <div className="stat-label">Words and sentences</div>
                 <div className="stat-value">{t.cards}</div>
                 <div className="stat-sub">
                   {t.cards_established} well learned
