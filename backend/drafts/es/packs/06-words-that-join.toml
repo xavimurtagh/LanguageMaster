@@ -1,0 +1,134 @@
+id = "es-p06"
+order = 6
+after = 6
+level = "A1"
+title = "Palabras que unen"
+title_en = "Words that join"
+can_do = "Turn short sentences into longer ones"
+
+[[words]]
+term = "pero"
+meaning = "but"
+example = "Estoy cansado, pero contento."
+example_en = "I'm tired but happy."
+
+[[words]]
+term = "porque"
+meaning = "because"
+example = "Estoy cansada porque tengo tres hijos."
+example_en = "I'm tired because I have three children."
+
+[[words]]
+term = "o"
+meaning = "or"
+example = "¿Quieres café o té?"
+example_en = "Do you want coffee or tea?"
+
+[[words]]
+term = "si"
+meaning = "if"
+example = "Si quieres, tengo té."
+example_en = "If you like, I've got tea."
+
+[[words]]
+term = "aquí"
+meaning = "here"
+accept = ["acá"]
+example = "Estoy aquí con Ana."
+example_en = "I'm here with Ana."
+
+[[words]]
+term = "allí"
+meaning = "over there"
+accept = ["allá", "ahí"]
+example = "Mi hermana está allí."
+example_en = "My sister is over there."
+
+[[words]]
+term = "ahora"
+meaning = "now"
+accept = ["ahorita"]
+example = "Ahora no, gracias."
+example_en = "Not now, thanks."
+
+[[words]]
+term = "antes de"
+meaning = "before"
+example = "Quiero un café antes de la clase."
+example_en = "I'd like a coffee before class."
+
+[[words]]
+term = "entonces"
+meaning = "then, so"
+example = "Entonces, ¿quieres un té?"
+example_en = "So, would you like a tea?"
+
+[[words]]
+term = "así"
+meaning = "like this, this way"
+accept = ["de esta manera"]
+example = "Así está bien, gracias."
+example_en = "It's fine like this, thanks."
+
+[[words]]
+term = "solo"
+meaning = "only, just"
+accept = ["sólo", "solamente", "nomás"]
+example = "Solo quiero un café."
+example_en = "I just want a coffee."
+
+[[words]]
+term = "casi"
+meaning = "almost"
+example = "Son casi las tres."
+example_en = "It's almost three."
+
+[[words]]
+term = "otra vez"
+meaning = "again"
+accept = ["de nuevo", "nuevamente"]
+example = "¿Tú otra vez?"
+example_en = "You again?"
+
+[[words]]
+term = "tal vez"
+meaning = "maybe"
+accept = ["quizás", "quizá", "a lo mejor", "puede ser"]
+example = "Tal vez está en casa."
+example_en = "Maybe she's at home."
+
+[[words]]
+term = "todo"
+meaning = "everything, all"
+example = "Todo está bien."
+example_en = "Everything is fine."
+
+[[words]]
+term = "otro"
+meaning = "another, other"
+example = "Quiero otro café, por favor."
+example_en = "I'd like another coffee, please."
+
+[[words]]
+term = "cada"
+meaning = "each, every"
+example = "Cada familia es diferente."
+example_en = "Every family is different."
+
+[[words]]
+term = "pronto"
+meaning = "soon"
+example = "¡Hasta pronto!"
+example_en = "See you soon!"
+
+[[words]]
+term = "además"
+meaning = "besides, what's more"
+example = "Es simpático y, además, muy guapo."
+example_en = "He's nice and, what's more, very good-looking."
+
+[[words]]
+term = "por eso"
+meaning = "that's why"
+example = "Tengo dos hijos. Por eso estoy cansado."
+example_en = "I have two children. That's why I'm tired."

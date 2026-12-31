@@ -1,0 +1,142 @@
+id = "es-p08"
+order = 8
+after = 8
+level = "A1"
+title = "En casa"
+title_en = "At home"
+can_do = "Talk about your home"
+
+[[words]]
+term = "la cocina"
+meaning = "the kitchen"
+example = "Mi madre está en la cocina."
+example_en = "My mother is in the kitchen."
+
+[[words]]
+term = "el baño"
+meaning = "the bathroom, the toilet"
+accept = ["el servicio", "el aseo", "el lavabo", "el sanitario"]
+example = "Perdón, ¿dónde está el baño?"
+example_en = "Excuse me, where's the bathroom?"
+
+[[words]]
+term = "la sala"
+meaning = "the living room"
+accept = ["el living", "la estancia"]
+example = "Leo en la sala."
+example_en = "I read in the living room."
+es_ES = { term = "el salón", example = "Leo en el salón." }
+
+[[words]]
+term = "el dormitorio"
+meaning = "the bedroom"
+accept = ["la habitación", "el cuarto", "la recámara", "la pieza", "la alcoba"]
+example = "Estudio en mi dormitorio."
+example_en = "I study in my bedroom."
+
+[[words]]
+term = "la cama"
+meaning = "the bed"
+example = "Leo en la cama."
+example_en = "I read in bed."
+
+[[words]]
+term = "la silla"
+meaning = "the chair"
+example = "La silla está en la cocina."
+example_en = "The chair is in the kitchen."
+
+[[words]]
+term = "el sofá"
+meaning = "the sofa"
+accept = ["el sillón"]
+example = "Mi hijo come en el sofá."
+example_en = "My son eats on the sofa."
+
+[[words]]
+term = "la ventana"
+meaning = "the window"
+example = "La ventana es muy grande."
+example_en = "The window is very big."
+
+[[words]]
+term = "el jardín"
+meaning = "the garden, the yard"
+accept = ["el patio"]
+example = "Hay un perro en el jardín."
+example_en = "There's a dog in the garden."
+
+[[words]]
+term = "el apartamento"
+meaning = "the apartment, the flat"
+accept = ["el departamento", "el depa"]
+example = "Vivo en un apartamento cerca del parque."
+example_en = "I live in an apartment near the park."
+es_ES = { term = "el piso", example = "Vivo en un piso cerca del parque." }
+
+[[words]]
+term = "el edificio"
+meaning = "the building"
+example = "Carlos vive en mi edificio."
+example_en = "Carlos lives in my building."
+
+[[words]]
+term = "la escalera"
+meaning = "the stairs"
+accept = ["las escaleras"]
+example = "Lucía está en la escalera."
+example_en = "Lucía is on the stairs."
+
+[[words]]
+term = "el ascensor"
+meaning = "the elevator, the lift"
+accept = ["el elevador"]
+example = "El edificio no tiene ascensor."
+example_en = "The building doesn't have an elevator."
+
+[[words]]
+term = "la llave"
+meaning = "the key"
+example = "No tengo la llave de casa."
+example_en = "I don't have the house key."
+
+[[words]]
+term = "la luz"
+meaning = "the light"
+example = "La cocina tiene mucha luz."
+example_en = "The kitchen gets a lot of light."
+
+[[words]]
+term = "el refrigerador"
+meaning = "the fridge"
+accept = ["la nevera", "la heladera", "la refrigeradora", "el refri"]
+example = "La leche está en el refrigerador."
+example_en = "The milk is in the fridge."
+es_ES = { term = "la nevera", example = "La leche está en la nevera.", accept = ["el frigorífico", "el frigo"] }
+
+[[words]]
+term = "la ducha"
+meaning = "the shower"
+accept = ["la regadera"]
+example = "Carlos está en la ducha."
+example_en = "Carlos is in the shower."
+
+[[words]]
+term = "la pared"
+meaning = "the wall"
+accept = ["el muro"]
+example = "Mi cama está cerca de la pared."
+example_en = "My bed is near the wall."
+
+[[words]]
+term = "el espejo"
+meaning = "the mirror"
+example = "Hay un espejo en el baño."
+example_en = "There's a mirror in the bathroom."
+
+[[words]]
+term = "el balcón"
+meaning = "the balcony"
+accept = ["la terraza"]
+example = "Mi casa tiene un balcón muy grande."
+example_en = "My home has a very big balcony."

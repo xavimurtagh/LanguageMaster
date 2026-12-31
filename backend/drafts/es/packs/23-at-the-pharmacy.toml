@@ -1,0 +1,138 @@
+id = "es-p23"
+order = 23
+after = 16
+level = "A2"
+title = "En la farmacia"
+title_en = "At the pharmacy"
+can_do = "Get help when you feel ill"
+
+[[words]]
+term = "la medicina"
+meaning = "the medicine"
+accept = ["el medicamento", "el remedio"]
+example = "Tengo que tomar la medicina."
+example_en = "I have to take the medicine."
+
+[[words]]
+term = "la receta"
+meaning = "the prescription; the recipe"
+accept = ["la receta médica"]
+example = "Necesito una receta para las pastillas."
+example_en = "I need a prescription for the pills."
+
+[[words]]
+term = "el dolor"
+meaning = "the pain"
+example = "Tengo dolor de cabeza."
+example_en = "I have a headache."
+
+[[words]]
+term = "el resfriado"
+meaning = "the cold (illness)"
+accept = ["el resfrío", "el catarro", "la gripa", "el constipado"]
+example = "No es gripe, es un resfriado."
+example_en = "It isn't flu, it's a cold."
+
+[[words]]
+term = "la gripe"
+meaning = "the flu"
+accept = ["la gripa"]
+example = "Tengo gripe y mucha fiebre."
+example_en = "I have the flu and a high fever."
+
+[[words]]
+term = "la alergia"
+meaning = "the allergy"
+example = "Tengo alergia a los gatos."
+example_en = "I'm allergic to cats."
+
+[[words]]
+term = "la cita"
+meaning = "the appointment; the date"
+accept = ["el turno", "la hora"]
+example = "Tengo una cita con la médica."
+example_en = "I have an appointment with the doctor."
+
+[[words]]
+term = "el enfermero"
+meaning = "the nurse"
+example = "El enfermero es muy amable."
+example_en = "The nurse is very kind."
+
+[[words]]
+term = "el dentista"
+meaning = "the dentist"
+accept = ["el odontólogo"]
+example = "Debo ir al dentista."
+example_en = "I should go to the dentist."
+
+[[words]]
+term = "emergencias"
+meaning = "the emergency room"
+accept = ["la sala de emergencias", "urgencias"]
+example = "Tienes que ir a emergencias."
+example_en = "You have to go to the emergency room."
+es_ES = { term = "urgencias", example = "Tienes que ir a urgencias.", accept = ["la sala de emergencias"] }
+
+[[words]]
+term = "la ambulancia"
+meaning = "the ambulance"
+example = "¡Una ambulancia, por favor!"
+example_en = "An ambulance, please!"
+
+[[words]]
+term = "el seguro"
+meaning = "the insurance"
+example = "¿Tiene usted seguro?"
+example_en = "Do you have insurance?"
+
+[[words]]
+term = "la herida"
+meaning = "the wound, the cut"
+example = "Tengo una herida en el pie."
+example_en = "I have a cut on my foot."
+
+[[words]]
+term = "el accidente"
+meaning = "the accident"
+example = "Ayer tuve un accidente."
+example_en = "I had an accident yesterday."
+
+[[words]]
+term = "embarazada"
+meaning = "pregnant"
+example = "Mi hermana está embarazada."
+example_en = "My sister is pregnant."
+note = "Careful: it doesn't mean \"embarrassed\"."
+
+[[words]]
+term = "sano"
+meaning = "healthy"
+accept = ["saludable"]
+example = "La fruta es muy sana."
+example_en = "Fruit is very healthy."
+
+[[words]]
+term = "mareado"
+meaning = "dizzy, sick"
+example = "Estoy un poco mareada."
+example_en = "I feel a bit dizzy."
+
+[[words]]
+term = "fumar"
+meaning = "to smoke"
+example = "Usted no debe fumar."
+example_en = "You shouldn't smoke."
+
+[[words]]
+term = "respirar"
+meaning = "to breathe"
+example = "No puedo respirar bien."
+example_en = "I can't breathe well."
+
+[[words]]
+term = "¡que te mejores!"
+meaning = "get well soon!"
+accept = ["¡mejórate!", "¡que te recuperes!"]
+example = "Adiós, Ana. ¡Que te mejores!"
+example_en = "Bye, Ana. Get well soon!"

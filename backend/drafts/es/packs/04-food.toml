@@ -1,0 +1,138 @@
+id = "es-p04"
+order = 4
+after = 5
+level = "A1"
+title = "La comida"
+title_en = "Food"
+can_do = "Say what you want to eat"
+
+[[words]]
+term = "el queso"
+meaning = "the cheese"
+example = "Quiero pan con queso."
+example_en = "I'd like bread with cheese."
+
+[[words]]
+term = "el huevo"
+meaning = "the egg"
+accept = ["el blanquillo"]
+example = "Quiero dos huevos, por favor."
+example_en = "I'd like two eggs, please."
+
+[[words]]
+term = "la carne"
+meaning = "the meat"
+example = "La carne está muy buena."
+example_en = "The meat is very good."
+
+[[words]]
+term = "el pescado"
+meaning = "the fish (to eat)"
+example = "Quiero pescado con arroz."
+example_en = "I'd like fish with rice."
+
+[[words]]
+term = "el pollo"
+meaning = "the chicken"
+example = "El pollo está muy bueno."
+example_en = "The chicken is very good."
+
+[[words]]
+term = "el arroz"
+meaning = "the rice"
+example = "Pollo con arroz, por favor."
+example_en = "Chicken with rice, please."
+
+[[words]]
+term = "la sopa"
+meaning = "the soup"
+example = "La sopa de mi madre es muy buena."
+example_en = "My mother's soup is very good."
+
+[[words]]
+term = "la ensalada"
+meaning = "the salad"
+example = "Una ensalada sin tomate, por favor."
+example_en = "A salad without tomato, please."
+
+[[words]]
+term = "la fruta"
+meaning = "the fruit"
+example = "¿Tienes fruta?"
+example_en = "Do you have any fruit?"
+
+[[words]]
+term = "la manzana"
+meaning = "the apple"
+example = "Quiero una manzana."
+example_en = "I'd like an apple."
+
+[[words]]
+term = "la naranja"
+meaning = "the orange"
+example = "El jugo es de naranja."
+example_en = "It's orange juice."
+es_ES = { example = "El zumo es de naranja." }
+
+[[words]]
+term = "el tomate"
+meaning = "the tomato"
+accept = ["el jitomate"]
+example = "Quiero pan con tomate."
+example_en = "I'd like bread with tomato."
+note = "In Mexico, the red one is *el jitomate*."
+es_ES = { note = "" }
+
+[[words]]
+term = "la papa"
+meaning = "the potato"
+example = "Carne con papas, por favor."
+example_en = "Meat with potatoes, please."
+es_ES = { term = "la patata", example = "Carne con patatas, por favor." }
+
+[[words]]
+term = "el jugo"
+meaning = "the juice"
+example = "Un jugo de manzana, por favor."
+example_en = "An apple juice, please."
+es_ES = { term = "el zumo", example = "Un zumo de manzana, por favor." }
+
+[[words]]
+term = "la cerveza"
+meaning = "the beer"
+accept = ["la chela", "la birra"]
+example = "Una cerveza, por favor."
+example_en = "A beer, please."
+es_ES = { note = "A small draught beer in Spain is *una caña*." }
+
+[[words]]
+term = "el vino"
+meaning = "the wine"
+example = "No quiero vino, gracias."
+example_en = "I don't want wine, thanks."
+
+[[words]]
+term = "el azúcar"
+meaning = "the sugar"
+accept = ["la azúcar"]
+example = "Un café sin azúcar, por favor."
+example_en = "A coffee without sugar, please."
+
+[[words]]
+term = "la sal"
+meaning = "the salt"
+example = "La sopa no tiene sal."
+example_en = "The soup has no salt."
+
+[[words]]
+term = "la verdura"
+meaning = "the vegetables"
+accept = ["las verduras", "los vegetales"]
+example = "Arroz con verduras, por favor."
+example_en = "Rice with vegetables, please."
+
+[[words]]
+term = "el postre"
+meaning = "the dessert"
+example = "¿Qué quieres de postre?"
+example_en = "What would you like for dessert?"

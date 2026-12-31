@@ -1,0 +1,132 @@
+id = "es-p13"
+order = 13
+after = 10
+level = "A1"
+title = "¿Cómo es?"
+title_en = "What's it like?"
+can_do = "Describe things"
+
+[[words]]
+term = "la cosa"
+meaning = "the thing"
+example = "¿Cuánto cuesta esta cosa?"
+example_en = "How much is this thing?"
+
+[[words]]
+term = "pequeño"
+meaning = "small, little"
+accept = ["chico", "chiquito"]
+example = "Mi casa es pequeña."
+example_en = "My house is small."
+
+[[words]]
+term = "nuevo"
+meaning = "new"
+example = "Tengo zapatos nuevos."
+example_en = "I have new shoes."
+
+[[words]]
+term = "largo"
+meaning = "long"
+example = "El vestido es muy largo."
+example_en = "The dress is very long."
+
+[[words]]
+term = "corto"
+meaning = "short (not long)"
+example = "Estos pantalones son muy cortos."
+example_en = "These trousers are very short."
+
+[[words]]
+term = "bueno"
+meaning = "good"
+example = "Es un café muy bueno."
+example_en = "It's a very good coffee."
+
+[[words]]
+term = "malo"
+meaning = "bad"
+example = "La película es muy mala."
+example_en = "The movie is very bad."
+
+[[words]]
+term = "verde"
+meaning = "green"
+example = "Me gusta la camisa verde."
+example_en = "I like the green shirt."
+
+[[words]]
+term = "amarillo"
+meaning = "yellow"
+example = "La casa amarilla está en mi calle."
+example_en = "The yellow house is on my street."
+
+[[words]]
+term = "gris"
+meaning = "gray"
+example = "El gato es gris."
+example_en = "The cat is gray."
+
+[[words]]
+term = "marrón"
+meaning = "brown"
+accept = ["café", "castaño", "carmelita"]
+example = "Quiero los zapatos marrones."
+example_en = "I want the brown shoes."
+
+[[words]]
+term = "rosa"
+meaning = "pink"
+accept = ["rosado"]
+example = "El vestido rosa es más barato."
+example_en = "The pink dress is cheaper."
+
+[[words]]
+term = "oscuro"
+meaning = "dark"
+example = "Me gusta el azul oscuro."
+example_en = "I like dark blue."
+
+[[words]]
+term = "limpio"
+meaning = "clean"
+example = "El baño está limpio."
+example_en = "The bathroom is clean."
+
+[[words]]
+term = "sucio"
+meaning = "dirty"
+example = "Tus zapatos están sucios."
+example_en = "Your shoes are dirty."
+
+[[words]]
+term = "lleno"
+meaning = "full"
+example = "El café está lleno hoy."
+example_en = "The café is full today."
+
+[[words]]
+term = "vacío"
+meaning = "empty"
+example = "El vaso está vacío."
+example_en = "The glass is empty."
+
+[[words]]
+term = "roto"
+meaning = "broken"
+accept = ["quebrado"]
+example = "La silla está rota."
+example_en = "The chair is broken."
+
+[[words]]
+term = "pesado"
+meaning = "heavy"
+example = "La maleta es muy pesada."
+example_en = "The suitcase is very heavy."
+
+[[words]]
+term = "diferente"
+meaning = "different"
+accept = ["distinto"]
+example = "Mis hermanos son muy diferentes."
+example_en = "My brothers are very different."

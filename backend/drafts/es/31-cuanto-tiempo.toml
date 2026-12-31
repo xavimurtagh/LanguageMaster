@@ -1,0 +1,210 @@
+id = "es-31"
+order = 31
+level = "A2"
+title = "¿Cuánto tiempo llevas aquí?"
+title_en = "How long have you been here?"
+can_do = "Say how long you've been doing something, and what you've started, stopped or just done"
+
+[[words]]
+term = "¿cuánto tiempo?"
+meaning = "how long?"
+accept = ["¿cuánto?"]
+example = "¿Cuánto tiempo necesitas?"
+example_en = "How long do you need?"
+
+[[words]]
+term = "desde hace"
+meaning = "for (time, up to now)"
+accept = ["hace"]
+example = "Vivo aquí desde hace dos años."
+example_en = "I've lived here for two years."
+
+[[words]]
+term = "acabar de"
+meaning = "to have just (done)"
+accept = ["recién"]
+example = "Acabo de llegar."
+example_en = "I've just arrived."
+
+[[words]]
+term = "volver a"
+meaning = "to (do) again"
+example = "Mañana vuelvo a llamar."
+example_en = "I'll call again tomorrow."
+
+[[words]]
+term = "dejar de"
+meaning = "to stop (doing)"
+accept = ["parar de"]
+example = "Dejé de fumar."
+example_en = "I stopped smoking."
+
+[[words]]
+term = "por primera vez"
+meaning = "for the first time"
+example = "Ayer vi el mar por primera vez."
+example_en = "I saw the sea for the first time yesterday."
+
+[[words]]
+term = "al principio"
+meaning = "at first, in the beginning"
+accept = ["en un principio", "primero"]
+example = "Al principio no entendía nada."
+example_en = "At first I didn't understand anything."
+
+[[words]]
+term = "el recuerdo"
+meaning = "the memory; the souvenir"
+example = "Tengo muy buenos recuerdos de Lima."
+example_en = "I have very good memories of Lima."
+
+[[words]]
+term = "el pasado"
+meaning = "the past"
+example = "A Eva no le gusta hablar del pasado."
+example_en = "Eva doesn't like talking about the past."
+
+[[words]]
+term = "de toda la vida"
+meaning = "lifelong"
+example = "Es un cliente de toda la vida."
+example_en = "He's a lifelong customer."
+
+[[words]]
+term = "el periodista"
+meaning = "the journalist"
+accept = ["la periodista", "el reportero"]
+example = "Lucía quiere ser periodista."
+example_en = "Lucía wants to be a journalist."
+
+[[words]]
+term = "la vida"
+meaning = "the life"
+example = "¡Así es la vida!"
+example_en = "That's life!"
+
+[[grammar]]
+title = "Llevo dos años aquí"
+explanation = """
+For something that began in the past and still goes on, Spanish uses the **present**. The most \
+natural way is **llevar** + time: *Llevo dos años aquí* (I've been here for two years), *Llevo dos \
+horas **esperando*** (I've been waiting for two hours). You can also say *Vivo aquí **desde hace** \
+dos años*, or *desde mayo* for the starting point. On its own, *hace* means "ago": *Llegué **hace** \
+dos años.*
+"""
+examples = [
+  ["Llevo tres meses en esta ciudad.", "I've been in this city for three months."],
+  ["Lleva años trabajando en el café.", "She's been working at the café for years."],
+  ["Estudio español desde hace un año.", "I've been studying Spanish for a year."],
+]
+
+[[grammar.practice]]
+sentence = "___ dos horas esperando."
+options = ["Llevo", "Soy", "Hago"]
+answer = 0
+en = "I've been waiting for two hours."
+explain = "Time so far → llevo."
+
+[[grammar.practice]]
+sentence = "¿Cuánto tiempo ___ en esta ciudad?"
+options = ["llevas", "eres", "haces"]
+answer = 0
+en = "How long have you been in this city?"
+explain = "Time so far → llevas."
+
+[[grammar.practice]]
+sentence = "Estudio español ___ hace seis meses."
+options = ["desde", "por", "durante"]
+answer = 0
+en = "I've been studying Spanish for six months."
+explain = "For, up to now → desde hace."
+
+[[grammar]]
+title = "Acabo de, vuelvo a, dejo de, sigo"
+explanation = """
+Four small helpers say a lot. **Acabar de** + verb: to have just done it. **Volver a** + verb: to do \
+it again. **Dejar de** + verb: to stop doing it. **Seguir** + *-ndo*: to keep doing it. Only the \
+first verb changes: *Acab**o** de comer, volv**imos** a perder, dej**ó** de fumar, sig**o** \
+trabajando.*
+"""
+examples = [
+  ["Acabo de ver a Pedro.", "I've just seen Pedro."],
+  ["Volvimos a perder el tren.", "We missed the train again."],
+  ["Mi abuela sigue nadando todos los días.", "My grandmother still swims every day."],
+]
+
+[[grammar.practice]]
+sentence = "—Tengo hambre. —¿Otra vez? ¡___ de comer!"
+options = ["Acabas", "Acaba", "Vuelves"]
+answer = 0
+en = "\"I'm hungry.\" \"Again? You've just eaten!\""
+explain = "You, a moment ago → acabas de."
+
+[[grammar.practice]]
+sentence = "No contesta. Voy a volver ___ llamar."
+options = ["a", "de", "por"]
+answer = 0
+en = "She isn't answering. I'm going to call again."
+explain = "Do it again → volver a."
+
+[[grammar.practice]]
+sentence = "¿Sigues ___ en el banco?"
+options = ["trabajando", "trabajar", "trabajas"]
+answer = 0
+en = "Do you still work at the bank?"
+explain = "Seguir + -ndo → trabajando."
+
+[[phrases]]
+text = "¿Cuánto tiempo llevas aquí?"
+en = "How long have you been here?"
+accept = ["¿Cuánto tiempo lleva aquí?", "¿Cuánto llevas aquí?", "¿Cuánto hace que estás aquí?", "¿Hace cuánto que estás aquí?", "¿Cuánto tiempo tienes aquí?", "¿Desde cuándo estás aquí?", "¿Cuánto tiempo hace que estás aquí?"]
+
+[[phrases]]
+text = "Llevo dos años estudiando español."
+en = "I've been studying Spanish for two years."
+accept = ["Estudio español desde hace dos años.", "Hace dos años que estudio español.", "Llevo dos años aprendiendo español.", "Tengo dos años estudiando español.", "Yo llevo dos años estudiando español."]
+
+[[phrases]]
+text = "Acabo de llegar a casa."
+en = "I've just got home."
+accept = ["Acabo de llegar a la casa.", "Recién llegué a casa.", "Yo acabo de llegar a casa.", "Acabo de volver a casa."]
+
+[[phrases]]
+text = "Dejé de fumar el año pasado."
+en = "I stopped smoking last year."
+accept = ["El año pasado dejé de fumar.", "Yo dejé de fumar el año pasado."]
+
+[[phrases]]
+text = "¿Puedes volver a explicarlo?"
+en = "Can you explain it again?"
+accept = ["¿Lo puedes volver a explicar?", "¿Puedes explicarlo otra vez?", "¿Me lo puedes explicar otra vez?", "¿Me lo puedes volver a explicar?", "¿Puedes explicarlo de nuevo?", "¿Puede volver a explicarlo?", "¿Puedes explicármelo otra vez?"]
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Estamos en el café de Eva. Eva, ¿cuánto tiempo llevas aquí?"
+en = "We're at Eva's café. Eva, how long have you been here?"
+
+[[dialogue]]
+speaker = "Eva"
+text = "Llevo treinta años. Al principio trabajaba con mi madre."
+en = "Thirty years. At first I worked with my mother."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¿Y nunca has dejado de trabajar?"
+en = "And you've never stopped working?"
+
+[[dialogue]]
+speaker = "Eva"
+text = "Una vez, por amor. Pero volví."
+en = "Once, for love. But I came back."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¿Por amor? ¡Cuéntanos!"
+en = "For love? Tell us!"
+
+[[dialogue]]
+speaker = "Eva"
+text = "No, no, eso es el pasado. ¡Mira, acaba de entrar un cliente!"
+en = "No, no, that's in the past. Look, a customer has just come in!"

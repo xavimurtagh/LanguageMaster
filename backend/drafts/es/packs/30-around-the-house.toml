@@ -1,0 +1,138 @@
+id = "es-p30"
+order = 30
+after = 22
+level = "A2"
+title = "En la casa hay que…"
+title_en = "Around the house"
+can_do = "Share the housework, and ask for things"
+
+[[words]]
+term = "la basura"
+meaning = "the trash, the rubbish"
+example = "Saca la basura, por favor."
+example_en = "Take out the trash, please."
+
+[[words]]
+term = "barrer"
+meaning = "to sweep"
+example = "Barre la cocina, por favor."
+example_en = "Sweep the kitchen, please."
+
+[[words]]
+term = "lavar los platos"
+meaning = "to wash the dishes"
+accept = ["lavar los trastes", "lavar la loza"]
+example = "Hoy lavas los platos tú."
+example_en = "You're washing the dishes today."
+es_ES = { term = "fregar los platos", example = "Hoy friegas los platos tú.", accept = ["fregar"] }
+
+[[words]]
+term = "planchar"
+meaning = "to iron"
+example = "No me gusta planchar camisas."
+example_en = "I don't like ironing shirts."
+
+[[words]]
+term = "arreglar"
+meaning = "to fix, to repair"
+accept = ["reparar", "componer"]
+example = "Mi padre arregla bicicletas."
+example_en = "My father fixes bicycles."
+
+[[words]]
+term = "guardar"
+meaning = "to put away; to keep"
+example = "Guarda la leche en el refrigerador."
+example_en = "Put the milk away in the fridge."
+es_ES = { example = "Guarda la leche en la nevera." }
+
+[[words]]
+term = "ordenar"
+meaning = "to tidy up"
+accept = ["recoger", "arreglar"]
+example = "Ordena tu habitación, por favor."
+example_en = "Tidy your room, please."
+
+[[words]]
+term = "sacar"
+meaning = "to take out"
+example = "Saca las manzanas de la bolsa."
+example_en = "Take the apples out of the bag."
+
+[[words]]
+term = "colgar"
+meaning = "to hang (up)"
+example = "Cuelga tu abrigo aquí."
+example_en = "Hang your coat here."
+
+[[words]]
+term = "mover"
+meaning = "to move (a thing)"
+accept = ["correr"]
+example = "Ayúdame a mover el sofá."
+example_en = "Help me move the sofa."
+
+[[words]]
+term = "tocar"
+meaning = "to touch; to play (an instrument)"
+example = "Carlos toca la guitarra."
+example_en = "Carlos plays the guitar."
+
+[[words]]
+term = "empujar"
+meaning = "to push"
+example = "Empuja la puerta, está abierta."
+example_en = "Push the door, it's open."
+
+[[words]]
+term = "la caja"
+meaning = "the box"
+example = "Pon la caja en la mesa."
+example_en = "Put the box on the table."
+
+[[words]]
+term = "la lavadora"
+meaning = "the washing machine"
+accept = ["el lavarropas"]
+example = "La lavadora hace mucho ruido."
+example_en = "The washing machine makes a lot of noise."
+
+[[words]]
+term = "el horno"
+meaning = "the oven"
+example = "El pollo está en el horno."
+example_en = "The chicken is in the oven."
+
+[[words]]
+term = "la olla"
+meaning = "the pot"
+accept = ["la cacerola"]
+example = "Pon el arroz en la olla."
+example_en = "Put the rice in the pot."
+
+[[words]]
+term = "la sartén"
+meaning = "the frying pan"
+accept = ["el sartén"]
+example = "Pon el huevo en la sartén."
+example_en = "Put the egg in the pan."
+
+[[words]]
+term = "el piso"
+meaning = "the floor"
+accept = ["el suelo"]
+example = "El piso está mojado."
+example_en = "The floor is wet."
+es_ES = { term = "el suelo", example = "El suelo está mojado.", accept = [] }
+
+[[words]]
+term = "el timbre"
+meaning = "the doorbell"
+example = "Toca el timbre dos veces."
+example_en = "Ring the bell twice."
+
+[[words]]
+term = "la lista"
+meaning = "the list"
+example = "Haz una lista para el supermercado."
+example_en = "Make a list for the supermarket."

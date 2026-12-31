@@ -1,0 +1,136 @@
+id = "es-p20"
+order = 20
+after = 15
+level = "A2"
+title = "Sentimientos"
+title_en = "Feelings"
+can_do = "Say how you feel, and ask about others"
+
+[[words]]
+term = "feliz"
+meaning = "happy (in life)"
+accept = ["contento"]
+example = "Era muy feliz en el pueblo."
+example_en = "I was very happy in the village."
+
+[[words]]
+term = "triste"
+meaning = "sad"
+example = "Cuando llueve, estoy triste."
+example_en = "When it rains, I'm sad."
+
+[[words]]
+term = "enojado"
+meaning = "angry"
+accept = ["bravo", "molesto", "enfadado"]
+example = "Mi madre estaba muy enojada."
+example_en = "My mother was very angry."
+es_ES = { term = "enfadado", example = "Mi madre estaba muy enfadada.", accept = ["cabreado", "molesto"] }
+
+[[words]]
+term = "nervioso"
+meaning = "nervous"
+example = "Estoy nerviosa cuando hablo inglés."
+example_en = "I'm nervous when I speak English."
+
+[[words]]
+term = "tranquilo"
+meaning = "calm, quiet"
+accept = ["calmado"]
+example = "El pueblo era muy tranquilo."
+example_en = "The village was very quiet."
+
+[[words]]
+term = "preocupado"
+meaning = "worried"
+example = "Estoy preocupada por mi hijo."
+example_en = "I'm worried about my son."
+
+[[words]]
+term = "enamorado"
+meaning = "in love"
+example = "Pedro está enamorado."
+example_en = "Pedro is in love."
+
+[[words]]
+term = "orgulloso"
+meaning = "proud"
+example = "Estoy orgulloso de ti."
+example_en = "I'm proud of you."
+
+[[words]]
+term = "celoso"
+meaning = "jealous"
+example = "Mi novio es un poco celoso."
+example_en = "My boyfriend is a bit jealous."
+
+[[words]]
+term = "sorprendido"
+meaning = "surprised"
+example = "Estoy sorprendida. ¡Hablas muy bien!"
+example_en = "I'm surprised. You speak very well!"
+
+[[words]]
+term = "tengo miedo"
+meaning = "I'm afraid"
+accept = ["me da miedo"]
+example = "Tengo miedo de los perros."
+example_en = "I'm afraid of dogs."
+
+[[words]]
+term = "tengo ganas de"
+meaning = "I feel like (doing)"
+accept = ["me apetece", "quiero"]
+example = "Tengo ganas de bailar."
+example_en = "I feel like dancing."
+
+[[words]]
+term = "te quiero"
+meaning = "I love you"
+accept = ["te amo"]
+example = "Te quiero mucho, abuela."
+example_en = "I love you very much, Grandma."
+
+[[words]]
+term = "odiar"
+meaning = "to hate"
+example = "Odio los lunes."
+example_en = "I hate Mondays."
+
+[[words]]
+term = "extrañar"
+meaning = "to miss (someone)"
+accept = ["echar de menos"]
+example = "Extraño a mi familia."
+example_en = "I miss my family."
+es_ES = { term = "echar de menos", example = "Echo de menos a mi familia.", accept = ["extrañar"] }
+
+[[words]]
+term = "sonreír"
+meaning = "to smile"
+example = "Eva siempre sonríe."
+example_en = "Eva always smiles."
+
+[[words]]
+term = "gritar"
+meaning = "to shout"
+example = "No me gusta cuando gritas."
+example_en = "I don't like it when you shout."
+
+[[words]]
+term = "el beso"
+meaning = "the kiss"
+example = "Un beso y hasta mañana."
+example_en = "A kiss, and see you tomorrow."
+
+[[words]]
+term = "el abrazo"
+meaning = "the hug"
+example = "Un abrazo para tu madre."
+example_en = "A hug for your mother."
+
+[[words]]
+term = "el amor"
+meaning = "the love"
+example = "Es una canción de amor."
+example_en = "It's a love song."

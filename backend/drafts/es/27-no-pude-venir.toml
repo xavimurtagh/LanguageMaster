@@ -1,0 +1,256 @@
+id = "es-27"
+order = 27
+level = "A2"
+title = "No pude venir"
+title_en = "I couldn't come"
+can_do = "Cancel, apologize and give a reason"
+
+[[words]]
+term = "perdonar"
+meaning = "to forgive"
+accept = ["disculpar"]
+example = "Perdóname, por favor."
+example_en = "Forgive me, please."
+
+[[words]]
+term = "la excusa"
+meaning = "the excuse"
+accept = ["el pretexto"]
+example = "Pedro siempre tiene una excusa."
+example_en = "Pedro always has an excuse."
+
+[[words]]
+term = "avisar"
+meaning = "to let someone know"
+example = "¿Me avisas mañana?"
+example_en = "Will you let me know tomorrow?"
+
+[[words]]
+term = "cancelar"
+meaning = "to cancel"
+example = "Cancelaron el concierto."
+example_en = "They canceled the concert."
+
+[[words]]
+term = "el tráfico"
+meaning = "the traffic"
+example = "Hoy hay mucho tráfico."
+example_en = "There's a lot of traffic today."
+
+[[words]]
+term = "quedarse dormido"
+meaning = "to oversleep"
+accept = ["dormirse"]
+example = "Hoy me quedé dormido."
+example_en = "I overslept today."
+es_ES = { example = "Ayer me quedé dormido.", example_en = "I overslept yesterday." }
+
+[[words]]
+term = "por suerte"
+meaning = "luckily"
+accept = ["afortunadamente", "menos mal"]
+example = "Por suerte, el tren no salió."
+example_en = "Luckily, the train didn't leave."
+
+[[words]]
+term = "imposible"
+meaning = "impossible"
+example = "Hoy es imposible, lo siento."
+example_en = "It's impossible today, I'm sorry."
+
+[[words]]
+term = "enterarse"
+meaning = "to find out"
+example = "Me enteré ayer."
+example_en = "I found out yesterday."
+
+[[words]]
+term = "la promesa"
+meaning = "the promise"
+example = "Es una promesa."
+example_en = "It's a promise."
+
+[[words]]
+term = "la próxima vez"
+meaning = "next time"
+accept = ["la siguiente vez"]
+example = "La próxima vez, llámame."
+example_en = "Next time, call me."
+
+[[words]]
+term = "de verdad"
+meaning = "really, truly"
+accept = ["en serio", "de veras"]
+example = "Lo siento, de verdad."
+example_en = "I'm sorry, really."
+
+[[grammar]]
+title = "Pude, quise, vine, puse"
+explanation = """
+Many common verbs get a **new stem** in the past, and all share the same endings: **-e, -iste, -o, \
+-imos, -ieron**. *Poder*: **pud**e, *querer*: **quis**e, *venir*: **vin**e, *poner*: **pus**e, \
+*saber*: **sup**e, and two you know, *tener*: **tuv**e, *estar*: **estuv**e. No accents. *No pude* \
+means "I couldn't (and didn't)"; *quise* is often "I tried to".
+"""
+examples = [
+  ["Lo siento, no pude venir.", "I'm sorry, I couldn't come."],
+  ["¿Dónde pusiste las llaves?", "Where did you put the keys?"],
+  ["Quise llamarte, pero era muy tarde.", "I tried to call you, but it was very late."],
+]
+[grammar.es_ES]
+explanation = """
+Many common verbs get a **new stem** in the past, and all share the same endings: **-e, -iste, -o, \
+-imos, -isteis, -ieron**. *Poder*: **pud**e, *querer*: **quis**e, *venir*: **vin**e, *poner*: \
+**pus**e, *saber*: **sup**e, and two you know, *tener*: **tuv**e, *estar*: **estuv**e. No accents. \
+*No pude* means "I couldn't (and didn't)"; *quise* is often "I tried to".
+"""
+
+[[grammar.practice]]
+sentence = "Anoche Pedro no ___ a la cena."
+options = ["vino", "viene", "vine"]
+answer = 0
+en = "Pedro didn't come to dinner last night."
+explain = "He, last night → vino."
+
+[[grammar.practice]]
+sentence = "Lo siento, ayer yo no ___ llamarte."
+options = ["pude", "pudo", "puedo"]
+answer = 0
+en = "I'm sorry, I couldn't call you yesterday."
+explain = "I, yesterday → pude."
+
+[[grammar.practice]]
+sentence = "Ayer nosotros ___ ir al museo, pero no abrió."
+options = ["quisimos", "quisieron", "queremos"]
+answer = 0
+en = "Yesterday we tried to go to the museum, but it didn't open."
+explain = "We, yesterday → quisimos."
+
+[[grammar]]
+title = "Traje, trajiste, trajo"
+explanation = """
+*Traer* (to bring) and *decir* go one step further: they have a **j**, and "they" ends in **-eron**, \
+without the i. *Traje, trajiste, trajo, trajimos, trajeron*; *dije, dijiste, dijo, dijimos, dijeron*.
+"""
+examples = [
+  ["Te traje un regalo.", "I brought you a present."],
+  ["¿Trajiste el pan?", "Did you bring the bread?"],
+  ["Trajeron fruta y vino.", "They brought fruit and wine."],
+]
+[grammar.es_ES]
+explanation = """
+*Traer* (to bring) and *decir* go one step further: they have a **j**, and "they" ends in **-eron**, \
+without the i. *Traje, trajiste, trajo, trajimos, trajisteis, trajeron*; *dije, dijiste, dijo, \
+dijimos, dijisteis, dijeron*.
+"""
+
+[[grammar.practice]]
+sentence = "Los vecinos ___ mucha comida."
+options = ["trajeron", "trajieron", "trajo"]
+answer = 0
+en = "The neighbors brought a lot of food."
+explain = "They → trajeron, without the i."
+
+[[grammar.practice]]
+sentence = "Sofía, ¿qué ___ de tu viaje?"
+options = ["trajiste", "trajo", "traje"]
+answer = 0
+en = "Sofía, what did you bring from your trip?"
+explain = "You (a friend) → trajiste."
+
+[[grammar.practice]]
+sentence = "No te preocupes, yo ___ el paraguas."
+options = ["traje", "trajo", "trajiste"]
+answer = 0
+en = "Don't worry, I brought the umbrella."
+explain = "I → traje."
+
+[[grammar]]
+title = "Saying sorry"
+explanation = """
+**Perdón por** + verb is the easiest way: *Perdón por llegar tarde.* Then give the reason with **es \
+que…** ("it's just that…"), which softens almost anything: *Es que perdí el autobús.* The kind answer \
+is **No pasa nada** or **No te preocupes**. To a stranger: *Perdone, disculpe.*
+"""
+examples = [
+  ["Perdón por llegar tarde.", "Sorry I'm late."],
+  ["Es que no encontré un taxi.", "It's just that I couldn't find a taxi."],
+  ["—Lo siento mucho. —No pasa nada.", "\"I'm very sorry.\" \"Don't worry about it.\""],
+]
+
+[[grammar.practice]]
+sentence = "Perdón ___ no llamarte."
+options = ["por", "para", "que"]
+answer = 0
+en = "Sorry for not calling you."
+explain = "Sorry for → perdón por."
+
+[[grammar.practice]]
+sentence = "___ que había mucho tráfico."
+options = ["Es", "Está", "Hay"]
+answer = 0
+en = "It's just that there was a lot of traffic."
+explain = "The softener → es que."
+
+[[grammar.practice]]
+sentence = "—Lo siento mucho. —No ___ nada."
+options = ["pasa", "está", "tiene"]
+answer = 0
+en = "\"I'm very sorry.\" \"It's nothing.\""
+explain = "Don't worry about it → no pasa nada."
+
+[[phrases]]
+text = "No pude llamarte ayer."
+en = "I couldn't call you yesterday."
+accept = ["Ayer no pude llamarte.", "No te pude llamar ayer.", "Ayer no te pude llamar.", "Yo no pude llamarte ayer."]
+
+[[phrases]]
+text = "Perdón por llegar tarde."
+en = "Sorry I'm late."
+accept = ["Siento llegar tarde.", "Lo siento, llego tarde.", "Perdona por llegar tarde.", "Disculpa por llegar tarde.", "Perdón por la demora.", "Perdón, llego tarde.", "Perdón por el retraso."]
+
+[[phrases]]
+text = "Es que perdí el autobús."
+en = "It's just that I missed the bus."
+accept = ["Es que he perdido el autobús.", "Es que se me fue el autobús.", "Es que perdí el bus."]
+
+[[phrases]]
+text = "¿Por qué no me avisaste?"
+en = "Why didn't you let me know?"
+accept = ["¿Por qué no me has avisado?", "¿Por qué no me avisó?", "¿Por qué no me dijiste nada?", "¿Y por qué no me avisaste?"]
+
+[[phrases]]
+text = "Te traje un regalo."
+en = "I brought you a present."
+accept = ["Te he traído un regalo.", "Yo te traje un regalo.", "Te traigo un regalo.", "Le traje un regalo."]
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Pedro, anoche no viniste a mi cena. ¿Qué pasó?"
+en = "Pedro, you didn't come to my dinner last night. What happened?"
+
+[[dialogue]]
+speaker = "Pedro"
+text = "Perdóname. Quise llamarte, pero no pude."
+en = "Forgive me. I tried to call you, but I couldn't."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¿Por qué no me avisaste antes?"
+en = "Why didn't you let me know earlier?"
+
+[[dialogue]]
+speaker = "Pedro"
+text = "Es que me quedé dormido… ¡en el autobús!"
+en = "It's just that I fell asleep… on the bus!"
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¿Otra excusa, Pedro?"
+en = "Another excuse, Pedro?"
+
+[[dialogue]]
+speaker = "Pedro"
+text = "No, de verdad. Y por suerte, te traje un regalo. ¡Mira!"
+en = "No, really. And luckily, I brought you a present. Look!"
+es_ES = { text = "No, de verdad. Y por suerte, te he traído un regalo. ¡Mira!" }

@@ -1,0 +1,135 @@
+id = "es-p07"
+order = 7
+after = 7
+level = "A1"
+title = "El trabajo y la clase"
+title_en = "Work and class"
+can_do = "Talk about your job or your studies"
+
+[[words]]
+term = "la oficina"
+meaning = "the office"
+example = "Trabajo en una oficina."
+example_en = "I work in an office."
+
+[[words]]
+term = "el jefe"
+meaning = "the boss"
+example = "Mi jefe se llama Diego."
+example_en = "My boss's name is Diego."
+
+[[words]]
+term = "la reunión"
+meaning = "the meeting"
+accept = ["la junta"]
+example = "La reunión es a las diez."
+example_en = "The meeting is at ten."
+
+[[words]]
+term = "el compañero"
+meaning = "the colleague; the classmate"
+accept = ["el colega"]
+example = "Pablo es un compañero de trabajo."
+example_en = "Pablo is a colleague from work."
+
+[[words]]
+term = "la empresa"
+meaning = "the company, the firm"
+accept = ["la compañía"]
+example = "Es una empresa muy grande."
+example_en = "It's a very big company."
+
+[[words]]
+term = "el sueldo"
+meaning = "the salary, the pay"
+accept = ["el salario"]
+example = "El sueldo es muy bueno."
+example_en = "The pay is very good."
+
+[[words]]
+term = "el cliente"
+meaning = "the customer"
+example = "El cliente está muy contento."
+example_en = "The customer is very happy."
+
+[[words]]
+term = "el proyecto"
+meaning = "the project"
+example = "Trabajo en un proyecto con Ana."
+example_en = "I'm working on a project with Ana."
+
+[[words]]
+term = "el estudiante"
+meaning = "the student"
+accept = ["el alumno"]
+example = "Soy estudiante de español."
+example_en = "I'm a student of Spanish."
+
+[[words]]
+term = "el profesor"
+meaning = "the teacher"
+accept = ["el maestro", "el profe"]
+example = "Mi profesora es de Chile."
+example_en = "My teacher is from Chile."
+
+[[words]]
+term = "la clase"
+meaning = "the class, the lesson"
+example = "La clase de español es a las siete."
+example_en = "The Spanish class is at seven."
+
+[[words]]
+term = "el examen"
+meaning = "the exam"
+accept = ["la prueba"]
+example = "Hoy tengo un examen."
+example_en = "I have an exam today."
+
+[[words]]
+term = "el papel"
+meaning = "the paper"
+example = "El papel está en la mesa."
+example_en = "The paper is on the table."
+
+[[words]]
+term = "el lápiz"
+meaning = "the pencil"
+example = "¿Tienes un lápiz?"
+example_en = "Do you have a pencil?"
+
+[[words]]
+term = "la palabra"
+meaning = "the word"
+example = "No entiendo esta palabra."
+example_en = "I don't understand this word."
+
+[[words]]
+term = "el idioma"
+meaning = "the language"
+accept = ["la lengua"]
+example = "Hablo dos idiomas."
+example_en = "I speak two languages."
+
+[[words]]
+term = "enseñar"
+meaning = "to teach; to show"
+example = "Mi madre enseña español."
+example_en = "My mother teaches Spanish."
+
+[[words]]
+term = "difícil"
+meaning = "difficult"
+example = "El examen es muy difícil."
+example_en = "The exam is very difficult."
+
+[[words]]
+term = "fácil"
+meaning = "easy"
+example = "Este libro es fácil."
+example_en = "This book is easy."
+
+[[words]]
+term = "ocupado"
+meaning = "busy"
+example = "Hoy estoy muy ocupada."
+example_en = "I'm very busy today."

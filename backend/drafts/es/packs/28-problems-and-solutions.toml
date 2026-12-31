@@ -1,0 +1,133 @@
+id = "es-p28"
+order = 28
+after = 21
+level = "A2"
+title = "Problemas y soluciones"
+title_en = "Problems and solutions"
+can_do = "Explain what went wrong, and sort it out"
+
+[[words]]
+term = "el problema"
+meaning = "the problem"
+example = "Tenemos un problema."
+example_en = "We have a problem."
+
+[[words]]
+term = "la ayuda"
+meaning = "the help"
+example = "Gracias por tu ayuda."
+example_en = "Thanks for your help."
+
+[[words]]
+term = "la culpa"
+meaning = "the fault, the blame"
+accept = ["culpa mía"]
+example = "No fue mi culpa."
+example_en = "It wasn't my fault."
+
+[[words]]
+term = "el error"
+meaning = "the mistake"
+accept = ["la equivocación", "la falta"]
+example = "Lo siento, fue un error."
+example_en = "Sorry, it was a mistake."
+
+[[words]]
+term = "tienes razón"
+meaning = "you're right"
+example = "Tienes razón, lo siento."
+example_en = "You're right, I'm sorry."
+
+[[words]]
+term = "el peligro"
+meaning = "the danger"
+example = "Aquí no hay peligro."
+example_en = "There's no danger here."
+
+[[words]]
+term = "el ladrón"
+meaning = "the thief"
+example = "El ladrón entró por la ventana."
+example_en = "The thief came in through the window."
+
+[[words]]
+term = "robar"
+meaning = "to steal, to rob"
+example = "Me robaron la mochila."
+example_en = "My backpack was stolen."
+
+[[words]]
+term = "el fuego"
+meaning = "the fire"
+accept = ["el incendio"]
+example = "El fuego empezó en la cocina."
+example_en = "The fire started in the kitchen."
+
+[[words]]
+term = "el ruido"
+meaning = "the noise"
+accept = ["la bulla"]
+example = "Los vecinos hacen mucho ruido."
+example_en = "The neighbors make a lot of noise."
+
+[[words]]
+term = "la verdad"
+meaning = "the truth"
+example = "Es la verdad."
+example_en = "It's the truth."
+
+[[words]]
+term = "la mentira"
+meaning = "the lie"
+example = "Fue una mentira."
+example_en = "It was a lie."
+
+[[words]]
+term = "mentir"
+meaning = "to lie, to tell lies"
+accept = ["decir mentiras"]
+example = "No me gusta mentir."
+example_en = "I don't like lying."
+
+[[words]]
+term = "el secreto"
+meaning = "the secret"
+example = "Te cuento un secreto."
+example_en = "I'll tell you a secret."
+
+[[words]]
+term = "quejarse"
+meaning = "to complain"
+example = "El cliente se quejó de la sopa."
+example_en = "The customer complained about the soup."
+
+[[words]]
+term = "matar"
+meaning = "to kill"
+example = "¿Quién mató al señor López?"
+example_en = "Who killed Mr. López?"
+
+[[words]]
+term = "discutir"
+meaning = "to argue"
+accept = ["pelear", "pelearse"]
+example = "Mis padres discutieron anoche."
+example_en = "My parents argued last night."
+
+[[words]]
+term = "la solución"
+meaning = "the solution"
+example = "Encontramos una solución."
+example_en = "We found a solution."
+
+[[words]]
+term = "la pregunta"
+meaning = "the question"
+example = "¿Puedo hacerte una pregunta?"
+example_en = "Can I ask you a question?"
+
+[[words]]
+term = "la respuesta"
+meaning = "the answer"
+example = "No encuentro la respuesta."
+example_en = "I can't find the answer."

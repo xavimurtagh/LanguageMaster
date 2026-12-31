@@ -1,0 +1,140 @@
+id = "es-p26"
+order = 26
+after = 18
+level = "A2"
+title = "Más verbos"
+title_en = "More verbs"
+can_do = "Say more of what people do"
+
+[[words]]
+term = "parecer"
+meaning = "to seem, to look"
+example = "La tienda parece cerrada."
+example_en = "The shop looks closed."
+
+[[words]]
+term = "funcionar"
+meaning = "to work (a machine)"
+accept = ["servir", "andar", "ir"]
+example = "El ascensor no funciona."
+example_en = "The elevator isn't working."
+
+[[words]]
+term = "faltar"
+meaning = "to be missing, to be left"
+accept = ["quedar"]
+example = "Faltan diez minutos."
+example_en = "There are ten minutes left."
+
+[[words]]
+term = "parar"
+meaning = "to stop"
+accept = ["detenerse"]
+example = "El autobús para en la plaza."
+example_en = "The bus stops at the square."
+
+[[words]]
+term = "saltar"
+meaning = "to jump"
+accept = ["brincar"]
+example = "El gato saltó a la mesa."
+example_en = "The cat jumped onto the table."
+
+[[words]]
+term = "agarrar"
+meaning = "to grab, to take hold of"
+accept = ["tomar"]
+example = "Agarré mi mochila y salí."
+example_en = "I grabbed my backpack and left."
+note = "In Spain, *coger* is the everyday word. In much of Latin America it is vulgar."
+es_ES = { term = "coger", example = "Cogí mi mochila y salí.", accept = ["agarrar"] }
+
+[[words]]
+term = "mirar"
+meaning = "to look at, to watch"
+accept = ["ver"]
+example = "Estoy mirando las fotos."
+example_en = "I'm looking at the photos."
+
+[[words]]
+term = "explicar"
+meaning = "to explain"
+example = "El profesor lo explica muy bien."
+example_en = "The teacher explains it very well."
+
+[[words]]
+term = "presentar"
+meaning = "to introduce"
+example = "Te presento a mi hermana."
+example_en = "Let me introduce my sister."
+
+[[words]]
+term = "saludar"
+meaning = "to greet, to say hello"
+example = "Pedro saluda a los clientes."
+example_en = "Pedro greets the customers."
+
+[[words]]
+term = "despedirse"
+meaning = "to say goodbye"
+example = "Salió sin despedirse."
+example_en = "He left without saying goodbye."
+
+[[words]]
+term = "cuidar"
+meaning = "to look after"
+example = "Los sábados cuido a mi abuela."
+example_en = "On Saturdays I look after my grandmother."
+
+[[words]]
+term = "permitir"
+meaning = "to allow"
+accept = ["dejar"]
+example = "Aquí no permiten perros."
+example_en = "They don't allow dogs here."
+
+[[words]]
+term = "construir"
+meaning = "to build"
+example = "Están construyendo un hotel."
+example_en = "They're building a hotel."
+
+[[words]]
+term = "mostrar"
+meaning = "to show"
+accept = ["enseñar"]
+example = "¿Me muestra el vestido azul?"
+example_en = "Could you show me the blue dress?"
+
+[[words]]
+term = "firmar"
+meaning = "to sign"
+example = "Usted tiene que firmar aquí."
+example_en = "You have to sign here."
+
+[[words]]
+term = "esconder"
+meaning = "to hide"
+accept = ["ocultar"]
+example = "Escondí el dinero debajo de la cama."
+example_en = "I hid the money under the bed."
+
+[[words]]
+term = "escaparse"
+meaning = "to run away, to escape"
+accept = ["escapar", "huir"]
+example = "Ayer se escapó el perro."
+example_en = "The dog ran away yesterday."
+
+[[words]]
+term = "crear"
+meaning = "to create"
+example = "Quiero crear una empresa."
+example_en = "I want to create a company."
+
+[[words]]
+term = "significar"
+meaning = "to mean"
+accept = ["querer decir"]
+example = "¿Qué significa esta palabra?"
+example_en = "What does this word mean?"

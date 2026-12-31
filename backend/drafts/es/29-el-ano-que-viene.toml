@@ -1,0 +1,250 @@
+id = "es-29"
+order = 29
+level = "A2"
+title = "El año que viene"
+title_en = "Next year"
+can_do = "Talk about the future: plans, promises and predictions"
+
+[[words]]
+term = "el futuro"
+meaning = "the future"
+example = "Nadie conoce el futuro."
+example_en = "Nobody knows the future."
+
+[[words]]
+term = "el plan"
+meaning = "the plan"
+example = "¿Tienes planes para el verano?"
+example_en = "Do you have plans for the summer?"
+
+[[words]]
+term = "el sueño"
+meaning = "the dream"
+example = "Mi sueño es vivir cerca del mar."
+example_en = "My dream is to live near the sea."
+
+[[words]]
+term = "el deseo"
+meaning = "the wish"
+example = "Cada año pido el mismo deseo."
+example_en = "Every year I make the same wish."
+
+[[words]]
+term = "lograr"
+meaning = "to achieve, to manage to"
+accept = ["conseguir"]
+example = "¡Por fin lo logramos!"
+example_en = "We finally did it!"
+es_ES = { term = "conseguir hacerlo", example = "¡Por fin conseguimos hacerlo!", accept = ["lograrlo"] }
+
+[[words]]
+term = "algún día"
+meaning = "someday"
+accept = ["un día"]
+example = "Algún día voy a vivir en Japón."
+example_en = "Someday I'm going to live in Japan."
+
+[[words]]
+term = "el año que viene"
+meaning = "next year"
+accept = ["el próximo año"]
+example = "El año que viene cumplo treinta."
+example_en = "I turn thirty next year."
+
+[[words]]
+term = "dentro de un mes"
+meaning = "in a month, a month from now"
+accept = ["en un mes"]
+example = "La fiesta es dentro de un mes."
+example_en = "The party is in a month."
+
+[[words]]
+term = "seguro que"
+meaning = "I bet, surely"
+example = "Seguro que Pedro llega tarde."
+example_en = "I bet Pedro arrives late."
+
+[[words]]
+term = "el éxito"
+meaning = "the success"
+example = "La fiesta fue un éxito."
+example_en = "The party was a success."
+note = "Careful: it looks like \"exit\", but that is *la salida*."
+
+[[words]]
+term = "el riesgo"
+meaning = "the risk"
+example = "Es un riesgo, pero me gusta la idea."
+example_en = "It's a risk, but I like the idea."
+
+[[words]]
+term = "todo el mundo"
+meaning = "everybody"
+accept = ["todos"]
+example = "Todo el mundo conoce a Eva."
+example_en = "Everybody knows Eva."
+
+[[grammar]]
+title = "Hablaré, comeré, viviré"
+explanation = """
+One set of endings for all verbs, added to the **whole** verb: **-é, -ás, -á, -emos, -án**. \
+*Hablar**é**, comer**ás**, vivir**emos***. In everyday talk, people say *voy a hablar* for plans. \
+This form is for promises (*Te llamaré*), predictions (*Será un buen año*) and writing.
+"""
+examples = [
+  ["Te llamaré mañana.", "I'll call you tomorrow."],
+  ["Será un buen año.", "It will be a good year."],
+  ["Algún día viviremos cerca del mar.", "Someday we'll live near the sea."],
+]
+[grammar.es_ES]
+explanation = """
+One set of endings for all verbs, added to the **whole** verb: **-é, -ás, -á, -emos, -éis, -án**. \
+*Hablar**é**, comer**ás**, vivir**emos***. In everyday talk, people say *voy a hablar* for plans. \
+This form is for promises (*Te llamaré*), predictions (*Será un buen año*) and writing.
+"""
+
+[[grammar.practice]]
+sentence = "Yo te ___ mañana."
+options = ["llamaré", "llamé", "llamará"]
+answer = 0
+en = "I'll call you tomorrow."
+explain = "I, tomorrow → llamaré."
+
+[[grammar.practice]]
+sentence = "El año que viene mis hijos ___ en otra escuela."
+options = ["estudiarán", "estudiaron", "estudiará"]
+answer = 0
+en = "Next year my children will study at another school."
+explain = "They, next year → estudiarán."
+
+[[grammar.practice]]
+sentence = "¿Tú ___ a la fiesta de Eva?"
+options = ["irás", "irá", "iré"]
+answer = 0
+en = "Will you go to Eva's party?"
+explain = "You → irás."
+
+[[grammar]]
+title = "Tendré, haré, podré"
+explanation = """
+A few common verbs change before the ending: *tener* → **tendré**, *venir* → **vendré**, *poner* → \
+**pondré**, *salir* → **saldré**, *poder* → **podré**, *saber* → **sabré**, *querer* → **querré**, \
+*hacer* → **haré**, *decir* → **diré**. And *hay* becomes **habrá**: there will be.
+"""
+examples = [
+  ["¿Qué harás el año que viene?", "What will you do next year?"],
+  ["No podré venir el lunes.", "I won't be able to come on Monday."],
+  ["Habrá mucha gente.", "There will be a lot of people."],
+]
+
+[[grammar.practice]]
+sentence = "Mañana no ___ tiempo, lo siento."
+options = ["tendré", "teneré", "tuve"]
+answer = 0
+en = "I won't have time tomorrow, sorry."
+explain = "Tener → tendré."
+
+[[grammar.practice]]
+sentence = "¿Qué ___ ustedes el año que viene?"
+options = ["harán", "hacerán", "hicieron"]
+answer = 0
+en = "What will you all do next year?"
+explain = "Hacer → har-, several people → harán."
+es_ES = { sentence = "¿Qué ___ vosotros el año que viene?", options = ["haréis", "haceréis", "hicisteis"], explain = "Hacer → har-, several friends → haréis." }
+
+[[grammar.practice]]
+sentence = "El sábado que viene ___ una fiesta en el café."
+options = ["habrá", "haberá", "hubo"]
+answer = 0
+en = "There will be a party at the café next Saturday."
+explain = "Hay, in the future → habrá."
+
+[[grammar]]
+title = "If it rains…"
+explanation = """
+After **si** (if), use the **present**, never the future. The other half can be the future, *voy a…*, \
+the present or a command: *Si llueve, me quedaré en casa. Si tienes tiempo, llámame.*
+"""
+examples = [
+  ["Si llueve, me quedaré en casa.", "If it rains, I'll stay at home."],
+  ["Si tienes tiempo, llámame.", "If you have time, call me."],
+  ["Si trabajamos juntos, será más fácil.", "If we work together, it will be easier."],
+]
+
+[[grammar.practice]]
+sentence = "Si ___ temprano, veremos la película."
+options = ["llegas", "llegarás", "llegaste"]
+answer = 0
+en = "If you arrive early, we'll see the movie."
+explain = "After si, the present → llegas."
+
+[[grammar.practice]]
+sentence = "Si no llueve, ___ a la playa."
+options = ["iremos", "fuimos", "íbamos"]
+answer = 0
+en = "If it doesn't rain, we'll go to the beach."
+explain = "The other half can be the future → iremos."
+
+[[grammar.practice]]
+sentence = "Si ___ hambre, hay pan en la cocina."
+options = ["tienes", "tendrás", "tuviste"]
+answer = 0
+en = "If you're hungry, there's bread in the kitchen."
+explain = "After si, the present → tienes."
+
+[[phrases]]
+text = "El año que viene iré a Perú."
+en = "Next year I'll go to Peru."
+accept = ["Iré a Perú el año que viene.", "El próximo año iré a Perú.", "El año que viene voy a ir a Perú.", "El año que viene voy a Perú.", "El próximo año voy a ir a Perú.", "Voy a ir a Perú el año que viene."]
+
+[[phrases]]
+text = "Te llamaré esta noche."
+en = "I'll call you tonight."
+accept = ["Esta noche te llamaré.", "Te voy a llamar esta noche.", "Te llamo esta noche.", "Esta noche te llamo.", "Voy a llamarte esta noche."]
+
+[[phrases]]
+text = "Si llueve, me quedo en casa."
+en = "If it rains, I'll stay at home."
+accept = ["Si llueve, me quedaré en casa.", "Me quedo en casa si llueve.", "Me quedaré en casa si llueve.", "Si llueve, me voy a quedar en casa.", "Si llueve, voy a quedarme en casa."]
+
+[[phrases]]
+text = "Todo saldrá bien."
+en = "Everything will turn out fine."
+accept = ["Todo va a salir bien.", "Todo irá bien.", "Todo va a estar bien.", "Todo estará bien."]
+
+[[phrases]]
+text = "¿Qué harás mañana?"
+en = "What will you do tomorrow?"
+accept = ["¿Qué vas a hacer mañana?", "¿Qué hará mañana?", "¿Qué harás tú mañana?", "Mañana, ¿qué harás?", "¿Qué haces mañana?"]
+
+[[dialogue]]
+speaker = "Eva"
+text = "¡Son casi las doce! ¿Cuáles son sus deseos?"
+en = "It's almost midnight! What are your wishes?"
+es_ES = { text = "¡Son casi las doce! ¿Cuáles son vuestros deseos?" }
+
+[[dialogue]]
+speaker = "Pedro"
+text = "El año que viene llegaré siempre temprano."
+en = "Next year I'll always be on time."
+es_ES = { text = "El año que viene llegaré siempre pronto." }
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¡Seguro que no! Yo tendré mi propio programa en la radio."
+en = "I bet you won't! I'll have my own radio program."
+
+[[dialogue]]
+speaker = "Ana"
+text = "Y yo… algún día viviré en Japón."
+en = "And I… someday I'll live in Japan."
+
+[[dialogue]]
+speaker = "Carlos"
+text = "¿En Japón? ¡No me digas! ¿Y tú, Eva?"
+en = "In Japan? No way! And you, Eva?"
+
+[[dialogue]]
+speaker = "Eva"
+text = "No sé si habrá café el año que viene. Pero si estamos juntos, todo saldrá bien."
+en = "I don't know if there will be a café next year. But if we're together, everything will turn out fine."

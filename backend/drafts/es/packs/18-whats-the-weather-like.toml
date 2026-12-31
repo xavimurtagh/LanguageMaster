@@ -1,0 +1,129 @@
+id = "es-p18"
+order = 18
+after = 14
+level = "A2"
+title = "¿Qué tiempo hace?"
+title_en = "What's the weather like?"
+can_do = "Make small talk about the weather"
+
+[[words]]
+term = "el sol"
+meaning = "the sun"
+example = "Hoy hace sol."
+example_en = "It's sunny today."
+
+[[words]]
+term = "la lluvia"
+meaning = "the rain"
+example = "No me gusta la lluvia."
+example_en = "I don't like the rain."
+
+[[words]]
+term = "llover"
+meaning = "to rain"
+example = "Ayer llovió todo el día."
+example_en = "It rained all day yesterday."
+
+[[words]]
+term = "la nieve"
+meaning = "the snow"
+example = "Hay mucha nieve en la montaña."
+example_en = "There's a lot of snow on the mountain."
+
+[[words]]
+term = "nevar"
+meaning = "to snow"
+example = "En invierno nieva mucho aquí."
+example_en = "It snows a lot here in winter."
+
+[[words]]
+term = "el viento"
+meaning = "the wind"
+example = "Hoy hace mucho viento."
+example_en = "It's very windy today."
+
+[[words]]
+term = "la nube"
+meaning = "the cloud"
+example = "No hay nubes en el cielo."
+example_en = "There are no clouds in the sky."
+
+[[words]]
+term = "hace calor"
+meaning = "it's hot (weather)"
+example = "En agosto hace mucho calor."
+example_en = "It's very hot in August."
+
+[[words]]
+term = "hace frío"
+meaning = "it's cold (weather)"
+example = "Hace frío. ¿Dónde está mi abrigo?"
+example_en = "It's cold. Where's my coat?"
+
+[[words]]
+term = "el cielo"
+meaning = "the sky"
+example = "El cielo está muy azul."
+example_en = "The sky is very blue."
+
+[[words]]
+term = "la tormenta"
+meaning = "the storm"
+example = "No dormí por la tormenta."
+example_en = "I didn't sleep because of the storm."
+
+[[words]]
+term = "la estrella"
+meaning = "the star"
+example = "Me gusta mirar las estrellas."
+example_en = "I like looking at the stars."
+
+[[words]]
+term = "la luna"
+meaning = "the moon"
+example = "La luna está muy grande esta noche."
+example_en = "The moon is very big tonight."
+
+[[words]]
+term = "el paraguas"
+meaning = "the umbrella"
+accept = ["la sombrilla"]
+example = "Mi paraguas está roto."
+example_en = "My umbrella is broken."
+
+[[words]]
+term = "el grado"
+meaning = "the degree"
+example = "Hoy estamos a treinta grados."
+example_en = "It's thirty degrees today."
+
+[[words]]
+term = "mojado"
+meaning = "wet"
+example = "Mis zapatos están mojados."
+example_en = "My shoes are wet."
+
+[[words]]
+term = "seco"
+meaning = "dry"
+example = "La toalla está seca."
+example_en = "The towel is dry."
+
+[[words]]
+term = "el aire"
+meaning = "the air"
+example = "El aire de la montaña es muy bueno."
+example_en = "The mountain air is very good."
+
+[[words]]
+term = "fresco"
+meaning = "cool; fresh"
+example = "Por la noche hace fresco."
+example_en = "It's cool at night."
+
+[[words]]
+term = "tomar el sol"
+meaning = "to sunbathe"
+accept = ["asolearse", "tomar sol"]
+example = "Me gusta tomar el sol en la playa."
+example_en = "I like sunbathing on the beach."

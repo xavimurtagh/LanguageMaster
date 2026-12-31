@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     # card. Off: the app says Kai comes later and everything else works.
     kai: bool = False
 
+    # Show what is written but not published yet (backend/drafts, docs/COURSE_PLAN.md): to try
+    # new units and stories on your own computer. Never in production.
+    drafts: bool = False
+
     # Any OpenAI-compatible chat endpoint: Ollama (default), vLLM, Groq, OpenRouter...
     llm_base_url: str = "http://localhost:11434/v1"
     llm_api_key: str = ""

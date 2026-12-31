@@ -1,0 +1,131 @@
+id = "es-p27"
+order = 27
+after = 19
+level = "A2"
+title = "El mundo"
+title_en = "The world"
+can_do = "Talk about countries and where people are from"
+
+[[words]]
+term = "el mundo"
+meaning = "the world"
+example = "Queremos viajar por el mundo."
+example_en = "We want to travel around the world."
+
+[[words]]
+term = "la capital"
+meaning = "the capital"
+example = "Lima es la capital de Perú."
+example_en = "Lima is the capital of Peru."
+
+[[words]]
+term = "el norte"
+meaning = "the north"
+example = "Vivimos en el norte del país."
+example_en = "We live in the north of the country."
+
+[[words]]
+term = "el sur"
+meaning = "the south"
+example = "En el sur hace más calor."
+example_en = "It's hotter in the south."
+
+[[words]]
+term = "el este"
+meaning = "the east"
+accept = ["el oriente"]
+example = "El sol sale por el este."
+example_en = "The sun rises in the east."
+
+[[words]]
+term = "el oeste"
+meaning = "the west"
+accept = ["el occidente", "el poniente"]
+example = "El tren va al oeste."
+example_en = "The train goes west."
+
+[[words]]
+term = "la frontera"
+meaning = "the border"
+example = "La frontera está muy cerca."
+example_en = "The border is very near."
+
+[[words]]
+term = "la bandera"
+meaning = "the flag"
+example = "La bandera de Perú es roja y blanca."
+example_en = "The flag of Peru is red and white."
+
+[[words]]
+term = "la costumbre"
+meaning = "the custom, the habit"
+example = "Es una costumbre de mi país."
+example_en = "It's a custom in my country."
+
+[[words]]
+term = "la cultura"
+meaning = "the culture"
+example = "Me gusta conocer otras culturas."
+example_en = "I like getting to know other cultures."
+
+[[words]]
+term = "extranjero"
+meaning = "foreign"
+example = "Tenemos muchos clientes extranjeros."
+example_en = "We have a lot of foreign customers."
+
+[[words]]
+term = "inglés"
+meaning = "English"
+example = "¿Hablan ustedes inglés?"
+example_en = "Do you all speak English?"
+es_ES = { example = "¿Habláis inglés?" }
+
+[[words]]
+term = "francés"
+meaning = "French"
+example = "El vino francés es muy caro."
+example_en = "French wine is very expensive."
+
+[[words]]
+term = "alemán"
+meaning = "German"
+example = "¿Has probado la cerveza alemana?"
+example_en = "Have you ever tried German beer?"
+
+[[words]]
+term = "italiano"
+meaning = "Italian"
+example = "Vamos a un restaurante italiano."
+example_en = "Let's go to an Italian restaurant."
+
+[[words]]
+term = "chino"
+meaning = "Chinese"
+example = "Mis vecinos son chinos."
+example_en = "My neighbors are Chinese."
+
+[[words]]
+term = "japonés"
+meaning = "Japanese"
+example = "Ana estudia japonés."
+example_en = "Ana studies Japanese."
+
+[[words]]
+term = "estadounidense"
+meaning = "American (from the US)"
+accept = ["americano", "norteamericano", "gringo"]
+example = "Mi novio es estadounidense."
+example_en = "My boyfriend is American."
+
+[[words]]
+term = "argentino"
+meaning = "Argentinian"
+example = "Somos argentinos, de Buenos Aires."
+example_en = "We're Argentinian, from Buenos Aires."
+
+[[words]]
+term = "peruano"
+meaning = "Peruvian"
+example = "Lucía y Sofía son peruanas."
+example_en = "Lucía and Sofía are Peruvian."

@@ -1,0 +1,138 @@
+id = "es-p02"
+order = 2
+after = 4
+level = "A1"
+title = "La gente"
+title_en = "People"
+can_do = "Say who people are to you"
+
+[[words]]
+term = "el hombre"
+meaning = "the man"
+example = "El hombre está cansado."
+example_en = "The man is tired."
+
+[[words]]
+term = "la mujer"
+meaning = "the woman"
+accept = ["la señora"]
+example = "La mujer es de Lima."
+example_en = "The woman is from Lima."
+
+[[words]]
+term = "el niño"
+meaning = "the boy, the child"
+accept = ["el chico", "el nene"]
+example = "El niño está muy contento."
+example_en = "The boy is very happy."
+
+[[words]]
+term = "la niña"
+meaning = "the girl (a child)"
+accept = ["la chica", "la nena"]
+example = "La niña se llama Sara."
+example_en = "The girl's name is Sara."
+
+[[words]]
+term = "el chico"
+meaning = "the boy, the guy"
+accept = ["el muchacho", "el joven"]
+example = "El chico es mexicano."
+example_en = "The guy is Mexican."
+
+[[words]]
+term = "la chica"
+meaning = "the girl, the young woman"
+accept = ["la muchacha", "la joven"]
+example = "La chica es mi hermana."
+example_en = "The girl is my sister."
+
+[[words]]
+term = "el amigo"
+meaning = "the friend (a man)"
+example = "Pedro es mi amigo."
+example_en = "Pedro is my friend."
+
+[[words]]
+term = "la amiga"
+meaning = "the friend (a woman)"
+example = "Ana es una amiga."
+example_en = "Ana is a friend."
+
+[[words]]
+term = "el señor"
+meaning = "the gentleman; sir, Mr"
+example = "Buenos días, señor."
+example_en = "Good morning, sir."
+
+[[words]]
+term = "la señora"
+meaning = "the lady; madam, Mrs"
+example = "Buenas tardes, señora."
+example_en = "Good afternoon, madam."
+
+[[words]]
+term = "el bebé"
+meaning = "the baby"
+example = "El bebé está bien."
+example_en = "The baby is fine."
+
+[[words]]
+term = "el novio"
+meaning = "the boyfriend"
+accept = ["el pololo", "el enamorado"]
+example = "Tengo novio."
+example_en = "I have a boyfriend."
+
+[[words]]
+term = "la novia"
+meaning = "the girlfriend"
+accept = ["la polola", "la enamorada"]
+example = "Mi novia es de Colombia."
+example_en = "My girlfriend is from Colombia."
+
+[[words]]
+term = "el esposo"
+meaning = "the husband"
+example = "Mi esposo se llama Diego."
+example_en = "My husband's name is Diego."
+es_ES = { term = "el marido", example = "Mi marido se llama Diego." }
+
+[[words]]
+term = "la esposa"
+meaning = "the wife"
+accept = ["la mujer"]
+example = "Tu esposa es muy simpática."
+example_en = "Your wife is very nice."
+
+[[words]]
+term = "la persona"
+meaning = "the person"
+example = "Eres una buena persona."
+example_en = "You're a good person."
+
+[[words]]
+term = "el tío"
+meaning = "the uncle"
+example = "Mi tío tiene dos hijos."
+example_en = "My uncle has two children."
+es_ES = { note = "In Spain, *tío* is also slang for \"guy\" or \"mate\"." }
+
+[[words]]
+term = "la prima"
+meaning = "the cousin (a woman)"
+example = "Mi prima es de Cuba."
+example_en = "My cousin is from Cuba."
+
+[[words]]
+term = "los padres"
+meaning = "the parents"
+accept = ["los papás"]
+example = "Mis padres están muy bien."
+example_en = "My parents are very well."
+
+[[words]]
+term = "el nombre"
+meaning = "the name"
+example = "Tu nombre es muy bonito."
+example_en = "Your name is very pretty."
