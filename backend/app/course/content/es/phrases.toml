@@ -397,7 +397,7 @@ en = "Make yourself at home."
 words = [["Esta", "this"], ["es", "is"], ["tu", "your"], ["casa.", "house"]]
 cue = "Your friend sits on the edge of the sofa and doesn't dare move."
 swaps = [["Esta es mi casa.", "This is my house."]]
-note = "Literally \"this is your house\". In Mexico *mi casa* can even mean *your* house, as an invitation."
+note = "Literally \"this is your house\". In Mexico, someone who says *tu casa* may even mean *their own* house: you're always welcome."
 picture = { art = "home", who = ["Eva", "Diego"], mood = "happy", shows = ["house-with-garden", "red-heart"] }
 es_ES = { text = "Estás en tu casa.", words = [["Estás", "you are"], ["en", "in"], ["tu", "your"], ["casa.", "house"]] }
 
@@ -1334,13 +1334,13 @@ picture = { art = "street", who = ["Luis"], mood = "tired", shows = ["sun", "hot
 
 [[sets.phrases]]
 id = "es-f14-06"
-text = "Me lo pasé muy bien."
+text = "La pasé muy bien."
 en = "I had a great time."
-words = [["Me", "myself"], ["lo", "it"], ["pasé", "I passed"], ["muy", "very"], ["bien.", "well"]]
+words = [["La", "it"], ["pasé", "I passed"], ["muy", "very"], ["bien.", "well"]]
 cue = "You danced until they turned off the lights."
-swaps = [["¡Pásalo bien!", "Have fun!"]]
+swaps = [["¡Pásala bien!", "Have fun!"]]
 picture = { art = "party", time = "night", who = ["Sofía", "Carlos"], mood = "happy", shows = ["mirror-ball", "woman-dancing"] }
-es_ES = { text = "Me lo he pasado muy bien.", words = [["Me", "myself"], ["lo", "it"], ["he", "I have"], ["pasado", "passed"], ["muy", "very"], ["bien.", "well"]] }
+es_ES = { text = "Me lo he pasado muy bien.", words = [["Me", "myself"], ["lo", "it"], ["he", "I have"], ["pasado", "passed"], ["muy", "very"], ["bien.", "well"]], swaps = [["¡Pásalo bien!", "Have fun!"]] }
 
 [[sets.phrases]]
 id = "es-f14-07"
