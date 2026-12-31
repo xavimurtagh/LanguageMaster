@@ -953,6 +953,16 @@ def kana_lesson(set_id: str, seed: int = 0) -> list[dict]:
                    if k in known and k not in _NOT_A_SOUND]
     pool_kana = [k for k, _ in sounds] + [k for k, _ in same_script]
     pool_roma = [r for _, r in sounds] + [r for _, r in same_script]
+    sound = {k: r for k, r in [*same_script, *sounds]}
+
+    def others(k: str) -> list[dict]:
+        """Wrong characters to choose from: never two that sound the same (お and を, じ and ぢ)."""
+        one_each: dict[str, str] = {}
+        for x in pool_kana:
+            one_each.setdefault(sound[x], x)
+        pool = [x for r, x in one_each.items() if r != sound[k]]
+        return [{"text": x, "lang": "ja", "roma": None} for x in _pick(ctx, pool, [k])]
+
     quiz = sounds if len(sounds) <= 10 else ctx.rng.sample(sounds, 10)
     drills = []
     for k, r in quiz:
@@ -963,15 +973,13 @@ def kana_lesson(set_id: str, seed: int = 0) -> list[dict]:
         drills.append(_choose(
             ctx, "listening", "Which one did you hear?",
             {"text": None, "lang": "ja", "audio": k, "roma": None},
-            {"text": k, "lang": "ja", "roma": None},
-            [{"text": x, "lang": "ja", "roma": None} for x in _pick(ctx, pool_kana, [k])], term=k,
+            {"text": k, "lang": "ja", "roma": None}, others(k), term=k,
         ))
     ctx.rng.shuffle(drills)
     for k, r in quiz[: min(6, len(quiz))]:
         drills.append(_choose(
             ctx, "kana", f"Find “{r}”", _en(r),
-            {"text": k, "lang": "ja", "roma": None},
-            [{"text": x, "lang": "ja", "roma": None} for x in _pick(ctx, pool_kana, [k])], term=k,
+            {"text": k, "lang": "ja", "roma": None}, others(k), term=k,
         ))
     out.extend(drills)
 

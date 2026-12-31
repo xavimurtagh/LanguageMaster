@@ -78,8 +78,24 @@ def _kakasi():
     return pykakasi.kakasi()
 
 
+# Sounds from other languages, which the converter reads letter by letter (てぃ as "tei").
+_FOREIGN = {"てぃ": "ti", "でぃ": "di", "とぅ": "tu", "どぅ": "du", "うぃ": "wi", "うぇ": "we", "うぉ": "wo",
+            "ふぁ": "fa", "ふぃ": "fi", "ふぇ": "fe", "ふぉ": "fo", "しぇ": "she", "じぇ": "je", "ちぇ": "che",
+            "ゔぁ": "va", "ゔぃ": "vi", "ゔぇ": "ve", "ゔぉ": "vo", "ゔ": "vu"}
+_FOREIGN_RE = re.compile(f"(っ?)({'|'.join(_FOREIGN)})(ー*)")
+
+
 def _romaji(hira: str) -> str:
-    return "".join(item["hepburn"] for item in _kakasi().convert(hira))
+    out, at = [], 0
+    for m in _FOREIGN_RE.finditer(hira):
+        roma = _FOREIGN[m.group(2)]
+        out += [_plain_romaji(hira[at:m.start()]), roma[0] if m.group(1) else "", roma, roma[-1] * len(m.group(3))]
+        at = m.end()
+    return "".join([*out, _plain_romaji(hira[at:])])
+
+
+def _plain_romaji(hira: str) -> str:
+    return "".join(item["hepburn"] for item in _kakasi().convert(hira)) if hira else ""
 
 
 @dataclass(frozen=True)

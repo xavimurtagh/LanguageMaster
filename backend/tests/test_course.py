@@ -746,6 +746,26 @@ def test_romaji_spacing_of_short_words_and_set_phrases(text, roma):
     assert ja_romaji(text) == roma
 
 
+@pytest.mark.parametrize("text,roma", [
+    ("パーティー", "paatii"), ("ファイル", "fairu"), ("ウィスキー", "wisukii"), ("スパゲッティ", "supagetti"),
+    ("チェック", "chekku"), ("ディナー", "dinaa"), ("パーティーに 来る？", "paatii ni kuru?"),
+])
+def test_romaji_of_sounds_from_other_languages(text, roma):
+    assert ja_romaji(text) == roma
+    assert check("ja", roma, [text])["verdict"] == "correct"
+
+
+@pytest.mark.parametrize("set_id", kana.SET_IDS)
+def test_kana_choices_never_sound_the_same(set_id):
+    sound = {k: r for s in kana.SETS for k, r in s[3]}
+    for seed in range(40):
+        for i in exercises.kana_lesson(set_id, seed):
+            if i["kind"] == "choose":
+                texts = [c["text"] for c in i["choices"]]
+                heard = [sound.get(t, t) for t in texts]
+                assert len(texts) >= 3 and len(set(heard)) == len(heard), i
+
+
 def _said(piece: dict) -> str:
     text = "".join(s["furi"] or s["t"] for s in piece["ruby"]) if piece.get("ruby") else piece["text"]
     return re.sub(r"[\s、。？！「」]", "", text)
