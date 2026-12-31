@@ -4,6 +4,7 @@ Content is written once and reviewed - not generated per learner - so the free
 course costs nothing to run beyond serving files and cached audio.
 """
 
+import re
 import tomllib
 from functools import lru_cache
 from pathlib import Path
@@ -19,6 +20,16 @@ CONTENT_DIR = Path(__file__).parent / "content"
 # Written and checked, but not switched on: the same folders as content/ (docs/COURSE_PLAN.md).
 # Read only with LM_DRAFTS=true, to try them. Moving a file into content/ publishes it.
 DRAFTS_DIR = Path(__file__).resolve().parents[2] / "drafts"
+
+_made: list = []
+
+
+def made_once(make):
+    """Kept once made, like lru_cache, until the drafts are switched on or off. For anything
+    worked out from the course files."""
+    _made.append(lru_cache(maxsize=None)(make))
+    return _made[-1]
+
 
 # Override tables a course file may use, by the variant they belong to.
 _OVERRIDE_KEYS = {v.content_key for vs in VARIANTS.values() for v in vs if v.content_key}
@@ -334,6 +345,42 @@ class Pack(Overridable):
     variant: str | None = Field(default=None, exclude=True)  # set when resolved
 
 
+class Sentence(Overridable):
+    """A line people really say, for Review: short, everyday, one new word at most. What it shows
+    of word order and verbs is its frame, in [brackets]."""
+
+    text: str
+    en: str
+    family: str  # the sentences it belongs with: a pattern, or a moment of the day
+    said: int  # times in 15 million lines of film and series subtitles (docs/COURSE_PLAN.md)
+    when: str = ""  # shown with the English, when that alone would not tell what to say
+    new: list[tuple[str, str]] = Field(default_factory=list)  # a word met here first, and its meaning
+    accept: list[str] = Field(default_factory=list)  # other right answers
+    after: int = 0  # the order of the unit that comes before it; from its file
+
+    @property
+    def plain(self) -> str:
+        return self.text.replace("[", "").replace("]", "")
+
+    @property
+    def pieces(self) -> list[dict]:
+        """The line in pieces, its frame marked."""
+        return [{"t": t, **({"mark": True} if i % 2 else {})}
+                for i, t in enumerate(re.split(r"[\[\]]", self.text)) if t]
+
+
+class SentenceFile(BaseModel):
+    after: int
+    sentences: list[Sentence] = Field(min_length=1)
+
+
+class Family(BaseModel):
+    id: str
+    title: str | None = None  # the pattern, "Tengo que …"; none for a moment of the day
+    title_en: str
+    note: str = ""
+
+
 class Reply(Overridable):
     """What you may hear back. Only to understand, so it can go further than the phrase."""
 
@@ -404,7 +451,7 @@ def _read(lang: str, pattern: str) -> list[dict]:
     return out
 
 
-@lru_cache(maxsize=None)
+@made_once
 def _authored(lang: str) -> tuple[Unit, ...]:
     """The course files as written, overrides not applied."""
     out = [Unit.model_validate(data) for data in _read(lang, "[0-9]*.toml")]
@@ -413,7 +460,7 @@ def _authored(lang: str) -> tuple[Unit, ...]:
 
 
 # What a learner might type for an item, used to accept the other variant's words.
-_ANSWER_FIELDS = {"Word": ("term", "accept"), "Phrase": ("text", "accept"), "BookPhrase": ("text", "accept")}
+_ANSWER_FIELDS = {"Word": ("term", "accept"), "Phrase": ("text", "accept"), "BookPhrase": ("text", "accept"), "Sentence": ("text", "accept")}
 
 
 def _answers(model: type[BaseModel], data: dict) -> list[str]:
@@ -442,7 +489,7 @@ def _resolve(item, variant: Variant, others: tuple[Variant, ...]):
     return type(item).model_validate({**mine, "other_forms": other_forms})
 
 
-@lru_cache(maxsize=None)
+@made_once
 def units(lang: str, variant: str | None = None) -> tuple[Unit, ...]:
     """The course for a language, in the learner's variant (the default if None)."""
     authored = _authored(lang)
@@ -464,7 +511,7 @@ def unit(unit_id: str, variant: str | None = None) -> Unit | None:
     return next((u for u in units(lang, variant) if u.id == unit_id), None)
 
 
-@lru_cache(maxsize=None)
+@made_once
 def stories(lang: str, variant: str | None = None) -> tuple[Story, ...]:
     """The picture stories of a course, in the order of the units they follow."""
     out = _in_variant(Story, lang, "stories/*.toml", variant)
@@ -481,13 +528,13 @@ def _in_variant(model: type[Overridable], lang: str, pattern: str, variant: str 
     return [_resolve(i, v, others).model_copy(update={"variant": v.code}) for i in items]
 
 
-@lru_cache(maxsize=None)
+@made_once
 def packs(lang: str, variant: str | None = None) -> tuple[Pack, ...]:
     """The word packs of a course, in order. None is in the course yet, only among the drafts."""
     return tuple(sorted(_in_variant(Pack, lang, "packs/*.toml", variant), key=lambda p: p.order))
 
 
-@lru_cache(maxsize=None)
+@made_once
 def phrasebook(lang: str, variant: str | None = None) -> tuple[BookSection, ...]:
     """The survival phrasebook, section by section; empty for a course without one."""
     v = find_variant(lang, variant)
@@ -498,7 +545,7 @@ def phrasebook(lang: str, variant: str | None = None) -> tuple[BookSection, ...]
     return tuple(s.model_copy(update={"phrases": _resolve(s.phrases, v, others)}) for s in sections)
 
 
-@lru_cache(maxsize=None)
+@made_once
 def sounds(lang: str, variant: str | None = None) -> tuple[SoundCard, ...]:
     """The sound cards of a course, in the order they are needed."""
     v = find_variant(lang, variant)
@@ -507,11 +554,27 @@ def sounds(lang: str, variant: str | None = None) -> tuple[SoundCard, ...]:
     return tuple(_resolve(cards, v, others) if v else cards)
 
 
+@made_once
+def sentences(lang: str, variant: str | None = None) -> tuple[Sentence, ...]:
+    """The sentences for Review, in the order they are met. A language without any has none."""
+    v = find_variant(lang, variant)
+    others = tuple(o for o in variants(lang) if v and o.code != v.code)
+    files = sorted((SentenceFile.model_validate(d) for d in _read(lang, "sentences/[0-9]*.toml")), key=lambda f: f.after)
+    out = [s.model_copy(update={"after": f.after}) for f in files for s in f.sentences]
+    return tuple(_resolve(out, v, others) if v else out)
+
+
+@made_once
+def families(lang: str) -> dict[str, Family]:
+    found = [Family.model_validate(f) for data in _read(lang, "sentences/families.toml") for f in data["families"]]
+    return {f.id: f for f in found}
+
+
 def try_drafts(on: bool = True) -> None:
     """Read the drafts as part of the course, or stop: for the plan tool and the tests."""
     settings.drafts = on
-    for loaded in (_authored, units, stories, packs, phrasebook, sounds):
-        loaded.cache_clear()
+    for made in _made:
+        made.cache_clear()
 
 
 def story_unit(story: Story) -> Unit:

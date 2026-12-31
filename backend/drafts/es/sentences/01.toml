@@ -1,0 +1,26 @@
+# Sentences people really say, for Review once unit 1 is done. One new word at most in each
+# (`new`), or a set phrase learned whole. `said`: times in 15 million lines of film and series
+# subtitles, as a whole line or inside one (docs/COURSE_PLAN.md). [Brackets] mark the frame.
+after = 1
+sentences = [
+  { text = "Está bien.", en = "That's fine.", family = "yes", said = 44742, new = [["bien", "well, fine"]] },
+  { text = "Me voy.", en = "I'm off.", family = "bye", said = 15476, new = [["voy", "I go (ir)"]] },
+  { text = "¿Por qué no?", en = "Why not?", family = "yes", said = 48528, when = "Someone suggests a coffee.", new = [["no", "no, not"], ["qué", "what"]] },
+  { text = "¿Qué tal?", en = "How's it going?", family = "hello", said = 14297, new = [["tal", "such; in ¿qué tal?, how"]] },
+  { text = "De acuerdo.", en = "All right, agreed.", family = "yes", said = 31544, new = [["acuerdo", "agreement (el acuerdo)"]], accept = ["Está bien."], es_ES = { text = "Vale.", new = [["vale", "OK"]] } },
+  { text = "Buena suerte.", en = "Good luck.", family = "bye", said = 4233, new = [["suerte", "luck (la suerte)"]], accept = ["Que tengas suerte."] },
+  { text = "¿Todo bien?", en = "Everything OK?", family = "hello", said = 3783, new = [["todo", "all, everything"]] },
+  { text = "Por supuesto.", en = "Of course.", family = "yes", said = 20214, new = [["supuesto", "in por supuesto, of course"]], accept = ["Claro.", "Desde luego."] },
+  { text = "Ahora no.", en = "Not now.", family = "no", said = 8471, new = [["ahora", "now"]] },
+  { text = "De nada.", en = "You're welcome.", family = "thanks", said = 7370 },
+  { text = "Creo que no.", en = "I don't think so.", family = "no", said = 4890, new = [["creo", "I think (creer)"]], accept = ["Me parece que no.", "No creo.", "Yo no lo creo."] },
+  { text = "Muchas gracias.", en = "Thank you very much.", family = "thanks", said = 6315 },
+  { text = "Todavía no.", en = "Not yet.", family = "no", said = 6695, new = [["todavía", "still, yet"]], accept = ["Aún no."] },
+  { text = "Muy amable.", en = "That's very kind.", family = "thanks", said = 4820, new = [["amable", "kind"], ["muy", "very"]] },
+  { text = "Tengo que irme.", en = "I have to go.", family = "bye", said = 2756, new = [["irme", "to leave (irse)"], ["tengo", "I have (tener)"]], accept = ["Me tengo que ir."] },
+  { text = "Claro que no.", en = "Of course not.", family = "no", said = 3856, new = [["claro", "clear; of course"]], accept = ["Por supuesto que no."] },
+  { text = "Me alegro de verte.", en = "It's good to see you.", family = "hello", said = 1038, new = [["alegro", "I'm glad (alegrarse)"], ["verte", "to see you (ver)"]], accept = ["Qué bueno verte."] },
+  { text = "Hasta mañana.", en = "See you tomorrow.", family = "bye", said = 2425, accept = ["Nos vemos mañana."] },
+  { text = "Gracias por venir.", en = "Thanks for coming.", family = "thanks", said = 1031, new = [["venir", "to come"]] },
+  { text = "¿Cómo te va?", en = "How are things?", family = "hello", said = 945, new = [["va", "it goes (ir)"]] },
+]

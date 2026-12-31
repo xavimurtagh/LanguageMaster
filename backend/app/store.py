@@ -118,6 +118,7 @@ CREATE TABLE IF NOT EXISTS course_settings (
     variant TEXT,
     gift_unit TEXT,                    -- the free unit of a learner placed past the free ones, once used
     goal TEXT,                         -- why they learn: course/goals.py
+    pace TEXT,                         -- new review cards a day: course/deck.py
     updated_at TEXT NOT NULL,
     PRIMARY KEY (user_id, language)
 );
@@ -160,6 +161,7 @@ CREATE TABLE IF NOT EXISTS decks (
 );
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards (user_id, language, due);
 CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews (user_id, language, reviewed_at);
+CREATE INDEX IF NOT EXISTS idx_reviews_card ON reviews (card_id);
 """
 
 _MIGRATIONS = [
@@ -177,6 +179,8 @@ _MIGRATIONS = [
     "ALTER TABLE cards ADD COLUMN feed TEXT",  # "new" or "known", until its first review here
     "ALTER TABLE cards ADD COLUMN let_in_at TEXT",
     "ALTER TABLE lessons ADD COLUMN helped INTEGER",
+    "ALTER TABLE course_settings ADD COLUMN pace TEXT",
+    "ALTER TABLE cards ADD COLUMN given_at TEXT",  # when the course gave it, a few a day (see Store.give)
 ]
 
 _USER_TABLES = [
@@ -188,6 +192,9 @@ _USER_TABLES = [
 # of thousands must not become a day of thousands.
 FEED = {"new": 10, "known": 20}
 FEED_REST = timedelta(hours=18)  # between two lots; a day, for someone who reviews a bit earlier than yesterday
+# With this many cards already due, the course gives no new ones: first the old ones, in peace.
+ENOUGH = 40
+LEARN_AHEAD = timedelta(minutes=20)  # a card still being learned may come back this much early
 WAITING = "9999-12-31T00:00:00+00:00"  # `due` of a card not let in yet
 
 FSRS_STATE_REVIEW = 2  # py-fsrs State.Review: the card has graduated from learning
@@ -548,15 +555,29 @@ class Store:
         language: str,
         now: datetime | None = None,
         limit: int = 20,
+        ahead: bool = False,
     ) -> list[dict]:
-        now_iso = (now or datetime.now(timezone.utc)).isoformat()
+        """The cards to review now, with how each has gone so far (`knew`: times remembered, `last`:
+        the latest grade). `ahead`: instead, the course's own cards still being learned today."""
+        now = now or datetime.now(timezone.utc)
+        until = now + LEARN_AHEAD if ahead else now
         with self._conn() as conn:
             rows = conn.execute(
-                """SELECT id, term, reading, meaning_en, example, due, image, sound FROM cards
-                   WHERE user_id=? AND language=? AND due<=? ORDER BY due, id LIMIT ?""",
-                (user_id, language, now_iso, limit),
+                f"""SELECT id, term, reading, meaning_en, example, due, image, sound, deck_id,
+                          (SELECT count(*) FROM reviews r WHERE r.card_id=cards.id AND r.rating>=3) AS knew,
+                          (SELECT rating FROM reviews r WHERE r.card_id=cards.id ORDER BY r.id DESC LIMIT 1) AS last
+                   FROM cards WHERE user_id=? AND language=? AND due<=?
+                   {"AND deck_id IS NULL AND json_extract(fsrs_json, '$.state')<>?" if ahead else ""}
+                   ORDER BY due, id LIMIT ?""",
+                (user_id, language, until.isoformat(), *([FSRS_STATE_REVIEW] if ahead else []), limit),
             ).fetchall()
         return [dict(r) for r in rows]
+
+    def due_count(self, user_id: str, language: str) -> int:
+        with self._conn() as conn:
+            return conn.execute(
+                "SELECT count(*) FROM cards WHERE user_id=? AND language=? AND due<=?", (user_id, language, _now_iso())
+            ).fetchone()[0]
 
     def grade_card(self, card_id: int, rating: int, user_id: str) -> str | None:
         """Apply an FSRS review; returns the new due date, or None if the card
@@ -589,6 +610,77 @@ class Store:
                 (user_id, language, WAITING, limit),
             ).fetchall()
         return [dict(r) for r in rows]
+
+    # -- cards from the course -------------------------------------------------
+
+    def give(
+        self, user_id: str, language: str, cards: list[tuple[str, str | None, str, str]], per_day: int,
+        more: int = 0, now: datetime | None = None,
+    ) -> int:
+        """Today's new cards from the course: the first of `cards` (term, reading, meaning, example)
+        they don't have, once a day, and fewer when some of their own are still unseen.
+        `more`: the learner asked for that many now."""
+        now = now or datetime.now(timezone.utc)
+        args = (user_id, language)
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")  # two pages at once must not each give a day's worth
+            if not more:
+                last = conn.execute("SELECT max(given_at) FROM cards WHERE user_id=? AND language=?", args).fetchone()[0]
+                if last and datetime.fromisoformat(last) > now - FEED_REST:
+                    return 0
+                due, unseen = conn.execute(
+                    """SELECT count(*), coalesce(sum(deck_id IS NULL
+                                AND NOT EXISTS (SELECT 1 FROM reviews r WHERE r.card_id=cards.id)), 0)
+                       FROM cards WHERE user_id=? AND language=? AND due<=?""", (*args, now.isoformat()),
+                ).fetchone()
+                if due >= ENOUGH:
+                    return 0
+            room = more or max(0, per_day - unseen)
+            have = {r[0] for r in conn.execute("SELECT term_key FROM cards WHERE user_id=? AND language=?", args)}
+            rows, blank = [], scheduler.new_card_state()  # one for all: py-fsrs waits a millisecond for each new id
+            for term, reading, meaning, example in cards:
+                if len(rows) >= room:
+                    break
+                key = term_key(term, language)
+                if key in have:
+                    continue
+                have.add(key)
+                state = {**blank, "card_id": blank["card_id"] + len(rows), "due": now.isoformat()}
+                rows.append((user_id, language, term, key, reading, meaning, example, json.dumps(state),
+                             now.isoformat(), now.isoformat(), now.isoformat()))
+            conn.executemany(
+                """INSERT OR IGNORE INTO cards (user_id, language, term, term_key, reading, meaning_en, example,
+                                      fsrs_json, due, created_at, given_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                rows,
+            )
+        return len(rows)
+
+    def learned(self, user_id: str, language: str) -> list[dict]:
+        """Every card that isn't from their own deck and has been answered: its text and how it went."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT c.term, sum(r.rating>=3) AS knew,
+                          (SELECT rating FROM reviews l WHERE l.card_id=c.id ORDER BY l.id DESC LIMIT 1) AS last
+                   FROM cards c JOIN reviews r ON r.card_id=c.id
+                   WHERE c.user_id=? AND c.language=? AND c.deck_id IS NULL GROUP BY c.id ORDER BY max(r.id) DESC""",
+                (user_id, language),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_pace(self, user_id: str, language: str) -> str | None:
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT pace FROM course_settings WHERE user_id=? AND language=?", (user_id, language)
+            ).fetchone()
+        return row["pace"] if row else None
+
+    def set_pace(self, user_id: str, language: str, pace: str) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                """INSERT INTO course_settings (user_id, language, pace, updated_at) VALUES (?,?,?,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET pace=excluded.pace, updated_at=excluded.updated_at""",
+                (user_id, language, pace, _now_iso()),
+            )
 
     # -- the learner's own Anki decks ----------------------------------------
 
@@ -693,11 +785,13 @@ class Store:
         return {r[0] for r in had if r[0]} - {r[0] for r in left}
 
     def practice_terms(self, user_id: str, language: str, limit: int = 6) -> list[str]:
-        """Deck words worth meeting again in reading: due ones first, then newest."""
+        """Deck words worth meeting again in reading: due ones first, then newest. No whole sentences:
+        a new text can't be woven around those."""
         now_iso = _now_iso()
         with self._conn() as conn:
             rows = conn.execute(
                 """SELECT term FROM cards WHERE user_id=? AND language=? AND due<?
+                     AND substr(term, -1) NOT IN ('.', '?', '!', '。', '？', '！')
                    ORDER BY (due<=?) DESC, id DESC LIMIT ?""",
                 (user_id, language, WAITING, now_iso, limit),
             ).fetchall()

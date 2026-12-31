@@ -1,0 +1,32 @@
+# Sentences people really say, for Review once unit 2 is done. One new word at most in each
+# (`new`), or a set phrase learned whole. `said`: times in 15 million lines of film and series
+# subtitles, as a whole line or inside one (docs/COURSE_PLAN.md). [Brackets] mark the frame.
+after = 2
+sentences = [
+  { text = "Eso es.", en = "That's it.", family = "right", said = 58371, new = [["eso", "that"]] },
+  { text = "A ver…", en = "Let's see …", family = "talk", said = 31165, new = [["a", "to"]] },
+  { text = "Así es.", en = "That's right.", family = "right", said = 12492, new = [["así", "like that, so"]] },
+  { text = "Eso es todo.", en = "That's all.", family = "talk", said = 8410 },
+  { text = "¿[Dónde] está?", en = "Where is it?", family = "donde", said = 30085 },
+  { text = "Todo el mundo.", en = "Everybody.", family = "little", said = 14958, new = [["mundo", "world (el mundo)"]] },
+  { text = "Lo siento.", en = "I'm sorry.", family = "sorry", said = 32603, new = [["lo", "it, him"], ["siento", "I feel (sentir)"]] },
+  { text = "A veces.", en = "Sometimes.", family = "little", said = 16256, new = [["veces", "times (la vez)"]] },
+  { text = "Yo también.", en = "Me too.", family = "yes", said = 14583, when = "\"I'm tired.\"" },
+  { text = "Otra vez.", en = "Again.", family = "little", said = 23742, new = [["otra", "another (otro)"], ["vez", "time, occasion (la vez)"]] },
+  { text = "Es verdad.", en = "That's true.", family = "right", said = 11614, accept = ["Es cierto."] },
+  { text = "Lo siento mucho.", en = "I'm very sorry.", family = "sorry", said = 2322 },
+  { text = "Te quiero.", en = "I love you.", family = "love", said = 7375, new = [["quiero", "I want, I love (querer)"]] },
+  { text = "¿No crees?", en = "Don't you think?", family = "talk", said = 4771 },
+  { text = "[Es] la primera vez.", en = "It's the first time.", family = "es-adj", said = 2569, new = [["primera", "first (primero)"]] },
+  { text = "No es así.", en = "It isn't like that.", family = "right", said = 7667 },
+  { text = "[Es] imposible.", en = "It's impossible.", family = "es-adj", said = 4432, new = [["imposible", "impossible"]] },
+  { text = "¡A comer!", en = "Food's ready!", family = "eating", said = 4714 },
+  { text = "[Es] fácil.", en = "It's easy.", family = "es-adj", said = 4231, new = [["fácil", "easy"]] },
+  { text = "¿Una taza de té?", en = "A cup of tea?", family = "eating", said = 818, new = [["taza", "cup (la taza)"]] },
+  { text = "No, gracias.", en = "No, thanks.", family = "no", said = 4392 },
+  { text = "Algo así.", en = "Something like that.", family = "little", said = 8087, new = [["algo", "something"]] },
+  { text = "¿[Dónde] estamos?", en = "Where are we?", family = "donde", said = 1132 },
+  { text = "Mañana por la mañana.", en = "Tomorrow morning.", family = "morning", said = 1510 },
+  { text = "Somos amigos.", en = "We're friends.", family = "love", said = 1008, new = [["somos", "we are (ser)"]] },
+  { text = "Buen trabajo.", en = "Good job.", family = "work", said = 3044, new = [["trabajo", "work, job (el trabajo)"]] },
+]

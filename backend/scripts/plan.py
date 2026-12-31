@@ -156,6 +156,9 @@ def problems() -> list[str]:
     ends = [p for s in stages for p in s.packs]
     if ends and (ends[0], ends[-1]) != (content.packs("es")[0].id, content.packs("es")[-1].id):
         out.append(f"stages.toml: the packs run from {content.packs('es')[0].id} to {content.packs('es')[-1].id}")
+    families = {s.family for s in content.sentences("es")}
+    out += [f"sentences: there is no family {f}" for f in sorted(families - set(content.families("es")))]
+    out += [f"families.toml: nothing in {f}" for f in sorted(set(content.families("es")) - families)]
     if len(said) < 200:
         out.append("phrases.toml: fewer than 200 phrases")
     return out
@@ -177,7 +180,8 @@ def status() -> str:
     def count() -> dict[str, int]:
         return {"units": len(content.units("es")), "stories": len(content.stories("es")),
                 "word packs": len(content.packs("es")), "sound cards": len(content.sounds("es")),
-                "phrasebook sentences": sum(len(s.phrases) for s in content.phrasebook("es"))}
+                "phrasebook sentences": sum(len(s.phrases) for s in content.phrasebook("es")),
+                "sentences for Review": len(content.sentences("es"))}
 
     content.try_drafts(False)
     live = count()
@@ -253,11 +257,31 @@ def find_draft(what: str) -> Path:
             continue
         if path.stem == what or tomllib.loads(path.read_text("utf-8")).get("id") == what:
             return path
-    raise SystemExit(f"There is no draft called {what}. Units: es-23; packs: es-p01; stories: es-s12; phrasebook; sounds.")
+    raise SystemExit(f"There is no draft called {what}. Units: es-23; packs: es-p01; stories: es-s12; phrasebook; sentences; sounds.")
+
+
+def publish_sentences() -> list[str]:
+    """Move the sentences for Review into the course: those whose unit is there."""
+    content.try_drafts(False)
+    live = {u.order for u in content.units("es")}
+    here, there = (folder / "es" / "sentences" for folder in (content.DRAFTS_DIR, content.CONTENT_DIR))
+    go = [p for p in sorted(here.glob("*.toml")) if p.stem == "families" or int(p.stem) in live]
+    if not any(p.stem != "families" for p in go):
+        raise SystemExit("There are no more sentences for the units in the course.")
+    there.mkdir(parents=True, exist_ok=True)
+    for path in go:
+        shutil.move(path, there / path.name)
+    content.try_drafts(False)
+    return [f"Moved {len(content.sentences('es'))} sentences. Now:", "- run the tests: .venv/bin/pytest",
+            "- look at Review as a learner who has finished a unit or two",
+            "- after publishing another unit, do this again for its sentences",
+            "- update the numbers in docs/HANDOFF.md and README.md"]
 
 
 def publish(what: str) -> list[str]:
     """Move a draft into the course. A unit goes only when the one before it is there."""
+    if what == "sentences":
+        return publish_sentences()
     path = find_draft(what)
     lang = path.relative_to(content.DRAFTS_DIR).parts[0]
     data = tomllib.loads(path.read_text("utf-8"))

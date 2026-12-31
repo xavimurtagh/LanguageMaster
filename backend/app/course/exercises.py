@@ -22,9 +22,8 @@ import random
 import re
 import unicodedata
 from dataclasses import dataclass
-from functools import lru_cache
 
-from app.course import content, kana
+from app.course import content, deck, kana
 from app.course.answers import ja_romaji
 from app.tutor.ruby import annotate
 from app.course.content import Cloze, Line, MissionTurn, Phrase, Scene, SceneCheck, Turn, Unit, Word
@@ -732,7 +731,7 @@ def story_items(story: Story, seed: int = 0) -> list[dict]:
     return out
 
 
-@lru_cache(maxsize=None)
+@content.made_once
 def pictures(lang: str) -> dict[str, dict]:
     """The picture that goes with a line kept from a story, for its review card."""
     vs = [v.code for v in lang_variants(lang)] or [None]
@@ -962,7 +961,7 @@ def _answers_read_aloud(u: Unit) -> set[str]:
     return out
 
 
-@lru_cache(maxsize=None)
+@content.made_once
 def course_texts(lang: str) -> frozenset[str]:
     """Every string the course may ask to hear. Only these are cached on disk,
     so audio for the whole course is made once and then served for free."""
@@ -992,6 +991,8 @@ def course_texts(lang: str) -> frozenset[str]:
         for q in s.questions:
             out.update({q.text, *q.options})
         out |= _turn_texts(s.turn)
+    for item in (item for v in variants for item in deck.items(lang, v)):
+        out.update({item.term, item.example} - {""})
     if lang == "ja":
         _mn, sets = content.kana_content()
         for s in kana.SETS:

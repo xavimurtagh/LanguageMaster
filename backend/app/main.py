@@ -17,10 +17,10 @@ from pydantic import BaseModel
 from app import auth, billing, decks
 from app.auth import current_user, fair_use
 from app.course import api as learn
-from app.course import exercises
+from app.course import review
 from app.config import settings
 from app.languages import LANGUAGES, LEVELS, LanguageConfig, Voice, language_config, tts_speed, variant_state, variants
-from app.models import GradeIn, OnboardingIn
+from app.models import OnboardingIn
 from app.providers import get_providers
 from app.store import Store
 from app.pronunciation import service as pronunciation
@@ -91,6 +91,7 @@ app.add_middleware(
 )
 app.include_router(auth.router)
 app.include_router(learn.router)
+app.include_router(review.router)
 app.include_router(billing.router)
 app.include_router(decks.router)
 
@@ -251,22 +252,6 @@ def set_level(body: LevelIn, user: User) -> dict:
         return {"ok": False, "error": "unknown language or level"}
     app.state.store.upsert_profile(user, body.lang, body.level, source=body.source)
     return {"ok": True, "level": body.level}
-
-
-@app.get("/api/review/due")
-def review_due(user: User, lang: str = "es", limit: int = 20) -> dict:
-    pictures = exercises.pictures(lang) if lang in LANGUAGES else {}
-    app.state.store.let_in(user, lang)
-    cards = app.state.store.due_cards(user, lang, limit=limit)
-    return {"cards": [{**c, "picture": pictures.get(c["term"])} for c in cards]}
-
-
-@app.post("/api/review/grade")
-def review_grade(grade: GradeIn, user: User) -> dict:
-    due = app.state.store.grade_card(grade.card_id, grade.rating, user)
-    if due is None:
-        return {"ok": False, "error": "unknown card"}
-    return {"ok": True, "due": due}
 
 
 @app.get("/api/cards/recent")

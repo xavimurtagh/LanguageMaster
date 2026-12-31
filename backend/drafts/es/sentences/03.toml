@@ -1,0 +1,38 @@
+# Sentences people really say, for Review once unit 3 is done. One new word at most in each
+# (`new`), or a set phrase learned whole. `said`: times in 15 million lines of film and series
+# subtitles, as a whole line or inside one (docs/COURSE_PLAN.md). [Brackets] mark the frame.
+after = 3
+sentences = [
+  { text = "¿De verdad?", en = "Really?", family = "wow", said = 19255, accept = ["¿De veras?"] },
+  { text = "¿Y [qué]?", en = "So what?", family = "que-q", said = 19081 },
+  { text = "¿En serio?", en = "Seriously?", family = "wow", said = 15426, new = [["en", "in, on, at"], ["serio", "serious"]] },
+  { text = "¿[Qué] pasa?", en = "What's going on?", family = "que-q", said = 19046, new = [["pasa", "it happens (pasar)"]] },
+  { text = "No te preocupes.", en = "Don't worry.", family = "calm", said = 11292, new = [["preocupes", "worry (preocuparse)"]] },
+  { text = "Puede ser.", en = "Maybe, could be.", family = "right", said = 14983, new = [["puede", "it can, he can (poder)"]], accept = ["Es posible."] },
+  { text = "No importa.", en = "It doesn't matter.", family = "calm", said = 10417, new = [["importa", "it matters (importar)"]] },
+  { text = "[Está] aquí.", en = "It's here.", family = "esta", said = 13548, new = [["aquí", "here"]] },
+  { text = "¿[Qué] haces?", en = "What are you doing?", family = "que-q", said = 9716, new = [["haces", "you do, you make (hacer)"]], accept = ["¿Qué estás haciendo?"] },
+  { text = "Ya [está].", en = "That's it, done.", family = "esta", said = 10430, new = [["ya", "already, now"]] },
+  { text = "¿Y eso?", en = "How come?", family = "wow", said = 9504 },
+  { text = "No es nada.", en = "It's nothing.", family = "calm", said = 4885 },
+  { text = "[Estoy] aquí.", en = "I'm here.", family = "estoy", said = 7281, accept = ["Aquí estoy."] },
+  { text = "Por lo menos.", en = "At least.", family = "little", said = 4727, accept = ["Al menos."] },
+  { text = "[Estoy] bien.", en = "I'm fine.", family = "estoy", said = 5803 },
+  { text = "Claro que sí.", en = "Of course!", family = "yes", said = 4712, accept = ["Por supuesto que sí."] },
+  { text = "¿[Estás] bien?", en = "Are you OK?", family = "estas", said = 6326 },
+  { text = "[Está] ahí.", en = "It's there.", family = "esta", said = 4526, new = [["ahí", "there"]] },
+  { text = "¿Cómo [estás]?", en = "How are you?", family = "estas", said = 5864 },
+  { text = "Me temo que no.", en = "I'm afraid not.", family = "no", said = 2015, new = [["temo", "I fear (temer)"]] },
+  { text = "¿Te acuerdas?", en = "Do you remember?", family = "talk", said = 3749, accept = ["¿Lo recuerdas?"], es_ES = { new = [["acuerdas", "you remember (acordarse)"]] } },
+  { text = "[Es] importante.", en = "It's important.", family = "es-adj", said = 3686 },
+  { text = "[¡Qué] bien!", en = "Great!", family = "que", said = 3512 },
+  { text = "¿Dónde [estás]?", en = "Where are you?", family = "estas", said = 2730 },
+  { text = "[¡Qué] bueno!", en = "That's good!", family = "que", said = 2124 },
+  { text = "No puede ser.", en = "It can't be.", family = "wow", said = 4732 },
+  { text = "Fuera de aquí.", en = "Get out of here.", family = "argue", said = 1906, new = [["fuera", "out, outside"]] },
+  { text = "¿[Qué] te parece?", en = "What do you think?", family = "que-q", said = 4364, new = [["parece", "it seems (parecer)"]], accept = ["¿Tú qué crees?", "¿A ti qué te parece?"] },
+  { text = "No me toques.", en = "Don't touch me.", family = "argue", said = 753, new = [["toques", "touch (tocar)"]] },
+  { text = "Para siempre.", en = "Forever.", family = "little", said = 6910, new = [["siempre", "always"]] },
+  { text = "Me preocupa.", en = "It worries me.", family = "feel", said = 2596 },
+  { text = "Me sorprende.", en = "It surprises me.", family = "feel", said = 2033, new = [["sorprende", "it surprises (sorprender)"]] },
+]

@@ -1,6 +1,7 @@
 """The drafts (backend/drafts, docs/COURSE_PLAN.md) are held to the same rules as the course,
 so that publishing one is moving a file."""
 
+import html
 import os
 import re
 import shutil
@@ -16,6 +17,7 @@ sys.path.insert(0, str(BACKEND / "scripts"))
 
 import content_sheet  # noqa: E402
 import plan  # noqa: E402
+import reader_sheet  # noqa: E402
 
 from app.course import content  # noqa: E402
 from app.course.answers import check_es  # noqa: E402
@@ -27,7 +29,9 @@ SPAIN, LATAM = "es-ES", "es-419"
 # Said on one side only. *Piso* and *manta* are said on both, with another meaning or another word beside them.
 LATAM_ONLY = {"celular", "carro", "computadora", "boleto", "mesero", "jugo", "papas", "manejar", "refrigerador",
               "enojado", "enojada", "extraño a", "apartamento", "lentes", "billetera", "estacionar", "rentar"}
-SPAIN_ONLY = {"móvil", "coche", "ordenador", "billete", "camarero", "zumo", "patatas", "conducir", "vale", "nevera",
+SPAIN_ONLY = {"móvil", "coche", "ordenador", "billete", "camarero", "zumo", "patatas", "conducir",
+              r"(?<!cuánto )vale(?! la pena)",  # OK; ¿cuánto vale? and vale la pena are said everywhere
+              "nevera",
               "enfadado", "enfadada", "gafas", "cartera", "aparcar", "alquilar un coche", "vosotros", "habéis", "tenéis",
               "sois", "estáis", "vuestro", "vuestra", "vuestros", "vuestras", "os", "venid", "esperad", "abrid", "queréis"}
 
@@ -55,6 +59,7 @@ def _family(word: str) -> set[str]:
 def test_nothing_drafted_is_in_the_app():
     content.try_drafts(False)
     assert not content.packs("es") and not content.phrasebook("es") and not content.sounds("es")
+    assert not content.sentences("es") and not content.families("es")
     assert all((content.CONTENT_DIR / "es").glob("**/*.toml"))
     live = {p.relative_to(content.CONTENT_DIR) for p in content.CONTENT_DIR.rglob("*.toml")}
     assert not live & {p.relative_to(content.DRAFTS_DIR) for p in content.DRAFTS_DIR.rglob("*.toml")}
@@ -106,6 +111,55 @@ def test_pack_words_come_in_sentences_a_learner_can_read(variant):
     assert not hard
 
 
+@pytest.mark.parametrize("variant", [SPAIN, LATAM])
+def test_sentences_add_one_word_at_a_time(variant):
+    """At most one word is new, and it is explained. A short set phrase may bring two: it is learned whole."""
+    met, order, wrong = set(), 0, []
+    units = {u.order: u for u in content.units("es", variant)}
+    for s in content.sentences("es", variant):
+        for order in range(order + 1, s.after + 1):
+            u = units[order]
+            texts = [x for i in u.words for x in (i.term, i.example)] + [t for g in u.grammar for t, _ in g.examples]
+            texts += [p.text for p in u.phrases] + [line.text for line in u.dialogue]
+            met |= {f for t in texts for w in _words(t) for f in _family(w)}
+        order = s.after
+        words = _words(s.plain)
+        new = {w for w in words if not _family(w) & met}
+        new -= {w.lower() for w in re.findall(r"(?<=\s)[A-ZÁÉÍÓÚ]\w+", s.plain)}  # names
+        told = {w for text, _ in s.new for w in _words(text)}
+        if new - told or len(new) > (2 if len(words) <= 4 else 1):
+            wrong.append((s.after, s.plain, sorted(new), s.new))
+        met |= {f for w in words for f in _family(w)}
+    assert not wrong
+
+
+@pytest.mark.parametrize("variant", [SPAIN, LATAM])
+def test_sentences_are_said_and_said_once(variant):
+    deck = content.sentences("es", variant)
+    texts = [s.plain.lower() for s in deck]
+    assert len(deck) > 1400 and not {t for t in texts if texts.count(t) > 1}
+    assert min(s.said for s in deck) >= 8
+    assert not [s.text for s in deck if not s.en or s.text.count("[") != s.text.count("]")]
+    # Asked for the English, two sentences with the same meaning must each say when it is that one.
+    first = {}
+    unfair = [(a.plain, b.plain) for b in deck
+              if (a := first.setdefault((b.en.lower(), b.when), b)) is not b
+              and check_es(a.plain, [b.plain, *b.accept])["verdict"] != "correct"
+              and check_es(b.plain, [a.plain, *a.accept])["verdict"] != "correct"]
+    assert not unfair
+
+
+def test_every_family_has_its_sentences():
+    deck, families = content.sentences("es"), content.families("es")
+    assert {s.family for s in deck} == set(families)
+    alike = {f: [s for s in deck if s.family == f] for f in families}
+    # A pattern is met in several sentences, and most of them show its frame.
+    patterns = [f for f, about in families.items() if about.title]
+    assert len(patterns) > 60 and not [f for f in patterns if len(alike[f]) < 3]
+    bare = [f for f in patterns if sum("[" in s.text for s in alike[f]) * 2 < len(alike[f])]
+    assert not bare
+
+
 def test_every_pack_is_heard_in_a_talk_between_two_voices():
     for variant in (SPAIN, LATAM):
         for pack in content.packs("es", variant):
@@ -129,7 +183,8 @@ def test_two_words_with_the_same_meaning_accept_each_other(variant):
 
 
 def _everything(variant):
-    """Every Spanish text of the packs, the phrasebook, the stories and the sound cards."""
+    """Every Spanish text of the packs, the sentences, the phrasebook, the stories and the sound cards."""
+    yield from ((s.after, s.plain) for s in content.sentences("es", variant))
     for pack in content.packs("es", variant):
         yield from ((pack.id, t) for w in pack.words for t in (w.term, w.example))
         yield from ((pack.id, line.text) for line in pack.listen)
@@ -179,12 +234,24 @@ def test_sound_cards_hold_their_sound(variant):
 def test_a_native_reader_gets_every_line_of_the_drafts():
     page = "\n".join(content_sheet.sheet("es", meaning=True))
     folder = content.DRAFTS_DIR / "es"
-    for path in (*folder.glob("packs/*.toml"), folder / "phrasebook.toml", folder / "sounds.toml"):
+    for path in (*folder.glob("packs/*.toml"), *folder.glob("sentences/*.toml"), folder / "phrasebook.toml",
+                 folder / "sounds.toml"):
         data = tomllib.loads(path.read_text("utf-8"))
         for card in data.get("sounds", ()):
             del card["phones"]  # for the pronunciation coach
+        for sentence in data.get("sentences", ()):
+            del sentence["family"]  # a name for us; its title is on the sheet
         assert not [t for t in strings(data) if t not in page], path.name
     assert "phrasebook[0]" in page and " = " not in "\n".join(content_sheet.sheet("es-p01"))
+
+
+def test_a_sheet_for_a_native_reader():
+    page = reader_sheet.page(["phrasebook"], SPAIN)
+    assert all(html.escape(p.text) in page for s in content.phrasebook("es", SPAIN) for p in s.phrases)
+    page = reader_sheet.page(["sentences:1-2", "es-p01", "es-s12", "es-23"], LATAM)
+    assert page.count("<h2") == 5 and "Latin America" in page and "¿Por qué no?" in page
+    with pytest.raises(SystemExit):
+        reader_sheet.page(["es-p99"], LATAM)
 
 
 @pytest.fixture
@@ -208,7 +275,9 @@ def test_publishing_moves_a_draft_into_the_course(copies):
     assert {"es-23", "es-24"} <= {u.id for u in content.units("es")}
     assert "es-s12" in {s.id for s in content.stories("es")}
     assert any("build that screen first" in line for line in plan.publish("phrasebook"))
+    assert "sentences" in plan.publish("sentences")[0]
     content.try_drafts(False)
+    assert {s.after for s in content.sentences("es")} == set(range(1, 25)) and content.families("es")
     assert content.phrasebook("es") and content.unit("es-24") and not content.packs("es")
     assert not list((copies / "DRAFTS_DIR").glob("es/23-*.toml"))
     with pytest.raises(SystemExit, match="no draft called es-23"):

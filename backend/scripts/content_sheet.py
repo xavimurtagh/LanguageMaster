@@ -5,7 +5,8 @@
     python scripts/content_sheet.py ja                 the whole course: units, stories, kana words
 
     python scripts/content_sheet.py es-p01 --drafts    something not in the app yet: a unit, a story, a word
-                                                       pack, "phrasebook", a sound card, or everything (es)
+                                                       pack, "phrasebook", "sentences", a sound card, or
+                                                       everything (es)
 
 Spanish is printed as Latin America says it; `--variant es-ES` prints Spain's. Add
 `--only-different` to see just the lines where Spain's differ.
@@ -41,6 +42,8 @@ TAUGHT = {
     "Reply": ("text",),
     "SoundCard": ("spelled", "line"),
     "SoundPair": ("a", "b"),
+    "Sentence": ("text", "accept"),
+    "Family": ("title",),
 }
 ENGLISH = {
     "Unit": ("title_en", "can_do"),
@@ -65,6 +68,8 @@ ENGLISH = {
     "Reply": ("en",),
     "SoundCard": ("title", "like", "how", "hook", "line_en"),
     "SoundPair": ("a_en", "b_en"),
+    "Sentence": ("en", "when"),
+    "Family": ("title_en", "note"),
 }
 
 
@@ -98,7 +103,7 @@ def lines(item: BaseModel, where: str, meaning: bool) -> list[str]:
     if meaning:
         for field in ENGLISH.get(kind, ()):
             add(field, getattr(item, field))
-    pairs = {"Grammar": "examples", "SoundCard": "words"}.get(kind)
+    pairs = {"Grammar": "examples", "SoundCard": "words", "Sentence": "new"}.get(kind)
     for n, (text, english) in enumerate(getattr(item, pairs) if pairs else ()):
         out.append(f"{where}.{pairs}[{n}]: {text}" + (f"  = {english}" if meaning else ""))
     for text, english in getattr(item, "glossed", ()):
@@ -115,15 +120,17 @@ def lines(item: BaseModel, where: str, meaning: bool) -> list[str]:
 
 
 def sheet(what: str, variant: str | None = None, meaning: bool = False) -> list[str]:
-    """The lines of a unit, a story, or a whole course ("es", "ja"). Packs, the phrasebook and
-    sound cards are only there with the drafts switched on (content.try_drafts)."""
-    lang = "es" if what == "phrasebook" else what[:2]
+    """The lines of a unit, a story, or a whole course ("es", "ja"). Packs, the phrasebook, the
+    sentences and sound cards are only there with the drafts switched on (content.try_drafts)."""
+    lang = "es" if what in ("phrasebook", "sentences") else what[:2]
     if lang not in ("es", "ja"):
         raise SystemExit(f"Say es, ja, a unit (es-05) or a story (es-s1), not {what!r}.")
     whole = (*content.units(lang, variant), *content.stories(lang, variant), *content.packs(lang, variant),
              *content.sounds(lang, variant))
     items = [(i.id, i.id, i) for i in whole]
     items += [("phrasebook", f"phrasebook[{n}]", s) for n, s in enumerate(content.phrasebook(lang, variant))]
+    items += [("sentences", f"families.{f.id}", f) for f in content.families(lang).values()]
+    items += [("sentences", f"sentences.{s.after}[{n}]", s) for n, s in enumerate(content.sentences(lang, variant))]
     chosen = [(where, item) for name, where, item in items if what in (lang, name)]
     if not chosen:
         raise SystemExit(f"There is no {what}. There are: {', '.join(dict.fromkeys(i[0] for i in items))}")
