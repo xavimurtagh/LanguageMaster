@@ -143,6 +143,8 @@ def sheet(what: str, variant: str | None = None, meaning: bool = False) -> list[
     if not chosen:
         raise SystemExit(f"There is no {what}. There are: {', '.join(dict.fromkeys(i[0] for i in items))}")
     out = [line for where, item in chosen for line in lines(item, where, meaning)]
+    if what in (lang, "phrasebook"):
+        out += [f"phrasebook.numbers: {figure} {word}" for figure, word in content.book_numbers(lang)]
     if what == "ja":
         hints, sets = content.kana_content()
         for name, kana in sets.items():

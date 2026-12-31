@@ -88,7 +88,7 @@ then rsync / restic). To restore: stop `app`, put the backup in place as
 doesn't need backing up.
 
 **Voices ahead of time.** A talk in Listen is made when the first learner opens it, which
-takes that one person up to a minute or two. To spare them that, run this once after installing
+takes that one person up to a minute or two; a line of the phrasebook takes a moment. To spare them that, run this once after installing
 and after changing the course (it only makes what is missing):
 
 ```bash

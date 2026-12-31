@@ -258,9 +258,9 @@ def find_draft(what: str) -> Path:
     for path in sorted(folder.rglob("*.toml")):
         if path.relative_to(folder).parts[0] in ("plan", "unfinished"):
             continue
-        if path.stem == what or tomllib.loads(path.read_text("utf-8")).get("id") == what:
+        if path.stem == what.removeprefix(f"{lang}-") or tomllib.loads(path.read_text("utf-8")).get("id") == what:
             return path
-    raise SystemExit(f"There is no draft called {what}. Units: es-23; packs: es-p01; stories: es-s12; phrasebook; sentences; sounds.")
+    raise SystemExit(f"There is no draft called {what}. Units: es-23; packs: es-p01; stories: es-s12; phrasebook (ja-phrasebook); sentences; sounds.")
 
 
 def publish_sentences() -> list[str]:
@@ -303,7 +303,11 @@ def publish(what: str) -> list[str]:
     kind = path.parent.name if path.parent.name in ("packs", "stories") else path.stem
     if kind == "stories":
         todo.append("- add its id to test_both_courses_have_stories (tests/test_stories.py)")
-    elif kind in ("packs", "phrasebook", "sounds"):
+    elif kind == "phrasebook":
+        todo += ["- the page and the card on the home page are there now: look at them",
+                 "- make the PDFs again without the words about a first draft: scripts/phrasebook_pdf.py",
+                 "- make its sound ahead of time on the server: scripts/make_sound.py"]
+    elif kind in ("packs", "sounds"):
         todo.append(f"- nothing in the app shows {kind} yet: build that screen first (docs/COURSE_PLAN.md)")
     else:
         todo += ["- draw its picture in frontend/components/Motif.tsx (until then it shows a book)",

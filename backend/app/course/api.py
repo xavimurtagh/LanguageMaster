@@ -165,6 +165,7 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
         "then": {"unit": replay, "after": exercises.REPLAYS[replay], "done": f"then/{replay}" in done} if replay else None,
         # Minutes of what they have met, ready to be heard without text (listen.py).
         "listen": talks.minutes(talks.open_to(store, user, lang, state["variant"], access)),
+        "phrasebook": bool(content.phrasebook(lang)),
         # The last 7 local days with any practice, for the week on the home page.
         "today": today.isoformat(),
         "practised": store.practised_days(user, lang, tz, now=now),

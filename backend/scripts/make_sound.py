@@ -1,6 +1,6 @@
-"""Makes the sound of every talk in Listen ahead of time, so that nobody waits for the voices.
+"""Makes the sound of every talk in Listen and of the phrasebook ahead of time, so that nobody waits for the voices.
 
-Without it all works too: whoever is the first to hear a talk waits a few seconds, once. It can be
+Without it all works too: whoever is the first to hear something waits a few seconds, once. It can be
 stopped and started again; what is there already isn't made again. About ten minutes the first time.
 
 Usage (from backend/, with the settings the app runs with):
@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.config import settings  # noqa: E402
-from app.course import sound, talks  # noqa: E402
+from app.course import phrasebook, sound, talks  # noqa: E402
 from app.languages import LANGUAGES, variants  # noqa: E402
 
 
@@ -39,6 +39,11 @@ async def main(langs: list[str]) -> None:
                 seconds += (await sound.track(tts, talk.spoken)).seconds
                 print(f"\r{variant or lang}: {n} of {len(every)} talks", end="", flush=True)
             print(f", {seconds / 60:.0f} minutes to listen to")
+            said = list(phrasebook.sounds(lang, variant))
+            for n, (cfg, text, speed) in enumerate(said, 1):
+                await sound.line(tts, cfg, text, speed)
+                print(f"\r{variant or lang}: {n} of {len(said)} lines of the phrasebook", end="", flush=True)
+            print(end="\n" if said else "")
 
 
 if __name__ == "__main__":

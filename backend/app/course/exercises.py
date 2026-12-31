@@ -1066,6 +1066,9 @@ def course_texts(lang: str) -> frozenset[str]:
     for item in (item for v in variants for item in deck.items(lang, v)):
         out.update({item.term, item.example} - {""})
     out.update(l.text for v in variants for p in content.packs(lang, v) for l in p.listen)
+    for p in (p for v in variants for s in content.phrasebook(lang, v) for p in s.phrases):
+        out.update({p.text, *(r.text for r in p.hear)})
+    out.update(said for _figure, said in content.book_numbers(lang))
     if lang == "ja":
         _mn, sets = content.kana_content()
         for s in kana.SETS:

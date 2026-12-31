@@ -117,7 +117,7 @@ def cast(lang: str) -> dict[str, str]:
 
 @lru_cache(maxsize=None)
 def phrasebook(lang: str) -> tuple[content.BookSection, ...]:
-    with open(BOOK, "rb") as f:
+    with open(BOOK if BOOK.exists() else content.CONTENT_DIR / lang / BOOK.name, "rb") as f:  # a draft, or published
         return tuple(content.Phrasebook.model_validate(tomllib.load(f)).sections)
 
 

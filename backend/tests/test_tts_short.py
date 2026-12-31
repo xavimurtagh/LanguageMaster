@@ -63,6 +63,16 @@ def test_lines_opening_on_a_vowel_get_a_lead_in():
     assert len(short) < len(whole)
 
 
+def test_dots_that_stand_for_your_own_word_are_not_said():
+    import asyncio
+
+    tts = voice(0.3)
+    tts._spain = None
+    for line in ("… de Canadá.", "Soy…", "…"):
+        asyncio.run(tts.synthesize(line, language_config("es", "es-419"), 1.0))
+    assert tts._kokoro.said == ["de Canadá.", "Soy…", "…"]
+
+
 def test_without_a_pause_the_phrase_is_said_plainly():
     tts = voice(0.0)
     tts._synthesize_sync("hola", language_config("es", "es-ES"), 0.8)

@@ -149,18 +149,20 @@ def _collapse_long(s: str) -> str:
 # "arigatou gozaimasu", "onegai shimasu" - but "matte", "nihonjin", "kimashita".
 _CONTENT_POS = {"名詞", "代名詞", "動詞", "形容詞", "形状詞", "副詞", "感動詞", "連体詞",
                 "接続詞", "接頭辞"}
-_OWN_WORD = {"です", "でした", "じゃ", "ありません", "では", "だ", "だっ", "だった", "でしょう", "でし"}
+_OWN_WORD = {"です", "でした", "じゃ", "ありません", "では", "だ", "だっ", "だった", "でしょう", "でし", "なら"}
 
 
 def _word_starts(text: str) -> set[int]:
     starts: set[int] = set()
     prev_pos = prev_surface = ""
     for m in morphemes(text):
-        if m.pos in _CONTENT_POS and prev_pos != "接頭辞":
+        if m.pos in _CONTENT_POS and prev_pos != "接頭辞" and prev_surface != "ご" and m.surface != "泊":  # goyukkuri, nihaku
             starts.add(m.begin)
-        elif m.pos == "助詞" and not (m.surface in ("て", "で") and (prev_pos == "動詞" or prev_surface == "ない")):
+        elif m.pos == "助詞" and not (m.surface in ("て", "で") and (prev_pos == "動詞" or prev_surface in ("ない", "まし"))):
             starts.add(m.begin)
         elif m.surface in _OWN_WORD and not (m.surface == "だ" and prev_pos == "動詞"):  # およいだ
+            starts.add(m.begin)
+        elif m.surface == "で" and m.pos == "助動詞" and prev_pos in ("名詞", "形状詞"):  # nama de, genki de
             starts.add(m.begin)
         if m.pos != "空白":
             prev_pos, prev_surface = m.pos, m.surface
@@ -212,6 +214,8 @@ def _known_word_breaks(text: str) -> tuple[set[int], set[int]]:
             start = text.find(word, start + 1)
     # しゃしんを とっても いいですか: "may I take", not the word とっても ("very").
     force.update(m.end() - 1 for m in re.finditer(r"を[ 　]?とっても", text))
+    # いつから is "since when", not the word いつか with something after it.
+    force.update(m.start() + 2 for m in re.finditer("いつから", text))
     return forbid - force, force
 
 

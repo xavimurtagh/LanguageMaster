@@ -20,7 +20,7 @@ and Kai are in [FLUENCY.md](FLUENCY.md). This page says **what the course teache
 | Stories | 11 | 19 | inside the episodes |
 | Short talks to listen to | 0 | 37, one per word pack | |
 | **Sentences people really say**, for Review | 218, from the units | 1,460 | |
-| Survival phrasebook | 0 | 151 sentences and 148 answers you may hear | |
+| Survival phrasebook | 0 | 154 sentences and 151 answers you may hear | |
 | Sound cards | 0 | 15 | one sound per episode |
 | Everyday phrases | in units | | 275, sorted by what they do |
 | "What's written, what you hear" | 0 | | 41 |
@@ -214,7 +214,7 @@ Nothing here waits for a programmer to invent something; the content for steps 1
 | 1 | **The test** with five people, and a decision about how lessons work | you |
 | 2 | **A native reader** for the drafts, phrasebook first (list below) | a person |
 | 3 | **Sentences and word packs into Review.** Review itself is built: publishing them is moving files. The biggest gain: 264 words become 1,124, and 218 sentences become 1,678 | 2 |
-| 4 | **Phrasebook page**, free, with sound. A reason to open the app before a trip | 2 |
+| 4 | **Phrasebook page**, free, with sound. A reason to open the app before a trip. The page is built and stays hidden until its sentences are published | 2 |
 | 5 | **Listen**: built. It gets longer with every draft that is published | done |
 | 6 | **Units 23–32 and the 19 stories**, a few at a time; sound cards in Speak | 1 and 2, ten drawings |
 | 7 | **The Kai trial**, as decided in FLUENCY.md | a rented graphics card |
@@ -242,13 +242,14 @@ cd backend
 .venv/bin/python scripts/plan.py new es-33       # start an episode from its outline
 .venv/bin/python scripts/plan.py publish es-23   # move a draft into the course, and what to do next
 .venv/bin/python scripts/plan.py publish sentences   # the 1,460 sentences, into Review
+.venv/bin/python scripts/plan.py publish phrasebook   # opens the phrasebook (ja-phrasebook for Japanese)
 .venv/bin/python scripts/reader_sheet.py sentences:1-10   # a sheet with room for a reader's notes
 .venv/bin/python scripts/content_sheet.py es-p01 --drafts --meaning   # print it for a reader
 ```
 
 - On Windows, write `.venv\Scripts\python` instead of `.venv/bin/python`.
 - **To try the drafts** on your own computer, start the server with `LM_DRAFTS=true` (never while testing with learners). Units and stories then show up in the app, and the
-  sentences and pack words in Review; the phrasebook, pack talks and sound cards have no screen yet. Never set it on the real server.
+  sentences and pack words in Review, and the phrasebook gets its card on the home page; pack talks and sound cards have no screen yet. Never set it on the real server.
 - **Drafts obey the course's tests** (`tests/test_drafts.py`): the course, variant, story and sheet tests run on them too.
 - **Cards:** `app/course/phrases.py` the phrases with a picture, `deck.py` what else the course puts in and how each card is asked; `app/course/review.py` is its API; `store.give` hands
   out the day's new cards. Pack words and sentences unlock by `after`. A pack's talk still needs a screen.
@@ -259,7 +260,7 @@ cd backend
 
 ## For a native reader, in this order
 Print with `content_sheet.py … --drafts`. Ask two people: one from Latin America, one from Spain (`--variant es-ES`).
-1. **The phrasebook:** 151 sentences and 148 answers. People will say these to strangers.
+1. **The phrasebook:** 154 sentences and 151 answers. People will say these to strangers.
 2. **The sentences for Review,** units 1–10 first. People will learn these by heart. Would you say it? Is the English right? Is it warm or cold?
 3. **Units 23–32.**
 4. **Word packs:** 740 sentences and 37 short talks. Which sound translated? Which jokes don't work?

@@ -82,6 +82,18 @@ export interface Variant {
 /** A woman or a man to pick from; the numbered ones are other people in scenes and stories. */
 export type Voice = "f" | "m" | "f2" | "f3" | "m2" | "m3";
 
+/** A line of the phrasebook, with what people may say back. */
+export type BookPhrase = {
+  line: LText;
+  en: string;
+  /** English pieces, and words of the language between them. */
+  note: ({ t: string } | LText)[] | null;
+  hear: { line: LText; en: string }[];
+  kept: boolean; // the learner has it in their cards
+};
+export type BookSection = { id: string; title: LText; title_en: string; pics: string[]; phrases: BookPhrase[] };
+export type Book = VariantState & { lang: string; sections: BookSection[]; numbers: { figure: string; line: LText }[] };
+
 export interface VariantState {
   variant: string | null;
   variant_chosen: boolean;
@@ -519,6 +531,8 @@ export interface Course extends VariantState {
   then: { unit: string; after: string; done: boolean } | null;
   /** Minutes of talk they have met, ready for Listen; null while there is too little. */
   listen: number | null;
+  /** Whether this course has a phrasebook yet. */
+  phrasebook: boolean;
   /** Null until they say why they are learning. */
   goal: Goal | null;
   recommended:

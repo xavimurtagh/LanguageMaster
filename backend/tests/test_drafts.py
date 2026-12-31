@@ -58,7 +58,8 @@ def _family(word: str) -> set[str]:
 
 def test_nothing_drafted_is_in_the_app():
     content.try_drafts(False)
-    assert not content.packs("es") and not content.phrasebook("es") and not content.sounds("es")
+    assert not content.packs("es") and not content.sounds("es")
+    assert bool(content.phrasebook("es")) == (content.CONTENT_DIR / "es" / "phrasebook.toml").exists()
     assert not content.sentences("es") and not content.families("es")
     assert all((content.CONTENT_DIR / "es").glob("**/*.toml"))
     live = {p.relative_to(content.CONTENT_DIR) for p in content.CONTENT_DIR.rglob("*.toml")}
@@ -273,7 +274,7 @@ def test_sound_cards_hold_their_sound(variant):
 def test_a_native_reader_gets_every_line_of_the_drafts():
     page = "\n".join(content_sheet.sheet("es", meaning=True))
     folder = content.DRAFTS_DIR / "es"
-    for path in (*folder.glob("packs/*.toml"), *folder.glob("sentences/*.toml"), folder / "phrasebook.toml",
+    for path in (*folder.glob("packs/*.toml"), *folder.glob("sentences/*.toml"), *folder.glob("phrasebook.toml"),
                  folder / "sounds.toml"):
         data = tomllib.loads(path.read_text("utf-8"))
         for card in data.get("sounds", ()):
@@ -313,11 +314,14 @@ def test_publishing_moves_a_draft_into_the_course(copies):
     assert any("test_both_courses_have_stories" in line for line in todo)
     assert {"es-23", "es-24"} <= {u.id for u in content.units("es")}
     assert "es-s12" in {s.id for s in content.stories("es")}
-    assert any("build that screen first" in line for line in plan.publish("phrasebook"))
+    assert any("build that screen first" in line for line in plan.publish("es-p01"))
+    for book in {p.parent.name for p in (copies / "DRAFTS_DIR").glob("*/phrasebook.toml")}:
+        assert any("home page" in line for line in plan.publish(f"{book}-phrasebook"))
     assert "sentences" in plan.publish("sentences")[0]
     content.try_drafts(False)
     assert {s.after for s in content.sentences("es")} == set(range(1, 25)) and content.families("es")
-    assert content.phrasebook("es") and content.unit("es-24") and not content.packs("es")
+    assert content.phrasebook("es") and content.phrasebook("ja") and content.unit("es-24")
+    assert [p.id for p in content.packs("es")] == ["es-p01"]
     assert not list((copies / "DRAFTS_DIR").glob("es/23-*.toml"))
     with pytest.raises(SystemExit, match="no draft called es-23"):
         plan.publish("es-23")

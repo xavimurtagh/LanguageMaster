@@ -85,7 +85,7 @@ async function saveVariant(lang: string, variant: string): Promise<string | null
 }
 
 /** First visit to a course with variants: pick one before the first lesson. */
-export function VariantGate({ lang, variants, onChosen }: { lang: string; variants: Variant[]; onChosen: () => void }) {
+export function VariantGate({ lang, variants, go = "Start learning", onChosen }: { lang: string; variants: Variant[]; go?: string; onChosen: () => void }) {
   const [value, setValue] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -117,7 +117,7 @@ export function VariantGate({ lang, variants, onChosen }: { lang: string; varian
       />
       {error && <p className="error-text" role="alert">{error}</p>}
       <button className="primary" onClick={confirm} disabled={!value || busy}>
-        {busy ? "Saving…" : "Start learning"}
+        {busy ? "Saving…" : go}
       </button>
     </section>
   );

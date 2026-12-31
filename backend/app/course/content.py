@@ -441,6 +441,8 @@ class BookPhrase(Phrase):
 
 
 class BookSection(BaseModel):
+    id: str = Field(pattern=r"^[a-z]+$")  # stands in the page's address
+    pics: tuple[str, str]  # drawings of frontend/public/pics
     title: str
     title_en: str
     phrases: list[BookPhrase] = Field(min_length=4)
@@ -449,6 +451,7 @@ class BookSection(BaseModel):
 class Phrasebook(BaseModel):
     """The survival phrasebook: ready sentences for real places, with the answers you'll hear."""
 
+    numbers: list[tuple[str, str]]  # as written, and as said
     sections: list[BookSection] = Field(min_length=3)
 
 
@@ -607,6 +610,12 @@ def phrasebook(lang: str, variant: str | None = None) -> tuple[BookSection, ...]
     if v is None:
         return tuple(sections)
     return tuple(s.model_copy(update={"phrases": _resolve(s.phrases, v, others)}) for s in sections)
+
+
+@made_once
+def book_numbers(lang: str) -> tuple[tuple[str, str], ...]:
+    """The numbers at the end of the phrasebook: prices, times, platforms."""
+    return tuple(n for data in _read(lang, "phrasebook.toml") for n in Phrasebook.model_validate(data).numbers)
 
 
 @made_once

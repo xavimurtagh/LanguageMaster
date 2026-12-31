@@ -1,7 +1,7 @@
 # LanguageMaster: handoff for a new session
 
 Read this first in a new chat, then the two or three docs it names for your task. Repo: `xavimurtagh/LanguageMaster`.
-**The newest work is on branch `project/cool-ramanujan-17igmr`** (31 Dec 2026): both languages, both plans, all drafts. If your chat has a
+**The newest work is on branch `project/wonderful-turing-k6hea3`** (31 Dec 2026): both languages, both plans, all drafts, Listen and the phrasebook page. It holds everything of `project/cool-ramanujan-17igmr`. If your chat has a
 branch of its own, merge this one into it first, and tell the owner which branch holds the newest work. No pull request unless asked.
 
 ## Now
@@ -17,9 +17,14 @@ branch of its own, merge this one into it first, and tell the owner which branch
    1,460 sentences for the cards, the phrasebooks, 15 sound cards, the outline to B2. Before writing anything new, run `backend/scripts/plan.py`
    (Spanish) or `backend/scripts/plan_ja.py` (Japanese). Don't publish a draft before a native speaker has read it.
 5. **The cards are part of the course** (`PHRASES.md`): 220 Spanish and 190 Japanese phrases with a drawn hint, then the sentences of finished units, a few
-   a day. Two chats built this side by side; branch `project/cool-ramanujan-17igmr` joins both. The phrases are live before a native has read them, because the
+   a day. The phrases are live before a native has read them, because the
    owner asked for them in the app, so they come first for the native reader. The three phrasebook PDFs are in `docs/phrasebook/`.
-6. **The five testers keep the version they started with** until the test is over. The home page, the cards and the end of a lesson have changed.
+   **The phrasebook page is built and hidden** (`PHRASES.md`): once a native has read it, `scripts/plan.py publish phrasebook` opens it.
+6. **Single words in the Latin American voice are often unclear** (measured 31 Dec 2026). A speech recogniser got about half of them right at normal
+   speed and a quarter at the slow speed of the lessons, where a stray vowel comes in front ("pan" as "el pan"); whole sentences came through (77 of 83), and so did
+   the voice of Spain, single words included. It is in the live lessons too. Other lead-in words, a full stop and the style of longer sentences didn't help. Next to try: a Mexican voice
+   from Piper, the family the voice of Spain comes from; its licence has to be checked, and a person has to listen to it.
+7. **The five testers keep the version they started with** until the test is over. The home page, the cards and the end of a lesson have changed.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
@@ -79,6 +84,7 @@ branch of its own, merge this one into it first, and tell the owner which branch
   - `app/course/deck.py`, `review.py`: what the course puts in Review, how each card is asked, and the Review API.
   - `app/course/talks.py` (what can be heard, and what comes next), `sound.py` (one file for a round: iPhones won't start a
     second one with the screen off), `listen.py` (the Listen API). `scripts/make_sound.py` makes all of it ahead.
+  - `app/course/phrasebook.py`: the phrasebook, `/api/phrasebook`. It reads `content/<lang>/phrasebook.toml`, or the draft with `LM_DRAFTS=true`.
   - `app/course/placement.py`: the placement test. It keeps nothing between questions: the answers so far lead to the
     next one. `PUT /api/learn/known` saves the result (table `known_items`); known is not finished, so no stamp.
   - `app/tutor/ruby.py`: the furigana engine (Sudachi). Fix misreadings with `READING_OVERRIDES` or the number rules there.
@@ -96,9 +102,10 @@ branch of its own, merge this one into it first, and tell the owner which branch
     (`RailLine.tsx`); `Keepsake.tsx` is the house number or station stamp, `Motif.tsx` the drawing per unit.
     `UpNext.tsx` is the card with the one thing to do now, here and after the placement test.
   - `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
+  - `app/[lang]/phrasebook/page.tsx` with `components/Phrasebook.tsx`; `lib/phrasebook.ts` is its search.
   - `components/NavLinks.tsx`: tab bar, course switcher and the Me sub-links.
   - Check with `npx tsc --noEmit && npm run build`.
-- **Browser checks** (`frontend/e2e/`): one script per feature, run by `run.sh` against three servers with made-up voices.
+- **Browser checks** (`frontend/e2e/`): one script per feature, run by `run.sh` against four servers with made-up voices (the fourth shows the drafts).
 - **Lines to read or review:** `scripts/content_sheet.py` prints any unit, story or course as plain text.
 - **Docs:** `README.md`, `docs/COURSE_PLAN.md` and `docs/COURSE_PLAN_JA.md` (what comes next), `docs/PROJECT_PLAN.md` (the first research), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.
 

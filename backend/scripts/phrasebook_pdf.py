@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections.abc import Iterable
 from html import escape
 from pathlib import Path
 
@@ -20,6 +21,7 @@ sys.path.insert(0, str(BACKEND))
 
 from app.course import content  # noqa: E402
 from app.course.answers import ja_romaji  # noqa: E402
+from app.course.phrasebook import JAPANESE, number  # noqa: E402
 from app.tutor.ruby import annotate  # noqa: E402
 
 PICS = BACKEND.parent / "frontend" / "public" / "pics"
@@ -31,17 +33,7 @@ BOOKS = {
     "es-ES": ("es", "Spanish", "Spain", "Frases para salir del paso", "phrasebook-spanish-spain.pdf"),
     "ja": ("ja", "Japanese", "", "たびの ことば", "phrasebook-japanese.pdf"),
 }
-# Two drawings for each section, in the order of the book.
-ICONS = {
-    "es": ["waving-hand speech-balloon", "thinking-face ear", "hot-beverage taco", "shopping-bags money-bag", "world-map compass",
-           "bus taxi", "bellhop-bell airplane", "handshake speaking-head", "house-with-garden pot-of-food", "mobile-phone laptop",
-           "stethoscope thermometer", "sos-button warning", "smiling-face-with-smiling-eyes raised-hand"],
-    "ja": ["waving-hand speech-balloon", "thinking-face ear", "person-bowing name-badge", "steaming-bowl sushi", "bullet-train world-map",
-           "bellhop-bell bed", "shopping-bags yen-banknote", "stethoscope thermometer", "sos-button warning",
-           "two-hearts clinking-glasses", "speech-balloon ok-hand", "mantelpiece-clock calendar"],
-}
 BANDS = ["#c8442e", "#3b4a9e", "#276b43", "#1e2a3b"]
-JAPANESE = r"[぀-ヿ㐀-鿿々〜ー…。、？！!? ]*[぀-ヿ㐀-鿿々]+[぀-ヿ㐀-鿿々〜ー…。、？！!?　]*(?: [぀-ヿ㐀-鿿々ー…。、？！!?]+)*"
 
 READ = {
     "es": [
@@ -66,14 +58,6 @@ READ = {
         ("Every beat equally long", "No part is said louder. Flat is better than sing-song."),
         ("…", "put your own word there, or point."),
     ],
-}
-NUMBERS = {
-    "es": "0 cero|1 uno|2 dos|3 tres|4 cuatro|5 cinco|6 seis|7 siete|8 ocho|9 nueve|10 diez|11 once|12 doce|13 trece|14 catorce|15 quince|"
-          "16 dieciséis|17 diecisiete|18 dieciocho|19 diecinueve|20 veinte|21 veintiuno|30 treinta|31 treinta y uno|40 cuarenta|50 cincuenta|60 sesenta|"
-          "70 setenta|80 ochenta|90 noventa|100 cien|101 ciento uno|200 doscientos|500 quinientos|1000 mil|2000 dos mil",
-    "ja": "1 いち|2 に|3 さん|4 よん|5 ご|6 ろく|7 なな|8 はち|9 きゅう|10 じゅう|11 じゅういち|20 にじゅう|50 ごじゅう|100 ひゃく|"
-          "200 にひゃく|300 さんびゃく|500 ごひゃく|600 ろっぴゃく|800 はっぴゃく|1000 せん|2000 にせん|3000 さんぜん|5000 ごせん|8000 はっせん|"
-          "10 000 いちまん|20 000 にまん",
 }
 
 
@@ -112,11 +96,10 @@ def spoken(text: str, lang: str) -> str:
 def book(which: str, fonts: Path, pages: dict[str, int]) -> str:
     lang, name, place, own, _ = BOOKS[which]
     sections = content.phrasebook(lang, which if lang == "es" else None)
-    assert len(sections) == len(ICONS[lang]), "one pair of drawings for each section"
     count = sum(len(s.phrases) for s in sections)
 
-    def head(n: int, title: str, title_en: str, icons: str, ref: str) -> str:
-        pics = "".join(pic(i) for i in icons.split())
+    def head(n: int, title: str, title_en: str, icons: Iterable[str], ref: str) -> str:
+        pics = "".join(pic(i) for i in icons)
         big = f'<h2 id="{ref}">{escape(title_en)}</h2>' + (f"<p>{spoken(title, lang)}</p>" if title else "")
         return f'<header style="background:{BANDS[n % len(BANDS)]}"><div>{big}</div><div class="pics">{pics}</div></header>'
 
@@ -132,11 +115,10 @@ def book(which: str, fonts: Path, pages: dict[str, int]) -> str:
             how = ("like th in *think*: *gracias* is “grathias”. In the south and the Canaries, a plain s." if which == "es-ES"
                    else "a plain s: *gracias*, *cerveza*. (In most of Spain it is th.)")
         rows.append(f"<dt>{escape(term)}</dt><dd>{prose(how, 'es')}</dd>")
-    body.append(f'<section>{head(3, "", f"How to read {name}", "open-book ear", "read")}<dl class="read">{"".join(rows)}</dl></section>')
+    body.append(f'<section>{head(3, "", f"How to read {name}", ("open-book", "ear"), "read")}<dl class="read">{"".join(rows)}</dl></section>')
 
     for n, s in enumerate(sections):
-        icons = ICONS[lang][n]
-        entry(f"s{n}", s.title_en, icons.split()[0])
+        entry(f"s{n}", s.title_en, s.pics[0])
         items = []
         for p in s.phrases:
             hear = "".join(f"<li>{spoken(h.text, lang)}<em>{prose(h.en, 'es')}</em></li>" for h in p.hear)
@@ -145,17 +127,17 @@ def book(which: str, fonts: Path, pages: dict[str, int]) -> str:
                 + (f'<div class="hear"><small>You may hear</small><ul>{hear}</ul></div>' if hear else "")
                 + (f'<p class="note">{prose(p.note, lang)}</p>' if p.note else "") + "</article>"
             )
-        top = head(n, s.title, s.title_en, icons, f"s{n}")
+        top = head(n, s.title, s.title_en, s.pics, f"s{n}")
         body.append(f'<section{" class=on" if n else ""}><div class="together">{top}{items[0]}</div>{"".join(items[1:])}</section>')
 
     entry("numbers", "Numbers", "hundred-points")
     cells = []
-    for item in NUMBERS[lang].split("|"):
-        figure, word = re.match(r"([\d ]+) (\D.*)", item).groups()
-        cells.append(f"<li><b>{figure}</b><span>{spoken(word, lang)}</span></li>")
-    body.append(f'<section>{head(len(sections), "", "Numbers", "hundred-points money-bag", "numbers")}<ul class="numbers">{"".join(cells)}</ul></section>')
+    for figure, word in content.book_numbers(lang):
+        roma = f'<span class="roma">{escape(number(lang, word)["roma"])}</span>' if lang == "ja" else ""
+        cells.append(f"<li><b>{figure}</b><span>{target(word, lang)}{roma}</span></li>")
+    body.append(f'<section>{head(len(sections), "", "Numbers", ("hundred-points", "money-bag"), "numbers")}<ul class="numbers">{"".join(cells)}</ul></section>')
     entry("own", "My own phrases", "pen")
-    body.append(f'<section>{head(len(sections) + 1, "", "My own phrases", "pen memo", "own")}<div class="lines">{"<hr>" * 13}</div></section>')
+    body.append(f'<section>{head(len(sections) + 1, "", "My own phrases", ("pen", "memo"), "own")}<div class="lines">{"<hr>" * 13}</div></section>')
 
     def face(package: str, family: str, weight: int, style: str = "normal") -> str:
         folder = fonts / "@fontsource" / package
@@ -167,7 +149,7 @@ def book(which: str, fonts: Path, pages: dict[str, int]) -> str:
              face("atkinson-hyperlegible", "Body", 400, "italic"), face("fraunces", "Display", 700)]
     if lang == "ja":
         faces += [face("noto-sans-jp", "JP", 400), face("noto-sans-jp", "JP", 700)]
-    cover = "".join(pic(i.split()[k]) for k in (0, 1) for i in ICONS[lang][:9])
+    cover = "".join(pic(s.pics[k]) for k in (0, 1) for s in sections[:9])
     where = f'<p class="place">{place}</p>' if place else ""
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>{name} phrasebook{f" ({place})" if place else ""}</title><style>
 {"".join(faces)}

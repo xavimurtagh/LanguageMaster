@@ -63,3 +63,13 @@ speaker, a drawing for every name, no two phrases alike, both Spanishes.
 `docs/phrasebook/` has three PDFs (Spanish for Latin America, Spanish for Spain, Japanese), about 150 sentences each, by situation, with what you may hear
 back. A5 pages: readable on a phone, two to a sheet on paper. They are made from `backend/drafts/<lang>/phrasebook.toml` by `scripts/phrasebook_pdf.py`.
 Different job from the cards: the book is for looking up at the counter, the cards are for having it in your head.
+
+**In the app** the same sentences are a page of their own, `/es/phrasebook` and `/ja/phrasebook`, free for everyone and open from the first day:
+- Pick a place, or type a word ("toilet" finds *bathroom*, `donde esta el bano` finds *¿Dónde está el baño?*; Japanese can be typed in romaji).
+- A tap says the line and opens it: slowly, **Show it** (the sentence fills the screen, to hold out to someone), **Keep** (it becomes a card), and what you may
+  hear back, said by the other voice at natural speed.
+- The text comes all at once, so searching and showing work when the connection drops. The sound needs one. Making it work with no connection at all,
+  with sound, is a good next step: about 330 short sounds for one learner.
+
+**It is hidden** until a native speaker has read the sentences and `scripts/plan.py publish phrasebook` (or `ja-phrasebook`) has moved them into the course: no card on
+the home page, and the address says "Not ready yet". To look at it before that, start the app with `LM_DRAFTS=true` on your own computer.

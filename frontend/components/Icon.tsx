@@ -59,6 +59,15 @@ const PATHS = {
   ),
   cross: <path d="M7 7l10 10M17 7L7 17" />,
   almost: <path d="M4 13c2.5-3 5-3 8 0s5.5 3 8 0" />,
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M15.5 15.5L21 21" />
+    </>
+  ),
+  show: <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />,
+  keep: <path d="M6 4h12v16l-6-4.5L6 20z" />,
+  back: <path d="M14.5 5l-7 7 7 7" />,
   me: (
     <>
       <circle cx="12" cy="8" r="4" />

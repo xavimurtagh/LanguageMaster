@@ -1,8 +1,19 @@
 # The survival phrasebook (docs/COURSE_PLAN_JA.md): ready sentences for real places, and what you may hear back.
 # With its normal kanji, shown with furigana and romaji. … stands for a word of your own.
 # A draft by Claude, checked by machine, not read by a native speaker.
+# `pics` are two drawings of frontend/public/pics. `id` stands in the address of the page: it stays.
+
+numbers = [
+  ["1", "いち"], ["2", "に"], ["3", "さん"], ["4", "よん"], ["5", "ご"], ["6", "ろく"],
+  ["7", "なな"], ["8", "はち"], ["9", "きゅう"], ["10", "じゅう"], ["11", "じゅういち"], ["20", "にじゅう"],
+  ["50", "ごじゅう"], ["100", "ひゃく"], ["200", "にひゃく"], ["300", "さんびゃく"], ["500", "ごひゃく"], ["600", "ろっぴゃく"],
+  ["800", "はっぴゃく"], ["1000", "せん"], ["2000", "にせん"], ["3000", "さんぜん"], ["5000", "ごせん"], ["8000", "はっせん"],
+  ["10 000", "いちまん"], ["20 000", "にまん"],
+]
 
 [[sections]]
+id = "basics"
+pics = ["waving-hand", "speech-balloon"]
 title = "最初の 十の 言葉"
 title_en = "The first ten"
 
@@ -62,6 +73,8 @@ hear = [{ text = "千二百円です。", en = "It's 1,200 yen." }, { text = "�
 note = "Prices are often shown twice: 税抜 without tax, 税込 with tax. You pay the second."
 
 [[sections]]
+id = "understand"
+pics = ["thinking-face", "ear"]
 title = "分からない とき"
 title_en = "When you don't understand"
 
@@ -117,6 +130,8 @@ text = "分かりました。"
 en = "I understand. / Got it."
 
 [[sections]]
+id = "people"
+pics = ["person-bowing", "name-badge"]
 title = "人に 会う"
 title_en = "Meeting people"
 
@@ -185,6 +200,8 @@ text = "また 会いましょう。"
 en = "Let's meet again."
 
 [[sections]]
+id = "food"
+pics = ["steaming-bowl", "sushi"]
 title = "食べる、飲む"
 title_en = "Eating and drinking"
 
@@ -269,6 +286,8 @@ hear = [{ text = "はい、使えます。", en = "Yes, you can." }, { text = "�
 note = "Small places may take cash only."
 
 [[sections]]
+id = "transport"
+pics = ["bullet-train", "world-map"]
 title = "町を 移動する"
 title_en = "Getting around"
 
@@ -345,6 +364,8 @@ en = "I'm lost."
 hear = [{ text = "どちらへ 行きますか。", en = "Where are you going?" }]
 
 [[sections]]
+id = "hotel"
+pics = ["bellhop-bell", "bed"]
 title = "ホテル"
 title_en = "At the hotel"
 
@@ -402,6 +423,8 @@ text = "鍵を 無くしました。"
 en = "I lost my key."
 
 [[sections]]
+id = "shop"
+pics = ["shopping-bags", "yen-banknote"]
 title = "買い物と お金"
 title_en = "Shopping and money"
 
@@ -468,6 +491,8 @@ en = "Until what time are you open?"
 hear = [{ text = "夜 九時までです。", en = "Until nine in the evening." }]
 
 [[sections]]
+id = "doctor"
+pics = ["stethoscope", "thermometer"]
 title = "体と 病気"
 title_en = "Health"
 
@@ -529,6 +554,8 @@ text = "英語の 分かる 先生は いますか。"
 en = "Is there a doctor who understands English?"
 
 [[sections]]
+id = "emergency"
+pics = ["sos-button", "warning"]
 title = "緊急の とき"
 title_en = "Emergencies"
 
@@ -596,6 +623,8 @@ hear = [{ text = "はい。机の 下に 入って ください。", en = "Yes. 
 note = "Phones sound an alarm: 地震です. Stay away from windows. By the sea, go up to high ground at once."
 
 [[sections]]
+id = "friends"
+pics = ["two-hearts", "clinking-glasses"]
 title = "友だちを 作る"
 title_en = "Making friends"
 
@@ -653,6 +682,8 @@ text = "また あした。"
 en = "See you tomorrow."
 
 [[sections]]
+id = "answers"
+pics = ["speech-balloon", "ok-hand"]
 title = "短い 返事"
 title_en = "Small answers"
 
@@ -711,6 +742,8 @@ en = "I'm afraid not… (a soft no)"
 note = "The sentence is left hanging on purpose. If someone says it to you, the answer is no."
 
 [[sections]]
+id = "time"
+pics = ["mantelpiece-clock", "calendar"]
 title = "時間と 予定"
 title_en = "Time and plans"
 

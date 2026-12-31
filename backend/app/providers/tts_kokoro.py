@@ -97,7 +97,8 @@ class KokoroTTS:
         return lang.tts_voice.startswith("piper:") and self._spain is None
 
     async def synthesize(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
-        wav = await self._speak(text, lang, speed / lang.pitch)
+        # "…です。" leaves room for your name. The voices turn the dots into a sound of their own.
+        wav = await self._speak(text.lstrip("… ") or text, lang, speed / lang.pitch)
         return wav if lang.pitch == 1 else await asyncio.to_thread(deeper_or_higher, wav, lang.pitch)
 
     async def _speak(self, text: str, lang: LanguageConfig, speed: float) -> bytes:

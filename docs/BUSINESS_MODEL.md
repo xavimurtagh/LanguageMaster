@@ -147,7 +147,7 @@ funding development.
    signatures; make handlers idempotent.
 3. **Paywall screen** (see `docs/design/drafts.html`, frame 5), shown when a learner opens unit 6, and from
    Account.
-4. **Survival phrasebook**: a content file per language plus a simple page; uses the existing audio cache.
+4. **Survival phrasebook**: built (`PHRASES.md`), hidden until a native speaker has read it.
 5. **Limits**: daily coach checks for Free (the fair-use limiter exists already).
 6. Phase 2: an ad slot component on the lesson-complete screen, consent banner, ad-free flag for paying users.
 
@@ -173,6 +173,6 @@ To turn payments on: create the Plus prices in Paddle (7-day trial on the yearly
 `LM_PADDLE_CLIENT_TOKEN`, `LM_PADDLE_WEBHOOK_SECRET`, `LM_PADDLE_ENVIRONMENT` and `LM_PADDLE_PRICES`
 (JSON, keys `es/year`, `es/month`, `ja/year`, `ja/month`, `both/year`, `both/month`), and point the
 Paddle notification destination at `/api/billing/paddle`.
-Not built yet: the Survival phrasebook, any library of graded readers (so the Plus page doesn't mention
+Built but not open yet: the Survival phrasebook. Not built yet: any library of graded readers (so the Plus page doesn't mention
 readers), the coach's daily limit on Free (until then "unlimited" isn't a Plus benefit), offline, a trial reminder
 (Paddle has the email; the app doesn't), cancelling from Account (needs Paddle's customer portal API).

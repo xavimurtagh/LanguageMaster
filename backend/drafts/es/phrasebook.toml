@@ -1,7 +1,19 @@
 # The survival phrasebook (docs/COURSE_PLAN.md): ready sentences for real places, and what you may
 # hear back. `es_ES` holds what Spain says differently.
+# `pics` are two drawings of frontend/public/pics. `id` stands in the address of the page: it stays.
+
+numbers = [
+  ["0", "cero"], ["1", "uno"], ["2", "dos"], ["3", "tres"], ["4", "cuatro"], ["5", "cinco"],
+  ["6", "seis"], ["7", "siete"], ["8", "ocho"], ["9", "nueve"], ["10", "diez"], ["11", "once"],
+  ["12", "doce"], ["13", "trece"], ["14", "catorce"], ["15", "quince"], ["16", "dieciséis"], ["17", "diecisiete"],
+  ["18", "dieciocho"], ["19", "diecinueve"], ["20", "veinte"], ["21", "veintiuno"], ["30", "treinta"], ["31", "treinta y uno"],
+  ["40", "cuarenta"], ["50", "cincuenta"], ["60", "sesenta"], ["70", "setenta"], ["80", "ochenta"], ["90", "noventa"],
+  ["100", "cien"], ["101", "ciento uno"], ["200", "doscientos"], ["500", "quinientos"], ["1000", "mil"], ["2000", "dos mil"],
+]
 
 [[sections]]
+id = "basics"
+pics = ["waving-hand", "speech-balloon"]
 title = "Lo primero"
 title_en = "First words"
 
@@ -71,6 +83,8 @@ hear = [{ text = "Que le vaya bien.", en = "All the best." }, { text = "Hasta lu
 es_ES = { hear = [{ text = "Hasta luego.", en = "Goodbye." }, { text = "Adiós, buenas tardes.", en = "Goodbye, good afternoon." }] }
 
 [[sections]]
+id = "understand"
+pics = ["thinking-face", "ear"]
 title = "Cuando no entiendes"
 title_en = "When you don't understand"
 
@@ -136,6 +150,8 @@ en = "One moment, I'm looking for it."
 note = "Buys you time while you find a word, a ticket or your card."
 
 [[sections]]
+id = "cafe"
+pics = ["hot-beverage", "taco"]
 title = "En el café y el restaurante"
 title_en = "At the café and the restaurant"
 
@@ -157,6 +173,13 @@ text = "Quisiera un café con leche."
 en = "I'd like a coffee with milk."
 hear = [{ text = "¿Grande o chico?", en = "Large or small?" }, { text = "¿Para tomar aquí o para llevar?", en = "To have here or to go?" }]
 es_ES = { hear = [{ text = "¿Algo más?", en = "Anything else?" }, { text = "¿Para tomar aquí o para llevar?", en = "To have here or to take away?" }] }
+
+[[sections.phrases]]
+text = "Un agua sin gas, por favor."
+en = "A still water, please."
+hear = [{ text = "¿Fría o al tiempo?", en = "Cold or at room temperature?" }]
+note = "Sparkling is *con gas*."
+es_ES = { hear = [{ text = "¿Fría o del tiempo?", en = "Cold or at room temperature?" }] }
 
 [[sections.phrases]]
 text = "¿Qué me recomienda?"
@@ -221,6 +244,8 @@ note = "Around ten percent is usual in much of Latin America; in Mexico, ten to 
 es_ES = { note = "In Spain a tip is small: some coins, or nothing." }
 
 [[sections]]
+id = "shop"
+pics = ["shopping-bags", "money-bag"]
 title = "Comprar y pagar"
 title_en = "Shopping and paying"
 
@@ -288,6 +313,8 @@ note = "Fine at a market. In shops, the price is the price."
 hear = [{ text = "Se lo dejo en diez.", en = "I'll let you have it for ten." }]
 
 [[sections]]
+id = "way"
+pics = ["world-map", "compass"]
 title = "Cómo llegar"
 title_en = "Finding your way"
 
@@ -296,6 +323,11 @@ text = "¿Cómo llego al centro?"
 en = "How do I get to the center?"
 hear = [{ text = "Siga derecho dos cuadras.", en = "Go straight for two blocks." }, { text = "Está lejos. Mejor en autobús.", en = "It's far. Better by bus." }]
 es_ES = { hear = [{ text = "Siga recto dos calles.", en = "Go straight for two streets." }, { text = "Está lejos. Mejor en autobús.", en = "It's far. Better by bus." }] }
+
+[[sections.phrases]]
+text = "¿Dónde está la estación?"
+en = "Where is the station?"
+hear = [{ text = "Al final de esta calle.", en = "At the end of this street." }]
 
 [[sections.phrases]]
 text = "¿Está lejos a pie?"
@@ -347,6 +379,8 @@ en = "Where are we?"
 hear = [{ text = "En la plaza mayor.", en = "In the main square." }]
 
 [[sections]]
+id = "transport"
+pics = ["bus", "taxi"]
 title = "Autobús, tren y taxi"
 title_en = "Bus, train and taxi"
 
@@ -415,6 +449,8 @@ hear = [{ text = "El próximo sale a las cinco.", en = "The next one leaves at f
 es_ES = { text = "He perdido el tren." }
 
 [[sections]]
+id = "hotel"
+pics = ["bellhop-bell", "airplane"]
 title = "Hotel y aeropuerto"
 title_en = "Hotel and airport"
 
@@ -451,6 +487,12 @@ en = "The air conditioning isn't working."
 hear = [{ text = "Ahora mismo subimos.", en = "We'll come up right away." }]
 
 [[sections.phrases]]
+text = "Perdí la llave de la habitación."
+en = "I've lost my room key."
+hear = [{ text = "No se preocupe, le doy otra.", en = "Don't worry, I'll give you another one." }]
+es_ES = { text = "He perdido la llave de la habitación." }
+
+[[sections.phrases]]
 text = "¿Me puede cambiar de habitación?"
 en = "Can you change my room?"
 hear = [{ text = "¿Hay algún problema?", en = "Is there a problem?" }]
@@ -482,6 +524,8 @@ text = "Me quedo una semana."
 en = "I'm staying for a week."
 
 [[sections]]
+id = "people"
+pics = ["handshake", "grinning-face-with-big-eyes"]
 title = "Conocer gente"
 title_en = "Meeting people"
 
@@ -548,6 +592,8 @@ en = "Let's keep in touch."
 hear = [{ text = "¡Sí, escríbeme!", en = "Yes, write to me!" }]
 
 [[sections]]
+id = "home"
+pics = ["house-with-garden", "pot-of-food"]
 title = "En casa de alguien"
 title_en = "At someone's home"
 
@@ -617,6 +663,8 @@ text = "La próxima vez, en mi casa."
 en = "Next time, at my place."
 
 [[sections]]
+id = "phone"
+pics = ["mobile-phone", "laptop"]
 title = "Teléfono e internet"
 title_en = "Phone and internet"
 
@@ -667,6 +715,8 @@ en = "I have no signal."
 es_ES = { text = "No tengo cobertura." }
 
 [[sections]]
+id = "doctor"
+pics = ["stethoscope", "thermometer"]
 title = "Médico y farmacia"
 title_en = "Doctor and pharmacy"
 
@@ -727,6 +777,8 @@ en = "I have health insurance."
 hear = [{ text = "¿Me permite su tarjeta?", en = "May I have your card?" }]
 
 [[sections]]
+id = "emergency"
+pics = ["sos-button", "warning"]
 title = "Emergencias"
 title_en = "Emergencies"
 
@@ -793,6 +845,8 @@ text = "Es una emergencia."
 en = "It's an emergency."
 
 [[sections]]
+id = "polite"
+pics = ["smiling-face-with-smiling-eyes", "raised-hand"]
 title = "Quedar bien"
 title_en = "Being polite, and saying no"
 
