@@ -27,7 +27,11 @@ is decided.
 *comieron* and *su* for several people.
 
 **Unit 21, "¿Nos vemos el sábado?" (Dec 2026)** adds *nos levantamos*, *nos* and *les*: Spain learns *os levantáis* and *os*, Latin America
-*se levantan* and *los / les* for several people. **Not taught yet:** two of these together (*se lo doy*), commands (*ven, dime*) and the future.
+*se levantan* and *los / les* for several people.
+
+**Unit 22, "¡Ven a mi casa!" (Dec 2026)** adds commands: *ven, dime, espera* in both; to several friends Spain learns *venid*, Latin America
+*vengan*. *Vos* forms (*vení, decime*) are only in the notes. **Not taught yet:** "don't" (*no vengas*; only *no te preocupes*, as a phrase),
+two small words together (*se lo doy*), and the future.
 
 ## Principle: one course, two variants
 

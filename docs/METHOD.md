@@ -20,7 +20,7 @@ asks more of them. Unit 1 has the best story and speaking, but also the most ste
 Repetition stays, but its form changes: from *the same word in the same drill* to *the same word in a new
 situation*. Each stage takes one kind of help away.
 
-| | 1. With help (units 1–4) | 2. Less help (5–10) | 3. On your own (11–21) |
+| | 1. With help (units 1–4) | 2. Less help (5–10) | 3. On your own (11–22) |
 |---|---|---|---|
 | Story | short scene, line by line | 1-minute episode, heard first without text | 2-minute episode at natural speed |
 | New words | taught one at a time | met in the episode; tap the ones you need | guessed first, then checked |
@@ -68,7 +68,7 @@ situation*. Each stage takes one kind of help away.
 4. **Ready: the test** with 5 people who know a little Spanish, in [METHOD_TEST.md](METHOD_TEST.md). Some do unit 5 first,
    some unit 6, which still has the old form; the next day they swap. **Keep it if** at least 4 of 5 prefer unit 5 *and* they can say at
    least as much of it the next day without help. Otherwise change it before converting more units.
-5. Units 2–4 as scenes, 6–10 as stage 2, then 11–21 as stage 3.
+5. Units 2–4 as scenes, 6–10 as stage 2, then 11–22 as stage 3.
 
 **What the evidence says:** reading and listening to a lot of understandable language, spaced practice, and
 repeated retelling each have research behind them. No study tests this exact mix, so step 4 matters.

@@ -1,0 +1,268 @@
+id = "es-22"
+order = 22
+level = "A2"
+title = "¡Ven a mi casa!"
+title_en = "Come to my place!"
+can_do = "Tell people what to do, and give and follow directions to a home"
+
+[[words]]
+term = "ven"
+meaning = "come! (to a friend)"
+example = "Ven a mi casa a las ocho."
+example_en = "Come to my place at eight."
+note = "Where friends say *vos*, as in Argentina and Uruguay, it is *vení*."
+es_ES = { note = "To several friends, say *venid*." }
+
+[[words]]
+term = "dime"
+meaning = "tell me (to a friend)"
+example = "Dime dónde estás."
+example_en = "Tell me where you are."
+note = "*Di* (say) + *me*. In Argentina and Uruguay friends say *decime*."
+es_ES = { note = "*Di* (say) + *me*. In Spain some people also answer the phone with *¿Dime?*" }
+
+[[words]]
+term = "espera"
+meaning = "wait! (to a friend)"
+accept = ["espérate"]
+example = "Espera un momento, por favor."
+example_en = "Wait a moment, please."
+
+[[words]]
+term = "mira"
+meaning = "look! (to a friend)"
+example = "¡Mira! Es Pedro."
+example_en = "Look! It's Pedro."
+
+[[words]]
+term = "haz"
+meaning = "do!, make! (to a friend)"
+example = "Haz la maleta, por favor."
+example_en = "Pack your suitcase, please."
+
+[[words]]
+term = "pon"
+meaning = "put!, put on! (to a friend)"
+example = "Pon la música, por favor."
+example_en = "Put the music on, please."
+
+[[words]]
+term = "ten cuidado"
+meaning = "be careful (to a friend)"
+accept = ["cuidado"]
+example = "Ten cuidado en la calle."
+example_en = "Be careful on the street."
+
+[[words]]
+term = "no te preocupes"
+meaning = "don't worry (to a friend)"
+accept = ["tranquilo", "tranquila"]
+example = "No te preocupes, tenemos tiempo."
+example_en = "Don't worry, we have time."
+
+[[words]]
+term = "seguir"
+meaning = "to keep going, to follow"
+accept = ["continuar"]
+example = "Sigue por esta calle."
+example_en = "Keep going along this street."
+
+[[words]]
+term = "girar"
+meaning = "to turn (left or right)"
+accept = ["doblar", "voltear", "dar vuelta"]
+example = "Gira a la izquierda en el banco."
+example_en = "Turn left at the bank."
+note = "You'll also hear *doblar*, *voltear* and, in Mexico, *dar vuelta*."
+es_ES = { accept = ["doblar", "torcer"], note = "" }
+
+[[words]]
+term = "abrir"
+meaning = "to open"
+example = "El museo abre a las diez."
+example_en = "The museum opens at ten."
+
+[[words]]
+term = "la puerta"
+meaning = "the door"
+example = "Abre la puerta, por favor."
+example_en = "Open the door, please."
+
+[[grammar]]
+title = "Espera, abre, ven: telling a friend what to do"
+explanation = """
+To tell a friend to do something, use the *he / she* form: *esperar* → **espera**, *abrir* → \
+**abre**, *seguir* → **sigue**. Seven common verbs have a short form of their own: *venir* → \
+**ven**, *decir* → **di**, *hacer* → **haz**, *poner* → **pon**, *salir* → **sal**, *tener* → \
+**ten**, *ir* → **ve**. Add *por favor* and it is a friendly request. "Don't" uses other forms, \
+so for now learn *no te preocupes* as it is.
+"""
+examples = [
+  ["Abre la puerta, por favor.", "Open the door, please."],
+  ["Ven a la fiesta.", "Come to the party."],
+  ["Sal de casa a las siete.", "Leave home at seven."],
+]
+
+[[grammar.practice]]
+sentence = "Pedro, ___ un momento, por favor."
+options = ["espera", "esperas", "esperar"]
+answer = 0
+en = "Pedro, wait a moment, please."
+explain = "esperar, to a friend → espera."
+
+[[grammar.practice]]
+sentence = "Ana, ___ a mi casa. Tengo un regalo."
+options = ["ven", "vienes", "venir"]
+answer = 0
+en = "Ana, come to my place. I have a present."
+explain = "venir has a short form: ven."
+
+[[grammar.practice]]
+sentence = "Carlos, ___ la maleta. El tren sale a las ocho."
+options = ["haz", "haces", "hacer"]
+answer = 0
+en = "Carlos, pack your suitcase. The train leaves at eight."
+explain = "hacer has a short form: haz."
+
+[[grammar]]
+title = "Dime, ayúdame, espéranos"
+explanation = """
+In a command, *me, te, lo, nos, le* go at the **end** and join the verb: *di* + *me* → **dime**, \
+*ayuda* + *me* → **ayúdame**, *espera* + *nos* → **espéranos**. The accent mark keeps the stress \
+where it was. With *levantarse*, *te* goes at the end too: **levántate**. In a question or a \
+statement they stay in front: *¿Me ayudas?*
+"""
+examples = [
+  ["Llámame mañana.", "Call me tomorrow."],
+  ["Espéranos en el café.", "Wait for us at the café."],
+  ["Levántate, son las ocho.", "Get up, it's eight o'clock."],
+]
+
+[[grammar.practice]]
+sentence = "___, por favor. Tengo tres maletas."
+options = ["Ayúdame", "Ayúdate", "Ayúdale"]
+answer = 0
+en = "Help me, please. I have three suitcases."
+explain = "ayuda + me → ayúdame."
+
+[[grammar.practice]]
+sentence = "Pedro, son las nueve. ¡___!"
+options = ["Levántate", "Levántame", "Levántanos"]
+answer = 0
+en = "Pedro, it's nine o'clock. Get up!"
+explain = "levantarse, to a friend → levántate."
+
+[[grammar.practice]]
+sentence = "¡Somos Ana y Carlos! ___ la puerta, por favor."
+options = ["Ábrenos", "Ábreme", "Ábrele"]
+answer = 0
+en = "It's Ana and Carlos! Open the door for us, please."
+explain = "abre + nos → ábrenos."
+
+[[grammar]]
+title = "Vengan, esperen: to several people, and formal"
+explanation = """
+To several people, **-ar** verbs end in **-en** and **-er / -ir** verbs in **-an**: *esperar* → \
+**esperen**, *abrir* → **abran**. To know by heart: *venir* → **vengan**, *decir* → **digan**, \
+*hacer* → **hagan**, *poner* → **pongan**. To one person you call *usted*, leave out the **-n**: \
+**espere, abra, venga**.
+"""
+examples = [
+  ["¡Vengan a la fiesta!", "Come to the party, all of you!"],
+  ["Abran los libros, por favor.", "Open your books, please."],
+  ["Señora, espere aquí, por favor.", "Ma'am, wait here, please."],
+]
+[grammar.es_ES]
+title = "Venid, esperad: to several friends, and formal"
+explanation = """
+To several friends, change the **-r** of the verb to **-d**: *venir* → **venid**, *esperar* → \
+**esperad**, *hacer* → **haced**. It works for every verb. You will hear \
+people say *¡Venir!* too, but use the **-d** yourself. To one person you call *usted*, **-ar** verbs end in **-e** and **-er / -ir** \
+verbs in **-a**: **espere, abra**, and *venir* → **venga**.
+"""
+examples = [
+  ["¡Venid a la fiesta!", "Come to the party, all of you!"],
+  ["Abrid los libros, por favor.", "Open your books, please."],
+  ["Señora, espere aquí, por favor.", "Ma'am, wait here, please."],
+]
+
+[[grammar.practice]]
+sentence = "Ana y Carlos, ___ a mi casa el sábado."
+options = ["vengan", "ven", "venir"]
+answer = 0
+en = "Ana and Carlos, come to my place on Saturday."
+explain = "venir, to several people → vengan."
+es_ES = { options = ["venid", "ven", "venís"], explain = "venir, to several friends → venid." }
+
+[[grammar.practice]]
+sentence = "Ana y Pedro, ___ la puerta, por favor."
+options = ["abran", "abre", "abren"]
+answer = 0
+en = "Ana and Pedro, open the door, please."
+explain = "abrir, to several people → abran."
+es_ES = { options = ["abrid", "abre", "abrís"], explain = "abrir, to several friends → abrid." }
+
+[[grammar.practice]]
+sentence = "Señora, ___ usted un momento, por favor."
+options = ["espere", "espera", "esperar"]
+answer = 0
+en = "Ma'am, wait a moment, please."
+explain = "esperar, to usted → espere."
+
+[[phrases]]
+text = "Ven a mi casa a las ocho."
+en = "Come to my place at eight."
+accept = ["Ven a las ocho a mi casa.", "Vente a mi casa a las ocho.", "Ven a casa a las ocho."]
+
+[[phrases]]
+text = "Dime dónde estás."
+en = "Tell me where you are."
+accept = ["Dime, ¿dónde estás?", "Dime dónde estás tú."]
+
+[[phrases]]
+text = "Sigue todo derecho y gira a la izquierda."
+en = "Go straight ahead and turn left."
+accept = ["Sigue derecho y gira a la izquierda.", "Sigue todo derecho y dobla a la izquierda.", "Sigue derecho y dobla a la izquierda.", "Sigue derecho y voltea a la izquierda.", "Sigue derecho y da vuelta a la izquierda.", "Ve todo derecho y gira a la izquierda.", "Ve derecho y gira a la izquierda."]
+es_ES = { text = "Sigue todo recto y gira a la izquierda.", accept = ["Sigue recto y gira a la izquierda.", "Ve todo recto y gira a la izquierda.", "Ve recto y gira a la izquierda.", "Sigue todo recto y tuerce a la izquierda.", "Sigue recto y tuerce a la izquierda."] }
+
+[[phrases]]
+text = "No te preocupes, te esperamos."
+en = "Don't worry, we'll wait for you."
+accept = ["No te preocupes, nosotros te esperamos.", "No te preocupes, te vamos a esperar.", "No te preocupes, vamos a esperarte.", "Tranquilo, te esperamos.", "Tranquila, te esperamos."]
+
+[[phrases]]
+text = "Esperen un momento, por favor."
+en = "Wait a moment, please. (to several people)"
+accept = ["Por favor, esperen un momento.", "Espérense un momento, por favor.", "Esperen un poco, por favor.", "Esperen ustedes un momento, por favor."]
+es_ES = { text = "Esperad un momento, por favor.", en = "Wait a moment, please. (to several friends)", accept = ["Por favor, esperad un momento.", "Esperad un poco, por favor.", "Esperaos un momento, por favor."] }
+
+[[dialogue]]
+speaker = "Carlos"
+text = "¡Hola, Lucía! Ayúdame, no encuentro tu casa."
+en = "Hi, Lucía! Help me, I can't find your place."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "No te preocupes. Dime, ¿dónde estás?"
+en = "Don't worry. Tell me, where are you?"
+
+[[dialogue]]
+speaker = "Carlos"
+text = "Estoy en el parque, cerca del banco."
+en = "I'm in the park, near the bank."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "Sigue todo derecho y gira a la izquierda."
+en = "Go straight ahead and turn left."
+es_ES = { text = "Sigue todo recto y gira a la izquierda." }
+
+[[dialogue]]
+speaker = "Carlos"
+text = "¡Mira, ya te veo! Ábreme la puerta, por favor."
+en = "Look, I can see you now! Open the door for me, please."
+
+[[dialogue]]
+speaker = "Lucía"
+text = "¡Claro! Ven, te estamos esperando."
+en = "Of course! Come on, we're waiting for you."

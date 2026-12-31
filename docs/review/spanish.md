@@ -106,9 +106,11 @@ Lines 1–12 matter most: people are about to test that unit.
 | 40 | ¿Qué tal sus vacaciones? —¡Geniales! | Two friends are back from a trip, **in Latin America** | *¿Cómo les fue?* | ¿Qué tal las vacaciones? |
 | 41 | Ana y Carlos, los llamo mañana. | To two friends, **in Latin America** | *Los* or *les*? | Les llamo mañana. |
 | 42 | ¿Nos vemos el sábado? | Arranging to meet, **in Spain** | Is *quedamos* the normal way? | ¿Quedamos el sábado? |
+| 43 | Sigue todo derecho y gira a la izquierda. | On the phone, **in Mexico, Colombia, Argentina** | *Gira*, or *dobla, voltea, da vuelta*? | |
+| 44 | ¡Venid a la fiesta! | To several friends, **in Spain** | Do you say *venid* or *venir*? | |
 
-**Units 19 to 21 are new** (written after this review): please read all of them. Print them with `scripts/content_sheet.py es-19 --meaning`,
-`es-20` and `es-21`, and again with `--variant es-ES`.
+**Units 19 to 22 are new** (written after this review): please read all of them. Print them with `scripts/content_sheet.py es-19 --meaning`,
+`es-20`, `es-21` and `es-22`, and again with `--variant es-ES`.
 
 ## 3. What was read, and what wasn't
 

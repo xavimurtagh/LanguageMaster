@@ -20,7 +20,8 @@ LATAM_ONLY = {"celular", "carro", "computadora", "boleto", "mesero", "jugo", "pa
 SPAIN_ONLY = {"móvil", "coche", "ordenador", "billete", "camarero", "zumo", "patatas", "conducir",
               "vosotros", "habéis", "tenéis", "sois", "estáis",
               "vuestro", "vuestra", "vuestros", "vuestras", "hicisteis", "comisteis", "fuisteis",
-              "os", "levantáis", "acostáis", "ayudáis", "quedamos"}
+              "os", "levantáis", "acostáis", "ayudáis", "quedamos",
+              "venid", "esperad", "abrid", "tuerce"}
 
 
 def _taught(unit):
@@ -275,3 +276,10 @@ def test_us_and_them_differ_only_where_spain_says_os():
     assert {"nos", "les", "le", "levantamos"} <= latam & spain
     assert {"os", "levantáis", "ayudáis"} <= spain - latam
     assert {"ustedes", "ayudan"} <= latam - spain
+
+
+def test_commands_to_several_people_differ():
+    latam, spain = (_words(content.unit("es-22", v)) for v in (LATAM, SPAIN))
+    assert {"ven", "dime", "haz", "espere"} <= latam & spain
+    assert {"venid", "esperad", "abrid"} <= spain - latam
+    assert {"vengan", "esperen", "abran"} <= latam - spain
