@@ -1,0 +1,574 @@
+# Season outline (docs/COURSE_PLAN.md): what each episode is about and must teach, before it is written.
+# `words` are its own words, `field` the words of its topic: both as [Spanish, English];
+# `more` (B2) are frequent words that no unit, pack or episode had yet.
+
+id = "es-6"
+level = "B2"
+title = "El viaje"
+title_en = "The journey"
+about = "Lucía takes the microphone on the road. Every episode is a country, an accent, and someone from the story who comes from there."
+
+[[episodes]]
+id = "es-b2-17"
+title = "Veracruz: el puerto"
+title_en = "Veracruz: the port"
+can_do = "Follow Mexican Spanish at full speed"
+happens = "Julián's port, his old band, his empty chair at the café on the square. They have kept it for him. Carlos discovers that his grandfather is famous."
+ends_on = "The band has one rule: whoever sits in the chair must play."
+grammar = ["ustedes everywhere", "¿mande?, ándale, ahorita: small words with big jobs", "diminutives", "past simple where Spain says he comido"]
+sound = "Mexican rhythm: clear consonants, vanishing vowels: 'pus, 'tons"
+region = "Mexico"
+mission = "Order, bargain and get invited to lunch, in Veracruz"
+words = [
+  ["ahorita", "in a moment, right now"],
+  ["ándale", "come on, that's it"],
+  ["platicar", "to chat"],
+  ["híjole", "wow, oh dear"],
+  ["qué padre", "how cool"],
+  ["la chamba", "the job"],
+  ["la neta", "the truth"],
+  ["órale", "OK, all right"],
+  ["el cuate", "the buddy"],
+  ["chido", "cool"],
+  ["apapachar", "to cuddle, to comfort"],
+  ["ni modo", "oh well"],
+]
+field_title = "Mexico"
+field = [
+  ["el mole", "the mole sauce"],
+  ["la tortilla", "the tortilla"],
+  ["el taco", "the taco"],
+  ["el chile", "the chili"],
+  ["el tianguis", "the street market"],
+  ["el camión", "the truck, the bus (Mexico)"],
+  ["la alberca", "the swimming pool (Mexico)"],
+  ["la banqueta", "the sidewalk (Mexico)"],
+  ["el elote", "the corn on the cob"],
+  ["la piñata", "the piñata"],
+  ["el mariachi", "the mariachi"],
+  ["la marimba", "the marimba"],
+  ["el zócalo", "the main square (Mexico)"],
+  ["el antojito", "the snack"],
+  ["la charola", "the tray (Mexico)"],
+  ["la cobija", "the blanket (Mexico)"],
+  ["el popote", "the straw (Mexico)"],
+  ["la recámara", "the bedroom (Mexico)"],
+  ["la ofrenda", "the offering"],
+  ["la calavera", "the skull"],
+]
+more = [
+  ["el marino", "the seaman"],
+  ["el marinero", "the sailor"],
+  ["la marina", "the navy"],
+  ["el barco pesquero", "the fishing boat"],
+  ["la pesca", "the fishing"],
+  ["el muelle", "the pier"],
+  ["el bote", "the small boat"],
+  ["la red de pescar", "the fishing net"],
+  ["el vapor", "the steam"],
+  ["cabalgar", "to ride"],
+  ["el vaquero", "the cowboy"],
+  ["el ganado", "the cattle"],
+  ["el rancho", "the ranch"],
+  ["el alcance", "the reach"],
+  ["el encuentro", "the encounter"],
+  ["la hospitalidad", "the hospitality"],
+  ["el rincón", "the corner (inside)"],
+  ["la plaza mayor", "the main square (old town)"],
+  ["el general", "the general"],
+  ["el capitán", "the captain"],
+  ["la tumba", "the grave"],
+]
+
+[[episodes]]
+id = "es-b2-18"
+title = "La Habana: el padre de Ana"
+title_en = "Havana: Ana's father"
+can_do = "Understand an accent that swallows its endings"
+happens = "Ana's father left Cuba at twenty with a photograph of a balcony. Lucía finds the balcony. An aunt is standing on it."
+ends_on = "\"Tell my brother,\" she says, \"that the coffee is on.\" Forty years later."
+grammar = ["questions without inversion: ¿qué tú quieres?", "more pronouns than usual", "the past in family stories"]
+sound = "The Caribbean: s becomes a breath, final d and n fade, r leans to l"
+region = "Cuba, the Dominican Republic, Puerto Rico"
+mission = "Carry a message between a brother and a sister"
+words = [
+  ["asere", "mate (Cuba)"],
+  ["la guagua", "the bus (Caribbean)"],
+  ["resolver", "to manage somehow, to solve"],
+  ["dale", "go on, OK"],
+  ["qué bola", "what's up (Cuba)"],
+  ["el malecón", "the seafront"],
+  ["estar en la lucha", "to be getting by"],
+  ["el bohío", "the thatched hut (Cuba)"],
+  ["el santero", "the priest of santería"],
+  ["dar cuerda", "to wind up"],
+  ["mi amor", "my love, dear"],
+  ["la añoranza", "the longing"],
+]
+field_title = "The Caribbean"
+field = [
+  ["el son", "the son (music)"],
+  ["el bolero", "the bolero"],
+  ["la conga", "the conga"],
+  ["la caña de azúcar", "the sugar cane"],
+  ["el ron", "the rum"],
+  ["el tabaco", "the tobacco"],
+  ["el puro", "the cigar"],
+  ["el mango", "the mango"],
+  ["la guayaba", "the guava"],
+  ["la yuca", "the cassava"],
+  ["el plátano frito", "the fried plantain"],
+  ["los frijoles negros", "the black beans"],
+  ["la palmera", "the palm tree"],
+  ["la hamaca", "the hammock"],
+  ["el ciclón", "the cyclone"],
+  ["el arrecife", "the reef"],
+  ["bucear", "to dive"],
+  ["la canoa", "the canoe"],
+  ["la marea", "the tide"],
+  ["la brisa", "the breeze"],
+]
+more = [
+  ["el isleño", "the islander"],
+  ["la tripulación", "the crew"],
+  ["a bordo", "on board"],
+  ["zarpar", "to set sail"],
+  ["el timón", "the helm"],
+  ["la expedición", "the expedition"],
+  ["la calma", "the calm"],
+  ["húmedo", "humid"],
+  ["el sudor", "the sweat"],
+  ["sudar", "to sweat"],
+  ["el sonido", "the sound"],
+  ["el eco", "the echo"],
+  ["pegajoso", "sticky, catchy"],
+  ["el cigarro", "the cigar, the cigarette"],
+  ["la pintura", "the paint, the painting"],
+  ["el pintor", "the painter"],
+  ["marchar", "to march"],
+  ["solamente", "only"],
+]
+
+[[episodes]]
+id = "es-b2-19"
+title = "Bogotá: usted, mi amor"
+title_en = "Bogotá: usted, my love"
+can_do = "Choose between tú, usted and vos, and hear what each one means"
+happens = "A couple married for forty years call each other usted. Lucía asks why. The answer takes the whole program, and is the best love story of the season."
+ends_on = "\"Usted is how you hold a door open for someone,\" the old man says, \"every day.\""
+grammar = ["usted for closeness", "su merced", "polite verbs: regáleme un tinto, ¿me colabora?", "the future of courtesy"]
+sound = "Bogotá: every s in its place"
+region = "Colombia, and the coast against the mountains"
+mission = "Interview the couple with the right word for \"you\""
+words = [
+  ["regáleme", "could I have (Colombia)"],
+  ["el tinto", "the black coffee (Colombia)"],
+  ["colaborar con", "to help out"],
+  ["qué pena con usted", "I'm so sorry (Colombia)"],
+  ["chévere", "great, cool"],
+  ["parcero", "buddy (Colombia)"],
+  ["el guayabo", "the hangover (Colombia)"],
+  ["estar enguayabado", "to be hungover"],
+  ["juicioso", "well-behaved, diligent"],
+  ["hacer el favor de", "to be so kind as to"],
+  ["dar papaya", "to ask for trouble"],
+  ["con mucho gusto", "my pleasure"],
+]
+field_title = "Colombia and good manners"
+field = [
+  ["la cortesía", "the courtesy"],
+  ["el trato", "the treatment, the deal"],
+  ["el respeto mutuo", "the mutual respect"],
+  ["el apodo", "the nickname"],
+  ["la arepa", "the corn cake"],
+  ["el ajiaco", "the chicken and potato soup"],
+  ["la cumbia", "the cumbia"],
+  ["el vallenato", "the vallenato"],
+  ["el acordeón", "the accordion"],
+  ["la esmeralda", "the emerald"],
+  ["el cafetal", "the coffee plantation"],
+  ["el grano de café", "the coffee bean"],
+  ["la cordillera", "the mountain range"],
+  ["el páramo", "the high moorland"],
+  ["el teleférico", "the cable car"],
+  ["la ciclovía", "the bike path"],
+  ["la trocha", "the trail"],
+  ["el poncho", "the poncho"],
+  ["la ruana", "the woolen cape"],
+  ["el sancocho", "the stew"],
+]
+more = [
+  ["la gratitud", "the gratitude"],
+  ["agradecido", "grateful"],
+  ["la amabilidad", "the kindness"],
+  ["la bondad", "the goodness"],
+  ["la caridad", "the charity"],
+  ["el honor", "the honor"],
+  ["honrar", "to honor"],
+  ["digno", "dignified, worthy"],
+  ["noble", "noble"],
+  ["distinguido", "distinguished"],
+  ["el caballero", "the gentleman"],
+  ["la dama", "the lady"],
+  ["de confianza", "trustworthy, close"],
+  ["formalmente", "formally"],
+  ["la formalidad", "the formality"],
+  ["tratar de usted", "to address as usted"],
+  ["tutear", "to address as tú"],
+  ["el lenguaje", "the language (style)"],
+  ["tostar", "to toast, to roast"],
+  ["moler", "to grind"],
+  ["la presencia", "the presence"],
+  ["magnífico", "magnificent"],
+  ["el estudio", "the study"],
+]
+
+[[episodes]]
+id = "es-b2-20"
+title = "Lima: la cocina de mi madre"
+title_en = "Lima: my mother's kitchen"
+can_do = "Follow a recipe told by someone who never measures anything"
+happens = "Lucía goes home. Her mother has listened to every program and has notes. In the kitchen, with the radio off, they finally say what neither has said."
+ends_on = "Her mother asks for the microphone."
+grammar = ["impersonal instructions: se pica, se echa, se deja reposar", "pues at the end: ya pues", "the subjunctive after hasta que, cuando"]
+sound = "Lima: a gentle tune, and pe for pues"
+region = "Peru, coast and Andes"
+mission = "Cook with Lucía's mother: understand, ask, and taste"
+words = [
+  ["ya pues", "come on, please (Peru)"],
+  ["pe", "well (Peru, casual)"],
+  ["causa", "buddy (Peru)"],
+  ["la jama", "the food (Peru, casual)"],
+  ["picar", "to chop, to snack"],
+  ["echar un chorrito", "to add a splash"],
+  ["a ojo", "by eye"],
+  ["dejar reposar", "to let rest"],
+  ["al gusto", "to taste"],
+  ["probar un bocado", "to try a bite"],
+  ["chuparse los dedos", "to lick one's fingers"],
+  ["soso", "lacking salt, bland"],
+]
+field_title = "Peru and the kitchen"
+field = [
+  ["el ceviche", "the ceviche"],
+  ["el ají", "the chili pepper (Peru)"],
+  ["la quinua", "the quinoa"],
+  ["el choclo", "the corn (Andes)"],
+  ["la palta", "the avocado (Peru, Chile, Argentina)"],
+  ["el cuy", "the guinea pig"],
+  ["la llama", "the llama"],
+  ["la alpaca", "the alpaca"],
+  ["el cóndor", "the condor"],
+  ["el altiplano", "the high plateau"],
+  ["el soroche", "the altitude sickness"],
+  ["el quechua", "the Quechua language"],
+  ["el inca", "the Inca"],
+  ["el cucharón", "the ladle"],
+  ["la tabla de cortar", "the chopping board"],
+  ["pelar", "to peel"],
+  ["rallar", "to grate"],
+  ["batir", "to beat"],
+  ["la pizca", "the pinch"],
+  ["el sabor", "the taste"],
+]
+more = [
+  ["la masa", "the dough, the mass"],
+  ["la crema", "the cream"],
+  ["la tarta", "the cake, the tart"],
+  ["la pasta", "the pasta"],
+  ["el pavo", "the turkey"],
+  ["el repollo", "the cabbage"],
+  ["la calabaza", "the pumpkin"],
+  ["la canela", "the cinnamon"],
+  ["la docena", "the dozen"],
+  ["el litro", "the liter"],
+  ["el gramo", "the gram"],
+  ["la cucharada", "the spoonful"],
+  ["calentar", "to heat"],
+  ["enfriar", "to cool"],
+  ["tapar", "to cover"],
+  ["destapar", "to uncover"],
+  ["colar", "to strain"],
+  ["asar", "to roast"],
+  ["el banquete", "the feast"],
+  ["saborear", "to savor"],
+]
+
+[[episodes]]
+id = "es-b2-21"
+title = "Santiago: ¿cachái?"
+title_en = "Santiago: get it?"
+can_do = "Survive the fastest Spanish there is, and enjoy it"
+happens = "Everyone warns Lucía about Chilean Spanish. Everyone is right. A bus driver, a poet's house, and a taxi conversation of which she understands forty percent, on air."
+ends_on = "She plays it back slowly. It was a compliment."
+grammar = ["spoken voseo: ¿cómo estái?, ¿cachái?", "po", "guessing from context when half the words are gone"]
+sound = "Chile: speed, breathed s, sh for ch"
+region = "Chile"
+mission = "Get across Santiago with a driver who never slows down"
+words = [
+  ["cachar", "to get it (Chile)"],
+  ["po", "well (Chile)"],
+  ["al tiro", "right away (Chile)"],
+  ["la pega", "the job (Chile)"],
+  ["fome", "boring (Chile)"],
+  ["bacán", "cool (Chile, Peru)"],
+  ["el pololo", "the boyfriend (Chile)"],
+  ["la micro", "the city bus (Chile)"],
+  ["la once", "the evening tea (Chile)"],
+  ["pedir que repita", "to ask to repeat"],
+  ["captar", "to catch, to grasp"],
+  ["a medias", "halfway, by halves"],
+]
+field_title = "The far south and poetry"
+field = [
+  ["el verso", "the line of verse"],
+  ["la estrofa", "the stanza"],
+  ["la rima", "the rhyme"],
+  ["la metáfora", "the metaphor"],
+  ["la musa", "the muse"],
+  ["el premio Nobel", "the Nobel Prize"],
+  ["el pingüino", "the penguin"],
+  ["la Patagonia", "Patagonia"],
+  ["el fiordo", "the fjord"],
+  ["el cabo", "the cape"],
+  ["el viñedo", "the vineyard"],
+  ["la cepa", "the grape variety"],
+  ["el cobre", "the copper"],
+  ["la mina", "the mine"],
+  ["el minero", "the miner"],
+  ["el temblor", "the tremor"],
+  ["el albatros", "the albatross"],
+  ["la bahía", "the bay"],
+  ["el faro", "the lighthouse"],
+  ["el navegante", "the navigator"],
+]
+more = [
+  ["la poesía", "the poetry"],
+  ["la inspiración", "the inspiration"],
+  ["inspirar", "to inspire"],
+  ["la descripción", "the description"],
+  ["el infinito", "the infinite"],
+  ["la eternidad", "the eternity"],
+  ["el planeta", "the planet"],
+  ["la nave", "the ship"],
+  ["la dimensión", "the dimension"],
+  ["la ausencia", "the absence"],
+  ["el horizonte", "the horizon"],
+  ["el abismo", "the abyss"],
+  ["lejano", "distant"],
+  ["cercano", "near"],
+  ["remoto", "remote"],
+  ["extenderse", "to extend"],
+  ["señalar", "to point out"],
+  ["surgir", "to arise"],
+  ["deshacer", "to undo"],
+  ["rugir", "to roar"],
+]
+
+[[episodes]]
+id = "es-b2-22"
+title = "Buenos Aires: vos sabés"
+title_en = "Buenos Aires: you know"
+can_do = "Understand vos, and answer in your own Spanish"
+happens = "Eva once left \"for love\". This is where she went. In a bookshop café in Buenos Aires, a man recognizes her song on Lucía's phone."
+ends_on = "He sends Eva a postcard. It says: \"I hope you kept singing.\""
+grammar = ["vos: vos sabés, vos tenés, vení, decime", "vos sos", "nothing else changes"]
+sound = "Buenos Aires: sh for ll and y, and an Italian tune"
+region = "Argentina and Uruguay"
+mission = "Have a whole conversation with someone who says vos"
+words = [
+  ["vos", "you (Argentina, Uruguay, Central America)"],
+  ["che", "hey (Argentina)"],
+  ["dale nomás", "go right ahead"],
+  ["el quilombo", "the mess (Argentina, casual)"],
+  ["laburar", "to work (Argentina)"],
+  ["el pibe", "the kid (Argentina)"],
+  ["la piba", "the girl (Argentina)"],
+  ["re", "very (Argentina)"],
+  ["bárbaro", "great"],
+  ["tener onda", "to be cool, to have chemistry"],
+  ["la bronca", "the anger"],
+  ["de una", "straight away"],
+]
+field_title = "Argentina"
+field = [
+  ["el mate", "the mate"],
+  ["la bombilla", "the metal straw, the light bulb"],
+  ["la carne a la brasa", "the grilled meat"],
+  ["la parrilla", "the grill"],
+  ["el dulce de leche", "the caramel spread"],
+  ["el alfajor", "the filled cookie"],
+  ["el tango", "the tango"],
+  ["el bandoneón", "the bandoneon"],
+  ["la milonga", "the milonga"],
+  ["la pampa", "the pampas"],
+  ["el gaucho", "the gaucho"],
+  ["el colectivo", "the bus (Argentina)"],
+  ["la vereda", "the sidewalk (Argentina)"],
+  ["el subte", "the subway (Buenos Aires)"],
+  ["la pileta", "the pool (Argentina)"],
+  ["la frutilla", "the strawberry (Argentina)"],
+  ["la remera", "the T-shirt (Argentina)"],
+  ["la pollera", "the skirt (Argentina)"],
+  ["el psicoanálisis", "the psychoanalysis"],
+  ["la librería de viejo", "the secondhand bookshop"],
+]
+more = [
+  ["la elegancia", "the elegance"],
+  ["el paso de baile", "the dance step"],
+  ["la pareja de baile", "the dance partner"],
+  ["seducir", "to seduce"],
+  ["la seducción", "the seduction"],
+  ["el conventillo", "the tenement (Argentina)"],
+  ["la vida nocturna", "the nightlife"],
+  ["nocturno", "nocturnal"],
+  ["el licor", "the liqueur"],
+  ["el psiquiatra", "the psychiatrist"],
+  ["el diván", "the couch"],
+  ["analizar", "to analyze"],
+  ["interpretar", "to interpret"],
+  ["la interpretación", "the interpretation"],
+  ["la edición", "the edition"],
+  ["el editor", "the publisher, the editor"],
+  ["el polvo", "the dust"],
+  ["el lamento", "the lament"],
+  ["el diario", "the diary, the daily paper"],
+]
+
+[[episodes]]
+id = "es-b2-23"
+title = "Sevilla: no ni ná"
+title_en = "Seville: no, not at all"
+can_do = "Follow Andalusian Spanish, and Spain's everyday words"
+happens = "Four nights, one wedding, and a flamenco singer who refuses to be recorded. \"What you want to take home,\" she tells Lucía, \"won't fit in there.\""
+ends_on = "Lucía switches off the recorder. We hear nothing. She describes it."
+grammar = ["vosotros at full speed", "leísmo, to understand", "exclamations and exaggeration"]
+sound = "Andalusia: s and z trade places, endings vanish, vowels open"
+region = "Spain, north and south"
+mission = "Be a guest at a Spanish wedding"
+words = [
+  ["vale", "OK (Spain)"],
+  ["guay", "cool (Spain)"],
+  ["molar", "to be cool (Spain)"],
+  ["currar", "to work (Spain, casual)"],
+  ["el curro", "the job (Spain, casual)"],
+  ["quedar", "to meet up"],
+  ["ir de tapas", "to go for tapas"],
+  ["estar hecho polvo", "to be worn out"],
+  ["tener morro", "to have a nerve"],
+  ["flipar", "to be amazed"],
+  ["el arte andaluz", "the Andalusian flair"],
+  ["la madrugá", "the small hours (Andalusia)"],
+]
+field_title = "Spain"
+field = [
+  ["la tapa", "the tapa"],
+  ["el gazpacho", "the cold tomato soup"],
+  ["la tortilla de patatas", "the potato omelet"],
+  ["las aceitunas", "the olives"],
+  ["el jerez", "the sherry"],
+  ["el flamenco", "the flamenco"],
+  ["el cante", "the flamenco singing"],
+  ["las palmas", "the clapping"],
+  ["el taconeo", "the heel stamping"],
+  ["la peineta", "the ornamental comb"],
+  ["el abanico", "the fan"],
+  ["el azulejo", "the tile"],
+  ["la feria de abril", "the April fair"],
+  ["la Semana Santa", "the Holy Week"],
+  ["el botijo", "the clay jug"],
+  ["la sobremesa", "the talk after a meal"],
+  ["el puente festivo", "the long weekend"],
+  ["la autonomía", "the self-governing region"],
+  ["el catalán", "the Catalan language"],
+  ["el euskera", "the Basque language"],
+]
+more = [
+  ["la gracia", "the grace, the charm"],
+  ["el torero", "the bullfighter"],
+  ["la plaza de toros", "the bullring"],
+  ["el árabe", "the Arab, Arabic"],
+  ["el azahar", "the orange blossom"],
+  ["el olivo", "the olive tree"],
+  ["el padrino", "the best man, the godfather"],
+  ["la madrina", "the maid of honor, the godmother"],
+  ["el ramo", "the bouquet"],
+  ["el velo", "the veil"],
+  ["el jaleo", "the racket, the clapping and shouting"],
+  ["marcharse", "to leave"],
+  ["coger", "to take, to catch (Spain)"],
+  ["enfadarse", "to get angry (Spain)"],
+  ["el enfado", "the anger (Spain)"],
+  ["apetecer", "to feel like (Spain)"],
+  ["montar un número", "to make a scene"],
+  ["borracho", "drunk"],
+  ["el demonio", "the demon"],
+]
+
+[[episodes]]
+id = "es-b2-24"
+title = "Osaka: aquí termina"
+title_en = "Osaka: this is where it ends"
+can_do = "Tell your own story, start to finish, and be interviewed about it"
+happens = "The last program comes from a tiny bar in Osaka. Ana is the guest. Then she takes the microphone, turns to the learner, and asks the questions."
+ends_on = "\"And you? Why did you start?\" The program lasts as long as the learner wants to talk."
+grammar = ["all of it, chosen freely", "long turns", "linking a story of ten minutes"]
+sound = "The learner's own voice, next to the first recording from unit 1"
+region = "Every accent of the season, one line each"
+mission = "A ten-minute interview, with the learner as the guest"
+words = [
+  ["mirar atrás", "to look back"],
+  ["de principio a fin", "from beginning to end"],
+  ["lo que he aprendido", "what I have learned"],
+  ["darse por satisfecho", "to be satisfied"],
+  ["quedarse con ganas de más", "to be left wanting more"],
+  ["no hay mal que por bien no venga", "every cloud has a silver lining"],
+  ["cerrar el círculo", "to come full circle"],
+  ["el punto de partida", "the starting point"],
+  ["el camino recorrido", "the distance covered"],
+  ["tener algo que contar", "to have something to tell"],
+  ["soltarse", "to loosen up, to let go"],
+  ["hablar por los codos", "to talk nonstop"],
+]
+field_title = "Talking about language"
+field = [
+  ["la fluidez", "the fluency"],
+  ["el matiz", "the nuance"],
+  ["la expresión", "the expression"],
+  ["el modismo", "the idiom"],
+  ["el sinónimo", "the synonym"],
+  ["el antónimo", "the antonym"],
+  ["el registro lingüístico", "the register (of language)"],
+  ["coloquial", "colloquial"],
+  ["el dialecto", "the dialect"],
+  ["el hablante nativo", "the native speaker"],
+  ["la entonación", "the intonation"],
+  ["el trabalenguas", "the tongue twister"],
+  ["el adjetivo", "the adjective"],
+  ["el sustantivo", "the noun"],
+  ["el adverbio", "the adverb"],
+  ["el subjuntivo", "the subjunctive"],
+  ["dominar", "to master"],
+  ["expresarse", "to express oneself"],
+  ["malinterpretar", "to misinterpret"],
+  ["enriquecer", "to enrich"],
+]
+more = [
+  ["la frecuencia", "the frequency"],
+  ["frecuente", "frequent"],
+  ["la comunicación", "the communication"],
+  ["comunicar", "to communicate"],
+  ["la sesión", "the session"],
+  ["el entrenamiento", "the training"],
+  ["progresar", "to make progress"],
+  ["alcanzar la meta", "to reach the goal"],
+  ["constante", "constant"],
+  ["la constancia", "the perseverance"],
+  ["experimentar", "to experience"],
+  ["definitivamente", "definitely"],
+  ["verdaderamente", "truly"],
+  ["sinceramente", "sincerely"],
+  ["igualmente", "likewise"],
+  ["suceder", "to happen"],
+  ["el telegrama", "the telegram"],
+]

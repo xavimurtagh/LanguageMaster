@@ -1,0 +1,629 @@
+# Season outline (docs/COURSE_PLAN.md): what each episode is about and must teach, before it is written.
+# `words` are its own words, `field` the words of its topic: both as [Spanish, English];
+# `more` (B2) are frequent words that no unit, pack or episode had yet.
+
+id = "es-4"
+level = "B2"
+title = "Radio Esquina"
+title_en = "Corner Radio"
+about = "Lucía's program goes daily. Each episode is one kind of radio: news, debate, comedy, a night live on air. The learner is part of the team."
+
+[[episodes]]
+id = "es-b2-01"
+title = "Las noticias de las ocho"
+title_en = "The eight o'clock news"
+can_do = "Follow a news bulletin and report an event without giving your opinion"
+happens = "First day: Lucía needs a bulletin in twenty minutes and the learner is the new editor. A water pipe has burst, the mayor denies it, and Luis is standing in the flooded street, live."
+ends_on = "The mayor calls the station. On air."
+grammar = ["passive and se in the news: ha sido detenido, se ha informado", "headline Spanish", "según, al parecer, supuestamente"]
+sound = "News speed: 180 words a minute, no pauses"
+region = "Newsreaders' neutral Spanish, and what they say off air"
+mission = "Write and read a thirty-second bulletin from four messy notes"
+words = [
+  ["el boletín", "the bulletin"],
+  ["informar de", "to report"],
+  ["detener", "to arrest, to stop"],
+  ["al parecer", "it seems"],
+  ["supuestamente", "allegedly"],
+  ["las autoridades", "the authorities"],
+  ["el portavoz", "the spokesperson"],
+  ["hacer público", "to make public"],
+  ["desmentir", "to deny (a report)"],
+  ["en directo", "live"],
+  ["la última hora", "the breaking news"],
+  ["las declaraciones", "the remarks"],
+]
+field_title = "Events in the news"
+field = [
+  ["el suceso", "the incident"],
+  ["el atentado", "the attack"],
+  ["el secuestro", "the kidnapping"],
+  ["el rehén", "the hostage"],
+  ["el sospechoso", "the suspect"],
+  ["el detenido", "the person arrested"],
+  ["la condena", "the sentence"],
+  ["la cárcel", "the prison"],
+  ["el preso", "the prisoner"],
+  ["la manifestación", "the demonstration"],
+  ["la protesta", "the protest"],
+  ["el enfrentamiento", "the clash"],
+  ["el herido", "the injured person"],
+  ["el fallecido", "the deceased"],
+  ["los daños", "the damage"],
+  ["la escasez", "the shortage"],
+  ["el corte de luz", "the power cut"],
+  ["el fallo", "the failure, the ruling"],
+  ["el temporal", "the storm, the bad weather"],
+  ["la nevada", "the snowfall"],
+]
+more = [
+  ["la nación", "the nation"],
+  ["nacional", "national"],
+  ["internacional", "international"],
+  ["mundial", "worldwide"],
+  ["el líder", "the leader"],
+  ["el gobernador", "the governor"],
+  ["el miembro", "the member"],
+  ["el crimen", "the crime"],
+  ["el disparo", "the shot"],
+  ["disparar", "to shoot"],
+  ["el arma", "the weapon"],
+  ["armado", "armed"],
+  ["la explosión", "the explosion"],
+  ["estallar", "to explode, to break out"],
+  ["la víspera de", "the eve of"],
+  ["el oficial", "the officer, official"],
+  ["el rumbo", "the course, the direction"],
+  ["reciente", "recent"],
+  ["recientemente", "recently"],
+  ["de inmediato", "immediately"],
+  ["inmediatamente", "immediately"],
+  ["la consecuencia", "the consequence"],
+  ["aumentar", "to increase"],
+  ["la fuerza", "the strength, the force"],
+  ["el enemigo", "the enemy"],
+  ["declarar", "to declare"],
+  ["militar", "military"],
+]
+
+[[episodes]]
+id = "es-b2-02"
+title = "La entrevista imposible"
+title_en = "The impossible interview"
+can_do = "Ask follow-up questions, and get a real answer out of someone"
+happens = "A famous chef answers every question with an advertisement. Lucía is running out of time. In the break, he tastes Luis's soup."
+ends_on = "\"Who made this?\" he asks. The microphone is open. Again."
+grammar = ["questions inside questions: me gustaría saber si…, ¿a qué se debe que…?", "lo + adjective + que: lo difícil que es"]
+sound = "Interrupting politely, and holding your turn"
+region = "usted on air, tú off air"
+mission = "Interview someone who doesn't want to answer"
+words = [
+  ["deberse a", "to be due to"],
+  ["plantear", "to raise (a question)"],
+  ["evitar", "to avoid"],
+  ["ir al grano", "to get to the point"],
+  ["dar rodeos", "to beat about the bush"],
+  ["el invitado especial", "the special guest"],
+  ["la trayectoria", "the career so far"],
+  ["a lo largo de", "throughout"],
+  ["hoy en día", "nowadays"],
+  ["reconocer un error", "to admit a mistake"],
+  ["el reto", "the challenge"],
+  ["superar", "to overcome"],
+]
+field_title = "The world of work and success"
+field = [
+  ["el ascenso", "the promotion"],
+  ["la ambición", "the ambition"],
+  ["ambicioso", "ambitious"],
+  ["la competencia", "the competition"],
+  ["competir", "to compete"],
+  ["el rival", "the rival"],
+  ["el logro", "the achievement"],
+  ["fracasar", "to fail"],
+  ["el prestigio", "the prestige"],
+  ["la fortuna", "the fortune"],
+  ["el cargo", "the post"],
+  ["el ejecutivo", "the executive"],
+  ["el autónomo", "the self-employed person"],
+  ["la plantilla", "the staff"],
+  ["el horario flexible", "the flexible hours"],
+  ["el teletrabajo", "the remote work"],
+  ["el estrés", "the stress"],
+  ["estresado", "stressed"],
+  ["agotador", "exhausting"],
+  ["rutinario", "routine"],
+]
+more = [
+  ["profesional", "professional"],
+  ["el experto", "the expert"],
+  ["el modelo", "the model"],
+  ["el genio", "the genius, the temper"],
+  ["la curiosidad", "the curiosity"],
+  ["la influencia", "the influence"],
+  ["influir en", "to influence"],
+  ["dedicar", "to dedicate"],
+  ["dedicarse a", "to do for a living"],
+  ["producir", "to produce"],
+  ["el proceso", "the process"],
+  ["el método", "the method"],
+  ["la práctica", "the practice"],
+  ["práctico", "practical"],
+  ["el conocido", "the acquaintance"],
+  ["extraordinario", "extraordinary"],
+  ["brillante", "brilliant"],
+  ["el triunfo", "the triumph"],
+  ["triunfar", "to succeed"],
+  ["el salario", "the wage"],
+  ["el colega", "the colleague"],
+  ["formar parte de", "to be part of"],
+  ["la rutina", "the routine"],
+  ["pretender", "to aim to"],
+  ["auténtico", "authentic"],
+  ["planear", "to plan"],
+]
+
+[[episodes]]
+id = "es-b2-03"
+title = "¿Celulares en la mesa?"
+title_en = "Phones at the table?"
+can_do = "Argue a point, give way a little, and come back"
+happens = "The debate of the week. Luis: phones off the table. Mateo: you can't. Halfway through, each of them is defending the other's side and neither has noticed."
+ends_on = "Sofía calls in: \"I am their family. May I tell you what dinner is like at our house?\""
+grammar = ["sin embargo, no obstante, en cambio, mientras que", "por mucho que + subjunctive", "no es que… sino que"]
+sound = "Stress for contrast: YO no he dicho ESO"
+region = "In a debate: ¡hombre!, ¡mira!, ¡che!, ¡vamos a ver!"
+mission = "Take a side in the debate and win over one listener"
+words = [
+  ["en cambio", "by contrast"],
+  ["mientras que", "whereas"],
+  ["por mucho que", "however much"],
+  ["no es que", "it's not that"],
+  ["sino", "but rather"],
+  ["estar a favor de", "to be in favor of"],
+  ["estar en contra de", "to be against"],
+  ["el argumento a favor", "the argument for"],
+  ["rebatir", "to refute"],
+  ["ceder", "to give way"],
+  ["llevar la contraria", "to disagree on purpose"],
+  ["tener en común", "to have in common"],
+]
+field_title = "Technology and us"
+field = [
+  ["el dispositivo", "the device"],
+  ["la inteligencia artificial", "the artificial intelligence"],
+  ["el algoritmo", "the algorithm"],
+  ["la pantalla táctil", "the touch screen"],
+  ["la copia de seguridad", "the backup"],
+  ["el navegador", "the browser"],
+  ["el buscador", "the search engine"],
+  ["la red", "the network, the net"],
+  ["el hábito", "the habit"],
+  ["la dependencia", "the dependence"],
+  ["adicto", "addicted"],
+  ["la adicción", "the addiction"],
+  ["programar", "to program"],
+  ["el avance", "the advance"],
+  ["avanzado", "advanced"],
+  ["anticuado", "outdated"],
+  ["la brecha", "the gap"],
+  ["conectado", "connected"],
+  ["desconectar", "to disconnect, to unwind"],
+  ["instantáneo", "instant"],
+]
+more = [
+  ["la actitud", "the attitude"],
+  ["la excepción", "the exception"],
+  ["excepto", "except"],
+  ["el límite", "the limit"],
+  ["la norma", "the rule"],
+  ["obvio", "obvious"],
+  ["obviamente", "obviously"],
+  ["claramente", "clearly"],
+  ["francamente", "frankly"],
+  ["precisamente", "precisely"],
+  ["absolutamente", "absolutely"],
+  ["la cuestión", "the question, the issue"],
+  ["la discusión", "the argument, the discussion"],
+  ["discutible", "debatable"],
+  ["razonable", "reasonable"],
+  ["lógico", "logical"],
+  ["la lógica", "the logic"],
+  ["respecto a", "regarding"],
+  ["referirse a", "to refer to"],
+  ["la explicación", "the explanation"],
+  ["el extremo", "the extreme"],
+  ["entretener", "to entertain"],
+  ["distraer", "to distract"],
+  ["ignorar", "to ignore"],
+  ["a través de", "through"],
+  ["absoluto", "absolute"],
+  ["en absoluto", "not at all"],
+  ["distinto", "different"],
+  ["naturalmente", "of course"],
+]
+
+[[episodes]]
+id = "es-b2-04"
+title = "Querida Radio Esquina"
+title_en = "Dear Corner Radio"
+can_do = "Understand a complicated problem, and advise without giving orders"
+happens = "Listeners write in. One letter is about a man who drinks coffee he hates. Everyone knows who wrote it, except Pedro, who gives the best advice of the evening."
+ends_on = "\"Tell her,\" he says. In the café, Eva turns up the radio."
+grammar = ["present perfect subjunctive: me alegro de que hayas venido", "es posible que haya…", "yo que tú + conditional", "te habría dicho"]
+sound = "haya, aya, halla"
+region = "dar consejos: ojo, oye, mira, vea"
+mission = "Answer a listener's letter on air"
+words = [
+  ["estar enamorado hasta los huesos", "to be head over heels"],
+  ["dar el paso", "to take the step"],
+  ["dar largas", "to put someone off"],
+  ["hacerse ilusiones", "to get one's hopes up"],
+  ["darle vueltas", "to turn it over in one's mind"],
+  ["el remordimiento", "the remorse"],
+  ["desahogarse", "to get it off one's chest"],
+  ["sincerarse", "to open up"],
+  ["la pareja", "the couple, the partner"],
+  ["la ruptura", "the breakup"],
+  ["superarlo", "to get over it"],
+  ["ponerse en contacto", "to get in touch"],
+]
+field_title = "Relationships and feelings"
+field = [
+  ["el cariño", "the affection"],
+  ["la ternura", "the tenderness"],
+  ["el afecto", "the fondness"],
+  ["la pasión", "the passion"],
+  ["el compromiso", "the commitment, the engagement"],
+  ["la fidelidad", "the faithfulness"],
+  ["la infidelidad", "the infidelity"],
+  ["los celos", "the jealousy"],
+  ["la ansiedad", "the anxiety"],
+  ["la angustia", "the anguish"],
+  ["el alivio", "the relief"],
+  ["la decepción", "the disappointment"],
+  ["decepcionar", "to disappoint"],
+  ["decepcionado", "disappointed"],
+  ["la ilusión", "the hope, the excitement"],
+  ["el rencor", "the grudge"],
+  ["la culpabilidad", "the guilt"],
+  ["la autoestima", "the self-esteem"],
+  ["sentirse a gusto", "to feel at ease"],
+  ["incómodo", "uncomfortable"],
+]
+more = [
+  ["el sentimiento", "the feeling"],
+  ["la emoción", "the emotion"],
+  ["la sensación", "the sensation"],
+  ["el pensamiento", "the thought"],
+  ["la preocupación", "the worry"],
+  ["el temor", "the fear"],
+  ["el pánico", "the panic"],
+  ["la compasión", "the compassion"],
+  ["la ira", "the anger"],
+  ["furioso", "furious"],
+  ["desesperado", "desperate"],
+  ["la desesperación", "the despair"],
+  ["emocionado", "moved, excited"],
+  ["el amante", "the lover"],
+  ["amar", "to love"],
+  ["el romance", "the romance"],
+  ["tierno", "tender"],
+  ["solitario", "lonely"],
+  ["consciente", "conscious, aware"],
+  ["inconsciente", "unconscious"],
+  ["el gesto", "the gesture"],
+  ["la risa", "the laughter"],
+  ["consolar", "to comfort"],
+  ["el consuelo", "the comfort"],
+  ["la relación", "the relationship"],
+  ["ni siquiera", "not even"],
+  ["bastar", "to be enough"],
+  ["humano", "human"],
+]
+
+[[episodes]]
+id = "es-b2-05"
+title = "El gran engaño"
+title_en = "The big scam"
+can_do = "Explain how something was done, step by step"
+happens = "Fourteen listeners have lost money to a man who sells apartments that don't exist. Lucía and the learner call him, pretending to be buyers. The apartment he offers is in calle del Sol."
+ends_on = "It's the café."
+grammar = ["cause and result: debido a, puesto que, por lo tanto, de ahí que + subjunctive", "al + infinitive", "the pluperfect in an investigation"]
+sound = "Numbers, spellings and addresses at speed"
+region = "timar, estafar, tranzar, cuentear: to con"
+mission = "Expose the scam on air: what happened, how, and what to watch for"
+words = [
+  ["hacerse pasar por", "to pose as"],
+  ["caer en la trampa", "to fall into the trap"],
+  ["debido a", "due to"],
+  ["puesto que", "since, given that"],
+  ["por lo tanto", "therefore"],
+  ["de ahí que", "hence"],
+  ["estafar", "to con"],
+  ["sospechoso de", "suspected of"],
+  ["dejar rastro", "to leave a trace"],
+  ["atar cabos", "to put two and two together"],
+  ["a cambio de nada", "for nothing in return"],
+  ["salir a la luz", "to come to light"],
+]
+field_title = "Crime and justice"
+field = [
+  ["el fraude", "the fraud"],
+  ["el robo", "the robbery"],
+  ["el atraco", "the holdup"],
+  ["el soborno", "the bribe"],
+  ["la corrupción", "the corruption"],
+  ["corrupto", "corrupt"],
+  ["el chantaje", "the blackmail"],
+  ["la amenaza", "the threat"],
+  ["amenazar", "to threaten"],
+  ["el acusado", "the accused"],
+  ["acusar", "to accuse"],
+  ["el fiscal", "the prosecutor"],
+  ["la defensa", "the defense"],
+  ["el jurado", "the jury"],
+  ["el tribunal", "the court"],
+  ["la sentencia", "the verdict"],
+  ["el castigo", "the punishment"],
+  ["castigar", "to punish"],
+  ["el testimonio", "the testimony"],
+  ["la prisión", "the prison"],
+]
+more = [
+  ["el criminal", "the criminal"],
+  ["el delincuente", "the offender"],
+  ["el cómplice", "the accomplice"],
+  ["la evidencia", "the evidence"],
+  ["la huella dactilar", "the fingerprint"],
+  ["identificar", "to identify"],
+  ["localizar", "to locate"],
+  ["vigilar", "to watch over"],
+  ["perseguir", "to chase"],
+  ["arrestar", "to arrest"],
+  ["el arresto", "the arrest"],
+  ["interrogar", "to question"],
+  ["la confesión", "the confession"],
+  ["ocultar", "to hide"],
+  ["oculto", "hidden"],
+  ["revelar", "to reveal"],
+  ["el truco", "the trick"],
+  ["cometer", "to commit"],
+  ["el engaño", "the deception"],
+  ["legítimo", "legitimate"],
+  ["el agente", "the agent, the officer"],
+  ["la guardia", "the guard"],
+  ["el asesinato", "the murder"],
+  ["asesinar", "to murder"],
+  ["la intención", "the intention"],
+  ["la pistola", "the gun"],
+  ["el escándalo", "the scandal"],
+]
+
+[[episodes]]
+id = "es-b2-06"
+title = "Minuto noventa"
+title_en = "Ninetieth minute"
+can_do = "Follow a live commentary, and talk about sport like a fan"
+happens = "The neighborhood team is in its first final, and Pedro is the commentator. He has promised to be neutral. That lasts four minutes."
+ends_on = "A penalty. Pedro can't look. The learner has to say what happens."
+grammar = ["the present for live action", "commentary without verbs", "exclamations: ¡vaya gol!, ¡menudo partido!", "time clauses: nada más empezar"]
+sound = "A shout stretches the stressed vowel: ¡gooool!"
+region = "Commentary: el arquero, el portero; la cancha, el campo"
+mission = "Commentate one minute of the match"
+words = [
+  ["nada más llegar", "as soon as you arrive"],
+  ["de milagro", "by a miracle"],
+  ["estar en juego", "to be at stake"],
+  ["dejarse la piel", "to give it everything"],
+  ["el penalti", "the penalty"],
+  ["el descuento del partido", "the injury time"],
+  ["remontar", "to come back (score)"],
+  ["por poco no", "very nearly"],
+  ["vaya", "what a"],
+  ["ser neutral", "to be neutral"],
+  ["el hincha", "the supporter"],
+  ["rendir", "to perform well"],
+]
+field_title = "Sport and effort"
+field = [
+  ["la liga", "the league"],
+  ["el torneo", "the tournament"],
+  ["la copa del mundo", "the World Cup"],
+  ["la selección", "the national team"],
+  ["el arquero", "the goalkeeper"],
+  ["el delantero", "the forward"],
+  ["la jugada", "the move, the play"],
+  ["el pase", "the pass"],
+  ["el saque", "the serve, the kickoff"],
+  ["la falta", "the foul"],
+  ["el tiempo muerto", "the time-out"],
+  ["el marcador", "the scoreboard"],
+  ["la medalla", "the medal"],
+  ["el récord", "the record"],
+  ["la resistencia", "the endurance"],
+  ["el rendimiento", "the performance"],
+  ["la lesión", "the injury"],
+  ["lesionarse", "to get injured"],
+  ["el calentamiento", "the warm-up"],
+  ["el suplente", "the substitute"],
+]
+more = [
+  ["el combate", "the fight, the bout"],
+  ["combatir", "to combat"],
+  ["la pelea", "the fight"],
+  ["golpear", "to hit"],
+  ["el golpe", "the blow"],
+  ["la patada", "the kick"],
+  ["el salto", "the jump"],
+  ["la caída", "the fall"],
+  ["el ataque", "the attack"],
+  ["resistir", "to resist"],
+  ["físico", "physical"],
+  ["mental", "mental"],
+  ["la disciplina", "the discipline"],
+  ["el ganador", "the winner"],
+  ["el perdedor", "the loser"],
+  ["derrotar", "to defeat"],
+  ["el corredor", "the runner"],
+  ["el gimnasta", "the gymnast"],
+  ["la barra", "the bar"],
+  ["el tiro", "the shot, the throw"],
+  ["apretar", "to squeeze, to tighten"],
+  ["soplar", "to blow"],
+  ["el silbato", "the whistle"],
+  ["fallar", "to miss, to fail"],
+  ["el control", "the control"],
+  ["la posición", "the position"],
+  ["la gloria", "the glory"],
+]
+
+[[episodes]]
+id = "es-b2-07"
+title = "¿Lo pillas?"
+title_en = "Get it?"
+can_do = "Understand a joke, tell one, and survive it when nobody laughs"
+happens = "Comedy night at the café. Every joke Luis knows is older than he is. The learner's Spanish mistake gets the biggest laugh of the evening, and the learner has to decide: hide, or bow."
+ends_on = "Bow. The audience wants another one."
+grammar = ["double meanings and false friends", "irony", "diminutives and big endings: -ito, -azo, -ón", "ni que + past subjunctive"]
+sound = "Timing: the pause before the last line"
+region = "pillar and coger: harmless in Spain, careful elsewhere"
+mission = "Tell a funny story about your own Spanish mistake"
+words = [
+  ["pillar", "to catch, to get (a joke)"],
+  ["el doble sentido", "the double meaning"],
+  ["hacer gracia", "to be funny"],
+  ["tomar el pelo", "to pull someone's leg"],
+  ["meter la pata", "to put one's foot in it"],
+  ["morirse de vergüenza", "to die of embarrassment"],
+  ["la carcajada", "the burst of laughter"],
+  ["la ironía", "the irony"],
+  ["irónico", "ironic"],
+  ["el choque de culturas", "the clash of cultures"],
+  ["quedar en ridículo", "to make a fool of oneself"],
+  ["reírse de uno mismo", "to laugh at oneself"],
+]
+field_title = "Words that describe people sharply"
+field = [
+  ["ingenioso", "witty"],
+  ["astuto", "cunning"],
+  ["ingenuo", "naive"],
+  ["pelmazo", "a bore, a pest"],
+  ["cursi", "corny"],
+  ["torpe", "clumsy"],
+  ["hábil", "skillful"],
+  ["charlatán", "talkative"],
+  ["callado", "quiet"],
+  ["atrevido", "daring"],
+  ["prudente", "cautious"],
+  ["caprichoso", "moody, fussy"],
+  ["humilde", "humble"],
+  ["arrogante", "arrogant"],
+  ["hipócrita", "hypocritical"],
+  ["leal", "loyal"],
+  ["tacaño", "stingy"],
+  ["chismoso", "gossipy"],
+  ["el chisme", "the piece of gossip"],
+  ["insoportable", "unbearable"],
+]
+more = [
+  ["la broma pesada", "the practical joke"],
+  ["bromear", "to joke"],
+  ["burlón", "mocking"],
+  ["cómico", "comic"],
+  ["el payaso", "the clown"],
+  ["la actuación", "the performance"],
+  ["el bobo", "the fool"],
+  ["idiota", "idiotic"],
+  ["estúpido", "stupid"],
+  ["la estupidez", "the stupidity"],
+  ["imbécil", "stupid (insult)"],
+  ["maldito", "damned"],
+  ["el insulto", "the insult"],
+  ["grosero", "rude"],
+  ["vulgar", "vulgar"],
+  ["decente", "decent"],
+  ["modesto", "modest"],
+  ["presumir", "to show off"],
+  ["presumido", "conceited"],
+  ["divertidísimo", "hilarious"],
+  ["el disparate", "the nonsense"],
+  ["precioso", "lovely"],
+  ["un montón", "loads"],
+  ["echar un vistazo", "to have a look"],
+]
+
+[[episodes]]
+id = "es-b2-08"
+title = "Toda la noche en el aire"
+title_en = "All night on the air"
+can_do = "Handle a long, fast, changing situation with several people talking"
+happens = "The river is rising and the power is out. Radio Esquina runs on a car battery and is the only voice in the neighborhood. People call for help, call to offer it, and call only to hear someone."
+ends_on = "Dawn. Nobody hurt. Lucía finally switches off the microphone, checks it, and cries."
+grammar = ["everything about giving and passing on instructions: que vengan, que nadie salga, me dicen que", "por si + indicative", "conforme, a medida que"]
+sound = "Bad lines, several voices, half sentences"
+region = "The same emergency in three accents"
+mission = "Run the phones for ten minutes"
+words = [
+  ["a medida que", "as (it happens)"],
+  ["por si", "in case"],
+  ["mantener la calma", "to keep calm"],
+  ["ponerse a salvo", "to get to safety"],
+  ["dar la voz de alarma", "to raise the alarm"],
+  ["estar incomunicado", "to be cut off"],
+  ["hacer turnos", "to take turns"],
+  ["quedarse atrapado", "to be trapped"],
+  ["echar una mano a", "to give a hand to"],
+  ["estar pendiente de", "to keep an eye on"],
+  ["el nivel del agua", "the water level"],
+  ["respirar tranquilo", "to breathe easy"],
+]
+field_title = "Danger and rescue"
+field = [
+  ["la emergencia", "the emergency"],
+  ["el desastre", "the disaster"],
+  ["la catástrofe", "the catastrophe"],
+  ["evacuar", "to evacuate"],
+  ["la evacuación", "the evacuation"],
+  ["el refugio", "the shelter"],
+  ["el socorro", "the help, the aid"],
+  ["los primeros auxilios", "the first aid"],
+  ["el botiquín", "the first aid kit"],
+  ["la pila", "the battery (small)"],
+  ["el generador", "the generator"],
+  ["el suministro", "the supply"],
+  ["la amenaza de lluvia", "the threat of rain"],
+  ["el superviviente", "the survivor"],
+  ["desbordarse", "to overflow"],
+  ["hundirse", "to sink"],
+  ["derrumbarse", "to collapse"],
+  ["advertir", "to warn"],
+  ["la advertencia", "the warning"],
+  ["prevenir", "to prevent"],
+]
+more = [
+  ["la oscuridad", "the darkness"],
+  ["oscurecer", "to get dark"],
+  ["el rostro", "the face"],
+  ["la corriente", "the current"],
+  ["eléctrico", "electric"],
+  ["alerta", "alert"],
+  ["el equipo de rescate", "the rescue team"],
+  ["arriesgar", "to risk"],
+  ["permanecer", "to remain"],
+  ["alejarse", "to move away"],
+  ["aproximarse", "to approach"],
+  ["cubrir", "to cover"],
+  ["el barro", "the mud"],
+  ["el pozo", "the well"],
+  ["el agujero", "the hole"],
+  ["el hoyo", "the hole (in the ground)"],
+  ["la cueva", "the cave"],
+  ["el túnel", "the tunnel"],
+  ["asegurar", "to assure, to secure"],
+  ["la misión", "the mission"],
+  ["quieto", "still"],
+  ["la base", "the base"],
+  ["observar", "to observe"],
+  ["herir", "to wound"],
+]

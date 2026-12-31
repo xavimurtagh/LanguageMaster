@@ -1,0 +1,606 @@
+# Season outline (docs/COURSE_PLAN.md): what each episode is about and must teach, before it is written.
+# `words` are its own words, `field` the words of its topic: both as [Spanish, English];
+# `more` (B2) are frequent words that no unit, pack or episode had yet.
+
+id = "es-5"
+level = "B2"
+title = "El barrio"
+title_en = "The neighborhood"
+about = "The café is saved. The neighborhood isn't: rents, roads, a factory, a festival. Real problems, with real arguments on both sides."
+
+[[episodes]]
+id = "es-b2-09"
+title = "Se alquila por días"
+title_en = "Rent by the day"
+can_do = "Discuss a problem with two good sides"
+happens = "Half of Lucía's old building is now holiday apartments. The suitcases roll all night. Then Marta, from the Hotel Luna, says something nobody expected: her mother pays her medicine with one of them."
+ends_on = "The vote is a tie. The learner has the last hand."
+grammar = ["conditions: siempre que, con tal de que, a menos que, a no ser que + subjunctive", "aunque with both moods"]
+sound = "The polite interruption, and the impolite one"
+region = "arriendo, renta, alquiler: paying for a roof"
+mission = "Propose a rule both sides can vote for"
+words = [
+  ["con tal de que", "provided that"],
+  ["a no ser que", "unless"],
+  ["poner de acuerdo", "to bring to an agreement"],
+  ["el empate técnico", "the dead heat"],
+  ["la vivienda", "the housing"],
+  ["el casero", "the landlord"],
+  ["el desalojo", "the eviction"],
+  ["la subida", "the rise"],
+  ["salir perdiendo", "to lose out"],
+  ["ponerse en pie de guerra", "to be up in arms"],
+  ["el punto medio", "the middle ground"],
+  ["a mano alzada", "by a show of hands"],
+]
+field_title = "Politics and society"
+field = [
+  ["el voto", "the vote"],
+  ["votar", "to vote"],
+  ["las elecciones", "the elections"],
+  ["el partido político", "the political party"],
+  ["el político", "the politician"],
+  ["la política", "the politics, the policy"],
+  ["el ministro", "the minister"],
+  ["el parlamento", "the parliament"],
+  ["la oposición", "the opposition"],
+  ["la campaña", "the campaign"],
+  ["la reforma", "the reform"],
+  ["la medida", "the measure"],
+  ["el discurso", "the speech"],
+  ["la mayoría", "the majority"],
+  ["la minoría", "the minority"],
+  ["el referéndum", "the referendum"],
+  ["la izquierda política", "the left"],
+  ["la derecha política", "the right"],
+  ["el Estado", "the state"],
+  ["poderoso", "powerful"],
+]
+more = [
+  ["el tejado", "the roof"],
+  ["el muro", "the wall"],
+  ["el garaje", "the garage"],
+  ["la bodega", "the cellar"],
+  ["la mansión", "the mansion"],
+  ["la villa", "the villa"],
+  ["la cabaña", "the cabin"],
+  ["la aldea", "the hamlet"],
+  ["rural", "rural"],
+  ["urbano", "urban"],
+  ["el alboroto", "the racket"],
+  ["la molestia", "the nuisance"],
+  ["molesto", "annoying"],
+  ["impedir", "to prevent"],
+  ["establecer", "to establish"],
+  ["la mayor parte", "the greater part"],
+  ["el privilegio", "the privilege"],
+  ["privado", "private"],
+  ["causar", "to cause"],
+  ["ante", "before, faced with"],
+  ["el par", "the pair"],
+]
+
+[[episodes]]
+id = "es-b2-10"
+title = "Vuelva usted mañana"
+title_en = "Come back tomorrow"
+can_do = "Deal with an office that doesn't want to deal with you"
+happens = "To register the cooperative they need a form that can only be got with the form. Window seven sends them to window two. The learner has been asked for the same photocopy four times."
+ends_on = "Window two is run by Rosa's old school friend. Everything takes five minutes."
+grammar = ["formal Spanish: le agradecería que + past subjunctive", "de haber sabido", "the infinitive for instructions: rellenar en mayúsculas"]
+sound = "Official Spanish read aloud"
+region = "trámite, gestión, papeleo, and the person who does it for you: el gestor, el tramitador"
+mission = "Get the paper stamped before closing time"
+words = [
+  ["le agradecería que", "I would be grateful if you"],
+  ["el papeleo", "the red tape"],
+  ["estar al día", "to be up to date"],
+  ["caducar", "to expire"],
+  ["en regla", "in order"],
+  ["por triplicado", "in triplicate"],
+  ["dar de alta", "to register"],
+  ["dar de baja", "to deregister"],
+  ["hacer la vista gorda", "to turn a blind eye"],
+  ["pasar por alto", "to overlook"],
+  ["acudir a", "to go to, to turn to"],
+  ["en el acto", "on the spot"],
+]
+field_title = "Official Spanish"
+field = [
+  ["el expediente", "the file (case)"],
+  ["el registro", "the registry"],
+  ["registrar", "to register"],
+  ["la normativa", "the regulations"],
+  ["el reglamento", "the rules"],
+  ["la autorización", "the authorization"],
+  ["autorizar", "to authorize"],
+  ["el justificante", "the proof, the receipt"],
+  ["el recurso", "the appeal, the resource"],
+  ["la sanción", "the penalty"],
+  ["el domicilio", "the home address"],
+  ["el estado civil", "the marital status"],
+  ["la nacionalidad", "the nationality"],
+  ["la residencia", "the residence"],
+  ["la ciudadanía", "the citizenship"],
+  ["la firma digital", "the digital signature"],
+  ["el pliego", "the sheet (of official paper)"],
+  ["el comprobante", "the receipt (proof)"],
+  ["tramitar", "to process (paperwork)"],
+  ["el interesado", "the person concerned"],
+]
+more = [
+  ["el despacho", "the office"],
+  ["el departamento", "the department"],
+  ["la sección", "the section"],
+  ["el secretario", "the secretary (man)"],
+  ["personal", "personal"],
+  ["particular", "private, particular"],
+  ["el modelo de solicitud", "the application form"],
+  ["la ficha", "the index card"],
+  ["anotar", "to note down"],
+  ["exacto", "exact"],
+  ["preciso", "precise, necessary"],
+  ["adecuado", "suitable"],
+  ["apropiado", "appropriate"],
+  ["previsto", "planned, expected"],
+  ["el procedimiento", "the procedure"],
+  ["la petición", "the request"],
+  ["conceder", "to grant"],
+  ["negarse", "to refuse"],
+  ["retrasar", "to delay"],
+  ["imprescindible", "essential"],
+  ["presente", "present"],
+  ["acordar", "to agree on"],
+  ["local", "local"],
+]
+
+[[episodes]]
+id = "es-b2-11"
+title = "Diego dice que no"
+title_en = "Diego says no"
+can_do = "Negotiate: ask for more, give a little, and get it in writing"
+happens = "Diego's bosses want everyone back in the office and two people out. Diego, who has never said no in his life, has a meeting at ten. The learner rehearses it with him."
+ends_on = "He comes out smiling, without a tie, and without a job. He has an idea."
+grammar = ["softening and hardening: quisiera, habría que, no estoy dispuesto a que + subjunctive", "the conditional for proposals", "siempre y cuando"]
+sound = "Silence as a negotiating word"
+region = "chamba, laburo, curro, pega: work, in private"
+mission = "Negotiate the deal"
+words = [
+  ["no estar dispuesto a", "not to be willing to"],
+  ["siempre y cuando", "as long as"],
+  ["llegar a un acuerdo", "to reach an agreement"],
+  ["hacer una propuesta", "to make a proposal"],
+  ["la contraoferta", "the counteroffer"],
+  ["por escrito", "in writing"],
+  ["ponerse firme", "to stand firm"],
+  ["salirse con la suya", "to get one's way"],
+  ["tirar la toalla", "to throw in the towel"],
+  ["la indemnización", "the severance pay"],
+  ["hacer recortes", "to make cuts"],
+  ["el recorte", "the cut"],
+]
+field_title = "Business"
+field = [
+  ["el empresario", "the businessman"],
+  ["la empresaria", "the businesswoman"],
+  ["la inversión", "the investment"],
+  ["el inversor", "the investor"],
+  ["la bolsa de valores", "the stock market"],
+  ["las acciones", "the shares"],
+  ["el beneficio", "the profit, the benefit"],
+  ["la pérdida", "the loss"],
+  ["la quiebra", "the bankruptcy"],
+  ["el mercado laboral", "the job market"],
+  ["la oferta y la demanda", "supply and demand"],
+  ["la cifra", "the figure"],
+  ["el porcentaje", "the percentage"],
+  ["el crecimiento", "the growth"],
+  ["exportar", "to export"],
+  ["importar", "to import, to matter"],
+  ["la mercancía", "the goods"],
+  ["el proveedor", "the supplier"],
+  ["la franquicia", "the franchise"],
+  ["la sucursal", "the branch"],
+]
+more = [
+  ["la organización", "the organization"],
+  ["el sector", "the sector"],
+  ["la industria", "the industry"],
+  ["industrial", "industrial"],
+  ["la producción", "the production"],
+  ["fabricar", "to manufacture"],
+  ["la compra", "the purchase"],
+  ["el pago", "the payment"],
+  ["el cobro", "the collection (of money)"],
+  ["la comisión", "the commission"],
+  ["el total", "the total"],
+  ["la suma", "the sum"],
+  ["restar", "to subtract"],
+  ["dividir", "to divide"],
+  ["multiplicar", "to multiply"],
+  ["reducir", "to reduce"],
+  ["eliminar", "to eliminate"],
+  ["proponer", "to propose"],
+  ["la propuesta", "the proposal"],
+  ["la opción", "the option"],
+  ["la alternativa", "the alternative"],
+  ["superior", "superior, higher"],
+  ["inferior", "lower, inferior"],
+  ["el obrero", "the worker"],
+  ["en general", "in general"],
+  ["estar preparado", "to be prepared"],
+]
+
+[[episodes]]
+id = "es-b2-12"
+title = "Hacerse mayores"
+title_en = "Growing old"
+can_do = "Talk about health, age and care with tact"
+happens = "Julián has moved into the room behind the wall. Rosa says they need nobody. The stairs say something else. Luis starts coming by \"to try out soups\"."
+ends_on = "He is a good nurse. He is still a terrible cook."
+grammar = ["por más que + subjunctive", "the gerund for cause and manner: siendo tan mayor, cuidándose", "soler, llegar a, estar por"]
+sound = "How the voice softens bad news"
+region = "abuelito, don, doña, tercera edad"
+mission = "Convince a proud person to accept help"
+words = [
+  ["por más que", "no matter how much"],
+  ["valerse por sí mismo", "to manage on one's own"],
+  ["cuidar de", "to look after"],
+  ["hacerse a la idea", "to get used to the idea"],
+  ["echarse a llorar", "to burst into tears"],
+  ["la dignidad", "the dignity"],
+  ["soler", "to usually do"],
+  ["a su edad", "at their age"],
+  ["estar en forma", "to be fit"],
+  ["perder la memoria", "to lose one's memory"],
+  ["hacer compañía", "to keep company"],
+  ["la residencia de mayores", "the care home"],
+]
+field_title = "Health and society"
+field = [
+  ["la salud pública", "the public health"],
+  ["la sanidad", "the health service"],
+  ["el especialista", "the specialist"],
+  ["el psicólogo", "the psychologist"],
+  ["la terapia", "the therapy"],
+  ["el trastorno", "the disorder"],
+  ["la depresión", "the depression"],
+  ["el insomnio", "the insomnia"],
+  ["la discapacidad", "the disability"],
+  ["discapacitado", "disabled"],
+  ["ciego", "blind"],
+  ["sordo", "deaf"],
+  ["el bastón", "the walking stick"],
+  ["el audífono", "the hearing aid"],
+  ["el alzhéimer", "the Alzheimer's"],
+  ["la dieta", "the diet"],
+  ["saludable", "healthy"],
+  ["el ejercicio", "the exercise"],
+  ["la prevención", "the prevention"],
+  ["envejecer", "to grow old"],
+]
+more = [
+  ["la enfermera", "the nurse"],
+  ["la cura", "the cure"],
+  ["el remedio", "the remedy"],
+  ["la clínica", "the clinic"],
+  ["el nervio", "the nerve"],
+  ["doloroso", "painful"],
+  ["sufrir de", "to suffer from"],
+  ["el sufrimiento", "the suffering"],
+  ["empeorar", "to get worse"],
+  ["mejorar", "to improve"],
+  ["la mejora", "the improvement"],
+  ["vital", "vital"],
+  ["pálido", "pale"],
+  ["el apetito", "the appetite"],
+  ["tragar", "to swallow"],
+  ["masticar", "to chew"],
+  ["la dosis", "the dose"],
+  ["la compañía", "the company"],
+  ["la tranquilidad", "the peace of mind"],
+  ["relajarse", "to relax"],
+  ["la criatura", "the creature, the baby"],
+  ["perfectamente", "perfectly"],
+]
+
+[[episodes]]
+id = "es-b2-13"
+title = "Un árbol, una plaza de garaje"
+title_en = "One tree, one parking space"
+can_do = "Defend a place with facts, and answer the other side's facts"
+happens = "The town hall wants two hundred parking spaces where the park is. Mateo counts the trees. There are exactly two hundred."
+ends_on = "Overnight somebody has hung a name on each one. The mayor finds his own."
+grammar = ["expressing purpose and consequence at length: con el fin de, de modo que, de tal manera que", "the passive with ser: fue plantado por"]
+sound = "Reading figures aloud and making them matter"
+region = "parque, alameda, bosque; estacionamiento, aparcamiento, parqueadero, playa"
+mission = "Speak for two minutes at the town hall"
+words = [
+  ["con el fin de", "in order to"],
+  ["de modo que", "so that"],
+  ["poner en marcha", "to set in motion"],
+  ["llevar a cabo", "to carry out"],
+  ["tomar medidas", "to take measures"],
+  ["de una vez por todas", "once and for all"],
+  ["a corto plazo", "in the short term"],
+  ["a largo plazo", "in the long term"],
+  ["el pulmón verde", "the green lung"],
+  ["talar", "to fell (trees)"],
+  ["la zona verde", "the green space"],
+  ["hacer campaña", "to campaign"],
+]
+field_title = "Nature under pressure"
+field = [
+  ["el ecosistema", "the ecosystem"],
+  ["la biodiversidad", "the biodiversity"],
+  ["la deforestación", "the deforestation"],
+  ["el efecto invernadero", "the greenhouse effect"],
+  ["las emisiones", "the emissions"],
+  ["el residuo", "the waste (matter)"],
+  ["el vertedero", "the landfill"],
+  ["tóxico", "toxic"],
+  ["el pesticida", "the pesticide"],
+  ["sostenible", "sustainable"],
+  ["la sostenibilidad", "the sustainability"],
+  ["la fauna", "the fauna"],
+  ["escaso", "scarce"],
+  ["abundante", "abundant"],
+  ["el incendio forestal", "the forest fire"],
+  ["la ola de calor", "the heat wave"],
+  ["el glaciar", "the glacier"],
+  ["el nivel del mar", "the sea level"],
+  ["el ecologista", "the environmentalist"],
+  ["la reserva natural", "the nature reserve"],
+]
+more = [
+  ["el espacio", "the space"],
+  ["el área", "the area"],
+  ["la región", "the region"],
+  ["el territorio", "the territory"],
+  ["la superficie", "the surface"],
+  ["la profundidad", "the depth"],
+  ["la hierba", "the grass"],
+  ["el roble", "the oak"],
+  ["el pino", "the pine"],
+  ["la raíz", "the root"],
+  ["la rama", "the branch"],
+  ["el tronco", "the trunk"],
+  ["el arroyo", "the stream"],
+  ["el pantano", "the swamp, the reservoir"],
+  ["el monte", "the hill, the woods"],
+  ["la cima", "the summit"],
+  ["la roca", "the rock"],
+  ["el ave", "the bird"],
+  ["la paloma", "the pigeon"],
+  ["la rata", "the rat"],
+  ["medir", "to measure"],
+  ["el metro cuadrado", "the square meter"],
+]
+
+[[episodes]]
+id = "es-b2-14"
+title = "El juicio"
+title_en = "The trial"
+can_do = "Follow testimony, spot what doesn't fit, and say what would have happened"
+happens = "Vega against the Hotel Luna: they promised him a price and paid half. Marta must choose between her job and the truth. The learner interprets for a witness who speaks no Spanish."
+ends_on = "\"If I had kept quiet,\" Marta says outside, \"I'd still have a job. And I wouldn't have slept again.\""
+grammar = ["the third conditional: si hubiera…, habría / hubiera…", "mixed: si hubiera estudiado, hoy sería", "como si hubiera"]
+sound = "Cross-examination: short questions, short answers"
+region = "su señoría, señor juez"
+mission = "Interpret for the witness, both ways"
+words = [
+  ["prestar declaración", "to give evidence"],
+  ["jurar decir la verdad", "to swear to tell the truth"],
+  ["a sabiendas de", "knowing full well"],
+  ["incumplir", "to break (a contract)"],
+  ["absolver", "to acquit"],
+  ["condenar", "to convict"],
+  ["tener las de perder", "to be on the losing side"],
+  ["dar fe de", "to vouch for"],
+  ["contradecirse", "to contradict oneself"],
+  ["la contradicción", "the contradiction"],
+  ["en defensa propia", "in self-defense"],
+  ["hacer justicia", "to do justice"],
+]
+field_title = "Words of thinking"
+field = [
+  ["el razonamiento", "the reasoning"],
+  ["deducir", "to deduce"],
+  ["la conclusión", "the conclusion"],
+  ["suponer", "to suppose"],
+  ["la suposición", "the assumption"],
+  ["evidente", "obvious"],
+  ["dudoso", "doubtful"],
+  ["la certeza", "the certainty"],
+  ["el indicio", "the sign, the clue"],
+  ["el criterio", "the criterion"],
+  ["el prejuicio", "the prejudice"],
+  ["imparcial", "impartial"],
+  ["subjetivo", "subjective"],
+  ["la perspectiva", "the perspective"],
+  ["el punto de vista", "the point of view"],
+  ["considerar", "to consider"],
+  ["reflexionar", "to reflect"],
+  ["la reflexión", "the reflection"],
+  ["cuestionar", "to question"],
+  ["justificar", "to justify"],
+]
+more = [
+  ["el juramento", "the oath"],
+  ["el veredicto", "the verdict"],
+  ["la acusación", "the accusation"],
+  ["la objeción", "the objection"],
+  ["la inocencia", "the innocence"],
+  ["juzgar", "to judge"],
+  ["el juzgado", "the courthouse"],
+  ["el caso perdido", "the lost cause"],
+  ["la mentira piadosa", "the white lie"],
+  ["injusto", "unfair"],
+  ["la injusticia", "the injustice"],
+  ["la venganza", "the revenge"],
+  ["vengarse", "to take revenge"],
+  ["la piedad", "the mercy"],
+  ["la circunstancia", "the circumstance"],
+  ["el incidente", "the incident"],
+  ["relacionado con", "related to"],
+  ["contradictorio", "contradictory"],
+  ["incluir", "to include"],
+  ["excluir", "to exclude"],
+  ["el término", "the term"],
+  ["el testamento", "the will"],
+  ["el heredero", "the heir"],
+  ["el cadáver", "the body (dead)"],
+  ["la bala", "the bullet"],
+  ["el prisionero", "the prisoner of war"],
+]
+
+[[episodes]]
+id = "es-b2-15"
+title = "Los nuevos"
+title_en = "The newcomers"
+can_do = "Tell the story of a journey, and listen to one"
+happens = "A family from far away has rented Lucía's old flat. Their daughter interprets for her parents, as Sofía once did for Luis. The school has no place until autumn. The café has tables."
+ends_on = "The girl teaches Taco's kittens to come when she whistles. Luis writes the first letter to the school."
+grammar = ["narrating a life: llevar, acabar, volver a, llegar a, dejar de, together", "ir + -ndo, venir + -ndo", "the past from every side"]
+sound = "Understanding Spanish spoken with other accents, including the learner's"
+region = "Words that traveled: chocolate, tomate, almohada, ojalá"
+mission = "Help the family at the school office"
+words = [
+  ["abrirse camino", "to make one's way"],
+  ["empezar una nueva vida", "to start a new life"],
+  ["echar raíces", "to put down roots"],
+  ["sentirse como en casa", "to feel at home"],
+  ["venir de lejos", "to come from far away"],
+  ["hacerse entender", "to make oneself understood"],
+  ["tener papeles", "to have papers"],
+  ["estar acostumbrado a", "to be used to"],
+  ["acostumbrarse a", "to get used to"],
+  ["dejar atrás", "to leave behind"],
+  ["la acogida", "the reception, the welcome"],
+  ["la integración", "the integration"],
+]
+field_title = "Moving and belonging"
+field = [
+  ["la inmigración", "the immigration"],
+  ["la emigración", "the emigration"],
+  ["el refugiado", "the refugee"],
+  ["el asilo", "the asylum"],
+  ["la patria", "the homeland"],
+  ["el origen", "the origin"],
+  ["las raíces", "the roots"],
+  ["la identidad", "the identity"],
+  ["bilingüe", "bilingual"],
+  ["la lengua materna", "the mother tongue"],
+  ["el racismo", "the racism"],
+  ["discriminar", "to discriminate"],
+  ["la discriminación", "the discrimination"],
+  ["la diversidad", "the diversity"],
+  ["la convivencia", "the living together"],
+  ["la morriña", "the homesickness (Spain)"],
+  ["el permiso de residencia", "the residence permit"],
+  ["deportar", "to deport"],
+  ["el intérprete", "the interpreter"],
+  ["la ciudadanía plena", "full citizenship"],
+]
+more = [
+  ["el paquete", "the package"],
+  ["la carga", "the load"],
+  ["el cargamento", "the cargo"],
+  ["trasladar", "to move, to transfer"],
+  ["trasladarse", "to relocate"],
+  ["atravesar", "to go through"],
+  ["recorrer", "to travel through"],
+  ["rodear", "to surround"],
+  ["el desconocido", "the stranger"],
+  ["el forastero", "the outsider"],
+  ["el campamento", "the camp"],
+  ["el hambre", "the hunger"],
+  ["hambriento", "hungry"],
+  ["la miseria", "the misery"],
+  ["el esclavo", "the slave"],
+  ["la esclavitud", "the slavery"],
+  ["liberar", "to free"],
+  ["la liberación", "the liberation"],
+  ["el progreso", "the progress"],
+  ["la civilización", "the civilization"],
+  ["la tribu", "the tribe"],
+  ["ajeno", "someone else's"],
+  ["el maestro", "the schoolteacher, the master"],
+  ["el primo segundo", "the second cousin"],
+  ["bienvenido", "welcome"],
+]
+
+[[episodes]]
+id = "es-b2-16"
+title = "Las fiestas del barrio"
+title_en = "The neighborhood festival"
+can_do = "Explain a tradition, and take part in one"
+happens = "Every tradition has to start somewhere. The neighborhood's has started with an argument about soup, a giant paper cat, and a fifty-year-old song everybody now knows by heart."
+ends_on = "Rosa and Julián get married, in the dining room of the Hotel Sol, sixty years late."
+grammar = ["everything about wishing, thanking and toasting: que sean muy felices, por que…", "relative clauses for customs: la noche en que, el día en el que"]
+sound = "A crowd: picking out one voice"
+region = "Fiestas: las posadas, el carnaval, las fallas, el Inti Raymi, el Día de Muertos"
+mission = "Give the toast at the wedding"
+words = [
+  ["tener lugar", "to take place"],
+  ["conmemorar", "to commemorate"],
+  ["la costumbre popular", "the popular custom"],
+  ["disfrazarse", "to dress up"],
+  ["el desfile", "the parade"],
+  ["los fuegos artificiales", "the fireworks"],
+  ["de generación en generación", "from generation to generation"],
+  ["hacer de", "to act as"],
+  ["por todo lo alto", "in style"],
+  ["la víspera", "the eve"],
+  ["a los novios", "to the bride and groom"],
+  ["pasarlo en grande", "to have a great time"],
+]
+field_title = "Traditions and beliefs"
+field = [
+  ["el carnaval", "the carnival"],
+  ["la procesión", "the procession"],
+  ["la feria", "the fair"],
+  ["la máscara", "the mask"],
+  ["la hoguera", "the bonfire"],
+  ["el santo", "the saint"],
+  ["la misa", "the mass"],
+  ["el bautizo", "the christening"],
+  ["el ritual", "the ritual"],
+  ["la superstición", "the superstition"],
+  ["supersticioso", "superstitious"],
+  ["el amuleto", "the lucky charm"],
+  ["la artesanía", "the craft"],
+  ["el folclore", "the folklore"],
+  ["típico", "typical"],
+  ["tradicional", "traditional"],
+  ["el patrimonio", "the heritage"],
+  ["la gastronomía", "the gastronomy"],
+  ["el refrán", "the saying"],
+  ["el homenaje", "the tribute"],
+]
+more = [
+  ["la ceremonia", "the ceremony"],
+  ["sagrado", "sacred"],
+  ["divino", "divine"],
+  ["el sacerdote", "the priest"],
+  ["el obispo", "the bishop"],
+  ["el templo", "the temple"],
+  ["la oración", "the prayer"],
+  ["la bendición", "the blessing"],
+  ["bendecir", "to bless"],
+  ["el pecado", "the sin"],
+  ["la virtud", "the virtue"],
+  ["la cruz", "the cross"],
+  ["la campana", "the bell"],
+  ["la corona", "the crown"],
+  ["la capa", "the cape, the layer"],
+  ["el circo", "the circus"],
+  ["la gira", "the tour (show)"],
+  ["musical", "musical"],
+  ["el instrumento", "the instrument"],
+  ["el tono", "the tone"],
+  ["dorado", "golden"],
+  ["el diamante", "the diamond"],
+  ["el cristal", "the glass (material)"],
+  ["la multitud", "the crowd"],
+]

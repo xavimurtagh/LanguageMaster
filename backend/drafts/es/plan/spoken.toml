@@ -1,0 +1,54 @@
+# What is written, and what you hear (docs/COURSE_PLAN.md). Plan only: no screen reads this yet.
+# Each line: [written, heard, where, from which stage, what happens]. "everywhere" means in fast, relaxed
+# speech in every country. The learner needs to understand these, not to say them.
+
+forms = [
+  # words run together
+  ["¿Cómo está usted?", "¿Cómo'stá'sté?", "everywhere", "A1", "the vowels meet and one of them wins"],
+  ["¿Qué estás haciendo?", "¿Qu'estás haciendo?", "everywhere", "A2", "qué + estás become one beat"],
+  ["para él", "pa'él", "everywhere", "A2", "para loses its r"],
+  ["para que", "pa' que", "everywhere", "B1", "para becomes pa'"],
+  ["¿Para dónde vas?", "¿Pa' dónde vas?", "everywhere", "A2", "para becomes pa'"],
+  ["para acá, para allá", "pa'cá, pa'llá", "everywhere", "B1", "para + a shrink into one"],
+  ["la escuela", "l'escuela", "everywhere", "A1", "a word that ends in a vowel leans on the next"],
+  ["mi hijo", "m'hijo", "Latin America", "A2", "said with affection, also to people who aren't your son"],
+  ["ahora sí", "'hora sí", "Mexico", "A2", "the first vowel disappears"],
+  ["todo el día", "to'l día", "everywhere", "A2", "the d goes, and the vowels melt"],
+  # the d that fades
+  ["cansado", "cansao", "everywhere", "A2", "the d between vowels in -ado almost disappears"],
+  ["¿Has terminado?", "¿Has terminao?", "Spain", "A2", "-ado becomes -ao"],
+  ["pescado", "pescao", "Spain, the Caribbean", "A2", "-ado becomes -ao"],
+  ["nada", "ná", "the south of Spain, the Caribbean", "B1", "the d goes and the vowels join"],
+  ["Madrid", "Madrí", "Spain", "A2", "a final d is dropped, or said like the th in think"],
+  ["verdad", "verdá", "everywhere", "A2", "a final d is hardly heard"],
+  ["usted", "usté", "everywhere", "A1", "a final d is hardly heard"],
+  # the s that turns into a breath
+  ["estás", "ehtáh", "the Caribbean, the coasts, Chile, the south of Spain", "B1", "an s before a consonant or at the end becomes a puff of air"],
+  ["los amigos", "loh amigoh", "the Caribbean, the coasts, Chile, the south of Spain", "B1", "listen to the other words to hear that it is plural"],
+  ["más o menos", "má o meno", "the Caribbean, the south of Spain", "B1", "the final s goes"],
+  ["las dos", "lah doh", "the Caribbean, Chile, the south of Spain", "B1", "the s is a breath"],
+  # l and r
+  ["puerta", "puelta", "Puerto Rico, parts of the Dominican Republic and Cuba", "B2", "r before a consonant sounds like l"],
+  ["hablar", "hablá", "the Caribbean, the south of Spain", "B2", "a final r is dropped"],
+  # ll and y
+  ["yo me llamo", "sho me shamo", "Buenos Aires, Uruguay", "A2", "ll and y are sh"],
+  ["calle", "cashe", "Buenos Aires, Uruguay", "A2", "ll is sh"],
+  # small words people say
+  ["está bien", "'tá bien", "everywhere", "A1", "está loses its first beat"],
+  ["¿Está claro?", "¿'Tá claro?", "everywhere", "A2", "está loses its first beat"],
+  ["pues", "pos, pus", "Mexico", "B1", "pues said without care"],
+  ["entonces", "tonces, tons", "Mexico, Central America", "B1", "the first beat goes"],
+  ["o sea", "osá", "everywhere", "B1", "a filler: I mean, so"],
+  ["hasta luego", "'ta luego", "Spain", "A1", "you hear only the end"],
+  ["buenos días", "¡Buenas!", "everywhere", "A1", "one short word for any time of day"],
+  ["muchas gracias", "mucha' gracia'", "the Caribbean, the south of Spain", "A2", "both s's go"],
+  ["señorita", "seño", "Mexico, Central America", "B1", "how children call a teacher"],
+  # writing in messages
+  ["porque, por qué", "xq", "messages", "A2", "x is read por, q is que"],
+  ["que", "q, k", "messages", "A2", "one letter is enough"],
+  ["también", "tb, tmb", "messages", "A2", ""],
+  ["te quiero mucho", "tqm", "messages", "B1", "to friends and family"],
+  ["fin de semana", "finde", "Spain, Argentina", "A2", "said aloud too"],
+  ["por favor", "xfa, porfa", "messages; porfa is said aloud too", "A2", "friendly, not for a letter"],
+  ["jajaja", "hahaha", "messages", "A1", "the Spanish j is an h: it is laughing"],
+]

@@ -1,0 +1,43 @@
+# The road from nothing to B2 (docs/COURSE_PLAN.md). `words` is how many words someone knows at the end of a
+# stage; `share` is how many of the words in film dialogue that covers, measured on 400,000 lines.
+# Hours are for a learner starting from English and count everything: lessons, review, listening, talking.
+
+[[stages]]
+id = "A1"
+title = "Everyday"
+units = ["es-01", "es-12"]
+packs = ["es-p01", "es-p16"]
+words = 460
+hours = [60, 80]
+can_do = "Meet people, order, buy, find your way, say what you do and like, make a simple plan."
+proof = "Two minutes with a stranger in a café, about yourself."
+
+[[stages]]
+id = "A2"
+title = "Telling and arranging"
+units = ["es-13", "es-32"]
+packs = ["es-p17", "es-p35"]
+words = 1080
+hours = [140, 180]
+can_do = "Tell what happened, describe how things were, make arrangements, sort out simple problems by phone."
+proof = "Five minutes: tell a story, and answer questions about it."
+
+[[stages]]
+id = "B1"
+title = "Saying what you think"
+units = ["es-b1-01", "es-b1-24"]
+packs = []
+words = 2400
+hours = [320, 380]
+can_do = "Say what you want, feel, doubt and imagine; follow a clear conversation; get through a hard day in Spanish."
+proof = "Fifteen minutes with a native speaker, no English."
+
+[[stages]]
+id = "B2"
+title = "Being yourself"
+units = ["es-b2-01", "es-b2-24"]
+packs = []
+words = 5000
+hours = [550, 650]
+can_do = "Argue, joke, follow the news and most films, understand people from any Spanish-speaking country."
+proof = "Thirty minutes with someone you have never met, on any subject you care about."

@@ -1,0 +1,593 @@
+# Season outline (docs/COURSE_PLAN.md): what each episode is about and must teach, before it is written.
+# `words` are its own words, `field` the words of its topic: both as [Spanish, English];
+# `more` (B2) are frequent words that no unit, pack or episode had yet.
+
+id = "es-2"
+level = "B1"
+title = "Hotel Sol"
+title_en = "Hotel Sol"
+about = "One summer, sixty years of silence, and a box of letters. What happened in room seven?"
+
+[[episodes]]
+id = "es-b1-09"
+title = "Había una vez un hotel"
+title_en = "Once upon a time there was a hotel"
+can_do = "Say what had already happened before something else"
+happens = "Rosa sits in the café, which was once the hotel's dining room, and starts to talk. The Hotel Sol belonged to her parents. In the summer of 1968 a young musician from Veracruz asked for the cheapest room. He had come for one week."
+ends_on = "\"He stayed all summer. And I had never heard anybody play like that.\""
+grammar = ["the pluperfect: había comido, había llegado", "ya and todavía no in the past", "what came first and what came after"]
+sound = "había in fast speech: 'bía llegado"
+region = "The plane, the train, the bus: el camión in Mexico, la guagua in Cuba"
+mission = "Interview Rosa: ask what the place had been like, who had worked there, and what had changed"
+again = ["the storyteller's words from unit 32"]
+words = [
+  ["había una vez", "once upon a time"],
+  ["pertenecer a", "to belong to"],
+  ["el comedor", "the dining room"],
+  ["hacía años que", "it had been years since"],
+  ["en aquella época", "at that time"],
+  ["de joven", "when young"],
+  ["por casualidad", "by chance"],
+  ["instalarse", "to settle in"],
+  ["la tarde de verano", "the summer evening"],
+  ["llamar la atención", "to catch the eye"],
+  ["hacerse amigo de", "to become friends with"],
+  ["el huésped", "the guest"],
+  ["alojarse", "to stay (at a hotel)"],
+  ["la madrugada", "the small hours"],
+  ["el amanecer", "the dawn"],
+]
+field_title = "A hotel and its people"
+field = [
+  ["la recepción", "the reception"],
+  ["el recepcionista", "the receptionist"],
+  ["el botones", "the bellboy"],
+  ["capaz", "capable"],
+  ["el portero", "the doorman"],
+  ["la propina", "the tip"],
+  ["la sábana", "the sheet"],
+  ["la almohada", "the pillow"],
+  ["la manta", "the blanket"],
+  ["el colchón", "the mattress"],
+  ["la planta baja", "the ground floor"],
+  ["el salón", "the lounge"],
+  ["la terraza", "the terrace"],
+  ["la vista", "the view"],
+  ["la chimenea", "the fireplace, the chimney"],
+  ["el patio", "the courtyard"],
+  ["la fachada", "the facade"],
+  ["la columna", "the column"],
+  ["el lujo", "the luxury"],
+  ["lujoso", "luxurious"],
+  ["sencillo", "simple"],
+  ["elegante", "elegant"],
+  ["fino", "fine, refined"],
+  ["de moda", "in fashion"],
+  ["pasado de moda", "out of fashion"],
+  ["el siglo", "the century"],
+  ["la década", "the decade"],
+  ["la guerra", "the war"],
+  ["el soldado", "the soldier"],
+  ["el inmigrante", "the immigrant"],
+  ["emigrar", "to emigrate"],
+  ["instalar", "to install"],
+  ["decorado", "decorated"],
+  ["el uniforme", "the uniform"],
+  ["servir", "to serve"],
+  ["el olor", "the smell"],
+  ["inaugurar", "to open, to inaugurate"],
+  ["la sombra", "the shadow, the shade"],
+  ["abandonado", "abandoned"],
+  ["la época", "the era"],
+]
+
+[[episodes]]
+id = "es-b1-10"
+title = "Cuando supe la verdad"
+title_en = "When I found out the truth"
+can_do = "Tell the difference between how things were and what happened"
+happens = "How do you fall in love in a dining room? Slowly, and then all at once. Rosa knew a little English, Julián knew four chords. One night she sang with him in front of everybody. Then her father found out."
+ends_on = "\"He didn't shout. That was the worst part.\""
+grammar = ["supe and sabía, quise and quería, pude and podía, conocí and conocía, tuve and tenía", "describing with the imperfect, deciding with the preterite"]
+sound = "quería and quisiera, sabía and savia: listening for small differences"
+region = "Falling for someone: enamorarse everywhere, me late (Mexico), me mola (Spain)"
+mission = "Tell the story of how two people met: set the scene, then say what happened"
+again = ["imperfect and preterite from units 13 to 15 and 32"]
+words = [
+  ["enamorarse de", "to fall in love with"],
+  ["el acorde", "the chord"],
+  ["de golpe", "all at once"],
+  ["a solas", "alone together"],
+  ["fijarse en", "to notice"],
+  ["atreverse a", "to dare to"],
+  ["dar un beso", "to give a kiss"],
+  ["coquetear", "to flirt"],
+  ["el pretendiente", "the suitor"],
+  ["prohibir", "to forbid"],
+  ["a pesar de", "in spite of"],
+  ["en el fondo", "deep down"],
+  ["el carácter fuerte", "the strong temper"],
+  ["de memoria", "by heart"],
+  ["soñar con", "to dream of"],
+]
+field_title = "Looks, clothes and style"
+field = [
+  ["la moda", "the fashion"],
+  ["el estilo", "the style"],
+  ["el maquillaje", "the makeup"],
+  ["el pintalabios", "the lipstick"],
+  ["el perfume", "the perfume"],
+  ["el pendiente", "the earring"],
+  ["el collar", "the necklace"],
+  ["la pulsera", "the bracelet"],
+  ["la joya", "the jewel"],
+  ["el oro", "the gold"],
+  ["la plata", "the silver"],
+  ["el tacón", "the heel"],
+  ["la bota", "the boot"],
+  ["la sandalia", "the sandal"],
+  ["el guante", "the glove"],
+  ["la bufanda", "the scarf"],
+  ["la gorra", "the cap"],
+  ["el chaleco", "the vest, the waistcoat"],
+  ["el pañuelo", "the handkerchief"],
+  ["la manga", "the sleeve"],
+  ["el botón", "the button"],
+  ["la cremallera", "the zipper"],
+  ["la tela", "the fabric"],
+  ["el algodón", "the cotton"],
+  ["la seda", "the silk"],
+  ["la lana", "the wool"],
+  ["el cuero", "the leather"],
+  ["la raya", "the stripe"],
+  ["de flores", "flowery"],
+  ["liso", "plain, straight"],
+  ["rizado", "curly"],
+  ["calvo", "bald"],
+  ["la barba", "the beard"],
+  ["el bigote", "the mustache"],
+  ["la arruga", "the wrinkle"],
+  ["el lunar", "the mole, the polka dot"],
+  ["el tatuaje", "the tattoo"],
+  ["atractivo", "attractive"],
+  ["coser", "to sew"],
+  ["la aguja", "the needle"],
+]
+
+[[episodes]]
+id = "es-b1-11"
+title = "Dijo que volvería"
+title_en = "He said he would come back"
+can_do = "Pass on what someone said, and what they promised"
+happens = "Rosa's father gave the musician one night to pack. At the station Julián said that he would write every week, that he would be back before Christmas. He never wrote. Or so she thought for sixty years. Eva puts the box on the table: two hundred letters, all of them closed."
+ends_on = "Carlos admits that he has opened one, and that he knows how it ends."
+grammar = ["reported speech in the past: dijo que quería, que había ido, que volvería", "decir que and pedir que", "what changes: hoy becomes ese día"]
+sound = "The -ía of volvería, two beats, never one"
+region = "Endings of a letter: un beso, un abrazo, con todo mi cariño"
+mission = "Pass on a message with three parts to someone who wasn't there"
+again = ["¿qué te dijo? from unit 23"]
+words = [
+  ["despedirse de", "to say goodbye to"],
+  ["el andén", "the platform"],
+  ["hacer la maleta", "to pack"],
+  ["cumplir una promesa", "to keep a promise"],
+  ["cada semana", "every week"],
+  ["desde entonces", "since then"],
+  ["en vano", "in vain"],
+  ["la respuesta esperada", "the hoped-for answer"],
+  ["confesar", "to confess"],
+  ["tener la culpa", "to be to blame"],
+  ["traicionar", "to betray"],
+  ["la traición", "the betrayal"],
+  ["perder la esperanza", "to lose hope"],
+  ["al cabo de", "after (a time)"],
+  ["echar una carta", "to mail a letter"],
+]
+field_title = "Letters and saying things"
+field = [
+  ["el remitente", "the sender"],
+  ["el destinatario", "the addressee"],
+  ["el código postal", "the zip code"],
+  ["la estampilla", "the stamp"],
+  ["el buzón", "the mailbox"],
+  ["el cartero", "the mail carrier"],
+  ["la postal", "the postcard"],
+  ["el párrafo", "the paragraph"],
+  ["la frase", "the sentence"],
+  ["la línea", "the line"],
+  ["la coma", "the comma"],
+  ["el punto", "the point, the period"],
+  ["la mayúscula", "the capital letter"],
+  ["la ortografía", "the spelling"],
+  ["el borrador", "the draft"],
+  ["el saludo", "the greeting"],
+  ["la despedida", "the farewell"],
+  ["querido", "dear"],
+  ["estimado", "dear (formal)"],
+  ["atentamente", "yours sincerely"],
+  ["afirmar", "to state"],
+  ["negar", "to deny"],
+  ["admitir", "to admit"],
+  ["mencionar", "to mention"],
+  ["responder", "to reply"],
+  ["reclamar", "to demand, to complain"],
+  ["susurrar", "to whisper"],
+  ["murmurar", "to murmur"],
+  ["charlar", "to chat"],
+  ["la charla", "the chat"],
+  ["conversar", "to talk"],
+  ["la conversación", "the conversation"],
+  ["interrumpir", "to interrupt"],
+  ["callarse", "to be quiet"],
+  ["traducir", "to translate"],
+  ["la traducción", "the translation"],
+  ["la lengua", "the tongue, the language"],
+  ["el acento", "the accent"],
+  ["pronunciar", "to pronounce"],
+  ["el sentido", "the sense, the meaning"],
+]
+
+[[episodes]]
+id = "es-b1-12"
+title = "Se construyó en 1921"
+title_en = "It was built in 1921"
+can_do = "Find out the history of a place, and say how things are done"
+happens = "Ana and Mateo go to the archive. The building doesn't exist on the new maps. On the old ones it does: built in 1921, sold in 1975, and signed for by a name they both know."
+ends_on = "Vega. Not the owner: his father. He bought the hotel for almost nothing, the year Rosa's father fell ill."
+grammar = ["the se that needs nobody: se construyó, se vende, se habla español, se dice que", "se puede, no se puede", "years and dates out loud"]
+sound = "mil novecientos veintiuno: long numbers in one breath"
+region = "piso and planta, manzana and cuadra: counting a city"
+mission = "At the archive: ask for a document, say what you are looking for, and understand how it's done"
+again = ["dates from pack 14", "numbers from unit 6"]
+words = [
+  ["construirse", "to be built"],
+  ["se dice que", "people say that"],
+  ["el archivo municipal", "the city archive"],
+  ["el plano", "the plan (drawing)"],
+  ["a principios de", "at the beginning of"],
+  ["a mediados de", "in the middle of"],
+  ["a finales de", "at the end of"],
+  ["aparecer en", "to appear in"],
+  ["coincidir", "to match, to coincide"],
+  ["por el contrario", "on the contrary"],
+  ["la pista", "the clue"],
+  ["estar relacionado con", "to be connected with"],
+  ["el dato", "the piece of information"],
+  ["sospechar", "to suspect"],
+  ["en ninguna época", "at no time"],
+]
+field_title = "Cities and their history"
+field = [
+  ["el monumento", "the monument"],
+  ["la estatua", "the statue"],
+  ["el castillo", "the castle"],
+  ["el palacio", "the palace"],
+  ["la catedral", "the cathedral"],
+  ["la torre", "the tower"],
+  ["la muralla", "the city wall"],
+  ["las ruinas", "the ruins"],
+  ["el puerto", "the harbor"],
+  ["la fuente", "the fountain"],
+  ["la batalla", "the battle"],
+  ["el ciudadano", "the citizen"],
+  ["el habitante", "the inhabitant"],
+  ["la población", "the population"],
+  ["el alcalde", "the mayor"],
+  ["el rey", "the king"],
+  ["la reina", "the queen"],
+  ["el príncipe", "the prince"],
+  ["la princesa", "the princess"],
+  ["el imperio", "the empire"],
+  ["la independencia", "the independence"],
+  ["la revolución", "the revolution"],
+  ["la dictadura", "the dictatorship"],
+  ["la democracia", "the democracy"],
+  ["el gobierno", "the government"],
+  ["el presidente", "the president"],
+  ["fundar", "to found"],
+  ["la bomba", "the bomb"],
+  ["destruir", "to destroy"],
+  ["el descubrimiento", "the discovery"],
+  ["indígena", "indigenous"],
+  ["colonial", "colonial"],
+  ["la leyenda", "the legend"],
+  ["el historiador", "the historian"],
+  ["la investigación", "the investigation"],
+  ["el terreno", "the plot of land"],
+  ["el ejército", "the army"],
+  ["el arquitecto", "the architect"],
+  ["el ingeniero", "the engineer"],
+  ["histórico", "historic"],
+]
+
+[[episodes]]
+id = "es-b1-13"
+title = "La carta que nunca llegó"
+title_en = "The letter that never arrived"
+can_do = "Describe exactly which person, place or thing you mean"
+happens = "They read the letters together, in order, one an evening. Julián waited for an answer under a lamp that he describes in every letter. At the bottom of the box there is one that isn't from him. It is in Rosa's father's hand."
+ends_on = "\"My daughter: the man who hid these letters was me. Forgive me, if you can.\""
+grammar = ["the one that…: el que, la que, los que, lo que", "with little words: la calle en la que vivía, el hombre con quien hablé", "donde", "cuyo, to recognize only"]
+sound = "Long sentences: finding the verb when it comes late"
+region = "Handwriting and old spellings"
+mission = "Describe a lost object so well that the person at the desk brings the right one"
+again = ["que and lo que from unit 26"]
+words = [
+  ["quien", "who, the one who"],
+  ["la caja fuerte", "the safe"],
+  ["en orden", "in order"],
+  ["uno por uno", "one by one"],
+  ["la letra a mano", "the handwriting"],
+  ["pedir perdón", "to ask for forgiveness"],
+  ["arrepentido", "sorry, repentant"],
+  ["sentir vergüenza", "to feel ashamed"],
+  ["por miedo a", "for fear of"],
+  ["el motivo", "the reason"],
+  ["proteger", "to protect"],
+  ["hacer daño", "to hurt"],
+  ["la mirada", "the look, the gaze"],
+  ["reunirse con", "to meet up with"],
+  ["de puño y letra", "in one's own hand"],
+]
+field_title = "Shapes, materials and things"
+field = [
+  ["el objeto", "the object"],
+  ["la herramienta", "the tool"],
+  ["el martillo", "the hammer"],
+  ["el clavo", "the nail"],
+  ["el tornillo", "the screw"],
+  ["las tijeras", "the scissors"],
+  ["el hilo", "the thread"],
+  ["la cuerda", "the rope"],
+  ["la cinta", "the tape, the ribbon"],
+  ["el pegamento", "the glue"],
+  ["el metal", "the metal"],
+  ["el hierro", "the iron"],
+  ["el plástico", "the plastic"],
+  ["el cartón", "the cardboard"],
+  ["la goma", "the rubber, the eraser"],
+  ["la cadena", "the chain"],
+  ["el gancho", "the hook"],
+  ["la rueda", "the wheel"],
+  ["la máquina", "the machine"],
+  ["el motor", "the engine"],
+  ["el aparato", "the device"],
+  ["la pieza", "the piece, the part"],
+  ["el pedazo", "the piece, the bit"],
+  ["la forma", "the shape"],
+  ["el tamaño", "the size"],
+  ["el círculo", "the circle"],
+  ["el cuadrado", "the square (shape)"],
+  ["redondo", "round"],
+  ["triangular", "triangular"],
+  ["llano", "flat"],
+  ["hondo", "deep"],
+  ["profundo", "deep, profound"],
+  ["ancho", "wide"],
+  ["estrecho", "narrow"],
+  ["grueso", "thick"],
+  ["suave", "soft, smooth"],
+  ["duro", "hard"],
+  ["blando", "soft"],
+  ["afilado", "sharp"],
+  ["frágil", "fragile"],
+]
+
+[[episodes]]
+id = "es-b1-14"
+title = "Estaba sentada junto a la ventana"
+title_en = "She was sitting by the window"
+can_do = "Describe how people and things are, and get through a visit to the hospital"
+happens = "Rosa faints on the stairs. The hospital: a white corridor, a nurse in a hurry, Eva who can't sit still. It isn't serious, but she must rest. And she won't rest, says Rosa, until somebody finds Julián's number."
+ends_on = "Carlos already has it. He's had it all along: it's his grandfather's."
+grammar = ["estar + -ado/-ido for how things are: está sentada, estaba cerrado", "ser or estar with the same word: es aburrido, está aburrido", "llevar sin: lleva dos días sin dormir"]
+sound = "Medical words that look English but move the beat: hospital, doctor, normal"
+region = "tener calentura (Mexico), tener fiebre everywhere; ponerse malo (Spain)"
+mission = "In the emergency room: say what happened, how long ago, and answer the nurse"
+again = ["the body and the pharmacy from packs 22 and 23"]
+words = [
+  ["desmayarse", "to faint"],
+  ["junto a", "next to"],
+  ["estar sentado", "to be sitting"],
+  ["estar de pie", "to be standing"],
+  ["estar dormido", "to be asleep"],
+  ["estar dispuesto a", "to be willing to"],
+  ["ponerse enfermo", "to fall ill"],
+  ["tener cuidado con", "to be careful with"],
+  ["recuperarse", "to recover"],
+  ["la visita", "the visit"],
+  ["la mala noticia", "the bad news"],
+  ["dar las gracias", "to thank"],
+  ["por poco", "almost, nearly"],
+  ["el peso", "the weight"],
+  ["sin parar", "without stopping"],
+]
+field_title = "Health and the hospital"
+field = [
+  ["el quirófano", "the operating room"],
+  ["el cirujano", "the surgeon"],
+  ["la operación", "the operation"],
+  ["operar", "to operate"],
+  ["el análisis", "the test"],
+  ["la radiografía", "the X-ray"],
+  ["la inyección", "the injection"],
+  ["la vacuna", "the vaccine"],
+  ["el tratamiento", "the treatment"],
+  ["el síntoma", "the symptom"],
+  ["la enfermedad", "the illness"],
+  ["la infección", "the infection"],
+  ["el infarto", "the heart attack"],
+  ["la presión alta", "the high blood pressure"],
+  ["el cáncer", "the cancer"],
+  ["la diabetes", "the diabetes"],
+  ["el aliento", "the breath"],
+  ["el parto", "the birth, the labor"],
+  ["el pulmón", "the lung"],
+  ["el hígado", "the liver"],
+  ["el riñón", "the kidney"],
+  ["el cerebro", "the brain"],
+  ["el músculo", "the muscle"],
+  ["el tobillo", "the ankle"],
+  ["la muñeca", "the wrist, the doll"],
+  ["el codo", "the elbow"],
+  ["la mente", "the mind"],
+  ["la frente", "the forehead"],
+  ["la ceja", "the eyebrow"],
+  ["el labio", "the lip"],
+  ["la uña", "the nail"],
+  ["la venda", "the bandage"],
+  ["las muletas", "the crutches"],
+  ["la silla de ruedas", "the wheelchair"],
+  ["hinchado", "swollen"],
+  ["débil", "weak"],
+  ["grave", "serious"],
+  ["leve", "mild"],
+  ["curar", "to cure"],
+  ["cansarse", "to get tired"],
+]
+
+[[episodes]]
+id = "es-b1-15"
+title = "Me pidió que viniera"
+title_en = "She asked me to come"
+can_do = "Say what someone asked, wanted or told another person to do"
+happens = "A bad connection, two faces on two screens, sixty years. Neither of them says anything. Then Julián asks if she still sings. Rosa asks him to come. He is eighty-five, he hasn't left Veracruz since 1990, and he is afraid of planes."
+ends_on = "Carlos books two seats anyway."
+grammar = ["the past subjunctive after a past verb: me pidió que viniera, quería que cantara", "how to build it from dijeron, vinieron, hablaron", "questions passed on: me preguntó si, me preguntó dónde"]
+sound = "-ara, -iera: the beat before the ending"
+region = "viniera and viniese: two forms, the same meaning"
+mission = "Help on a bad line: ask them to repeat, pass on what each one says"
+again = ["reported speech from episode 11"]
+words = [
+  ["preguntar si", "to ask whether"],
+  ["pedir que", "to ask (someone) to"],
+  ["insistir en", "to insist on"],
+  ["negarse a", "to refuse to"],
+  ["tener miedo de", "to be afraid of"],
+  ["hacer un esfuerzo", "to make an effort"],
+  ["convencer a alguien", "to talk someone into it"],
+  ["la conexión", "the connection"],
+  ["cortarse", "to get cut off"],
+  ["quedarse sin palabras", "to be speechless"],
+  ["de lejos", "from far away"],
+  ["tardar en", "to take time to"],
+  ["ponerse a", "to start to"],
+  ["hacer señas", "to make signs"],
+  ["a distancia", "at a distance"],
+]
+field_title = "Traveling far"
+field = [
+  ["la agencia de viajes", "the travel agency"],
+  ["el pasajero", "the passenger"],
+  ["el piloto", "the pilot"],
+  ["la azafata", "the flight attendant"],
+  ["el cinturón de seguridad", "the seat belt"],
+  ["la puerta de embarque", "the boarding gate"],
+  ["la tarjeta de embarque", "the boarding pass"],
+  ["embarcar", "to board"],
+  ["despegar", "to take off"],
+  ["aterrizar", "to land"],
+  ["facturar", "to check in (bags)"],
+  ["el equipaje de mano", "the hand luggage"],
+  ["la aduana", "the customs"],
+  ["la visa", "the visa"],
+  ["el destino", "the destination, the fate"],
+  ["la escala", "the stopover"],
+  ["directo", "direct"],
+  ["el mostrador", "the counter"],
+  ["la cancelación", "the cancellation"],
+  ["el reembolso", "the refund"],
+  ["el seguro de viaje", "the travel insurance"],
+  ["el alojamiento", "the accommodation"],
+  ["el albergue", "the hostel"],
+  ["la temporada alta", "the high season"],
+  ["el recorrido", "the route, the tour"],
+  ["el guía", "the guide"],
+  ["la excursión", "the day trip"],
+  ["el paisaje", "the landscape"],
+  ["la aventura", "the adventure"],
+  ["el crucero", "the cruise"],
+  ["el regreso", "the return"],
+  ["la ruta", "the route"],
+  ["el kilómetro", "the kilometer"],
+  ["la velocidad", "the speed"],
+  ["la altura", "the height"],
+  ["navegar", "to sail, to browse"],
+  ["volar", "to fly"],
+  ["el ala", "the wing"],
+  ["el huso horario", "the time zone"],
+  ["el océano", "the ocean"],
+]
+
+[[episodes]]
+id = "es-b1-16"
+title = "Se me olvidó decirte algo"
+title_en = "I forgot to tell you something"
+can_do = "Say that something happened by accident, and be there for a big moment"
+happens = "The plane is late, the blue suitcase is lost, and Julián has forgotten his glasses. He walks into the café with a guitar. It has his name on it. The archive has answered too: the building is protected. Nobody can pull it down."
+ends_on = "Mr. Vega comes in, takes off his hat, and says he is ready to sell. To them. If they can find the money."
+grammar = ["things that happen to you: se me cayó, se me olvidó, se nos hizo tarde, se me perdió", "everything about the past in one story"]
+sound = "Four little words before the verb, all in one breath"
+region = "se me hace que (Mexico): I think that"
+mission = "Welcome Julián: find his suitcase, calm Eva down, and introduce two people who already know each other"
+again = ["lost luggage from unit 17", "all the pasts"]
+words = [
+  ["se me olvidó", "I forgot (it slipped my mind)"],
+  ["se me cayó", "I dropped it"],
+  ["se me perdió", "I lost it"],
+  ["se nos hizo tarde", "it got late on us"],
+  ["estar protegido", "to be protected"],
+  ["hacer un brindis", "to propose a toast"],
+  ["darle un abrazo", "to give him a hug"],
+  ["el reencuentro", "the reunion"],
+  ["la bienvenida", "the welcome"],
+  ["dar la bienvenida", "to welcome"],
+  ["al mismo tiempo", "at the same time"],
+  ["tener sentido", "to make sense"],
+  ["de nuevo", "again"],
+  ["estar de vuelta", "to be back"],
+  ["estar listo para", "to be ready to"],
+]
+field_title = "Accidents and small disasters"
+field = [
+  ["el tropezón", "the stumble"],
+  ["tropezar", "to trip"],
+  ["resbalar", "to slip"],
+  ["chocar", "to crash"],
+  ["el choque", "the crash"],
+  ["derramar", "to spill"],
+  ["mancharse", "to get stained"],
+  ["atascado", "stuck, jammed"],
+  ["averiado", "broken down"],
+  ["la avería", "the breakdown"],
+  ["el pinchazo", "the flat tire"],
+  ["la grúa", "the tow truck"],
+  ["el mecánico", "the mechanic"],
+  ["el incendio", "the fire"],
+  ["el bombero", "the firefighter"],
+  ["la inundación", "the flood"],
+  ["el terremoto", "the earthquake"],
+  ["el huracán", "the hurricane"],
+  ["el rayo", "the lightning bolt"],
+  ["el trueno", "the thunder"],
+  ["el rescate", "the rescue"],
+  ["rescatar", "to rescue"],
+  ["salvarse", "to be saved"],
+  ["ahogarse", "to drown"],
+  ["quemarse", "to get burned"],
+  ["el humo", "the smoke"],
+  ["la salida de emergencia", "the emergency exit"],
+  ["el extintor", "the fire extinguisher"],
+  ["la víctima", "the victim"],
+  ["sobrevivir", "to survive"],
+  ["el milagro", "the miracle"],
+  ["la desgracia", "the misfortune"],
+  ["la casualidad", "the coincidence"],
+  ["despistado", "absent-minded"],
+  ["el lío", "the mess"],
+  ["el apuro", "the tight spot"],
+  ["perderse", "to get lost"],
+  ["equivocarse de", "to get the wrong"],
+  ["doblar", "to fold, to turn"],
+  ["la grieta", "the crack"],
+]

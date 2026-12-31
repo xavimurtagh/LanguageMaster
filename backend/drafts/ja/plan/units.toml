@@ -1,0 +1,601 @@
+# Japanese, units 15 to 40 (docs/COURSE_PLAN.md): from the end of the course as it is now to about JLPT N4.
+# Written by a non-native: the Japanese chat and a native reader check every line before a unit is written.
+# `words` are [Japanese, reading, English]; `kanji` are the ones the unit would introduce.
+
+[[units]]
+order = 15
+title = "どうして？"
+title_en = "Why?"
+can_do = "Give a reason and ask for one"
+grammar = ["A から B", "どうして・なぜ", "past adjectives: たかかった, しずかでした"]
+happens = "Ana is late on her first Monday. She has three reasons, and Mr. Tanaka has one question."
+words = [
+  ["理由", "りゆう", "reason"],
+  ["大変", "たいへん", "hard, tough"],
+  ["忙しい", "いそがしい", "busy"],
+  ["病気", "びょうき", "illness"],
+  ["熱", "ねつ", "fever"],
+  ["薬", "くすり", "medicine"],
+  ["早い", "はやい", "early"],
+  ["遅い", "おそい", "late, slow"],
+  ["毎朝", "まいあさ", "every morning"],
+  ["会議", "かいぎ", "meeting"],
+  ["静か", "しずか", "quiet"],
+  ["にぎやか", "", "lively"],
+]
+kanji = "早忙病薬会社毎朝"
+
+[[units]]
+order = 16
+title = "まだ 食べて いません"
+title_en = "I haven't eaten yet"
+can_do = "Say what is done and what isn't yet, and put steps in order"
+grammar = ["もう 〜ました, まだ 〜て いません", "〜て、〜て、〜", "〜てから"]
+happens = "Ken teaches Ana to separate the trash. There are eleven kinds."
+words = [
+  ["もう", "", "already"],
+  ["掃除", "そうじ", "cleaning"],
+  ["洗濯", "せんたく", "laundry"],
+  ["ごみ", "", "trash"],
+  ["出す", "だす", "to put out, to hand in"],
+  ["捨てる", "すてる", "to throw away"],
+  ["洗う", "あらう", "to wash"],
+  ["台所", "だいどころ", "kitchen"],
+  ["燃える", "もえる", "to burn"],
+  ["紙", "かみ", "paper"],
+  ["朝ごはん", "あさごはん", "breakfast"],
+  ["晩ごはん", "ばんごはん", "dinner"],
+]
+kanji = "洗紙昼晩夜夕"
+
+[[units]]
+order = 17
+title = "ここに 入らないで ください"
+title_en = "Please don't go in"
+can_do = "Ask people not to do things, and say what must be done"
+grammar = ["〜ないで ください", "〜なければ なりません・〜ないと", "〜なくても いいです"]
+happens = "A temple with many rules, and Ana's shoes in the wrong place."
+words = [
+  ["靴", "くつ", "shoes"],
+  ["脱ぐ", "ぬぐ", "to take off (shoes)"],
+  ["触る", "さわる", "to touch"],
+  ["危ない", "あぶない", "dangerous"],
+  ["忘れる", "わすれる", "to forget"],
+  ["払う", "はらう", "to pay"],
+  ["返す", "かえす", "to give back"],
+  ["開ける", "あける", "to open"],
+  ["閉める", "しめる", "to close"],
+  ["お寺", "おてら", "temple"],
+  ["規則", "きそく", "rule"],
+  ["必ず", "かならず", "without fail"],
+]
+kanji = "寺開閉忘足手口目"
+
+[[units]]
+order = 18
+title = "日本語が できます"
+title_en = "I can speak Japanese"
+can_do = "Say what you and others can do"
+grammar = ["〜が できます", "the potential: 読めます, 話せます", "〜ことが できます"]
+happens = "Karaoke. Everybody can sing something. Mr. Tanaka can sing everything."
+words = [
+  ["できる", "", "to be able to"],
+  ["歌", "うた", "song"],
+  ["歌う", "うたう", "to sing"],
+  ["弾く", "ひく", "to play (strings, piano)"],
+  ["上手", "じょうず", "good at"],
+  ["下手", "へた", "bad at"],
+  ["漢字", "かんじ", "kanji"],
+  ["英語", "えいご", "English"],
+  ["外国語", "がいこくご", "foreign language"],
+  ["運転", "うんてん", "driving"],
+  ["楽器", "がっき", "instrument"],
+  ["少し", "すこし", "a little"],
+]
+kanji = "語英国外歌楽少多"
+
+[[units]]
+order = 19
+title = "あげます、もらいます"
+title_en = "Giving and getting"
+can_do = "Talk about presents and favors"
+grammar = ["あげる・くれる・もらう", "〜に／から もらいます", "〜て あげる・〜て くれる・〜て もらう"]
+happens = "A birthday, five presents, and the terrible question of who gave what to whom."
+words = [
+  ["あげる", "", "to give"],
+  ["くれる", "", "to give (to me)"],
+  ["もらう", "", "to receive"],
+  ["プレゼント", "", "present"],
+  ["誕生日", "たんじょうび", "birthday"],
+  ["花", "はな", "flower"],
+  ["手紙", "てがみ", "letter"],
+  ["お土産", "おみやげ", "souvenir"],
+  ["祖母", "そぼ", "grandmother"],
+  ["祖父", "そふ", "grandfather"],
+  ["喜ぶ", "よろこぶ", "to be pleased"],
+  ["送る", "おくる", "to send"],
+]
+kanji = "花送家父母兄姉弟妹"
+
+[[units]]
+order = 20
+title = "子どもの とき"
+title_en = "When I was a child"
+can_do = "Talk about when, and about how things were"
+grammar = ["〜とき", "〜前に, 〜後で", "past plain nouns and adjectives"]
+happens = "Yumi's old photos. In every one of them she is crying."
+words = [
+  ["子ども", "こども", "child"],
+  ["とき", "", "time, when"],
+  ["昔", "むかし", "long ago"],
+  ["小学校", "しょうがっこう", "elementary school"],
+  ["高校", "こうこう", "high school"],
+  ["卒業", "そつぎょう", "graduation"],
+  ["泣く", "なく", "to cry"],
+  ["笑う", "わらう", "to laugh"],
+  ["遊ぶ", "あそぶ", "to play"],
+  ["若い", "わかい", "young"],
+  ["思い出", "おもいで", "memory"],
+  ["絵", "え", "picture"],
+]
+kanji = "子男女校文字昔若"
+
+[[units]]
+order = 21
+title = "旅行する つもりです"
+title_en = "I'm planning to travel"
+can_do = "Talk about plans and intentions"
+grammar = ["〜つもり", "the volitional: 行こう", "〜と 思って います", "予定"]
+happens = "Three friends, two days off, one car nobody can drive."
+words = [
+  ["予定", "よてい", "plan, schedule"],
+  ["予約", "よやく", "reservation"],
+  ["決める", "きめる", "to decide"],
+  ["計画", "けいかく", "plan"],
+  ["準備", "じゅんび", "preparation"],
+  ["旅館", "りょかん", "Japanese inn"],
+  ["地図", "ちず", "map"],
+  ["荷物", "にもつ", "luggage"],
+  ["切符", "きっぷ", "ticket"],
+  ["泊まる", "とまる", "to stay the night"],
+  ["着く", "つく", "to arrive"],
+  ["乗る", "のる", "to get on"],
+]
+kanji = "旅館地図着乗駅町"
+
+[[units]]
+order = 22
+title = "雨が ふりそうです"
+title_en = "It looks like rain"
+can_do = "Say how things look, and what you've heard"
+grammar = ["〜そうです (looks)", "〜そうです (I hear)", "〜かもしれません, 〜でしょう"]
+happens = "A typhoon on the news, and Ana's washing on the balcony."
+words = [
+  ["台風", "たいふう", "typhoon"],
+  ["風", "かぜ", "wind"],
+  ["雪", "ゆき", "snow"],
+  ["降る", "ふる", "to fall (rain)"],
+  ["止む", "やむ", "to stop (rain)"],
+  ["強い", "つよい", "strong"],
+  ["弱い", "よわい", "weak"],
+  ["空", "そら", "sky"],
+  ["晴れる", "はれる", "to clear up"],
+  ["曇る", "くもる", "to cloud over"],
+  ["心配", "しんぱい", "worry"],
+  ["地震", "じしん", "earthquake"],
+]
+kanji = "風雪空強弱台心春夏秋冬"
+
+[[units]]
+order = 23
+title = "もし 時間が あったら"
+title_en = "If you have time"
+can_do = "Set conditions and invite"
+grammar = ["〜たら", "〜ば", "〜と (always happens)", "〜たら どうですか"]
+happens = "How to get lost in Osaka: turn right, and if you see a bank, you've gone too far."
+words = [
+  ["もし", "", "if"],
+  ["時間", "じかん", "time"],
+  ["押す", "おす", "to push"],
+  ["曲がる", "まがる", "to turn"],
+  ["橋", "はし", "bridge"],
+  ["角", "かど", "corner"],
+  ["信号", "しんごう", "traffic light"],
+  ["渡る", "わたる", "to cross"],
+  ["道", "みち", "road"],
+  ["交番", "こうばん", "police box"],
+  ["近い", "ちかい", "near"],
+  ["遠い", "とおい", "far"],
+]
+kanji = "道近遠間右左北南西"
+
+[[units]]
+order = 24
+title = "手を 洗った ほうが いい"
+title_en = "You'd better wash your hands"
+can_do = "Advise, and understand a doctor"
+grammar = ["〜た ほうが いい, 〜ない ほうが いい", "〜すぎます", "〜が いたい"]
+happens = "Ana eats eleven plates of sushi. The twelfth was the mistake."
+words = [
+  ["痛い", "いたい", "painful"],
+  ["お腹", "おなか", "stomach"],
+  ["頭", "あたま", "head"],
+  ["喉", "のど", "throat"],
+  ["病院", "びょういん", "hospital"],
+  ["医者", "いしゃ", "doctor"],
+  ["風邪", "かぜ", "a cold"],
+  ["気分", "きぶん", "how one feels"],
+  ["治る", "なおる", "to get better"],
+  ["無理", "むり", "too much, impossible"],
+  ["保険証", "ほけんしょう", "insurance card"],
+  ["注射", "ちゅうしゃ", "injection"],
+]
+kanji = "医者院体頭顔元"
+
+[[units]]
+order = 25
+title = "もっと 安いのは ありますか"
+title_en = "Do you have a cheaper one?"
+can_do = "Ask about, change and return things"
+grammar = ["の for \"one\"", "〜やすい・〜にくい", "〜に します", "なる: 安く なりました"]
+happens = "Ana wants to return a rice cooker that only speaks Japanese."
+words = [
+  ["店", "みせ", "shop"],
+  ["売る", "うる", "to sell"],
+  ["買う", "かう", "to buy"],
+  ["値段", "ねだん", "price"],
+  ["半額", "はんがく", "half price"],
+  ["色", "いろ", "color"],
+  ["赤", "あか", "red"],
+  ["青", "あお", "blue"],
+  ["似合う", "にあう", "to suit"],
+  ["交換", "こうかん", "exchange"],
+  ["壊れる", "こわれる", "to break"],
+  ["便利", "べんり", "handy"],
+]
+kanji = "店売買色赤青黒便利"
+
+[[units]]
+order = 26
+title = "先生に ほめられました"
+title_en = "The teacher praised me"
+can_do = "Say what was done to you"
+grammar = ["the passive: ほめられる, 食べられる", "〜に 〜られました", "作られました for things and history"]
+happens = "Someone has eaten Ken's pudding. The passive was invented for this."
+words = [
+  ["褒める", "ほめる", "to praise"],
+  ["叱る", "しかる", "to scold"],
+  ["盗む", "ぬすむ", "to steal"],
+  ["踏む", "ふむ", "to step on"],
+  ["壊す", "こわす", "to break (something)"],
+  ["頼む", "たのむ", "to ask a favor"],
+  ["呼ぶ", "よぶ", "to call"],
+  ["注意", "ちゅうい", "warning, care"],
+  ["失敗", "しっぱい", "failure"],
+  ["恥ずかしい", "はずかしい", "embarrassing"],
+  ["悲しい", "かなしい", "sad"],
+  ["嬉しい", "うれしい", "happy"],
+]
+kanji = "意味問題答作持待"
+
+[[units]]
+order = 27
+title = "仕事に 慣れましたか"
+title_en = "Are you used to the job?"
+can_do = "Get through a day at the office"
+grammar = ["〜ように なる, 〜ように する", "〜に 慣れる", "はたらく and つとめる", "the basics of keigo: いらっしゃる, いただく"]
+happens = "Ana answers the office phone for the first time. She has written the sentence on her hand."
+words = [
+  ["仕事", "しごと", "work"],
+  ["働く", "はたらく", "to work"],
+  ["慣れる", "なれる", "to get used to"],
+  ["課長", "かちょう", "section chief"],
+  ["残業", "ざんぎょう", "overtime"],
+  ["給料", "きゅうりょう", "salary"],
+  ["連絡", "れんらく", "contact"],
+  ["伝える", "つたえる", "to pass on (a message)"],
+  ["留守", "るす", "being out"],
+  ["失礼", "しつれい", "rude"],
+  ["資料", "しりょう", "documents"],
+  ["経験", "けいけん", "experience"],
+]
+kanji = "仕事働用番号"
+
+[[units]]
+order = 28
+title = "母に 電話を かけさせられました"
+title_en = "My mother made me call"
+can_do = "Say who made or let whom"
+grammar = ["the causative: 行かせる", "〜させて ください", "causative passive, to understand"]
+happens = "Yumi's mother has plans for Yumi. Yumi has other plans."
+words = [
+  ["習う", "ならう", "to learn (from someone)"],
+  ["塾", "じゅく", "cram school"],
+  ["厳しい", "きびしい", "strict"],
+  ["優しい", "やさしい", "kind"],
+  ["自由", "じゆう", "freedom"],
+  ["許す", "ゆるす", "to allow, to forgive"],
+  ["続ける", "つづける", "to continue"],
+  ["やめる", "", "to quit"],
+  ["将来", "しょうらい", "the future"],
+  ["夢", "ゆめ", "dream"],
+  ["選ぶ", "えらぶ", "to choose"],
+  ["反対", "はんたい", "opposition"],
+]
+kanji = "習自由教室勉験"
+
+[[units]]
+order = 29
+title = "知らない 人から もらった 手紙"
+title_en = "A letter from someone I don't know"
+can_do = "Describe with a whole sentence"
+grammar = ["sentences before a noun: きのう 買った 本", "〜という", "〜の, 〜こと"]
+happens = "A letter in Spanish arrives for Ana, addressed to a hotel."
+words = [
+  ["名前", "なまえ", "name"],
+  ["住所", "じゅうしょ", "address"],
+  ["封筒", "ふうとう", "envelope"],
+  ["切手", "きって", "stamp"],
+  ["郵便局", "ゆうびんきょく", "post office"],
+  ["届く", "とどく", "to arrive (mail)"],
+  ["開く", "ひらく", "to open"],
+  ["古い", "ふるい", "old"],
+  ["鍵", "かぎ", "key"],
+  ["番", "ばん", "number, turn"],
+  ["秘密", "ひみつ", "secret"],
+  ["不思議", "ふしぎ", "mysterious"],
+]
+kanji = "知名住所有不"
+
+[[units]]
+order = 30
+title = "敬語は むずかしい"
+title_en = "Honorific Japanese is hard"
+can_do = "Understand and use polite service language"
+grammar = ["keigo in shops, hotels and phones: お〜に なる, お〜する", "ございます", "〜て いただけませんか"]
+happens = "A department store at opening time: everybody bows, and Ana bows back to a mannequin."
+words = [
+  ["お客様", "おきゃくさま", "customer (polite)"],
+  ["ございます", "", "to be (polite)"],
+  ["召し上がる", "めしあがる", "to eat (honorific)"],
+  ["申す", "もうす", "to be called (humble)"],
+  ["参る", "まいる", "to go, to come (humble)"],
+  ["拝見する", "はいけんする", "to look at (humble)"],
+  ["案内", "あんない", "showing around"],
+  ["受付", "うけつけ", "reception"],
+  ["少々", "しょうしょう", "a little (polite)"],
+  ["敬語", "けいご", "honorific language"],
+  ["丁寧", "ていねい", "polite"],
+  ["礼", "れい", "bow, thanks"],
+]
+kanji = "客様申主特別品質"
+
+[[units]]
+order = 31
+title = "〜ながら"
+title_en = "While…"
+can_do = "Do two things at once, and talk about habits"
+grammar = ["〜ながら", "〜たり 〜たり する", "〜ことが 多い"]
+happens = "Ana walks while looking at her phone. Osaka has poles."
+words = [
+  ["歩く", "あるく", "to walk"],
+  ["走る", "はしる", "to run"],
+  ["音楽", "おんがく", "music"],
+  ["聞く", "きく", "to listen, to ask"],
+  ["運動", "うんどう", "exercise"],
+  ["散歩", "さんぽ", "walk"],
+  ["趣味", "しゅみ", "hobby"],
+  ["絵本", "えほん", "picture book"],
+  ["番組", "ばんぐみ", "program"],
+  ["雑誌", "ざっし", "magazine"],
+  ["集める", "あつめる", "to collect"],
+  ["興味", "きょうみ", "interest"],
+]
+kanji = "歩走動音聞映画写真"
+
+[[units]]
+order = 32
+title = "はず なのに"
+title_en = "It was supposed to…"
+can_do = "Say what should be true, and isn't"
+grammar = ["〜はず", "〜のに", "〜ので", "〜ところ"]
+happens = "The last train should be at 0:15. It is 0:16."
+words = [
+  ["終電", "しゅうでん", "last train"],
+  ["間に合う", "まにあう", "to be in time"],
+  ["遅れる", "おくれる", "to be late"],
+  ["残念", "ざんねん", "pity"],
+  ["急ぐ", "いそぐ", "to hurry"],
+  ["急に", "きゅうに", "suddenly"],
+  ["理解", "りかい", "understanding"],
+  ["確か", "たしか", "certain"],
+  ["約束", "やくそく", "promise"],
+  ["待ち合わせ", "まちあわせ", "meeting up"],
+  ["仕方がない", "しかたがない", "it can't be helped"],
+  ["次", "つぎ", "next"],
+]
+kanji = "急終始発次度回"
+
+[[units]]
+order = 33
+title = "どんな 家に 住みたい？"
+title_en = "What kind of home?"
+can_do = "Look for a place to live"
+grammar = ["〜て ある, 〜て おく", "〜て しまう", "measures: 畳, 階, 分"]
+happens = "The perfect flat: six mats, no bath, and a neighbor who practices the trumpet."
+words = [
+  ["部屋", "へや", "room"],
+  ["家賃", "やちん", "rent"],
+  ["階", "かい", "floor"],
+  ["畳", "たたみ", "tatami mat"],
+  ["風呂", "ふろ", "bath"],
+  ["窓", "まど", "window"],
+  ["広い", "ひろい", "spacious"],
+  ["狭い", "せまい", "small (space)"],
+  ["引っ越す", "ひっこす", "to move house"],
+  ["契約", "けいやく", "contract"],
+  ["不動産屋", "ふどうさんや", "estate agent"],
+  ["隣人", "りんじん", "neighbor"],
+]
+kanji = "部屋広場工建物"
+
+[[units]]
+order = 34
+title = "味見して みてください"
+title_en = "Have a taste"
+can_do = "Cook, order and talk about food"
+grammar = ["〜て みる", "〜方 (how to)", "〜だけ, 〜しか", "amounts"]
+happens = "Ken's grandmother teaches Ana to make takoyaki. The first forty are for the cat."
+words = [
+  ["料理", "りょうり", "cooking"],
+  ["作り方", "つくりかた", "way of making"],
+  ["味", "あじ", "taste"],
+  ["塩", "しお", "salt"],
+  ["砂糖", "さとう", "sugar"],
+  ["醤油", "しょうゆ", "soy sauce"],
+  ["肉", "にく", "meat"],
+  ["魚", "さかな", "fish"],
+  ["野菜", "やさい", "vegetables"],
+  ["卵", "たまご", "egg"],
+  ["焼く", "やく", "to grill"],
+  ["混ぜる", "まぜる", "to mix"],
+]
+kanji = "料理肉魚野菜茶牛"
+
+[[units]]
+order = 35
+title = "お祭りに 行こう"
+title_en = "Let's go to the festival"
+can_do = "Explain a custom and join in"
+grammar = ["〜ために", "〜ように", "〜と いえば"]
+happens = "Summer, drums, a yukata put on the wrong way round. (Left over right. It matters.)"
+words = [
+  ["祭り", "まつり", "festival"],
+  ["花火", "はなび", "fireworks"],
+  ["浴衣", "ゆかた", "summer kimono"],
+  ["神社", "じんじゃ", "shrine"],
+  ["願い", "ねがい", "wish"],
+  ["踊る", "おどる", "to dance"],
+  ["太鼓", "たいこ", "drum"],
+  ["伝統", "でんとう", "tradition"],
+  ["着る", "きる", "to wear"],
+  ["文化", "ぶんか", "culture"],
+  ["正月", "しょうがつ", "New Year"],
+  ["祝う", "いわう", "to celebrate"],
+]
+kanji = "祭神化世界光"
+
+[[units]]
+order = 36
+title = "大阪弁、わかる？"
+title_en = "Do you get Osaka Japanese?"
+can_do = "Follow casual and Osaka speech"
+grammar = ["casual contractions: 〜てる, 〜ちゃう, 〜なきゃ", "Osaka: あかん, めっちゃ, ほんま, 〜へん"]
+happens = "The takoyaki man says \"あかん\". Ana's textbook has no page for this."
+words = [
+  ["方言", "ほうげん", "dialect"],
+  ["冗談", "じょうだん", "joke"],
+  ["めっちゃ", "", "very (Osaka)"],
+  ["ほんま", "", "really (Osaka)"],
+  ["あかん", "", "no good, don't (Osaka)"],
+  ["おおきに", "", "thank you (Osaka)"],
+  ["面白い", "おもしろい", "funny, interesting"],
+  ["言葉", "ことば", "word, language"],
+  ["普通", "ふつう", "normal"],
+  ["本当", "ほんとう", "truth"],
+  ["笑い", "わらい", "laughter"],
+  ["若者", "わかもの", "young people"],
+]
+kanji = "言葉方面普通"
+
+[[units]]
+order = 37
+title = "ニュースに よると"
+title_en = "According to the news"
+can_do = "Follow simple news and pass it on"
+grammar = ["〜に よると", "〜らしい", "〜ようだ", "〜と 言って いました"]
+happens = "A bear has been seen near the station. It is a very large dog."
+words = [
+  ["新聞", "しんぶん", "newspaper"],
+  ["事故", "じこ", "accident"],
+  ["事件", "じけん", "incident"],
+  ["警察", "けいさつ", "police"],
+  ["火事", "かじ", "fire"],
+  ["原因", "げんいん", "cause"],
+  ["増える", "ふえる", "to increase"],
+  ["減る", "へる", "to decrease"],
+  ["政府", "せいふ", "government"],
+  ["社会", "しゃかい", "society"],
+  ["経済", "けいざい", "economy"],
+  ["調べる", "しらべる", "to look into"],
+]
+kanji = "死使研究計"
+
+[[units]]
+order = 38
+title = "もし 日本に 来て いなかったら"
+title_en = "If I hadn't come to Japan"
+can_do = "Look back, regret, and be glad"
+grammar = ["〜ば よかった", "〜て よかった", "〜たら + past"]
+happens = "A bad week. Ana calls Lucía, who is live on air. She says so."
+words = [
+  ["後悔", "こうかい", "regret"],
+  ["寂しい", "さびしい", "lonely"],
+  ["頑張る", "がんばる", "to do one's best"],
+  ["諦める", "あきらめる", "to give up"],
+  ["相談", "そうだん", "asking advice"],
+  ["気持ち", "きもち", "feeling"],
+  ["友情", "ゆうじょう", "friendship"],
+  ["助ける", "たすける", "to help"],
+  ["信じる", "しんじる", "to believe"],
+  ["変わる", "かわる", "to change"],
+  ["違う", "ちがう", "to be different"],
+  ["決して", "けっして", "never"],
+]
+kanji = "悪正苦変決"
+
+[[units]]
+order = 39
+title = "鍵の 番号は 七"
+title_en = "Key number seven"
+can_do = "Tell a long story in order"
+grammar = ["connecting it all: それから, ところが, 結局, つまり", "the past, plain and polite"]
+happens = "A small hotel in Osaka has a photo on its wall of a guitarist from Mexico, 1970. Room seven."
+words = [
+  ["物語", "ものがたり", "tale"],
+  ["突然", "とつぜん", "suddenly"],
+  ["結局", "けっきょく", "in the end"],
+  ["ところが", "", "however, then"],
+  ["つまり", "", "in other words"],
+  ["写真", "しゃしん", "photo"],
+  ["壁", "かべ", "wall"],
+  ["歴史", "れきし", "history"],
+  ["戦争", "せんそう", "war"],
+  ["平和", "へいわ", "peace"],
+  ["時代", "じだい", "era"],
+  ["世界", "せかい", "world"],
+]
+kanji = "代太私去週"
+
+[[units]]
+order = 40
+title = "いつか、また"
+title_en = "Someday, again"
+can_do = "Say goodbye and thank you, properly"
+grammar = ["〜おかげで", "〜ことに なりました", "〜つづける", "letters and farewells"]
+happens = "Ana can stay or go home. This time nobody makes a list."
+words = [
+  ["お世話になる", "おせわになる", "to be looked after"],
+  ["感謝", "かんしゃ", "gratitude"],
+  ["別れ", "わかれ", "parting"],
+  ["帰国", "きこく", "returning to one's country"],
+  ["残る", "のこる", "to stay behind"],
+  ["将来の夢", "しょうらいのゆめ", "dream for the future"],
+  ["新しい生活", "あたらしいせいかつ", "new life"],
+  ["応援", "おうえん", "support"],
+  ["幸せ", "しあわせ", "happiness"],
+  ["空港", "くうこう", "airport"],
+  ["出発", "しゅっぱつ", "departure"],
+  ["お元気で", "おげんきで", "take care"],
+]
+kanji = "帰港幸"

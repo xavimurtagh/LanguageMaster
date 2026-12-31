@@ -1,0 +1,175 @@
+# The story bible (docs/COURSE_PLAN.md): who everyone is, what they want, what they hide, and the rules that
+# keep one story going from the first unit to the last. Read it before writing any scene.
+
+title = "La casa del Hotel Sol"
+in_one_line = "A house full of neighbors, a café downstairs, and a hotel that everyone says was never there."
+
+rules = [
+  "Something real is at stake in every episode, even if it is only a cup of coffee.",
+  "End on a question. The answer comes in the next unit, never in the same one.",
+  "Funny first. People laugh at situations and at themselves, never at an accent, a body or a country.",
+  "The learner is a neighbor too, spoken to by name, and what they say matters in the mission.",
+  "The city has no name, so it can be Latin American or Spanish. No street, dish or price may give it away: use es_ES overrides.",
+  "Everyone keeps the accent they came with (docs/SPANISH_VARIANTS.md): Mexico, Peru, Cuba.",
+  "No villains. The Hotel Luna has Marta in it, and Mr. Vega has his reasons.",
+  "Nobody on screen drinks to get drunk, smokes to look good, or is saved by a man on a horse.",
+]
+
+[[people]]
+name = "Ana"
+age = 28
+from = "Mexico; her father is from Cuba"
+does = "Office job with Diego; studies Japanese in the evenings"
+wants = "To see how far she can go"
+hides = "How badly she wants to leave"
+goes = "Moves in (unit 1), refuses to help the Hotel Luna (B1, episode 5), gets a job in Osaka (episode 18), leaves (episode 24). She is アナ in the Japanese course."
+
+[[people]]
+name = "Carlos"
+age = 30
+from = "Veracruz, Mexico"
+does = "Works from home; a cat called Taco"
+wants = "To find the Hotel Sol for his grandfather"
+hides = "The key, the letter, and that he read one he shouldn't have"
+goes = "Looks for a hotel (stories 4 and 8), meets Sofía on a platform (story 2), finds room seven (unit 32), brings Julián to Rosa (B1, episode 16)."
+
+[[people]]
+name = "Lucía"
+age = 26
+from = "Lima, Peru"
+does = "Several jobs, none of them the right one, until the radio (unit 24)"
+wants = "To tell people's stories"
+hides = "That she is afraid of being ordinary"
+goes = "Lives upstairs, moves to a flat nearby after unit 18 (story 21), starts Radio Esquina (unit 31), turns down the capital (B1, episode 24), takes the program on the road (B2)."
+
+[[people]]
+name = "Pedro"
+age = 58
+from = "Here"
+does = "Nearly retired; football, films, popcorn, the café every morning at eight"
+wants = "Eva"
+hides = "That he can't stand coffee"
+goes = "Buys a red shirt (story 13), says it on the radio by mistake (story 29), orders tea (B1, episode 19)."
+
+[[people]]
+name = "Eva"
+age = 55
+from = "Here, behind this counter"
+does = "Runs the café, as her mother did; sings when she thinks nobody is listening"
+wants = "To keep the café, and to stop keeping secrets"
+hides = "A drawer full of letters to the Hotel Sol, and a year in Buenos Aires for love"
+goes = "Stops singing (unit 23), opens the door (story 30), sings in public (B1, episode 8)."
+
+[[people]]
+name = "Sofía"
+age = 29
+from = "Peru, came as a child"
+does = "Teacher; as a girl she interpreted for her father"
+wants = "A home of her own, with Carlos"
+hides = "What her father's soup really tastes like"
+goes = "The twin of the blue suitcase (stories 2 and 19); looks for an apartment for three (B1, episodes 19 and 22)."
+
+[[people]]
+name = "Luis"
+age = 60
+from = "Peru"
+does = "Sofía's father; cooks, badly and with love; has a map from 1998"
+wants = "To be needed"
+hides = "That he knows about the soup"
+goes = "Cooks in Eva's kitchen (unit 28), and ends up cooking for Julián and Rosa (B2, episode 12)."
+
+[[people]]
+name = "Mateo"
+age = 24
+from = "Mexico"
+does = "Ana's brother; delivers the mail in this neighborhood"
+wants = "His sister to be happy, and to stay"
+hides = "Whose letters he has been carrying back"
+goes = "Brings the letter nobody accepts (story 12), finds the archive with Ana (B1, episode 12), writes the last line of her list (episode 20)."
+
+[[people]]
+name = "Diego"
+age = 41
+from = "Here"
+does = "Ana's boss, and a kind one"
+wants = "To be liked"
+hides = "That he says yes to everything"
+goes = "Helps Ana leave (B1, episode 5); says no for the first time in his life (B2, episode 11)."
+
+[[people]]
+name = "Marta"
+age = 35
+from = "Here"
+does = "Night receptionist at the Hotel Luna"
+wants = "A quiet shift"
+hides = "What she hears her bosses say"
+goes = "Feeds Taco under the name of Rey (unit 26); tells the truth in court (B2, episode 14)."
+
+[[people]]
+name = "Rosa"
+age = 82
+from = "Here, room one of the Hotel Sol"
+does = "Eva's mother; lives in a village by the sea"
+wants = "To know why he never wrote"
+hides = "That she waited"
+goes = "On the phone (B1, episode 6), at the door (episode 8), married (B2, episode 16)."
+
+[[people]]
+name = "Julián"
+age = 85
+from = "Veracruz, Mexico"
+does = "Carlos's grandfather; guitar; has written one letter a year to a hotel that closed in 1975"
+wants = "An answer"
+hides = "That he came back once, in 1970, and nobody would open"
+goes = "In a photo (unit 4), on a screen (B1, episode 15), in the doorway (episode 16)."
+
+[[people]]
+name = "Mr. Vega"
+age = 70
+from = "Here"
+does = "Owns the building his father bought too cheaply"
+wants = "To sell it before anyone asks how"
+hides = "The contract of 1975"
+goes = "A name in a letter (unit 30), a hat in the doorway (B1, episode 16), in court against the hotel (B2, episode 14)."
+
+[[secrets]]
+what = "The café is the dining room of the Hotel Sol"
+first_hint = "Story 12: a letter with the café's own address"
+told = "Unit 32"
+
+[[secrets]]
+what = "Pedro is in love with Eva"
+first_hint = "Story 1: the only thing that wakes him up"
+told = "Story 29"
+
+[[secrets]]
+what = "The Hotel Luna wants to buy the building"
+first_hint = "Unit 19: someone measures a wall"
+told = "Unit 30"
+
+[[secrets]]
+what = "Rosa's father hid Julián's letters"
+first_hint = "Story 30: none of them has been opened"
+told = "B1, episode 13"
+
+[[secrets]]
+what = "Ana is going to Osaka"
+first_hint = "Story 10: she studies Japanese"
+told = "B1, episode 18"
+
+[[secrets]]
+what = "Taco is a she"
+first_hint = "Unit 26: she eats four dinners"
+told = "B1, episode 23"
+
+[[fixes]]
+what = "Lucía lives upstairs in unit 1 and in another street in units 19 and 22"
+how = "Story 21, after unit 18: she moves to a flat nearby."
+
+[[fixes]]
+what = "Units 6 to 18 use people who never come back (Elena, Martín, Camila, Andrés, Valeria, Tomás, Lucas, Javier, Paula)"
+how = "Give their lines to the cast when the unit is turned into an episode; beats.toml says to whom."
+
+[[fixes]]
+what = "Eva and Sofía have the same voice, and so do Ana and Marta"
+how = "A conversation between them needs a new voice first; until then keep them out of the same scene (tests/test_stories.py checks it)."
