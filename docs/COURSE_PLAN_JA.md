@@ -39,6 +39,12 @@ The plan itself is data: `backend/drafts/ja/plan/` (its README says how to use i
   someone who waited on a bridge). In the Spanish story Ana leaves for Osaka at the end of season 3. Here she lives in Tokyo and visits
   Osaka in unit 43. **One of the two has to move** before either is written.
 
+## Phrase cards and funny stories
+- **190 phrase cards are in the app**, ten for each unit up to 14, twenty for units 5, 9, 10, 12 and 13 (`PHRASES.md`).
+- **Four of the planned stories are written**, ja-s11 to ja-s14, in `backend/drafts/ja/stories`: the cat's chair, the party that wasn't secret, the monkey
+  with the towel, the race to the café. The rules for comedy are in `METHOD.md`. They wait there for a native reader.
+- Ms Yamada works everywhere, always in the same apron. That is the running joke of the Japanese course; keep it.
+
 ## The voices
 - What the voice reads is compared with what the lessons show, for every line of the course and the plan: `scripts/check_voice.py`.
 - **Not solved:** in single words that start with a vowel, a soft consonant slips in (あお sounds like "nao"). Details: `REAL_MODELS.md`.

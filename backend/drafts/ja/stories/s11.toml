@@ -1,0 +1,105 @@
+# A draft by Claude, not read by a native speaker. See docs/METHOD.md, "Funny, with a drama under it".
+id = "ja-s11"
+after = 11
+goal = "work"
+title = "ここに すわっても いいですか"
+title_en = "May I sit here?"
+about = "Ana's first morning in the office. Every chair belongs to someone."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "アナさん、おはようございます。どうぞ、入って ください。"
+en = "Good morning, Ana. Please come in."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "ここに すわっても いいですか。"
+en = "May I sit here?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "angry"
+text = "すわっては いけません。わたしの いすです。"
+en = "You mustn't sit there. That's my chair."
+glossed = [["いす", "chair"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "unsure"
+text = "すみません。ここは いいですか。"
+en = "Sorry. Is this one all right?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "angry"
+text = "いけません。ねこの いすです。いま 休んでいます。"
+en = "No. That's the cat's chair. It is resting now."
+glossed = [["いす", "chair"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "あの 大きい いすは いいです。どうぞ。"
+en = "That big chair is fine. Go ahead."
+glossed = [["いす", "chair"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["やまだ", "アナ"]
+speaker = "やまだ"
+mood = "angry"
+text = "それは しゃちょうの いすです。わたしが しゃちょうです。"
+en = "That's the president's chair. I am the president."
+glossed = [["しゃちょう", "the president of a company"], ["いす", "chair"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "やまだ"]
+speaker = "アナ"
+mood = "shock"
+text = "やまださん？ コンビニの やまださんですか。"
+en = "Ms Yamada? Ms Yamada from the convenience store?"
+glossed = [["コンビニ", "convenience store"]]
+
+[[questions]]
+text = "ねこは いま 何を していますか。"
+en = "What is the cat doing now?"
+options = ["休んでいます", "メールを 書いています", "しゃしんを とっています"]
+panel = 4
+
+[[questions]]
+text = "大きい いすは だれの いすですか。"
+en = "Whose chair is the big one?"
+options = ["しゃちょうの いすです", "たなかさんの いすです", "ねこの いすです"]
+panel = 6
+
+[turn]
+speaker = "やまだ"
+text = "アナさん、どうぞ。"
+en = "Go ahead, Ana."
+say = "May I sit here?"
+reply = "ここに すわっても いいですか。"
+after = "はい。ねこの いすは いけません。"
+after_en = "Yes. Not the cat's chair."

@@ -40,11 +40,12 @@ Object.assign(CAST, {
   おかあさん: { skin: "#efc79f", hair: "#8d8a86", top: "#8cc5a0", style: "bun" },
   えきいん: { skin: "#e6b88e", hair: INK, top: "#4d6a8f", style: "short" },
   てんいん: { skin: "#eabf95", hair: INK, top: SUN, style: "bun", apron: true },
+  やまだ: { skin: "#eabf95", hair: INK, top: SUN, style: "bun", apron: true }, // works everywhere, always in that apron
 } satisfies Record<string, Look>);
 const SOMEONE: Look = { skin: "#d29a6e", hair: INK, top: SUN, style: "short" };
 
 /** How the face of a phrase card says it: eyes, brows and mouth. */
-function Face({ mood, ink }: { mood: Mood; ink: string }) {
+function Face({ mood, ink, talking }: { mood: Mood; ink: string; talking: boolean }) {
   const eyes = mood === "tired" ? (
     <path d="M38 52q5 3 10 0M55 52q5 3 10 0" fill="none" />
   ) : mood === "love" ? (
@@ -64,13 +65,31 @@ function Face({ mood, ink }: { mood: Mood; ink: string }) {
     <>
       {eyes}
       {brows[mood] && <path d={brows[mood]} fill="none" strokeWidth="2.5" />}
-      {mood === "shock" ? <ellipse cx="52" cy="67" rx="4.5" ry="6" fill={ink === PAPER ? PAPER : RED} /> : <path d={mouths[mood]} fill="none" stroke={ink} />}
+      {mood === "shock" || talking ? <ellipse cx="52" cy="67" rx="4.5" ry="6" fill={ink === PAPER ? PAPER : RED} /> : <path d={mouths[mood]} fill="none" stroke={ink} />}
     </>
+  );
+}
+
+/** A snow monkey, with the towel where it belongs. */
+function Monkey() {
+  return (
+    <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+      <path d="M22 120c0-24 10-34 28-34s28 10 28 34z" fill="#b59a7a" />
+      <circle cx="24" cy="56" r="8" fill="#e2897b" />
+      <circle cx="76" cy="56" r="8" fill="#e2897b" />
+      <path d="M50 24c20 0 30 14 30 32s-12 34-30 34-30-16-30-34 10-32 30-32z" fill="#b59a7a" />
+      <path d="M50 46c6-8 21-6 21 8 0 8-4 12-6 16-3 8-8 12-15 12s-12-4-15-12c-2-4-6-8-6-16 0-14 15-16 21-8z" fill="#e2897b" />
+      <path d="M36 55q4 4 8 0M56 55q4 4 8 0M43 71q7 5 14 0" fill="none" strokeLinecap="round" />
+      <path d="M47 63h1M52 63h1" strokeLinecap="round" />
+      <path d="M24 18h52a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill={PAPER} />
+      <path d="M30 18v16M70 18v16" stroke={RED} />
+    </g>
   );
 }
 
 /** Head and shoulders, 100 wide, feet of the drawing at y = 120. */
 export function Person({ name, talking = false, flip = false, mood }: { name: string; talking?: boolean; flip?: boolean; mood?: Mood }) {
+  if (name === "さる") return <Monkey />;
   const p = CAST[name] ?? SOMEONE;
   return (
     <g transform={flip ? "translate(100 0) scale(-1 1)" : undefined} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
@@ -89,7 +108,7 @@ export function Person({ name, talking = false, flip = false, mood }: { name: st
       {p.style === "curls" && <path d="M29 46c3-9 9-13 21-13s18 4 21 13v-5a21 21 0 0 0-42 0z" fill={p.hair} />}
       {p.style === "bun" && <path d="M28 47c0-19 9-27 22-27s22 8 22 27c-6-3-11-8-13-14-7 7-18 12-31 14z" fill={p.hair} />}
       {mood ? (
-        <Face mood={mood} ink={p.beard ? PAPER : INK} />
+        <Face mood={mood} ink={p.beard ? PAPER : INK} talking={talking} />
       ) : (
         <g fill={INK} stroke="none">
           <circle cx="43" cy="51" r="2.6" />
@@ -361,6 +380,22 @@ function Backdrop({ art, time }: { art: SceneArtName; time: DayTime }) {
         </g>
       </>
     );
+  if (art === "onsen")
+    return (
+      <>
+        <Sky time={time} />
+        {/* The bath outdoors: mountains, a bamboo fence, a stone lantern. */}
+        <g {...s}>
+          <path d="M-10 110 70 34l52 50 50-40 74 66z" fill="#8fb29c" />
+          <path d="M200 110 300 24l110 86z" fill="#a9c6d8" />
+          <path d="M273 47l27-23 30 23-15 9-15-8-14 8z" fill={PAPER} />
+          <path d="M0 92h400v50H0z" fill="#d9b56b" />
+          <path d="M20 92v50M40 92v50M60 92v50M80 92v50M100 92v50M120 92v50M140 92v50M160 92v50M180 92v50M200 92v50M220 92v50M240 92v50M260 92v50M280 92v50M300 92v50M320 92v50M340 92v50M360 92v50M380 92v50" strokeWidth="1.5" />
+          <path d="M0 104h400M0 128h400" />
+          <path d="M184 140v-22h32v22zM174 118l26-18 26 18zM190 124h20v10h-20z" fill="#b8b2a4" />
+        </g>
+      </>
+    );
   if (art === "cinema")
     return (
       <>
@@ -414,6 +449,15 @@ function Front({ art }: { art: SceneArtName }) {
         <path d="M178 164h44M200 148v-5" strokeLinecap="round" />
       </g>
     );
+  if (art === "onsen") // up to the chin in hot water, so nobody needs to ask
+    return (
+      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+        <path d="M-4 146q25-7 50 0t50 0 50 0 50 0 50 0 50 0 50 0 60 0v50H-4z" fill="#8fd0c0" />
+        <path d="M30 164h40M130 172h54M250 162h36M330 174h40" stroke={PAPER} strokeLinecap="round" />
+        <path d="M-6 192c-4-16 24-22 34-10 10-10 34-6 34 10zM336 192c0-14 24-20 34-9 12-8 34-2 34 11z" fill="#9a958a" />
+        <path d="M176 134c-9-10 9-14 0-26M200 128c-9-10 9-14 0-26M224 134c-9-10 9-14 0-26" fill="none" stroke={PAPER} strokeWidth="4" strokeLinecap="round" />
+      </g>
+    );
   if (art === "cinema")
     return (
       <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
@@ -455,17 +499,18 @@ export const pictureAt = (scene: Pick<SceneInfo, "art" | "lines">, at: number): 
 
 /** One picture. `talking` moves the speaker's mouth. */
 export function SceneArt({ picture, talking = false }: { picture: Picture; talking?: boolean }) {
-  const { art, time, who, speaker } = picture;
+  const { art, time, who, speaker, mood } = picture;
   const [left, right] = who;
+  const face = (name: string) => (speaker === name ? mood ?? undefined : undefined);
   return (
     <svg className="scene-art" viewBox="0 0 400 190" role="img" aria-label={`${left}${right ? ` and ${right}` : ""}${time ? `, ${time === "night" ? "at night" : `in the ${time}`}` : ""}`}>
       <Backdrop art={art} time={time ?? "afternoon"} />
       <g transform="translate(58 46) scale(1.2)">
-        <Person name={left} talking={talking && speaker === left} />
+        <Person name={left} talking={talking && speaker === left} mood={face(left)} />
       </g>
       {right && (
         <g transform="translate(222 46) scale(1.2)">
-          <Person name={right} talking={talking && speaker === right} flip />
+          <Person name={right} talking={talking && speaker === right} mood={face(right)} flip />
         </g>
       )}
       <Front art={art} />

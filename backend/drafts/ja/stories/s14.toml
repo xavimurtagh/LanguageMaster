@@ -1,0 +1,93 @@
+# A draft by Claude, not read by a native speaker. See docs/METHOD.md, "Funny, with a drama under it".
+id = "ja-s14"
+after = 14
+title = "どちらが はやいですか"
+title_en = "Which is faster?"
+about = "Ken takes the train, Yumi the car, Ana her feet."
+
+[[panels]]
+art = "street"
+time = "morning"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "happy"
+text = "新しい カフェに 行く？ 電車が いちばん はやい！"
+en = "Shall we go to the new café? The train is the fastest!"
+glossed = [["カフェ", "café"]]
+
+[[panels]]
+art = "street"
+time = "morning"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "happy"
+text = "ううん、電車より 車の ほうが はやい。"
+en = "No, a car is faster than the train."
+
+[[panels]]
+art = "street"
+time = "morning"
+who = ["アナ", "ケン"]
+speaker = "アナ"
+mood = "happy"
+text = "いい 天気ですね。わたしは ゆっくり 行きます。"
+en = "Nice weather, isn't it? I'll go slowly."
+
+[[panels]]
+art = "day"
+time = "morning"
+who = ["ケン"]
+speaker = "ケン"
+mood = "tired"
+text = "電車が 来ない！"
+en = "The train isn't coming…"
+
+[[panels]]
+art = "street"
+time = "morning"
+who = ["ゆみ"]
+speaker = "ゆみ"
+mood = "angry"
+text = "前も 車、後ろも 車、となりも 車！"
+en = "Cars in front, cars behind, cars beside me!"
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["ケン", "アナ"]
+speaker = "ケン"
+mood = "shock"
+text = "アナ！ いちばん はやい！ どうして？"
+en = "Ana! You're the first! How come?"
+glossed = [["どうして", "why, how come"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["アナ", "ケン"]
+speaker = "アナ"
+mood = "happy"
+text = "カフェは わたしの うちの となりです。これは 三つめの コーヒーです。"
+en = "The café is next door to my place. This is my third coffee."
+glossed = [["カフェ", "café"], ["うち", "my home"], ["三つめ", "the third"]]
+
+[[questions]]
+text = "だれが いちばん はやいですか。"
+en = "Who is the fastest?"
+options = ["アナさんです", "ケンさんです", "ゆみさんです"]
+panel = 5
+
+[[questions]]
+text = "カフェは どこに ありますか。"
+en = "Where is the café?"
+options = ["アナさんの うちの となりです", "かいしゃの 中です", "山の 上です"]
+panel = 6
+
+[turn]
+speaker = "ゆみ"
+text = "アナ、電車と 車と どちらが はやい？"
+en = "Ana, which is faster, the train or the car?"
+say = "The train is faster."
+reply = "電車の ほうが はやいです。"
+after = "ううん、アナが いちばん はやい！"
+after_en = "No, Ana is the fastest!"

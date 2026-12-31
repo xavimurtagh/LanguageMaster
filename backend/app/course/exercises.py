@@ -41,7 +41,7 @@ VOICES: dict[str, CastVoice] = {
     "Andrés": "m", "Camarero": "m2", "Cliente": "m", "Javier": "m", "Lucas": "m3", "Martín": "m", "Mateo": "m3",
     "Mesero": "m2", "Pablo": "m3", "Paciente": "m", "Tom": "m3", "Tomás": "m2",
     "アナ": "f", "ゆみ": "f3", "てんいん": "f3", "フロント": "f2", "おかあさん": "f2",
-    "けん": "m", "ケン": "m", "たなか": "m2", "えきいん": "m3",
+    "けん": "m", "ケン": "m", "たなか": "m2", "えきいん": "m3", "やまだ": "f3",
 }
 
 
@@ -766,7 +766,7 @@ def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
 
 def panel_picture(story: Story, i: int) -> dict:
     p = story.panels[i]
-    return {"art": p.art, "time": p.time, "who": p.who, "speaker": p.speaker}
+    return {"art": p.art, "time": p.time, "who": p.who, "speaker": p.speaker, "mood": p.mood}
 
 
 def story_items(story: Story, seed: int = 0) -> list[dict]:

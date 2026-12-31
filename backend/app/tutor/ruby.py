@@ -63,7 +63,8 @@ READING_OVERRIDES = {
     "言う": "いう",
     "辛い": "からい", "辛く": "からく",  # spicy; つらい is mostly written in kana
 }
-# 何 is なに before these particles, なん elsewhere.
+# 何 is なに before these particles, before a verb (何してる？) and as a question (何？); なん elsewhere,
+# also as an entry of its own (unit 5 teaches 何 (なん)).
 _NANI_BEFORE = {"を", "が", "も", "か", "に"}
 _SPOKEN_PARTICLES = {"は": "わ", "へ": "え", "を": "お"}
 _PUNCT = {"。": ".", "、": ",", "！": "!", "？": "?", "「": '"', "」": '"'}
@@ -354,8 +355,9 @@ def annotate(text: str, lang_code: str) -> list[dict] | None:
         if not unit.fixed:
             reading = READING_OVERRIDES.get(surface, reading)
             if surface == "何":
-                nxt = units[i + 1].surface if i + 1 < len(units) else ""
-                reading = "なに" if nxt in _NANI_BEFORE else "なん"
+                nxt = next((u for u in units[i + 1:] if u.surface.strip()), None)
+                asked = nxt is not None and nxt.pos in ("動詞", "補助記号")
+                reading = "なに" if asked or (nxt and nxt.surface in _NANI_BEFORE) else "なん"
 
         spoken = reading
         if unit.pos == "助詞" and surface in _SPOKEN_PARTICLES:

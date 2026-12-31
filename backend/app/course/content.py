@@ -268,7 +268,8 @@ class Unit(Overridable):
         return self
 
 
-Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini", "hotel", "home", "office", "concert", "cinema"]
+Art = Literal["doorstep", "street", "cafe", "day", "party", "station", "school", "konbini", "hotel", "home", "office", "concert", "cinema", "onsen"]
+Mood = Literal["happy", "sad", "shock", "angry", "tired", "love", "unsure"]
 
 
 class Panel(Line):
@@ -277,6 +278,7 @@ class Panel(Line):
     art: Art
     time: Literal["morning", "afternoon", "night"] | None = None
     who: list[str] = Field(min_length=1, max_length=2)  # in the picture, left to right
+    mood: Mood | None = None  # the speaker's face
     glossed: list[tuple[str, str]] = Field(default_factory=list)  # words not taught yet
 
     @model_validator(mode="after")
@@ -332,9 +334,6 @@ class Pack(Overridable):
     words: list[Word] = Field(min_length=10, max_length=22)
     listen: list[Line] = Field(default_factory=list)  # a minute's talk that uses them, to hear first
     variant: str | None = Field(default=None, exclude=True)  # set when resolved
-
-
-Mood = Literal["happy", "sad", "shock", "angry", "tired", "love", "unsure"]
 
 
 class CardPicture(BaseModel):

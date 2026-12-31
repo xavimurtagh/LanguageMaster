@@ -15,6 +15,10 @@ branch of its own, merge this one into it first, and tell the owner which branch
 4. **The rest of the course is planned and partly written.** Spanish, the cards and the order of building: `COURSE_PLAN.md`. Japanese:
    `COURSE_PLAN_JA.md`. Drafts wait in `backend/drafts`, where no learner sees them. Before writing anything new, run `backend/scripts/plan.py`
    (Spanish) or `backend/scripts/plan_ja.py` (Japanese). Don't publish a draft before a native speaker has read it.
+5. **Phrase cards are live** (`PHRASES.md`): 220 Spanish and 190 Japanese sentences with a drawn hint, five new a day, on the home page and at the end of
+   a lesson. The owner asked for them in the app before a native has read them, so they come first for the native reader.
+   The three phrasebook PDFs are in `docs/phrasebook/`.
+6. **The five testers keep the version they started with** until the test is over. The home page and the end of a lesson have changed.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the

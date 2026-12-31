@@ -116,14 +116,15 @@ Who everyone is, what they hide and when it comes out is in `plan/story.toml`. *
 the language → say it back, three times, faster → a mission where something goes wrong → what you can say now that you couldn't before.
 
 ## Cards in Review
+The tab is now called **Cards**. How the phrase cards work, and why they sit beside the lessons: `PHRASES.md`.
 
 | Card | Front | Back | State |
 |---|---|---|---|
 | Word | the word, seen and heard | what it means, in a sentence | live |
-| **Word, the other way** | what it means | say it or type it | to build first: today Review only asks one way |
+| **Word, the other way** | what it means | say it or type it | to build first: today words are only asked one way |
 | Moment | a line from a story, with its picture | what it means | live |
 | Your own Anki cards | yours | yours | live |
-| **Phrase** | the situation: "You need a second to think" | *A ver… déjame pensar* | 275 collected |
+| **Phrase** | the sentence, or its picture and situation | what it means, or the sentence | **live**: 220 Spanish, 190 Japanese. 275 more collected here for later units |
 | **Sound** | a voice: *pero* or *perro*? | the word, and how to make the sound | 15 cards drafted |
 | **Heard** | a voice: *¿pa' qué?* | *¿para qué?* | 41 collected |
 | **Verb** | "yesterday, I, *tener*" | *tuve*, in a sentence | to build |
@@ -131,7 +132,7 @@ the language → say it back, three times, faster → a mission where something 
 | **Couldn't say** | what you wanted to say to Kai, in English | how to say it | with Kai |
 
 **Build the other way round first,** and only for words people need to say: understanding a word and finding it in time are two
-skills, and a word asked both ways costs twice the time. Then Phrase and Sound. More kinds make Review harder to understand, not better.
+skills, and a word asked both ways costs twice the time. Then Sound. More kinds make Review harder to understand, not better.
 
 ## A day, 15 minutes
 Review (5) · one new thing: a scene, part of an episode or a pack (6) · say something aloud (2) · listen to something you already know (2).

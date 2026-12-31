@@ -1,4 +1,4 @@
-# Picture stories still to be written: 5 to 8 pictures, a twist at the end, only words the learner has met, or glossed.
+# Picture stories still to be written (ja-s11 to ja-s14 are, in ../stories): 5 to 8 pictures, a twist at the end, only words the learner has met, or glossed.
 # `after` is the unit it follows, `goal` makes it a side trip. `art` names a picture we have (components/Scene.tsx);
 # `new_art` says what would have to be drawn. The plan is a draft by Claude, not read by a native speaker.
 
@@ -9,49 +9,6 @@
 "たなか" = "Mr Tanaka, married (ja-11), works with Ana, later her boss; close to retirement. Serious face over very unserious papers (ja-s9), sings enormously well."
 "やまだ" = "Shop assistant, landlady, station clerk: Ms Yamada seems to work everywhere. Nobody ever asks why."
 "おばあさん" = "Yumi's grandmother, 78, runs the inn. Few words, many rules, all of them kind in the end."
-
-[[stories]]
-id = "ja-s11"
-after = 11
-goal = "work"
-title = "ここに すわっても いいですか"
-title_en = "May I sit here?"
-about = "The first day in the office. Every chair belongs to someone."
-who = ["アナ", "たなか"]
-art = ["office"]
-twist = "The one free chair, which she takes at last, is the president's."
-
-[[stories]]
-id = "ja-s12"
-after = 12
-title = "うん、うん、ううん"
-title_en = "Uh-huh, uh-huh, uh-uh"
-about = "Ken is on the phone. Yumi hears only his half."
-who = ["ケン", "ゆみ"]
-art = ["home", "cafe"]
-twist = "He is agreeing to a surprise party for Yumi, and she corrects the date."
-
-[[stories]]
-id = "ja-s13"
-after = 13
-goal = "travel"
-title = "はじめての おんせん"
-title_en = "The first hot spring"
-about = "Two curtains, one red, one blue, and no English anywhere."
-who = ["アナ", "ゆみ"]
-art = ["hotel"]
-new_art = "the entrance of a hot spring"
-twist = "She chooses right. It was the towel that had rules."
-
-[[stories]]
-id = "ja-s14"
-after = 14
-title = "どちらが はやいですか"
-title_en = "Which is faster?"
-about = "Ken takes the train, Yumi the car, Ana her feet."
-who = ["ケン", "ゆみ", "アナ"]
-art = ["station", "street", "cafe"]
-twist = "Ana wins. The café had moved next door to her."
 
 [[stories]]
 id = "ja-s15"

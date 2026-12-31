@@ -39,6 +39,22 @@ situation*. Each stage takes one kind of help away.
    (no table, wrong bus). This works without AI: a few branches, each with accepted answers.
 5. **Tell the same story again, faster.** Retelling something with less time each round helps fluency.
 
+## Funny, with a drama under it
+**Does comedy get in the way of learning? No, if the joke is in the situation.** A learner who laughs has understood, and we didn't have to test it.
+The research is thin: small studies, with a modest gain for remembering words ([one](https://ccsenet.org/journal/index.php/elt/article/view/52122)).
+So we do it for the reason we know: people come back to stories they enjoy.
+
+It does get in the way when the learner needs an explanation to laugh. The rules:
+1. **The joke is in the picture or in words they have.** A cat that has its own office chair works in unit 11. A play on words doesn't.
+2. **The new sentence is what the joke turns on,** so that remembering the joke is remembering the sentence. *Is this one all right? No, that's the cat's chair.*
+3. **Drama carries, comedy lands.** Something is at stake over the season (a letter, a hotel, two people who don't say it). Each episode is funny
+   on the way there and leaves one question open.
+4. **Repeat with a turn.** Three times the same question, the third time a surprise. Good comedy and good practice are built the same way.
+5. **Characters laugh at the situation and at themselves.** Never at an accent, a body, a country, or the learner's mistakes.
+6. **One joke per episode, and a straight face for** illness, emergencies and money trouble.
+
+Faces help: a story picture can set `mood` for the speaker (shock, angry, tired, unsure…). Try it on ja-s11 to ja-s14 in `backend/drafts/ja/stories`.
+
 ## Progress you can feel
 - **Then and now:** every few units, an old episode plays again at full speed without text. "In week 1 you
   needed 9 lines explained. Today: 1." The number is counted, never invented.

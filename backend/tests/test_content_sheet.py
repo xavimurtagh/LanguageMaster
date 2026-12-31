@@ -14,7 +14,7 @@ from app.course.content import CONTENT_DIR  # noqa: E402
 
 # Not language to check: ids, pictures, names, and the same words cut into tiles.
 SKIP = {"id", "level", "lesson", "art", "time", "who", "speaker", "tokens", "after_kana", "goal"}
-SKIP |= {"need", "never", "go", "at", "es_ES", "words"}
+SKIP |= {"need", "never", "go", "at", "es_ES", "words", "mood", "shows"}
 
 
 def strings(node, key=""):
@@ -35,7 +35,7 @@ def strings(node, key=""):
 def test_every_line_of_the_course_is_on_the_sheet(lang):
     page = "\n".join(content_sheet.sheet(lang, meaning=True))
     folder = CONTENT_DIR / lang
-    files = [*folder.glob("[0-9]*.toml"), *folder.glob("stories/*.toml")]
+    files = [*folder.glob("[0-9]*.toml"), *folder.glob("stories/*.toml"), folder / "phrases.toml"]
     assert len(files) > 20
     missing = {
         (path.name, text)

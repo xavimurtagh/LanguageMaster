@@ -9,7 +9,7 @@ await p.request.post(`${B}/api/learn/complete`,{data:{item:`${lang}-01/words1`,c
 await p.goto(`${B}/${lang}/`);await p.waitForSelector('.cards-today .card-art');ok(`${T} home says what waits`,/cards? to review and 5 new phrases/.test(await p.innerText('.cards-today')));await look('home');
 await p.click('.cards-today a');
 // the lesson's words come first
-await p.waitForSelector('.review-card');for(let i=0;i<30&&!(await p.locator('.new-phrase').count());i++){await p.click('main .primary.big-btn');await p.waitForSelector('.review-grades');await p.keyboard.press('3');await p.waitForTimeout(250)}
+await p.waitForSelector('.review-card');for(let i=0;i<30&&!(await p.locator('.new-phrase').count());i++){await p.click('main .primary.big-btn');await p.waitForSelector('.review-grades');await p.keyboard.press('3');await p.waitForSelector('.review-grades',{state:'detached'});await p.waitForSelector('.review-card, .calm-end')}
 await p.waitForSelector('.new-phrase');ok(`${T} the meaning waits`,await p.locator('.phrase-en').count()===0);await look('new');
 const box=await p.locator('.review-card').boundingBox();ok(`${T} the card is large (${Math.round(box.height)})`,box.height>=h*0.45&&box.width>=Math.min(w-40*zoom,640));
 heard.length=0;await p.click('text=Show the meaning');ok(`${T} word by word`,await p.locator('.phrase-words li').count()>=(lang==='es'?3:0));await look('meaning');ok(`${T} focus on the answer`,await p.evaluate(()=>document.activeElement.classList.contains('review-back')));
@@ -19,7 +19,7 @@ await p.route('**/api/phrases/keep',r=>r.abort());await p.click('text=Next phras
 await p.click('text=Next phrase');for(let i=1;i<5;i++){await p.waitForSelector(`text=New phrase ${i+1} of 5`);await p.click('text=Show the meaning');await p.click(i<4?'text=Next phrase':'text=Now try them')}
 await p.waitForSelector('text=What does it mean?');ok(`${T} asked at once, picture away`,await p.locator('.card-art').count()===0&&(await p.locator('.review-front .target').innerText())===said);await look('asked');
 await p.click('text=Hint: show the picture');await p.waitForSelector('.card-art');await look('hint');
-for(let i=0;i<5;i++){await p.click('main .primary.big-btn');await p.waitForSelector('.review-grades');if(!i)await look('answer');await p.keyboard.press('3');await p.waitForTimeout(250)}
+for(let i=0;i<5;i++){await p.click('main .primary.big-btn');await p.waitForSelector('.review-grades');if(!i)await look('answer');await p.keyboard.press('3');await p.waitForSelector('.review-grades',{state:'detached'});await p.waitForSelector('.review-card, .calm-end')}
 await p.waitForSelector('.calm-end');await look('end');await p.click('text=A few more phrases');await p.waitForSelector('text=New phrase 1 of 5');ok(`${T} more when asked`,true);
 await p.goto(`${B}/${lang}/`);await p.waitForSelector('.up-next');await p.waitForTimeout(400);ok(`${T} home: done for today`,await p.locator('.cards-today').count()===0);
 // weeks later: the third time, the picture asks
@@ -27,7 +27,7 @@ const tokens=(await c.cookies()).map(k=>k.value);
 const overdue=()=>execFileSync('python3',['-c',`import hashlib,sqlite3,sys
 c=sqlite3.connect(sys.argv[1],timeout=20);u=next(r for r in (c.execute('select user_id from sessions where token_hash=?',(hashlib.sha256(t.encode()).hexdigest(),)).fetchone() for t in sys.argv[2:]) if r)
 c.execute("update cards set due='2020-01-01T00:00:00+00:00' where id=(select min(id) from cards where user_id=? and phrase is not null)",u);c.commit()`,`${SP}/8765.db`,...tokens]);
-overdue();await p.goto(`${B}/${lang}/review/`);await p.waitForSelector('.review-card');await p.click('main .primary.big-btn');await p.keyboard.press('3');await p.waitForSelector('.calm-end, .new-phrase');
+overdue();await p.goto(`${B}/${lang}/review/`);await p.waitForSelector('.review-card');await p.click('main .primary.big-btn');await p.waitForSelector('.review-grades');await p.keyboard.press('3');await p.waitForSelector('.calm-end, .new-phrase');
 overdue();await p.goto(`${B}/${lang}/review/`);await p.waitForSelector('text=Your turn');ok(`${T} the answer isn't given away`,!(await p.innerText('.review-card')).includes(said.split('\n')[0]));await look('say');
 await p.click('text=Give me a hint');await p.waitForSelector('.phrase-hint');await look('say-hint');heard.length=0;await p.click('main .primary.big-btn');await p.waitForSelector('.review-front.phrase');await p.waitForTimeout(200);ok(`${T} then it is said`,heard.length===1);await look('said');
 ok(`${T} no page errors ${errs.join('|')}`,errs.length===0);await c.close()};

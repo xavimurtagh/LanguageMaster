@@ -1,0 +1,104 @@
+# A draft by Claude, not read by a native speaker. See docs/METHOD.md, "Funny, with a drama under it".
+id = "ja-s12"
+after = 12
+title = "うん、うん、ううん"
+title_en = "Uh-huh, uh-huh, uh-uh"
+about = "Ken is on the phone. Yumi hears only his half."
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "happy"
+text = "うん。うん。土曜日？ うん、行く！"
+en = "Uh-huh. Uh-huh. Saturday? Yeah, I'll go!"
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "unsure"
+text = "ケン、だれと 話している？"
+en = "Ken, who are you talking to?"
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "shock"
+text = "え？ 友だち。何でも ない。"
+en = "Huh? A friend. It's nothing."
+glossed = [["何でも ない", "it's nothing"]]
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "happy"
+text = "ううん、ゆみは しらない。うん、大きい ケーキ！"
+en = "No, Yumi doesn't know. Yeah, a big cake!"
+glossed = [["ケーキ", "cake"]]
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "angry"
+text = "ケーキ？ わたしは ここに いる。"
+en = "Cake? I'm right here."
+glossed = [["ケーキ", "cake"]]
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "happy"
+text = "うん、うん。土曜日は ゆみの たんじょうび。"
+en = "Uh-huh, uh-huh. Saturday is Yumi's birthday."
+glossed = [["たんじょうび", "birthday"]]
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "unsure"
+text = "ううん。わたしの たんじょうびは 日曜日。"
+en = "Uh-uh. My birthday is on Sunday."
+glossed = [["たんじょうび", "birthday"]]
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "shock"
+text = "ほんとう？ パーティーは 日曜日！ ゆみも 来る？"
+en = "Really? The party's on Sunday! Are you coming too, Yumi?"
+
+[[questions]]
+text = "ケンは だれと 話している？"
+en = "Who is Ken talking to?"
+options = ["友だち", "先生", "ゆみ"]
+panel = 2
+
+[[questions]]
+text = "ゆみの たんじょうびは 何曜日？"
+en = "What day is Yumi's birthday?"
+options = ["日曜日", "土曜日", "金曜日"]
+panel = 6
+
+[turn]
+speaker = "ケン"
+text = "ゆみの パーティー、来る？"
+en = "Are you coming to Yumi's party?"
+say = "Yeah, I'll go."
+reply = "うん、行く。"
+after = "ゆみも たぶん 来ると 思う。"
+after_en = "I think Yumi's probably coming too."

@@ -1,0 +1,105 @@
+# A draft by Claude, not read by a native speaker. See docs/METHOD.md, "Funny, with a drama under it".
+id = "ja-s13"
+after = 13
+goal = "travel"
+title = "はじめての おんせん"
+title_en = "The first hot spring"
+about = "Two curtains, one red, one blue. And that is the easy part."
+
+[[panels]]
+art = "hotel"
+time = "afternoon"
+who = ["アナ", "ゆみ"]
+speaker = "アナ"
+mood = "happy"
+text = "まだ おんせんに 入った ことが ありません。"
+en = "I've never been in a hot spring yet."
+
+[[panels]]
+art = "hotel"
+time = "afternoon"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+mood = "shock"
+text = "ほんとう？ はじめて？ 行きましょう！"
+en = "Really? Your first time? Let's go!"
+
+[[panels]]
+art = "hotel"
+time = "afternoon"
+who = ["アナ", "ゆみ"]
+speaker = "アナ"
+mood = "unsure"
+text = "あかい のれんと あおい のれん。わたしは どこですか。"
+en = "A red curtain and a blue curtain… Where do I go?"
+glossed = [["のれん", "the cloth curtain in a doorway"]]
+
+[[panels]]
+art = "hotel"
+time = "afternoon"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+mood = "happy"
+text = "あかい のれん。あおいのは ケン！"
+en = "The red one. The blue one is for Ken!"
+glossed = [["のれん", "the cloth curtain in a doorway"]]
+
+[[panels]]
+art = "onsen"
+time = "afternoon"
+who = ["アナ", "ゆみ"]
+speaker = "アナ"
+mood = "happy"
+text = "いいですね。山も きれいです。"
+en = "This is nice. The mountains are beautiful too."
+
+[[panels]]
+art = "onsen"
+time = "afternoon"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+mood = "shock"
+text = "アナ、タオルは だめ！ タオルは あたまの 上！"
+en = "Ana, no towel in there! The towel goes on your head!"
+glossed = [["タオル", "towel"], ["だめ", "not allowed"], ["あたま", "head"]]
+
+[[panels]]
+art = "onsen"
+time = "afternoon"
+who = ["アナ", "ゆみ"]
+speaker = "アナ"
+mood = "unsure"
+text = "あたまの 上？ ほんとうですか。"
+en = "On my head? Really?"
+glossed = [["あたま", "head"]]
+
+[[panels]]
+art = "onsen"
+time = "afternoon"
+who = ["アナ", "さる"]
+speaker = "アナ"
+mood = "shock"
+text = "あ、さる！ さるの あたまの 上にも タオルが あります！"
+en = "Oh, a monkey! The monkey has a towel on its head too!"
+glossed = [["さる", "monkey"], ["あたま", "head"], ["タオル", "towel"]]
+
+[[questions]]
+text = "アナさんは おんせんが はじめてですか。"
+en = "Is it Ana's first hot spring?"
+options = ["はい、はじめてです", "いいえ、まいにち 入ります", "いいえ、きのうも 入りました"]
+panel = 0
+
+[[questions]]
+text = "さるの あたまの 上に 何が ありますか。"
+en = "What is on the monkey's head?"
+options = ["タオルが あります", "かばんが あります", "本が あります"]
+panel = 7
+
+[turn]
+speaker = "ゆみ"
+text = "アナ、いつか もういちど 行く？"
+en = "Ana, shall we go again some day?"
+say = "I'd love to go."
+reply = "ぜひ 行きたいです。"
+after = "さるも たぶん 来ると 思う。"
+after_en = "I think the monkey will probably come too."

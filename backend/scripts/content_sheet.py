@@ -4,6 +4,8 @@
     python scripts/content_sheet.py es-05 --meaning    with the English we meant, and the answers
     python scripts/content_sheet.py ja                 the whole course: units, stories, kana words
 
+    python scripts/content_sheet.py cards-ja --meaning the phrase cards (cards-es, cards-ja)
+
     python scripts/content_sheet.py es-p01 --drafts    something not in the app yet: a unit, a story, a word
                                                        pack, "phrasebook", a sound card, or everything (es)
 
@@ -39,6 +41,8 @@ TAUGHT = {
     "BookSection": ("title",),
     "BookPhrase": ("text", "accept"),
     "Reply": ("text",),
+    "PhraseSet": ("title",),
+    "PhraseCard": ("text",),
     "SoundCard": ("spelled", "line"),
     "SoundPair": ("a", "b"),
 }
@@ -63,6 +67,8 @@ ENGLISH = {
     "BookSection": ("title_en",),
     "BookPhrase": ("en", "note"),
     "Reply": ("en",),
+    "PhraseSet": ("title_en",),
+    "PhraseCard": ("en", "cue", "note"),
     "SoundCard": ("title", "like", "how", "hook", "line_en"),
     "SoundPair": ("a_en", "b_en"),
 }
@@ -98,9 +104,10 @@ def lines(item: BaseModel, where: str, meaning: bool) -> list[str]:
     if meaning:
         for field in ENGLISH.get(kind, ()):
             add(field, getattr(item, field))
-    pairs = {"Grammar": "examples", "SoundCard": "words"}.get(kind)
-    for n, (text, english) in enumerate(getattr(item, pairs) if pairs else ()):
-        out.append(f"{where}.{pairs}[{n}]: {text}" + (f"  = {english}" if meaning else ""))
+    for pairs in {"Grammar": ("examples",), "SoundCard": ("words",), "PhraseCard": ("words", "swaps")}.get(kind, ()):
+        for n, (text, english) in enumerate(getattr(item, pairs)):
+            if meaning or kind != "PhraseCard" or pairs == "swaps":  # word by word only says something with the English
+                out.append(f"{where}.{pairs}[{n}]: {text}" + (f"  = {english}" if meaning else ""))
     for text, english in getattr(item, "glossed", ()):
         out.append(f"{where}.glossed: {text}" + (f"  = {english}" if meaning else ""))
     for field in type(item).model_fields:
@@ -117,13 +124,14 @@ def lines(item: BaseModel, where: str, meaning: bool) -> list[str]:
 def sheet(what: str, variant: str | None = None, meaning: bool = False) -> list[str]:
     """The lines of a unit, a story, or a whole course ("es", "ja"). Packs, the phrasebook and
     sound cards are only there with the drafts switched on (content.try_drafts)."""
-    lang = "es" if what == "phrasebook" else what[:2]
+    lang = "es" if what == "phrasebook" else what.removeprefix("cards-")[:2]
     if lang not in ("es", "ja"):
         raise SystemExit(f"Say es, ja, a unit (es-05) or a story (es-s1), not {what!r}.")
     whole = (*content.units(lang, variant), *content.stories(lang, variant), *content.packs(lang, variant),
              *content.sounds(lang, variant))
     items = [(i.id, i.id, i) for i in whole]
     items += [("phrasebook", f"phrasebook[{n}]", s) for n, s in enumerate(content.phrasebook(lang, variant))]
+    items += [(f"cards-{lang}", f"cards[{s.after}]", s) for s in content.phrase_sets(lang, variant)]
     chosen = [(where, item) for name, where, item in items if what in (lang, name)]
     if not chosen:
         raise SystemExit(f"There is no {what}. There are: {', '.join(dict.fromkeys(i[0] for i in items))}")
