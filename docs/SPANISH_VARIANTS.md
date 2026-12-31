@@ -21,7 +21,10 @@ and 6 after the learner test; *vos* only to understand, later.
 
 **Unit 19, "¿Vamos juntos?" (Dec 2026)** is the first with plural verbs. Spain learns *vosotros* and *he comido* (also for today); Latin
 America learns *ustedes* and *he estado* for things done in your life, and keeps *hoy comí*. It is in the old lesson form until the learner test
-is decided. **Not taught yet:** the plural of the past (*comimos, comieron, comisteis*), *os* and *nuestro / vuestro*.
+is decided.
+
+**Unit 20, "Nuestras vacaciones" (Dec 2026)** adds the plural of the past and *nuestro*: Spain learns *comisteis* and *vuestro*, Latin America
+*comieron* and *su* for several people. **Not taught yet:** *nos levantamos, os levantáis, se levantan*, and *nos / os / les*.
 
 ## Principle: one course, two variants
 

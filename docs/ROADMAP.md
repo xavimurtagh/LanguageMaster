@@ -6,7 +6,7 @@ step makes the next one worth more. Prices and plans are in `BUSINESS_MODEL.md`.
 **Decided on 30 Dec 2026:** Mono is for beginners and for people who know a bit but are stuck, with equal weight. See `FLUENCY.md`.
 
 ## Where we are, honestly
-- **Course size:** 19 Spanish units teach 228 words; 14 Japanese units teach 168 words plus kana and 54 kanji.
+- **Course size:** 20 Spanish units teach 240 words; 14 Japanese units teach 168 words plus kana and 54 kanji.
   That is a good start on A1–A2, not a road to fluency.
 - **Only Spanish unit 1** has the story-first format. The learner test decides whether the rest follow.
 - **Picture stories:** 11 Spanish, 10 Japanese. Enough to try the idea, not enough to live on. The newest 16 (two per

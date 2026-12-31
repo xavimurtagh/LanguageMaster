@@ -102,9 +102,11 @@ Lines 1–12 matter most: people are about to test that unit.
 | 36 | Yo ya he comido allí y es genial. | About a restaurant, **in Latin America** | *Ya comí ahí*? | Ya comí ahí y es buenísimo. |
 | 37 | Todavía no hemos comido. | Asked to eat together, **in Argentina** | *Todavía no comimos*? | |
 | 38 | Hoy he comido en casa. | **In the Canaries, Galicia or Asturias** | *Hoy comí*? | |
+| 39 | Ana y Carlos, ¿dónde están sus fotos? | To two friends, **in Latin America** | Clear, or rather *las fotos de ustedes*? | ¿Dónde están las fotos de ustedes? |
+| 40 | ¿Qué tal sus vacaciones? —¡Geniales! | Two friends are back from a trip, **in Latin America** | *¿Cómo les fue?* | ¿Qué tal las vacaciones? |
 
-**Unit 19 is new** (written after this review): please read all of it. Print it with `scripts/content_sheet.py es-19 --meaning`, and again with
-`--variant es-ES`.
+**Units 19 and 20 are new** (written after this review): please read all of both. Print them with `scripts/content_sheet.py es-19 --meaning` and
+`es-20`, and again with `--variant es-ES`.
 
 ## 3. What was read, and what wasn't
 

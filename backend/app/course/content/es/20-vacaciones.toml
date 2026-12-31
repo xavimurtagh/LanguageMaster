@@ -1,0 +1,287 @@
+id = "es-20"
+order = 20
+level = "A2"
+title = "Nuestras vacaciones"
+title_en = "Our vacation"
+can_do = "Tell what you did with others on a trip, and say what is ours, yours and theirs"
+
+[[words]]
+term = "nuestro"
+meaning = "our"
+accept = ["nuestra", "nuestros", "nuestras"]
+example = "Nuestro hotel está cerca de la playa."
+example_en = "Our hotel is near the beach."
+
+[[words]]
+term = "su"
+meaning = "their, your (to several people)"
+accept = ["sus"]
+example = "Ana y Pedro están en su hotel."
+example_en = "Ana and Pedro are at their hotel."
+note = "*Su* can also mean \"his\" or \"her\". In Spain, friends say *vuestro* for \"your\": *vuestro hotel*."
+es_ES = { meaning = "their", note = "*Su* can also mean \"his\" or \"her\". For \"your\" to several friends, say *vuestro*: *vuestro hotel*." }
+
+[[words]]
+term = "las vacaciones"
+meaning = "the vacation"
+example = "Nuestras vacaciones fueron geniales."
+example_en = "Our vacation was great."
+note = "Always plural in this sense: *las vacaciones*, even for one trip."
+
+[[words]]
+term = "el verano"
+meaning = "the summer"
+example = "El verano pasado fuimos a Perú."
+example_en = "Last summer we went to Peru."
+
+[[words]]
+term = "la foto"
+meaning = "the photo"
+accept = ["la fotografía"]
+example = "¿Quieres ver nuestras fotos?"
+example_en = "Do you want to see our photos?"
+
+[[words]]
+term = "el mar"
+meaning = "the sea"
+accept = ["el océano"]
+example = "Me gusta mucho el mar."
+example_en = "I really like the sea."
+
+[[words]]
+term = "la comida"
+meaning = "the food"
+example = "Me gusta mucho la comida mexicana."
+example_en = "I really like Mexican food."
+es_ES = { note = "In Spain *la comida* is also lunch, the main meal of the day." }
+
+[[words]]
+term = "la gente"
+meaning = "people"
+accept = ["las personas"]
+example = "Hay mucha gente en la playa."
+example_en = "There are a lot of people at the beach."
+note = "One word for many people, so the verb is singular: *La gente es…*"
+
+[[words]]
+term = "pasar"
+meaning = "to spend (time)"
+example = "Siempre paso las vacaciones con mis abuelos."
+example_en = "I always spend my vacation with my grandparents."
+
+[[words]]
+term = "perder"
+meaning = "to lose; to miss (a train, a bus)"
+example = "Ayer perdimos el tren."
+example_en = "Yesterday we missed the train."
+
+[[words]]
+term = "encontrar"
+meaning = "to find"
+accept = ["hallar"]
+example = "¿Encontraste la maleta?"
+example_en = "Did you find the suitcase?"
+es_ES = { example = "¿Has encontrado la maleta?", example_en = "Have you found the suitcase?" }
+
+[[words]]
+term = "por fin"
+meaning = "finally, at last"
+accept = ["al fin", "finalmente"]
+example = "¡Por fin llegaron!"
+example_en = "They're finally here!"
+es_ES = { example = "¡Por fin han llegado!" }
+
+[[grammar]]
+title = "We, in the past: compramos, comimos, fuimos"
+explanation = """
+For what "we" did, **-ar** verbs end in **-amos** and **-er / -ir** verbs in **-imos**: \
+*comprar* → *compramos*, *comer* → *comimos*, *vivir* → *vivimos*. *Compramos* and *vivimos* \
+look just like the present; a word such as *ayer* tells you which it is. To know by heart: \
+*ir* and *ser* → **fuimos**, *hacer* → **hicimos**, *tener* → **tuvimos**, *estar* → \
+**estuvimos**.
+"""
+examples = [
+  ["Ayer comimos en un restaurante.", "Yesterday we ate at a restaurant."],
+  ["El verano pasado fuimos a la montaña.", "Last summer we went to the mountains."],
+  ["El sábado pasado hicimos una fiesta.", "Last Saturday we had a party."],
+]
+
+[[grammar.practice]]
+sentence = "Anoche Ana y yo ___ pan con queso."
+options = ["comimos", "comemos", "comieron"]
+answer = 0
+en = "Last night Ana and I ate bread with cheese."
+explain = "Anoche is the past, and Ana y yo = nosotros → comimos."
+
+[[grammar.practice]]
+sentence = "El año pasado nosotros ___ a Colombia."
+options = ["fuimos", "vamos", "fueron"]
+answer = 0
+en = "Last year we went to Colombia."
+explain = "ir, in the past, + nosotros → fuimos."
+
+[[grammar.practice]]
+sentence = "Ayer nosotros ___ en casa todo el día."
+options = ["estuvimos", "estamos", "estuvieron"]
+answer = 0
+en = "Yesterday we were at home all day."
+explain = "estar, in the past, + nosotros → estuvimos."
+
+[[grammar]]
+title = "Ustedes and ellos: compraron, comieron, fueron"
+explanation = """
+For what **ustedes** or **ellos / ellas** did, **-ar** verbs end in **-aron** and **-er / -ir** \
+verbs in **-ieron**: *comprar* → *compraron*, *comer* → *comieron*, *vivir* → *vivieron*. To \
+know by heart: *ir* and *ser* → **fueron**, *hacer* → **hicieron**, *tener* → **tuvieron**, \
+*estar* → **estuvieron**.
+"""
+examples = [
+  ["¿Qué hicieron ustedes ayer?", "What did you all do yesterday?"],
+  ["¿Compraron los boletos ayer?", "Did you all buy the tickets yesterday?"],
+  ["Mis abuelos vivieron en Perú.", "My grandparents lived in Peru."],
+]
+[grammar.es_ES]
+title = "Vosotros comisteis, ellos comieron"
+explanation = """
+For what **vosotros** did, take the *tú* form and add **-is**: *compraste* → *comprasteis*, \
+*comiste* → *comisteis*, *fuiste* → *fuisteis*, *hiciste* → *hicisteis*. For **ellos / ellas** \
+and formal *ustedes*, **-ar** verbs end in **-aron** (*compraron*) and **-er / -ir** verbs in \
+**-ieron** (*comieron*). To know by heart: **fueron**, **hicieron**, **tuvieron**, \
+**estuvieron**.
+"""
+examples = [
+  ["¿Qué hicisteis ayer?", "What did you all do yesterday?"],
+  ["¿Comprasteis los billetes ayer?", "Did you all buy the tickets yesterday?"],
+  ["Mis abuelos vivieron en Perú.", "My grandparents lived in Peru."],
+]
+
+[[grammar.practice]]
+sentence = "¿Qué ___ ustedes anoche?"
+options = ["comieron", "comimos", "comen"]
+answer = 0
+en = "What did you all eat last night?"
+explain = "comer, in the past, + ustedes → comieron."
+es_ES = { sentence = "¿Qué ___ vosotros anoche?", options = ["comisteis", "comimos", "comieron"], explain = "comer, in the past, + vosotros → comisteis." }
+
+[[grammar.practice]]
+sentence = "Ayer Ana y Carlos ___ el tren."
+options = ["perdieron", "perdió", "perdimos"]
+answer = 0
+en = "Yesterday Ana and Carlos missed the train."
+explain = "Ana y Carlos = ellos → perdieron."
+es_ES = { options = ["perdieron", "perdió", "perdisteis"] }
+
+[[grammar.practice]]
+sentence = "¿Ustedes ___ a la fiesta el sábado pasado?"
+options = ["fueron", "fuimos", "van"]
+answer = 0
+en = "Did you all go to the party last Saturday?"
+explain = "ir, in the past, + ustedes → fueron."
+es_ES = { sentence = "¿Vosotros ___ a la fiesta el sábado pasado?", options = ["fuisteis", "fuimos", "fueron"], explain = "ir, in the past, + vosotros → fuisteis." }
+
+[[grammar]]
+title = "Nuestro and su: ours, yours, theirs"
+explanation = """
+**Nuestro** (our) agrees with the thing, not with the owners: *nuestro hotel, nuestra casa, \
+nuestros hijos, nuestras fotos*. **Su** means "their" and also "your" when you talk to several \
+people. It only changes for more than one thing: *su casa, sus fotos*. So *su casa* can be \
+"their house" or "your house"; the situation tells you which.
+"""
+examples = [
+  ["Nuestra casa está cerca del mar.", "Our house is near the sea."],
+  ["Ana y Carlos, ¿dónde están sus fotos?", "Ana and Carlos, where are your photos?"],
+  ["Ana y Pedro viven con sus abuelos.", "Ana and Pedro live with their grandparents."],
+]
+[grammar.es_ES]
+title = "Nuestro, vuestro, su"
+explanation = """
+**Nuestro** (our) and **vuestro** (your, to several friends) agree with the thing, not with the \
+owners: *nuestro hotel, nuestra casa, vuestros hijos, vuestras fotos*. **Su** means "their". It \
+only changes for more than one thing: *su casa, sus fotos*. *Su* is also the formal "your".
+"""
+examples = [
+  ["Nuestra casa está cerca del mar.", "Our house is near the sea."],
+  ["Ana y Carlos, ¿dónde están vuestras fotos?", "Ana and Carlos, where are your photos?"],
+  ["Ana y Pedro viven con sus abuelos.", "Ana and Pedro live with their grandparents."],
+]
+
+[[grammar.practice]]
+sentence = "___ habitación es muy cómoda."
+options = ["Nuestra", "Nuestro", "Nuestras"]
+answer = 0
+en = "Our room is very comfortable."
+explain = "La habitación is feminine and singular → nuestra."
+
+[[grammar.practice]]
+sentence = "Mis abuelos viven con ___ perros."
+options = ["sus", "su", "nuestra"]
+answer = 0
+en = "My grandparents live with their dogs."
+explain = "More than one dog → sus."
+
+[[grammar.practice]]
+sentence = "Carlos y Ana, ¿dónde están ___ maletas?"
+options = ["sus", "su", "nuestro"]
+answer = 0
+en = "Carlos and Ana, where are your suitcases?"
+explain = "More than one suitcase → sus."
+es_ES = { options = ["vuestras", "vuestros", "vuestra"], explain = "Las maletas is feminine and plural → vuestras." }
+
+[[phrases]]
+text = "Ayer fuimos juntos a la playa."
+en = "Yesterday we went to the beach together."
+accept = ["Ayer fuimos a la playa juntos.", "Fuimos juntos a la playa ayer.", "Fuimos a la playa juntos ayer.", "Ayer fuimos juntas a la playa.", "Ayer fuimos a la playa juntas.", "Ayer nosotros fuimos juntos a la playa."]
+
+[[phrases]]
+text = "¿Qué hicieron el fin de semana pasado?"
+en = "What did you all do last weekend?"
+accept = ["¿Qué hicieron ustedes el fin de semana pasado?", "¿Ustedes qué hicieron el fin de semana pasado?", "¿Qué hicieron todos ustedes el fin de semana pasado?", "El fin de semana pasado, ¿qué hicieron?"]
+es_ES = { text = "¿Qué hicisteis el fin de semana pasado?", accept = ["¿Qué hicisteis vosotros el fin de semana pasado?", "¿Vosotros qué hicisteis el fin de semana pasado?", "¿Qué hicisteis todos el fin de semana pasado?", "El fin de semana pasado, ¿qué hicisteis?"] }
+
+[[phrases]]
+text = "Nuestro hotel está cerca del mar."
+en = "Our hotel is near the sea."
+accept = ["Nuestro hotel queda cerca del mar."]
+
+[[phrases]]
+text = "¿Estas son sus maletas?"
+en = "Are these your suitcases? (to several people)"
+accept = ["¿Son estas sus maletas?", "¿Estas maletas son suyas?", "¿Son suyas estas maletas?", "¿Son sus maletas?", "¿Estas son las maletas de ustedes?"]
+es_ES = { text = "¿Estas son vuestras maletas?", en = "Are these your suitcases? (to several friends)", accept = ["¿Son estas vuestras maletas?", "¿Estas maletas son vuestras?", "¿Son vuestras estas maletas?", "¿Son vuestras maletas?"] }
+
+[[phrases]]
+text = "Ayer mis padres perdieron el tren."
+en = "Yesterday my parents missed the train."
+accept = ["Mis padres perdieron el tren ayer.", "Ayer mis papás perdieron el tren.", "Mis papás perdieron el tren ayer."]
+
+[[dialogue]]
+speaker = "Pedro"
+text = "¡Hola! ¿Qué tal sus vacaciones?"
+en = "Hi! How was your vacation?"
+es_ES = { text = "¡Hola! ¿Qué tal vuestras vacaciones?" }
+
+[[dialogue]]
+speaker = "Ana"
+text = "¡Geniales! Fuimos a la playa con mis padres."
+en = "Great! We went to the beach with my parents."
+
+[[dialogue]]
+speaker = "Pedro"
+text = "¡Qué bien! ¿Y qué hicieron allí?"
+en = "How nice! And what did you do there?"
+es_ES = { text = "¡Qué bien! ¿Y qué hicisteis allí?" }
+
+[[dialogue]]
+speaker = "Carlos"
+text = "Nadamos en el mar y comimos muy bien."
+en = "We swam in the sea and ate very well."
+
+[[dialogue]]
+speaker = "Pedro"
+text = "¿Y cómo fue el viaje?"
+en = "And how was the journey?"
+
+[[dialogue]]
+speaker = "Ana"
+text = "Perdimos el tren, pero por fin llegamos. ¡Mira nuestras fotos!"
+en = "We missed the train, but we finally got there. Look at our photos!"

@@ -18,7 +18,8 @@ SPAIN, LATAM = "es-ES", "es-419"
 # may still accept the other side's word (other_forms), but never teaches it.
 LATAM_ONLY = {"celular", "carro", "computadora", "boleto", "mesero", "jugo", "papas", "manejar"}
 SPAIN_ONLY = {"móvil", "coche", "ordenador", "billete", "camarero", "zumo", "patatas", "conducir",
-              "vosotros", "habéis", "tenéis", "sois", "estáis"}
+              "vosotros", "habéis", "tenéis", "sois", "estáis",
+              "vuestro", "vuestra", "vuestros", "vuestras", "hicisteis", "comisteis", "fuisteis"}
 
 
 def _taught(unit):
@@ -259,3 +260,10 @@ def test_talking_to_several_people_differs():
     # and the other side's way is right too, with a note
     asked = next(p for p in content.unit("es-19", SPAIN).phrases if p.text == "¿De dónde sois?")
     assert "¿De dónde son ustedes?" in asked.other_forms
+
+
+def test_what_several_people_did_differs():
+    latam, spain = (_words(content.unit("es-20", v)) for v in (LATAM, SPAIN))
+    assert {"comimos", "comieron", "nuestro"} <= latam & spain
+    assert {"comisteis", "hicisteis", "fuisteis", "vuestras"} <= spain - latam
+    assert "ustedes" in latam - spain

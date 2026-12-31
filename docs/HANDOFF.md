@@ -39,7 +39,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
 - **No paid per-token AI API.** Everything is open-source and self-hosted: Qwen3 via llama.cpp, faster-whisper, Kokoro TTS.
 
 ## Where it stands (all working, tests pass)
-- **Learn path** (`/`, home): 17 kana sets, then **19 Spanish and 14 Japanese units, A1 to A2**, with 54 kanji shown with furigana.
+- **Learn path** (`/`, home): 17 kana sets, then **20 Spanish and 14 Japanese units, A1 to A2**, with 54 kanji shown with furigana.
   - Each unit has 5 lessons: words ×2, grammar, phrases, conversation.
   - Exercise types: choose (meaning, word, listening, gap-fill), tiles, type, speak.
   - Typed answers are checked kindly ("almost" for accents, long vowels, particles and typos; kana, kanji or romaji accepted; Spanish digits accepted).
