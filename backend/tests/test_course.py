@@ -735,6 +735,12 @@ def test_romaji_is_spaced_like_a_textbook(text, roma):
     ("うみで およいだ ことが ありますか。", "umi de oyoida koto ga arimasu ka."),
     ("どうしましたか。", "dou shimashita ka."),
     ("いま 何を していますか。", "ima nani o shite imasu ka."),
+    ("何を 食べ___か。", "nani o tabe___ ka."),
+    ("___ かさを ください。", "___ kasa o kudasai."),
+    ("アメリカじんです___。", "amerikajin desu___."),
+    ("いいえ、___。", "iie, ___."),
+    ("しゃしんを とっても いいですか。", "shashin o totte mo ii desu ka."),
+    ("とっても おいしいです。", "tottemo oishii desu."),
 ])
 def test_romaji_spacing_of_short_words_and_set_phrases(text, roma):
     assert ja_romaji(text) == roma

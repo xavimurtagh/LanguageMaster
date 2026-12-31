@@ -210,6 +210,8 @@ def _known_word_breaks(text: str) -> tuple[set[int], set[int]]:
             forbid.update(start + p for p in range(1, len(word)) if p not in own)
             force.update(start + p for p in own)
             start = text.find(word, start + 1)
+    # しゃしんを とっても いいですか: "may I take", not the word とっても ("very").
+    force.update(m.end() - 1 for m in re.finditer(r"を[ 　]?とっても", text))
     return forbid - force, force
 
 
@@ -232,6 +234,12 @@ def ja_romaji(text: str, spelled_particles: bool = False) -> str | None:
         t, roma = seg["t"], seg["roma"]
         begin, offset = offset, offset + len(t)
         if not t.strip():
+            continue
+        if not t.strip("_"):  # the gap in an exercise is shown, not skipped: tabe___ ka
+            if words and (words[-1].endswith("_") or text[begin - 1] not in " 　、。？！「」"):
+                words[-1] += t
+            else:
+                words.append(t)
             continue
         if spelled_particles and t in _SPELLED_PARTICLES:
             roma = _SPELLED_PARTICLES[t]

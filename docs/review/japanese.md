@@ -100,6 +100,7 @@ About 20 minutes. For each line: would you say it there? If not, what would you 
    A word the checker doesn't know still passes as a slip.
 3. **Furigana without context.** Tiles, options and gap sentences are now read as in the full sentence, and a test compares the two.
 4. **Romaji spacing.** Fixed: *doumo arigatou*, *ohayou gozaimasu*, *kasa*, *oyoida*, *dou shimashita ka*. *ni mo* was right: textbooks write it apart.
+   Seen later in the running app, and fixed: the romaji left out the gap of an exercise (*nani o tabe___ ka*), and "may I take" read as *tottemo* ("very").
 5. **British and American English.** The Japanese stories now say *movie* and *Mom*, like the units. Spanish story 11 still says *film* twice.
 6. **ja-02** had a dialogue of three lines; it now has a fourth: そうですか。よろしくおねがいします。
 7. **Branch names** in `HANDOFF.md` and `CONTENT_REVIEW.md` are up to date. The download link in `LEARNER_TEST.md` still points to the older branch.
