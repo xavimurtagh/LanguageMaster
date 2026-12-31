@@ -467,7 +467,7 @@ def set_known(body: KnownIn, request: Request, user: User) -> dict:
 _locks: dict[str, asyncio.Lock] = {}
 
 
-_VOICE_VERSION = 5
+_VOICE_VERSION = 6
 
 
 def _cache_path(cfg: LanguageConfig, text: str, speed: float) -> Path:

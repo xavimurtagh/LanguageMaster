@@ -1,0 +1,2251 @@
+# Word packs: words that belong to one scene, met a few a day beside the units. 01 to 30 in A1 and A2 (20 words), 31 to 60 in B1 (25).
+# "written | reading | meaning", or "written | meaning" when there is no kanji in it. `after` is the unit a pack opens after.
+# A draft by Claude, checked by machine, not read by a native speaker.
+
+[[packs]]
+id = "01"
+title = "The breakfast table"
+after = 5
+words = """
+ご飯 | ごはん | rice; meal
+味噌汁 | みそしる | miso soup
+納豆 | なっとう | natto
+海苔 | のり | dried seaweed
+牛乳 | ぎゅうにゅう | milk
+ジュース | juice
+バター | butter
+ジャム | jam
+果物 | くだもの | fruit
+りんご | apple
+バナナ | banana
+みかん | mandarin orange
+茶碗 | ちゃわん | rice bowl
+箸 | はし | chopsticks
+コップ | glass (for drinking)
+スプーン | spoon
+フォーク | fork
+いただきます | (said before eating)
+ごちそうさまでした | (said after eating)
+お腹が すきました | おなかが すきました | I'm hungry
+"""
+
+[[packs]]
+id = "02"
+title = "Around the kitchen"
+after = 29
+words = """
+鍋 | なべ | pot
+フライパン | frying pan
+包丁 | ほうちょう | kitchen knife
+まな板 | まないた | cutting board
+炊飯器 | すいはんき | rice cooker
+電子レンジ | でんしレンジ | microwave
+オーブン | oven
+流し | ながし | sink
+ごみ | garbage
+ごみ箱 | ごみばこ | trash can
+燃える ごみ | もえる ごみ | burnable garbage
+瓶 | びん | bottle, jar
+缶 | かん | can
+袋 | ふくろ | plastic bag, sack
+食器 | しょっき | tableware
+食器棚 | しょっきだな | cupboard for dishes
+切ります | きります | to cut
+やかん | kettle
+冷たい | つめたい | cold (to the touch)
+捨てます | すてます | to throw away
+"""
+
+[[packs]]
+id = "03"
+title = "At the greengrocer's"
+after = 8
+words = """
+八百屋 | やおや | greengrocer
+玉ねぎ | たまねぎ | onion
+人参 | にんじん | carrot
+じゃがいも | potato
+トマト | tomato
+きゅうり | cucumber
+キャベツ | cabbage
+大根 | だいこん | daikon radish
+ねぎ | leek, spring onion
+きのこ | mushroom
+いちご | strawberry
+ぶどう | grapes
+すいか | watermelon
+もも | peach
+レモン | lemon
+一本 | いっぽん | one (long thing)
+一枚 | いちまい | one (flat thing)
+一個 | いっこ | one (small thing)
+とうもろこし | corn
+おまけ | a little extra for free
+"""
+
+[[packs]]
+id = "04"
+title = "An evening in the living room"
+after = 10
+words = """
+居間 | いま | living room
+テレビ | television
+リモコン | remote control
+ソファ | couch
+椅子 | いす | chair
+テーブル | table
+こたつ | heated table
+座布団 | ざぶとん | floor cushion
+カーテン | curtain
+エアコン | air conditioner
+ドラマ | TV drama
+アニメ | anime
+漫画 | まんが | manga
+ゲーム | game
+お菓子 | おかし | sweets, snacks
+テレビを つけます | to turn on the TV
+音 | おと | sound
+うるさい | noisy
+静かに して ください | しずかに して ください | please be quiet
+のんびりします | to take it easy
+"""
+
+[[packs]]
+id = "05"
+title = "Bedroom and laundry"
+after = 15
+words = """
+寝室 | しんしつ | bedroom
+ベッド | bed
+枕 | まくら | pillow
+毛布 | もうふ | blanket
+目覚まし時計 | めざましどけい | alarm clock
+洗濯します | せんたくします | to do the laundry
+洗濯機 | せんたくき | washing machine
+洗濯物 | せんたくもの | laundry
+干します | ほします | to hang out to dry
+乾きます | かわきます | to dry
+畳みます | たたみます | to fold
+アイロン | iron
+シャツ | shirt
+ズボン | trousers
+靴下 | くつした | socks
+下着 | したぎ | underwear
+パジャマ | pajamas
+脱ぎます | ぬぎます | to take off (clothes)
+寝坊します | ねぼうします | to oversleep
+昼寝 | ひるね | nap
+"""
+
+[[packs]]
+id = "06"
+title = "Getting ready in the bathroom"
+after = 15
+words = """
+洗面所 | せんめんじょ | washroom
+石鹸 | せっけん | soap
+シャンプー | shampoo
+タオル | towel
+歯ブラシ | はブラシ | toothbrush
+歯磨き粉 | はみがきこ | toothpaste
+ドライヤー | hair dryer
+くし | comb
+髪 | かみ | hair
+髪を 乾かします | かみを かわかします | to dry one's hair
+化粧します | けしょうします | to put on makeup
+ひげを 剃ります | ひげを そります | to shave
+香水 | こうすい | perfume
+お風呂に 入ります | おふろに はいります | to take a bath
+湯船 | ゆぶね | bathtub
+トイレットペーパー | toilet paper
+流します | ながします | to flush, to rinse off
+濡れます | ぬれます | to get wet
+さっぱりします | to feel refreshed
+身だしなみ | みだしなみ | personal grooming
+"""
+
+[[packs]]
+id = "07"
+title = "A fall on the stairs"
+after = 17
+words = """
+腕 | うで | arm
+手 | て | hand
+指 | ゆび | finger
+足 | あし | leg, foot
+膝 | ひざ | knee
+肩 | かた | shoulder
+首 | くび | neck
+背中 | せなか | back
+腰 | こし | lower back
+目 | め | eye
+鼻 | はな | nose
+口 | くち | mouth
+喉 | のど | throat
+血 | ち | blood
+怪我します | けがします | to get hurt
+転びます | ころびます | to fall over
+ぶつけます | to bump
+腫れます | はれます | to swell
+冷やします | ひやします | to cool
+包帯 | ほうたい | bandage
+"""
+
+[[packs]]
+id = "08"
+title = "At the pharmacy"
+after = 17
+words = """
+薬局 | やっきょく | pharmacy
+薬剤師 | やくざいし | pharmacist
+処方箋 | しょほうせん | prescription
+風邪薬 | かぜぐすり | cold medicine
+目薬 | めぐすり | eye drops
+絆創膏 | ばんそうこう | band-aid
+マスク | mask
+体温計 | たいおんけい | thermometer
+咳 | せき | cough
+くしゃみ | sneeze
+鼻水 | はなみず | runny nose
+頭痛 | ずつう | headache
+アレルギー | allergy
+花粉症 | かふんしょう | hay fever
+吐き気 | はきけ | nausea
+食後 | しょくご | after meals
+食前 | しょくぜん | before meals
+一日 三回 | いちにち さんかい | three times a day
+錠剤 | じょうざい | tablet
+効きます | ききます | to work (medicine)
+"""
+
+[[packs]]
+id = "09"
+title = "The family album"
+after = 16
+words = """
+両親 | りょうしん | parents
+おじいさん | grandfather; old man
+おばあさん | grandmother; old woman
+おじさん | uncle; middle-aged man
+おばさん | aunt; middle-aged woman
+お兄さん | おにいさん | (someone's) older brother
+お姉さん | おねえさん | (someone's) older sister
+弟さん | おとうとさん | (someone's) younger brother
+いとこ | cousin
+孫 | まご | grandchild
+夫 | おっと | my husband
+妻 | つま | my wife
+ご主人 | ごしゅじん | (someone's) husband
+奥さん | おくさん | (someone's) wife
+赤ちゃん | あかちゃん | baby
+息子 | むすこ | son
+娘 | むすめ | daughter
+兄弟 | きょうだい | brothers and sisters
+一人っ子 | ひとりっこ | only child
+似ています | にています | to look alike
+"""
+
+[[packs]]
+id = "10"
+title = "What did the person look like?"
+after = 16
+words = """
+背が 高い | せが たかい | tall
+背が 低い | せが ひくい | short (person)
+髪が 長い | かみが ながい | long-haired
+短い | みじかい | short
+長い | ながい | long
+太っています | ふとっています | to be fat
+痩せています | やせています | to be thin
+眼鏡 | めがね | glasses
+帽子 | ぼうし | hat, cap
+ひげ | beard, mustache
+スーツ | suit
+ネクタイ | necktie
+かわいい | cute
+かっこいい | cool, good-looking
+おしゃれ | stylish
+スタイルが いい | to have a good figure
+茶色 | ちゃいろ | brown
+緑 | みどり | green
+黄色い | きいろい | yellow
+二十代 | にじゅうだい | in one's twenties
+"""
+
+[[packs]]
+id = "11"
+title = "Who would you share a flat with?"
+after = 21
+words = """
+真面目 | まじめ | serious, hard-working
+おとなしい | quiet, well-behaved
+怠け者 | なまけもの | lazy person
+頭が いい | あたまが いい | clever
+優秀 | ゆうしゅう | outstanding
+けち | stingy
+わがまま | selfish
+素直 | すなお | honest, easy to deal with
+頑固 | がんこ | stubborn
+活発 | かっぱつ | lively, active
+恥ずかしがり屋 | はずかしがりや | shy person
+おしゃべり | chatterbox; chatting
+誠実 | せいじつ | sincere
+ユーモア | sense of humor
+生意気 | なまいき | cheeky
+几帳面 | きちょうめん | very orderly
+だらしない | sloppy
+気が 短い | きが みじかい | short-tempered
+気が 長い | きが ながい | patient
+性格が いい | せいかくが いい | to have a nice personality
+"""
+
+[[packs]]
+id = "12"
+title = "A day of feelings"
+after = 26
+words = """
+気分 | きぶん | mood, how one feels
+気分が 悪い | きぶんが わるい | to feel sick
+つまらない | dull, not interesting
+がっかりします | to be disappointed
+びっくりします | to be startled
+わくわくします | to be excited
+どきどきします | (heart) to beat fast
+いらいらします | to be irritated
+ほっとします | to be relieved
+不安 | ふあん | uneasy
+安心します | あんしんします | to be relieved, to feel safe
+満足 | まんぞく | satisfied
+夢中 | むちゅう | absorbed in
+大好き | だいすき | to love, to like very much
+大嫌い | だいきらい | to hate
+照れます | てれます | to be shy (when praised)
+笑い | わらい | laughter
+落ち込みます | おちこみます | to feel down
+機嫌が いい | きげんが いい | to be in a good mood
+落ち着きます | おちつきます | to calm down
+"""
+
+[[packs]]
+id = "13"
+title = "At the airport"
+after = 24
+words = """
+空港 | くうこう | airport
+パスポート | passport
+荷物を 預けます | にもつを あずけます | to check in luggage
+搭乗口 | とうじょうぐち | boarding gate
+搭乗券 | とうじょうけん | boarding pass
+出発 | しゅっぱつ | departure
+到着 | とうちゃく | arrival
+国際線 | こくさいせん | international flights
+国内線 | こくないせん | domestic flights
+窓側 | まどがわ | window seat
+通路側 | つうろがわ | aisle seat
+税関 | ぜいかん | customs
+入国審査 | にゅうこくしんさ | immigration control
+両替します | りょうがえします | to exchange money
+免税店 | めんぜいてん | duty-free shop
+お土産 | おみやげ | souvenir, present from a trip
+スーツケース | suitcase
+往復 | おうふく | round trip
+片道 | かたみち | one way
+乗客 | じょうきゃく | passenger
+"""
+
+[[packs]]
+id = "14"
+title = "In the car and on the bike"
+after = 25
+words = """
+運転します | うんてんします | to drive
+運転手 | うんてんしゅ | driver
+免許 | めんきょ | license
+信号 | しんごう | traffic light
+交差点 | こうさてん | intersection
+横断歩道 | おうだんほどう | crosswalk
+角 | かど | corner
+曲がります | まがります | to turn
+まっすぐ | straight ahead
+渡ります | わたります | to cross
+駐車場 | ちゅうしゃじょう | parking lot
+止まります | とまります | to stop
+止まれ | とまれ | stop! (sign)
+渋滞 | じゅうたい | traffic jam
+ガソリン | gasoline
+自転車 | じてんしゃ | bicycle
+バイク | motorbike
+タクシー | taxi
+スピード | speed
+気を つけて | きを つけて | take care!
+"""
+
+[[packs]]
+id = "15"
+title = "At the station"
+after = 24
+words = """
+改札 | かいさつ | ticket gate
+ホーム | platform
+番線 | ばんせん | platform number
+乗り換えます | のりかえます | to change trains
+電車を 降ります | でんしゃを おります | to get off the train
+特急 | とっきゅう | limited express
+急行 | きゅうこう | express
+各駅停車 | かくえきていしゃ | local train
+終電 | しゅうでん | last train
+始発 | しはつ | first train
+地下鉄 | ちかてつ | subway
+バス停 | バスてい | bus stop
+時刻表 | じこくひょう | timetable
+駅員 | えきいん | station staff
+駅弁 | えきべん | boxed lunch sold at stations
+出口 | でぐち | exit
+入口 | いりぐち | entrance
+東口 | ひがしぐち | east exit
+満員電車 | まんいんでんしゃ | packed train
+コインロッカー | coin locker
+"""
+
+[[packs]]
+id = "16"
+title = "A night at the inn"
+after = 24
+words = """
+和室 | わしつ | Japanese-style room
+洋室 | ようしつ | Western-style room
+一泊 | いっぱく | one night's stay
+朝食付き | ちょうしょくつき | breakfast included
+夕食 | ゆうしょく | dinner (formal)
+露天風呂 | ろてんぶろ | open-air bath
+大浴場 | だいよくじょう | big shared bath
+エレベーター | elevator
+非常口 | ひじょうぐち | emergency exit
+フロント | front desk
+女将 | おかみ | landlady of an inn
+チェックイン | check-in
+チェックアウト | check-out
+満室 | まんしつ | fully booked
+空室 | くうしつ | vacancy
+貴重品 | きちょうひん | valuables
+スリッパ | slippers
+旅館 | りょかん | Japanese inn
+一名様 | いちめいさま | one person (said by staff)
+ごゆっくり どうぞ | please take your time
+"""
+
+[[packs]]
+id = "17"
+title = "Eating out"
+after = 19
+words = """
+食堂 | しょくどう | simple restaurant, canteen
+居酒屋 | いざかや | Japanese pub
+レストラン | restaurant
+メニュー | menu
+注文します | ちゅうもんします | to order
+ラーメン | ramen
+そば | buckwheat noodles
+うどん | thick noodles
+寿司 | すし | sushi
+天ぷら | てんぷら | tempura
+焼き鳥 | やきとり | grilled chicken skewers
+カレー | curry
+定食 | ていしょく | set meal
+大盛り | おおもり | large portion
+お代わり | おかわり | second helping
+食券 | しょっけん | meal ticket
+お会計 | おかいけい | the bill
+別々に | べつべつに | separately
+ビール | beer
+何名様ですか | なんめいさまですか | how many people?
+"""
+
+[[packs]]
+id = "18"
+title = "A day at the beach"
+after = 23
+words = """
+砂 | すな | sand
+砂浜 | すなはま | sandy beach
+貝 | かい | shell
+水着 | みずぎ | swimsuit
+日焼けします | ひやけします | to get sunburnt
+日焼け止め | ひやけどめ | sunscreen
+サングラス | sunglasses
+麦わら帽子 | むぎわらぼうし | straw hat
+ビーチサンダル | flip-flops
+かき氷 | かきごおり | shaved ice
+アイスクリーム | ice cream
+浮き輪 | うきわ | swim ring
+海水浴 | かいすいよく | swimming in the sea
+くらげ | jellyfish
+かに | crab
+太陽 | たいよう | sun
+日陰 | ひかげ | shade
+夕日 | ゆうひ | setting sun
+熱中症 | ねっちゅうしょう | heatstroke
+夏休み | なつやすみ | summer vacation
+"""
+
+[[packs]]
+id = "19"
+title = "A hike in the mountains"
+after = 23
+words = """
+木 | き | tree
+葉 | は | leaf
+石 | いし | stone
+池 | いけ | pond
+湖 | みずうみ | lake
+滝 | たき | waterfall
+坂 | さか | slope
+頂上 | ちょうじょう | summit
+リュック | backpack
+水筒 | すいとう | water bottle
+お弁当 | おべんとう | packed lunch
+おにぎり | rice ball
+登山 | とざん | mountain climbing
+キャンプ | camping
+紅葉 | こうよう | autumn leaves
+桜 | さくら | cherry blossoms
+熊 | くま | bear
+虫 | むし | insect
+星 | ほし | star
+月 | つき | moon; month
+"""
+
+[[packs]]
+id = "20"
+title = "The weather report"
+after = 23
+words = """
+曇り | くもり | cloudy
+雲 | くも | cloud
+気温 | きおん | temperature
+温度 | おんど | temperature (of things)
+度 | ど | degree; time(s)
+湿度 | しつど | humidity
+蒸し暑い | むしあつい | hot and humid
+梅雨 | つゆ | rainy season
+雷 | かみなり | thunder and lightning
+霧 | きり | fog
+氷 | こおり | ice
+凍ります | こおります | to freeze
+傘を さします | かさを さします | to put up an umbrella
+コート | coat
+手袋 | てぶくろ | gloves
+マフラー | scarf
+季節 | きせつ | season
+北 | きた | north
+南 | みなみ | south
+吹きます | ふきます | to blow (wind)
+"""
+
+[[packs]]
+id = "21"
+title = "Animals big and small"
+after = 13
+words = """
+動物 | どうぶつ | animal
+動物園 | どうぶつえん | zoo
+鳥 | とり | bird; chicken (meat)
+牛 | うし | cow
+馬 | うま | horse
+豚 | ぶた | pig
+羊 | ひつじ | sheep
+猿 | さる | monkey
+うさぎ | rabbit
+ねずみ | mouse
+きつね | fox
+たぬき | raccoon dog
+ぞう | elephant
+きりん | giraffe
+パンダ | panda
+かえる | frog
+へび | snake
+飼います | かいます | to keep (a pet)
+餌 | えさ | feed, bait
+散歩に 連れて 行きます | さんぽに つれて いきます | to take for a walk
+"""
+
+[[packs]]
+id = "22"
+title = "Back to school"
+after = 18
+words = """
+学校 | がっこう | school
+教室 | きょうしつ | classroom
+大学 | だいがく | university
+高校 | こうこう | high school
+中学校 | ちゅうがっこう | junior high school
+小学校 | しょうがっこう | elementary school
+授業 | じゅぎょう | class, lesson
+教科書 | きょうかしょ | textbook
+辞書 | じしょ | dictionary
+ノート | notebook
+鉛筆 | えんぴつ | pencil
+消しゴム | けしゴム | eraser
+黒板 | こくばん | blackboard
+部活 | ぶかつ | school club
+制服 | せいふく | school uniform
+成績 | せいせき | grades
+合格します | ごうかくします | to pass (an exam)
+数学 | すうがく | math
+歴史 | れきし | history
+作文 | さくぶん | essay (at school)
+"""
+
+[[packs]]
+id = "23"
+title = "A morning at the office"
+after = 22
+words = """
+事務所 | じむしょ | office
+出席します | しゅっせきします | to attend
+パソコン | computer
+印刷します | いんさつします | to print
+コピーします | to copy
+残業します | ざんぎょうします | to work overtime
+出勤します | しゅっきんします | to go to work
+昼休み | ひるやすみ | lunch break
+打ち合わせ | うちあわせ | short meeting
+上司 | じょうし | boss
+部下 | ぶか | subordinate
+先輩 | せんぱい | senior colleague
+後輩 | こうはい | junior colleague
+お疲れさまでした | おつかれさまでした | good work today
+お先に 失礼します | おさきに しつれいします | I'm leaving before you
+手帳 | てちょう | pocket diary
+休憩 | きゅうけい | break
+店員 | てんいん | shop assistant
+会社員 | かいしゃいん | office worker
+アルバイト | part-time job
+"""
+
+[[packs]]
+id = "24"
+title = "A phone that won't cooperate"
+after = 22
+words = """
+携帯電話 | けいたいでんわ | cell phone
+スマホ | smartphone
+電話番号 | でんわばんごう | phone number
+電話を かけます | でんわを かけます | to make a call
+電話に 出ます | でんわに でます | to answer the phone
+電話を 切ります | でんわを きります | to hang up
+もしもし | hello (on the phone)
+充電します | じゅうでんします | to charge
+電池 | でんち | battery
+電池が 切れます | でんちが きれます | the battery runs out
+アプリ | app
+パスワード | password
+送ります | おくります | to send
+通話 | つうわ | (phone) call
+絵文字 | えもじ | emoji
+既読 | きどく | read (of a message)
+電波が 悪い | でんぱが わるい | the signal is bad
+聞こえません | きこえません | I can't hear you
+マナーモード | silent mode
+動画 | どうが | video
+"""
+
+[[packs]]
+id = "25"
+title = "Bank and post office"
+after = 20
+words = """
+郵便局 | ゆうびんきょく | post office
+葉書 | はがき | postcard
+小包 | こづつみ | parcel
+住所 | じゅうしょ | address
+郵便番号 | ゆうびんばんごう | zip code
+ポスト | mailbox
+速達 | そくたつ | express mail
+航空便 | こうくうびん | airmail
+口座 | こうざ | bank account
+通帳 | つうちょう | bank book
+お金を 下ろします | おかねを おろします | to withdraw money
+振り込みます | ふりこみます | to transfer money
+現金 | げんきん | cash
+小銭 | こぜに | small change
+お釣り | おつり | change (money back)
+カードで 払います | カードで はらいます | to pay by card
+印鑑 | いんかん | personal seal
+サイン | signature (when paying); autograph
+手数料 | てすうりょう | fee
+無料 | むりょう | free of charge
+"""
+
+[[packs]]
+id = "26"
+title = "Trying on clothes"
+after = 19
+words = """
+試着します | しちゃくします | to try on
+試着室 | しちゃくしつ | fitting room
+サイズ | size
+きつい | tight; tough
+ゆるい | loose
+ちょうど いい | just right
+スカート | skirt
+ワンピース | dress
+セーター | sweater
+上着 | うわぎ | jacket
+靴 | くつ | shoes
+靴を 履きます | くつを はきます | to put on shoes
+かぶります | to put on (a hat)
+ピンク | pink
+灰色 | はいいろ | gray
+模様 | もよう | pattern
+似合います | にあいます | to suit (someone)
+割引 | わりびき | discount
+着物 | きもの | kimono
+レジ | cash register
+"""
+
+[[packs]]
+id = "27"
+title = "Free time"
+after = 13
+words = """
+スポーツ | sports
+サッカー | soccer
+野球 | やきゅう | baseball
+バスケットボール | basketball
+卓球 | たっきゅう | table tennis
+水泳 | すいえい | swimming
+柔道 | じゅうどう | judo
+相撲 | すもう | sumo
+試合 | しあい | match, game
+勝ちます | かちます | to win
+負けます | まけます | to lose (a game)
+ギター | guitar
+カラオケ | karaoke
+コンサート | concert
+読書 | どくしょ | reading
+絵を 描きます | えを かきます | to paint, to draw
+生け花 | いけばな | flower arrangement
+茶道 | さどう | tea ceremony
+将棋 | しょうぎ | Japanese chess
+遊びます | あそびます | to play, to hang out
+"""
+
+[[packs]]
+id = "28"
+title = "Celebrations"
+after = 29
+words = """
+お正月 | おしょうがつ | New Year
+大晦日 | おおみそか | New Year's Eve
+年賀状 | ねんがじょう | New Year's card
+お年玉 | おとしだま | New Year's money for children
+初詣 | はつもうで | first shrine visit of the year
+クリスマス | Christmas
+バレンタインデー | Valentine's Day
+ひな祭り | ひなまつり | Doll Festival
+七夕 | たなばた | Star Festival
+お祝い | おいわい | celebration; congratulatory gift
+おめでとうございます | congratulations
+明けまして おめでとうございます | あけまして おめでとうございます | Happy New Year
+ケーキ | cake
+ろうそく | candle
+プレゼント | present
+招待します | しょうたいします | to invite (formal)
+結婚式 | けっこんしき | wedding
+成人式 | せいじんしき | coming-of-age ceremony
+記念日 | きねんび | anniversary
+花束 | はなたば | bouquet
+"""
+
+[[packs]]
+id = "29"
+title = "Dates and diaries"
+after = 9
+words = """
+一月 | いちがつ | January
+四月 | しがつ | April
+七月 | しちがつ | July
+九月 | くがつ | September
+一日 | ついたち | the first (of the month)
+二日 | ふつか | the second; two days
+三日 | みっか | the third; three days
+八日 | ようか | the eighth; eight days
+二十日 | はつか | the twentieth
+先週 | せんしゅう | last week
+今週 | こんしゅう | this week
+来週 | らいしゅう | next week
+先月 | せんげつ | last month
+今月 | こんげつ | this month
+来月 | らいげつ | next month
+今年 | ことし | this year
+来年 | らいねん | next year
+毎週 | まいしゅう | every week
+あさって | the day after tomorrow
+おととい | the day before yesterday
+"""
+
+[[packs]]
+id = "30"
+title = "Little words that glue"
+after = 14
+words = """
+そして | and (then)
+でも | but
+だから | so, that's why
+それから | after that, and also
+じゃあ | well then
+たくさん | a lot
+みんな | everyone
+全部 | ぜんぶ | all of it
+もう | already; (not) any more
+また | again
+すぐ | right away, soon
+後で | あとで | later
+時々 | ときどき | sometimes
+いつも | always
+よく | often; well
+もっと | more
+だけ | only
+ここ | here
+そこ | there (near you)
+あそこ | over there
+"""
+
+# --- B1 ---
+
+[[packs]]
+id = "31"
+title = "Renting a flat"
+after = 32
+words = """
+不動産屋 | ふどうさんや | estate agent
+大家さん | おおやさん | landlord
+敷金 | しききん | deposit
+礼金 | れいきん | key money
+契約書 | けいやくしょ | contract (document)
+アパート | apartment (small building)
+マンション | condominium, flat
+一戸建て | いっこだて | detached house
+一階 | いっかい | first floor (ground floor)
+二階 | にかい | second floor
+間取り | まどり | floor plan
+日当たり | ひあたり | sunlight (in a room)
+広い | ひろい | spacious, wide
+狭い | せまい | narrow, cramped
+家具付き | かぐつき | furnished
+押し入れ | おしいれ | futon closet
+ベランダ | balcony
+天井 | てんじょう | ceiling
+光熱費 | こうねつひ | heating and lighting costs
+管理人 | かんりにん | caretaker
+物置 | ものおき | storeroom
+ごみの 日 | ごみの ひ | garbage day
+引っ越し | ひっこし | move (home)
+同居します | どうきょします | to live together
+一人暮らし | ひとりぐらし | living alone
+"""
+
+[[packs]]
+id = "32"
+title = "Something is broken"
+after = 37
+words = """
+故障します | こしょうします | to break down
+水漏れ | みずもれ | water leak
+電球 | でんきゅう | light bulb
+電源 | でんげん | power supply
+コンセント | power socket
+ねじ | screw
+釘 | くぎ | nail
+金づち | かなづち | hammer
+はしご | ladder
+ほうき | broom
+雑巾 | ぞうきん | cleaning rag
+バケツ | bucket
+詰まります | つまります | to be blocked
+外れます | はずれます | to come off
+断水 | だんすい | water cut
+業者 | ぎょうしゃ | contractor
+見積もり | みつもり | estimate
+部品 | ぶひん | part, component
+取り替えます | とりかえます | to replace
+組み立てます | くみたてます | to assemble
+測ります | はかります | to measure
+長さ | ながさ | length
+重さ | おもさ | weight
+塗ります | ぬります | to paint, to spread
+新品 | しんぴん | brand-new item
+"""
+
+[[packs]]
+id = "33"
+title = "Cooking for ten"
+after = 36
+words = """
+材料 | ざいりょう | ingredients
+調味料 | ちょうみりょう | seasoning
+塩 | しお | salt
+砂糖 | さとう | sugar
+醤油 | しょうゆ | soy sauce
+酢 | す | vinegar
+味噌 | みそ | miso
+油 | あぶら | oil
+小麦粉 | こむぎこ | flour
+出汁 | だし | stock, broth
+大さじ | おおさじ | tablespoon
+小さじ | こさじ | teaspoon
+混ぜます | まぜます | to mix
+煮ます | にます | to simmer
+揚げます | あげます | to deep-fry
+炒めます | いためます | to stir-fry
+茹でます | ゆでます | to boil (food)
+蒸します | むします | to steam
+冷まします | さまします | to let cool
+皮を むきます | かわを むきます | to peel
+焦げます | こげます | to burn (food)
+匂い | におい | smell
+薄い | うすい | thin; weak (taste)
+濃い | こい | strong (taste), dark
+味見します | あじみします | to taste, to try
+"""
+
+[[packs]]
+id = "34"
+title = "Living healthily"
+after = 41
+words = """
+健康 | けんこう | health
+栄養 | えいよう | nutrition
+運動します | うんどうします | to exercise
+睡眠 | すいみん | sleep
+体重 | たいじゅう | body weight
+太ります | ふとります | to put on weight
+痩せます | やせます | to lose weight
+ダイエット | diet
+カロリー | calorie
+不足 | ふそく | lack
+外食します | がいしょくします | to eat out
+自炊します | じすいします | to cook for oneself
+豆腐 | とうふ | tofu
+豆 | まめ | beans
+玄米 | げんまい | brown rice
+煙草を 吸います | たばこを すいます | to smoke
+禁煙 | きんえん | no smoking
+息 | いき | breath
+深呼吸 | しんこきゅう | deep breath
+習慣 | しゅうかん | habit
+生活習慣 | せいかつしゅうかん | lifestyle habits
+疲れ | つかれ | tiredness
+ストレス | stress
+体操 | たいそう | gymnastics, physical exercises
+長生きします | ながいきします | to live long
+"""
+
+[[packs]]
+id = "35"
+title = "In hospital"
+after = 41
+words = """
+入院します | にゅういんします | to be hospitalized
+退院します | たいいんします | to leave hospital
+患者 | かんじゃ | patient (at a doctor's)
+看護師 | かんごし | nurse
+手術 | しゅじゅつ | surgery
+注射 | ちゅうしゃ | injection
+検査 | けんさ | examination, test
+診察 | しんさつ | medical examination
+症状 | しょうじょう | symptom
+治療 | ちりょう | treatment
+治ります | なおります | to get well
+骨 | ほね | bone
+骨折します | こっせつします | to break a bone
+心臓 | しんぞう | heart
+胃 | い | stomach
+血圧 | けつあつ | blood pressure
+保険証 | ほけんしょう | health insurance card
+内科 | ないか | internal medicine
+歯医者 | はいしゃ | dentist
+救急車 | きゅうきゅうしゃ | ambulance
+お見舞い | おみまい | visit to a sick person
+具合 | ぐあい | condition, how one is
+めまい | dizziness
+寒気 | さむけ | chills
+予防 | よぼう | prevention
+"""
+
+[[packs]]
+id = "36"
+title = "Emergency"
+after = 36
+words = """
+助けて | たすけて | help!
+火事 | かじ | fire
+消防車 | しょうぼうしゃ | fire engine
+煙 | けむり | smoke
+逃げます | にげます | to run away
+危険 | きけん | danger
+泥棒 | どろぼう | thief
+犯人 | はんにん | culprit
+逮捕します | たいほします | to arrest
+被害 | ひがい | damage
+被害者 | ひがいしゃ | victim
+洪水 | こうずい | flood
+避難所 | ひなんじょ | evacuation shelter
+非常食 | ひじょうしょく | emergency food
+ラジオ | radio
+緊急 | きんきゅう | emergency
+落ち着いて ください | おちついて ください | please stay calm
+通報します | つうほうします | to report (to the police)
+溺れます | おぼれます | to drown
+救助 | きゅうじょ | rescue
+無事 | ぶじ | safe and sound
+行方不明 | ゆくえふめい | missing
+防災 | ぼうさい | disaster prevention
+備えます | そなえます | to prepare for
+余震 | よしん | aftershock
+"""
+
+[[packs]]
+id = "37"
+title = "Old friends"
+after = 38
+words = """
+親友 | しんゆう | best friend
+幼なじみ | おさななじみ | childhood friend
+同級生 | どうきゅうせい | classmate
+仲間 | なかま | companion, one of us
+友情 | ゆうじょう | friendship
+信頼します | しんらいします | to trust
+裏切ります | うらぎります | to betray
+悪口 | わるぐち | bad-mouthing
+愚痴 | ぐち | grumbling
+励まし | はげまし | encouragement
+久しぶり | ひさしぶり | long time no see
+再会します | さいかいします | to meet again
+待ち合わせ | まちあわせ | arranged meeting
+割り勘 | わりかん | splitting the bill
+奢ります | おごります | to treat (someone)
+誘い | さそい | invitation
+気が 合います | きが あいます | to get on well
+親しい | したしい | close, familiar
+知り合い | しりあい | acquaintance
+付き合い | つきあい | socializing
+遠慮します | えんりょします | to hold back
+甘えます | あまえます | to lean on someone's kindness
+頼ります | たよります | to rely on
+お互い | おたがい | each other
+内緒 | ないしょ | just between us
+"""
+
+[[packs]]
+id = "38"
+title = "Love, more or less"
+after = 46
+words = """
+愛 | あい | love
+愛します | あいします | to love
+初恋 | はつこい | first love
+一目惚れ | ひとめぼれ | love at first sight
+デート | date (going out)
+手を つなぎます | てを つなぎます | to hold hands
+浮気 | うわき | cheating
+失恋 | しつれん | heartbreak
+離婚します | りこんします | to get divorced
+独身 | どくしん | single
+婚約します | こんやくします | to get engaged
+指輪 | ゆびわ | ring
+新婚旅行 | しんこんりょこう | honeymoon
+夫婦 | ふうふ | married couple
+花嫁 | はなよめ | bride
+花婿 | はなむこ | groom
+お見合い | おみあい | arranged meeting for marriage
+相手 | あいて | the other person, partner
+理想 | りそう | ideal
+魅力 | みりょく | charm
+惚れます | ほれます | to fall for
+憧れます | あこがれます | to admire, to long for
+やきもち | jealousy
+運命の 人 | うんめいの ひと | the one, soulmate
+別れ話 | わかればなし | the breakup talk
+"""
+
+[[packs]]
+id = "39"
+title = "Growing up"
+after = 37
+words = """
+育ちます | そだちます | to grow up
+育てます | そだてます | to raise
+幼い | おさない | very young
+幼稚園 | ようちえん | kindergarten
+保育園 | ほいくえん | day nursery
+少年 | しょうねん | boy
+少女 | しょうじょ | girl
+青春 | せいしゅん | youth
+大人 | おとな | adult
+成長します | せいちょうします | to grow
+反抗期 | はんこうき | rebellious phase
+親 | おや | parent
+子育て | こそだて | child-rearing
+おもちゃ | toy
+絵本 | えほん | picture book
+いたずら | prank
+躾 | しつけ | upbringing, manners
+甘やかします | あまやかします | to spoil
+入学します | にゅうがくします | to enter a school
+就職します | しゅうしょくします | to get a job
+定年 | ていねん | retirement age
+老後 | ろうご | old age
+年を 取ります | としを とります | to get older
+世話を します | せわを します | to look after
+独り立ち | ひとりだち | standing on one's own feet
+"""
+
+[[packs]]
+id = "40"
+title = "A quarrel and its end"
+after = 46
+words = """
+言い訳 | いいわけ | excuse
+反省します | はんせいします | to reflect on one's mistake
+傷つけます | きずつけます | to hurt (feelings)
+傷つきます | きずつきます | to be hurt
+責めます | せめます | to blame
+文句を 言います | もんくを いいます | to complain
+無視します | むしします | to ignore
+邪魔します | じゃまします | to disturb
+怒鳴ります | どなります | to yell
+意地悪 | いじわる | mean
+失礼 | しつれい | rude
+態度 | たいど | attitude
+我慢できません | がまんできません | I can't stand it
+許せません | ゆるせません | I can't forgive that
+腹が 立ちます | はらが たちます | to be furious
+気まずい | きまずい | awkward
+仲良し | なかよし | good friends
+ごめん | sorry (casual)
+悪かった | わるかった | my bad
+話し合います | はなしあいます | to talk it over
+仲直り | なかなおり | reconciliation
+誤ります | あやまります | to err (written differently from "apologize")
+思いやり | おもいやり | consideration
+沈黙 | ちんもく | silence
+元に 戻ります | もとに もどります | to go back to how it was
+"""
+
+[[packs]]
+id = "41"
+title = "The job interview"
+after = 40
+words = """
+面接 | めんせつ | interview
+履歴書 | りれきしょ | résumé
+応募します | おうぼします | to apply
+募集 | ぼしゅう | recruitment
+採用します | さいようします | to hire
+正社員 | せいしゃいん | permanent employee
+派遣社員 | はけんしゃいん | temporary worker
+就活 | しゅうかつ | job hunting
+志望動機 | しぼうどうき | reason for applying
+長所 | ちょうしょ | strong point
+短所 | たんしょ | weak point
+得意 | とくい | good at, one's strength
+苦手 | にがて | bad at, not fond of
+能力 | のうりょく | ability
+資格 | しかく | qualification
+経験者 | けいけんしゃ | experienced person
+勤務時間 | きんむじかん | working hours
+有給休暇 | ゆうきゅうきゅうか | paid vacation
+ボーナス | bonus
+昇進します | しょうしんします | to be promoted
+転職します | てんしょくします | to change jobs
+失業します | しつぎょうします | to lose one's job
+職場 | しょくば | workplace
+職業 | しょくぎょう | occupation
+やりがい | sense that it's worth doing
+"""
+
+[[packs]]
+id = "42"
+title = "Another meeting"
+after = 42
+words = """
+議題 | ぎだい | agenda item
+司会 | しかい | chairperson
+議事録 | ぎじろく | minutes
+提案します | ていあんします | to propose
+案 | あん | proposal, idea
+企画 | きかく | project plan
+目標 | もくひょう | goal
+売り上げ | うりあげ | sales
+利益 | りえき | profit
+予算 | よさん | budget
+グラフ | graph
+表 | ひょう | table, chart
+多数決 | たすうけつ | majority vote
+延期します | えんきします | to postpone
+検討します | けんとうします | to consider
+まとめます | to sum up
+結論を 出します | けつろんを だします | to reach a conclusion
+重役 | じゅうやく | executive
+支店 | してん | branch office
+本社 | ほんしゃ | head office
+競争 | きょうそう | competition
+改善します | かいぜんします | to improve
+効果 | こうか | effect
+順調 | じゅんちょう | going well
+課題 | かだい | task, issue
+"""
+
+[[packs]]
+id = "43"
+title = "Money matters"
+after = 35
+words = """
+財産 | ざいさん | fortune, assets
+お金持ち | おかねもち | rich person
+貧乏 | びんぼう | broke, poor
+節約します | せつやくします | to economize
+無駄遣い | むだづかい | wasting money
+贅沢 | ぜいたく | luxury
+税金 | ぜいきん | tax
+消費税 | しょうひぜい | sales tax
+年金 | ねんきん | pension
+保険 | ほけん | insurance
+投資 | とうし | investment
+利子 | りし | interest
+ローン | loan
+返します | かえします | to give back
+支払い | しはらい | payment
+請求書 | せいきゅうしょ | invoice
+領収書 | りょうしゅうしょ | receipt (formal)
+レシート | receipt (till)
+送料 | そうりょう | shipping cost
+値上げ | ねあげ | price increase
+値下げ | ねさげ | price cut
+お得 | おとく | good value
+安売り | やすうり | sale
+円安 | えんやす | weak yen
+物価 | ぶっか | prices, cost of living
+"""
+
+[[packs]]
+id = "44"
+title = "The night before the exam"
+after = 34
+words = """
+受験します | じゅけんします | to take an entrance exam
+塾 | じゅく | cram school
+予習します | よしゅうします | to prepare for class
+復習します | ふくしゅうします | to review
+暗記します | あんきします | to memorize
+集中します | しゅうちゅうします | to concentrate
+徹夜します | てつやします | to stay up all night
+科目 | かもく | subject
+専門 | せんもん | specialty, major
+学部 | がくぶ | faculty
+奨学金 | しょうがくきん | scholarship
+講義 | こうぎ | lecture
+論文 | ろんぶん | thesis, paper
+研究します | けんきゅうします | to research
+文法 | ぶんぽう | grammar
+単語 | たんご | vocabulary word
+例文 | れいぶん | example sentence
+翻訳します | ほんやくします | to translate
+通訳 | つうやく | interpreter
+間違い | まちがい | mistake
+満点 | まんてん | full marks
+不合格 | ふごうかく | failure (exam)
+進みます | すすみます | to advance
+レベル | level
+お守り | おまもり | lucky charm
+"""
+
+[[packs]]
+id = "45"
+title = "The evening news"
+after = 51
+words = """
+放送します | ほうそうします | to broadcast
+生放送 | なまほうそう | live broadcast
+首相 | しゅしょう | prime minister
+大統領 | だいとうりょう | president (of a country)
+国会 | こっかい | parliament
+法律 | ほうりつ | law
+裁判 | さいばん | trial
+裁判官 | さいばんかん | judge
+刑務所 | けいむしょ | prison
+犯罪 | はんざい | crime
+殺人 | さつじん | murder
+詐欺 | さぎ | fraud
+デモ | demonstration
+投票します | とうひょうします | to vote
+市長 | しちょう | mayor
+知事 | ちじ | governor
+記者会見 | きしゃかいけん | press conference
+発言 | はつげん | statement
+批判します | ひはんします | to criticize
+世論 | よろん | public opinion
+外交 | がいこう | diplomacy
+首都 | しゅと | capital city
+国民 | こくみん | the people (of a country)
+死亡します | しぼうします | to die (formal)
+速報 | そくほう | news flash
+"""
+
+[[packs]]
+id = "46"
+title = "Living in the city"
+after = 44
+words = """
+歩道 | ほどう | sidewalk
+高層ビル | こうそうビル | high-rise building
+商店街 | しょうてんがい | shopping street
+住宅街 | じゅうたくがい | residential area
+デパート | department store
+スーパー | supermarket
+コンビニ | convenience store
+自動販売機 | じどうはんばいき | vending machine
+市役所 | しやくしょ | city hall
+美術館 | びじゅつかん | art museum
+博物館 | はくぶつかん | museum
+劇場 | げきじょう | theater
+神社 | じんじゃ | Shinto shrine
+お寺 | おてら | Buddhist temple
+広場 | ひろば | square
+郊外 | こうがい | suburbs
+通勤します | つうきんします | to commute
+混雑 | こんざつ | crowding
+騒音 | そうおん | noise
+治安 | ちあん | public safety
+路地 | ろじ | alley
+工事中 | こうじちゅう | under construction
+行き止まり | いきどまり | dead end
+近道 | ちかみち | shortcut
+人混み | ひとごみ | crowd
+"""
+
+[[packs]]
+id = "47"
+title = "The planet"
+after = 53
+words = """
+地球 | ちきゅう | the earth
+自然環境 | しぜんかんきょう | natural environment
+気候 | きこう | climate
+公害 | こうがい | pollution
+汚染 | おせん | contamination
+空気 | くうき | air
+資源 | しげん | resources
+石油 | せきゆ | oil (petroleum)
+太陽光 | たいようこう | sunlight, solar power
+原子力 | げんしりょく | nuclear power
+リサイクル | recycling
+分別します | ぶんべつします | to sort (garbage)
+ペットボトル | plastic bottle
+紙袋 | かみぶくろ | paper bag
+節電 | せつでん | saving electricity
+絶滅します | ぜつめつします | to die out
+野生 | やせい | wild
+植物 | しょくぶつ | plant
+生き物 | いきもの | living thing
+砂漠 | さばく | desert
+海面 | かいめん | sea level
+干ばつ | かんばつ | drought
+保護します | ほごします | to protect
+破壊します | はかいします | to destroy
+持続可能 | じぞくかのう | sustainable
+"""
+
+[[packs]]
+id = "48"
+title = "When the trip goes wrong"
+after = 43
+words = """
+大使館 | たいしかん | embassy
+紛失します | ふんしつします | to lose (formal)
+忘れ物 | わすれもの | thing left behind
+遺失物 | いしつぶつ | lost property
+欠航 | けっこう | flight cancellation
+遅延 | ちえん | delay (formal)
+運休 | うんきゅう | service suspended
+振り替え | ふりかえ | substitute transport
+払い戻し | はらいもどし | refund
+乗り遅れます | のりおくれます | to miss (a train)
+乗り過ごします | のりすごします | to ride past one's stop
+終点 | しゅうてん | last stop
+時差 | じさ | time difference
+乗り物酔い | のりものよい | motion sickness
+団体 | だんたい | group
+日帰り | ひがえり | day trip
+見学します | けんがくします | to visit (to learn)
+入場料 | にゅうじょうりょう | admission fee
+開館時間 | かいかんじかん | opening hours
+定休日 | ていきゅうび | regular closing day
+名所 | めいしょ | famous sight
+城 | しろ | castle
+火山 | かざん | volcano
+名物 | めいぶつ | local specialty
+迷子 | まいご | lost child
+"""
+
+[[packs]]
+id = "49"
+title = "What shall we watch?"
+after = 50
+words = """
+俳優 | はいゆう | actor
+女優 | じょゆう | actress
+監督 | かんとく | director; coach
+脚本 | きゃくほん | script
+字幕 | じまく | subtitles
+吹き替え | ふきかえ | dubbing
+主役 | しゅやく | leading role
+登場人物 | とうじょうじんぶつ | characters
+悪役 | あくやく | villain
+結末 | けつまつ | ending
+ネタバレ | spoiler
+続編 | ぞくへん | sequel
+最終回 | さいしゅうかい | last episode
+第一話 | だいいちわ | episode one
+恋愛映画 | れんあいえいが | romance movie
+ホラー | horror
+時代劇 | じだいげき | samurai drama
+声優 | せいゆう | voice actor
+公開します | こうかいします | to release (a film)
+人気 | にんき | popularity
+話題 | わだい | topic everyone talks about
+評判 | ひょうばん | reputation
+お笑い | おわらい | comedy
+司会者 | しかいしゃ | host
+見逃します | みのがします | to miss (seeing)
+"""
+
+[[packs]]
+id = "50"
+title = "On stage"
+after = 50
+words = """
+歌手 | かしゅ | singer
+歌詞 | かし | lyrics
+曲 | きょく | song, tune
+作曲家 | さっきょくか | composer
+演奏します | えんそうします | to perform (music)
+舞台 | ぶたい | stage
+拍手 | はくしゅ | applause
+観客 | かんきゃく | audience
+楽器 | がっき | musical instrument
+三味線 | しゃみせん | shamisen
+笛 | ふえ | flute
+指揮者 | しきしゃ | conductor
+楽譜 | がくふ | sheet music
+リズム | rhythm
+ピアノ | piano
+音楽家 | おんがくか | musician
+芝居 | しばい | play (theater)
+歌舞伎 | かぶき | kabuki
+落語 | らくご | comic storytelling
+稽古 | けいこ | practice, rehearsal
+本番 | ほんばん | the real performance
+前売り券 | まえうりけん | advance ticket
+指定席 | していせき | reserved seat
+自由席 | じゆうせき | non-reserved seat
+大成功 | だいせいこう | great success
+"""
+
+[[packs]]
+id = "51"
+title = "A good book"
+after = 47
+words = """
+著者 | ちょしゃ | author
+読者 | どくしゃ | reader
+出版社 | しゅっぱんしゃ | publisher
+本屋 | ほんや | bookstore
+雑誌 | ざっし | magazine
+表紙 | ひょうし | cover
+目次 | もくじ | table of contents
+章 | しょう | chapter
+題名 | だいめい | title
+俳句 | はいく | haiku
+昔話 | むかしばなし | folk tale
+伝記 | でんき | biography
+推理小説 | すいりしょうせつ | detective novel
+冒険 | ぼうけん | adventure
+作者 | さくしゃ | writer of a work
+名作 | めいさく | masterpiece
+傑作 | けっさく | masterpiece; hilarious
+文学 | ぶんがく | literature
+短編 | たんぺん | short story
+朗読します | ろうどくします | to read aloud
+図書券 | としょけん | book token
+返却日 | へんきゃくび | return date
+しおり | bookmark
+ページ | page
+読み終わります | よみおわります | to finish reading
+"""
+
+[[packs]]
+id = "52"
+title = "Match day"
+after = 42
+words = """
+選手 | せんしゅ | player, athlete
+チーム | team
+応援します | おうえんします | to cheer for
+優勝します | ゆうしょうします | to win the championship
+決勝 | けっしょう | final
+引き分け | ひきわけ | draw
+点 | てん | point
+得点 | とくてん | score
+審判 | しんぱん | referee
+反則 | はんそく | foul
+球場 | きゅうじょう | ballpark
+体育館 | たいいくかん | gymnasium
+大会 | たいかい | tournament
+記録 | きろく | record
+金メダル | きんメダル | gold medal
+準備運動 | じゅんびうんどう | warm-up
+汗 | あせ | sweat
+投げます | なげます | to throw
+打ちます | うちます | to hit
+蹴ります | けります | to kick
+跳びます | とびます | to jump
+滑ります | すべります | to slide, to slip
+守備 | しゅび | defense
+攻撃 | こうげき | attack
+逆転 | ぎゃくてん | comeback, reversal
+"""
+
+[[packs]]
+id = "53"
+title = "Online"
+after = 53
+words = """
+インターネット | internet
+検索します | けんさくします | to search
+投稿します | とうこうします | to post
+登録します | とうろくします | to register
+削除します | さくじょします | to delete
+保存します | ほぞんします | to save (a file)
+更新します | こうしんします | to update
+設定 | せってい | settings
+個人情報 | こじんじょうほう | personal information
+情報 | じょうほう | information
+迷惑メール | めいわくメール | spam
+通知 | つうち | notification
+炎上します | えんじょうします | to be flamed online
+匿名 | とくめい | anonymous
+共有します | きょうゆうします | to share
+友だち 追加 | ともだち ついか | add as a friend
+既読スルー | きどくスルー | leaving someone on read
+入力します | にゅうりょくします | to type in
+印を 付けます | しるしを つけます | to mark
+機能 | きのう | function
+人工知能 | じんこうちのう | artificial intelligence
+接続します | せつぞくします | to connect
+電源を 切ります | でんげんを きります | to switch off
+依存症 | いぞんしょう | addiction
+再起動します | さいきどうします | to restart
+"""
+
+[[packs]]
+id = "54"
+title = "Taking sides"
+after = 52
+words = """
+議論します | ぎろんします | to debate
+主張します | しゅちょうします | to claim, to insist
+認めます | みとめます | to admit, to recognize
+否定します | ひていします | to deny
+批評 | ひひょう | critique
+立場 | たちば | position, standpoint
+権利 | けんり | right (that one has)
+義務 | ぎむ | duty
+自由 | じゆう | freedom
+平等 | びょうどう | equality
+差別 | さべつ | discrimination
+偏見 | へんけん | prejudice
+常識 | じょうしき | common sense
+価値 | かち | value
+考え方 | かんがえかた | way of thinking
+一方で | いっぽうで | on the other hand
+確かに | たしかに | certainly, it's true that
+むしろ | rather
+要するに | ようするに | in short
+実は | じつは | actually
+やはり | as expected, after all
+とりあえず | for now
+絶対に | ぜったいに | absolutely
+一応 | いちおう | just in case, more or less
+微妙 | びみょう | subtle; so-so
+"""
+
+[[packs]]
+id = "55"
+title = "What is it like, exactly?"
+after = 48
+words = """
+丸い | まるい | round
+四角い | しかくい | square-shaped
+三角 | さんかく | triangle
+硬い | かたい | hard
+柔らかい | やわらかい | soft
+太い | ふとい | thick
+細い | ほそい | thin, slender
+厚い | あつい | thick (book, coat)
+鋭い | するどい | sharp
+滑らか | なめらか | smooth
+つるつる | smooth, slippery
+ふわふわ | fluffy
+ぴかぴか | shiny
+ぼろぼろ | worn out
+木製 | もくせい | wooden
+金属 | きんぞく | metal
+革 | かわ | leather
+布 | ぬの | cloth
+綿 | めん | cotton
+紙 | かみ | paper
+真っ白 | まっしろ | pure white
+透明 | とうめい | transparent
+形 | かたち | shape
+裏 | うら | back side
+表側 | おもてがわ | front side
+"""
+
+[[packs]]
+id = "56"
+title = "How much, how often, how sure"
+after = 35
+words = """
+たまに | once in a while
+めったに | hardly ever (with a negative)
+普段 | ふだん | usually
+普通 | ふつう | normal; normally
+ほとんど | almost all
+だいたい | roughly
+かなり | quite, considerably
+ずいぶん | very, surprisingly
+なるべく | as much as possible
+できるだけ | as far as possible
+必ず | かならず | without fail
+割と | わりと | fairly
+もしかすると | possibly
+やっぱり | I knew it; after all
+さっき | a moment ago
+この間 | このあいだ | the other day
+突然 | とつぜん | all of a sudden
+いつの間にか | いつのまにか | before one knows it
+しばらく | for a while
+もともと | originally
+同時に | どうじに | at the same time
+次第に | しだいに | bit by bit
+せめて | at least
+ちっとも | not a bit
+相変わらず | あいかわらず | as always
+"""
+
+[[packs]]
+id = "57"
+title = "Verbs that carry a conversation"
+after = 45
+words = """
+起こります | おこります | to happen
+行います | おこないます | to carry out
+含みます | ふくみます | to include
+求めます | もとめます | to seek, to request
+与えます | あたえます | to give (formal)
+加えます | くわえます | to add
+示します | しめします | to show, to indicate
+表します | あらわします | to express
+感じます | かんじます | to feel
+気が 付きます | きが つきます | to notice
+思い出します | おもいだします | to remember, to recall
+思いつきます | おもいつきます | to come up with
+分かります | わかります | to understand
+理解します | りかいします | to comprehend
+関係します | かんけいします | to be related
+関係 | かんけい | relationship
+影響します | えいきょうします | to influence
+参加します | さんかします | to take part
+利用します | りようします | to make use of
+続きます | つづきます | to continue (by itself)
+止めます | とめます | to stop (something)
+動きます | うごきます | to move
+動かします | うごかします | to move (something)
+重なります | かさなります | to overlap
+進めます | すすめます | to move forward (something)
+"""
+
+[[packs]]
+id = "58"
+title = "The country they live in"
+after = 51
+words = """
+政治 | せいじ | politics
+政治家 | せいじか | politician
+政党 | せいとう | political party
+民主主義 | みんしゅしゅぎ | democracy
+憲法 | けんぽう | constitution
+天皇 | てんのう | emperor
+王様 | おうさま | king
+武士 | ぶし | samurai
+江戸時代 | えどじだい | Edo period
+明治時代 | めいじじだい | Meiji period
+軍隊 | ぐんたい | army
+兵士 | へいし | soldier
+移民 | いみん | immigrant
+国籍 | こくせき | nationality
+宗教 | しゅうきょう | religion
+仏教 | ぶっきょう | Buddhism
+神道 | しんとう | Shinto
+神様 | かみさま | god
+教会 | きょうかい | church
+少子化 | しょうしか | falling birth rate
+高齢化 | こうれいか | aging of society
+福祉 | ふくし | welfare
+制度 | せいど | system
+都道府県 | とどうふけん | prefectures
+国境 | こっきょう | border
+"""
+
+[[packs]]
+id = "59"
+title = "Feasts and customs"
+after = 38
+words = """
+お盆 | おぼん | Obon, festival of the ancestors
+お墓参り | おはかまいり | visit to a grave
+先祖 | せんぞ | ancestors
+花見 | はなみ | cherry blossom viewing
+月見 | つきみ | moon viewing
+節分 | せつぶん | bean-throwing festival
+鬼 | おに | ogre
+福 | ふく | good fortune
+鏡餅 | かがみもち | New Year's rice cakes
+餅 | もち | rice cake
+おせち料理 | おせちりょうり | New Year's dishes
+神輿 | みこし | portable shrine
+盆踊り | ぼんおどり | Bon dance
+綿あめ | わたあめ | cotton candy
+金魚 | きんぎょ | goldfish
+提灯 | ちょうちん | paper lantern
+鳥居 | とりい | shrine gate
+お参りします | おまいりします | to visit a shrine or grave
+お辞儀 | おじぎ | bow
+正座します | せいざします | to kneel formally
+礼儀 | れいぎ | manners
+行事 | ぎょうじ | annual event
+縁起が いい | えんぎが いい | lucky, a good omen
+迷信 | めいしん | superstition
+年中行事 | ねんじゅうぎょうじ | events of the year
+"""
+
+[[packs]]
+id = "60"
+title = "Things people really say"
+after = 43
+words = """
+なるほど | I see
+さすが | just what I'd expect of you
+まさか | no way
+やばい | wow; oh no (slang)
+すごい | amazing
+マジで | seriously? (slang)
+うそでしょ | you're kidding
+別に | べつに | not really
+いい加減に して | いいかげんに して | cut it out
+ご遠慮なく | ごえんりょなく | don't hold back
+お構いなく | おかまいなく | please don't go to any trouble
+お邪魔します | おじゃまします | (said entering a home)
+行ってきます | いってきます | I'm off
+行ってらっしゃい | いってらっしゃい | see you later (to someone leaving)
+ただいま | I'm home
+お帰りなさい | おかえりなさい | welcome home
+頑張って | がんばって | good luck, you can do it
+どういたしまして | you're welcome
+猫の 手も 借りたい | ねこの ても かりたい | to be extremely busy (want even a cat's paws)
+猿も 木から 落ちる | さるも きから おちる | even experts slip up
+朝飯前 | あさめしまえ | a piece of cake
+目が ない | めが ない | to have a weakness for
+顔が 広い | かおが ひろい | to know a lot of people
+足を 引っ張ります | あしを ひっぱります | to hold someone back
+三日坊主 | みっかぼうず | someone who gives up quickly
+"""
+
+# --- Everyday words that belong to no single scene, found by comparing the plan with word frequency lists. ---
+
+[[packs]]
+id = "61"
+title = "Where exactly?"
+after = 9
+words = """
+外 | そと | outside
+隅 | すみ | corner (of a room)
+間 | あいだ | between; while
+横 | よこ | side, next to
+向こう | むこう | over there, the far side
+近く | ちかく | nearby, vicinity
+真ん中 | まんなか | the middle
+東 | ひがし | east
+西 | にし | west
+家 | いえ | house
+うち | my place, home
+ビル | building (tall)
+ドア | door
+門 | もん | gate
+国 | くに | country
+所 | ところ | place, spot
+正面 | しょうめん | front (of a building)
+内側 | うちがわ | inner side
+あちこち | here and there
+何か | なにか | something
+"""
+
+[[packs]]
+id = "62"
+title = "Opposites"
+after = 14
+words = """
+いい | good
+悪い | わるい | bad
+多い | おおい | many, a lot of
+少ない | すくない | few, little
+遅い | おそい | late; slow
+詳しい | くわしい | detailed
+簡単 | かんたん | easy, simple
+大変 | たいへん | tough, hard work
+楽 | らく | easy, comfortable
+暇 | ひま | free (time)
+嫌 | いや | unpleasant; no!
+駄目 | だめ | no good, not allowed
+変 | へん | strange, odd
+特別 | とくべつ | special
+色々 | いろいろ | various
+男の人 | おとこのひと | man, gentleman
+女の人 | おんなのひと | woman, lady
+欲しい | ほしい | to want (a thing)
+丈夫 | じょうぶ | sturdy
+珍しい | めずらしい | rare, unusual
+"""
+
+[[packs]]
+id = "63"
+title = "What hands do"
+after = 20
+words = """
+入れます | いれます | to put in
+出します | だします | to take out; to hand in
+押します | おします | to push
+引きます | ひきます | to pull
+拾います | ひろいます | to pick up
+開きます | ひらきます | to open (a book, one's eyes)
+包みます | つつみます | to wrap
+結びます | むすびます | to tie
+折ります | おります | to fold, to snap
+貼ります | はります | to stick on
+歩きます | あるきます | to walk
+立ちます | たちます | to stand up
+叩きます | たたきます | to hit, to knock
+見せます | みせます | to show
+渡します | わたします | to hand over
+受け取ります | うけとります | to receive, to take delivery of
+戻ります | もどります | to go back
+始めます | はじめます | to begin (something)
+落ちます | おちます | to fall (down)
+用意します | よういします | to get ready
+"""
+
+[[packs]]
+id = "64"
+title = "Time, order and amounts"
+after = 9
+words = """
+時間 | じかん | time; hour
+午前 | ごぜん | in the morning, a.m.
+午後 | ごご | in the afternoon, p.m.
+昼 | ひる | noon, daytime
+一番目 | いちばんめ | the first (in a row)
+次 | つぎ | next
+初め | はじめ | the start
+番 | ばん | number, one's turn
+回 | かい | (number of) times
+倍 | ばい | double, times as much
+数字 | すうじ | digit, figure
+何回 | なんかい | how many times
+全員 | ぜんいん | everybody present
+ゼロ | zero
+億 | おく | hundred million
+もう 少し | もう すこし | a little more
+十分 | じゅうぶん | enough
+半日 | はんにち | half a day
+それだけ | only that, that's all
+まだまだ | still a long way to go
+"""
+
+[[packs]]
+id = "65"
+title = "The same, only different"
+after = 33
+words = """
+種類 | しゅるい | kind, type
+違い | ちがい | difference
+例 | れい | example
+部分 | ぶぶん | part
+全体 | ぜんたい | the whole
+一般的 | いっぱんてき | general, common
+基本 | きほん | basics
+程度 | ていど | degree, extent
+位置 | いち | position
+量 | りょう | amount
+質 | しつ | quality
+順序 | じゅんじょ | sequence
+組 | くみ | group, class
+他 | ほか | other
+最高 | さいこう | the best, the highest
+最低 | さいてい | the worst, the lowest
+最大 | さいだい | the largest
+複雑 | ふくざつ | complicated
+単純 | たんじゅん | simple, plain
+正反対 | せいはんたい | the exact opposite
+共通点 | きょうつうてん | what they have in common
+それぞれ | each, respectively
+代わりに | かわりに | instead
+以外 | いがい | except, other than
+完全に | かんぜんに | completely
+"""
+
+[[packs]]
+id = "66"
+title = "Why it matters"
+after = 45
+words = """
+状態 | じょうたい | state, condition
+状況 | じょうきょう | situation
+重要 | じゅうよう | important (formal)
+意識 | いしき | awareness
+興味 | きょうみ | interest (in something)
+関心 | かんしん | concern, interest (formal)
+期間 | きかん | period
+時期 | じき | time, season for
+過程 | かてい | process
+手段 | しゅだん | means
+方向 | ほうこう | direction
+範囲 | はんい | range
+限界 | げんかい | limit
+実際に | じっさいに | in fact, in practice
+現実 | げんじつ | reality
+注意します | ちゅういします | to pay attention; to warn
+決定 | けってい | decision
+解決 | かいけつ | solution
+要求 | ようきゅう | demand
+希望 | きぼう | hope, wish
+危険性 | きけんせい | risk, danger
+利点 | りてん | advantage
+欠点 | けってん | flaw
+無駄 | むだ | waste, useless
+結果的に | けっかてきに | as a result
+"""
+
+[[packs]]
+id = "67"
+title = "What you're good at"
+after = 32
+words = """
+才能 | さいのう | talent
+技 | わざ | technique, move
+力 | ちから | strength, power
+活動 | かつどう | activity
+活躍します | かつやくします | to do great things
+挑戦します | ちょうせんします | to take on a challenge
+目指します | めざします | to aim for
+努力家 | どりょくか | hard worker
+身に 付けます | みに つけます | to acquire (a skill)
+上達します | じょうたつします | to make progress (in a skill)
+独学 | どくがく | self-study
+知識 | ちしき | knowledge
+専門家 | せんもんか | expert
+職人 | しょくにん | craftsman
+天才 | てんさい | genius
+完璧 | かんぺき | perfect
+器用 | きよう | skillful with one's hands
+不器用 | ぶきよう | clumsy
+真剣 | しんけん | in earnest
+熱心 | ねっしん | enthusiastic
+根性 | こんじょう | guts, grit
+教育 | きょういく | education
+訓練 | くんれん | training, drill
+基礎 | きそ | foundation
+達成します | たっせいします | to achieve
+"""
+
+[[packs]]
+id = "68"
+title = "The universe, more or less"
+after = 53
+words = """
+宇宙 | うちゅう | universe, space
+宇宙船 | うちゅうせん | spaceship
+惑星 | わくせい | planet
+科学 | かがく | science
+科学者 | かがくしゃ | scientist
+実験 | じっけん | experiment
+発明 | はつめい | invention
+進化 | しんか | evolution
+人間 | にんげん | human being
+人類 | じんるい | humankind
+人生 | じんせい | life (one's whole life)
+生きます | いきます | to live, to be alive
+死にます | しにます | to die
+死 | し | death
+存在します | そんざいします | to exist
+過去 | かこ | the past
+現在 | げんざい | the present
+世紀 | せいき | century
+永久に | えいきゅうに | for ever
+光 | ひかり | light (that shines)
+火 | ひ | fire (flame)
+土 | つち | soil
+岩 | いわ | rock
+海外 | かいがい | overseas
+文化 | ぶんか | culture
+"""
+
+[[packs]]
+id = "69"
+title = "A trip to the gallery"
+after = 50
+words = """
+芸術 | げいじゅつ | art
+芸術家 | げいじゅつか | artist
+画家 | がか | painter
+彫刻 | ちょうこく | sculpture
+展覧会 | てんらんかい | exhibition
+作風 | さくふう | an artist's style
+デザイン | design
+色彩 | しきさい | colors, coloring
+背景 | はいけい | background
+姿 | すがた | figure, appearance
+美しさ | うつくしさ | beauty
+見事 | みごと | splendid
+独特 | どくとく | unique, peculiar
+印象 | いんしょう | impression (on someone)
+雰囲気 | ふんいき | atmosphere
+陶器 | とうき | pottery
+書道 | しょどう | calligraphy
+筆 | ふで | brush
+墨 | すみ | ink
+浮世絵 | うきよえ | woodblock print
+国宝 | こくほう | national treasure
+名画 | めいが | famous painting
+高級 | こうきゅう | high-class
+鑑賞します | かんしょうします | to appreciate (art)
+撮影禁止 | さつえいきんし | no photography
+"""
+
+[[packs]]
+id = "70"
+title = "What goes on in a head"
+after = 49
+words = """
+心 | こころ | heart, mind
+脳 | のう | brain
+精神 | せいしん | mind, spirit
+感情 | かんじょう | emotion
+感覚 | かんかく | sense, feel
+考え | かんがえ | thought, idea
+想像力 | そうぞうりょく | imagination
+記憶力 | きおくりょく | (good) memory
+理性 | りせい | reason, rationality
+直感 | ちょっかん | intuition
+疑問 | ぎもん | doubt, question
+不満 | ふまん | dissatisfaction
+怒り | いかり | anger
+喜び | よろこび | joy
+悲しみ | かなしみ | sorrow
+恐怖 | きょうふ | terror
+恐れ | おそれ | fear
+誇り | ほこり | pride
+好奇心 | こうきしん | curiosity
+本能 | ほんのう | instinct
+意志 | いし | will
+迷い | まよい | hesitation
+悩み | なやみ | worry, trouble
+余裕 | よゆう | room to spare, composure
+楽しみに します | たのしみに します | to look forward to it
+"""
+
+# --- Found by comparing the course with lists of the most basic and most frequent words. ---
+
+[[packs]]
+id = "71"
+title = "Things you point at"
+after = 16
+words = """
+色 | いろ | color
+箱 | はこ | box
+カメラ | camera
+カレンダー | calendar
+ボタン | button
+ポケット | pocket
+ボールペン | ballpoint pen
+本棚 | ほんだな | bookshelf
+ナイフ | knife
+ホテル | hotel
+プール | swimming pool
+ニュース | news
+買い物 | かいもの | shopping
+食べ物 | たべもの | food
+飲み物 | のみもの | drink
+花瓶 | かびん | vase
+歌 | うた | song
+声 | こえ | voice
+男の子 | おとこのこ | (little) boy
+女の子 | おんなのこ | (little) girl
+"""
+
+[[packs]]
+id = "72"
+title = "Again and again"
+after = 20
+words = """
+毎朝 | まいあさ | every morning
+毎晩 | まいばん | every evening
+毎月 | まいつき | every month
+毎年 | まいとし | every year
+今朝 | けさ | this morning
+今晩 | こんばん | this evening
+しかし | however (formal)
+昼間 | ひるま | daytime
+夜中 | よなか | the middle of the night
+今度 | こんど | next time, this time
+まず | first of all
+たいてい | mostly
+どの | which (+ noun)
+どれ | which one (of three or more)
+どなた | who (polite)
+なぜ | why (formal)
+など | and so on
+日本語 | にほんご | Japanese (the language)
+会話 | かいわ | conversation
+字 | じ | written character, handwriting
+"""
+
+[[packs]]
+id = "73"
+title = "It happened by itself"
+after = 28
+words = """
+見えます | みえます | can be seen
+閉まります | しまります | to close (by itself)
+消えます | きえます | to go out, to disappear
+決まります | きまります | to be decided
+直ります | なおります | to be repaired
+壊します | こわします | to break (something)
+上がります | あがります | to go up
+下がります | さがります | to go down
+倒れます | たおれます | to collapse
+汚れます | よごれます | to get dirty
+沸かします | わかします | to bring to the boil
+並びます | ならびます | to line up
+掛けます | かけます | to hang (something)
+咲きます | さきます | to bloom
+鳴きます | なきます | to meow, to bark, to sing (animals)
+眠ります | ねむります | to fall asleep
+通います | かよいます | to go regularly
+出かけます | でかけます | to go out (of the house)
+勤めます | つとめます | to work for (a company)
+草 | くさ | grass
+"""
+
+[[packs]]
+id = "74"
+title = "The words of the news"
+after = 40
+words = """
+地域 | ちいき | region
+企業 | きぎょう | corporation
+開発 | かいはつ | development
+管理 | かんり | management
+開始 | かいし | start (formal)
+終了 | しゅうりょう | end (formal)
+評価 | ひょうか | evaluation
+支援 | しえん | support, aid
+対象 | たいしょう | target, subject
+移動 | いどう | movement, transfer
+施設 | しせつ | facility
+組織 | そしき | organization
+対策 | たいさく | countermeasure
+価格 | かかく | price (formal)
+消費 | しょうひ | consumption
+経営 | けいえい | running a business
+障害 | しょうがい | obstacle, disability
+制限 | せいげん | restriction
+医療 | いりょう | medical care
+都市 | とし | city (formal)
+個人 | こじん | individual
+国内 | こくない | domestic, within the country
+代表 | だいひょう | representative
+産業 | さんぎょう | industry
+基地 | きち | base
+"""
+
+[[packs]]
+id = "75"
+title = "Words for ideas"
+after = 48
+words = """
+行動 | こうどう | action
+構造 | こうぞう | structure
+要素 | ようそ | element
+段階 | だんかい | stage, step
+基準 | きじゅん | standard
+体験 | たいけん | first-hand experience
+現代 | げんだい | the present day
+反応 | はんのう | reaction
+距離 | きょり | distance
+一部 | いちぶ | a part
+参考 | さんこう | reference
+選択 | せんたく | choice (formal)
+様々 | さまざま | all kinds of
+明らか | あきらか | obvious
+素敵 | すてき | lovely
+酷い | ひどい | terrible
+苦い | にがい | bitter
+酸っぱい | すっぱい | sour
+最終 | さいしゅう | final, last
+新た | あらた | new (formal)
+瞬間 | しゅんかん | moment, instant
+唯一 | ゆいいつ | the only
+維持 | いじ | upkeep, maintaining
+類 | るい | kind, category
+とうとう | at long last
+"""
+
+[[packs]]
+id = "76"
+title = "The last of the basics"
+after = 30
+words = """
+牛肉 | ぎゅうにく | beef
+豚肉 | ぶたにく | pork
+鶏肉 | とりにく | chicken (meat)
+生徒 | せいと | pupil
+テスト | test
+警官 | けいかん | police officer
+メートル | meter
+エスカレーター | escalator
+ハンカチ | handkerchief
+いっぱい | full; a lot
+答え | こたえ | answer
+文 | ぶん | sentence
+林 | はやし | small wood
+まずい | to taste bad
+ぬるい | lukewarm
+僕 | ぼく | I (boys and men)
+君 | きみ | you (to close friends)
+あなた | you (rarely said; use the name)
+最も | もっとも | most (formal)
+決して | けっして | never (with a negative)
+"""

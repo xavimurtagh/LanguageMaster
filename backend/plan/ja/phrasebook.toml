@@ -1,0 +1,211 @@
+# The survival phrasebook, promised as free: what a traveller needs before knowing any grammar. By situation, most needed first.
+# "Japanese | English", with its normal kanji, shown with furigana and romaji. … stands for a word of your own.
+# A draft by Claude, checked by machine, not read by a native speaker.
+
+[[topics]]
+title = "The first ten"
+phrases = """
+すみません。 | Excuse me. / Sorry.
+ありがとうございます。 | Thank you.
+はい。 | Yes.
+いいえ。 | No.
+お願いします。 | Please.
+こんにちは。 | Hello.
+分かりません。 | I don't understand.
+英語を 話せますか。 | Do you speak English?
+トイレは どこですか。 | Where is the restroom?
+いくらですか。 | How much is it?
+"""
+
+[[topics]]
+title = "When you don't understand"
+phrases = """
+ゆっくり お願いします。 | Slowly, please.
+もう一度 お願いします。 | Once more, please.
+日本語で 何と 言いますか。 | How do you say that in Japanese?
+これは どういう 意味ですか。 | What does this mean?
+書いて ください。 | Please write it down.
+日本語が 少し 話せます。 | I speak a little Japanese.
+日本語を 勉強しています。 | I'm learning Japanese.
+知りません。 | I don't know.
+ちょっと 待って ください。 | One moment, please.
+分かりました。 | I understand. / Got it.
+"""
+
+[[topics]]
+title = "Meeting people"
+phrases = """
+おはようございます。 | Good morning.
+こんばんは。 | Good evening.
+おやすみなさい。 | Good night.
+はじめまして。 | Nice to meet you.
+…です。 | I'm … (your name)
+お名前は 何ですか。 | What is your name?
+…から 来ました。 | I'm from …
+どうぞ よろしく お願いします。 | Pleased to meet you. (said after your name)
+お元気ですか。 | How are you?
+おかげさまで、元気です。 | I'm fine, thank you.
+旅行で 来ました。 | I'm here on vacation.
+失礼します。 | Goodbye. (polite) / Excuse me.
+また 会いましょう。 | Let's meet again.
+"""
+
+[[topics]]
+title = "Eating and drinking"
+phrases = """
+二人です。 | There are two of us.
+英語の メニューは ありますか。 | Do you have an English menu?
+これを ください。 | This one, please.
+お勧めは 何ですか。 | What do you recommend?
+お水を ください。 | Some water, please.
+ビールを 一つ ください。 | One beer, please.
+肉は 食べません。 | I don't eat meat.
+魚も 食べません。 | I don't eat fish either.
+…アレルギーが あります。 | I have a … allergy.
+辛いですか。 | Is it spicy?
+いただきます。 | (said before eating)
+おいしいです。 | It's delicious.
+ごちそうさまでした。 | (said after eating, also when you leave)
+お会計 お願いします。 | The check, please.
+カードで 払えますか。 | Can I pay by card?
+"""
+
+[[topics]]
+title = "Getting around"
+phrases = """
+駅は どこですか。 | Where is the station?
+…は どこですか。 | Where is …?
+遠いですか。 | Is it far?
+歩いて 行けますか。 | Can I walk there?
+まっすぐです。 | It's straight ahead.
+右です。 | It's on the right.
+左です。 | It's on the left.
+この 電車は 東京に 行きますか。 | Does this train go to Tokyo?
+何番線ですか。 | Which platform is it?
+次の 電車は 何時ですか。 | What time is the next train?
+どこで 乗り換えますか。 | Where do I change trains?
+切符は どこで 買えますか。 | Where can I buy a ticket?
+この 住所まで お願いします。 | To this address, please.
+ここで いいです。 | Here is fine.
+道に 迷いました。 | I'm lost.
+"""
+
+[[topics]]
+title = "At the hotel"
+phrases = """
+予約して います。 | I have a reservation.
+部屋は 空いて いますか。 | Do you have a room available?
+二泊です。 | Two nights.
+朝食は 付いて いますか。 | Is breakfast included?
+Wi-Fiの パスワードは 何ですか。 | What's the wifi password?
+お湯が 出ません。 | There's no hot water.
+エアコンが 動きません。 | The air conditioning doesn't work.
+チェックアウトは 何時ですか。 | What time is checkout?
+荷物を 預かって もらえますか。 | Could you keep my luggage?
+タクシーを 呼んで ください。 | Please call a taxi.
+鍵を 無くしました。 | I lost my key.
+"""
+
+[[topics]]
+title = "Shopping and money"
+phrases = """
+見て いるだけです。 | I'm just looking.
+これは ありますか。 | Do you have this? (showing a picture)
+もっと 大きい サイズは ありますか。 | Do you have a larger size?
+試着しても いいですか。 | May I try it on?
+これに します。 | I'll take this one.
+もっと 安い ものは ありますか。 | Do you have something cheaper?
+袋を ください。 | A bag, please.
+袋は いりません。 | I don't need a bag.
+レシートを ください。 | The receipt, please.
+免税に なりますか。 | Is it tax-free?
+ATMは どこですか。 | Where is an ATM?
+何時までですか。 | Until what time are you open?
+"""
+
+[[topics]]
+title = "Health"
+phrases = """
+気分が 悪いです。 | I feel ill.
+ここが 痛いです。 | It hurts here.
+お腹が 痛いです。 | I have a stomachache.
+熱が あります。 | I have a fever.
+病院に 行きたいです。 | I'd like to go to a hospital.
+薬局は どこですか。 | Where is a pharmacy?
+この 薬を 飲んで います。 | I take this medicine.
+妊娠して います。 | I'm pregnant.
+糖尿病です。 | I have diabetes.
+一日に 何回ですか。 | How many times a day?
+保険が あります。 | I have insurance.
+英語の 分かる 先生は いますか。 | Is there a doctor who understands English?
+"""
+
+[[topics]]
+title = "Emergencies"
+phrases = """
+助けて ください！ | Help!
+救急車を 呼んで ください！ | Call an ambulance!
+警察を 呼んで ください！ | Call the police!
+火事です！ | Fire!
+財布を 盗まれました。 | My wallet was stolen.
+パスポートを 無くしました。 | I lost my passport.
+大使館は どこですか。 | Where is the embassy?
+やめて ください！ | Stop it!
+子どもが いなくなりました。 | My child is missing.
+電話を 貸して ください。 | Please let me use your phone.
+避難所は どこですか。 | Where is the evacuation shelter?
+どこへ 逃げれば いいですか。 | Where should I go to be safe?
+地震ですか。 | Is this an earthquake?
+"""
+
+[[topics]]
+title = "Making friends"
+phrases = """
+どこから 来ましたか。 | Where are you from?
+お仕事は 何ですか。 | What do you do?
+日本が 大好きです。 | I love Japan.
+いっしょに 飲みませんか。 | Shall we have a drink together?
+乾杯！ | Cheers!
+写真を いっしょに 撮りませんか。 | Shall we take a photo together?
+連絡先を 教えて ください。 | Please give me your contact details.
+とても 楽しかったです。 | I had a great time.
+優しいですね。 | You're very kind.
+そろそろ 帰ります。 | I should be going.
+また あした。 | See you tomorrow.
+"""
+
+[[topics]]
+title = "Small answers"
+phrases = """
+もちろんです。 | Of course.
+大丈夫です。 | It's fine. / No, thank you.
+結構です。 | No, thank you. (more formal)
+そうですね。 | That's right. / Let me see…
+本当ですか。 | Really?
+いいですね。 | That sounds good.
+どういたしまして。 | You're welcome.
+ごめんなさい。 | I'm sorry.
+わたしもです。 | Me too.
+たぶん。 | Maybe.
+どうぞ。 | Here you are. / After you.
+ちょっと… | I'm afraid not… (a soft no)
+"""
+
+[[topics]]
+title = "Time and plans"
+phrases = """
+今 何時ですか。 | What time is it?
+今日です。 | It's today.
+明日です。 | It's tomorrow.
+昨日でした。 | It was yesterday.
+今晩です。 | It's tonight.
+何時からですか。 | From what time are you open?
+少し 遅れます。 | I'm running a little late.
+予約は 必要ですか。 | Do I need to book?
+大人 二枚 お願いします。 | Two adult tickets, please.
+写真を 撮っても いいですか。 | May I take a photo?
+入っても いいですか。 | May I come in?
+靴を 脱ぎますか。 | Should I take off my shoes?
+どこで 待てば いいですか。 | Where should I wait?
+また 来ます。 | I'll come again.
+"""

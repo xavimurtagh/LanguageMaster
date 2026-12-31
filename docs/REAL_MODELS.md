@@ -285,6 +285,13 @@ lines: Latin American 20, Japanese 22; very short words alone ("vivir", すわ�
 - **The checks are automated proxies.** They catch regressions; they don't prove
   learning. Real learners and a teacher's review are the next step.
 
+- **Japanese single words that start with a vowel** often get a soft consonant in front (あお heard as "nao"). With Whisper
+  as the listener, 18 such words were right 8 to 11 times, depending on the voice (4 tried). Other lead-ins and voice styles
+  didn't solve it. Whisper mishears single words too, so this needs a human ear. It comes from the Kokoro model.
+- **Japanese readings** (Dec 2026): `scripts/check_voice.py` compares what the voice reads with the furigana, for the course and
+  the plan (3,773 texts, all the same now). It found 一万円 written in kana as いちまん円, a silent lone ノ, 丈夫, 章 and a few more.
+  `--listen 40` also speaks some texts and has Whisper write them down.
+
 ## Reproduce
 
 ```bash

@@ -88,7 +88,8 @@ About 20 minutes. For each line: would you say it there? If not, what would you 
   the answers (2,089). Every reading the furigana gives to a kanji, the romaji of the units and stories, and by script whether tiles, answers and gap
   sentences get the same reading as the whole sentence.
 - **Changed:** the lines in the table; 139 lists of accepted answers (57 phrases, 82 words).
-- **Not checked:** the audio, and the learner's recorded speech; whether lines sound natural to a native ear (part 2);
+- **Checked later (31 Dec):** every reading of the Japanese voice, by script (section 5).
+- **Not checked:** how the audio sounds to a person, and the learner's recorded speech; whether lines sound natural to a native ear (part 2);
   the app on screen, so also whether a memory hook fits the drawn shape; the Japanese outside the course (chat with Kai, the Read page).
 - **Not certain:** two web searches, on あれは だれですか and on サービスです, settled nothing, so those lines went to part 2 unchanged.
 - `docs/METHOD_TEST.md` and `docs/LEARNER_TEST.md` contain no Japanese.
@@ -107,3 +108,13 @@ About 20 minutes. For each line: would you say it there? If not, what would you 
 6. **ja-02** had a dialogue of three lines; it now has a fourth: そうですか。よろしくおねがいします。
 7. **Branch names** in `HANDOFF.md` and `CONTENT_REVIEW.md` are up to date. The download link in `LEARNER_TEST.md` still points to the older branch.
 8. **The missing `backports.zstd`** was no fault: the session installs its packages before the newest branch is merged in.
+
+## 5. The real voices (31 Dec)
+
+- **Readings:** the voice now says what the lesson shows in all course texts. Fixed: いちまん円 was read "ichiman maru", and ノ alone was silent.
+- **Furigana:** planning later units showed words the app would have read wrongly (雨が 降ります, 絵を 描きます, 深い, この 間 and more). Fixed.
+- **ja-11:** Ana said she lives and works in Osaka, but the later story is set in Tokyo. It is Tokyo now.
+- **In the running app:** with the real voices on, sounds in four Japanese lessons and one story (and two Spanish lessons and a story) load and
+  play to the end, most of them within a second.
+- **Not solved:** in single words that start with a vowel, a soft consonant slips in before it. `docs/REAL_MODELS.md` has the details. Someone
+  who speaks Japanese should listen to あお, いえ, うみ, えき and おちゃ and say how bad it is.

@@ -119,3 +119,27 @@ def test_kana_numbers_before_yen(text, roma):
     from app.course.answers import ja_romaji
 
     assert ja_romaji(text) == roma
+
+
+@pytest.mark.parametrize("text,reading", [
+    ("雨が 降ります。", "あめがふります。"),  # 降 is ふ for rain and snow
+    ("あした 雪が 降るでしょう。", "あしたゆきがふるでしょう。"),
+    ("雨の 日に バスを 降ります。", "あめのひにばすをおります。"),  # and お for getting off
+    ("絵を 描きます。", "えをかきます。"),
+    ("この間、会いました。", "このあいだ、あいました。"),
+    ("海は 深いです。", "うみはふかいです。"),
+    ("避難所は どこですか。", "ひなんじょはどこですか。"),
+    ("ホテルに 一泊します。", "ほてるにいっぱくします。"),
+    ("正直に 言うべきです。", "しょうじきにいうべきです。"),
+    ("日本に いる 間に 会います。", "にほんにいるあいだにあいます。"),
+    ("時間に 間に合いました。", "じかんにまにあいました。"),
+    ("間もなく 来ます。", "まもなくきます。"),
+    ("一時間 待ちます。", "いちじかんまちます。"),
+    ("三日間 泊まります。", "みっかかんとまります。"),
+    ("カレーは 辛いです。", "かれーはからいです。"),
+])
+def test_words_the_dictionary_reads_wrong(text, reading):
+    from app.tutor.ruby import _to_hiragana, annotate
+
+    got = "".join(s["furi"] or _to_hiragana(s["t"]) for s in annotate(text, "ja"))
+    assert got.replace(" ", "") == reading

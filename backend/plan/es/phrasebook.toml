@@ -1,0 +1,212 @@
+# The survival phrasebook, promised as free: what a traveller needs before knowing any grammar. By situation, most needed first.
+# "Spanish | English"; {…} is what Spain says instead. … stands for a word of your own.
+# A draft by Claude, checked by machine, not read by a native speaker.
+
+[[topics]]
+title = "The first ten"
+phrases = """
+Hola. | Hello.
+Gracias. | Thank you.
+Por favor. | Please.
+Perdón. | Excuse me. / Sorry.
+Sí. | Yes.
+No. | No.
+No entiendo. | I don't understand.
+¿Habla inglés? | Do you speak English?
+¿Dónde está el baño? | Where is the restroom?
+¿Cuánto cuesta? | How much is it?
+"""
+
+[[topics]]
+title = "When you don't understand"
+phrases = """
+Más despacio, por favor. | More slowly, please.
+¿Puede repetir, por favor? | Could you repeat that, please?
+¿Cómo se dice … en español? | How do you say … in Spanish?
+¿Qué significa esto? | What does this mean?
+¿Me lo puede escribir? | Could you write it down for me?
+Hablo un poco de español. | I speak a little Spanish.
+Estoy aprendiendo español. | I'm learning Spanish.
+No sé. | I don't know.
+Un momento, por favor. | One moment, please.
+Ahora entiendo. | Now I understand.
+"""
+
+[[topics]]
+title = "Meeting people"
+phrases = """
+Buenos días. | Good morning.
+Buenas tardes. | Good afternoon.
+Buenas noches. | Good evening. / Good night.
+¿Cómo se llama usted? | What is your name? (polite)
+Me llamo … | My name is …
+Mucho gusto. {Encantado. / Encantada.} | Nice to meet you.
+Soy de … | I'm from …
+¿Cómo está? | How are you? (polite)
+Muy bien, ¿y usted? | Very well, and you? (polite)
+Estoy aquí de vacaciones. | I'm here on vacation.
+Hasta luego. | See you later.
+Que tenga un buen día. | Have a nice day.
+"""
+
+[[topics]]
+title = "Eating and drinking"
+phrases = """
+Una mesa para dos, por favor. | A table for two, please.
+La carta, por favor. | The menu, please.
+Quiero esto, por favor. | I'd like this, please.
+¿Qué me recomienda? | What do you recommend?
+Un café con leche, por favor. | A coffee with milk, please.
+Una botella de agua, por favor. | A bottle of water, please.
+Sin carne, por favor. | Without meat, please.
+Soy vegetariano. / Soy vegetariana. | I'm a vegetarian.
+Soy alérgico a … / Soy alérgica a … | I'm allergic to …
+¿Pica mucho? | Is it very spicy?
+Otra cerveza, por favor. | Another beer, please.
+¡Buen provecho! {¡Que aproveche!} | Enjoy your meal!
+Está muy rico. {Está muy bueno.} | It's delicious.
+La cuenta, por favor. | The check, please.
+¿Puedo pagar con tarjeta? | Can I pay by card?
+"""
+
+[[topics]]
+title = "Getting around"
+phrases = """
+¿Dónde está la estación? | Where is the station?
+¿Cómo llego al centro? | How do I get downtown?
+¿Está lejos? | Is it far?
+¿Se puede ir a pie? | Can I walk there?
+A la izquierda. | To the left.
+A la derecha. | To the right.
+Todo derecho. {Todo recto.} | Straight ahead.
+Un boleto para …, por favor. {Un billete para …, por favor.} | A ticket to …, please.
+Ida y vuelta, por favor. | Round trip, please.
+¿A qué hora sale? | What time does it leave?
+¿A qué hora llega? | What time does it arrive?
+¿Este autobús va a …? | Does this bus go to …?
+¿Me avisa cuando lleguemos? | Will you tell me when we get there?
+A esta dirección, por favor. | To this address, please.
+Aquí está bien, gracias. | Here is fine, thanks.
+Estoy perdido. / Estoy perdida. | I'm lost.
+"""
+
+[[topics]]
+title = "At the hotel"
+phrases = """
+Tengo una reserva. | I have a reservation.
+¿Tiene una habitación libre? | Do you have a room available?
+Para dos noches. | For two nights.
+¿El desayuno está incluido? | Is breakfast included?
+¿Cuál es la contraseña del wifi? | What's the wifi password?
+No hay agua caliente. | There's no hot water.
+El aire acondicionado no funciona. | The air conditioning doesn't work.
+¿Puede limpiar la habitación? | Could you clean the room?
+¿A qué hora hay que salir? | What time is checkout?
+¿Puedo dejar aquí la maleta? | Can I leave my suitcase here?
+¿Puede llamar un taxi? | Could you call a taxi?
+"""
+
+[[topics]]
+title = "Shopping and money"
+phrases = """
+Solo estoy mirando, gracias. | I'm just looking, thanks.
+¿Tiene una talla más grande? | Do you have a larger size?
+¿Me lo puedo probar? | Can I try it on?
+Es muy caro. | It's very expensive.
+Me lo llevo. | I'll take it.
+¿Tiene algo más barato? | Do you have something cheaper?
+¿Me da una bolsa? | Could I have a bag?
+El recibo, por favor. | The receipt, please.
+¿Dónde hay un cajero automático? | Where is there an ATM?
+¿Tiene cambio? | Do you have change?
+¿A qué hora cierran? | What time do you close?
+Quisiera devolver esto. | I'd like to return this.
+"""
+
+[[topics]]
+title = "Health"
+phrases = """
+Me siento mal. | I feel ill.
+Me duele aquí. | It hurts here.
+Necesito un médico. | I need a doctor.
+¿Dónde hay una farmacia? | Where is there a pharmacy?
+Tengo fiebre. | I have a fever.
+Tengo diarrea. | I have diarrhea.
+Estoy embarazada. | I'm pregnant.
+Tomo este medicamento. | I take this medicine.
+Soy diabético. / Soy diabética. | I'm diabetic.
+¿Cuántas veces al día? | How many times a day?
+Tengo seguro médico. | I have health insurance.
+Estoy mareado. / Estoy mareada. | I feel dizzy.
+"""
+
+[[topics]]
+title = "Emergencies"
+phrases = """
+¡Ayuda! | Help!
+¡Llame a una ambulancia! | Call an ambulance!
+¡Llame a la policía! | Call the police!
+¡Fuego! | Fire!
+Es una emergencia. | It's an emergency.
+Me robaron el bolso. {Me han robado el bolso.} | My bag was stolen.
+Perdí mi pasaporte. {He perdido mi pasaporte.} | I lost my passport.
+¿Dónde está la embajada? | Where is the embassy?
+Hubo un accidente. {Ha habido un accidente.} | There has been an accident.
+¡Déjeme en paz! | Leave me alone!
+Busco a mi hijo. | I'm looking for my son.
+Busco a mi hija. | I'm looking for my daughter.
+¿Me presta su teléfono? {¿Me deja su teléfono?} | May I use your phone?
+"""
+
+[[topics]]
+title = "Making friends"
+phrases = """
+¿De dónde eres? | Where are you from?
+¿Cómo te llamas? | What's your name?
+¿A qué te dedicas? | What do you do?
+¿Vienes mucho por aquí? | Do you come here often?
+¿Quieres tomar algo? | Would you like a drink?
+Me encanta esta canción. | I love this song.
+¿Me das tu número? | Can I have your number?
+¿Nos vemos mañana? | Shall we meet tomorrow?
+Lo pasé muy bien. {Lo he pasado muy bien.} | I had a great time.
+Eres muy amable. | You're very kind.
+Me tengo que ir. | I have to go.
+¡Salud! | Cheers!
+"""
+
+[[topics]]
+title = "Small answers"
+phrases = """
+Claro. | Of course.
+Está bien. {Vale.} | OK.
+Tal vez. | Maybe.
+No, gracias. | No, thank you.
+De nada. | You're welcome.
+No pasa nada. | No problem.
+¡Qué bueno! {¡Qué bien!} | How nice!
+Lo siento. | I'm sorry.
+Yo también. | Me too.
+Depende. | It depends.
+¿De verdad? | Really?
+Con permiso. | Excuse me. (to get past)
+"""
+
+[[topics]]
+title = "Time and plans"
+phrases = """
+¿Qué hora es? | What time is it?
+Son las tres. | It's three o'clock.
+Hoy. | Today.
+Mañana. | Tomorrow.
+Ayer. | Yesterday.
+Esta noche. | Tonight.
+¿Cuándo abre? | When does it open?
+Llego tarde. | I'm running late.
+En media hora. | In half an hour.
+¿Está abierto? | Is it open?
+¿Hay que reservar? | Do I need to book?
+Dos entradas, por favor. | Two tickets, please. (museum, show)
+¿Puedo tomar una foto? {¿Puedo hacer una foto?} | May I take a photo?
+Volveré. | I'll be back.
+"""

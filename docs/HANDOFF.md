@@ -1,9 +1,9 @@
 # LanguageMaster: handoff for a new session
 
 Read this first in a new chat, then the two or three docs it names for your task. Repo: `xavimurtagh/LanguageMaster`.
-**The newest work is on two branches** (30 Dec 2026): `project/cool-ramanujan-17igmr` (the Japanese review and the answer checker; it
-includes everything up to Spanish unit 19) and `project/wonderful-turing-k6hea3` (Spanish, may have moved on). Merge both into yours first,
-and tell the owner which branch holds the newest work. No pull request unless asked. Last updated 30 Dec 2026.
+**The newest work is on two branches** (31 Dec 2026): `project/cool-ramanujan-17igmr` (the master plan, the Japanese review, the voices; it
+includes everything up to Spanish unit 22) and `project/wonderful-turing-k6hea3` (Spanish, may have moved on). Merge both into yours first,
+and tell the owner which branch holds the newest work. No pull request unless asked. Last updated 31 Dec 2026.
 
 ## Now
 1. **The owner is testing** unit 5 against unit 6 with five people (`METHOD_TEST.md`). Ask for the score sheet and decide with
@@ -12,6 +12,10 @@ and tell the owner which branch holds the newest work. No pull request unless as
 3. **Decided:** Mono helps everyone. People who know a bit but are stuck are a target too, **not instead of beginners**
    (`FLUENCY.md`). After the test, take turns: a step for beginners (`METHOD.md`), a step for people who are stuck. The first
    of those is a two-week trial of Kai by voice message.
+
+4. **What comes after is planned:** `docs/MASTER_PLAN.md` (read it before adding anything) and `backend/plan/` (every unit from es-23 and
+   ja-15 to 54, word packs, stories, phrasebooks). Start a unit with `scripts/plan.py brief es-23`, then `new es-23`. A new Spanish or
+   Japanese unit should follow the plan, or change it.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
@@ -40,7 +44,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
 - **No paid per-token AI API.** Everything is open-source and self-hosted: Qwen3 via llama.cpp, faster-whisper, Kokoro TTS.
 
 ## Where it stands (all working, tests pass)
-- **Learn path** (`/`, home): 17 kana sets, then **22 Spanish and 14 Japanese units, A1 to A2**, with 54 kanji shown with furigana.
+- **Learn path** (`/`, home): 17 kana sets, then **22 Spanish and 14 Japanese units, A1 to A2**, with 65 kanji shown with furigana.
   - Each unit has 5 lessons: words ×2, grammar, phrases, conversation.
   - Exercise types: choose (meaning, word, listening, gap-fill), tiles, type, speak.
   - Typed answers are checked kindly ("almost" for accents, long vowels, particles and typos; kana, kanji or romaji accepted; Spanish digits accepted).
@@ -87,7 +91,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
   - Check with `npx tsc --noEmit && npm run build`.
 - **Browser checks** (`frontend/e2e/`): one script per feature, run by `run.sh` against three servers with made-up voices.
 - **Lines to read or review:** `scripts/content_sheet.py` prints any unit, story or course as plain text.
-- **Docs:** `README.md`, `docs/PROJECT_PLAN.md` (research and roadmap), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.
+- **Docs:** `README.md`, `docs/MASTER_PLAN.md` (what comes next), `docs/PROJECT_PLAN.md` (the first research), `docs/REAL_MODELS.md`, `docs/DEPLOY.md`, `docs/ADD_A_LANGUAGE.md`.
 
 ## How to add content (the cheap, high-value work)
 - Copy an existing unit TOML. Each unit has:
@@ -113,7 +117,8 @@ and tell the owner which branch holds the newest work. No pull request unless as
 ## What I learnt (avoid repeating mistakes)
 - **Content quality is the product.** Write, then have a *separate* proofreader pass.
   - The most common bugs: gap-fills with two right answers; missing `accept` variants; words used before they're taught.
-- **The furigana engine can be wrong in context.** Known cases are fixed: 何時, 十分 after 時, 富士山, kana numbers. Always dump the readings for new Japanese text.
+- **The furigana engine can be wrong in context.** Known cases are fixed: 何時, 十分 after 時, 富士山, kana numbers. Always dump the readings for new Japanese text, and run
+  `scripts/check_voice.py`: it compares what the voice will say with what the lessons show.
 - **Generate audio with real TTS and transcribe it with Whisper** to catch content and checker bugs; that's how the digits and 富士山 issues were found.
 - **Test fixtures:**
   - clients must call `/api/auth/me` first

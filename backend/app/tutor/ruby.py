@@ -35,6 +35,19 @@ _COMPOUNDS = {
     "一日中": "いちにちじゅう",
     "一年中": "いちねんじゅう",
     "一晩中": "ひとばんじゅう",
+    "この間": "このあいだ",
+    "いつの間にか": "いつのまにか",
+    "避難所": "ひなんじょ",
+    "野菜不足": "やさいぶそく",
+    "第一話": "だいいちわ",
+    "一泊": "いっぱく",
+    "搭乗口": "とうじょうぐち",
+    "川沿い": "かわぞい",
+    "一目惚れ": "ひとめぼれ",
+    "日焼け止め": "ひやけどめ",
+    **{f"{day}間": f"{said}かん" for day, said in {
+        "二日": "ふつか", "三日": "みっか", "四日": "よっか", "五日": "いつか", "六日": "むいか",
+        "七日": "なのか", "八日": "ようか", "九日": "ここのか", "十日": "とおか"}.items()},
 }
 # Single words where the dictionary's pick is rarer than everyday usage.
 READING_OVERRIDES = {
@@ -42,6 +55,13 @@ READING_OVERRIDES = {
     # The dictionary prefers いつ ("when"); in learner text 何時 is "what time".
     "何時": "なんじ",
     "富士山": "ふじさん",
+    "表側": "おもてがわ",
+    "深い": "ふかい",
+    "箱": "はこ",
+    "鶏肉": "とりにく",
+    "数日間": "すうにちかん",
+    "言う": "いう",
+    "辛い": "からい",  # spicy; つらい is mostly written in kana
 }
 # 何 is なに before these particles, なん elsewhere.
 _NANI_BEFORE = {"を", "が", "も", "か", "に"}
@@ -139,8 +159,29 @@ _KANA_NUMBER_RE = re.compile(
 )
 
 
+# One spelling, two words: which is meant depends on what stands just before it.
+# (written, after one of these, the dictionary's reading, the right one)
+_BY_CONTEXT = (
+    ("降", ("雨", "雪", "あめ", "ゆき"), "お", "ふ"),  # 雨が降ります, but バスを降ります
+    ("描", ("絵", "え"), "えが", "か"),  # 絵を描きます
+)
+
+
+def _read_by_context(units: list[_Unit]) -> None:
+    for i, unit in enumerate(units):
+        if unit.surface == "間":  # 日本に いる 間に, "while"; 間もなく and 時間 are other words
+            before = next((u for u in reversed(units[:i]) if u.surface.strip()), None)
+            if before and (before.pos in ("動詞", "助動詞", "形容詞") or before.surface == "の"):
+                unit.kana = "あいだ"
+        for start, before, wrong, right in _BY_CONTEXT:
+            near = {u.surface for u in units[max(0, i - 4):i]}
+            if unit.surface.startswith(start) and (unit.kana or "").startswith(wrong) and near & set(before):
+                unit.kana = right + unit.kana[len(wrong):]
+
+
 def _tokenize(text: str) -> list[_Unit]:
     units = _tokenize_raw(text)
+    _read_by_context(units)
     spans = [(m.start(), m.end()) for m in _KANA_NUMBER_RE.finditer(text)]
     if not spans:
         return units
@@ -183,7 +224,7 @@ def _merge_compounds(units: list[_Unit]) -> list[_Unit]:
     out: list[_Unit] = []
     i = 0
     while i < len(units):
-        for size in (4, 3, 2):
+        for size in (5, 4, 3, 2):
             joined = "".join(u.surface for u in units[i : i + size])
             if len(units[i : i + size]) == size and joined in _COMPOUNDS:
                 out.append(_Unit(joined, _COMPOUNDS[joined], "名詞", fixed=True))

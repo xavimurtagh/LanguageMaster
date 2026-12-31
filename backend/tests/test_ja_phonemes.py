@@ -22,6 +22,11 @@ KOKORO_JA_SYMBOLS = set("abdefhijkmnoprstuvwzɕɡɨɯɲɴɸɾʔʥʦʨʣʲβçŋ�
         ("三本", "saɴ boɴ"),
         ("一分", "iʔpɯɴ"),
         ("お母さん", "okaːsaɴ"),
+        ("これは いちまん円です。", "koɾe βa iʨi maɴeɴ desɨ."),  # not まる, "circle"
+        ("ノ", "no"),  # was silent
+        ("怒り", "ikaɾʲi"),  # the noun
+        ("怒ります", "okoɾʲimasɨ"),  # and the verb
+        ("丈夫", "ʥoːbɯ"),  # not じょうふ
         ("べんきょう", "beŋkʲoː"),  # ん assimilates before k
         ("何ですか", "naɴ desɨ ka"),
         ("何時ですか", "naɲʥi desɨ ka"),
@@ -46,3 +51,14 @@ def test_every_symbol_is_in_kokoro_vocab():
 
 def test_empty_text():
     assert japanese_phonemes("") == ""
+
+
+def test_the_voice_reads_what_the_lessons_show():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import check_voice
+
+    wrong = [w for w in check_voice.misread(check_voice.texts())]
+    assert not wrong, wrong[:5]

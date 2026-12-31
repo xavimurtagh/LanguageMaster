@@ -1,0 +1,1522 @@
+# The Japanese units still to be written: 15 to 30 finish A2, 31 to 54 are B1 in three seasons of eight episodes.
+# Words: "written | reading | meaning" with every kanji the word normally has; scripts/plan.py shows each one in kana until
+# its kanji have been taught. Phrases: "Japanese | English", spaced like the course. Read plan/README.md first.
+# A draft by Claude, checked by machine (scripts/plan.py check), not read by a native speaker.
+
+[[units]]
+id = "ja-15"
+level = "A2"
+title = "朝の したく"
+title_en = "Getting ready in the morning"
+can_do = "Tell your morning step by step"
+grammar = ["〜て、〜て、〜 - one thing after another", "〜てから - after doing"]
+kanji = "朝昼夜毎起帰着服顔洗早始終"
+words = """
+朝ごはん | あさごはん | breakfast
+昼ごはん | ひるごはん | lunch
+晩ごはん | ばんごはん | dinner
+シャワーを 浴びます | シャワーを あびます | to take a shower
+服 | ふく | clothes
+着ます | きます | to put on, to wear
+顔 | かお | face
+洗います | あらいます | to wash
+歯 | は | tooth
+磨きます | みがきます | to brush, to polish
+始まります | はじまります | to begin
+終わります | おわります | to end
+"""
+phrases = """
+朝 起きて、顔を 洗って、服を 着ます。 | I get up, wash my face and get dressed.
+朝ごはんを 食べてから、かいしゃへ 行きます。 | After eating breakfast I go to work.
+しごとは 何時に 終わりますか。 | What time does work finish?
+毎朝 シャワーを 浴びます。 | I take a shower every morning.
+"""
+story = "Ken oversleeps and does everything in the wrong order: shoes before trousers, coffee before cup. He runs to the station. It is Sunday."
+mission = "Ken's morning must fit into 20 minutes. Tell him what to do first, next and last; he always wants breakfast first."
+culture = "The bath belongs to the evening, and you wash before you get in."
+back = ["times with に (ja-05)", "the て-form (ja-10)"]
+
+[[units]]
+id = "ja-16"
+level = "A2"
+title = "わたしの 家族"
+title_en = "My family"
+can_do = "Talk about your family and ask about someone else's"
+grammar = ["父 or お父さん - my father, your father", "〜くて、〜で - joining descriptions"]
+kanji = "家族父母兄姉弟妹子男女私"
+words = """
+家族 | かぞく | family
+父 | ちち | my father
+母 | はは | my mother
+お父さん | おとうさん | (someone's) father; Dad
+お母さん | おかあさん | (someone's) mother; Mom
+兄 | あに | my older brother
+姉 | あね | my older sister
+弟 | おとうと | younger brother
+妹 | いもうと | younger sister
+子ども | こども | child
+若い | わかい | young
+優しい | やさしい | kind, gentle
+"""
+phrases = """
+何人 家族ですか。 | How many people are in your family?
+母は 優しくて、おもしろい 人です。 | My mother is kind and funny.
+お姉さんは 何を していますか。 | What does your older sister do?
+弟が 二人 います。 | I have two younger brothers.
+"""
+story = "Yumi shows Ana a family photo. Ana compliments her on her younger sister. It is her mother."
+mission = "Meet Yumi's parents at the door: the right word for your family and for theirs, and one compliment."
+culture = "Inside and outside (うち and そと): humble words for your own, polite ones for others."
+back = ["counting people", "い- and な-adjectives (ja-07)"]
+
+[[units]]
+id = "ja-17"
+level = "A2"
+title = "どう しましたか"
+title_en = "What's the matter?"
+can_do = "Say what hurts and follow a doctor's advice"
+grammar = ["〜んです - explaining", "〜ないで ください - please don't"]
+kanji = "体頭薬熱病院医者目口手足"
+words = """
+頭 | あたま | head
+お腹 | おなか | stomach, belly
+痛い | いたい | painful
+薬 | くすり | medicine
+熱 | ねつ | fever
+風邪を ひきます | かぜを ひきます | to catch a cold
+病気 | びょうき | illness; ill
+病院 | びょういん | hospital
+医者 | いしゃ | doctor
+体 | からだ | body
+大丈夫 | だいじょうぶ | all right, OK
+お大事に | おだいじに | take care, get well soon
+"""
+phrases = """
+どう しましたか。 | What's the matter?
+頭が 痛いんです。 | I have a headache.
+今日は お風呂に 入らないで ください。 | Please don't take a bath today.
+もう 大丈夫です。 | I'm fine now.
+"""
+story = "Mr Tanaka says he is ill, but only when the big meeting starts. The doctor finds nothing. His stomach is full of Ana's sweets."
+mission = "At the clinic: explain your symptoms, understand when to take the medicine and what not to do."
+culture = "Masks, clinics instead of hospitals, and why you say お大事に."
+back = ["が with feelings (ja-07)", "〜て ください (ja-10)"]
+
+[[units]]
+id = "ja-18"
+level = "A2"
+title = "しなければ なりません"
+title_en = "I have to"
+can_do = "Say what you have to do and what you don't have to do"
+grammar = ["〜なければ なりません - must", "〜なくても いいです - no need to"]
+kanji = "仕事勉強宿題試験漢字図校館"
+words = """
+仕事 | しごと | work, job
+勉強します | べんきょうします | to study
+宿題 | しゅくだい | homework
+試験 | しけん | exam
+漢字 | かんじ | kanji
+図書館 | としょかん | library
+難しい | むずかしい | difficult
+大切 | たいせつ | important, precious
+急ぎます | いそぎます | to hurry
+払います | はらいます | to pay
+覚えます | おぼえます | to memorize, to remember
+もちろん | of course
+"""
+phrases = """
+あした 試験が あるので、勉強しなければ なりません。 | I have an exam tomorrow, so I have to study.
+急がなくても いいですよ。 | You don't have to hurry.
+漢字を 覚えるのは 難しいです。 | Memorizing kanji is difficult.
+もちろん、いいですよ。 | Of course, that's fine.
+"""
+story = "Yumi has an exam and a list of twenty things to do first. She cleans the whole flat. At midnight she opens the book: the exam was today."
+mission = "Help Yumi cut her list: what must she do today, what can wait, what needn't be done at all?"
+culture = "Exam season, lucky KitKats, and studying in family restaurants."
+back = ["permission (ja-11)", "the ない-form (ja-12)"]
+
+[[units]]
+id = "ja-19"
+level = "A2"
+title = "プレゼントを あげます"
+title_en = "Giving presents"
+can_do = "Talk about giving and getting, and buy a present"
+grammar = ["あげます・くれます - to give: away from me, or to me", "もらいます - to get from someone"]
+kanji = "花紙計店買売去年色赤青黒"
+words = """
+あげます | to give (to someone)
+くれます | to give (to me)
+もらいます | to receive
+誕生日 | たんじょうび | birthday
+花 | はな | flower
+手紙 | てがみ | letter
+時計 | とけい | clock, watch
+店 | みせ | shop
+買います | かいます | to buy
+売ります | うります | to sell
+去年 | きょねん | last year
+嬉しい | うれしい | happy, glad
+"""
+phrases = """
+友だちが この 時計を くれました。 | My friend gave me this watch.
+母に 花を あげました。 | I gave my mother flowers.
+だれに もらいましたか。 | Who did you get it from?
+とても 嬉しいです。 | I'm very happy.
+"""
+story = "Ken gets a tin of biscuits, gives it to Yumi, who gives it to Mr Tanaka, who gives it to Ana, who gives it to Ken for his birthday."
+mission = "Buy a present for Mr Tanaka with 2,000 yen. The shop asks what colour, for whom, and whether to wrap it."
+culture = "Gifts: with both hands, 「つまらない ものですが」, and not opened at once."
+back = ["counting (ja-08)", "prices (ja-04)"]
+
+[[units]]
+id = "ja-20"
+level = "A2"
+title = "手伝って もらいました"
+title_en = "They helped me"
+can_do = "Ask for help, offer it, and say who helped you"
+grammar = ["〜て くれます・〜て もらいます - doing something for me", "〜て あげます・〜ましょうか - doing it for someone, offering"]
+kanji = "部屋荷物運貸借教重軽親切"
+words = """
+引っ越します | ひっこします | to move house
+部屋 | へや | room
+荷物 | にもつ | luggage, boxes
+運びます | はこびます | to carry
+貸します | かします | to lend
+借ります | かります | to borrow
+手伝います | てつだいます | to help
+教えます | おしえます | to teach, to tell
+重い | おもい | heavy
+軽い | かるい | light (not heavy)
+親切 | しんせつ | kind, helpful
+助かります | たすかります | that helps, I'm saved
+"""
+phrases = """
+荷物を 運んで くれませんか。 | Would you carry the boxes for me?
+持ちましょうか。 | Shall I carry it?
+友だちに 手伝って もらいました。 | My friends helped me.
+ありがとうございます。助かります。 | Thank you, that's a great help.
+"""
+story = "Ana moves house. Everyone comes to help. The heaviest box, which three people carry up five floors, belongs to the neighbour."
+mission = "Moving day: get three people to help with three things, each asked in a different way (friend, neighbour, boss)."
+culture = "Greeting the new neighbours with a small present; noodles on moving day (引っ越し そば)."
+back = ["giving (ja-19)", "〜て ください (ja-10)"]
+
+[[units]]
+id = "ja-21"
+level = "A2"
+title = "歌えますか"
+title_en = "Can you sing?"
+can_do = "Say what you can and can't do, and praise others"
+grammar = ["The can-form: 話せます・食べられます", "〜ことが できます; 上手・下手"]
+kanji = "歌走料理作使習少全然音楽"
+words = """
+歌います | うたいます | to sing
+弾きます | ひきます | to play (piano, guitar)
+走ります | はしります | to run
+料理 | りょうり | cooking, dish
+作ります | つくります | to make
+使います | つかいます | to use
+習います | ならいます | to learn (from someone)
+上手 | じょうず | good at
+下手 | へた | bad at
+少し | すこし | a little
+全然 | ぜんぜん | not at all
+音楽 | おんがく | music
+"""
+phrases = """
+日本語が 少し 話せます。 | I can speak a little Japanese.
+漢字は 全然 読めません。 | I can't read kanji at all.
+歌が 上手ですね。 | You sing well!
+はしを 使う ことが できますか。 | Can you use chopsticks?
+"""
+story = "Karaoke. Mr Tanaka says he can't sing at all. He takes the microphone, and nobody else gets it back until the last train."
+mission = "The school festival needs people: ask three friends what they can do, and give everyone a job they can manage."
+culture = "「いいえ、まだまだです」: how to take a compliment, and karaoke in private rooms."
+back = ["すき (ja-07)", "the plain form (ja-12)"]
+
+[[units]]
+id = "ja-22"
+level = "A2"
+title = "何と 言っていましたか"
+title_en = "What did they say?"
+can_do = "Pass on what someone said, and ask what words mean"
+grammar = ["〜と 言っていました - they said that…", "〜という 意味です - it means…"]
+kanji = "言語英意味質問答説明会外国"
+words = """
+言います | いいます | to say
+会います | あいます | to meet
+電話 | でんわ | telephone
+意味 | いみ | meaning
+言葉 | ことば | word, language
+英語 | えいご | English (language)
+質問 | しつもん | question
+答えます | こたえます | to answer
+説明します | せつめいします | to explain
+伝えます | つたえます | to pass on, to tell
+約束 | やくそく | promise, appointment
+外国人 | がいこくじん | foreigner
+"""
+phrases = """
+田中さんは 来ないと 言っていました。 | Mr Tanaka said he isn't coming.
+この 言葉は どういう 意味ですか。 | What does this word mean?
+伝えて ください。 | Please pass it on.
+質問が あります。 | I have a question.
+"""
+story = "Mr Tanaka phones: \"I'll be ten minutes late.\" By the time the message has gone through Ken, Yumi and Ana, he has moved to Osaka."
+mission = "Take a phone message for Mr Tanaka: who, when, and one number you have to ask for twice."
+culture = "「ちょっと…」: what it means when a sentence isn't finished."
+back = ["思います (ja-12)", "〜ています (ja-10)"]
+
+[[units]]
+id = "ja-23"
+level = "A2"
+title = "もし 雨が 降ったら"
+title_en = "If it rains"
+can_do = "Talk about the weather and make plans that depend on it"
+grammar = ["〜たら - if, when", "〜ば - if (and what would be good)"]
+kanji = "風雪春夏秋冬空海公園暑寒止"
+words = """
+もし | if
+降ります | ふります | to fall (rain, snow)
+晴れます | はれます | to clear up, to be sunny
+雪 | ゆき | snow
+風 | かぜ | wind
+空 | そら | sky
+春 | はる | spring
+秋 | あき | autumn
+公園 | こうえん | park
+中止 | ちゅうし | called off
+暖かい | あたたかい | warm
+涼しい | すずしい | cool
+"""
+phrases = """
+もし 雨が 降ったら、中止です。 | If it rains, it's called off.
+晴れたら、公園へ 行きましょう。 | If it's sunny, let's go to the park.
+春に なったら、花を 見に 行きたいです。 | When spring comes I want to go and see the flowers.
+どう すれば いいですか。 | What should I do?
+"""
+story = "The hanami picnic is moved for rain, for wind and for cold. When they finally sit down there are no blossoms left, and it is the best picnic ever."
+mission = "Plan the picnic with Ken: for sun, for rain, and for the case that the good places are taken."
+culture = "Four seasons, the cherry blossom forecast, and a letter that begins with the weather."
+back = ["weather (ja-14)", "〜ましょう (ja-09)"]
+
+[[units]]
+id = "ja-24"
+level = "A2"
+title = "旅行の 計画"
+title_en = "Planning a trip"
+can_do = "Plan and book a trip, and say what you intend to do"
+grammar = ["〜つもりです・〜予定です - I intend to, it's planned", "〜(よ)うと 思っています - I'm thinking of"]
+kanji = "旅駅乗地予約画飛機決定遠近"
+words = """
+計画 | けいかく | plan
+予約します | よやくします | to book
+駅 | えき | station
+飛行機 | ひこうき | plane
+乗ります | のります | to get on, to ride
+着きます | つきます | to arrive
+切符 | きっぷ | ticket
+地図 | ちず | map
+泊まります | とまります | to stay (overnight)
+決めます | きめます | to decide
+遠い | とおい | far
+近い | ちかい | near
+"""
+phrases = """
+きょうとに 二日 泊まる つもりです。 | I intend to stay in Kyoto for two days.
+電車で 行こうと 思っています。 | I'm thinking of going by train.
+予約したいんですが… | I'd like to make a booking…
+駅から 近いですか。 | Is it near the station?
+"""
+story = "Ana and Yumi plan a trip to Kyoto down to the minute. The train leaves on the minute, too. They are on the platform opposite."
+mission = "Book a room by phone: two nights, near the station, no smoking. They are full on one of the nights."
+culture = "Trains to the minute, station lunches (駅弁), and shoes off at the inn."
+back = ["places with へ (ja-05)", "〜たいです (ja-13)"]
+
+[[units]]
+id = "ja-25"
+level = "A2"
+title = "なくして しまいました"
+title_en = "I've lost it"
+can_do = "Say what went wrong, and get help"
+grammar = ["〜て しまいました - oh no, it happened", "〜とき - when"]
+kanji = "忘落困道交番遅持待度座悪"
+words = """
+忘れます | わすれます | to forget
+無くします | なくします | to lose
+落とします | おとします | to drop
+財布 | さいふ | wallet
+鍵 | かぎ | key
+交番 | こうばん | police box
+見つかります | みつかります | to be found
+困ります | こまります | to be in trouble
+遅れます | おくれます | to be late
+道 | みち | road, way
+迷います | まよいます | to get lost
+持ちます | もちます | to hold, to have
+"""
+phrases = """
+財布を 落として しまいました。 | I've dropped my wallet.
+道に 迷った とき、交番で 聞きました。 | When I got lost, I asked at the police box.
+すみません、遅れます。 | Sorry, I'll be late.
+困ったなあ。 | Oh dear, what now?
+"""
+story = "Ana leaves her bag on the train. She fills in a form, describes everything, and three stations later it is waiting for her with a note: \"You also forgot your umbrella.\""
+mission = "At the lost property office: what, where, when, what colour. They bring you three bags."
+culture = "Lost things come back: police boxes and station offices."
+back = ["〜ています (ja-10)", "colors (ja-08)"]
+
+[[units]]
+id = "ja-26"
+level = "A2"
+title = "おいしそうですね"
+title_en = "That looks delicious"
+can_do = "Say how things look and what is likely"
+grammar = ["〜そうです - it looks…", "〜でしょう・〜かもしれません - probably, maybe"]
+kanji = "元悲眠忙疲笑泣心配当写真"
+words = """
+元気 | げんき | well, lively
+楽しい | たのしい | fun, enjoyable
+悲しい | かなしい | sad
+眠い | ねむい | sleepy
+忙しい | いそがしい | busy
+疲れます | つかれます | to get tired
+笑います | わらいます | to laugh
+泣きます | なきます | to cry
+心配 | しんぱい | worry
+甘い | あまい | sweet
+辛い | からい | spicy
+きっと | surely
+"""
+phrases = """
+おいしそうですね。 | That looks delicious.
+忙しそうですね。大丈夫ですか。 | You look busy. Are you all right?
+あしたは 寒いかもしれません。 | It may be cold tomorrow.
+心配しないで ください。 | Please don't worry.
+"""
+story = "Yumi is crying in the café. Ken and Ana whisper what could have happened, each guess worse than the last. She is cutting onions for the owner."
+mission = "Read three faces: say how they look, ask kindly, and find out that you were wrong about one."
+culture = "Reading the air (空気を 読む), and food that is praised before it is eaten."
+back = ["〜と 思います (ja-12)", "adjectives (ja-07)"]
+
+[[units]]
+id = "ja-27"
+level = "A2"
+title = "ごはんの 前に"
+title_en = "Before dinner"
+can_do = "Describe an ordinary day at home: before, after and at the same time"
+grammar = ["〜前に・〜あとで - before, after", "〜ながら - while"]
+kanji = "歩聞組消開閉窓最夕方午週"
+words = """
+散歩します | さんぽします | to go for a walk
+新聞 | しんぶん | newspaper
+番組 | ばんぐみ | TV show, program
+電気 | でんき | light, electricity
+付けます | つけます | to turn on
+消します | けします | to turn off
+窓 | まど | window
+開けます | あけます | to open
+閉めます | しめます | to close
+夕方 | ゆうがた | early evening
+最近 | さいきん | recently
+ずっと | all the time, the whole time
+"""
+phrases = """
+寝る 前に、電気を 消します。 | I turn off the light before going to bed.
+音楽を 聞きながら 走ります。 | I run while listening to music.
+ごはんの あとで 散歩しませんか。 | Shall we go for a walk after dinner?
+窓を 開けても いいですか。 | May I open the window?
+"""
+story = "Mr Tanaka walks his dog every evening at six. One day the dog walks alone, at six, the whole usual way, and is given something at every shop."
+mission = "Look after the dog for a day: repeat back what comes before what. Mr Tanaka changes one thing at the end."
+culture = "The five o'clock melody in Japanese towns."
+back = ["time (ja-05)", "〜てから (ja-15)"]
+
+[[units]]
+id = "ja-28"
+level = "A2"
+title = "ここは 生まれた 町です"
+title_en = "The town where I was born"
+can_do = "Describe places, people and things with a whole sentence"
+grammar = ["きのう 買った 本 - the book I bought yesterday", "〜のが すきです・〜のは - doing as a thing"]
+kanji = "町村有名場所建橋住知集絵映"
+words = """
+生まれます | うまれます | to be born
+町 | まち | town
+村 | むら | village
+有名 | ゆうめい | famous
+場所 | ばしょ | place
+建物 | たてもの | building
+橋 | はし | bridge
+小説 | しょうせつ | novel
+趣味 | しゅみ | hobby
+集めます | あつめます | to collect
+絵 | え | picture, painting
+映画館 | えいがかん | movie theater
+"""
+phrases = """
+ここは 母が 生まれた 町です。 | This is the town where my mother was born.
+わたしが 作った ケーキです。 | It's a cake I made.
+絵を 見るのが すきです。 | I like looking at pictures.
+この 町で いちばん 有名な 場所は どこですか。 | What's the most famous place in this town?
+"""
+story = "Yumi shows Ana the town she grew up in. Every place is gone: the cinema is a car park, the shop a konbini. The old bridge is still there, with two names scratched into it."
+mission = "Find the right photo among six by asking: the house where…, the man who…"
+culture = "ふるさと: the home town people go back to in August and at New Year."
+back = ["the plain form (ja-12, ja-13)"]
+
+[[units]]
+id = "ja-29"
+level = "A2"
+title = "パーティーの 準備"
+title_en = "Getting ready for a party"
+can_do = "Prepare something together: try it, do it ahead, and not overdo it"
+grammar = ["〜て おきます・〜て みます - ahead of time; give it a try", "〜すぎます - too much"]
+kanji = "肉魚野菜台並呼酒牛茶飯鳥"
+words = """
+準備します | じゅんびします | to prepare
+台所 | だいどころ | kitchen
+冷蔵庫 | れいぞうこ | fridge
+肉 | にく | meat
+魚 | さかな | fish
+野菜 | やさい | vegetables
+卵 | たまご | egg
+味 | あじ | taste
+お酒 | おさけ | alcohol, sake
+足ります | たります | to be enough
+並べます | ならべます | to line up, to lay out
+呼びます | よびます | to call, to invite
+"""
+phrases = """
+飲み物を 冷蔵庫に 入れて おきました。 | I've put the drinks in the fridge.
+食べて みて ください。 | Please try it.
+作りすぎました。 | I made too much.
+お酒は 足りますか。 | Is there enough to drink?
+"""
+story = "A surprise party for Mr Tanaka. Everybody was asked to bring something. Everybody brought potato salad."
+mission = "Organise it: who brings what, what is done beforehand, and what to do with too much of something."
+culture = "Bringing food, splitting the bill (割り勘), and pouring for others."
+back = ["giving help (ja-20)", "food words (ja-05)"]
+
+[[units]]
+id = "ja-30"
+level = "A2"
+title = "話せるように なりました"
+title_en = "Now I can speak"
+can_do = "Talk about how you and things have changed, and about what comes next"
+grammar = ["〜く なります・〜に なります - to become", "〜ように なりました - now I can, now I do"]
+kanji = "夢将続変増卒業留世界自北南西"
+words = """
+夢 | ゆめ | dream
+将来 | しょうらい | the future
+続けます | つづけます | to continue
+辞めます | やめます | to quit
+変わります | かわります | to change
+増えます | ふえます | to increase
+思い出 | おもいで | memory
+卒業します | そつぎょうします | to graduate
+留学します | りゅうがくします | to study abroad
+世界 | せかい | world
+自分 | じぶん | oneself
+だんだん | little by little
+"""
+phrases = """
+日本語が 話せるように なりました。 | I can speak Japanese now.
+だんだん 暖かく なりました。 | It has gradually got warmer.
+将来、自分の 店を 持ちたいです。 | In the future I want to have my own shop.
+いい 思い出に なりました。 | It has become a good memory.
+"""
+story = "One year after ja-01, the same bench and the same people. Ana hears what everyone will do next. Yumi's grandmother needs help at her inn by the sea this summer."
+mission = "Meet Mr Tanaka as on the first day, with no help on the screen: he asks what has changed."
+culture = "April: when school, work and everything else begins."
+back = ["everything since ja-01"]
+
+# --- B1, season one: 「海の 民宿」. A summer at the small inn of Yumi's grandmother, where there may not be another. ---
+
+[[units]]
+id = "ja-31"
+level = "B1"
+title = "犬に 起こされました"
+title_en = "Woken up by the dog"
+can_do = "Say what happened to you, and how you took it"
+grammar = ["〜(ら)れます - it was done; it was done to me", "〜に よって - by whom"]
+kanji = "民経団客岸頼波布踏誘長社間立多"
+words = """
+民宿 | みんしゅく | family-run inn
+海岸 | かいがん | coast
+波 | なみ | wave
+祖母 | そぼ | my grandmother
+祖父 | そふ | my grandfather
+起こします | おこします | to wake (someone)
+叱ります | しかります | to scold
+褒めます | ほめます | to praise
+頼みます | たのみます | to ask (a favor), to order
+誘います | さそいます | to invite
+盗みます | ぬすみます | to steal
+踏みます | ふみます | to step on
+笑顔 | えがお | smiling face
+お客さん | おきゃくさん | guest, customer
+布団 | ふとん | futon
+畳 | たたみ | tatami mat
+昔 | むかし | long ago
+建てます | たてます | to build
+経験 | けいけん | experience
+驚きます | おどろきます | to be surprised
+"""
+phrases = """
+犬に 起こされました。 | I was woken up by the dog.
+この 民宿は 百年前に 建てられました。 | This inn was built a hundred years ago.
+おばあさんに 褒められて、嬉しかったです。 | I was happy to be praised by her grandmother.
+友だちに 誘われました。 | A friend invited me.
+"""
+story = "First morning at the inn: Ana is woken by a dog, licked by the dog, robbed of her breakfast by the dog, and praised by grandmother for getting up early."
+mission = "Everything has gone wrong on day one. Tell Yumi, and end on something good."
+culture = "民宿 and 旅館: the difference, and what \"like family\" means there."
+back = ["〜て しまいました (ja-25)"]
+
+[[units]]
+id = "ja-32"
+level = "B1"
+title = "手伝わせて ください"
+title_en = "Please let me help"
+can_do = "Say who made whom do something, and ask to be allowed"
+grammar = ["〜(さ)せます - to make or let someone do", "〜させて ください - please let me"]
+kanji = "付初失役任敗除許厳順半発合員力"
+words = """
+掃除します | そうじします | to clean
+廊下 | ろうか | corridor
+庭 | にわ | garden
+風呂 | ふろ | bath
+拭きます | ふきます | to wipe
+片付けます | かたづけます | to tidy up
+任せます | まかせます | to leave it to (someone)
+許します | ゆるします | to allow, to forgive
+厳しい | きびしい | strict
+丁寧 | ていねい | polite, careful
+順番 | じゅんばん | order, turn
+最初 | さいしょ | the first, the beginning
+最後 | さいご | the last, the end
+練習します | れんしゅうします | to practice
+失敗します | しっぱいします | to fail
+慣れます | なれます | to get used to
+役に 立ちます | やくに たちます | to be useful
+決まり | きまり | rule
+お湯 | おゆ | hot water
+皿 | さら | plate
+"""
+phrases = """
+わたしにも 手伝わせて ください。 | Please let me help, too.
+祖母は 毎日 廊下を 拭かせます。 | Grandmother makes us wipe the corridor every day.
+この 仕事は 任せて ください。 | Leave this job to me.
+だんだん 慣れて きました。 | I'm gradually getting used to it.
+"""
+story = "Grandmother has rules for everything, even for folding a towel. Ken breaks four in one morning. She lets him do the fifth thing alone: talk to the guests."
+mission = "Get grandmother to let you do something important. She says no twice, politely."
+culture = "お風呂: the order of the bath, and why the water stays clean."
+back = ["〜て もいいですか (ja-11)", "〜なければ なりません (ja-18)"]
+
+[[units]]
+id = "ja-33"
+level = "B1"
+title = "早ければ 早いほど"
+title_en = "The sooner the better"
+can_do = "Give advice that depends on the situation"
+grammar = ["〜なら - if that's the case", "〜ば 〜ほど - the more… the more"]
+kanji = "内市案島光鮮景観港混動通不代同"
+words = """
+お勧め | おすすめ | recommendation
+勧めます | すすめます | to recommend
+景色 | けしき | view, scenery
+島 | しま | island
+船 | ふね | ship, boat
+港 | みなと | harbor
+釣り | つり | fishing
+新鮮 | しんせん | fresh
+地元 | じもと | local area
+観光客 | かんこうきゃく | tourist
+混みます | こみます | to get crowded
+空きます | すきます | to get empty
+市場 | いちば | market
+眺めます | ながめます | to gaze at
+晴れ | はれ | sunny weather
+暗い | くらい | dark
+明るい | あかるい | bright
+静か | しずか | quiet
+賑やか | にぎやか | lively
+案内します | あんないします | to show around
+"""
+phrases = """
+魚なら、この 店が いちばんです。 | If it's fish you want, this shop is the best.
+早ければ 早いほど いいです。 | The sooner the better.
+お勧めは 何ですか。 | What do you recommend?
+島まで 船で 案内します。 | I'll take you to the island by boat.
+"""
+story = "Each guest asks for \"the best view\". Grandmother sends all of them to different places. Ana follows one: it is the bench behind the inn."
+mission = "Three guests, three wishes, one afternoon: recommend, and give a reason each time."
+culture = "Local specialities, and why everybody brings some back."
+back = ["〜ば (ja-23)", "comparing (ja-14)"]
+
+[[units]]
+id = "ja-34"
+level = "B1"
+title = "お客さんが 来るように"
+title_en = "So that guests will come"
+can_do = "Say what something is for and what you are aiming at"
+grammar = ["〜ために - in order to, for the sake of", "〜ように - so that"]
+kanji = "成記用調法要的工考伝正文別主引"
+words = """
+目的 | もくてき | purpose
+方法 | ほうほう | method
+宣伝 | せんでん | advertising
+看板 | かんばん | signboard
+客 | きゃく | customer, guest
+減ります | へります | to decrease
+理由 | りゆう | reason
+必要 | ひつよう | necessary
+費用 | ひよう | cost
+貯金します | ちょきんします | to save money
+工夫 | くふう | a clever idea, ingenuity
+考えます | かんがえます | to think, to consider
+比べます | くらべます | to compare
+調べます | しらべます | to look up, to check
+記事 | きじ | article
+写真を 撮ります | しゃしんを とります | to take a photo
+目立ちます | めだちます | to stand out
+努力 | どりょく | effort
+成功します | せいこうします | to succeed
+助けます | たすけます | to help, to rescue
+"""
+phrases = """
+民宿を 続ける ために、お客さんが 必要です。 | To keep the inn going, we need guests.
+見えるように、大きく 書いて ください。 | Please write it big so people can see it.
+どんな 方法が ありますか。 | What ways are there?
+理由を 教えて ください。 | Please tell me the reason.
+"""
+story = "The inn has seven rooms and two guests. Ken makes a sign so big that it can be seen from the ferry. It falls on the only guest's car."
+mission = "Three ideas to bring guests: say what each one is for, what it costs, and choose."
+culture = "Empty villages, and young people who move back."
+back = ["〜と 思います (ja-12)", "plans (ja-24)"]
+
+[[units]]
+id = "ja-35"
+level = "B1"
+title = "そんな はずは ありません"
+title_en = "That can't be"
+can_do = "Say what should be true, and what someone ought to do"
+grammar = ["〜はずです - it should be", "〜べきです・〜た ほうが いいです - ought to, had better"]
+kanji = "相期直数確違談算銀限品送回進転"
+words = """
+確か | たしか | certain; if I remember right
+確かめます | たしかめます | to make sure
+間違えます | まちがえます | to make a mistake
+正しい | ただしい | correct
+計算 | けいさん | calculation
+数 | かず | number
+足りない | たりない | not enough
+借金 | しゃっきん | debt
+銀行 | ぎんこう | bank
+書類 | しょるい | documents
+封筒 | ふうとう | envelope
+届きます | とどきます | to arrive, to be delivered
+届けます | とどけます | to deliver
+期限 | きげん | deadline
+相談します | そうだんします | to ask for advice, to talk over
+正直 | しょうじき | honest
+嘘 | うそ | lie
+隠します | かくします | to hide
+怒ります | おこります | to get angry
+謝ります | あやまります | to apologize
+"""
+phrases = """
+そんな はずは ありません。 | That can't be right.
+もう 届いた はずです。 | It should have arrived by now.
+早く 相談した ほうが いいですよ。 | You'd better talk to someone soon.
+正直に 言うべきです。 | You should be honest.
+"""
+story = "Ana finds an envelope from the bank behind the clock, unopened. Grandmother says it can't be important. It is from last winter."
+mission = "Get grandmother to talk about the letter without making her feel ashamed."
+culture = "Not wanting to be a burden (迷惑を かけたくない)."
+back = ["advice with いい (ja-23)"]
+
+[[units]]
+id = "ja-36"
+level = "B1"
+title = "台風が 来るらしいです"
+title_en = "They say a typhoon is coming"
+can_do = "Tell how you know something: seen, heard or guessed"
+grammar = ["〜そうです・〜らしいです - I hear, apparently", "〜ようです・〜みたいです - it seems"]
+kanji = "報助流様難守警危激停首特以急産"
+words = """
+台風 | たいふう | typhoon
+天気予報 | てんきよほう | weather forecast
+警報 | けいほう | warning
+地震 | じしん | earthquake
+津波 | つなみ | tsunami
+避難します | ひなんします | to evacuate
+危ない | あぶない | dangerous
+安全 | あんぜん | safe
+停電 | ていでん | power cut
+懐中電灯 | かいちゅうでんとう | flashlight
+揺れます | ゆれます | to shake
+流れます | ながれます | to flow, to be washed away
+守ります | まもります | to protect, to keep (a rule)
+助け合います | たすけあいます | to help each other
+近所 | きんじょ | neighborhood
+噂 | うわさ | rumor
+様子 | ようす | state, how things look
+激しい | はげしい | violent, heavy
+弱い | よわい | weak
+強い | つよい | strong
+"""
+phrases = """
+台風が 来るらしいです。 | Apparently a typhoon is coming.
+ニュースに よると、電車が 止まるそうです。 | According to the news, the trains will stop.
+だれも いないようです。 | There doesn't seem to be anyone here.
+安全な 所へ 避難して ください。 | Please go to a safe place.
+"""
+story = "The typhoon arrives at night. The whole street moves into the inn, because it stands highest, and grandmother cooks for forty."
+mission = "A warning on the radio, a neighbour's rumour and what you see outside: decide with Ken what to do."
+culture = "Typhoons, emergency bags and evacuation points."
+back = ["〜そうです, looks (ja-26)", "と 言っていました (ja-22)"]
+
+[[units]]
+id = "ja-37"
+level = "B1"
+title = "帰った ところです"
+title_en = "I've only just got back"
+can_do = "Say exactly where things stand: about to, in the middle of, just done"
+grammar = ["〜ところです - about to, in the middle, just finished", "〜たばかりです - only just"]
+kanji = "感連協割返材具完根修室広太低門"
+words = """
+途中 | とちゅう | on the way, in the middle
+完成します | かんせいします | to be completed
+修理します | しゅうりします | to repair
+直します | なおします | to fix
+壊れます | こわれます | to break
+割れます | われます | to crack, to shatter
+屋根 | やね | roof
+壁 | かべ | wall
+道具 | どうぐ | tool
+木材 | もくざい | timber
+大工 | だいく | carpenter
+手間 | てま | trouble, effort
+間に合います | まにあいます | to be in time
+連絡します | れんらくします | to get in touch
+返事 | へんじ | reply
+すぐに | right away
+やっと | finally, at last
+協力します | きょうりょくします | to cooperate
+集まります | あつまります | to gather
+感謝します | かんしゃします | to be grateful
+"""
+phrases = """
+今 帰った ところです。 | I've only just got back.
+屋根を 直して いる ところです。 | We're just repairing the roof.
+来たばかりで、まだ 何も 分かりません。 | I've only just come, so I don't know anything yet.
+やっと 間に合いました。 | We made it in the end.
+"""
+story = "The roof is broken, and the season opens in ten days. One by one the neighbours come with a tool each, \"just passing by\"."
+mission = "Phone three helpers: where are they in what they're doing, and when can they come?"
+culture = "お互いさま: today me, tomorrow you."
+back = ["〜て いる (ja-10)", "〜て もらう (ja-20)"]
+
+[[units]]
+id = "ja-38"
+level = "B1"
+title = "小さいのに、大きい"
+title_en = "Small, and yet so big"
+can_do = "Talk about what you didn't expect, and close a chapter"
+grammar = ["〜のに - although (and it's a pity, or a surprise)", "〜ても・〜でも - even if"]
+kanji = "信統想振未束跡浴祭衣研好究注便"
+words = """
+奇跡 | きせき | miracle
+予想 | よそう | expectation, forecast
+期待します | きたいします | to expect, to look forward to
+悔い | くい | regret (nothing left undone)
+諦めます | あきらめます | to give up
+信じます | しんじます | to believe
+祭り | まつり | festival
+花火 | はなび | fireworks
+浴衣 | ゆかた | summer kimono
+太鼓 | たいこ | drum
+踊ります | おどります | to dance
+別れます | わかれます | to part
+見送ります | みおくります | to see off
+涙 | なみだ | tears
+手を 振ります | てを ふります | to wave
+約束を 守ります | やくそくを まもります | to keep a promise
+未来 | みらい | the times to come
+伝統 | でんとう | tradition
+それでも | even so
+おかげで | thanks to
+"""
+phrases = """
+小さい 民宿なのに、お客さんで いっぱいです。 | It's a small inn, and yet it's full of guests.
+雨が 降っても、祭りは あります。 | The festival is on even if it rains.
+みなさんの おかげで、続けられます。 | Thanks to you all, we can go on.
+諦めないで よかったです。 | I'm glad we didn't give up.
+"""
+story = "The night of the summer festival. The guests are the neighbours from the storm, who have all booked a room they don't need. Fireworks, and a goodbye on the pier."
+mission = "The last evening: thank grandmother, answer her question about your future, and say goodbye without promising what you can't keep."
+culture = "お盆, 花火 and 浴衣: summer evenings."
+back = ["the whole of season one"]
+
+# --- B1, season two: 「新入社員 アナ」. A new job, polite language, and a trip to Osaka. ---
+
+[[units]]
+id = "ja-39"
+level = "B1"
+title = "社長は いらっしゃいますか"
+title_en = "Is the president in?"
+can_do = "Understand and use respectful words for others"
+grammar = ["いらっしゃいます・おっしゃいます・召し上がります - words that lift others up", "お〜に なります - the pattern for the rest"]
+kanji = "表議受資席張課緊僚敬短池洋暗弱"
+words = """
+敬語 | けいご | polite language
+社長 | しゃちょう | company president
+部長 | ぶちょう | department head
+課長 | かちょう | section chief
+社員 | しゃいん | employee
+新入社員 | しんにゅうしゃいん | new employee
+同僚 | どうりょう | colleague
+受付 | うけつけ | reception
+会議 | かいぎ | meeting
+会議室 | かいぎしつ | meeting room
+資料 | しりょう | materials, handout
+予定表 | よていひょう | schedule
+名刺 | めいし | business card
+席 | せき | seat
+召し上がります | めしあがります | to eat, to drink (respectful)
+仰います | おっしゃいます | to say (respectful)
+ご覧に なります | ごらんに なります | to look at (respectful)
+なさいます | to do (respectful)
+尊敬します | そんけいします | to respect
+緊張します | きんちょうします | to be nervous
+"""
+phrases = """
+社長は いらっしゃいますか。 | Is the president in?
+何を 召し上がりますか。 | What would you like to eat?
+部長が そう おっしゃいました。 | The department head said so.
+少し 緊張しています。 | I'm a little nervous.
+"""
+story = "Ana's first day. She bows to everyone, most deeply to a man with a mop. He is the president; he cleans his own floor."
+mission = "Reception desk: three visitors, three levels of politeness."
+culture = "Business cards: both hands, read it, leave it on the table."
+back = ["です・ます (ja-01)", "names and さん (ja-01)"]
+
+[[units]]
+id = "ja-40"
+level = "B1"
+title = "わたくしが 参ります"
+title_en = "I shall go myself"
+can_do = "Speak modestly about yourself and your company"
+grammar = ["参ります・申します・いたします - words that lower yourself", "お〜します - may I do that for you"]
+kanji = "取都参認担申介刻承更堂化結性面"
+words = """
+申します | もうします | to be called, to say (humble)
+参ります | まいります | to go, to come (humble)
+致します | いたします | to do (humble)
+頂きます | いただきます | to receive, to eat (humble)
+拝見します | はいけんします | to look at (humble)
+伺います | うかがいます | to visit, to ask (humble)
+担当 | たんとう | person in charge
+弊社 | へいしゃ | our company (humble)
+御社 | おんしゃ | your company (respectful)
+取引先 | とりひきさき | business partner
+挨拶 | あいさつ | greeting
+紹介します | しょうかいします | to introduce
+失礼します | しつれいします | excuse me
+お待たせしました | おまたせしました | sorry to have kept you waiting
+承知しました | しょうちしました | understood (polite)
+少々 | しょうしょう | a little, a moment (formal)
+都合 | つごう | convenience, circumstances
+変更します | へんこうします | to change (a plan)
+確認します | かくにんします | to confirm
+遅刻します | ちこくします | to be late for work or school
+"""
+phrases = """
+アナと 申します。よろしく お願いいたします。 | My name is Ana. Pleased to meet you.
+資料を お送りします。 | I will send you the documents.
+少々 お待ち ください。 | One moment, please.
+ご都合は いかがですか。 | Would that suit you?
+"""
+story = "First visit to a client. Ana has learnt every polite phrase by heart, and uses all of them, in one sentence. The client laughs and answers in Spanish."
+mission = "Introduce your company, change an appointment and leave politely."
+culture = "Why your own boss loses his さん when you talk to a client."
+back = ["うち and そと (ja-16)"]
+
+[[units]]
+id = "ja-41"
+level = "B1"
+title = "電話で 失礼します"
+title_en = "Sorry to bother you by phone"
+can_do = "Handle a phone call and write a polite email"
+grammar = ["〜て いただけませんか・〜て いただけると - would you kindly", "〜ので・〜ため - because, formally"]
+kanji = "件線告念号恐締折訳添利点治関保"
+words = """
+件 | けん | matter, subject
+件名 | けんめい | subject line
+宛先 | あてさき | recipient
+送信します | そうしんします | to send (an email)
+返信します | へんしんします | to reply
+添付します | てんぷします | to attach
+留守番電話 | るすばんでんわ | answering machine
+伝言 | でんごん | message
+折り返し | おりかえし | (to call) back
+席を 外します | せきを はずします | to be away from one's desk
+外出中 | がいしゅつちゅう | out (of the office)
+番号 | ばんごう | number (of a phone, a room)
+内線 | ないせん | extension
+お世話に なります | おせわに なります | thank you for your continued support
+申し訳ありません | もうしわけありません | I am very sorry
+恐れ入ります | おそれいります | excuse me; much obliged
+締め切り | しめきり | closing date
+報告します | ほうこくします | to report
+急に | きゅうに | suddenly
+念のため | ねんのため | just to be sure
+"""
+phrases = """
+もう一度 おっしゃって いただけませんか。 | Would you kindly say that again?
+田中は ただ今 席を 外しております。 | Mr Tanaka is away from his desk at the moment.
+のちほど 折り返し お電話いたします。 | I will call you back later.
+資料を 添付しましたので、ご確認ください。 | I have attached the documents; please check them.
+"""
+story = "The phone rings while Ana is alone. She writes down a message perfectly, except for who it was from."
+mission = "A caller wants someone who isn't there: take the message, check the number, offer to call back."
+culture = "お世話に なっております: a sentence for people you have never met."
+back = ["messages (ja-22)", "〜て もらう (ja-20)"]
+
+[[units]]
+id = "ja-42"
+level = "B1"
+title = "アンケートの 結果"
+title_en = "The survey results"
+can_do = "Present something short: facts, comparison, conclusion"
+grammar = ["〜に ついて・〜に よって - about; depending on", "〜として・〜に とって - as; for"]
+kanji = "対加反平原査果減例因活判現能無"
+words = """
+結果 | けっか | result
+調査 | ちょうさ | survey
+発表します | はっぴょうします | to present
+割合 | わりあい | proportion
+半分 | はんぶん | half
+平均 | へいきん | average
+以上 | いじょう | or more; that is all
+以下 | いか | or less
+増加 | ぞうか | increase
+減少 | げんしょう | decrease
+男性 | だんせい | man
+女性 | じょせい | woman
+年齢 | ねんれい | age
+意見 | いけん | opinion
+賛成します | さんせいします | to agree
+反対します | はんたいします | to oppose
+特に | とくに | especially
+例えば | たとえば | for example
+つまり | in other words
+原因 | げんいん | cause
+"""
+phrases = """
+結果に ついて 発表します。 | I will present the results.
+国に よって 違います。 | It differs from country to country.
+半分以上の 人が 賛成しました。 | More than half agreed.
+以上です。ご質問は ありますか。 | That is all. Any questions?
+"""
+story = "Ana presents a survey about sweets in the office. The numbers prove, without a doubt, that Mr Tanaka eats half of them."
+mission = "Present three numbers in one minute, then answer a question you didn't expect."
+culture = "Meetings where everything has been agreed beforehand (根回し)."
+back = ["comparing (ja-14)", "numbers (ja-04)"]
+
+[[units]]
+id = "ja-43"
+level = "B1"
+title = "大阪は ちゃうで"
+title_en = "Osaka is different"
+can_do = "Follow fast, casual speech and recognise the Kansai dialect"
+grammar = ["〜ちゃう・〜とく・〜なきゃ - what's left of 〜てしまう, 〜ておく, 〜なければ", "〜や・〜へん・ほんま - Kansai, to understand"]
+kanji = "値商段準幹標焼譲冗指務情選次論"
+words = """
+方言 | ほうげん | dialect
+標準語 | ひょうじゅんご | standard Japanese
+冗談 | じょうだん | joke
+面白い | おもしろい | interesting, funny
+出張 | しゅっちょう | business trip
+新幹線 | しんかんせん | bullet train
+屋台 | やたい | food stall
+焼きます | やきます | to grill, to bake
+熱い | あつい | hot (to the touch)
+席を 譲ります | せきを ゆずります | to give up one's seat
+値段 | ねだん | price
+値切ります | ねぎります | to haggle
+商売 | しょうばい | trade, business
+気さく | きさく | easy-going
+早口 | はやくち | fast talking
+発音 | はつおん | pronunciation
+通じます | つうじます | to be understood
+違います | ちがいます | to be different, to be wrong
+同じ | おなじ | the same
+本音 | ほんね | what one really thinks
+"""
+phrases = """
+もう 食べちゃった。 | I've already eaten it.
+早く 行かなきゃ。 | I have to go.
+ほんまに おもろいな。 | That's really funny. (in Osaka)
+どういう 意味か、もう一度 言って くれる？ | Can you say again what that means?
+"""
+story = "A business trip to Osaka. The takoyaki seller talks so fast that Ana says yes to everything. She leaves with six portions and a nickname."
+mission = "Order, joke and pay at a stall in Osaka. You can always ask for it slower."
+culture = "Osaka and Tokyo: which side of the escalator, and who has to be funny."
+back = ["casual speech (ja-12)", "〜て しまう (ja-25)"]
+
+[[units]]
+id = "ja-44"
+level = "B1"
+title = "東京に 残る ことに しました"
+title_en = "I've decided to stay in Tokyo"
+can_do = "Talk about decisions: your own and those made for you"
+grammar = ["〜ことに します - I decide", "〜ことに なりました - it has been decided"]
+kanji = "独局可残断条責給迷勤得投職戦側"
+words = """
+転勤 | てんきん | job transfer
+契約 | けいやく | contract
+条件 | じょうけん | condition
+給料 | きゅうりょう | salary
+残ります | のこります | to stay, to remain
+断ります | ことわります | to decline
+受けます | うけます | to accept, to take (an exam)
+選びます | えらびます | to choose
+悩みます | なやみます | to worry, to be torn
+迷惑 | めいわく | trouble, nuisance
+責任 | せきにん | responsibility
+可能性 | かのうせい | possibility
+機会 | きかい | opportunity
+自信 | じしん | confidence
+後悔します | こうかいします | to regret
+結局 | けっきょく | in the end
+場合 | ばあい | case
+生活 | せいかつ | (daily) life
+家賃 | やちん | rent
+独立します | どくりつします | to become independent
+"""
+phrases = """
+東京に 残る ことに しました。 | I've decided to stay in Tokyo.
+来月から 大阪で 働く ことに なりました。 | It's been decided that I'll work in Osaka from next month.
+せっかくですが、お断りします。 | It's very kind, but I must decline.
+後悔は していません。 | I don't regret it.
+"""
+story = "The company wants to send Ana to Osaka for three years. Everybody has advice, and nobody asks what she wants, until the president with the mop does."
+mission = "Turn down an offer and keep the relationship."
+culture = "A \"no\" that never uses the word."
+back = ["〜つもり (ja-24)"]
+
+[[units]]
+id = "ja-45"
+level = "B1"
+title = "どうして そう なったかと いうと"
+title_en = "Here's how it came about"
+can_do = "Explain a problem: how it came about and what follows"
+grammar = ["〜わけです・〜わけでは ありません - so that's why; it's not that", "〜せいで・〜おかげで - because of (bad), thanks to (good)"]
+kanji = "解応防証良苦故換誤詫実支格制米"
+words = """
+問題 | もんだい | problem, question
+事故 | じこ | accident
+事情 | じじょう | circumstances
+説明書 | せつめいしょ | instructions
+誤解 | ごかい | misunderstanding
+解決します | かいけつします | to solve
+対応 | たいおう | response, handling
+苦情 | くじょう | complaint
+商品 | しょうひん | product
+不良品 | ふりょうひん | faulty item
+交換します | こうかんします | to exchange
+返品します | へんぴんします | to return (goods)
+保証 | ほしょう | guarantee
+お詫び | おわび | apology
+見直します | みなおします | to look over again
+無理 | むり | impossible, unreasonable
+当然 | とうぜん | natural, of course
+仕方が ない | しかたが ない | it can't be helped
+防ぎます | ふせぎます | to prevent
+気を 付けます | きを つけます | to be careful
+"""
+phrases = """
+だから、遅れた わけです。 | So that's why it was late.
+怒っている わけでは ありません。 | It's not that I'm angry.
+電車が 止まった せいで、遅刻しました。 | I was late because the trains stopped.
+ご迷惑を おかけして、申し訳ありません。 | I am very sorry for the trouble.
+"""
+story = "Three hundred cakes were delivered to the wrong Tanaka. Ana has to find out how, without naming the person who did it. It was her."
+mission = "A customer complains. Listen, apologise, explain, and offer something, in that order."
+culture = "How to apologise in Japanese: before explaining, and not too much explaining."
+back = ["〜んです (ja-17)", "apologies (ja-35)"]
+
+[[units]]
+id = "ja-46"
+level = "B1"
+title = "もっと 早く 言えば よかった"
+title_en = "I should have said so sooner"
+can_do = "Look back: what you regret and what you're glad about"
+grammar = ["〜ば よかった・〜なければ よかった - I should have, I shouldn't have", "〜て よかった - I'm glad that"]
+kanji = "退仲片勇恋杯乾黙懐喧球際和勝育"
+words = """
+送別会 | そうべつかい | farewell party
+退職します | たいしょくします | to retire, to leave a job
+思い切って | おもいきって | taking the plunge
+告白します | こくはくします | to confess (feelings)
+恋 | こい | love, romance
+恋人 | こいびと | boyfriend, girlfriend
+片思い | かたおもい | one-sided love
+気持ち | きもち | feeling
+正直な ところ | しょうじきな ところ | to be honest
+振ります | ふります | to turn down (in love); to wave
+付き合います | つきあいます | to go out with
+仲が いい | なかが いい | to be close friends
+仲直りします | なかなおりします | to make up
+喧嘩します | けんかします | to quarrel
+黙ります | だまります | to be silent
+気に します | きに します | to worry about, to mind
+勇気 | ゆうき | courage
+懐かしい | なつかしい | bringing back fond memories
+乾杯 | かんぱい | cheers!
+二次会 | にじかい | the second party of the evening
+"""
+phrases = """
+もっと 早く 言えば よかった。 | I should have said so sooner.
+この 会社に 入って よかったです。 | I'm glad I joined this company.
+気に しないで ください。 | Don't worry about it.
+仲直りしましょう。 | Let's make up.
+"""
+story = "Mr Tanaka retires. At the second party Ken finally tells Yumi something he should have said in unit 9. She has known since unit 9."
+mission = "A short farewell speech: one memory, one regret, one thank you."
+culture = "二次会, 三次会: the evening has chapters."
+back = ["〜ば (ja-23)", "the whole of season two"]
+
+# --- B1, season three: 「なぞの 手紙」. An unsigned letter in an old book leads across Japan. ---
+
+[[units]]
+id = "ja-47"
+level = "B1"
+title = "待たされました"
+title_en = "I was kept waiting"
+can_do = "Tell what you were made to do, and complain with humour"
+grammar = ["〜(さ)せられます - to be made to", "〜ばかり - nothing but"]
+kanji = "容差推我署倒密秘列章領改優第求"
+words = """
+古本屋 | ふるほんや | second-hand bookshop
+謎 | なぞ | mystery
+差出人 | さしだしにん | sender
+署名 | しょめい | signature
+日付 | ひづけ | date
+切手 | きって | stamp
+文章 | ぶんしょう | text, writing
+内容 | ないよう | content
+秘密 | ひみつ | secret
+推理 | すいり | deduction
+手がかり | てがかり | clue
+探します | さがします | to look for
+見つけます | みつけます | to find
+行列 | ぎょうれつ | queue
+窓口 | まどぐち | counter, ticket window
+我慢します | がまんします | to put up with
+文句 | もんく | grumble, something to complain about
+面倒 | めんどう | bother, nuisance
+退屈 | たいくつ | boring
+偶然 | ぐうぜん | by chance
+"""
+phrases = """
+二時間も 待たされました。 | I was kept waiting for two whole hours.
+文句ばかり 言っています。 | He does nothing but complain.
+差出人の 名前が ありません。 | There's no sender's name.
+偶然 見つけたんです。 | I found it by chance.
+"""
+story = "In a second-hand novel Yumi finds a letter from 1964 that was never sent: \"I will wait on the bridge.\" No name. She drags Ana and Ken into it."
+mission = "At the post office museum: three counters, much waiting, one useful answer."
+culture = "1964: the Olympics, the first bullet train, a country in a hurry."
+back = ["〜(ら)れる, 〜(さ)せる (ja-31, ja-32)"]
+
+[[units]]
+id = "ja-48"
+level = "B1"
+title = "そのまま 残っていました"
+title_en = "It was left just as it was"
+can_do = "Describe a place and the state things are in"
+grammar = ["〜まま - left as it is", "〜て あります - it has been put there"]
+kanji = "置影形階破汚札触床飾神税術状向"
+words = """
+空き家 | あきや | empty house
+引き出し | ひきだし | drawer
+棚 | たな | shelf
+鏡 | かがみ | mirror
+人形 | にんぎょう | doll
+家具 | かぐ | furniture
+埃 | ほこり | dust
+床 | ゆか | floor
+階段 | かいだん | stairs
+玄関 | げんかん | entrance hall
+表札 | ひょうさつ | nameplate
+飾ります | かざります | to decorate, to display
+置きます | おきます | to put, to place
+残します | のこします | to leave behind
+触ります | さわります | to touch
+破れます | やぶれます | to tear
+汚い | きたない | dirty
+怖い | こわい | scary
+幽霊 | ゆうれい | ghost
+影 | かげ | shadow
+"""
+phrases = """
+部屋は そのまま 残って いました。 | The room had been left just as it was.
+窓が 開けたままです。 | The window has been left open.
+壁に 写真が 飾って あります。 | There's a photo on display on the wall.
+触らないで ください。 | Please don't touch.
+"""
+story = "The address leads to an empty house. The table is still laid for two. In the mirror Ken sees a ghost: it is a neighbour with a broom."
+mission = "Describe the room on the phone to Yumi so that she can draw it."
+culture = "Nine million empty houses, and who buys them."
+back = ["あります・います (ja-06)", "〜て おく (ja-29)"]
+
+[[units]]
+id = "ja-49"
+level = "B1"
+title = "忘れない うちに"
+title_en = "Before I forget"
+can_do = "Talk about time running out and things that happen meanwhile"
+grammar = ["〜うちに - while still, before it's too late", "〜間・〜間に - during, in the course of"]
+kanji = "争若命録働亡寄幸豊貧価再夫派過"
+words = """
+記憶 | きおく | memory (what one remembers)
+年寄り | としより | elderly person
+耳 | みみ | ear
+戦争 | せんそう | war
+平和 | へいわ | peace
+時代 | じだい | era
+若者 | わかもの | young person
+当時 | とうじ | at that time
+工場 | こうじょう | factory
+働きます | はたらきます | to work
+貧しい | まずしい | poor
+豊か | ゆたか | rich, abundant
+幸せ | しあわせ | happiness
+苦しい | くるしい | hard, painful
+続き | つづき | the rest (of a story)
+録音します | ろくおんします | to record
+残り | のこり | the rest, what's left
+命 | いのち | life
+亡くなります | なくなります | to pass away
+語ります | かたります | to tell, to recount
+"""
+phrases = """
+忘れない うちに、書いて おきます。 | I'll write it down before I forget.
+日本に いる 間に、一度 会いたいです。 | I'd like to meet once while I'm in Japan.
+当時は みんな 貧しかったです。 | Everyone was poor in those days.
+続きを 聞かせて ください。 | Please tell me the rest.
+"""
+story = "The old neighbour remembers a girl from the factory who waited on a bridge every Sunday. He tells it slowly; his tea goes cold; he never says whose girl she was."
+mission = "Interview him: let him tell it his way, and come back to what you need."
+culture = "Listening aloud: ええ, なるほど, そうですか (相づち)."
+back = ["〜ながら, 〜前に (ja-27)"]
+
+[[units]]
+id = "ja-50"
+level = "B1"
+title = "涙が 出るほど"
+title_en = "Enough to make you cry"
+can_do = "Say how strong something was, and give examples"
+grammar = ["〜ほど・〜くらい - so much that; about as much as", "〜など・〜さえ - such as; even"]
+kanji = "美深素像晴詩浅孤悔恥耳声器検係"
+words = """
+感動します | かんどうします | to be moved
+作品 | さくひん | work (of art)
+作家 | さっか | writer
+詩 | し | poem
+主人公 | しゅじんこう | main character
+場面 | ばめん | scene
+物語 | ものがたり | story, tale
+想像します | そうぞうします | to imagine
+表現 | ひょうげん | expression
+美しい | うつくしい | beautiful
+素晴らしい | すばらしい | wonderful
+不思議 | ふしぎ | strange, mysterious
+悔しい | くやしい | frustrating
+寂しい | さびしい | lonely
+恥ずかしい | はずかしい | embarrassed, embarrassing
+羨ましい | うらやましい | envious
+孤独 | こどく | loneliness
+感想 | かんそう | impression, thoughts
+深い | ふかい | deep
+浅い | あさい | shallow
+"""
+phrases = """
+涙が 出るほど 感動しました。 | I was moved to tears.
+名前さえ 知りません。 | I don't even know the name.
+感想を 聞かせて ください。 | Tell me what you thought of it.
+言葉に できないくらい 美しかったです。 | It was too beautiful for words.
+"""
+story = "The novel the letter was in tells of a girl on a bridge. Chapter by chapter it matches the neighbour's story. The author never gave an interview."
+mission = "Talk about a book or a film so that someone wants to read it, without giving away the end."
+culture = "Books you can finish between two stations; bunko and book covers."
+back = ["novels, pictures (ja-28)"]
+
+[[units]]
+id = "ja-51"
+level = "B1"
+title = "ニュースに よると"
+title_en = "According to the news"
+can_do = "Follow a short news item and pass it on"
+grammar = ["〜という ことです・〜とのことです - it is reported that", "〜に 対して・〜に 関して - towards, concerning"]
+kanji = "政府済境挙環察響齢温死県党常備"
+words = """
+記者 | きしゃ | reporter
+報道 | ほうどう | news coverage
+事件 | じけん | incident, case
+警察 | けいさつ | police
+政府 | せいふ | government
+社会 | しゃかい | society
+経済 | けいざい | economy
+環境 | かんきょう | environment
+温暖化 | おんだんか | global warming
+人口 | じんこう | population
+高齢者 | こうれいしゃ | elderly people
+選挙 | せんきょ | election
+国際 | こくさい | international
+影響 | えいきょう | influence
+発見します | はっけんします | to discover
+行方 | ゆくえ | whereabouts
+新聞社 | しんぶんしゃ | newspaper company
+見出し | みだし | headline
+取材 | しゅざい | reporting, news gathering
+事実 | じじつ | fact
+"""
+phrases = """
+ニュースに よると、人口が 減っているという ことです。 | According to the news, the population is falling.
+環境に 対する 影響が 大きいです。 | The effect on the environment is big.
+事実か どうか、確かめましょう。 | Let's check whether it's a fact.
+警察は 原因を 調べています。 | The police are looking into the cause.
+"""
+story = "A small paper prints the search for the letter's owner. The headline gets one thing wrong, and forty people write that it was them."
+mission = "Forty letters, three that could be true: say what speaks for and against each."
+culture = "Newspapers that still come twice a day."
+back = ["〜そうです, heard (ja-36)"]
+
+[[units]]
+id = "ja-52"
+level = "B1"
+title = "彼に 違いありません"
+title_en = "It must be him"
+can_do = "Draw conclusions and say how sure you are"
+grammar = ["〜に 違いありません・〜わけが ありません - it must be; there's no way", "〜とは 限りません - not necessarily"]
+kanji = "共疑比左彼右徴拠納筆権打基両軍"
+words = """
+彼 | かれ | he; boyfriend
+彼女 | かのじょ | she; girlfriend
+証拠 | しょうこ | evidence
+疑います | うたがいます | to doubt, to suspect
+可能 | かのう | possible
+確実 | かくじつ | certain
+偽物 | にせもの | fake
+本物 | ほんもの | the real thing
+筆跡 | ひっせき | handwriting
+比較します | ひかくします | to compare (formal)
+共通 | きょうつう | in common
+特徴 | とくちょう | characteristic feature
+性格 | せいかく | personality
+癖 | くせ | habit, quirk
+左利き | ひだりきき | left-handed
+右 | みぎ | right (side)
+左 | ひだり | left
+判断します | はんだんします | to judge
+結論 | けつろん | conclusion
+納得します | なっとくします | to be convinced
+"""
+phrases = """
+これは 彼の 字に 違いありません。 | This must be his handwriting.
+そんな わけが ありません。 | There's no way.
+高い ものが いいとは 限りません。 | Expensive things aren't necessarily good.
+それなら、納得できます。 | In that case, it makes sense.
+"""
+story = "One letter comes from Osaka in the same handwriting: left-handed, with a small star over the i. It is signed by the takoyaki seller's father."
+mission = "Convince Ken, who believes in a different suspect, with three pieces of evidence."
+culture = "Blood types as small talk."
+back = ["〜はずです (ja-35)"]
+
+[[units]]
+id = "ja-53"
+level = "B1"
+title = "変わって いく 町"
+title_en = "A town that is changing"
+can_do = "Describe change over time, up to now and from now on"
+grammar = ["〜て きました・〜て いきます - up to now; from now on", "〜に つれて - as… so…"]
+kanji = "田展技速路森継沿舎械設在式提身"
+words = """
+変化 | へんか | change
+発展します | はってんします | to develop
+技術 | ぎじゅつ | technology
+機械 | きかい | machine
+便利 | べんり | convenient
+不便 | ふべん | inconvenient
+画面 | がめん | screen
+都会 | とかい | big city
+田舎 | いなか | countryside
+交通 | こうつう | traffic, transport
+高速道路 | こうそくどうろ | highway
+自然 | しぜん | nature
+森 | もり | forest
+川沿い | かわぞい | along the river
+失います | うしないます | to lose (something dear)
+生まれ変わります | うまれかわります | to be reborn
+次々に | つぎつぎに | one after another
+徐々に | じょじょに | gradually
+これから | from now on
+受け継ぎます | うけつぎます | to inherit, to carry on
+"""
+phrases = """
+町は だいぶ 変わって きました。 | The town has changed quite a bit.
+これからも 変わって いくでしょう。 | It will probably go on changing.
+年を 取るに つれて、分かるように なりました。 | As I got older, I came to understand.
+便利に なりましたが、少し 寂しいです。 | It's become convenient, but a little sad.
+"""
+story = "They find the bridge on an old map. It has been moved, stone by stone, into a park, because of a motorway. Someone still puts flowers on it every Sunday."
+mission = "Give directions with an old map to someone holding a new one."
+culture = "Things that are rebuilt again and again and stay the same: the shrine at Ise."
+back = ["〜ように なる (ja-30)"]
+
+[[units]]
+id = "ja-54"
+level = "B1"
+title = "待っていて くれたからこそ"
+title_en = "Because you waited"
+can_do = "Speak from the heart, and choose the right tone for each person"
+grammar = ["〜からこそ - precisely because", "Everything from B1 in one long conversation"]
+kanji = "震永抱礼願励縁髪祈絆費由必石放"
+words = """
+再会 | さいかい | reunion
+記念 | きねん | commemoration, keepsake
+運命 | うんめい | fate
+縁 | えん | a bond, fate that connects people
+絆 | きずな | bond, ties
+出会い | であい | encounter
+支えます | ささえます | to support
+励まします | はげまします | to encourage
+祈ります | いのります | to pray
+願います | ねがいます | to wish
+永遠 | えいえん | eternity
+一生 | いっしょう | a whole life
+年月 | としつき | the years
+白髪 | しらが | white hair
+震えます | ふるえます | to tremble
+抱きしめます | だきしめます | to hug tightly
+お礼 | おれい | thanks, a thank-you
+お元気で | おげんきで | take care (goodbye)
+終わり | おわり | the end
+始まり | はじまり | the beginning
+"""
+phrases = """
+待っていて くれたからこそ、会えました。 | We could meet precisely because you waited.
+一生 忘れません。 | I won't forget it as long as I live.
+お礼の 言葉も ありません。 | I can't thank you enough.
+どうぞ お元気で。 | Please take care.
+"""
+story = "Sunday, on the bridge. An old man with a letter, an old woman with flowers. The learner has the last line of the season to say, not the cast."
+mission = "The last conversation: ten minutes with the whole cast, casual, polite and very polite, and no help on the screen."
+culture = "一期一会: this meeting happens once."
+back = ["everything"]

@@ -20,11 +20,25 @@ import unicodedata
 
 from app.tutor.ruby import READING_OVERRIDES
 
-# OpenJTalk reads these compounds as にっぽん-; everyday speech says にほん-.
-_TTS_OVERRIDES = {"日本人": "にほんじん"}
+# OpenJTalk reads this compound as にっぽんじん; everyday speech says にほんじん.
+# 円 after a number in kana (いちまん円) came out as まる, "circle".
+# The rest are words of the course plan it reads as a rarer word or a name (scripts/check_voice.py finds them).
+_TTS_OVERRIDES = {  # a long vowel is written ー, as it sounds
+    "日本人": "にほんじん", "円": "えん", "まん円": "まんえん",
+    "丈夫": "じょーぶ", "言う": "ゆー", "分別": "ぶんべつ", "叩き": "たたき", "叩い": "たたい", "年月": "としつき",
+    "章": "しょー", "綿": "めん",
+}
+# What a word alone can't settle: 怒り is いかり, "anger", but おこり in 怒ります.
+_SPELLED_OUT = (
+    (re.compile("怒り(?![まそなたや])"), "いかり"),
+    (re.compile("(?<!いつの)(?<=[うくぐすつぬぶむるいの])( ?)間(?=に(?!合)|は|、|。|$)"), r"\1あいだ"),
+    (re.compile("太陽光"), "たいようこう"),
+    (re.compile("搭乗口"), "とうじょうぐち"),
+)
 _KANA_ONLY = re.compile(r"[^\u3040-\u30ffー]")
+_KANA = re.compile(r"[ぁ-ゖァ-ヺ]")
 _lock = threading.Lock()  # OpenJTalk's frontend is not thread-safe
-_converter = None
+_reader = None
 
 # Kana, then its sound: one kana each, then pairs with a small kana.
 _ONE = """
@@ -125,42 +139,56 @@ def _join(tokens: list[str]) -> str:
     return re.sub(r"\s+", " ", out).strip()
 
 
-def _build_converter():
+def _build_reader():
     import jaconv
     import pyopenjtalk
 
     overrides = {**READING_OVERRIDES, **_TTS_OVERRIDES}
 
-    def convert(text: str) -> str:
+    def read(text: str) -> list[tuple[str, bool]]:
         # Half-width katakana and full-width letters to their usual forms, but "3〜5" is "3から5".
         text = unicodedata.normalize("NFKC", re.sub(r"[〜～](?=\d)", "から", text)).strip()
         if not text:
-            return ""
-        tokens = []  # finished: phonemes and marks
+            return []
+        for written, said in _SPELLED_OUT:
+            text = written.sub(said, text)
+        out = []  # finished: words in hiragana, and marks
         word, previous = "", None  # the word being built, in hiragana
         for node in pyopenjtalk.run_frontend(text):
             surface = node["string"]
-            if node["pos"] == "記号" or node["mora_size"] == 0:
-                tokens.append(kana_sounds(word))
+            # A lone ノ counts as a mark in the dictionary, but is said.
+            if (node["pos"] == "記号" or node["mora_size"] == 0) and not _KANA.search(surface):
+                out.append((word, False))
                 word, previous = "", None
                 marks = unicodedata.normalize("NFKC", surface)
-                tokens += [_MARKS.get(c, _MARKS.get(unicodedata.normalize("NFKC", c), c)) for c in marks]
+                out += [(_MARKS.get(c, _MARKS.get(unicodedata.normalize("NFKC", c), c)), True) for c in marks]
                 continue
-            hira = overrides.get(surface) or jaconv.kata2hira(_KANA_ONLY.sub("", node["pron"]))
+            hira = overrides.get(surface) or jaconv.kata2hira(
+                _KANA_ONLY.sub("", node["pron"]) or _KANA_ONLY.sub("", surface))
             if not _belongs_to_previous(node, previous, word):
-                tokens.append(kana_sounds(word))
+                out.append((word, False))
                 word = ""
             elif word == "なに":
                 word = "なん"  # 何曜日
             word, previous = word + hira, node
-        return _join([*tokens, kana_sounds(word)])
+        return [*out, (word, False)]
 
-    return convert
+    return read
+
+
+def _read(text: str) -> list[tuple[str, bool]]:
+    """What the voice will say: words in hiragana, and (True) the marks between them."""
+    global _reader
+    with _lock:
+        if _reader is None:
+            _reader = _build_reader()
+        return _reader(text)
+
+
+def japanese_reading(text: str) -> str:
+    """The reading in hiragana, to compare with the furigana (scripts/check_voice.py)."""
+    return "".join(word for word, is_mark in _read(text) if not is_mark)
 
 
 def japanese_phonemes(text: str) -> str:
-    global _converter
-    with _lock:
-        if _converter is None:
-            _converter = _build_converter()
-        return _converter(text)
+    return _join([word if is_mark else kana_sounds(word) for word, is_mark in _read(text)])

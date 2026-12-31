@@ -1,0 +1,609 @@
+# The kanji of units 15 to 54: "kanji | meaning | on readings | kun readings". Only readings worth knowing at this level.
+# Which unit teaches which is in units.toml. `normal` lists words the course first writes in kana, as they are normally
+# written: "normal | as taught". They switch to it once their kanji are known.
+# A draft by Claude, checked by machine, not read by a native speaker.
+
+normal = """
+夜 | よる
+朝 | あさ
+毎日 | まいにち
+起きます | おきます
+帰ります | かえります
+会社 | かいしゃ
+学生 | がくせい
+先生 | せんせい
+日本 | にほん
+私 | わたし
+本 | ほん
+水 | みず
+お茶 | おちゃ
+青い | あおい
+赤い | あかい
+黒い | くろい
+聞きます | ききます
+待ちます | まちます
+名前 | なまえ
+座ります | すわります
+写真 | しゃしん
+住みます | すみます
+結婚します | けっこんします
+知ります | しります
+海 | うみ
+旅行 | りょこう
+早い | はやい
+夏 | なつ
+冬 | ふゆ
+暑い | あつい
+寒い | さむい
+映画 | えいが
+週末 | しゅうまつ
+好き | すき
+初めて | はじめて
+本当 | ほんとう
+残念 | ざんねん
+千 | せん
+万 | まん
+"""
+
+kanji = """
+朝 | morning | ちょう | あさ
+昼 | noon, daytime | ちゅう | ひる
+夜 | night | や | よる
+毎 | every | まい |
+起 | get up, happen | き | おきる・おこす
+帰 | go home | き | かえる
+着 | wear; arrive | ちゃく | きる・つく
+服 | clothes | ふく |
+顔 | face | がん | かお
+洗 | wash | せん | あらう
+早 | early | そう | はやい
+始 | begin | し | はじめる
+終 | end | しゅう | おわる
+家 | house, family | か・け | いえ・うち
+族 | family, tribe | ぞく |
+父 | father | ふ | ちち
+母 | mother | ぼ | はは
+兄 | older brother | きょう・けい | あに
+姉 | older sister | し | あね
+弟 | younger brother | だい・てい | おとうと
+妹 | younger sister | まい | いもうと
+子 | child | し | こ
+男 | man | だん・なん | おとこ
+女 | woman | じょ | おんな
+私 | I; private | し | わたし
+体 | body | たい | からだ
+頭 | head | とう・ず | あたま
+薬 | medicine | やく | くすり
+熱 | heat, fever | ねつ | あつい
+病 | illness | びょう |
+院 | institution | いん |
+医 | medicine, doctor | い |
+者 | person | しゃ | もの
+目 | eye | もく | め
+口 | mouth | こう | くち
+手 | hand | しゅ | て
+足 | foot, leg; be enough | そく | あし・たりる
+仕 | serve, do | し |
+事 | thing, matter | じ | こと
+勉 | make an effort | べん |
+強 | strong | きょう | つよい
+宿 | lodging | しゅく | やど
+題 | topic, title | だい |
+試 | test, try | し | ためす
+験 | test, effect | けん |
+漢 | Han China | かん |
+字 | character, letter | じ |
+図 | drawing, map | ず・と |
+校 | school | こう |
+館 | large building | かん |
+花 | flower | か | はな
+紙 | paper | し | かみ
+計 | measure, plan | けい | はかる
+店 | shop | てん | みせ
+買 | buy | ばい | かう
+売 | sell | ばい | うる
+去 | leave, past | きょ・こ | さる
+年 | year | ねん | とし
+色 | color | しょく・しき | いろ
+赤 | red | せき | あか
+青 | blue | せい | あお
+黒 | black | こく | くろ
+部 | section, part | ぶ |
+屋 | roof, shop | おく | や
+荷 | load | か | に
+物 | thing | ぶつ・もつ | もの
+運 | carry; luck | うん | はこぶ
+貸 | lend | たい | かす
+借 | borrow | しゃく | かりる
+教 | teach | きょう | おしえる
+重 | heavy; pile up | じゅう | おもい・かさなる
+軽 | light (not heavy) | けい | かるい
+親 | parent; close | しん | おや・したしい
+切 | cut | せつ | きる
+歌 | song, sing | か | うた・うたう
+走 | run | そう | はしる
+料 | fee, material | りょう |
+理 | reason, logic | り |
+作 | make | さく・さ | つくる
+使 | use | し | つかう
+習 | learn | しゅう | ならう
+少 | few, a little | しょう | すくない・すこし
+全 | whole, all | ぜん | まったく
+然 | so, natural | ぜん・ねん |
+音 | sound | おん | おと
+楽 | music; fun, easy | がく・らく | たのしい
+言 | say | げん | いう・こと
+語 | language, tell | ご | かたる
+英 | England, English | えい |
+意 | mind, meaning | い |
+味 | taste | み | あじ
+質 | quality; question | しつ |
+問 | question | もん | とう
+答 | answer | とう | こたえる
+説 | explain, theory | せつ |
+明 | bright, clear | めい | あかるい
+会 | meet | かい | あう
+外 | outside | がい | そと
+国 | country | こく | くに
+風 | wind, style | ふう | かぜ
+雪 | snow | せつ | ゆき
+春 | spring | しゅん | はる
+夏 | summer | か | なつ
+秋 | autumn | しゅう | あき
+冬 | winter | とう | ふゆ
+空 | sky; empty | くう | そら・あく
+海 | sea | かい | うみ
+公 | public | こう |
+園 | garden, park | えん |
+暑 | hot (weather) | しょ | あつい
+寒 | cold (weather) | かん | さむい
+止 | stop | し | とまる
+旅 | trip | りょ | たび
+駅 | station | えき |
+乗 | ride, get on | じょう | のる
+地 | ground, land | ち・じ |
+予 | in advance | よ |
+約 | promise; about | やく |
+画 | picture; stroke | が・かく |
+飛 | fly | ひ | とぶ
+機 | machine; chance | き |
+決 | decide | けつ | きめる
+定 | fix, settle | てい |
+遠 | far | えん | とおい
+近 | near | きん | ちかい
+忘 | forget | ぼう | わすれる
+落 | fall, drop | らく | おちる
+困 | be in trouble | こん | こまる
+道 | road, way | どう | みち
+交 | mix, exchange | こう | まざる
+番 | number, turn | ばん |
+遅 | late, slow | ち | おくれる・おそい
+持 | hold, have | じ | もつ
+待 | wait | たい | まつ
+度 | degree, time | ど |
+座 | sit | ざ | すわる
+悪 | bad | あく | わるい
+元 | origin | げん・がん | もと
+悲 | sad | ひ | かなしい
+眠 | sleep | みん | ねむい
+忙 | busy | ぼう | いそがしい
+疲 | tired | ひ | つかれる
+笑 | laugh | しょう | わらう
+泣 | cry | きゅう | なく
+心 | heart, mind | しん | こころ
+配 | hand out | はい・ぱい | くばる
+当 | hit, be right | とう | あたる
+写 | copy, photograph | しゃ | うつす
+真 | true | しん | ま
+歩 | walk | ほ・ぽ | あるく
+聞 | hear, ask | ぶん | きく
+組 | group, assemble | そ | くみ・くむ
+消 | put out, vanish | しょう | けす・きえる
+開 | open | かい | あける・ひらく
+閉 | close | へい | しめる・とじる
+窓 | window | そう | まど
+最 | most | さい | もっとも
+夕 | evening | せき | ゆう
+方 | direction; way, person | ほう | かた
+午 | noon | ご |
+週 | week | しゅう |
+町 | town | ちょう | まち
+村 | village | そん | むら
+有 | have, exist | ゆう | ある
+名 | name, famous | めい | な
+場 | place | じょう | ば
+所 | place | しょ | ところ
+建 | build | けん | たてる
+橋 | bridge | きょう | はし
+住 | live, reside | じゅう | すむ
+知 | know | ち | しる
+集 | gather | しゅう | あつめる
+絵 | picture | え・かい |
+映 | reflect, project | えい | うつる
+肉 | meat | にく |
+魚 | fish | ぎょ | さかな
+野 | field | や | の
+菜 | vegetable | さい |
+台 | stand, platform | だい・たい |
+並 | line up | へい | ならべる
+呼 | call | こ | よぶ
+酒 | alcohol | しゅ | さけ
+牛 | cow | ぎゅう | うし
+茶 | tea | ちゃ・さ |
+飯 | cooked rice, meal | はん | めし
+鳥 | bird | ちょう | とり
+夢 | dream | む | ゆめ
+将 | future; general | しょう |
+続 | continue | ぞく | つづく
+変 | change; strange | へん | かわる
+増 | increase | ぞう | ふえる
+卒 | graduate | そつ |
+業 | business, work | ぎょう |
+留 | stay, keep | りゅう・る | とめる
+世 | world, generation | せ・せい | よ
+界 | world, limits | かい |
+自 | oneself | じ・し | みずから
+北 | north | ほく | きた
+南 | south | なん | みなみ
+西 | west | せい・さい | にし
+民 | people | みん |
+経 | pass through | けい |
+団 | group | だん・とん |
+客 | guest, customer | きゃく |
+岸 | shore | がん | きし
+頼 | rely, ask | らい | たのむ・たよる
+波 | wave | は | なみ
+布 | cloth | ふ | ぬの
+踏 | step on | とう | ふむ
+誘 | invite, tempt | ゆう | さそう
+長 | long; chief | ちょう | ながい
+社 | company, shrine | しゃ |
+間 | between, interval | かん・けん | あいだ・ま
+立 | stand | りつ | たつ
+多 | many | た | おおい
+付 | attach | ふ | つく・つける
+初 | first | しょ | はじめ・はつ
+失 | lose | しつ | うしなう
+役 | role, use | やく |
+任 | entrust, duty | にん | まかせる
+敗 | be defeated | はい | やぶれる
+除 | remove | じょ・じ | のぞく
+許 | permit | きょ | ゆるす
+厳 | strict | げん | きびしい
+順 | order | じゅん |
+半 | half | はん |
+発 | start, send out | はつ |
+合 | fit, join | ごう | あう
+員 | member | いん |
+力 | power | りょく | ちから
+内 | inside | ない | うち
+市 | city, market | し | いち
+案 | plan, idea | あん |
+島 | island | とう | しま
+光 | light, shine | こう | ひかり
+鮮 | fresh, vivid | せん | あざやか
+景 | scenery | けい・け |
+観 | look at | かん |
+港 | harbor | こう | みなと
+混 | mix, be crowded | こん | こむ・まぜる
+動 | move | どう | うごく
+通 | pass, commute | つう | とおる・かよう
+不 | not, un- | ふ |
+代 | generation; replace | だい | かわる
+同 | same | どう | おなじ
+成 | become, achieve | せい | なる
+記 | write down | き |
+用 | use, errand | よう | もちいる
+調 | investigate; tone | ちょう | しらべる
+法 | law, method | ほう |
+要 | need, essential | よう | いる
+的 | target; -like | てき | まと
+工 | craft, construction | こう・く |
+考 | think | こう | かんがえる
+伝 | convey | でん | つたえる
+正 | correct | せい・しょう | ただしい
+文 | writing, sentence | ぶん・もん |
+別 | separate, different | べつ | わかれる
+主 | main, master | しゅ | おも
+引 | pull | いん | ひく
+相 | mutual; minister | そう・しょう | あい
+期 | period | き |
+直 | straight, fix | ちょく・じき | なおす
+数 | number, count | すう | かず・かぞえる
+確 | certain | かく | たしか
+違 | differ | い | ちがう
+談 | talk | だん |
+算 | calculate | さん |
+銀 | silver | ぎん |
+限 | limit | げん | かぎる
+品 | goods | ひん | しな
+送 | send | そう | おくる
+回 | turn, times | かい | まわる
+進 | advance | しん | すすむ
+転 | roll, turn | てん | ころぶ
+報 | report | ほう |
+助 | help | じょ | たすける
+流 | flow | りゅう | ながれる
+様 | manner; Mr./Ms. (polite) | よう | さま
+難 | difficult | なん | むずかしい
+守 | protect | しゅ | まもる
+警 | warn, guard | けい |
+危 | dangerous | き | あぶない
+激 | violent, intense | げき | はげしい
+停 | stop | てい |
+首 | neck, head | しゅ | くび
+特 | special | とく |
+以 | from, by means of | い |
+急 | hurry, sudden | きゅう | いそぐ
+産 | give birth, produce | さん | うむ
+感 | feel | かん |
+連 | take along, connect | れん | つれる
+協 | cooperate | きょう |
+割 | divide, crack | かつ | わる
+返 | return | へん | かえす
+材 | material | ざい |
+具 | tool | ぐ |
+完 | complete | かん |
+根 | root | こん | ね
+修 | repair, master | しゅう |
+室 | room | しつ |
+広 | wide | こう | ひろい
+太 | thick, big | たい | ふとい
+低 | low | てい | ひくい
+門 | gate | もん |
+信 | trust, believe | しん |
+統 | unite, lineage | とう |
+想 | idea, imagine | そう |
+振 | wave, shake | しん | ふる
+未 | not yet | み |
+束 | bundle | そく | たば
+跡 | trace, remains | せき | あと
+浴 | bathe | よく | あびる
+祭 | festival | さい | まつり
+衣 | clothing | い |
+研 | polish, study | けん |
+好 | like | こう | すき
+究 | investigate thoroughly | きゅう |
+注 | pour; pay attention | ちゅう | そそぐ
+便 | convenient; mail | べん・びん |
+表 | surface; express, table | ひょう | おもて・あらわす
+議 | discuss | ぎ |
+受 | receive | じゅ | うける
+資 | resources | し |
+席 | seat | せき |
+張 | stretch | ちょう | はる
+課 | section, lesson | か |
+緊 | tense, urgent | きん |
+僚 | colleague | りょう |
+敬 | respect | けい | うやまう
+短 | short | たん | みじかい
+池 | pond | ち | いけ
+洋 | ocean; Western | よう |
+暗 | dark | あん | くらい
+弱 | weak | じゃく | よわい
+取 | take | しゅ | とる
+都 | capital city | と・つ | みやこ
+参 | go (humble), take part | さん | まいる
+認 | recognize | にん | みとめる
+担 | bear, take on | たん |
+申 | say (humble) | しん | もうす
+介 | go between | かい |
+刻 | carve; time | こく | きざむ
+承 | agree, consent | しょう | うけたまわる
+更 | renew; further | こう | さら
+堂 | hall | どう |
+化 | change into | か・け | ばける
+結 | tie, result | けつ | むすぶ
+性 | nature, sex | せい・しょう |
+面 | face, surface | めん | おもて
+件 | matter, case | けん |
+線 | line | せん |
+告 | tell, announce | こく | つげる
+念 | thought, wish | ねん |
+号 | number, issue | ごう |
+恐 | fear | きょう | おそれる・こわい
+締 | tighten, close | てい | しめる
+折 | fold, break | せつ | おる
+訳 | translate; reason | やく | わけ
+添 | add, accompany | てん | そえる
+利 | profit, useful | り | きく
+点 | point | てん |
+治 | cure, govern | じ・ち | なおる
+関 | connection, barrier | かん | かかわる
+保 | keep, protect | ほ | たもつ
+対 | against, versus | たい |
+加 | add | か | くわえる
+反 | opposite, against | はん |
+平 | flat, peaceful | へい・びょう | たいら・ひら
+原 | original; field | げん | はら
+査 | inspect | さ |
+果 | fruit, result | か | はたす
+減 | decrease | げん | へる
+例 | example | れい | たとえる
+因 | cause | いん |
+活 | lively, activity | かつ |
+判 | judge | はん・ばん |
+現 | appear, present | げん | あらわれる
+能 | ability | のう |
+無 | nothing, without | む・ぶ | ない
+値 | value, price | ち | ね
+商 | trade | しょう |
+段 | step | だん |
+準 | standard, semi- | じゅん |
+幹 | trunk, main | かん | みき
+標 | mark, sign | ひょう |
+焼 | burn, grill | しょう | やく
+譲 | give up, hand over | じょう | ゆずる
+冗 | superfluous | じょう |
+指 | finger; point | し | ゆび・さす
+務 | duty | む | つとめる
+情 | feeling, circumstances | じょう | なさけ
+選 | choose | せん | えらぶ
+次 | next | じ | つぎ
+論 | argue, theory | ろん |
+独 | alone; Germany | どく | ひとり
+局 | bureau, office | きょく |
+可 | possible, may | か |
+残 | remain | ざん | のこる
+断 | refuse, cut off | だん | ことわる
+条 | clause | じょう |
+責 | blame, responsibility | せき | せめる
+給 | supply, pay | きゅう |
+迷 | be lost, hesitate | めい | まよう
+勤 | work for | きん | つとめる
+得 | gain | とく | える
+投 | throw | とう | なげる
+職 | job | しょく |
+戦 | war, fight | せん | たたかう
+側 | side | そく | がわ
+解 | solve, untie | かい | とく
+応 | respond | おう | こたえる
+防 | prevent, defend | ぼう | ふせぐ
+証 | proof | しょう |
+良 | good | りょう | よい
+苦 | suffer; bitter | く | くるしい・にがい
+故 | reason; the late | こ | ゆえ
+換 | exchange | かん | かえる
+誤 | mistake | ご | あやまる
+詫 | apologize | た | わびる
+実 | real; fruit | じつ | み・みのる
+支 | support, branch | し | ささえる
+格 | status, standard | かく |
+制 | system, control | せい |
+米 | rice; America | べい・まい | こめ
+退 | retreat, leave | たい | しりぞく
+仲 | relationship | ちゅう | なか
+片 | one side | へん | かた
+勇 | brave | ゆう | いさむ
+恋 | romantic love | れん | こい
+杯 | cup | はい・ぱい | さかずき
+乾 | dry | かん | かわく
+黙 | be silent | もく | だまる
+懐 | nostalgic; pocket | かい | なつかしい
+喧 | noisy | けん |
+球 | ball, sphere | きゅう | たま
+際 | occasion, edge | さい | きわ
+和 | harmony; Japanese | わ | やわらぐ
+勝 | win | しょう | かつ
+育 | raise, grow up | いく | そだつ
+容 | contents, form | よう |
+差 | difference; hold up | さ | さす
+推 | infer, push | すい | おす
+我 | I, self | が | われ
+署 | sign; public office | しょ |
+倒 | fall over | とう | たおれる
+密 | secret, dense | みつ |
+秘 | secret | ひ |
+列 | row, line | れつ |
+章 | chapter, badge | しょう |
+領 | territory, receive | りょう |
+改 | reform | かい | あらためる
+優 | gentle; superior | ゆう | やさしい・すぐれる
+第 | number … (order) | だい |
+求 | seek | きゅう | もとめる
+置 | put | ち | おく
+影 | shadow | えい | かげ
+形 | shape | けい・ぎょう | かたち
+階 | floor, stairs | かい |
+破 | tear, break | は | やぶれる
+汚 | dirty | お | きたない・よごれる
+札 | bill, tag | さつ | ふだ
+触 | touch | しょく | さわる・ふれる
+床 | floor; bed | しょう | ゆか
+飾 | decorate | しょく | かざる
+神 | god | しん・じん | かみ
+税 | tax | ぜい |
+術 | art, technique | じゅつ |
+状 | condition; letter | じょう |
+向 | face, toward | こう | むく・むこう
+争 | compete, fight | そう | あらそう
+若 | young | じゃく | わかい
+命 | life; order | めい | いのち
+録 | record | ろく |
+働 | work | どう | はたらく
+亡 | die, pass away | ぼう | なくなる
+寄 | approach, drop in | き | よる
+幸 | happiness | こう | しあわせ・さいわい
+豊 | abundant | ほう | ゆたか
+貧 | poor | ひん・びん | まずしい
+価 | price, value | か | あたい
+再 | again | さい・さ | ふたたび
+夫 | husband | ふ・ふう | おっと
+派 | faction, showy | は |
+過 | pass, exceed | か | すぎる
+美 | beautiful | び | うつくしい
+深 | deep | しん | ふかい
+素 | plain, element | そ・す |
+像 | image, statue | ぞう |
+晴 | clear weather | せい | はれる
+詩 | poem | し |
+浅 | shallow | せん | あさい
+孤 | alone, orphaned | こ |
+悔 | regret | かい | くやしい・くやむ
+恥 | shame | ち | はずかしい
+耳 | ear | じ | みみ
+声 | voice | せい | こえ
+器 | container, instrument | き | うつわ
+検 | examine | けん |
+係 | connection, in charge | けい | かかり
+政 | politics | せい |
+府 | government, prefecture | ふ |
+済 | settle, finish | さい | すむ
+境 | border | きょう | さかい
+挙 | raise, hold | きょ | あげる
+環 | ring, surround | かん |
+察 | guess, inspect | さつ |
+響 | echo | きょう | ひびく
+齢 | age | れい |
+温 | warm | おん | あたたかい
+死 | death | し | しぬ
+県 | prefecture | けん |
+党 | political party | とう |
+常 | usual, always | じょう | つね
+備 | prepare, equip | び | そなえる
+共 | together | きょう | とも
+疑 | doubt | ぎ | うたがう
+比 | compare | ひ | くらべる
+左 | left | さ | ひだり
+彼 | he | ひ | かれ・かの
+右 | right | う・ゆう | みぎ
+徴 | sign, feature | ちょう |
+拠 | basis | きょ・こ |
+納 | supply, accept | のう・なっ | おさめる
+筆 | brush, writing | ひつ | ふで
+権 | right, authority | けん |
+打 | hit | だ | うつ
+基 | base | き | もと
+両 | both | りょう |
+軍 | army | ぐん |
+田 | rice field | でん | た
+展 | unfold, exhibit | てん |
+技 | skill | ぎ | わざ
+速 | fast | そく | はやい
+路 | road | ろ | じ
+森 | forest | しん | もり
+継 | inherit, succeed | けい | つぐ
+沿 | along | えん | そう
+舎 | building | しゃ |
+械 | device | かい |
+設 | set up | せつ | もうける
+在 | exist, be located | ざい | ある
+式 | ceremony, style | しき |
+提 | present, propose | てい | さげる
+身 | body, oneself | しん | み
+震 | tremble | しん | ふるえる
+永 | eternal | えい | ながい
+抱 | hug, hold | ほう | だく・かかえる
+礼 | thanks, courtesy | れい |
+願 | wish | がん | ねがう
+励 | encourage | れい | はげます
+縁 | bond, edge | えん | ふち
+髪 | hair (on the head) | はつ・ぱつ | かみ
+祈 | pray | き | いのる
+絆 | bond | はん | きずな
+費 | cost, spend | ひ | ついやす
+由 | reason, origin | ゆう・ゆ | よし
+必 | certainly | ひつ | かならず
+石 | stone | せき・しゃく | いし
+放 | release | ほう | はなす
+"""

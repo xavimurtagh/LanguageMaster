@@ -1,0 +1,2224 @@
+# Word packs: words that belong to one scene, met a few a day beside the units. 01 to 30 in A1 and A2 (20 words), 31 to 60 in B1 (25).
+# "term | meaning"; {…} is what Spain says instead. `after` is the unit a pack opens after.
+# A draft by Claude, checked by machine, not read by a native speaker.
+
+[[packs]]
+id = "01"
+title = "The breakfast table"
+after = 5
+words = """
+el desayuno | the breakfast
+desayunar | to have breakfast
+el azúcar | the sugar
+la mantequilla | the butter
+la mermelada | the jam
+el jugo {el zumo} | the juice
+la naranja | the orange
+el cereal | the cereal
+la taza | the cup
+el vaso | the glass
+el plato | the plate; the dish
+la cuchara | the spoon
+el cuchillo | the knife
+el tenedor | the fork
+la servilleta | the napkin
+tener hambre | to be hungry
+tener sed | to be thirsty
+beber | to drink
+caliente | hot (to the touch)
+frío | cold
+"""
+
+[[packs]]
+id = "02"
+title = "Around the kitchen"
+after = 23
+words = """
+la nevera | the fridge
+el horno | the oven
+la estufa {los fogones} | the stove
+el fregadero | the sink (kitchen)
+la olla | the pot
+la sartén | the frying pan
+el lavaplatos {el lavavajillas} | the dishwasher
+lavar los platos | to do the dishes
+la basura | the garbage
+sacar la basura | to take out the garbage
+el armario | the cupboard, the wardrobe
+el cajón | the drawer
+la botella | the bottle
+la lata | the can
+la bolsa | the bag (plastic, paper)
+limpio | clean
+sucio | dirty
+lleno | full
+vacío | empty
+encender | to turn on, to light
+"""
+
+[[packs]]
+id = "03"
+title = "At the market stall"
+after = 10
+words = """
+la manzana | the apple
+el plátano | the banana
+la uva | the grape
+el limón | the lemon
+la fresa | the strawberry
+el tomate | the tomato
+la papa {la patata} | the potato
+la cebolla | the onion
+el ajo | the garlic
+la zanahoria | the carrot
+la lechuga | the lettuce
+el pollo | the chicken
+el jamón | the ham
+la docena | the dozen
+maduro | ripe
+fresco | fresh, cool
+pesar | to weigh
+probarse | to try on
+el precio | the price
+la oferta | the special offer
+"""
+
+[[packs]]
+id = "04"
+title = "An evening in the living room"
+after = 18
+words = """
+la sala {el salón} | the living room
+el sofá | the couch
+la lámpara | the lamp
+la alfombra | the rug
+el control remoto {el mando a distancia} | the remote control
+el canal | the channel
+la serie | the TV series
+apagar | to turn off
+el timbre | the doorbell
+el volumen | the volume
+bajar el volumen | to turn it down
+el reloj | the clock, the watch
+el juego | the game
+las cartas | the cards (to play)
+el gato | the cat
+la planta | the plant
+el cuadro | the picture (on a wall)
+el sillón | the armchair
+quedarse dormido | to fall asleep
+bostezar | to yawn
+"""
+
+[[packs]]
+id = "05"
+title = "Bedroom and laundry"
+after = 12
+words = """
+el dormitorio | the bedroom
+la sábana | the sheet
+hacer la cama | to make the bed
+la ropa | the clothes
+la mancha | the stain
+la lavadora | the washing machine
+poner la lavadora | to do the laundry
+el jabón | the soap
+planchar | to iron
+la plancha | the iron
+la percha | the hanger
+doblar la ropa | to fold the clothes
+la camiseta | the T-shirt
+los calcetines | the socks
+la ropa interior | the underwear
+el pijama | the pajamas
+soñar con | to dream about
+la pesadilla | the nightmare
+el despertador | the alarm clock
+madrugar | to get up early
+"""
+
+[[packs]]
+id = "06"
+title = "Getting ready in the bathroom"
+after = 12
+words = """
+la ducha | the shower
+la toalla | the towel
+el espejo | the mirror
+el champú | the shampoo
+la pasta de dientes | the toothpaste
+el cepillo de dientes | the toothbrush
+peinarse | to comb one's hair
+el peine | the comb
+afeitarse | to shave
+maquillarse | to put on makeup
+secarse | to dry oneself
+el secador | the hair dryer
+vestirse | to get dressed
+el perfume | the perfume
+el papel higiénico | the toilet paper
+la llave del agua {el grifo} | the faucet
+abrir la llave {abrir el grifo} | to turn on the faucet
+el lavabo | the sink (bathroom)
+mojado | wet
+seco | dry
+"""
+
+[[packs]]
+id = "07"
+title = "A fall on the stairs"
+after = 16
+words = """
+la escalera | the stairs; the ladder
+el brazo | the arm
+la mano | the hand
+el dedo | the finger
+la rodilla | the knee
+el pie | the foot
+el tobillo | the ankle
+el hombro | the shoulder
+el cuello | the neck
+la nariz | the nose
+la boca | the mouth
+la oreja | the ear
+la sangre | the blood
+la herida | the wound
+hinchado | swollen
+torcerse el tobillo | to sprain an ankle
+el moretón {el moratón} | the bruise
+el hielo | the ice
+ponerse hielo | to put ice on
+el dolor | the pain
+"""
+
+[[packs]]
+id = "08"
+title = "At the pharmacy"
+after = 16
+words = """
+el farmacéutico | the pharmacist
+la receta | the prescription; the recipe
+el jarabe | the syrup
+la crema | the cream
+la curita {la tirita} | the band-aid
+el termómetro | the thermometer
+la alergia | the allergy
+ser alérgico a | to be allergic to
+la gripe | the flu
+el resfriado | the cold
+resfriado | having a cold
+estornudar | to sneeze
+toser | to cough
+el pañuelo | the tissue, the handkerchief
+mareado | dizzy
+vomitar | to vomit
+mejorarse | to get better
+el embarazo | the pregnancy
+embarazada | pregnant
+cada ocho horas | every eight hours
+"""
+
+[[packs]]
+id = "09"
+title = "The family album"
+after = 15
+words = """
+el tío | the uncle
+la tía | the aunt
+el primo | the cousin (male)
+la prima | the cousin (female)
+el nieto | the grandson
+la nieta | the granddaughter
+el sobrino | the nephew
+la sobrina | the niece
+el esposo {el marido} | the husband
+la esposa | the wife
+el bebé | the baby
+el novio | the boyfriend; the groom
+la novia | the girlfriend; the bride
+los padres | the parents
+los parientes | the relatives
+el suegro | the father-in-law
+la suegra | the mother-in-law
+gemelo | twin
+el álbum | the album
+la infancia | the childhood
+"""
+
+[[packs]]
+id = "10"
+title = "What the thief looked like"
+after = 25
+words = """
+rubio | blond
+moreno | dark-haired
+pelirrojo | red-haired
+rizado | curly
+liso | straight (hair)
+calvo | bald
+la barba | the beard
+el bigote | the mustache
+delgado | thin
+gordo | fat
+guapo | good-looking
+feo | ugly
+fuerte | strong; loud
+débil | weak
+el tatuaje | the tattoo
+la cicatriz | the scar
+la gorra | the cap
+la chaqueta | the jacket
+la ceja | the eyebrow
+la altura | the height
+"""
+
+[[packs]]
+id = "11"
+title = "Who would you share a flat with?"
+after = 25
+words = """
+trabajador | hard-working
+perezoso | lazy
+ordenado | tidy
+desordenado | messy
+generoso | generous
+tacaño | stingy
+gracioso | funny
+tímido | shy
+abierto | open; outgoing
+educado | polite
+maleducado | rude
+puntual | punctual
+sincero | sincere
+inteligente | intelligent
+tonto | silly
+paciente | patient
+terco | stubborn
+valiente | brave
+curioso | curious
+el carácter | the character, the temper
+"""
+
+[[packs]]
+id = "12"
+title = "A day of feelings"
+after = 14
+words = """
+feliz | happy
+asustado | scared
+sorprendido | surprised
+emocionado | excited; moved
+decepcionado | disappointed
+estresado | stressed
+enamorado | in love
+confundido | confused
+sentirse | to feel
+sonreír | to smile
+la sonrisa | the smile
+el humor | the mood; the humor
+de buen humor | in a good mood
+de mal humor | in a bad mood
+gritar | to shout
+el corazón | the heart
+la lágrima | the tear
+dar miedo | to be scary
+tener vergüenza | to be embarrassed
+pasarlo bien | to have a good time
+"""
+
+[[packs]]
+id = "13"
+title = "At the airport"
+after = 17
+words = """
+el aeropuerto | the airport
+la salida | the exit; the departure
+la llegada | the arrival
+la puerta de embarque | the gate
+la tarjeta de embarque | the boarding pass
+el vuelo | the flight
+volar | to fly
+retrasado | delayed
+cancelar | to cancel
+el control de seguridad | the security check
+el pasajero | the passenger
+la azafata | the flight attendant
+el piloto | the pilot
+el ala | the wing
+el pasillo | the aisle, the corridor
+abrocharse el cinturón | to fasten one's seat belt
+el equipaje de mano | the carry-on
+la cinta de equipaje | the baggage belt
+hacer escala | to have a layover
+el visado | the visa
+"""
+
+[[packs]]
+id = "14"
+title = "In the car"
+after = 22
+words = """
+el carro {el coche} | the car
+manejar {conducir} | to drive
+el conductor | the driver
+la carretera | the road, the highway
+el semáforo | the traffic light
+el tráfico | the traffic
+el embotellamiento {el atasco} | the traffic jam
+estacionar {aparcar} | to park
+el estacionamiento {el aparcamiento} | the parking lot
+la gasolina | the gas
+la gasolinera | the gas station
+la rueda | the wheel
+el volante | the steering wheel
+frenar | to brake
+la velocidad | the speed
+la multa | the fine
+la licencia {el carné de conducir} | the driver's license
+cruzar | to cross
+el puente | the bridge
+despacio | slowly
+"""
+
+[[packs]]
+id = "15"
+title = "At the station"
+after = 17
+words = """
+la estación | the station; the season
+el andén | the platform
+la vía | the track
+el metro | the subway
+la línea | the line
+la parada | the stop
+bajarse | to get off
+subirse | to get on
+hacer transbordo | to change trains
+el vagón | the train car
+próximo | next
+anterior | previous
+el billete sencillo | the one-way ticket
+la taquilla | the ticket office
+el revisor | the ticket inspector
+perder la conexión | to miss a connection
+la sala de espera | the waiting room
+el viajero | the traveler
+directo | direct
+lento | slow
+"""
+
+[[packs]]
+id = "16"
+title = "Trouble at the hotel"
+after = 17
+words = """
+la reserva | the reservation
+la habitación doble | the double room
+la habitación individual | the single room
+la planta baja | the ground floor
+el ascensor | the elevator
+la pensión completa | full board
+las instalaciones | the facilities
+el balcón | the balcony
+la piscina | the swimming pool
+el recepcionista | the receptionist
+el alojamiento | the accommodation
+la caja fuerte | the safe
+hay un error | there is a mistake
+no hay agua caliente | there's no hot water
+cambiar de habitación | to change rooms
+el ventilador | the fan (that blows air)
+la cama matrimonial {la cama de matrimonio} | the double bed
+dejar la habitación | to check out
+el registro | the check-in, the register
+la estancia {la estancia} | the stay
+"""
+
+[[packs]]
+id = "17"
+title = "Dinner out"
+after = 19
+words = """
+la cena | the dinner
+cenar | to have dinner
+el almuerzo | the lunch
+almorzar | to have lunch
+el mesero {el camarero} | the waiter
+el menú | the menu
+el postre | the dessert
+el helado | the ice cream
+el pastel {la tarta} | the cake
+la sopa | the soup
+la ensalada | the salad
+el vino | the wine
+la cerveza | the beer
+la propina | the tip (for a waiter)
+el marisco | the seafood
+vegetariano | vegetarian
+rico | delicious; rich
+salado | salty
+pedir la cuenta | to ask for the check
+invito yo | it's on me
+"""
+
+[[packs]]
+id = "18"
+title = "A day at the beach"
+after = 20
+words = """
+la arena | the sand
+la ola | the wave
+la sombra | the shade
+la sombrilla | the beach umbrella
+el traje de baño {el bañador} | the swimsuit
+la crema solar | the sunscreen
+quemarse | to burn oneself
+tomar el sol | to sunbathe
+bañarse | to go for a swim; to bathe
+el sombrero | the hat
+las sandalias | the sandals
+los lentes de sol {las gafas de sol} | the sunglasses
+la concha | the shell
+el pez | the fish (alive)
+el tiburón | the shark
+el puerto | the harbor
+pescar | to fish
+flotar | to float
+el salvavidas {el socorrista} | the lifeguard
+la medusa | the jellyfish
+"""
+
+[[packs]]
+id = "19"
+title = "A hike in the mountains"
+after = 27
+words = """
+el bosque | the forest
+el árbol | the tree
+el río | the river
+el lago | the lake
+el sendero | the trail
+la piedra | the stone
+la flor | the flower
+la hoja | the leaf; the sheet
+la hierba | the grass
+el campo | the countryside; the field
+subir la montaña | to climb the mountain
+la cima | the summit
+las botas | the boots
+el mapa | the map
+la tienda de campaña | the tent
+acampar | to camp
+el fuego | the fire
+la linterna | the flashlight
+el mosquito | the mosquito
+la estrella | the star
+"""
+
+[[packs]]
+id = "20"
+title = "The weather report"
+after = 27
+words = """
+el clima | the climate; the weather
+el pronóstico | the forecast
+la nube | the cloud
+nublado | cloudy
+la tormenta | the storm
+el relámpago | the lightning
+el trueno | the thunder
+la niebla | the fog
+nevar | to snow
+el grado | the degree
+bajo cero | below zero
+la temperatura | the temperature
+la primavera | the spring
+el otoño | the fall, the autumn
+húmedo | humid, damp
+hace sol | it's sunny
+hace viento | it's windy
+el abrigo | the coat
+la bufanda | the scarf
+los guantes | the gloves
+"""
+
+[[packs]]
+id = "21"
+title = "On the farm"
+after = 15
+words = """
+el animal | the animal
+la vaca | the cow
+el caballo | the horse
+el cerdo | the pig
+la oveja | the sheep
+la gallina | the hen
+el pájaro | the bird
+el ratón | the mouse
+el conejo | the rabbit
+el burro | the donkey
+la abeja | the bee
+la mosca | the fly
+la araña | the spider
+la serpiente | the snake
+la granja | the farm
+el granjero | the farmer
+dar de comer | to feed
+el establo | the stable
+morder | to bite
+ladrar | to bark
+"""
+
+[[packs]]
+id = "22"
+title = "Back to school"
+after = 15
+words = """
+la clase | the class; the classroom
+el maestro | the (school) teacher
+el alumno | the pupil
+el cuaderno | the notebook
+el lápiz | the pencil
+el bolígrafo | the pen
+la tarea {los deberes} | the homework
+el examen | the exam
+aprobar | to pass (an exam)
+reprobar {suspender} | to fail (an exam)
+la nota | the grade; the note
+las matemáticas | the math
+la historia | the history; the story
+la ciencia | the science
+la universidad | the university
+la biblioteca | the library
+el recreo | the recess
+la página | the page
+el error | the mistake
+copiar | to copy
+"""
+
+[[packs]]
+id = "23"
+title = "A morning at the office"
+after = 29
+words = """
+la computadora {el ordenador} | the computer
+la impresora | the printer
+imprimir | to print
+el escritorio | the desk
+el gerente | the manager
+el sueldo | the salary
+el turno de noche | the night shift
+las horas extra | the overtime
+la pausa | the break
+el proyecto | the project
+el informe | the report
+terminar a tiempo | to finish on time
+ocupado | busy
+libre | free
+la experiencia laboral | the work experience
+el abogado | the lawyer
+el ingeniero | the engineer
+el enfermero | the nurse
+el cocinero | the cook
+la fábrica | the factory
+"""
+
+[[packs]]
+id = "24"
+title = "A phone that won't cooperate"
+after = 18
+words = """
+el teléfono | the telephone
+la llamada | the call
+marcar el número | to dial the number
+el tono de llamada | the ringtone
+cortarse | to be cut off
+la señal | the signal; the sign
+el mensaje de voz | the voice message
+la aplicación | the app
+el wifi | the wifi
+conectarse | to connect, to go online
+la página web | the website
+el usuario | the user
+apagado | switched off
+encendido | switched on
+borroso | blurry
+la videollamada | the video call
+el grupo de chat | the group chat
+silenciar | to mute
+no me escuchas | you can't hear me
+se oye mal | the line is bad
+"""
+
+[[packs]]
+id = "25"
+title = "Bank and post office"
+after = 28
+words = """
+el cajero automático | the ATM
+sacar dinero | to withdraw money
+la cuenta bancaria | the bank account
+el cartero | the mail carrier
+la moneda | the coin; the currency
+el suelto | the small change
+en efectivo | in cash
+con tarjeta | by card
+la transferencia | the transfer
+el paquete | the package
+el sobre | the envelope
+la dirección | the address; the direction
+el código postal | the zip code
+el buzón | the mailbox
+la estampilla {el sello de correos} | the stamp (postage)
+hacer fila {hacer cola} | to stand in line
+el gramo | the gram
+costar | to cost
+gratis | free (no charge)
+el impuesto | the tax
+"""
+
+[[packs]]
+id = "26"
+title = "Trying on clothes"
+after = 10
+words = """
+la falda | the skirt
+el suéter {el jersey} | the sweater
+el traje | the suit
+la corbata | the tie
+el cinturón | the belt
+los jeans {los vaqueros} | the jeans
+el bolsillo | the pocket
+la talla | the size (clothes)
+el probador | the fitting room
+la manga | the sleeve
+apretado | tight
+ancho | wide, loose
+verde | green
+amarillo | yellow
+gris | gray
+marrón | brown
+rosa | pink
+de rayas | striped
+las rebajas | the sales
+la moda | the fashion
+"""
+
+[[packs]]
+id = "27"
+title = "Free time"
+after = 9
+words = """
+el tiempo libre | the free time
+la afición | the hobby
+la guitarra | the guitar
+el piano | the piano
+dibujar | to draw
+el equipo | the team
+el partido | the match, the game
+el jugador | the player
+la pelota | the ball
+el gimnasio | the gym
+caminar | to walk
+montar en bici | to ride a bike
+la natación | the swimming
+el baloncesto | the basketball
+el tenis | the tennis
+el ajedrez | the chess
+el videojuego | the video game
+el cine | the movie theater
+el teatro | the theater
+la canción | the song
+"""
+
+[[packs]]
+id = "28"
+title = "The big party"
+after = 21
+words = """
+la Navidad | Christmas
+el Año Nuevo | New Year
+felicidades | congratulations
+feliz cumpleaños | happy birthday
+la vela | the candle
+el globo | the balloon
+la invitación | the invitation
+los invitados | the guests (at a party)
+brindar | to toast
+¡arriba, abajo, al centro y adentro! | (a toast)
+el disfraz | the costume
+el baile | the dance
+el bailarín | the dancer
+la cámara | the camera
+los fuegos artificiales | the fireworks
+la medianoche | the midnight
+trasnochar | to stay up late
+la resaca | the hangover
+envolver | to wrap
+el lazo | the bow, the ribbon
+"""
+
+[[packs]]
+id = "29"
+title = "Dates and diaries"
+after = 11
+words = """
+enero | January
+febrero | February
+marzo | March
+abril | April
+mayo | May
+junio | June
+julio | July
+agosto | August
+septiembre | September
+octubre | October
+noviembre | November
+diciembre | December
+el mes | the month
+la semana | the week
+el año | the year
+el minuto | the minute
+la hora | the hour
+el calendario | the calendar
+pasado mañana | the day after tomorrow
+anteayer | the day before yesterday
+"""
+
+[[packs]]
+id = "30"
+title = "Little words that glue"
+after = 14
+words = """
+porque | because
+pero | but
+entonces | then, so
+así que | so
+mientras tanto | meanwhile
+casi | almost
+solamente | only
+otra vez | again
+todavía | still
+ya no | no longer
+incluso | even
+tal vez | perhaps
+sobre todo | above all
+más tarde | later
+antes | before, earlier
+allí | there
+aquí | here
+cada | each, every
+otro | another, other
+mismo | same
+"""
+
+# --- B1 ---
+
+[[packs]]
+id = "31"
+title = "Renting a flat"
+after = 31
+words = """
+el inquilino | the tenant
+el propietario | the landlord
+alquilar | to rent
+la fianza | the deposit
+amueblado | furnished
+la agencia | the agency
+la mudanza | the move (home)
+acogedor | cozy
+el sótano | the basement
+el ático | the top-floor flat, the attic
+la terraza | the terrace
+el jardín | the garden
+el patio | the courtyard
+el techo | the roof, the ceiling
+el suelo | the floor, the ground
+los muebles | the furniture
+la calefacción | the heating
+los gastos incluidos | bills included
+compartir | to share
+el compañero de cuarto {el compañero de piso} | the flatmate
+la factura | the bill, the invoice
+el metro cuadrado | the square meter
+renovar | to renew, to renovate
+luminoso | bright (full of light)
+estrecho | narrow
+"""
+
+[[packs]]
+id = "32"
+title = "Something is broken"
+after = 37
+words = """
+el plomero {el fontanero} | the plumber
+el electricista | the electrician
+la herramienta | the tool
+el martillo | the hammer
+el clavo | the nail
+el tornillo | the screw
+el destornillador | the screwdriver
+la escoba | the broom
+el cubo | the bucket
+gotear | to drip
+la fuga | the leak; the escape
+el corte de luz | the power cut
+el foco {la bombilla} | the light bulb
+el cable | the cable
+atascado | blocked, stuck
+la cerradura | the lock
+la tubería | the pipe
+el taller | the workshop, the garage
+reparar | to repair
+la garantía | the guarantee
+la avería | the breakdown
+funcionar mal | not to work properly
+desmontar | to take apart
+medir | to measure
+el manual | the manual
+"""
+
+[[packs]]
+id = "33"
+title = "Cooking for ten"
+after = 37
+words = """
+el ingrediente | the ingredient
+la harina | the flour
+la pimienta | the pepper (spice)
+el pimiento | the pepper (vegetable)
+rallar | to grate
+freír | to fry
+hervir | to boil
+asar | to roast, to grill
+mezclar | to mix
+añadir | to add
+pelar | to peel
+picar | to chop; to snack; to itch
+batir | to beat, to whisk
+la cucharada | the spoonful
+el trozo | the piece
+crudo | raw
+quemado | burnt
+el sabor | the flavor
+el olor | the smell
+oler | to smell
+espolvorear | to sprinkle
+la mitad | the half
+el recipiente | the container
+servir | to serve
+las sobras | the leftovers
+"""
+
+[[packs]]
+id = "34"
+title = "Eating well"
+after = 49
+words = """
+la dieta | the diet
+la grasa | the fat
+la proteína | the protein
+la vitamina | the vitamin
+los frutos secos | the nuts
+las legumbres | the pulses
+las lentejas | the lentils
+los garbanzos | the chickpeas
+el frijol {la judía} | the bean
+integral | wholegrain
+la comida basura | the junk food
+el hábito | the habit
+saludable | good for you, healthy
+el peso | the weight
+el exceso | the excess
+evitar | to avoid
+reducir | to reduce
+el colesterol | the cholesterol
+el alimento | the food item
+alimentarse | to feed oneself
+la energía | the energy
+el insomnio | the insomnia
+estirarse | to stretch
+respirar | to breathe
+masticar | to chew
+"""
+
+[[packs]]
+id = "35"
+title = "In hospital"
+after = 49
+words = """
+la sala de urgencias | the emergency room
+el hospital | the hospital
+sufrir | to suffer
+la operación | the operation
+operar | to operate on
+la inyección | the injection
+el análisis de sangre | the blood test
+la radiografía | the X-ray
+fracturarse | to fracture (a bone)
+la silla de ruedas | the wheelchair
+la muleta | the crutch
+el síntoma | the symptom
+el tratamiento | the treatment
+la enfermedad | the disease
+contagioso | contagious
+curar | to cure
+recuperarse | to recover
+grave | serious (illness)
+leve | minor
+la consulta | the consultation, the practice
+el seguro médico | the health insurance
+los pulmones | the lungs
+el hueso | the bone
+la piel | the skin
+la vacuna | the vaccine
+"""
+
+[[packs]]
+id = "36"
+title = "Emergency"
+after = 50
+words = """
+la emergencia | the emergency
+la ambulancia | the ambulance
+socorro | help!
+pedir ayuda | to ask for help
+el peligro | the danger
+peligroso | dangerous
+el humo | the smoke
+el terremoto | the earthquake
+la inundación | the flood
+la salida de emergencia | the emergency exit
+la alarma | the alarm
+sonar | to ring, to sound
+escapar | to escape
+rescatar | to rescue
+salvar | to save
+ahogarse | to drown
+el choque | the crash
+chocar | to crash
+desmayarse | to faint
+los primeros auxilios | first aid
+la comisaría | the police station
+denunciar | to report (a crime)
+el ladrón | the thief
+detener | to arrest, to stop
+la calma | the calm
+"""
+
+[[packs]]
+id = "37"
+title = "Old friends"
+after = 38
+words = """
+la amistad | the friendship
+el amigo íntimo | the close friend
+confiar en | to trust
+apoyar | to support
+el apoyo | the support
+llevarse bien | to get along
+caer bien | to be liked (by someone)
+hacerse amigos | to become friends
+conocerse de vista | to know by sight
+encontrarse con | to run into
+quedar en algo | to agree on something
+el compromiso | the commitment
+la broma | the joke
+bromear | to joke
+tomar el pelo | to pull someone's leg
+el apodo | the nickname
+en el fondo | deep down
+perder el contacto | to lose touch
+de toda la vida | lifelong
+el cariño | the affection
+querido | dear
+la lealtad | the loyalty
+acompañar | to go with, to keep company
+aislado | isolated
+social | social
+"""
+
+[[packs]]
+id = "38"
+title = "Love, more or less"
+after = 45
+words = """
+el amor | the love
+la cita a ciegas | the blind date
+coquetear {ligar} | to flirt
+gustarse | to like each other
+el beso | the kiss
+besar | to kiss
+salir con | to go out with
+la relación | the relationship
+romper con | to break up with
+la ruptura | the breakup
+el ex | the ex
+divorciarse | to get divorced
+el divorcio | the divorce
+soltero | single
+casado | married
+divorciado | divorced
+el anillo | the ring
+la luna de miel | the honeymoon
+el matrimonio | the marriage; the married couple
+fiel | faithful
+engañar | to cheat, to deceive
+los celos | the jealousy
+echarse a llorar | to burst into tears
+superar | to get over, to overcome
+el alma gemela | the soulmate
+"""
+
+[[packs]]
+id = "39"
+title = "Growing up"
+after = 38
+words = """
+crecer | to grow up
+la adolescencia | the adolescence
+el adolescente | the teenager
+el adulto | the adult
+la edad | the age
+la vejez | the old age
+criar | to raise (children)
+educar | to educate
+el juguete | the toy
+el cuento | the tale, the short story
+la travesura | the prank
+portarse bien | to behave well
+castigar | to punish
+el castigo | the punishment
+obedecer | to obey
+el hijo único | the only child
+independiente | independent
+la guardería | the day nursery
+el colegio | the (private or primary) school
+graduarse | to graduate
+la carrera | the degree; the career; the race
+jubilarse | to retire
+jubilado | retired
+cumplir años | to have a birthday
+la herencia | the inheritance
+"""
+
+[[packs]]
+id = "40"
+title = "A quarrel and its end"
+after = 51
+words = """
+pelearse | to fight, to fall out
+la pelea | the fight
+insultar | to insult
+el insulto | the insult
+echar la culpa | to blame
+ofender | to offend
+ofendido | offended
+el rencor | the grudge
+ignorar | to ignore
+interrumpir | to interrupt
+levantar la voz | to raise one's voice
+calmarse | to calm down
+hablar las cosas | to talk things over
+reconocer | to recognize, to admit
+pedir perdón | to say sorry
+el resentimiento | the resentment
+el malhumor | the bad mood
+exagerar | to exaggerate
+la actitud | the attitude
+el comportamiento | the behavior
+comportarse | to behave
+egoísta | selfish
+sensible | sensitive
+comprensivo | understanding
+la reconciliación | the reconciliation
+"""
+
+[[packs]]
+id = "41"
+title = "The job interview"
+after = 54
+words = """
+el candidato | the candidate
+el requisito | the requirement
+contratar | to hire
+despedir | to fire
+el despido | the dismissal
+el desempleo {el paro} | the unemployment
+desempleado {parado} | unemployed
+la jornada completa | full-time
+la media jornada | part-time
+las prácticas | the internship
+el pasante {el becario} | the intern
+el ascenso | the promotion
+ascender | to promote, to rise
+la capacidad | the ability
+el conocimiento | the knowledge
+la formación | the training
+responsable | responsible
+la responsabilidad | the responsibility
+el defecto | the flaw
+la virtud | the virtue, the strength
+el objetivo | the objective
+negociar | to negotiate
+renunciar | to resign
+el empleo | the employment, the job
+el sindicato | the trade union
+"""
+
+[[packs]]
+id = "42"
+title = "Another meeting"
+after = 47
+words = """
+el departamento | the department
+el socio | the partner, the member
+la agenda | the diary, the agenda
+aplazar | to postpone
+puntualizar | to clarify a point
+resumir | to sum up
+el resumen | the summary
+la conclusión | the conclusion
+el acuerdo | the agreement
+llegar a un acuerdo | to reach an agreement
+la estrategia | the strategy
+el resultado | the result
+la cifra | the figure (number)
+el gráfico | the chart
+la mayoría | the majority
+la minoría | the minority
+votar | to vote
+el voto | the vote
+la prioridad | the priority
+encargarse de | to take care of, to be in charge of
+delegar | to delegate
+la competencia | the competition; the skill
+el mercado laboral | the job market
+la campaña | the campaign
+eficaz | effective
+"""
+
+[[packs]]
+id = "43"
+title = "Money troubles"
+after = 35
+words = """
+la bolsa de valores | the stock exchange
+el sueldo mínimo | the minimum wage
+gratuito | free of charge
+invertir | to invest
+la inversión | the investment
+el interés | the interest
+la hipoteca | the mortgage
+asegurar | to insure; to assure
+la pensión | the pension; the guesthouse
+el millonario | the millionaire
+pobre | poor
+la pobreza | the poverty
+la riqueza | the wealth
+el lujo | the luxury
+el descuento | the discount
+regatear | to haggle
+la ganga | the bargain
+la compra | the purchase, the shopping
+la venta | the sale
+el consumidor | the consumer
+consumir | to consume
+el valor | the value; the courage
+económico | economical, economic
+la crisis | the crisis
+el ahorro | the saving
+"""
+
+[[packs]]
+id = "44"
+title = "The night before the exam"
+after = 34
+words = """
+la asignatura | the subject (at school)
+el curso | the course, the school year
+la beca | the scholarship
+el título | the title; the degree
+repasar | to review, to revise
+memorizar | to memorize
+concentrarse | to concentrate
+distraerse | to get distracted
+el apunte | the note (in class)
+subrayar | to underline
+la frase | the sentence, the phrase
+la química | the chemistry
+la excepción | the exception
+corregir | to correct
+la prueba | the test; the proof
+la lección | the lesson
+el nivel | the level
+avanzar | to advance, to move forward
+el progreso | the progress
+matricularse | to enroll
+faltar a clase | to miss class
+el bloqueo | the mental block
+quedarse en blanco | to go blank
+la letra | the letter (a, b, c); the handwriting; the lyrics
+el significado | the meaning
+"""
+
+[[packs]]
+id = "45"
+title = "The evening news"
+after = 50
+words = """
+la prensa | the press
+el noticiero {el telediario} | the TV news
+el presentador | the presenter
+informar | to inform
+la información | the information
+publicar | to publish
+el artículo | the article
+el acontecimiento | the event
+la actualidad | the current affairs
+la manifestación | the demonstration
+manifestarse | to demonstrate
+la huelga | the strike
+protestar | to protest
+la protesta | the protest
+el gobierno | the government
+el presidente | the president
+el ministro | the minister
+la encuesta | the survey
+la rueda de prensa | the press conference
+el delito | the crime
+el juicio | the trial
+el juez | the judge
+la cárcel | the prison
+culpable | guilty
+inocente | innocent
+"""
+
+[[packs]]
+id = "46"
+title = "Living in the city"
+after = 48
+words = """
+la acera | the sidewalk
+el peatón | the pedestrian
+el paso de peatones | the crosswalk
+el rascacielos | the skyscraper
+las afueras | the outskirts
+la plaza | the square
+el monumento | the monument
+el terreno | the plot of land
+el callejón | the alley
+el bote de basura {la papelera} | the trash can
+industrial | industrial
+la contaminación | the pollution
+el transporte público | the public transport
+la hora pico {la hora punta} | the rush hour
+la zona peatonal | the pedestrian area
+la ciclovía {el carril bici} | the bike lane
+el suburbio | the (poor) suburb
+la seguridad | the safety, the security
+el ciudadano | the citizen
+la población | the population
+urbano | urban
+el quiosco | the kiosk
+el centro comercial | the shopping mall
+la zona verde | the green area
+animado | lively
+"""
+
+[[packs]]
+id = "47"
+title = "The planet"
+after = 53
+words = """
+el medio ambiente | the environment
+el calentamiento global | global warming
+el cambio climático | climate change
+reciclar | to recycle
+el reciclaje | the recycling
+el vidrio | the glass (material)
+el plástico | the plastic
+el cartón | the cardboard
+contaminar | to pollute
+el recurso | the resource
+la sequía | the drought
+el desierto | the desert
+la selva | the rainforest, the jungle
+la especie | the species
+extinguirse | to die out
+proteger | to protect
+la naturaleza | the nature
+la energía solar | solar energy
+el planeta | the planet
+la tierra | the earth, the land
+el oxígeno | the oxygen
+ecológico | organic, eco-friendly
+desperdiciar | to waste
+el residuo | the waste
+sostenible | sustainable
+"""
+
+[[packs]]
+id = "48"
+title = "When the trip goes wrong"
+after = 42
+words = """
+la embajada | the embassy
+el consulado | the consulate
+quedarse atrapado | to get stuck
+el imprevisto | the unexpected problem
+la oficina de objetos perdidos | the lost property office
+extraviarse | to go astray
+el seguro de viaje | the travel insurance
+la indemnización | the compensation
+reclamar | to claim, to complain
+el albergue | the hostel
+el campamento | the camp
+pedir aventón {hacer autostop} | to hitchhike
+el peaje | the toll
+el mareo | the motion sickness
+la altitud | the altitude
+la picadura | the insect bite
+deshidratarse | to get dehydrated
+el agua potable | the drinking water
+la hamaca | the hammock
+la excursión | the day trip
+el guía turístico | the tour guide
+la cascada | the waterfall
+el volcán | the volcano
+la ruina | the ruin
+aventurero | adventurous
+"""
+
+[[packs]]
+id = "49"
+title = "What shall we watch?"
+after = 46
+words = """
+el actor | the actor
+la actriz | the actress
+el director | the director
+el guion | the script
+la escena | the scene
+el estreno | the premiere
+la comedia | the comedy
+el drama | the drama
+la película de miedo | the horror movie
+el documental | the documentary
+las caricaturas {los dibujos animados} | the cartoons
+los subtítulos | the subtitles
+la versión original | the original version
+doblado | dubbed
+el protagonista | the main character
+el personaje | the character
+el villano | the villain
+la tragedia | the tragedy
+el final feliz | the happy ending
+la temporada | the season (of a series)
+el episodio | the episode
+recomendar | to recommend
+la crítica | the review; the criticism
+entretenido | entertaining
+engancharse a | to get hooked on
+"""
+
+[[packs]]
+id = "50"
+title = "On stage"
+after = 47
+words = """
+el cantante | the singer
+la banda | the band
+el escenario | the stage
+la entrada | the ticket (for an event); the entrance
+la gira | the tour
+el disco | the album, the record
+el ritmo | the rhythm
+la melodía | the melody
+el tambor | the drum
+el violín | the violin
+la trompeta | the trumpet
+la bocina {el altavoz} | the loudspeaker
+aplaudir | to applaud
+el aplauso | the applause
+afinar | to tune
+desafinar | to be out of tune
+el ensayo | the rehearsal; the essay
+ensayar | to rehearse
+el estribillo | the chorus
+componer | to compose
+el compositor | the composer
+la orquesta | the orchestra
+el aficionado | the fan; the amateur
+ponerse de pie | to stand up
+otra, otra | encore!
+"""
+
+[[packs]]
+id = "51"
+title = "A good book"
+after = 38
+words = """
+la novela | the novel
+el autor | the author
+el capítulo | the chapter
+la poesía | the poetry
+el poema | the poem
+el poeta | the poet
+la librería | the bookstore
+la editorial | the publishing house
+el lector | the reader
+la lectura | the reading
+la biografía | the biography
+el cómic | the comic
+el diccionario | the dictionary
+el narrador | the narrator
+la trama | the plot
+el misterio | the mystery
+el suspenso {el suspense} | the suspense
+la ficción | the fiction
+la portada | the cover (of a book)
+el índice | the table of contents
+hojear | to leaf through
+basado en | based on
+el clásico | the classic
+el marcapáginas | the bookmark
+absorbente | gripping
+"""
+
+[[packs]]
+id = "52"
+title = "Match day"
+after = 48
+words = """
+el entrenador | the coach
+el estadio | the stadium
+la liga | the league
+el campeonato | the championship
+el campeón | the champion
+empatar | to tie, to draw
+el empate | the tie, the draw
+marcar un gol | to score a goal
+el portero | the goalkeeper; the doorman
+el árbitro | the referee
+la derrota | the defeat
+la victoria | the victory
+vencer | to defeat, to expire
+competir | to compete
+la tribuna | the stands
+el corredor | the runner
+el maratón | the marathon
+el casco | the helmet
+la lesión | the injury
+lesionarse | to get injured
+sudar | to sweat
+la medalla | the medal
+el récord | the record (best result)
+hacer trampa | to cheat (in a game)
+el rival | the rival
+"""
+
+[[packs]]
+id = "53"
+title = "Online"
+after = 53
+words = """
+el internet | the internet
+la red social | the social network
+el perfil | the profile
+el seguidor | the follower
+subir una foto | to upload a photo
+la publicación | the post, the publication
+el comentario | the comment
+la arroba | the at sign (@)
+el archivo adjunto | the attachment
+el teclado | the keyboard
+hacer clic | to click
+guardar los cambios | to save the changes
+el servidor | the server
+el virus | the virus
+la privacidad | the privacy
+los datos | the data
+bloquear | to block
+la estafa | the scam
+el estafador | the scammer
+el buscador | the search engine
+actualizar | to update
+la actualización | the update
+trabarse {colgarse} | to freeze, to crash (a computer)
+reiniciar | to restart
+adicto | addicted
+"""
+
+[[packs]]
+id = "54"
+title = "Taking sides"
+after = 48
+words = """
+considerar | to consider
+suponer | to suppose
+afirmar | to state, to claim
+negar | to deny
+admitir | to admit
+la postura | the position, the stance
+el derecho | the right; the law (studies)
+el deber | the duty
+la igualdad | the equality
+la desigualdad | the inequality
+la justicia | the justice
+el prejuicio | the prejudice
+la mentalidad | the mentality
+la polémica | the controversy
+polémico | controversial
+evidente | obvious
+lógico | logical
+absurdo | absurd
+imprescindible | essential
+al contrario | on the contrary
+en general | in general
+en realidad | actually
+de hecho | in fact
+hasta cierto punto | up to a point
+estar convencido de | to be convinced of
+"""
+
+[[packs]]
+id = "55"
+title = "What is it like, exactly?"
+after = 44
+words = """
+redondo | round
+cuadrado | square
+plano | flat
+duro | hard
+blando | soft
+suave | smooth, soft
+áspero | rough
+pesado | heavy; annoying
+ligero | light (weight)
+profundo | deep
+de madera | wooden
+de metal | made of metal
+de cuero | made of leather
+de algodón | made of cotton
+el tamaño | the size
+la forma | the shape
+el lado | the side
+el borde | the edge
+la punta | the tip, the point
+el fondo | the bottom
+brillante | shiny, brilliant
+transparente | transparent
+frágil | fragile
+moderno | modern
+antiguo | old, ancient
+"""
+
+[[packs]]
+id = "56"
+title = "How much, how often, how sure"
+after = 36
+words = """
+a menudo | often
+de vez en cuando | from time to time
+casi nunca | hardly ever
+normalmente | usually
+por lo general | generally
+enseguida | right away
+recientemente | recently
+últimamente | lately
+actualmente | currently
+de pronto | all of a sudden
+por supuesto | of course
+probablemente | probably
+seguramente | most likely
+completamente | completely
+apenas | barely
+aproximadamente | approximately
+alrededor de | around
+por completo | entirely
+en absoluto | not at all
+sobre las ocho | at around eight
+de momento | for the moment
+a la vez | at the same time
+tarde o temprano | sooner or later
+de una vez | once and for all
+rara vez | rarely
+"""
+
+[[packs]]
+id = "57"
+title = "Verbs that carry a conversation"
+after = 40
+words = """
+ocurrir | to happen
+indicar | to indicate
+conseguir | to get, to manage to
+intentar | to try
+obligar | to force
+permitirse | to afford
+referirse a | to refer to
+mencionar | to mention
+comentar | to comment on, to mention
+insistir en | to insist on
+preguntarse | to wonder
+fijarse en | to notice
+sugerir | to suggest, to hint
+la sugerencia | the suggestion
+confirmar | to confirm
+comparar | to compare
+relacionar | to relate
+incluir | to include
+crear | to create
+desarrollar | to develop
+producir | to produce
+provocar | to cause, to provoke
+influir en | to influence
+la influencia | the influence
+tener en cuenta | to take into account
+"""
+
+[[packs]]
+id = "58"
+title = "The country we live in"
+after = 52
+words = """
+la sociedad | the society
+la política | the politics, the policy
+el político | the politician
+el partido político | the political party
+la democracia | the democracy
+la dictadura | the dictatorship
+el rey | the king
+la reina | the queen
+la constitución | the constitution
+la ley electoral | the electoral law
+el inmigrante | the immigrant
+la inmigración | the immigration
+el refugiado | the refugee
+la nacionalidad | the nationality
+la bandera | the flag
+el ejército | the army
+el soldado | the soldier
+la independencia | the independence
+la revolución | the revolution
+la colonia | the colony; the cologne
+indígena | indigenous
+la religión | the religion
+la iglesia | the church
+creer en | to believe in
+la región | the region
+"""
+
+[[packs]]
+id = "59"
+title = "Feasts and customs"
+after = 44
+words = """
+la Semana Santa | Holy Week
+el Día de Muertos | the Day of the Dead
+los Reyes Magos | the Three Wise Men
+la Nochebuena | Christmas Eve
+la Nochevieja | New Year's Eve
+las doce uvas | the twelve grapes
+el carnaval | the carnival
+el desfile | the parade
+la procesión | the procession
+la feria | the fair
+el altar | the altar
+el incienso | the incense
+el santo | the saint; the name day
+la piñata | the piñata
+la leyenda | the legend
+el refrán | the proverb
+la superstición | the superstition
+la artesanía | the handicraft
+el traje típico | the traditional costume
+el tamal | the tamale
+la hoguera | the bonfire
+los antepasados | the ancestors
+la bendición | the blessing
+festejar | to celebrate, to party
+el puente festivo | the long weekend
+"""
+
+[[packs]]
+id = "60"
+title = "Things people really say"
+after = 46
+words = """
+qué va | no way, far from it
+no me digas {venga ya} | you don't say
+ni idea | no idea
+da igual | it doesn't matter
+no pasa nada | no harm done
+ya veremos | we'll see
+qué más da | what does it matter
+a ver | let's see
+vaya | well, well; oh dear
+ni modo {qué se le va a hacer} | oh well, it can't be helped
+no tener ni pies ni cabeza | to make no sense at all
+costar un ojo de la cara | to cost an arm and a leg
+estar en las nubes | to have one's head in the clouds
+ser pan comido | to be a piece of cake
+dar en el clavo | to hit the nail on the head
+quedarse de piedra | to be stunned
+no pegar ojo | not to sleep a wink
+llover a cántaros | to rain cats and dogs
+ponerse las pilas | to get one's act together
+hablar por los codos | to talk nonstop
+tener mala pata | to be out of luck
+estar hecho polvo | to be worn out
+echar un vistazo | to have a look
+ir al grano | to get to the point
+más vale tarde que nunca | better late than never
+"""
+
+# --- Everyday words that belong to no single scene, found by comparing the plan with word frequency lists. ---
+
+[[packs]]
+id = "61"
+title = "Where exactly?"
+after = 8
+words = """
+arriba | up, upstairs
+abajo | down, downstairs
+delante de | in front of
+detrás de | behind
+al lado de | next to
+entre | between
+enfrente de | across from
+adentro {dentro} | in there, inside
+afuera {fuera} | outside
+adelante | forward; come in!
+atrás | back, backward
+el sitio | the spot, the site
+lejos | far away
+el lugar | the place
+en medio de | in the middle of
+el norte | the north
+el sur | the south
+el este | the east
+el oeste | the west
+por todas partes | everywhere
+"""
+
+[[packs]]
+id = "62"
+title = "Opposites"
+after = 10
+words = """
+bueno | good
+malo | bad
+pequeño | small
+viejo | old
+famoso | famous
+sencillo | simple
+complicado | complicated
+tranquilamente | calmly
+agradable | pleasant
+bonito | pretty
+extraño | odd
+perfecto | perfect
+alegre | cheerful
+enorme | enormous
+interesante | interesting
+terrible | terrible
+distinto | different
+posible | possible
+imposible | impossible
+necesario | necessary
+"""
+
+[[packs]]
+id = "63"
+title = "What hands do"
+after = 22
+words = """
+rasgar | to tear
+empujar | to push
+jalar {tirar de} | to pull
+tirar | to throw; to throw away
+cubrir | to cover
+agarrar | to grab, to hold
+meter | to put in
+esconder | to hide
+levantar | to lift
+mover | to move
+doblar | to fold; to turn (a corner)
+golpear | to hit, to knock
+apretar | to squeeze, to press
+mostrar | to show
+señalar | to point at
+escuchar | to listen
+pensar | to think
+parar | to stop
+usar | to use
+atrapar | to catch
+"""
+
+[[packs]]
+id = "64"
+title = "Big numbers and first places"
+after = 10
+words = """
+cero | zero
+mil | thousand
+el millón | the million
+segundo | second
+tercero | third
+último | last
+único | only, unique
+el doble | double, twice as much
+el par | the pair
+la cantidad | the quantity
+suficiente | enough
+muchísimo | an awful lot
+un montón de | loads of
+varios | several
+ambos | both
+ninguno | none
+alguno | some, any
+todo | all, everything
+la mayor parte | the greater part
+cualquiera | anyone, any
+"""
+
+[[packs]]
+id = "65"
+title = "The same, only different"
+after = 33
+words = """
+el tipo | the type, the guy
+la categoría | the category
+real | real; royal
+la diferencia | the difference
+diferente | different, unlike
+similar | similar
+parecido | alike
+igual | equal, the same
+especial | special
+particular | particular
+principal | main
+común | common
+típico | typical
+la característica | the characteristic
+la parte | the part
+el total | the total
+el conjunto | the set, the whole
+definir | to define
+propio | own
+la opción | the option
+la variedad | the variety
+la comparación | the comparison
+exacto | exact
+exactamente | exactly
+salvo | except
+"""
+
+[[packs]]
+id = "66"
+title = "Why it matters"
+after = 41
+words = """
+la causa | the cause
+la conducta | the conduct
+el motivo | the motive
+la consecuencia | the consequence
+el efecto | the effect
+la situación | the situation
+la circunstancia | the circumstance
+el origen | the origin
+la decisión | the decision
+decidir | to decide
+la importancia | the importance
+la posibilidad | the possibility
+la necesidad | the need
+la intención | the intention
+el intento | the attempt
+la dificultad | the difficulty
+convertirse en | to turn into
+el beneficio | the benefit
+la clave | the key (to something)
+el límite | the limit
+el caso | the case
+el proceso | the process
+la etapa | the stage, the phase
+la manera | the way, the manner
+la explicación | the explanation
+"""
+
+[[packs]]
+id = "67"
+title = "What you're good at"
+after = 32
+words = """
+la habilidad | the skill
+el talento | the talent
+capaz de | capable of
+incapaz | incapable
+el experto | the expert
+profesional | professional
+mejorar | to improve
+la práctica | the practice
+la actividad | the activity
+realizar | to carry out
+el entrenamiento | the training (sports)
+el logro | the achievement
+dedicarse a | to do for a living
+aprovechar | to make the most of
+ofrecer | to offer
+utilizar | to make use of
+la técnica | the technique
+el método | the method
+alcanzar | to reach
+el servicio | the service
+la profesión | the profession
+el instrumento | the instrument
+la presentación | the presentation
+excelente | excellent
+adecuado | suitable
+"""
+
+[[packs]]
+id = "68"
+title = "The universe, more or less"
+after = 53
+words = """
+el cielo | the sky; heaven
+el extraterrestre | the alien
+la luna | the moon
+la nave | the ship, the vessel
+el universo | the universe
+el espacio | the space
+la nave espacial | the spaceship
+la década | the decade
+infinito | infinite
+la gravedad | the gravity; the seriousness
+el pasado | the past
+el ser humano | the human being
+la humanidad | the humanity
+vivo | alive
+muerto | dead
+la teoría | the theory
+la fórmula | the formula
+existir | to exist
+el científico | the scientist
+el experimento | the experiment
+la célula | the cell
+explorar | to explore
+la física | the physics
+el laboratorio | the laboratory
+el cohete | the rocket
+"""
+
+[[packs]]
+id = "69"
+title = "A trip to the gallery"
+after = 47
+words = """
+el arte | the art
+el artista | the artist
+la pintura | the paint, the painting
+el dibujo | the drawing
+la escultura | the sculpture
+la obra maestra | the masterpiece
+la exposición | the exhibition
+el estilo | the style
+el diseño | the design
+la belleza | the beauty
+hermoso | beautiful
+horrible | horrible
+maravilloso | marvelous
+la mirada | the look, the gaze
+la galería | the gallery
+la cerámica | the ceramics
+oscuro | dark
+claro como el agua | crystal clear
+el color | the color
+el retrato | the portrait
+representar | to represent
+el símbolo | the symbol
+expresar | to express
+la visita guiada | the guided tour
+la revista | the magazine
+"""
+
+[[packs]]
+id = "70"
+title = "What goes on in a head"
+after = 43
+words = """
+la mente | the mind
+la memoria | the memory (ability)
+la lástima | the pity
+el pensamiento | the thought
+la inteligencia | the intelligence
+la imaginación | the imagination
+obsesionado | obsessed
+la curiosidad | the curiosity
+la preocupación | the worry
+reflexionar | to reflect
+el sentimiento | the feeling
+el sentido | the sense, the meaning
+tener sentido | to make sense
+la conciencia | the conscience, the awareness
+la voluntad | the will
+la atención | the attention
+prestar atención | to pay attention
+ausente | absent
+la impresión | the impression
+la sensación | the sensation
+el espíritu | the spirit
+el orgullo | the pride
+el instinto | the instinct
+el alma | the soul
+volverse loco | to go crazy
+"""
+
+# --- Found by comparing the course with lists of the most basic and most frequent words. ---
+
+[[packs]]
+id = "71"
+title = "Small words, big jobs"
+after = 18
+words = """
+desde | since, from
+durante | during
+¿cuál? | which one?
+¿quién? | who?
+ahí | there (near you)
+allá | way over there
+siguiente | following
+sino | but rather
+pues | well, so
+donde | where (inside a sentence)
+cualquier | any, whichever
+encantar | to love (a thing)
+los demás | the others
+tal | such (a)
+frente a | facing, opposite
+acá | over here
+de nuevo | once again
+tras | after, behind (formal)
+menor | younger, smaller
+tanto | so much
+"""
+
+[[packs]]
+id = "72"
+title = "Words you meet every day"
+after = 22
+words = """
+venir | to come
+mirar | to look at
+entrar | to go in
+visitar | to visit
+cuidar | to look after
+importar | to matter
+enviar | to send off
+despertar | to wake (someone)
+el chico | the guy
+la chica | the young woman
+la mamá | mom
+el papá | dad
+el nombre | the name
+el queso | the cheese
+la bebida | the drink
+el chocolate | the chocolate
+la televisión | the television
+la radio | the radio
+el bar | the bar
+el taxi | the taxi
+"""
+
+[[packs]]
+id = "73"
+title = "The words of the news"
+after = 40
+words = """
+la economía | the economy
+la comunidad | the community
+la industria | the industry
+la compañía | the company, the firm
+la organización | the organization
+la institución | the institution
+la autoridad | the authority
+el congreso | the congress
+el movimiento | the movement
+la lucha | the struggle
+la medida | the measure
+la defensa | the defense
+la protección | the protection
+el crecimiento | the growth
+la demanda | the demand
+el producto | the product
+la producción | the production
+el sector | the sector
+el territorio | the territory
+la reforma | the reform
+el daño | the harm
+el acuerdo de paz | the peace agreement
+la participación | the participation
+el debate | the debate
+la entrega | the delivery
+"""
+
+[[packs]]
+id = "74"
+title = "Words for ideas"
+after = 48
+words = """
+el estudio | the study
+el uso | the use
+la acción | the action
+la calidad | the quality
+la posición | the position
+la función | the function
+el elemento | the element
+la cuestión | the matter, the issue
+el término | the term
+el concepto | the concept
+el contexto | the context
+la estructura | the structure
+la tendencia | the trend
+el aspecto | the aspect
+el periodo | the period
+el impacto | the impact
+la presencia | the presence
+la visión | the vision
+la expresión | the expression
+la frecuencia | the frequency
+la resistencia | the resistance
+la existencia | the existence
+fundamental | fundamental
+correcto | correct
+contener | to contain
+"""
+
+[[packs]]
+id = "75"
+title = "The last of the basics"
+after = 30
+words = """
+comprender | to comprehend
+comenzar | to commence, to start
+andar | to walk, to go about
+matar | to kill
+la lengua | the tongue; the language
+el bolso | the handbag
+el profesor | the teacher (secondary school, university)
+el estudiante | the student
+el doctor | the doctor (when you address one)
+el apartamento {el piso} | the apartment
+el cuarto | the room
+el paso | the step
+el punto | the point, the dot
+el kilómetro | the kilometer
+el oro | the gold
+la plata | the silver; money (Latin America)
+lindo {mono} | cute, lovely
+el odio | the hatred
+el dios | the god
+la medicina | medicine
+"""

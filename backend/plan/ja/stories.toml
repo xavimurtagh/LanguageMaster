@@ -1,0 +1,271 @@
+# Picture stories still to be written: 5 to 8 pictures, a twist at the end, only words the learner has met, or glossed.
+# `after` is the unit it follows, `goal` makes it a side trip. `art` names a picture we have (components/Scene.tsx);
+# `new_art` says what would have to be drawn. The plan is a draft by Claude, not read by a native speaker.
+
+[cast]
+"アナ" = "From Spain (ja-02), late twenties. Lives and works in Tokyo (ja-11); in season two she starts anew in Mr Tanaka's company. Polite to everyone, including machines."
+"ケン" = "Lives with his mother, who keeps his baby photo on the wall (ja-s4). Quick, funny, casual speech. Has a sweet tooth. Has liked Yumi since he asked her for a coffee in ja-09."
+"ゆみ" = "Japanese, student. Straightforward with friends, careful with strangers. Loves mysteries; her grandmother has an inn by the sea."
+"たなか" = "Mr Tanaka, married (ja-11), works with Ana, later her boss; close to retirement. Serious face over very unserious papers (ja-s9), sings enormously well."
+"やまだ" = "Shop assistant, landlady, station clerk: Ms Yamada seems to work everywhere. Nobody ever asks why."
+"おばあさん" = "Yumi's grandmother, 78, runs the inn. Few words, many rules, all of them kind in the end."
+
+[[stories]]
+id = "ja-s11"
+after = 11
+goal = "work"
+title = "ここに すわっても いいですか"
+title_en = "May I sit here?"
+about = "The first day in the office. Every chair belongs to someone."
+who = ["アナ", "たなか"]
+art = ["office"]
+twist = "The one free chair, which she takes at last, is the president's."
+
+[[stories]]
+id = "ja-s12"
+after = 12
+title = "うん、うん、ううん"
+title_en = "Uh-huh, uh-huh, uh-uh"
+about = "Ken is on the phone. Yumi hears only his half."
+who = ["ケン", "ゆみ"]
+art = ["home", "cafe"]
+twist = "He is agreeing to a surprise party for Yumi, and she corrects the date."
+
+[[stories]]
+id = "ja-s13"
+after = 13
+goal = "travel"
+title = "はじめての おんせん"
+title_en = "The first hot spring"
+about = "Two curtains, one red, one blue, and no English anywhere."
+who = ["アナ", "ゆみ"]
+art = ["hotel"]
+new_art = "the entrance of a hot spring"
+twist = "She chooses right. It was the towel that had rules."
+
+[[stories]]
+id = "ja-s14"
+after = 14
+title = "どちらが はやいですか"
+title_en = "Which is faster?"
+about = "Ken takes the train, Yumi the car, Ana her feet."
+who = ["ケン", "ゆみ", "アナ"]
+art = ["station", "street", "cafe"]
+twist = "Ana wins. The café had moved next door to her."
+
+[[stories]]
+id = "ja-s15"
+after = 15
+title = "日曜日の 朝"
+title_en = "Sunday morning"
+about = "Mr Tanaka's day off begins at five."
+who = ["たなか", "やまだ"]
+art = ["home", "konbini"]
+twist = "He does everything he does every day, just slowly, and calls it a holiday."
+
+[[stories]]
+id = "ja-s16"
+after = 16
+goal = "family"
+title = "だれに 似ていますか"
+title_en = "Who do you look like?"
+about = "Yumi's family is sure that Ken looks like someone."
+who = ["ゆみ", "ケン"]
+art = ["home", "doorstep"]
+twist = "They bring the photo. It is the dog."
+
+[[stories]]
+id = "ja-s17"
+after = 17
+title = "たなかさんの 薬"
+title_en = "Mr Tanaka's medicine"
+about = "One tablet after meals. Mr Tanaka has a question about the number of meals."
+who = ["たなか", "やまだ"]
+art = ["konbini", "office"]
+twist = "They were sweets. He is much better."
+
+[[stories]]
+id = "ja-s18"
+after = 19
+goal = "family"
+title = "つまらない ものですが"
+title_en = "It's nothing, really"
+about = "Ana learns to say that her present is boring. It isn't."
+who = ["アナ", "ゆみ"]
+art = ["doorstep", "home"]
+twist = "Yumi's mother answers with a present, Ana with another, and she leaves with more than she brought."
+
+[[stories]]
+id = "ja-s19"
+after = 21
+goal = "media"
+title = "一番 上手な 人"
+title_en = "The best one"
+about = "A singing contest with one microphone and no talent, until the door opens."
+who = ["ケン", "ゆみ", "たなか"]
+art = ["concert", "party"]
+twist = "The delivery man sings, wins, and has to go: the noodles are getting cold."
+
+[[stories]]
+id = "ja-s20"
+after = 22
+goal = "work"
+title = "でんごん"
+title_en = "The message"
+about = "\"Tell Mr Tanaka it's urgent.\" What was \"it\" again?"
+who = ["アナ", "たなか", "やまだ"]
+art = ["office"]
+twist = "It was his birthday, and someone wanted to know his favourite cake, urgently."
+
+[[stories]]
+id = "ja-s21"
+after = 24
+goal = "travel"
+title = "六分間"
+title_en = "Six minutes"
+about = "The train stops for six minutes. The lunch box shop is on the other platform."
+who = ["ケン", "ゆみ"]
+art = ["station"]
+twist = "He makes it back with two lunches, onto the wrong train, and she is on it."
+
+[[stories]]
+id = "ja-s22"
+after = 26
+title = "おいしそうな におい"
+title_en = "Something smells good"
+about = "Someone in the building is cooking curry. Everyone in the building has an idea who."
+who = ["アナ", "ケン", "やまだ"]
+art = ["home", "doorstep"]
+twist = "They ring at every door and end with six guests at Ms Yamada's, who had cooked for six."
+
+[[stories]]
+id = "ja-s23"
+after = 28
+goal = "media"
+title = "小説に 出た 店"
+title_en = "The shop in the novel"
+about = "Yumi looks for the café from her favourite book."
+who = ["ゆみ", "アナ"]
+art = ["street", "cafe"]
+twist = "The owner has never heard of the book. The quiet man in the corner wrote it."
+
+[[stories]]
+id = "ja-s24"
+after = 30
+title = "一年後"
+title_en = "One year later"
+about = "The same school gate as on the first day. This time Ana is asked: are you the teacher?"
+who = ["アナ", "ケン", "たなか"]
+art = ["school", "street"]
+twist = "She says no, and shows the new student the way in Japanese. Season one begins with Yumi's phone ringing."
+
+[[stories]]
+id = "ja-s25"
+after = 32
+title = "おばあさんの 決まり"
+title_en = "Grandmother's rules"
+about = "Rule 1: shoes. Rule 2: slippers. Rule 3: other slippers."
+who = ["ケン", "おばあさん"]
+art = ["doorstep", "hotel"]
+twist = "Rule 12 is that guests who break all the rules must come back next year."
+
+[[stories]]
+id = "ja-s26"
+after = 34
+goal = "work"
+title = "おおきい かんばん"
+title_en = "The big sign"
+about = "How do you make people come to a place that no map shows?"
+who = ["ケン", "アナ", "おばあさん"]
+art = ["street", "hotel"]
+twist = "One word is written wrong, everyone photographs it, and the rooms fill up."
+
+[[stories]]
+id = "ja-s27"
+after = 36
+goal = "family"
+title = "台風の 夜"
+title_en = "The night of the typhoon"
+about = "No light, no phone, forty neighbours and one very big pot."
+who = ["おばあさん", "ゆみ", "アナ"]
+art = ["hotel"]
+new_art = "a room lit by one lamp"
+twist = "The man who always complains about the inn has brought his own chair, and stays till morning."
+
+[[stories]]
+id = "ja-s28"
+after = 38
+title = "最後の 花火"
+title_en = "The last firework"
+about = "Ken wants to tell Yumi something before the last firework. There are three thousand."
+who = ["ケン", "ゆみ"]
+art = ["party", "day"]
+new_art = "fireworks over the sea"
+twist = "The last one is so loud that she hears nothing. \"What did you say?\" \"Nothing.\""
+
+[[stories]]
+id = "ja-s29"
+after = 40
+goal = "work"
+title = "名刺が ありません"
+title_en = "No business card"
+about = "Five clients, four cards."
+who = ["アナ", "たなか"]
+art = ["office"]
+twist = "Ana draws one by hand. It is the only one they keep."
+
+[[stories]]
+id = "ja-s30"
+after = 43
+goal = "travel"
+title = "たこやきの おじさん"
+title_en = "The takoyaki man"
+about = "He says it is not a joke. In Osaka, that is how you know."
+who = ["アナ", "ケン"]
+art = ["street", "station"]
+new_art = "a food stall at night"
+twist = "The price he names is a joke, the portion too; the address on the napkin is not. We need it in unit 52."
+
+[[stories]]
+id = "ja-s31"
+after = 46
+title = "たなかさんの 最後の 日"
+title_en = "Mr Tanaka's last day"
+about = "Forty years in one drawer."
+who = ["たなか", "アナ"]
+art = ["office", "party"]
+twist = "At the bottom is Ana's first email to him, printed, with one mistake he never mentioned."
+
+[[stories]]
+id = "ja-s32"
+after = 48
+goal = "media"
+title = "かがみの 中の 人"
+title_en = "The person in the mirror"
+about = "A ghost story in an empty house, told by candlelight, by someone who believes it."
+who = ["ゆみ", "ケン"]
+art = ["home"]
+new_art = "an old empty house"
+twist = "The ghost only wants to know when they will finish; she has to lock up."
+
+[[stories]]
+id = "ja-s33"
+after = 51
+goal = "family"
+title = "四十通の 手紙"
+title_en = "Forty letters"
+about = "Forty people say they waited on the bridge. Most of them did, for someone."
+who = ["ゆみ", "アナ", "ケン"]
+art = ["home", "cafe"]
+twist = "The one that doesn't ask for anything back is the one."
+
+[[stories]]
+id = "ja-s34"
+after = 54
+title = "はじめまして、もう一度"
+title_en = "Nice to meet you, again"
+about = "The whole cast on a bridge that isn't where it used to be."
+who = ["アナ", "ケン", "ゆみ", "たなか", "おばあさん"]
+art = ["day", "street"]
+new_art = "the bridge in the park"
+twist = "Two people introduce themselves as in unit 1, after sixty years. Ken finishes his sentence from the fireworks."

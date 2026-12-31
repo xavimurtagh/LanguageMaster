@@ -225,5 +225,5 @@ en = "Yes, go ahead. Where do you live now, Ana?"
 
 [[dialogue]]
 speaker = "アナ"
-text = "おおさかに すんでいます。かいしゃも おおさかです。"
-en = "I live in Osaka. My company is in Osaka too."
+text = "とうきょうに すんでいます。かいしゃも とうきょうです。"
+en = "I live in Tokyo. My company is in Tokyo too."
