@@ -4,6 +4,7 @@ goal = "media"
 title = "En el aire"
 title_en = "On the air"
 about = "It's Lucía's first program. She has forgotten one small button."
+laugh = 6
 
 [[panels]]
 art = "office"

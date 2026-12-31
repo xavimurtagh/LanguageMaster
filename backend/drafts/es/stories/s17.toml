@@ -3,6 +3,7 @@ after = 15
 title = "La canción del abuelo"
 title_en = "Grandfather's song"
 about = "Carlos sings a song only his family knows. Then somebody else joins in."
+laugh = 8
 
 [[panels]]
 art = "cafe"
@@ -75,6 +76,15 @@ speaker = "Eva"
 text = "Mi madre la cantaba. Bueno… ¿más café?"
 en = "My mother used to sing it. Well… more coffee?"
 glossed = [["la", "it"], ["bueno", "well"], ["cantaba", "used to sing"]]
+
+[[panels]]
+art = "cafe"
+time = "night"
+who = ["Ana", "Eva"]
+speaker = "Ana"
+text = "Eva, ¡tenemos cuatro cafés!"
+en = "Eva, we have four coffees!"
+glossed = [["tenemos", "we have"], ["cuatro", "four"], ["cafés", "coffees"]]
 
 [[questions]]
 text = "¿De quién es la canción?"

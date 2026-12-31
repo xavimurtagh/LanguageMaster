@@ -3,6 +3,7 @@ after = 22
 title = "¡Gira ahora!"
 title_en = "Turn now!"
 about = "Luis has a map from 1998. Sofía has a phone. Neither will give in."
+laugh = 7
 
 [[panels]]
 art = "street"

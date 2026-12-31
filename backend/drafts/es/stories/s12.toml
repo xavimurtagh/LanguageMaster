@@ -3,6 +3,7 @@ after = 7
 title = "Una carta para el Hotel Sol"
 title_en = "A letter for the Hotel Sol"
 about = "Mateo has a letter for a hotel that isn't there."
+laugh = 7
 
 [[panels]]
 art = "cafe"
@@ -18,16 +19,8 @@ art = "cafe"
 time = "morning"
 who = ["Eva", "Mateo"]
 speaker = "Mateo"
-text = "No, gracias. Hoy trabajo mucho."
-en = "No, thanks. I'm working a lot today."
-
-[[panels]]
-art = "cafe"
-time = "morning"
-who = ["Eva", "Mateo"]
-speaker = "Mateo"
-text = "Tengo una carta."
-en = "I have a letter."
+text = "No, gracias. Hoy trabajo mucho. Tengo una carta."
+en = "No, thanks. I'm working a lot today. I have a letter."
 glossed = [["una carta", "a letter"]]
 
 [[panels]]
@@ -71,26 +64,34 @@ art = "cafe"
 time = "morning"
 who = ["Eva", "Mateo"]
 speaker = "Eva"
-text = "¡Hasta luego, Mateo!"
-en = "See you later, Mateo!"
+text = "¿El siete? No, no. Es… el ocho."
+en = "Seven? No, no. It's… eight."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["Eva", "Mateo"]
+speaker = "Mateo"
+text = "Eva… ¡El ocho es mi casa!"
+en = "Eva… Number eight is my house!"
 
 [[questions]]
 text = "¿Qué tiene Mateo?"
 en = "What does Mateo have?"
 options = ["Una carta", "Un libro", "Un café"]
-panel = 2
+panel = 1
 
 [[questions]]
 text = "¿Es para Eva?"
 en = "Is it for Eva?"
 options = ["No, es para el Hotel Sol", "Sí, es para Eva", "No, es para Mateo"]
-panel = 4
+panel = 3
 
 [[questions]]
 text = "¿Hay un hotel aquí?"
 en = "Is there a hotel here?"
 options = ["No, es un café", "Sí, el Hotel Sol", "Sí, en el café"]
-panel = 5
+panel = 4
 
 [turn]
 speaker = "Eva"

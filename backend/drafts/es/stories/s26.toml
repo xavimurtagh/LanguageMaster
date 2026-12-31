@@ -4,6 +4,7 @@ goal = "family"
 title = "No le digas nada a mi padre"
 title_en = "Don't tell my father"
 about = "Luis has made his soup. Everyone has a secret plan to fix it."
+laugh = 6
 
 [[panels]]
 art = "home"
@@ -56,9 +57,9 @@ en = "Water! Please, water!"
 art = "home"
 who = ["Luis", "Sofía"]
 speaker = "Luis"
-text = "¡Qué raro! Esta mañana puse mucha sal, pero ahora hay más."
-en = "How strange! I put in a lot of salt this morning, but now there's more."
-glossed = [["¡qué raro!", "how strange!"], ["puse", "I put in"], ["pero", "but"]]
+text = "¿Tiene mucha sal? Pero… ¡yo también añadí un poco!"
+en = "Has it got a lot of salt? But… I added a little too!"
+glossed = [["sal", "salt"], ["pero", "but"], ["añadí", "I added"]]
 
 [[panels]]
 art = "home"
@@ -77,8 +78,8 @@ panel = 1
 [[questions]]
 text = "¿Quién más pone sal?"
 en = "Who else puts in salt?"
-options = ["Mateo y Lucía", "Ana y Pedro", "Solo Luis"]
-panel = 3
+options = ["Mateo, Lucía y Luis", "Ana y Pedro", "Nadie más"]
+panel = 6
 
 [[questions]]
 text = "¿Qué piden al final?"
@@ -92,5 +93,5 @@ text = "¿Te gusta mi sopa? ¡Dime la verdad!"
 en = "Do you like my soup? Tell me the truth!"
 say = "Yes, but it has a lot of salt."
 reply = "Sí, pero tiene mucha sal."
-after = "¿Mucha sal? ¡Qué raro!"
-after_en = "A lot of salt? How strange!"
+after = "¿Mucha sal? ¡No, no! Un poco."
+after_en = "A lot of salt? No, no! A little."

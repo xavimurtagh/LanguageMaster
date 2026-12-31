@@ -160,6 +160,29 @@ def test_every_family_has_its_sentences():
     assert not bare
 
 
+@pytest.mark.parametrize("variant", [SPAIN, LATAM])
+def test_a_punchline_needs_no_dictionary(variant):
+    """If you laugh, you understood: the joke is made of words from the units, the stories before
+    or the panels before, never of one explained under it."""
+    met = {f for word in ("sí", "no", "ay") for f in _family(word)}
+    order, hard = 0, []
+    units = {u.order: u for u in content.units("es", variant)}
+    drafted = {p.stem.replace("s", "es-s") for p in (content.DRAFTS_DIR / "es" / "stories").glob("*.toml")}
+    for story in sorted(content.stories("es", variant), key=lambda s: (s.after, int(s.id[4:]))):
+        for order in range(order + 1, story.after + 1):
+            u = units[order]
+            texts = [x for i in u.words for x in (i.term, i.example)] + [t for g in u.grammar for t, _ in g.examples]
+            texts += [p.text for p in u.phrases] + [line.text for line in u.dialogue]
+            met |= {f for t in texts for w in _words(t) for f in _family(w)}
+        met |= {f for p in story.panels for name in p.who for w in _words(name) for f in _family(w)}
+        for n, panel in enumerate(story.panels):
+            if n == story.laugh:
+                hard += [(story.id, panel.text, w) for w in _words(panel.text) if not _family(w) & met]
+            met |= {f for w in _words(panel.text) for f in _family(w)}
+        assert story.id not in drafted or story.laugh is not None, story.id
+    assert not hard
+
+
 def test_every_pack_is_heard_in_a_talk_between_two_voices():
     for variant in (SPAIN, LATAM):
         for pack in content.packs("es", variant):

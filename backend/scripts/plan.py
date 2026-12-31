@@ -149,6 +149,9 @@ def problems() -> list[str]:
     out += [f"regional.toml: {p}: Latin America, Spain and English, please" for p in pairs if len(p) != 3]
     said = [p[0] for f in load("phrases.toml")["functions"] for p in f["phrases"]]
     people = {p["name"] for p in load("story.toml")["people"]}
+    told = known | {s.id for s in content.stories("es")}
+    out += [f"story.toml: {g['who']}'s joke: there is no {s}" for g in load("story.toml")["gags"]
+            for s in (*g["seen"], g["pays_off"]) if s not in told]
     out += [f"beats.toml: unit {b.unit}: who is {p}?" for b in beats for p in b.people
             if p[0].isupper() and p not in people | {"Javier"}]
     stages = [Stage.model_validate(s) for s in load("stages.toml")["stages"]]

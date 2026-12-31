@@ -313,6 +313,7 @@ class Story(Overridable):
     title: str
     title_en: str
     about: str  # one line that makes you want to know
+    laugh: int | None = None  # the panel with the punchline: only words met before it (docs/COURSE_PLAN.md)
     panels: list[Panel] = Field(min_length=3)
     questions: list[StoryQuestion] = Field(min_length=2)
     turn: Turn  # the learner joins in
@@ -324,8 +325,8 @@ class Story(Overridable):
 
     @model_validator(mode="after")
     def _questions_point_at_panels(self):
-        if any(q.panel >= len(self.panels) for q in self.questions):
-            raise ValueError("a question points at a panel that doesn't exist")
+        if any(n >= len(self.panels) for n in (*(q.panel for q in self.questions), self.laugh or 0)):
+            raise ValueError("a question or the punchline points at a panel that doesn't exist")
         return self
 
 

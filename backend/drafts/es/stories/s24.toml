@@ -4,6 +4,7 @@ goal = "work"
 title = "En el ascensor"
 title_en = "In the elevator"
 about = "Lucía has two minutes to talk to a stranger. She doesn't know who he is."
+laugh = 7
 
 [[panels]]
 art = "office"
