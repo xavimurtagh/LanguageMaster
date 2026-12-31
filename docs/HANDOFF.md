@@ -60,6 +60,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
   - reading studio with proofreading
   - pronunciation coach (`/speak`)
   - review, progress
+  - listen (`/listen`): what they have met, as one sound without text
   - guest-first accounts
   - Docker + Caddy deploy (`docs/DEPLOY.md`)
 
@@ -71,6 +72,8 @@ and tell the owner which branch holds the newest work. No pull request unless as
   - `app/course/answers.py`: the answer checker and romaji spacing (`ja_romaji`).
   - `app/course/api.py`: `/api/learn/*` and `/api/audio`, which caches TTS on disk for course text only.
   - `app/course/deck.py`, `review.py`: what the course puts in Review, how each card is asked, and the Review API.
+  - `app/course/talks.py` (what can be heard, and what comes next), `sound.py` (one file for a round: iPhones won't start a
+    second one with the screen off), `listen.py` (the Listen API). `scripts/make_sound.py` makes all of it ahead.
   - `app/course/placement.py`: the placement test. It keeps nothing between questions: the answers so far lead to the
     next one. `PUT /api/learn/known` saves the result (table `known_items`); known is not finished, so no stamp.
   - `app/tutor/ruby.py`: the furigana engine (Sudachi). Fix misreadings with `READING_OVERRIDES` or the number rules there.

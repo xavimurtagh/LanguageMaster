@@ -143,6 +143,16 @@ CREATE TABLE IF NOT EXISTS lessons (
     completed_at TEXT NOT NULL,
     helped INTEGER                     -- lines of its scene they needed explained; NULL: no scene, or not known
 );
+CREATE TABLE IF NOT EXISTS listens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    talk TEXT NOT NULL,                -- course/talks.py: "es-01/words1", "story/es-s1"
+    seconds REAL NOT NULL,
+    helped INTEGER NOT NULL,           -- lines they stopped at to have them explained
+    heard_at TEXT NOT NULL             -- to the end; one they skip isn't kept
+);
+CREATE INDEX IF NOT EXISTS idx_listens_user ON listens (user_id, language, talk);
 -- Units and kana sets the learner knew already, by the placement test (or their own word).
 CREATE TABLE IF NOT EXISTS known_items (
     user_id TEXT NOT NULL,
@@ -185,7 +195,7 @@ _MIGRATIONS = [
 
 _USER_TABLES = [
     "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts",
-    "lessons", "course_settings", "known_items", "decks",
+    "lessons", "listens", "course_settings", "known_items", "decks",
 ]
 
 # Imported cards due now, let in per day: new ones, and ones Anki had already taught. A deck
@@ -933,6 +943,23 @@ class Store:
             for r in rows
         }
 
+    def add_listen(self, user_id: str, language: str, talk: str, seconds: float, helped: int) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT INTO listens (user_id, language, talk, seconds, helped, heard_at) VALUES (?,?,?,?,?,?)",
+                (user_id, language, talk, seconds, helped, _now_iso()),
+            )
+
+    def listened(self, user_id: str, language: str) -> dict[str, dict]:
+        """Per talk heard to its end in Listen: how often, when last, and for how long in all."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                """SELECT talk, COUNT(*) AS times, MAX(heard_at) AS last, SUM(seconds) AS seconds
+                   FROM listens WHERE user_id=? AND language=? GROUP BY talk""",
+                (user_id, language),
+            ).fetchall()
+        return {r["talk"]: {"times": r["times"], "last": r["last"], "seconds": r["seconds"]} for r in rows}
+
     def known_items(self, user_id: str, language: str) -> set[str]:
         """Units and kana sets the learner knew before taking them here."""
         with self._conn() as conn:
@@ -955,7 +982,7 @@ class Store:
         now: datetime | None = None,
     ) -> list[str]:
         """The learner's local dates (ISO, oldest first) among the last `days` with
-        any practice: a lesson, a review, a conversation turn or a text."""
+        any practice: a lesson, a review, a talk heard, a conversation turn or a text."""
         now = now or datetime.now(timezone.utc)
         today = (now + timedelta(minutes=tz_offset_minutes)).date()
         start = today - timedelta(days=days - 1)
@@ -963,7 +990,7 @@ class Store:
         stamps: list[str] = []
         with self._conn() as conn:
             for table, column in (("lessons", "completed_at"), ("reviews", "reviewed_at"),
-                                  ("turns", "created_at"), ("texts", "created_at")):
+                                  ("listens", "heard_at"), ("turns", "created_at"), ("texts", "created_at")):
                 stamps += [r[0] for r in conn.execute(
                     f"SELECT {column} FROM {table} WHERE user_id=? AND language=? AND {column}>=?",
                     (user_id, language, since_iso),
@@ -1015,6 +1042,9 @@ class Store:
             lesson_rows = conn.execute(
                 "SELECT item, completed_at FROM lessons WHERE user_id=? AND language=?", args
             ).fetchall()
+            listen_rows = conn.execute(
+                "SELECT seconds, heard_at FROM listens WHERE user_id=? AND language=?", args
+            ).fetchall()
             mission_rows = conn.execute(
                 """SELECT scenario, completed_at FROM missions
                    WHERE user_id=? AND language=? ORDER BY id DESC""",
@@ -1023,7 +1053,7 @@ class Store:
 
         # Activity calendar: one bucket per local day in the window.
         buckets = {
-            window_start + timedelta(days=i): {"turns": 0, "reviews": 0, "texts": 0, "lessons": 0}
+            window_start + timedelta(days=i): {"turns": 0, "reviews": 0, "texts": 0, "lessons": 0, "listens": 0}
             for i in range(days)
         }
         for r in turn_rows:
@@ -1042,6 +1072,10 @@ class Store:
             d = _local_date(r["completed_at"], tz_offset_minutes)
             if d in buckets:
                 buckets[d]["lessons"] += 1
+        for r in listen_rows:
+            d = _local_date(r["heard_at"], tz_offset_minutes)
+            if d in buckets:
+                buckets[d]["listens"] += 1
         activity = [{"date": d.isoformat(), **c} for d, c in sorted(buckets.items())]
         active = {d for d, c in buckets.items() if any(c.values())}
 
@@ -1086,6 +1120,7 @@ class Store:
                 "cards_due": sum(1 for r in card_rows if r["due"] <= now_iso),
                 "missions": len({r["scenario"] for r in mission_rows}),
                 "lessons": len({r["item"] for r in lesson_rows}),
+                "listened": round(sum(r["seconds"] for r in listen_rows)),  # seconds of talk heard in Listen
             },
             "retention": {
                 "reviews": len(review_rows),

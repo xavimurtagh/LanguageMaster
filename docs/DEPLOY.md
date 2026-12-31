@@ -87,6 +87,14 @@ then rsync / restic). To restore: stop `app`, put the backup in place as
 `/data/audio-cache` holds spoken audio for the course; it rebuilds itself, so it
 doesn't need backing up.
 
+**Voices ahead of time.** A talk in Listen is made when the first learner opens it, which
+takes that one person up to a minute or two. To spare them that, run this once after installing
+and after changing the course (it only makes what is missing):
+
+```bash
+docker compose exec app python scripts/make_sound.py
+```
+
 **Updates.** `git pull && docker compose up -d --build`. The database schema
 migrates itself on start. Back up first.
 

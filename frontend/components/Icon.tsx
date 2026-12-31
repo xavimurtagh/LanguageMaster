@@ -34,6 +34,15 @@ const PATHS = {
       <path d="M17 9l5 6M22 9l-5 6" />
     </>
   ),
+  play: <path d="M7 4.5v15l12-7.5z" />,
+  pause: <path d="M8 5v14M16 5v14" />,
+  again: (
+    <>
+      <path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7L4 9" />
+      <path d="M4 4v5h5" />
+    </>
+  ),
+  next: <path d="M5 5v14l10-7zM19 5v14" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   lock: (

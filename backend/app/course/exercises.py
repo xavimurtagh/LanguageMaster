@@ -993,6 +993,7 @@ def course_texts(lang: str) -> frozenset[str]:
         out |= _turn_texts(s.turn)
     for item in (item for v in variants for item in deck.items(lang, v)):
         out.update({item.term, item.example} - {""})
+    out.update(l.text for v in variants for p in content.packs(lang, v) for l in p.listen)
     if lang == "ja":
         _mn, sets = content.kana_content()
         for s in kana.SETS:

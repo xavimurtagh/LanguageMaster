@@ -45,8 +45,10 @@ function plural(n: number, word: string, many = `${word}s`) {
   return `${n} ${n === 1 ? word : many}`;
 }
 
+const COLUMNS = { lessons: "Lessons", reviews: "Reviews", listens: "Talks heard", turns: "Things said", texts: "Texts" };
+
 function total(d: ActivityDay) {
-  return d.turns + d.reviews + d.texts;
+  return d.lessons + d.reviews + d.listens + d.turns + d.texts;
 }
 
 function cellColor(n: number): string | undefined {
@@ -168,6 +170,8 @@ export default function ProgressPage() {
   const maxFocus = Math.max(1, ...(data?.focus.map((f) => f.count) ?? [1]));
   const t = data?.totals;
   const reviews = data?.retention.reviews ?? 0;
+  // Only what they have done: five columns are too many for a phone.
+  const columns = (Object.keys(COLUMNS) as (keyof typeof COLUMNS)[]).filter((c) => data?.activity.some((d) => d[c] > 0));
   const rate = reviews >= MIN_REVIEWS_FOR_RATE ? data?.retention.rate : null;
 
   return (
@@ -215,12 +219,21 @@ export default function ProgressPage() {
                 </div>
               </div>
               <div className="stat">
-                <div className="stat-label">Things said</div>
-                <div className="stat-value">{t.turns}</div>
+                <div className="stat-label">Listened</div>
+                <div className="stat-value">{Math.round(t.listened / 60)}</div>
                 <div className="stat-sub">
-                  in {plural(t.sessions, "conversation")} · {plural(t.texts, "text")} read
+                  {Math.round(t.listened / 60) === 1 ? "minute" : "minutes"} without text · <a href={coursePath(lang, "/listen")}>Listen</a>
                 </div>
               </div>
+              {!kai.later && (
+                <div className="stat">
+                  <div className="stat-label">Things said</div>
+                  <div className="stat-value">{t.turns}</div>
+                  <div className="stat-sub">
+                    in {plural(t.sessions, "conversation")} · {plural(t.texts, "text")} read
+                  </div>
+                </div>
+              )}
             </section>
 
             <section className="side-box">
@@ -284,9 +297,9 @@ export default function ProgressPage() {
                   <thead>
                     <tr>
                       <th>Day</th>
-                      <th>Conversation turns</th>
-                      <th>Reviews</th>
-                      <th>Texts</th>
+                      {columns.map((c) => (
+                        <th key={c}>{COLUMNS[c]}</th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody>
@@ -296,9 +309,9 @@ export default function ProgressPage() {
                       .map((d) => (
                         <tr key={d.date}>
                           <td>{fmtDay(d.date)}</td>
-                          <td>{d.turns}</td>
-                          <td>{d.reviews}</td>
-                          <td>{d.texts}</td>
+                          {columns.map((c) => (
+                            <td key={c}>{d[c]}</td>
+                          ))}
                         </tr>
                       ))}
                   </tbody>

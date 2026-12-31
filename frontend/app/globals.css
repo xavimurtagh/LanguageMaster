@@ -530,7 +530,7 @@ button.word:hover, button.word:focus-visible { background: var(--sun-bg); outlin
 .passport-stamps .keepsake svg { width: 3.8rem; height: 3.8rem; }
 .passport-stamps li:nth-child(3n + 2) .keepsake-ja svg { transform: rotate(7deg); } /* stamped by hand, not by a grid */
 /* Numbers sit on the page as one ruled strip, not as a wall of boxes. */
-.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
 .stat { border: 0; border-top: 2px solid var(--outline); padding: 0.6rem 0 0; }
 .stat { min-width: 0; overflow-wrap: anywhere; }
 .stat-label { font-weight: 700; font-size: 0.95rem; }
@@ -554,6 +554,7 @@ button.word:hover, button.word:focus-visible { background: var(--sun-bg); outlin
 .cal-legend { display: flex; gap: 4px; align-items: center; font-size: 0.78rem; color: var(--dim); }
 .table-view { margin-top: 0.75rem; font-size: 0.85rem; }
 .table-view summary { min-height: 44px; line-height: 44px; cursor: pointer; color: var(--dim); }
+.table-view { overflow-x: auto; }
 .table-view table { border-collapse: collapse; margin-top: 0.5rem; }
 .table-view th, .table-view td { text-align: left; padding: 0.25rem 0.9rem 0.25rem 0; border-bottom: 1px solid var(--line); }
 .table-view td { font-variant-numeric: tabular-nums; }
@@ -757,6 +758,7 @@ a.button {
 .said-bubble .speaker, .scene-lines .speaker { font-size: 0.8rem; font-weight: 700; color: var(--dim); }
 .portrait { flex: none; width: 4.25rem; height: 4.25rem; border: 2px solid var(--outline); border-radius: 50%; background: #f6c445; }
 
+.shelf-listen { display: inline-flex; align-items: center; min-height: 44px; }
 /* A scene: a printed picture, then the conversation line by line as it is heard.
    The picture keeps its own colours in dark mode, like a print would. */
 .scene { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -778,6 +780,36 @@ a.button {
 .scene-lines .bubble .linklike, .said-bubble .linklike { min-height: 44px; justify-self: start; }
 .scene-lines .bubble .icon-btn { min-width: 44px; min-height: 44px; }
 .scene-gloss { padding-left: 0.8rem; border-left: 4px solid var(--sun); }
+/* Listen: one big button that can be hit with a wet hand, and everything else out of the way. */
+.listen, .listen-end { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; overflow-wrap: anywhere; }
+.listen h2, .listen-end h2 { margin: 0; font-size: 2rem; line-height: 1.1; }
+.listen p { margin: 0; }
+.listen-main {
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; min-height: 7rem;
+  font-family: var(--font-display); font-size: min(1.8rem, 9vw); font-weight: 700;
+}
+.listen-main svg { flex: none; }
+.listen-now { display: grid; gap: 0.8rem; align-content: end; min-height: 8.4rem; } /* a line takes the place of the title: the big button stays put */
+.listen-where { display: grid; gap: 0.1rem; }
+.listen-where b { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.15; }
+.listen-where span { color: var(--dim); }
+.listen-way { display: grid; gap: 0.3rem; }
+.listen-way > span { color: var(--dim); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.listen-bar { display: flex; gap: 3px; height: 10px; }
+.listen-bar > i { flex: 1 1 0; min-width: 3px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.listen-bar i i { display: block; height: 100%; background: var(--ink); }
+.listen-line { max-width: none; border-radius: var(--radius); }
+.listen-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.2rem), 1fr)); gap: 0.6rem; }
+.listen-tools button { display: grid; justify-items: center; align-content: center; gap: 0.2rem; min-height: 64px; padding: 0.4rem; font-size: 0.95rem; }
+.listen-speed { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.2rem; }
+.listen-speed legend { float: left; padding: 0; margin-right: 0.2rem; font-weight: 700; }
+.listen-speed label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; cursor: pointer; }
+.listen-speed input { flex: none; width: 1.2rem; height: 1.2rem; accent-color: var(--ink); }
+.listen-end .done-say { max-width: none; margin: 0; }
+.listen-end .done-say .big-btn { margin-top: 0.8rem; }
+.listen-text details { border-top: 2px solid var(--line); }
+.listen-text summary { min-height: 44px; padding: 0.6rem 0; cursor: pointer; }
+.listen-text details ul { padding-bottom: 0.8rem; }
 /* Then and now: the same scene twice, with subtitles and without. */
 .replay-line { display: flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; }
 .replay .scene-play { scroll-margin-bottom: 9rem; } /* clear of the bar below */

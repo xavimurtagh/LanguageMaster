@@ -163,6 +163,12 @@ export default function LearnPage() {
                   <span>{due === 0 ? "all caught up" : `${count(due, "card")} due`}</span>
                 </a>
               )}
+              {course.listen !== null && (
+                <a href={coursePath(lang, "/listen")}>
+                  <b>Listen</b>
+                  <span>{course.listen} min of what you know</span>
+                </a>
+              )}
               {course.then && (
                 <a href={thenHref(lang, course.then.unit)}>
                   <b>Then and now</b>

@@ -39,6 +39,8 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
   a nudge to talk with Kai. Audio is made once per sentence and cached, so the
   course costs almost nothing to serve. Content is plain TOML that's easy to review
   ([how to add a unit](#adding-course-content)).
+- **Listen** (`/listen`): a few minutes of what you have already met, as one sound without text,
+  for the bus or the dishes. "Wait, what?" stops, shows the line and says it slowly.
 - **Placement test** (`/es/onboarding`, `/ja/onboarding`; ~4 min, no AI needed): up to 12 questions made from
   the course itself, harder after a right answer and easier after a wrong one (Japanese checks kana first).
   The course then starts at the first unit you'd struggle with; earlier ones are marked "known".

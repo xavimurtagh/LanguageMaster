@@ -176,9 +176,17 @@ cards due it comes first on the home page: "First, a warm-up", then the lesson. 
 Review first (5, at the calm pace) · one new thing: a scene, part of an episode or a pack (6) · say something aloud (2) · listen to something you already
 know (2). At the normal pace Review takes about 10, and the day about 20.
 
-**The part that is missing: Listen.** One button that plays a few minutes of what you have already met (scenes, stories, pack talks) at
-natural speed, without text, for the bus or the dishes. "Wait, what?" stops and shows the line. It needs no new writing, it adds the
-hours that lessons can't, and it shows people how much they understand now. This is what I would build next.
+**Listen is built** (`/es/listen`, `/ja/listen`). One button plays about four minutes of what you have already met: scenes, the closing
+conversations of units, stories you have read. No text. "Wait, what?" stops, shows the line, says it slowly and goes on from there.
+- **What comes next:** first what you haven't heard there yet, newest first; then what you haven't heard for the longest.
+- **Speed:** a bit slower before unit 5, natural after it. You can switch at any time.
+- **With the phone in your pocket:** a round is one sound, so it goes on with the screen off. The buttons on headphones and on the
+  lock screen work too; "back" says the last line again. **Still to try on a real iPhone and Android phone:** so far only a
+  computer's browser has tested this.
+- **At the end:** how many lines you heard and how many you asked about, those lines for Review, and the whole text. It doesn't claim
+  you understood the rest: we can't know that.
+- **How much there is:** 11 minutes of Spanish today, 35 with the drafts. A word pack's talk joins once you have had all its words in
+  Review. So publishing drafts is what makes Listen last; today a learner has heard everything after three rounds.
 
 ## What Duolingo's learners miss, and our answer
 From two long reviews ([one](https://testprepinsight.com/reviews/duolingo-spanish-review/),
@@ -207,7 +215,7 @@ Nothing here waits for a programmer to invent something; the content for steps 1
 | 2 | **A native reader** for the drafts, phrasebook first (list below) | a person |
 | 3 | **Sentences and word packs into Review.** Review itself is built: publishing them is moving files. The biggest gain: 264 words become 1,124, and 218 sentences become 1,678 | 2 |
 | 4 | **Phrasebook page**, free, with sound. A reason to open the app before a trip | 2 |
-| 5 | **Listen** | nothing |
+| 5 | **Listen**: built. It gets longer with every draft that is published | done |
 | 6 | **Units 23–32 and the 19 stories**, a few at a time; sound cards in Speak | 1 and 2, ten drawings |
 | 7 | **The Kai trial**, as decided in FLUENCY.md | a rented graphics card |
 | 8 | **"Where are you stuck?"**, then **season 1** | 1, 7, more voices |
@@ -285,6 +293,6 @@ Say so if you disagree; each is easy to change now.
 3. **Word packs belong to Review, not to the path.** The street of units stays short and about the story.
    **Review comes before the lesson** once 5 cards are due, and takes its sentences from the course (the owner asked for this, 31 Dec 2026).
 4. **Japanese goes to about N4 on paper only.** Spanish to B1 comes first, as decided before.
-5. **Packs, phrasebook and Listen come before the Kai trial** in the list above, because they help beginners and stuck people alike and most
+5. **Packs and phrasebook come before the Kai trial** in the list above, because they help beginners and stuck people alike and most
    of the work is done. `FLUENCY.md` puts Kai right after the test; both orders work, and it is your call.
 6. **No exam training.** The grammar follows the same levels, but passing an exam (DELE) needs its own practice.

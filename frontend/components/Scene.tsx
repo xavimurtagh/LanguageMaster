@@ -41,6 +41,25 @@ Object.assign(CAST, {
   えきいん: { skin: "#e6b88e", hair: INK, top: "#4d6a8f", style: "short" },
   てんいん: { skin: "#eabf95", hair: INK, top: SUN, style: "bun", apron: true },
 } satisfies Record<string, Look>);
+// Met in the closing conversations of the units, mostly once.
+Object.assign(CAST, {
+  Andrés: { skin: "#c98d62", hair: "#3b2a20", top: "#7fa7c9", style: "short", glasses: true },
+  Camila: { skin: "#a86c46", hair: "#2f2320", top: "#e8a0a0", style: "bun" },
+  Cliente: { skin: "#e3aa7d", hair: "#3b2a20", top: SUN, style: "short", beard: true },
+  Elena: { skin: "#f1c9a5", hair: "#8d8a86", top: GREEN, style: "bob", glasses: true },
+  Javier: { skin: "#d9a47a", hair: INK, top: RED, style: "short" },
+  Lucas: { skin: "#f1c9a5", hair: "#b5652b", top: GREEN, style: "curls" },
+  Martín: { skin: "#a86c46", hair: INK, top: "#e6b98f", style: "short", beard: true },
+  Médica: { skin: "#d29a6e", hair: "#3b2a20", top: PAPER, style: "bun", glasses: true },
+  Pablo: { skin: "#e9b48c", hair: "#3b2a20", top: "#8cc5a0", style: "curls" },
+  Paciente: { skin: "#c98f68", hair: "#8d8a86", top: INDIGO, style: "short" },
+  Paula: { skin: "#c98d62", hair: "#5a2d1c", top: SUN, style: "curls" },
+  Sara: { skin: "#f1c9a5", hair: INK, top: "#7fa7c9", style: "bob" },
+  Tom: { skin: "#f2cda8", hair: "#b5652b", top: RED, style: "short" },
+  Tomás: { skin: "#c98f68", hair: "#2f2320", top: SUN, style: "curls", beard: true },
+  Valeria: { skin: "#d9a47a", hair: "#2f2320", top: RED, style: "curls" },
+  Vendedora: { skin: "#d29a6e", hair: "#7a3b22", top: INDIGO, style: "bob", apron: true },
+} satisfies Record<string, Look>);
 const SOMEONE: Look = { skin: "#d29a6e", hair: INK, top: SUN, style: "short" };
 
 /** Head and shoulders, 100 wide, feet of the drawing at y = 120. */
@@ -110,6 +129,15 @@ function Sky({ time }: { time: DayTime }) {
 function Backdrop({ art, time }: { art: SceneArtName; time: DayTime }) {
   const night = time === "night";
   const s = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: "round" as const };
+  // A conversation the course gives no place to: a wall and a floor.
+  if (art === "plain")
+    return (
+      <>
+        <rect width="400" height="190" fill="#f0d9b8" />
+        <path d="M0 150h400v40H0z" fill="#e6b98f" />
+        <path d="M0 150h400" stroke={INK} strokeWidth="2.5" />
+      </>
+    );
   if (art === "doorstep")
     return (
       <>

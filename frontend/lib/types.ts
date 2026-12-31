@@ -233,6 +233,8 @@ export interface ActivityDay {
   turns: number;
   reviews: number;
   texts: number;
+  lessons: number;
+  listens: number;
 }
 
 export interface FocusArea {
@@ -263,6 +265,8 @@ export interface ProgressData {
     cards_established: number;
     cards_due: number;
     missions: number;
+    /** Seconds of talk heard in Listen. */
+    listened: number;
   };
   retention: { reviews: number; recalled: number; rate: number | null };
   level_history: { level: string; source: string; changed_at: string }[];
@@ -352,7 +356,7 @@ export interface LessonItemBase {
 }
 
 export type DayTime = "morning" | "afternoon" | "night";
-export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert" | "cinema";
+export type SceneArtName = "doorstep" | "street" | "cafe" | "day" | "party" | "station" | "school" | "konbini" | "hotel" | "home" | "office" | "concert" | "cinema" | "plain";
 /** One picture: a place and one or two people, `speaker` being the one who talks. */
 export type Picture = { art: SceneArtName; time: DayTime | null; who: string[]; speaker: string };
 export type SceneLine = LText & {
@@ -363,6 +367,20 @@ export type SceneLine = LText & {
 };
 /** A conversation whose next turn depends on what the learner says; the server decides. */
 export type MissionTurn = LText & { id: string; speaker: string; en: string; say: string; reply: LText; go: string };
+
+/** A talk's own sound: how long it is and when each line begins. */
+export type TalkSound = { key: string; seconds: number; starts: number[] };
+/** Something the learner has met, to be heard without its text. */
+export type Talk = {
+  id: string;
+  kind: "scene" | "talk" | "story";
+  title: string;
+  setting: string;
+  unit: number;
+  lines: (LText & { speaker: string; en: string; picture: Picture })[];
+  sound: TalkSound | null; // null: nobody has heard it before, so it has to be made
+};
+export type ListenRound = { lang: string; variant: string | null; natural: boolean; talks: Talk[] };
 
 export type LessonInfo =
   | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; note?: string | null; example_voice?: Voice }
@@ -472,6 +490,8 @@ export interface Course extends VariantState {
   gift: { unit: string; used: boolean } | null;
   /** An early unit to hear again at full speed, opened by finishing the unit `after`. */
   then: { unit: string; after: string; done: boolean } | null;
+  /** Minutes of talk they have met, ready for Listen; null while there is too little. */
+  listen: number | null;
   /** Null until they say why they are learning. */
   goal: Goal | null;
   recommended:

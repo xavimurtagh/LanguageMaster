@@ -31,7 +31,7 @@ function under(path: string, prefix: string): boolean {
 // Five sections, always labelled (recognition over recall). On phones this is a
 // bottom tab bar in the thumb zone; on wider screens it sits in the top bar.
 const TABS: { section: string; label: string; icon: IconName; also: string[] }[] = [
-  { section: "/", label: "Learn", icon: "learn", also: ["/learn", "/talk"] },
+  { section: "/", label: "Learn", icon: "learn", also: ["/learn", "/talk", "/listen"] },
   { section: "/review", label: "Review", icon: "review", also: ["/anki"] },
   { section: "/speak", label: "Speak", icon: "speak", also: [] },
   { section: "/read", label: "Stories", icon: "story", also: [] },
@@ -44,7 +44,7 @@ function isCurrent(section: string, tab: (typeof TABS)[number]): boolean {
 }
 
 // Sections that exist in every course, so switching course can keep you where you are.
-const SHARED_SECTIONS = ["/review", "/speak", "/talk", "/read", "/progress", "/onboarding", "/anki"];
+const SHARED_SECTIONS = ["/review", "/listen", "/speak", "/talk", "/read", "/progress", "/onboarding", "/anki"];
 
 function CourseSwitch({ lang, section }: { lang: CourseCode; section: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
