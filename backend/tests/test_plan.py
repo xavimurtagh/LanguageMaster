@@ -37,10 +37,10 @@ def _fresh(monkeypatch, tmp_path, lang, name, change):
 
 
 @pytest.mark.parametrize("lang, name, old, new, says", [
-    ("es", "units", "la llave | the key", "gracias | the key", "is already in es-01"),
-    ("es", "units", "la llave | the key", "la llave | the table", "both mean"),
-    ("ja", "units", "顔 | かお | face", "顔 | がお | face", "the furigana for 顔"),
-    ("ja", "units", "顔 | かお | face", "顔 | face", "needs a reading"),
+    ("es", "units", "el tono | the tone", "gracias | the tone", "is already in es-01"),
+    ("es", "units", "el tono | the tone", "el tono | in advance", "both mean"),
+    ("ja", "units", "再会 | さいかい |", "再会 | ざいかい |", "the furigana for 再会"),
+    ("ja", "units", "再会 | さいかい |", "再会 |", "needs a reading"),
     ("es", "stories", 'art = ["street", "party"]', 'art = ["moon"]', "no picture called moon"),
     ("es", "phrasebook", "¿Dónde está el baño?", "Dónde está el baño?", "don't open and close"),
 ])
@@ -80,6 +80,31 @@ def test_a_draft_is_not_a_lesson_and_is_never_overwritten(monkeypatch, tmp_path)
     with pytest.raises(SystemExit):
         plan.new("es-54")
     assert path.read_text(encoding="utf-8") == "my work"
+
+
+def test_a_unit_in_the_drafts_drawer_is_not_started_again(monkeypatch, tmp_path):
+    (tmp_path / "es").mkdir()
+    (tmp_path / "es" / "54-fin.toml").write_text("", encoding="utf-8")
+    monkeypatch.setattr(content, "DRAFTS_DIR", tmp_path)
+    with pytest.raises(SystemExit, match="already drafted"):
+        plan.new("es-54")
+    assert "54-fin.toml" in plan.brief("es-54")
+
+
+def test_publishing_the_drafts_does_not_break_the_plan():
+    content.try_drafts()
+    try:
+        assert plan.check("es") == []
+    finally:
+        content.try_drafts(False)
+
+
+def test_the_writer_hears_when_a_word_was_taught_earlier(monkeypatch, tmp_path):
+    word = plan.find("es-54").words[0].term
+    (tmp_path / "es").mkdir()
+    (tmp_path / "es" / "23-x.toml").write_text(f'id = "es-23"\n[[words]]\nterm = "{word}"\n', encoding="utf-8")
+    monkeypatch.setattr(content, "DRAFTS_DIR", tmp_path)
+    assert plan.brief("es-54").count("es-23 teaches this already") == 1
 
 
 def test_status_counts_everything():

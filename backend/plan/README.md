@@ -16,16 +16,18 @@ Learners never see these files; the app loads only `app/course/content/`.
 ```bash
 cd backend
 .venv/bin/python scripts/plan.py status        # what is next
-.venv/bin/python scripts/plan.py brief es-23   # everything on one page: words, words to bring back, grammar known so far, who is who
-.venv/bin/python scripts/plan.py new es-23     # makes app/course/content/es/23.toml.draft with all the plan knows
+.venv/bin/python scripts/plan.py brief ja-15   # everything on one page: words, words to bring back, grammar known so far, who is who
+.venv/bin/python scripts/plan.py new ja-15     # makes app/course/content/ja/15.toml.draft with all the plan knows
 ```
 
 On Windows it is `.venv\Scripts\python`.
 
 1. Fill in every `TODO`, and add the scenes, retell and mission in the shape of `content/es/05-cafe.toml`.
-2. Rename the file to `23-name.toml`. From then on the course loads it, and the plan counts the unit as written.
+2. Rename the file to `15-name.toml` (or put it in `backend/drafts/ja` until it is proofread). Once it is in `content/` the course loads it, and the plan counts the unit as written.
 3. `.venv/bin/pytest -q tests/test_course.py tests/test_plan.py`, and for Japanese `scripts/check_voice.py`.
 4. Read it aloud once as the learner, then have someone else proofread it.
+
+Units already in `backend/drafts/` (Spanish 23–32) count for more than the plan; `brief` says so, and marks words they took.
 
 The plan may be wrong. If a better word or scene turns up while writing, use it, and change the plan if a word moved.
 

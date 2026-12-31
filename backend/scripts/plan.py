@@ -137,6 +137,12 @@ def written(lang: str) -> dict[str, content.Unit]:
     return {u.id: u for u in content._authored(lang)}
 
 
+def draft(unit_id: str) -> Path | None:
+    """The lesson waiting in the drafts drawer (backend/drafts), which counts for more than the plan."""
+    lang, n = unit_id.split("-")
+    return next(iter(sorted((content.DRAFTS_DIR / lang).glob(f"{n}-*.toml"))), None)
+
+
 def to_write(lang: str) -> list[Group]:
     """Planned units that have no lesson file yet. Once written, the file is what counts."""
     done = written(lang)
@@ -234,6 +240,8 @@ def check_words(lang: str) -> list[str]:
     """No word twice, and no two with the same English: lessons ask for either."""
     out, where, means = [], {}, {}
     for w, place in taught(lang):
+        if place in {u.id for u in planned_units(lang)}:
+            continue  # it may teach a word earlier than planned: brief() says so to who writes the later one
         for f in w.forms:
             where.setdefault(key(f, lang), place)
         if w.reading:
@@ -320,6 +328,24 @@ def check_japanese() -> list[str]:
             elif not usable(c, u.order):
                 out.append(f"{u.id}: no word known by then uses {c}")
     return out
+
+
+def taught_already(w: Word, unit_id: str, lang: str) -> str | None:
+    """The written or drafted unit that got to this planned word first."""
+    for uid, terms in _written_words(lang):
+        if uid != unit_id and terms & {key(f, lang) for f in w.forms}:
+            return uid
+    return None
+
+
+def _written_words(lang: str) -> list[tuple[str, set[str]]]:
+    out: dict[str, set[str]] = {}
+    for w, uid in taught(lang):
+        out.setdefault(uid, set()).update(key(f, lang) for f in w.forms)
+    for path in sorted((content.DRAFTS_DIR / lang).glob("[0-9]*.toml")):
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        out.setdefault(data["id"], set()).update(key(w["term"], lang) for w in data["words"])
+    return list(out.items())
 
 
 def words_by(order: int, lang: str) -> list[Word]:
@@ -430,6 +456,8 @@ def brief(unit_id: str) -> str:
     out = [f"{u.id}  {u.title} ({r['title_en']}), {level}"]
     if (written(lang)).get(u.id):
         out.append("Already written: the lesson file counts, this is only what was planned.")
+    if waiting := draft(u.id):
+        out.append(f"A finished draft exists: drafts/{lang}/{waiting.name}. Use that; this page may still hold ideas for it.")
     out += ["", f"By the end the learner can: {r['can_do']}", "", "Grammar"]
     out += [f"  - {g}" for g in r["grammar"]]
     out += ["", f"Words ({len(u.words)})"]
@@ -441,6 +469,8 @@ def brief(unit_id: str) -> str:
             out.append(f"  {show}{read} = {w.meaning}{more}")
         else:
             out.append(f"  {w.term}{f'  (Spain: {w.spain})' if w.spain else ''} = {w.meaning}")
+        if not draft(u.id) and (first := taught_already(w, u.id, lang)):
+            out[-1] += f"   << {first} teaches this already: choose another word"
     if r.get("kanji"):
         out += ["", "New kanji"]
         for c in r["kanji"]:
@@ -509,6 +539,8 @@ def new(unit_id: str) -> Path:
     u = find(unit_id)
     if unit_id in written(lang):
         raise SystemExit(f"{unit_id} is already written.")
+    if waiting := draft(unit_id):
+        raise SystemExit(f"{unit_id} is already drafted: drafts/{lang}/{waiting.name}.")
     # Not .toml: the course loads every numbered .toml, and a draft must not reach a learner.
     path = content.CONTENT_DIR / lang / f"{u.order:02}.toml.draft"
     if path.exists():
@@ -535,7 +567,12 @@ def status() -> str:
             out.append(f"  by the end of {level}: {len(words_by(last, lang))} words"
                        + (f", {len(taught_kanji(last))} kanji" if lang == "ja" else ""))
         if todo:
-            out.append(f"  next to write: {todo[0].id} {todo[0].title}")
+            waiting = [u.id for u in todo if draft(u.id)]
+            if waiting:
+                out.append(f"  drafted, not published: {waiting[0]} to {waiting[-1]}")
+            following = next((u for u in todo if not draft(u.id)), None)
+            if following:
+                out.append(f"  next to write: {following.id} {following.title}")
     return "\n".join(out)
 
 

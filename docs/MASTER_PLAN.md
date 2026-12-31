@@ -24,6 +24,17 @@ so the plan says *what* to teach and leaves *how much help to give* open.
 - **Starting a unit is one command.** It makes the lesson file with all of that filled in. What remains is the real writing: example
   sentences, scenes, the mission.
 
+### Two chats worked on Spanish at the same time
+
+The Spanish chat has meanwhile written **full drafts of units 23–32 and 31 word packs** (`backend/drafts/es`, off unless `LM_DRAFTS=true`). They aren't
+in the numbers above. The two agree closely: 605 of its 737 words are in this plan too. So:
+- **Spanish 23–32: use the drafts.** This plan's own 23–32 only serve as a list of ideas. Three things in them are missing from the drafts and
+  need a place: describing how someone looks, amounts with recipes (*demasiado*, *se corta*), and *the most, the best* (*el más alto*).
+- **Spanish packs:** the 31 drafts come first. From this plan come the packs whose theme isn't covered, and the B1 ones (31–60, 65–70, 73, 74).
+- **From Spanish 33 on, and for all of Japanese,** this plan is what there is. About 30 words of Spanish 33–54 are already in the drafts; `plan.py brief`
+  marks each one, so the writer picks another.
+- Its file format for packs, the phrasebook and sound cards (`app/course/content.py`) is the one to use for both languages.
+
 ## 2. What the finished app has
 
 One daily rhythm of about 15 minutes: **review → one lesson → one thing you enjoy** (a story, a pack, a chat).
@@ -31,7 +42,7 @@ One daily rhythm of about 15 minutes: **review → one lesson → one thing you 
 | Part | What it does | Today | To do |
 |---|---|---|---|
 | **Learn** | The units. Help goes away: scenes (1–4), episodes (5–10), on your own (11 on) | 2 Spanish units in the new format | Convert or write after the test |
-| **Words** | Packs by theme: 5 new words at a time, with sound, a sentence, then the deck | Not built | New page. **Medium** |
+| **Words** | Packs by theme: 5 new words at a time, with sound, a sentence, then the deck | 31 Spanish packs drafted, no page | New page. **Medium** |
 | **Stories** | Pictures and one line at a time, with a twist | 21 stories | 49 planned. Small each, but drawings |
 | **Listen** | The same episodes and stories with the text hidden, at two speeds; later "radio" of 2–3 minutes | Inside lessons only | New page from existing sound. **Medium** |
 | **Speak** | Sound pairs you can't hear yet, then saying them; shadowing a line | Pronunciation coach | Sound pairs and shadowing. **Medium** |
@@ -169,9 +180,9 @@ Each step is useful on its own, so you can stop or change course after any of th
 1. **Your test**, then the table above. At the same time a native speaker reads units 1–5 of each language.
 2. **The phrasebook page** (both languages). Small, free tier, text is ready.
 3. **The Words page** with the packs up to A2. This is what takes people from 264 or 168 words to about 1,100.
-4. **Spanish A2: units 23–30** and their stories, in the format that won. Then a pause: two people test it.
+4. **Spanish units 23–32:** proofread the drafts, put them in the format that won, add their stories. Then a pause: two people test it.
 5. **Card kinds 1, 3 and 4**, and the "can do" list.
-6. **Japanese A2: units 15–30.** Twice the size of step 4.
+6. **Japanese A2: units 15–30.** The biggest writing job, because nothing is drafted yet.
 7. **Listen page**, sound pairs.
 8. **Before charging:** native speakers for both courses, recorded voices, drawings, the name check (`BUSINESS_MODEL.md`).
 9. **B1, one season at a time,** Spanish first. Launch each season on its own; people come back for it.

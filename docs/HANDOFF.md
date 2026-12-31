@@ -14,8 +14,9 @@ and tell the owner which branch holds the newest work. No pull request unless as
    of those is a two-week trial of Kai by voice message.
 
 4. **What comes after is planned:** `docs/MASTER_PLAN.md` (read it before adding anything) and `backend/plan/` (every unit from es-23 and
-   ja-15 to 54, word packs, stories, phrasebooks). Start a unit with `scripts/plan.py brief es-23`, then `new es-23`. A new Spanish or
-   Japanese unit should follow the plan, or change it.
+   ja-15 to 54, word packs, stories, phrasebooks). Start a unit with `scripts/plan.py brief ja-15`, then `new ja-15`.
+   **Spanish 23–32 and 31 packs are drafted** in `backend/drafts/es` (shown with `LM_DRAFTS=true`): those count, the plan starts at es-33 and
+   covers all of Japanese. Section 1 of the master plan says how the two fit. Don't write a second course plan: change that one.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
