@@ -224,6 +224,9 @@ each country calls the ground floor.
 pack talk uses has come up before, and that a pack sentence holds at most one other new word; that no word is taught twice; that Spain's words stay out of the Latin American course and the other way round; that
 each sound card's words hold their sound; that word pairs in sentences and phrases occur in film dialogue, with the rare ones read again.
 
+**Seen in a browser,** with made-up voices: with `LM_DRAFTS=true`, a lesson of unit 23, one of unit 32 and story 30 open; without it, none of
+them can be reached.
+
 **Not checked:** whether it sounds natural to a native; whether it is funny; how the voices say it; whether people learn from it. The level
 labels follow common course outlines and published word counts ([Milton and Alexiou](https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf));
 the Instituto Cervantes' own list couldn't be opened from here. Hours and review loads are estimates.
