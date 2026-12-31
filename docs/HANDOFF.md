@@ -12,8 +12,9 @@ and tell the owner which branch holds the newest work. No pull request unless as
    (`FLUENCY.md`). After the test, take turns: a step for beginners (`METHOD.md`), a step for people who are stuck. The first
    of those is a two-week trial of Kai by voice message.
 4. **The rest of the course is planned and partly written** (`COURSE_PLAN.md`; branch `project/wonderful-turing-k6hea3`). Drafts wait in
-   `backend/drafts`, where no learner sees them: units 23–32, 19 stories, 37 word packs, the phrasebook, 15 sound cards, the outline to B2.
+   `backend/drafts`, where no learner sees them: units 23–32, 19 stories, 37 word packs, 1,460 sentences for Review, the phrasebook, 15 sound cards, the outline to B2.
    Before writing anything new, run `backend/scripts/plan.py`. Don't publish a draft before a native speaker has read it.
+   **Review was rebuilt there too:** it comes before the lesson and is filled by the course (`COURSE_PLAN.md`, "Cards in Review").
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
@@ -69,6 +70,7 @@ and tell the owner which branch holds the newest work. No pull request unless as
   - `app/course/content.py`: the schema. `exercises.py`: lessons are generated from it, deterministic per seed.
   - `app/course/answers.py`: the answer checker and romaji spacing (`ja_romaji`).
   - `app/course/api.py`: `/api/learn/*` and `/api/audio`, which caches TTS on disk for course text only.
+  - `app/course/deck.py`, `review.py`: what the course puts in Review, how each card is asked, and the Review API.
   - `app/course/placement.py`: the placement test. It keeps nothing between questions: the answers so far lead to the
     next one. `PUT /api/learn/known` saves the result (table `known_items`); known is not finished, so no stamp.
   - `app/tutor/ruby.py`: the furigana engine (Sudachi). Fix misreadings with `READING_OVERRIDES` or the number rules there.

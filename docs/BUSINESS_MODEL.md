@@ -12,7 +12,7 @@ change; re-check them on the day you set yours. The calculation is in the append
 | | **Free (Basics)** | **Plus** | **Pro** (when Kai launches) |
 |---|---|---|---|
 | Course | Kana (all 17 sets), units 1–5 of each language, the Survival phrasebook | Every unit, A1–A2 now, B1 later | Everything in Plus |
-| Review (FSRS deck) | Yes, for the words you've learnt | Yes | Yes |
+| Review (FSRS deck) | Yes, for the words and sentences of the units you have | Yes | Yes |
 | Bring your own Anki decks (decided Dec 2026) | Yes, 300 MB of pictures and sound | Yes | Yes |
 | Pronunciation coach | 10 checks a day | Unlimited (fair use) | Unlimited (fair use) |
 | Reading studio, graded readers | First 3 readers | All | All |

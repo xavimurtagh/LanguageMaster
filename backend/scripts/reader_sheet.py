@@ -68,7 +68,7 @@ def page(names: list[str], variant: str) -> str:
             chosen = range(int(first or 1), int(last or first or 99) + 1)
             for u in (u for u in content.units("es", variant) if u.order in chosen):
                 some = tuple(s for s in content.sentences("es", variant) if s.after == u.order)
-                parts += [(f"{u.order}. {u.title}", f"Said after unit {u.order}, {u.title_en}", some)] if some else []
+                parts += [(f"{u.order}. {u.title}", f"Learned after unit {u.order}, {u.title_en}", some)] if some else []
             continue
         found = [i for i in (*content.units("es", variant), *content.packs("es", variant), *content.stories("es", variant))
                  if i.id == name]
@@ -86,7 +86,8 @@ def page(names: list[str], variant: str) -> str:
             out.append(f"<tr{' class=a' if answer else ''}><td class=n>{n}<td class=s lang=es>{_text(text)}{more}"
                        f"<td class=e>{_text(meaning)}<td class=ok><i></i><td class=w>")
         out.append("</table>")
-    what = "Phrasebook" if names == ["phrasebook"] else ", ".join(names)
+    what = ", ".join("Phrasebook" if n == "phrasebook" else n.replace("sentences:", "Everyday sentences, units ").replace("-", "–")
+                     if n.startswith("sentences:") else n for n in names)
     return f"""<!doctype html><html lang=en><meta charset=utf-8><title>{html.escape(what)}: {english}</title><style>{CSS}</style>
 <h1>¿Se dice así? <small class=en style="font-size:11pt;font-weight:400">{html.escape(what)} · {english} · {n} lines</small></h1>
 <div class=how><p lang=es><b>Gracias por leer.</b> Estas frases son para personas que aprenden español de <b>{spanish}</b>. En cada línea:
