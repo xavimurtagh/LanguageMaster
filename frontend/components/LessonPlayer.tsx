@@ -701,6 +701,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     }
   }
 
+  const saving = useRef(false);
   async function finish() {
     if (practising) {
       setPracticeDone(true);
@@ -748,12 +749,18 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
 
   const advance = useCallback(() => {
     stopAudio();
+    if (pos + 1 >= queue.length) {
+      // The last answer stays on screen while it's saved: cleared, the question would ask itself again.
+      if (saving.current) return;
+      saving.current = true;
+      finish().finally(() => (saving.current = false));
+      return;
+    }
     setFeedback(null);
     setPicked(null);
     setSpoken(false);
     setGuessed(false);
-    if (pos + 1 >= queue.length) finish();
-    else setPos(pos + 1);
+    setPos(pos + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pos, queue.length, asked]);
 
