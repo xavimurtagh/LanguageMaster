@@ -134,3 +134,33 @@ meaning = "the reason"
 accept = ["el motivo", "la causa"]
 example = "No entiendo la razón."
 example_en = "I don't understand the reason."
+
+[[listen]]
+speaker = "Pedro"
+text = "Buenas tardes. Necesito una cosa, pero no recuerdo el nombre."
+en = "Good afternoon. I need a thing, but I don't remember the name."
+
+[[listen]]
+speaker = "Marta"
+text = "¿Me da más información? ¿De qué color es?"
+en = "Can you give me more information? What color is it?"
+
+[[listen]]
+speaker = "Pedro"
+text = "El color no importa. Es para abrir el vino."
+en = "The color doesn't matter. It's for opening wine."
+
+[[listen]]
+speaker = "Marta"
+text = "¿Y qué tipo de botella tiene?"
+en = "And what kind of bottle do you have?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Esta."
+en = "This one."
+
+[[listen]]
+speaker = "Marta"
+text = "Un minuto… Señor, esta botella se abre con la mano."
+en = "One minute… Sir, you open this bottle by hand."

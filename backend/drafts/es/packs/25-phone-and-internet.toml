@@ -138,3 +138,33 @@ meaning = "the signal; the sign"
 accept = ["la cobertura"]
 example = "No hay señal en el metro."
 example_en = "There's no signal in the subway."
+
+[[listen]]
+speaker = "Mateo"
+text = "¿Por qué no contestas el teléfono? Te estoy llamando."
+en = "Why don't you answer the phone? I'm calling you."
+
+[[listen]]
+speaker = "Ana"
+text = "No tengo batería. Mi teléfono está apagado."
+en = "My battery is dead. My phone is off."
+
+[[listen]]
+speaker = "Mateo"
+text = "¡Pero estás hablando ahora mismo!"
+en = "But you're talking right now!"
+
+[[listen]]
+speaker = "Ana"
+text = "Es el teléfono de Pedro."
+en = "It's Pedro's phone."
+
+[[listen]]
+speaker = "Mateo"
+text = "¿Y dónde está Pedro?"
+en = "And where's Pedro?"
+
+[[listen]]
+speaker = "Ana"
+text = "Está buscando su teléfono."
+en = "He's looking for his phone."

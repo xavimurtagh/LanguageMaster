@@ -130,3 +130,38 @@ meaning = "different"
 accept = ["distinto"]
 example = "Mis hermanos son muy diferentes."
 example_en = "My brothers are very different."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Te gusta mi silla nueva?"
+en = "Do you like my new chair?"
+
+[[listen]]
+speaker = "Pedro"
+text = "¿Nueva? Está rota."
+en = "New? It's broken."
+
+[[listen]]
+speaker = "Lucía"
+text = "No está rota. Es diferente."
+en = "It isn't broken. It's different."
+
+[[listen]]
+speaker = "Pedro"
+text = "Es muy pequeña."
+en = "It's very small."
+
+[[listen]]
+speaker = "Lucía"
+text = "Es una silla de niño."
+en = "It's a child's chair."
+
+[[listen]]
+speaker = "Pedro"
+text = "¿Tienes un niño?"
+en = "Do you have a child?"
+
+[[listen]]
+speaker = "Lucía"
+text = "No. ¡Pero es muy barata!"
+en = "No. But it's very cheap!"

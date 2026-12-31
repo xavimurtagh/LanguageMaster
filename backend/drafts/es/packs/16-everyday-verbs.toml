@@ -131,3 +131,38 @@ term = "dejar"
 meaning = "to leave (a thing); to let"
 example = "Dejo las llaves en la mesa."
 example_en = "I leave the keys on the table."
+
+[[listen]]
+speaker = "Ana"
+text = "¿Qué buscas, Pedro?"
+en = "What are you looking for, Pedro?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Mis lentes. Subo, bajo… ¡y no están!"
+en = "My glasses. I go up, I go down… and they're not there!"
+es_ES = { text = "Mis gafas. Subo, bajo… ¡y no están!" }
+
+[[listen]]
+speaker = "Ana"
+text = "¿Los necesitas ahora?"
+en = "Do you need them now?"
+es_ES = { text = "¿Las necesitas ahora?" }
+
+[[listen]]
+speaker = "Pedro"
+text = "¡Claro! No entiendo nada sin mis lentes."
+en = "Of course! I don't understand anything without my glasses."
+es_ES = { text = "¡Claro! No entiendo nada sin mis gafas." }
+
+[[listen]]
+speaker = "Ana"
+text = "Pedro… llevas los lentes."
+en = "Pedro… you're wearing your glasses."
+es_ES = { text = "Pedro… llevas las gafas." }
+
+[[listen]]
+speaker = "Pedro"
+text = "Sí, sí. ¡Uso estos para buscar los otros!"
+en = "Yes, yes. I use these to look for the other ones!"
+es_ES = { text = "Sí, sí. ¡Uso estas para buscar las otras!" }

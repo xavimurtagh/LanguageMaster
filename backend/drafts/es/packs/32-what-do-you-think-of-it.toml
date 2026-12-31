@@ -131,3 +131,33 @@ meaning = "complicated"
 accept = ["difícil"]
 example = "Es una historia muy complicada."
 example_en = "It's a very complicated story."
+
+[[listen]]
+speaker = "Luis"
+text = "¿Qué te parece mi sopa nueva?"
+en = "What do you think of my new soup?"
+
+[[listen]]
+speaker = "Eva"
+text = "Es… muy interesante."
+en = "It's… very interesting."
+
+[[listen]]
+speaker = "Luis"
+text = "¡Sofía dice que es perfecta!"
+en = "Sofía says it's perfect!"
+
+[[listen]]
+speaker = "Eva"
+text = "Es posible."
+en = "It's possible."
+
+[[listen]]
+speaker = "Luis"
+text = "¿Crees que necesita sal?"
+en = "Do you think it needs salt?"
+
+[[listen]]
+speaker = "Eva"
+text = "Creo que necesita un médico."
+en = "I think it needs a doctor."

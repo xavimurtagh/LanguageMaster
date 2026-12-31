@@ -132,3 +132,33 @@ meaning = "to fill"
 accept = ["rellenar"]
 example = "Llena la botella de agua, por favor."
 example_en = "Fill the bottle with water, please."
+
+[[listen]]
+speaker = "Carlos"
+text = "¿Me acompañas a casa? Hay un perro muy grande en la esquina."
+en = "Will you come home with me? There's a very big dog on the corner."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Te asusta un perro?"
+en = "A dog scares you?"
+
+[[listen]]
+speaker = "Carlos"
+text = "No, no. Me interesa más la otra calle."
+en = "No, no. I'm more interested in the other street."
+
+[[listen]]
+speaker = "Sofía"
+text = "¡Se está acercando!"
+en = "It's coming closer!"
+
+[[listen]]
+speaker = "Carlos"
+text = "¡Cruza! ¡Cruza!"
+en = "Cross! Cross!"
+
+[[listen]]
+speaker = "Sofía"
+text = "Espera… ¡te huele los zapatos! ¡Le encantas, Carlos!"
+en = "Wait… it's smelling your shoes! It loves you, Carlos!"

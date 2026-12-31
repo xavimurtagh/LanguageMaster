@@ -330,6 +330,7 @@ class Pack(Overridable):
     title_en: str
     can_do: str
     words: list[Word] = Field(min_length=10, max_length=22)
+    listen: list[Line] = Field(default_factory=list)  # a minute's talk that uses them, to hear first
     variant: str | None = Field(default=None, exclude=True)  # set when resolved
 
 

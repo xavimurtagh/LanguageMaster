@@ -134,3 +134,38 @@ term = "el amor"
 meaning = "the love"
 example = "Es una canción de amor."
 example_en = "It's a love song."
+
+[[listen]]
+speaker = "Lucía"
+text = "Ana, ¿estás enamorada?"
+en = "Ana, are you in love?"
+
+[[listen]]
+speaker = "Ana"
+text = "¿Yo? ¡No! Estoy nerviosa."
+en = "Me? No! I'm nervous."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Tienes miedo?"
+en = "Are you afraid?"
+
+[[listen]]
+speaker = "Ana"
+text = "Un poco. Tengo ganas de gritar."
+en = "A little. I feel like screaming."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Es por un chico?"
+en = "Is it because of a guy?"
+
+[[listen]]
+speaker = "Ana"
+text = "Es por un examen."
+en = "It's because of an exam."
+
+[[listen]]
+speaker = "Lucía"
+text = "¡Qué triste!"
+en = "How sad!"

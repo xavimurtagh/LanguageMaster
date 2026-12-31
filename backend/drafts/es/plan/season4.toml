@@ -480,8 +480,8 @@ more = [
 
 [[episodes]]
 id = "es-b2-07"
-title = "¿Lo pillas?"
-title_en = "Get it?"
+title = "¿Dónde está la gracia?"
+title_en = "What's so funny?"
 can_do = "Understand a joke, tell one, and survive it when nobody laughs"
 happens = "Comedy night at the café. Every joke Luis knows is older than he is. The learner's Spanish mistake gets the biggest laugh of the evening, and the learner has to decide: hide, or bow."
 ends_on = "Bow. The audience wants another one."
@@ -490,7 +490,7 @@ sound = "Timing: the pause before the last line"
 region = "pillar and coger: harmless in Spain, careful elsewhere"
 mission = "Tell a funny story about your own Spanish mistake"
 words = [
-  ["pillar", "to catch, to get (a joke)"],
+  ["pillar", "to catch, to get a joke (Spain)"],
   ["el doble sentido", "the double meaning"],
   ["hacer gracia", "to be funny"],
   ["tomar el pelo", "to pull someone's leg"],

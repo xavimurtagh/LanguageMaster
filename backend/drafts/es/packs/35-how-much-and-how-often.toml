@@ -108,6 +108,7 @@ meaning = "still"
 accept = ["aún"]
 example = "¿Todavía vives en Lima?"
 example_en = "Do you still live in Lima?"
+note = "*Aún* means the same."
 
 [[words]]
 term = "ya no"
@@ -138,3 +139,33 @@ term = "sobre todo"
 meaning = "above all, mostly"
 example = "Leo mucho, sobre todo novelas."
 example_en = "I read a lot, mostly novels."
+
+[[listen]]
+speaker = "Lucía"
+text = "Pedro, ¿haces deporte a menudo?"
+en = "Pedro, do you do sports often?"
+
+[[listen]]
+speaker = "Pedro"
+text = "De vez en cuando."
+en = "Now and then."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Cuántas veces a la semana? ¿Una? ¿Dos?"
+en = "How many times a week? Once? Twice?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Ni una ni dos. Normalmente, tres."
+en = "Neither once nor twice. Normally, three times."
+
+[[listen]]
+speaker = "Lucía"
+text = "¡Tres! ¿Y qué deporte haces?"
+en = "Three! And what sport do you do?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Todos. Los veo en la tele, sobre todo a mediodía."
+en = "All of them. I watch them on TV, mostly at midday."

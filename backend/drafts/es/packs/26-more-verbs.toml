@@ -138,3 +138,35 @@ meaning = "to mean"
 accept = ["querer decir"]
 example = "¿Qué significa esta palabra?"
 example_en = "What does this word mean?"
+
+[[listen]]
+speaker = "Marta"
+text = "Lo siento, señor. El hotel no permite animales."
+en = "I'm sorry, sir. The hotel doesn't allow animals."
+
+[[listen]]
+speaker = "Carlos"
+text = "Claro, claro. ¿Me puede mostrar la habitación?"
+en = "Of course, of course. Could you show me the room?"
+es_ES = { text = "Claro, claro. ¿Me puede enseñar la habitación?" }
+
+[[listen]]
+speaker = "Marta"
+text = "Señor… su mochila está saltando."
+en = "Sir… your backpack is jumping."
+
+[[listen]]
+speaker = "Carlos"
+text = "Es el celular."
+en = "It's my phone."
+es_ES = { text = "Es el móvil." }
+
+[[listen]]
+speaker = "Marta"
+text = "Parece un gato."
+en = "It sounds like a cat."
+
+[[listen]]
+speaker = "Carlos"
+text = "Puedo explicar todo."
+en = "I can explain everything."

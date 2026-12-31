@@ -137,3 +137,39 @@ meaning = "to hug"
 accept = ["dar un abrazo"]
 example = "Mi abuela siempre nos abraza."
 example_en = "My grandmother always hugs us."
+
+[[listen]]
+speaker = "Mateo"
+text = "¿Te gusta mi disfraz?"
+en = "Do you like my costume?"
+
+[[listen]]
+speaker = "Sofía"
+text = "Mateo… es una boda."
+en = "Mateo… it's a wedding."
+
+[[listen]]
+speaker = "Mateo"
+text = "¿Una boda? ¡En la invitación hay un globo!"
+en = "A wedding? There's a balloon on the invitation!"
+
+[[listen]]
+speaker = "Sofía"
+text = "Es un anillo."
+en = "It's a ring."
+
+[[listen]]
+speaker = "Mateo"
+text = "Ah. ¿Y hay pastel?"
+en = "Ah. And is there cake?"
+es_ES = { text = "Ah. ¿Y hay tarta?" }
+
+[[listen]]
+speaker = "Sofía"
+text = "Claro."
+en = "Of course."
+
+[[listen]]
+speaker = "Mateo"
+text = "Entonces me quedo."
+en = "Then I'm staying."

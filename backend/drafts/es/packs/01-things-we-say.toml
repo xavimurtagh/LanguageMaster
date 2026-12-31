@@ -146,3 +146,38 @@ meaning = "more slowly"
 accept = ["más lento"]
 example = "Más despacio, por favor."
 example_en = "More slowly, please."
+
+[[listen]]
+speaker = "Pedro"
+text = "Perdón… ¿eres Lucía?"
+en = "Excuse me… are you Lucía?"
+
+[[listen]]
+speaker = "Ana"
+text = "No, soy Ana."
+en = "No, I'm Ana."
+
+[[listen]]
+speaker = "Pedro"
+text = "¡Lo siento! Hoy estoy muy cansado."
+en = "I'm sorry! I'm very tired today."
+
+[[listen]]
+speaker = "Ana"
+text = "No importa. ¿Estás bien?"
+en = "It doesn't matter. Are you OK?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Depende. No sé."
+en = "It depends. I don't know."
+
+[[listen]]
+speaker = "Ana"
+text = "¡Qué pena! ¡Cuídate, Pedro!"
+en = "What a pity! Take care, Pedro!"
+
+[[listen]]
+speaker = "Pedro"
+text = "Gracias, Lucía."
+en = "Thanks, Lucía."

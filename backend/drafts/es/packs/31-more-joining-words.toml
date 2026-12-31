@@ -136,3 +136,40 @@ term = "propio"
 meaning = "own"
 example = "Quiero tener mi propia casa."
 example_en = "I want to have my own house."
+
+[[listen]]
+speaker = "Lucía"
+text = "Llegas demasiado tarde."
+en = "You're too late."
+
+[[listen]]
+speaker = "Diego"
+text = "Según mi reloj, no."
+en = "Not according to my watch."
+
+[[listen]]
+speaker = "Lucía"
+text = "Tu reloj no funciona."
+en = "Your watch doesn't work."
+
+[[listen]]
+speaker = "Diego"
+text = "¿Me esperaste mucho?"
+en = "Did you wait long?"
+es_ES = { text = "¿Me has esperado mucho?" }
+
+[[listen]]
+speaker = "Lucía"
+text = "Casi una hora. Sin embargo, estoy bastante contenta."
+en = "Almost an hour. However, I'm quite happy."
+
+[[listen]]
+speaker = "Diego"
+text = "¿Por qué?"
+en = "Why?"
+
+[[listen]]
+speaker = "Lucía"
+text = "Porque me comí tu postre."
+en = "Because I ate your dessert."
+es_ES = { text = "Porque me he comido tu postre." }

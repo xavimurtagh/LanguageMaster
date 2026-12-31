@@ -136,3 +136,33 @@ term = "el postre"
 meaning = "the dessert"
 example = "¿Qué quieres de postre?"
 example_en = "What would you like for dessert?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Quiero la sopa, sin sal, por favor."
+en = "I want the soup, without salt, please."
+
+[[listen]]
+speaker = "Eva"
+text = "¿Y el pollo?"
+en = "And the chicken?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Con ensalada. Sin tomate."
+en = "With salad. No tomato."
+
+[[listen]]
+speaker = "Eva"
+text = "¿Y de postre?"
+en = "And for dessert?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Quiero fruta. Sin azúcar."
+en = "I want fruit. No sugar."
+
+[[listen]]
+speaker = "Eva"
+text = "Pedro… es fruta."
+en = "Pedro… it's fruit."

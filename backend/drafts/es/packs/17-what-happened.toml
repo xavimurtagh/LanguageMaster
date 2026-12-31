@@ -137,3 +137,34 @@ term = "sentirse"
 meaning = "to feel"
 example = "Hoy no me siento bien."
 example_en = "I don't feel well today."
+
+[[listen]]
+speaker = "Ana"
+text = "¿Dónde naciste, Luis?"
+en = "Where were you born, Luis?"
+
+[[listen]]
+speaker = "Luis"
+text = "En un pueblo de Perú. Crecí allí, con mi tío."
+en = "In a village in Peru. I grew up there, with my uncle."
+
+[[listen]]
+speaker = "Ana"
+text = "¿Y dónde conociste a tu esposa?"
+en = "And where did you meet your wife?"
+es_ES = { text = "¿Y dónde conociste a tu mujer?" }
+
+[[listen]]
+speaker = "Luis"
+text = "En el mercado. Me caí delante de ella."
+en = "At the market. I fell down in front of her."
+
+[[listen]]
+speaker = "Ana"
+text = "¿Te caíste? ¿Y ella?"
+en = "You fell down? And what did she do?"
+
+[[listen]]
+speaker = "Luis"
+text = "Nada. Pero un año después, me casé con ella."
+en = "Nothing. But a year later, I married her."

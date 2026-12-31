@@ -138,3 +138,33 @@ meaning = "dark (hair or skin)"
 accept = ["trigueño"]
 example = "Lucía es morena."
 example_en = "Lucía is dark."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Cómo es tu hermano?"
+en = "What's your brother like?"
+
+[[listen]]
+speaker = "Ana"
+text = "Es alto, moreno y muy gracioso."
+en = "He's tall, dark-haired and very funny."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Es guapo?"
+en = "Is he good-looking?"
+
+[[listen]]
+speaker = "Ana"
+text = "Lucía… es mi hermano."
+en = "Lucía… he's my brother."
+
+[[listen]]
+speaker = "Lucía"
+text = "¿Y es simpático?"
+en = "And is he nice?"
+
+[[listen]]
+speaker = "Ana"
+text = "Sí. Y un poco tonto."
+en = "Yes. And a bit silly."

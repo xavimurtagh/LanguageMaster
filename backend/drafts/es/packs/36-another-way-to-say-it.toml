@@ -1,6 +1,6 @@
 id = "es-p36"
 order = 36
-after = 28
+after = 30
 level = "A2"
 title = "Otra manera de decirlo"
 title_en = "Another way to say it"
@@ -60,12 +60,12 @@ es_ES = { example = "¿Qué ocurrió ayer por la noche?" }
 term = "escoger"
 meaning = "to choose"
 accept = ["elegir"]
-example = "Escoge el color que más te guste."
-example_en = "Choose the color you like best."
+example = "Escoge un color para la cocina."
+example_en = "Choose a color for the kitchen."
 
 [[words]]
 term = "el sitio"
-meaning = "the place, the spot"
+meaning = "the place"
 accept = ["el lugar"]
 example = "Es un sitio muy tranquilo."
 example_en = "It's a very quiet place."
@@ -145,3 +145,34 @@ meaning = "fast, in a hurry"
 accept = ["rápido"]
 example = "Siempre comes muy deprisa."
 example_en = "You always eat so fast."
+
+[[listen]]
+speaker = "Mateo"
+text = "¿Qué ocurrió? El muchacho salió muy deprisa."
+en = "What happened? The boy left in a big hurry."
+es_ES = { text = "¿Qué ha ocurrido? El chico salió muy deprisa." }
+
+[[listen]]
+speaker = "Eva"
+text = "Quería utilizar el baño."
+en = "He wanted to use the bathroom."
+
+[[listen]]
+speaker = "Mateo"
+text = "¿Y por qué no regresa?"
+en = "And why isn't he coming back?"
+
+[[listen]]
+speaker = "Eva"
+text = "No es asunto nuestro, Mateo."
+en = "It's none of our business, Mateo."
+
+[[listen]]
+speaker = "Mateo"
+text = "Eva… ¿dónde está tu bebida?"
+en = "Eva… where's your drink?"
+
+[[listen]]
+speaker = "Eva"
+text = "¡Allá va! ¡Con mi té y con mi paraguas!"
+en = "There he goes! With my tea and my umbrella!"

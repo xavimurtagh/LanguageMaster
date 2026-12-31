@@ -6,7 +6,7 @@ id = "es-5"
 level = "B2"
 title = "El barrio"
 title_en = "The neighborhood"
-about = "The café is saved. The neighborhood isn't: rents, roads, a factory, a festival. Real problems, with real arguments on both sides."
+about = "The café is saved. The neighborhood isn't: rents, red tape, trees, a trial, a festival. Real problems, with real arguments on both sides."
 
 [[episodes]]
 id = "es-b2-09"
@@ -306,8 +306,8 @@ more = [
 
 [[episodes]]
 id = "es-b2-13"
-title = "Un árbol, una plaza de garaje"
-title_en = "One tree, one parking space"
+title = "Doscientos árboles"
+title_en = "Two hundred trees"
 can_do = "Defend a place with facts, and answer the other side's facts"
 happens = "The town hall wants two hundred parking spaces where the park is. Mateo counts the trees. There are exactly two hundred."
 ends_on = "Overnight somebody has hung a name on each one. The mayor finds his own."

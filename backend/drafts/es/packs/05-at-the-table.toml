@@ -35,6 +35,12 @@ example = "Quiero un vaso de agua."
 example_en = "I'd like a glass of water."
 
 [[words]]
+term = "la taza"
+meaning = "the cup"
+example = "Una taza de té, por favor."
+example_en = "A cup of tea, please."
+
+[[words]]
 term = "el plato"
 meaning = "the plate; the dish"
 example = "El plato está muy caliente."
@@ -128,8 +134,41 @@ example = "El desayuno está muy bueno."
 example_en = "The breakfast is very good."
 
 [[words]]
+term = "el almuerzo"
+meaning = "the lunch"
+accept = ["la comida"]
+example = "El almuerzo está muy rico."
+example_en = "Lunch is delicious."
+note = "In Mexico and Spain, the big meal at lunchtime is often *la comida*."
+
+[[words]]
 term = "la cena"
 meaning = "the dinner"
 accept = ["la comida"]
-example = "La cena es a las nueve."
-example_en = "Dinner is at nine."
+example = "La cena es con mis padres."
+example_en = "Dinner is with my parents."
+
+[[listen]]
+speaker = "Luis"
+text = "Eva, la sopa está muy picante. ¡Tengo sed!"
+en = "Eva, the soup is very spicy. I'm thirsty!"
+
+[[listen]]
+speaker = "Eva"
+text = "La botella está en la mesa."
+en = "The bottle is on the table."
+
+[[listen]]
+speaker = "Luis"
+text = "Gracias. ¿Y un vaso?"
+en = "Thanks. And a glass?"
+
+[[listen]]
+speaker = "Eva"
+text = "Luis, no es agua. Es vino."
+en = "Luis, it isn't water. It's wine."
+
+[[listen]]
+speaker = "Luis"
+text = "Mmm. ¡Qué rico!"
+en = "Mmm. Delicious!"

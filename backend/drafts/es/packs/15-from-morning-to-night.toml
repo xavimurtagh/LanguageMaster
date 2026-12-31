@@ -136,3 +136,43 @@ meaning = "to prepare, to make"
 accept = ["hacer"]
 example = "Preparo la cena a las ocho."
 example_en = "I make dinner at eight."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿A qué hora te levantas?"
+en = "What time do you get up?"
+
+[[listen]]
+speaker = "Mateo"
+text = "A las seis y media. Me baño, me visto y desayuno."
+en = "At half past six. I take a bath, get dressed and have breakfast."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Y después?"
+en = "And after that?"
+
+[[listen]]
+speaker = "Mateo"
+text = "Después me siento en el sofá…"
+en = "Then I sit down on the sofa…"
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Y luego?"
+en = "And then?"
+
+[[listen]]
+speaker = "Mateo"
+text = "Luego tengo sueño y me duermo otra vez."
+en = "Then I'm sleepy and fall asleep again."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Y el trabajo?"
+en = "And work?"
+
+[[listen]]
+speaker = "Mateo"
+text = "Tengo dos despertadores."
+en = "I have two alarm clocks."

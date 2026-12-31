@@ -132,3 +132,34 @@ meaning = "favorite"
 accept = ["preferido"]
 example = "Es mi película favorita."
 example_en = "It's my favorite movie."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Te gusta el teatro?"
+en = "Do you like the theater?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Mucho. ¿A qué hora es?"
+en = "Very much. What time is it?"
+
+[[listen]]
+speaker = "Sofía"
+text = "A las ocho."
+en = "At eight."
+
+[[listen]]
+speaker = "Pedro"
+text = "A las ocho hay un partido."
+en = "There's a match at eight."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Y la guitarra? Hay un grupo en el centro, a las siete."
+en = "And the guitar? There's a band downtown at seven."
+
+[[listen]]
+speaker = "Pedro"
+text = "De acuerdo. A las siete, guitarra. A las ocho, fútbol."
+en = "OK. At seven, guitar. At eight, football."
+es_ES = { text = "Vale. A las siete, guitarra. A las ocho, fútbol." }

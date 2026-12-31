@@ -76,6 +76,7 @@ class Stage(Planned):
     units: tuple[str, str]
     packs: list[str]
     words: int
+    share: int
     hours: tuple[int, int]
     can_do: str
     proof: str
@@ -152,6 +153,9 @@ def problems() -> list[str]:
             if p[0].isupper() and p not in people | {"Javier"}]
     stages = [Stage.model_validate(s) for s in load("stages.toml")["stages"]]
     out += [f"stages.toml: {s.id}: there is no {u}" for s in stages for u in s.units if u not in known]
+    ends = [p for s in stages for p in s.packs]
+    if ends and (ends[0], ends[-1]) != (content.packs("es")[0].id, content.packs("es")[-1].id):
+        out.append(f"stages.toml: the packs run from {content.packs('es')[0].id} to {content.packs('es')[-1].id}")
     if len(said) < 200:
         out.append("phrases.toml: fewer than 200 phrases")
     return out
@@ -168,24 +172,28 @@ def stage_of(where: str) -> str:
 
 
 def status() -> str:
-    words = taught()  # leaves the drafts switched on
-    lines, total = [], 0
+    words = taught()
+
+    def count() -> dict[str, int]:
+        return {"units": len(content.units("es")), "stories": len(content.stories("es")),
+                "word packs": len(content.packs("es")), "sound cards": len(content.sounds("es")),
+                "phrasebook sentences": sum(len(s.phrases) for s in content.phrasebook("es"))}
+
     content.try_drafts(False)
-    live_units, live_stories = len(content.units("es")), len(content.stories("es"))
+    live = count()
     content.try_drafts()
-    lines.append(f"Spanish, live: {live_units} units, {live_stories} stories")
-    lines.append(f"Spanish, drafted: {len(content.units('es')) - live_units} units, "
-                 f"{len(content.stories('es')) - live_stories} stories, {len(content.packs('es'))} word packs, "
-                 f"{len(content.sounds('es'))} sound cards, "
-                 f"{sum(len(s.phrases) for s in content.phrasebook('es'))} phrasebook sentences")
+    drafted = {what: n - live[what] for what, n in count().items()}
+    lines, total = [], 0
+    for name, counts in (("live", live), ("drafted", drafted)):
+        lines.append(f"Spanish, {name}: " + ", ".join(f"{n} {what}" for what, n in counts.items() if n))
     lines.append("")
-    lines.append(f"{'':4}{'live':>7}{'drafted':>9}{'outlined':>10}{'in all':>8}{'goal':>7}")
+    lines.append(f"{'':4}{'live':>7}{'drafted':>9}{'outlined':>10}{'in all':>8}{'goal':>7}{'follows':>9}")
     for stage in load("stages.toml")["stages"]:
         here = [t.state for t in words if stage_of(t.where) == stage["id"]]
         total += len(here)
         lines.append(f"{stage['id']:4}{here.count('built'):>7}{here.count('drafted'):>9}"
-                     f"{here.count('planned'):>10}{total:>8}{stage['words']:>7}")
-    lines.append("(words to learn; “in all” adds the stages before)")
+                     f"{here.count('planned'):>10}{total:>8}{stage['words']:>7}{stage['share']:>8}%")
+    lines.append("(words to learn; “in all” adds the stages before; “follows” is how much of film dialogue the goal covers)")
     return "\n".join(lines)
 
 
@@ -238,8 +246,10 @@ def scaffold(unit_id: str) -> Path:
 
 
 def find_draft(what: str) -> Path:
-    for path in sorted((content.DRAFTS_DIR / what[:2]).rglob("*.toml")):
-        if {"plan", "unfinished"} & set(path.parts):
+    lang = what[:2] if "-" in what else "es"  # phrasebook, sounds
+    folder = content.DRAFTS_DIR / lang
+    for path in sorted(folder.rglob("*.toml")):
+        if path.relative_to(folder).parts[0] in ("plan", "unfinished"):
             continue
         if path.stem == what or tomllib.loads(path.read_text("utf-8")).get("id") == what:
             return path
@@ -248,7 +258,7 @@ def find_draft(what: str) -> Path:
 
 def publish(what: str) -> list[str]:
     """Move a draft into the course. A unit goes only when the one before it is there."""
-    path = find_draft(what if "-" in what else f"es/{what}".split("/")[-1])
+    path = find_draft(what)
     lang = path.relative_to(content.DRAFTS_DIR).parts[0]
     data = tomllib.loads(path.read_text("utf-8"))
     content.try_drafts(False)
@@ -296,7 +306,7 @@ def main() -> int:
         print(f"{len(missing)} of the {args.what or 1000} most frequent words are in no unit, pack or outline:")
         print(", ".join(missing))
     elif args.do == "new":
-        print(f"Started {scaffold(args.what).relative_to(BACKEND)}")
+        print(f"Started {scaffold(args.what).relative_to(BACKEND)}. When it is written, move it up one folder.")
     else:
         print("\n".join(publish(args.what)))
     return 0

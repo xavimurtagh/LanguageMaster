@@ -131,3 +131,33 @@ term = "la respuesta"
 meaning = "the answer"
 example = "No encuentro la respuesta."
 example_en = "I can't find the answer."
+
+[[listen]]
+speaker = "Eva"
+text = "¡Un ladrón! ¡El queso no está!"
+en = "A thief! The cheese is gone!"
+
+[[listen]]
+speaker = "Pedro"
+text = "¿El queso? ¿Qué queso?"
+en = "The cheese? What cheese?"
+
+[[listen]]
+speaker = "Eva"
+text = "Pedro… ¿es mentira?"
+en = "Pedro… is that a lie?"
+
+[[listen]]
+speaker = "Pedro"
+text = "No. Bueno… sí. Tienes razón, es mi culpa."
+en = "No. Well… yes. You're right, it's my fault."
+
+[[listen]]
+speaker = "Eva"
+text = "¡Quiero la verdad!"
+en = "I want the truth!"
+
+[[listen]]
+speaker = "Pedro"
+text = "La verdad… estaba muy rico."
+en = "The truth… it was delicious."

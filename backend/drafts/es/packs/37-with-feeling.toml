@@ -137,3 +137,36 @@ term = "la mala suerte"
 meaning = "the bad luck"
 example = "¡Qué mala suerte!"
 example_en = "What bad luck!"
+
+[[listen]]
+speaker = "Mateo"
+text = "Ana, es urgente. ¡Llama a mamá!"
+en = "Ana, it's urgent. Call Mom!"
+
+[[listen]]
+speaker = "Ana"
+text = "¡Dios mío! ¿Qué pasó?"
+en = "Oh my God! What happened?"
+es_ES = { text = "¡Dios mío! ¿Qué ha pasado?" }
+
+[[listen]]
+speaker = "Mateo"
+text = "Arruiné su suéter blanco. Ahora es rosa… y muy pequeño."
+en = "I ruined her white sweater. Now it's pink… and very small."
+es_ES = { text = "He arruinado su jersey blanco. Ahora es rosa… y muy pequeño." }
+
+[[listen]]
+speaker = "Ana"
+text = "¡Qué lástima! Aunque… es un suéter encantador."
+en = "What a shame! Although… it's a charming sweater."
+es_ES = { text = "¡Qué lástima! Aunque… es un jersey encantador." }
+
+[[listen]]
+speaker = "Mateo"
+text = "¿Para mamá?"
+en = "For Mom?"
+
+[[listen]]
+speaker = "Ana"
+text = "Para Taco."
+en = "For Taco."

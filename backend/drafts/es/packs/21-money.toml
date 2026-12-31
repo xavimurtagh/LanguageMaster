@@ -139,3 +139,34 @@ meaning = "enough"
 accept = ["bastante"]
 example = "No tengo suficiente dinero."
 example_en = "I don't have enough money."
+
+[[listen]]
+speaker = "Pedro"
+text = "¿Cuánto cuesta este reloj?"
+en = "How much is this watch?"
+
+[[listen]]
+speaker = "Vendedora"
+text = "Cien. Pero hoy hay un descuento: ¡la mitad del precio!"
+en = "A hundred. But there's a discount today: half price!"
+
+[[listen]]
+speaker = "Pedro"
+text = "¿Cincuenta? No tengo suficiente dinero."
+en = "Fifty? I don't have enough money."
+
+[[listen]]
+speaker = "Vendedora"
+text = "¿Cuánto tiene en el bolsillo?"
+en = "How much do you have in your pocket?"
+
+[[listen]]
+speaker = "Pedro"
+text = "Veinte… y una manzana."
+en = "Twenty… and an apple."
+
+[[listen]]
+speaker = "Vendedora"
+text = "De acuerdo. Veinte y la manzana."
+en = "All right. Twenty and the apple."
+es_ES = { text = "Vale. Veinte y la manzana." }

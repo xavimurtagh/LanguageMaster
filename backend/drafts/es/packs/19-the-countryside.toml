@@ -127,3 +127,28 @@ term = "peligroso"
 meaning = "dangerous"
 example = "El río es peligroso en invierno."
 example_en = "The river is dangerous in winter."
+
+[[listen]]
+speaker = "Luis"
+text = "De niño vivía en el campo. Teníamos un caballo, una vaca y un cerdo."
+en = "As a child I lived in the country. We had a horse, a cow and a pig."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Un cerdo?"
+en = "A pig?"
+
+[[listen]]
+speaker = "Luis"
+text = "Sí, muy inteligente. Cuando mi padre buscaba un cuchillo, el cerdo se iba al bosque."
+en = "Yes, a very intelligent one. When my father looked for a knife, the pig went off to the woods."
+
+[[listen]]
+speaker = "Sofía"
+text = "¿Y luego volvía?"
+en = "And did it come back later?"
+
+[[listen]]
+speaker = "Luis"
+text = "Siempre. A la hora de la cena."
+en = "Always. At dinnertime."

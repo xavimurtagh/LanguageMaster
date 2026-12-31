@@ -131,3 +131,33 @@ meaning = "the bar"
 accept = ["la cantina"]
 example = "El bar está cerca de la estación."
 example_en = "The bar is near the station."
+
+[[listen]]
+speaker = "Carlos"
+text = "Perdón, ¿hay un hotel en el barrio?"
+en = "Excuse me, is there a hotel in the neighborhood?"
+
+[[listen]]
+speaker = "Marta"
+text = "Sí. Está en la esquina, a la derecha del cine."
+en = "Yes. It's on the corner, to the right of the movie theater."
+
+[[listen]]
+speaker = "Carlos"
+text = "¿Y dónde está el cine?"
+en = "And where's the movie theater?"
+
+[[listen]]
+speaker = "Marta"
+text = "En la plaza, cerca de la iglesia."
+en = "On the square, near the church."
+
+[[listen]]
+speaker = "Carlos"
+text = "¿Y la plaza está lejos?"
+en = "And is the square far?"
+
+[[listen]]
+speaker = "Marta"
+text = "No, señor. La plaza está aquí. Y yo trabajo en el hotel."
+en = "No, sir. The square is right here. And I work at the hotel."

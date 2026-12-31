@@ -137,3 +137,34 @@ term = "el nombre"
 meaning = "the name"
 example = "Tu nombre es muy bonito."
 example_en = "Your name is very pretty."
+
+[[listen]]
+speaker = "Carlos"
+text = "¿El hombre es tu esposo?"
+en = "Is the man your husband?"
+es_ES = { text = "¿El hombre es tu marido?" }
+
+[[listen]]
+speaker = "Sofía"
+text = "¡No! Es mi padre. Se llama Luis."
+en = "No! He's my father. His name is Luis."
+
+[[listen]]
+speaker = "Carlos"
+text = "¿Y la niña?"
+en = "And the girl?"
+
+[[listen]]
+speaker = "Sofía"
+text = "Soy yo."
+en = "That's me."
+
+[[listen]]
+speaker = "Carlos"
+text = "¿Y el bebé?"
+en = "And the baby?"
+
+[[listen]]
+speaker = "Sofía"
+text = "También soy yo. ¡Mi familia no es muy grande!"
+en = "That's me too. My family isn't very big!"
