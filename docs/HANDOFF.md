@@ -5,8 +5,9 @@ Read this first in a new chat, then the two or three docs it names for your task
 branch of its own, merge this one into it first, and tell the owner which branch holds the newest work. No pull request unless asked.
 
 ## Now
-1. **The owner is testing** unit 5 against unit 6 with five people (`METHOD_TEST.md`). Ask for the score sheet and decide with
-   the table in that guide. Don't convert units 6–18 before that.
+1. **The test hasn't started.** The owner found the five-person test (`METHOD_TEST.md`) hard to get done, so there is a short one: three people on
+   their own phones, by link (`PHONE_TEST.md`). The owner tries it alone first. Ask for the score sheet and decide with the table in that guide. Don't
+   convert units 6–18 before that.
 2. **A separate chat checks the language** of both courses (`CONTENT_REVIEW.md`; results in `docs/review/`).
 3. **Decided:** Mono helps everyone. People who know a bit but are stuck are a target too, **not instead of beginners**
    (`FLUENCY.md`). After the test, take turns: a step for beginners (`METHOD.md`), a step for people who are stuck. The first
@@ -16,6 +17,8 @@ branch of its own, merge this one into it first, and tell the owner which branch
    `COURSE_PLAN_JA.md`. Drafts wait in `backend/drafts`, where no learner sees them: Spanish units 23–32, 19 Spanish and 4 Japanese stories, 37 word packs,
    1,460 sentences for the cards, the phrasebooks, 15 sound cards, the outline to B2. Before writing anything new, run `backend/scripts/plan.py`
    (Spanish) or `backend/scripts/plan_ja.py` (Japanese). Don't publish a draft before a native speaker has read it.
+   **Decided on 31 Dec 2026:** the Spanish stays general (Latin America and Spain); no waiting for a reader from every country. Whether drafts may open
+   without any native reader wasn't said: ask.
 5. **The cards are part of the course** (`PHRASES.md`): 220 Spanish and 190 Japanese phrases with a drawn hint, then the sentences of finished units, a few
    a day. The phrases are live before a native has read them, because the
    owner asked for them in the app, so they come first for the native reader. The three phrasebook PDFs are in `docs/phrasebook/`.
@@ -24,7 +27,11 @@ branch of its own, merge this one into it first, and tell the owner which branch
    speed and a quarter at the slow speed of the lessons, where a stray vowel comes in front ("pan" as "el pan"); whole sentences came through (77 of 83), and so did
    the voice of Spain, single words included. It is in the live lessons too. Other lead-in words, a full stop and the style of longer sentences didn't help. Next to try: a Mexican voice
    from Piper, the family the voice of Spain comes from; its licence has to be checked, and a person has to listen to it.
-7. **The five testers keep the version they started with** until the test is over. The home page, the cards and the end of a lesson have changed.
+7. **On phones:** `learner_test.py --phone` opens the app through a Cloudflare quick tunnel (`LEARNER_TEST.md`, *On a phone*). `/test/` answers only on the
+   laptop; testers get `/go/<code>` links. All course sound goes through one player (`lib/player.ts`), because an iPhone silences a new one that no tap has
+   started. **Not tried yet:** a real phone, the real tunnel, Windows.
+8. **The pronunciation part gets a chat of its own:** the brief and the prompt are in `SOUNDS.md`. Leave the Sounds page, `backend/app/pronunciation/`,
+   `drafts/es/sounds.toml` and the choice of a new Latin American voice to it.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the

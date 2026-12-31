@@ -1,5 +1,8 @@
 # Learner test: does the new way of learning work?
 
+*This is the thorough version, with five people in one room. **Do the short one first: [PHONE_TEST.md](PHONE_TEST.md)**, three people on their own
+phones. Come back here only if that leaves you in doubt.*
+
 **The question:** do people prefer unit 5 (a story, then a mission) to unit 6 (the old exercises), and
 do they remember at least as much of it the next day?
 
@@ -18,10 +21,9 @@ A message you can send:
 > app, not you. Are you in?
 
 ## Before the first person
-1. Ask a Spanish speaker to read the list at the end. Fix what they mark **before** the test, not halfway.
+1. If you know a Spanish speaker, ask them to read the list at the end. Fix what they mark **before** the test, not halfway.
 2. Update the app and start it, as in [LEARNER_TEST.md](LEARNER_TEST.md) (*Set-up*, and *To update*).
-3. Open <http://localhost:8000/test/> in a private window and choose the Spanish your Spanish speaker speaks. Keep it
-   the same for all five.
+3. Open <http://localhost:8000/test/> in a private window and choose a Spanish. Keep it the same for all five.
 4. Rehearse: in the *Try-out* row, do unit 5, unit 6 and Then and now yourself, out loud. This also makes the
    voices load quickly for your testers.
 5. Print this guide (the score sheet is in it), and make three cards: a clock at **3:30**, a clock at **10:15**, and a price of **20**.
@@ -188,8 +190,8 @@ write what you would say. Please say which country you're from.
 | Spanish | Who says it, and meaning | OK? |
 |---|---|---|
 | El pan está muy bueno. ¿Cuánto cuesta? | Ana: The bread is very good. How much is it? | |
-| Hoy el pan no cuesta nada. | Eva: The bread costs nothing today. | |
-| ¿Nada? La cuenta, por favor. | Ana: Nothing? The bill, please. | |
+| Hoy el pan es gratis. | Eva: The bread is free today. | |
+| ¿Gratis? La cuenta, por favor. | Ana: Free? The bill, please. | |
 | La cuenta está pagada. | Eva: The bill is paid. | |
 | ¿Pagada? ¿Por quién? | Lucía: Paid? By whom? | |
 | Por un hombre. Se llama Mateo. | Eva: By a man. His name is Mateo. | |
@@ -199,7 +201,7 @@ write what you would say. Please say which country you're from.
 | ¿Quién es Mateo? El hermano de Ana / El hermano de Eva / El padre de Ana | Question: Who is Mateo? | |
 | ¿Qué tal el pan? ¿Está bueno? | Eva: How's the bread? Is it good? | |
 | Sí, muy bueno. ¿Cuánto cuesta? | Learner: Yes, very good. How much is it? | |
-| Hoy no cuesta nada. | Eva: It costs nothing today. | |
+| Hoy es gratis. | Eva: It's free today. | |
 | No, gracias. La cuenta, por favor. | Learner: No, thanks. The bill, please. | |
 | Muy bien. ¡Hasta luego! | Eva: Great. See you later! | |
 
@@ -222,7 +224,7 @@ write what you would say. Please say which country you're from.
 | Sí, quiero pan, por favor. | Learner: You're hungry. Order some bread. | |
 | ¿Qué tal? ¿Todo bien? | Eva: How is it? Everything all right? | |
 | Muy bien, gracias. La cuenta, por favor. | Learner: Say it's all very good, and ask for the bill. | |
-| La cuenta está pagada. ¡Invita Carlos! | Eva: The bill is paid. It's on Carlos! | |
+| Ya está pagada. Te invita Carlos. | Eva: It's already paid. It's on Carlos. | |
 | ¡Gracias, Carlos! | Learner: Carlos has paid for you. Say thank you. | |
 | ¡De nada! ¡Hasta luego! | Carlos: You're welcome! See you later! | |
 | ¿Perdón? | Eva: Sorry? (she didn't understand) | |

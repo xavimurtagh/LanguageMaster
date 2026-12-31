@@ -6,6 +6,7 @@ import { stopAudio } from "@/lib/learn";
 const QUIET = 0.012; // loudness (0 to 1) below which nobody is speaking
 const PAUSE_MS = 1400; // this long without speech after some: they've finished
 const LONGEST_MS = 15000;
+const TYPES = ["audio/webm", "audio/mp4"]; // iPhones record webm only from iOS 18.4
 
 /** Calls `done` once someone has spoken and then stopped, or when it has gone on too long. */
 function whenQuiet(stream: MediaStream, pause: number, done: () => void): () => void {
@@ -17,6 +18,7 @@ function whenQuiet(stream: MediaStream, pause: number, done: () => void): () => 
   let floor = 1; // the room itself: a fan or a street mustn't count as speech
   try {
     audio = new AudioContext();
+    void audio.resume(); // a phone may start it asleep
     const meter = audio.createAnalyser();
     meter.fftSize = 2048;
     audio.createMediaStreamSource(stream).connect(meter);
@@ -40,7 +42,7 @@ function whenQuiet(stream: MediaStream, pause: number, done: () => void): () => 
   };
 }
 
-/** Records speech; calls onAudio with the finished webm clip. `start` and `stop` for a button that
+/** Records speech; calls onAudio with the finished clip. `start` and `stop` for a button that
  * is held; after `handsFree` it stops by itself when the learner stops speaking for `pause` ms. */
 export function useRecorder(onAudio: (audio: ArrayBuffer) => void, pause = PAUSE_MS) {
   const [recording, setRecording] = useState(false);
@@ -74,7 +76,7 @@ export function useRecorder(onAudio: (audio: ArrayBuffer) => void, pause = PAUSE
         return;
       }
       const chunks: Blob[] = [];
-      const recorder = new MediaRecorder(stream, { mimeType: "audio/webm" });
+      const recorder = new MediaRecorder(stream, { mimeType: TYPES.find((t) => MediaRecorder.isTypeSupported(t)) });
       recorder.ondataavailable = (e) => chunks.push(e.data);
       recorder.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
@@ -84,7 +86,7 @@ export function useRecorder(onAudio: (audio: ArrayBuffer) => void, pause = PAUSE
         const dropped = droppedRef.current;
         droppedRef.current = false;
         if (goneRef.current || dropped) return; // they moved on: nobody is waiting for this
-        const blob = new Blob(chunks, { type: "audio/webm" });
+        const blob = new Blob(chunks, { type: recorder.mimeType });
         if (blob.size > 1000) onAudioRef.current(await blob.arrayBuffer());
         else setError("That was too short to hear. Tap the button, speak, and it stops by itself.");
       };

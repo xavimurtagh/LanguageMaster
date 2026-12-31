@@ -265,7 +265,7 @@ setting = "Time to pay. But something is odd."
 art = "cafe"
 words = ["¿cuánto cuesta?", "la cuenta"]
 glossed = [
-  ["bueno", "good"], ["está pagada", "is paid"], ["¿por quién?", "by whom?"],
+  ["bueno", "good"], ["gratis", "free"], ["está pagada", "is paid"], ["¿por quién?", "by whom?"],
   ["un hombre", "a man"], ["se llama", "his name is"], ["quién", "who"],
 ]
 grammar = true
@@ -277,13 +277,13 @@ en = "The bread is very good. How much is it?"
 
 [[scenes.lines]]
 speaker = "Eva"
-text = "Hoy el pan no cuesta nada."
-en = "The bread costs nothing today."
+text = "Hoy el pan es gratis."
+en = "The bread is free today."
 
 [[scenes.lines]]
 speaker = "Ana"
-text = "¿Nada? La cuenta, por favor."
-en = "Nothing? The bill, please."
+text = "¿Gratis? La cuenta, por favor."
+en = "Free? The bill, please."
 
 [[scenes.lines]]
 speaker = "Eva"
@@ -330,8 +330,8 @@ text = "¿Qué tal el pan? ¿Está bueno?"
 en = "How's the bread? Is it good?"
 say = "Yes, very good. How much is it?"
 reply = "Sí, muy bueno. ¿Cuánto cuesta?"
-after = "Hoy no cuesta nada."
-after_en = "It costs nothing today."
+after = "Hoy es gratis."
+after_en = "It's free today."
 
 [[scenes.exchange]]
 speaker = "Eva"
@@ -373,7 +373,7 @@ text = "Mateo es el hermano de Ana."
 title = "Your turn at the café"
 setting = "You're hungry and thirsty, and Eva is at your table. Order, then get the bill. Listen well: not everything goes to plan."
 art = "cafe"
-glossed = [["¡ay!", "oh!"], ["perdón", "sorry"], ["todo", "everything"], ["invita", "is treating you, is paying"]]
+glossed = [["¡ay!", "oh!"], ["perdón", "sorry"], ["todo", "everything"], ["ya", "already"], ["te invita", "is treating you, is paying"]]
 again = "¿Perdón?"
 ending = { speaker = "Carlos", text = "¡De nada! ¡Hasta luego!", en = "You're welcome! See you later!" }
 
@@ -454,8 +454,8 @@ answers = [
 [[mission.turns]]
 id = "paid"
 speaker = "Eva"
-text = "La cuenta está pagada. ¡Invita Carlos!"
-en = "The bill is paid. It's on Carlos!"
+text = "Ya está pagada. Te invita Carlos."
+en = "It's already paid. It's on Carlos."
 say = "Carlos has paid for you. Say thank you."
 reply = "¡Gracias, Carlos!"
 answers = [

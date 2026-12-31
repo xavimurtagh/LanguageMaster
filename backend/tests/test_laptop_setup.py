@@ -5,8 +5,10 @@ import os
 import re
 import subprocess
 import sys
+import time
 import tomllib
 from pathlib import Path
+from types import SimpleNamespace
 
 BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND / "scripts"))
@@ -52,8 +54,6 @@ def test_scripts_run_when_the_system_calls_js_plain_text(tmp_path):
 
 def test_sound_list_is_read_as_utf8(tmp_path, monkeypatch):
     """Read in Windows' own encoding, the IPA symbols come out as other letters."""
-    from types import SimpleNamespace
-
     from app.providers.phonemes import OnnxPhonemeRecognizer
 
     (tmp_path / "vocab.json").write_text(json.dumps({"ɾ": 1, "ʝ": 2}, ensure_ascii=False), encoding="utf-8")
@@ -63,3 +63,58 @@ def test_sound_list_is_read_as_utf8(tmp_path, monkeypatch):
     fake = SimpleNamespace(InferenceSession=lambda *a, **k: session)
     monkeypatch.setitem(sys.modules, "onnxruntime", fake)
     assert OnnxPhonemeRecognizer(str(tmp_path))._vocab == {1: "ɾ", 2: "ʝ"}
+
+
+def _fake_tunnel(tmp_path, monkeypatch, says):
+    (tmp_path / "said.txt").write_text(says, encoding="utf-8")
+    code = f"print(open({str(tmp_path / 'said.txt')!r}).read(), flush=True); import time; time.sleep({30 if 'https' in says else 0})"
+    real = subprocess.Popen
+    asked = []
+    monkeypatch.setattr(learner_test.subprocess, "Popen",
+                        lambda args, **kw: asked.append(args) or real([sys.executable, "-c", code], **kw))
+    return asked
+
+
+def _until(true, seconds=10):
+    end = time.monotonic() + seconds
+    while not true() and time.monotonic() < end:
+        time.sleep(0.05)
+    assert true()
+
+
+def test_a_phone_is_told_where_to_go(tmp_path, monkeypatch, capfd):
+    from app.config import settings
+
+    says = ("INF Requesting new quick Tunnel on trycloudflare.com...\nINF |  Your quick Tunnel has been created!  |\n"
+            "INF |  https://some-four-odd-words.trycloudflare.com  |\nINF Registered tunnel connection\n")
+    asked = _fake_tunnel(tmp_path, monkeypatch, says)
+    monkeypatch.setattr(settings, "allowed_origins", [])
+    monkeypatch.setattr(learner_test, "_wait_until_up", lambda port: None)
+    app = SimpleNamespace(state=SimpleNamespace())
+    tunnel, seen = learner_test.open_to_phones(app, 8000), []
+    try:
+        _until(lambda: seen.append(capfd.readouterr().out) or "/test/" in "".join(seen))
+        address = "https://some-four-odd-words.trycloudflare.com"
+        assert asked == [["cloudflared", "tunnel", "--url", "http://127.0.0.1:8000"]]
+        assert app.state.public_url == address and settings.allowed_origins == [address]
+        assert f"{address}/es/" in "".join(seen)
+    finally:
+        tunnel.terminate()
+        tunnel.wait()
+
+
+def test_a_tunnel_that_fails_says_why(tmp_path, monkeypatch, capfd):
+    why = 'failed to request quick Tunnel: Post "https://api.trycloudflare.com/tunnel": no such host'
+    _fake_tunnel(tmp_path, monkeypatch, why.replace("https", "http"))
+    app, seen = SimpleNamespace(state=SimpleNamespace()), []
+    learner_test.open_to_phones(app, 8000).wait()
+    _until(lambda: seen.append(capfd.readouterr().err) or "no such host" in "".join(seen))
+    assert not hasattr(app.state, "public_url")
+    assert not learner_test.PUBLIC.search(why)
+
+
+def test_phones_need_one_more_program(monkeypatch, capsys):
+    monkeypatch.setattr(learner_test, "problems", lambda site, port: [])
+    monkeypatch.setattr(learner_test.shutil, "which", lambda name: None)
+    assert learner_test.main(phone=True) == 1
+    assert "winget install --id Cloudflare.cloudflared" in capsys.readouterr().err

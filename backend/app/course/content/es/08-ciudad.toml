@@ -79,9 +79,9 @@ example_en = "The pharmacy is to the left of the supermarket."
 term = "todo derecho"
 meaning = "straight ahead"
 accept = ["derecho", "de frente"]
-example = "El parque está todo derecho."
-example_en = "The park is straight ahead."
-es_ES = { term = "todo recto", example = "El parque está todo recto.", accept = ["recto", "todo seguido"] }
+example = "Sigue todo derecho."
+example_en = "Go straight ahead."
+es_ES = { term = "todo recto", example = "Sigue todo recto.", accept = ["recto", "todo seguido"] }
 
 [[grammar]]
 title = "Hay or está?"
@@ -121,15 +121,15 @@ explain = "Several particular places → están."
 title = "¿Dónde está…? Giving directions"
 explanation = """
 Ask **¿Dónde está…?** + the place. Answer with **cerca de** (near), **lejos de** (far from), \
-**a la derecha** (on the right), **a la izquierda** (on the left) or **todo derecho** (straight \
-ahead). **de + el** always becomes **del**: *cerca del parque*.
+**a la derecha** (on the right) or **a la izquierda** (on the left). To send someone straight \
+ahead, say **Sigue todo derecho**. **de + el** always becomes **del**: *cerca del parque*.
 """
 examples = [
   ["¿Dónde está el banco?", "Where is the bank?"],
   ["Está cerca del parque.", "It's near the park."],
   ["La farmacia está a la derecha.", "The pharmacy is on the right."],
 ]
-es_ES = { explanation = "Ask **¿Dónde está…?** + the place. Answer with **cerca de** (near), **lejos de** (far from), **a la derecha** (on the right), **a la izquierda** (on the left) or **todo recto** (straight ahead). **de + el** always becomes **del**: *cerca del parque*." }
+es_ES = { explanation = "Ask **¿Dónde está…?** + the place. Answer with **cerca de** (near), **lejos de** (far from), **a la derecha** (on the right) or **a la izquierda** (on the left). To send someone straight ahead, say **Sigue todo recto**. **de + el** always becomes **del**: *cerca del parque*." }
 
 [[grammar.practice]]
 sentence = "El banco está cerca ___ parque."
@@ -194,6 +194,6 @@ en = "And the supermarket? Is it far?"
 
 [[dialogue]]
 speaker = "Mateo"
-text = "No, está todo derecho, cerca del parque."
-en = "No, it's straight ahead, near the park."
-es_ES = { text = "No, está todo recto, cerca del parque." }
+text = "No. Sigue todo derecho. Está cerca del parque."
+en = "No. Go straight ahead. It's near the park."
+es_ES = { text = "No. Sigue todo recto. Está cerca del parque." }

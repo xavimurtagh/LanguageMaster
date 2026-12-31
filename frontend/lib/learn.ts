@@ -1,5 +1,6 @@
 import { BACKEND_URL } from "@/lib/config";
 import { type CourseCode, coursePath } from "@/lib/course";
+import { voice as player } from "@/lib/player";
 import { soundOn } from "@/lib/sfx";
 import type { ReviewCard, Voice } from "@/lib/types";
 
@@ -66,7 +67,7 @@ export function audioUrl(lang: string, text: string, { slow, fast, variant, voic
   return `${BACKEND_URL}/api/audio?${params}`;
 }
 
-let current: HTMLAudioElement | null = null;
+let turn = 0; // goes up whenever a sound starts or is stopped
 
 /** `variant` and `voice` only to play another accent or person than the learner's own. */
 export function play(lang: string, text: string, how: Said = {}): void {
@@ -75,20 +76,9 @@ export function play(lang: string, text: string, how: Said = {}): void {
 
 /** Like play, but says when it's over. Resolves true if it was heard to the end, false if
  * it couldn't play (a browser allows no sound before the first tap) or something else took over. */
-export function playThrough(lang: string, text: string, how: Said = {}): Promise<boolean> {
-  return playUrl(audioUrl(lang, text, how));
-}
-
-function playUrl(url: string): Promise<boolean> {
-  current?.pause();
-  const audio = new Audio(url);
-  current = audio;
-  return new Promise((resolve) => {
-    audio.onended = () => resolve(true);
-    audio.onerror = () => resolve(false);
-    audio.onpause = () => !audio.ended && resolve(false);
-    audio.play().catch(() => resolve(false));
-  });
+export async function playThrough(lang: string, text: string, how: Said = {}): Promise<boolean> {
+  turn++;
+  return (await player.play(audioUrl(lang, text, how))) === "heard";
 }
 
 /** Minutes east of UTC, so the server's "today" is the learner's. */
@@ -103,10 +93,9 @@ export function deckFile(name: string): string {
 export async function playCard(lang: string, card: ReviewCard): Promise<void> {
   if (card.phrase) return play(lang, card.phrase.line.text, { voice: card.phrase.voice });
   if (card.sound) {
-    const mine = playUrl(deckFile(card.sound));
-    const audio = current;
+    turn++;
     // A sound this browser can't play (some decks have odd ones) shouldn't leave the card silent.
-    if ((await mine) || current !== audio || !audio?.error) return;
+    if ((await player.play(deckFile(card.sound))) !== "broken") return;
   }
   play(lang, card.term, { voice: card.picture?.voice });
 }
@@ -121,15 +110,15 @@ export async function autoPlayAll(lang: string, lines: { text: string; voice?: V
   if (!soundOn()) return;
   for (const l of lines) {
     if (!(await playThrough(lang, l.text, { voice: l.voice, by: l.by }))) return;
-    const mine = current;
+    const mine = turn;
     await new Promise((r) => setTimeout(r, 350));
-    if (current !== mine) return;
+    if (turn !== mine) return;
   }
 }
 
 export function stopAudio(): void {
-  current?.pause();
-  current = null;
+  turn++;
+  player.stop();
 }
 
 export function lessonHref(

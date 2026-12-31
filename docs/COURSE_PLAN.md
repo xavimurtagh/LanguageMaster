@@ -211,12 +211,13 @@ Nothing here waits for a programmer to invent something; the content for steps 1
 
 | | Step | Needs first |
 |---|---|---|
-| 1 | **The test** with five people, and a decision about how lessons work | you |
-| 2 | **A native reader** for the drafts, phrasebook first (list below) | a person |
+| 1 | **The short test** with three people on their phones ([PHONE_TEST.md](PHONE_TEST.md)), and a decision about how lessons work | you |
+| 2 | **A native reader** for the drafts, phrasebook first (list below). One is enough: the owner decided on 31 Dec 2026 not to wait for one per country | a person |
 | 3 | **Sentences and word packs into Review.** Review itself is built: publishing them is moving files. The biggest gain: 264 words become 1,124, and 218 sentences become 1,678 | 2 |
 | 4 | **Phrasebook page**, free, with sound. A reason to open the app before a trip. The page is built and stays hidden until its sentences are published | 2 |
 | 5 | **Listen**: built. It gets longer with every draft that is published | done |
-| 6 | **Units 23–32 and the 19 stories**, a few at a time; sound cards in Speak | 1 and 2, ten drawings |
+| 6 | **Units 23–32 and the 19 stories**, a few at a time | 1 and 2, ten drawings |
+| 6b | **Sounds**: a page for each sound, rr first ([SOUNDS.md](SOUNDS.md)). It gets a chat of its own and can start now | a clearer Latin American voice |
 | 7 | **The Kai trial**, as decided in FLUENCY.md | a rented graphics card |
 | 8 | **"Where are you stuck?"**, then **season 1** | 1, 7, more voices |
 | 9 | Grammar shelf, phrase cards, monthly "same question, one month later" | nothing |

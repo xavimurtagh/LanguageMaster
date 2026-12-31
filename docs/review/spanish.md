@@ -59,28 +59,32 @@ Claude's own knowledge: a native speaker from each side should read all the note
 
 ## 2. For a native speaker
 
+**Decided by the owner on 31 Dec 2026.** They read this table and changed four lines (4, 6, 13 and 17); the rest stays as it is.
+The course teaches Spanish that is understood everywhere, in two versions, Latin America and Spain. It won't wait for a reader from every country:
+learners pick up what is special to a place when they are there. A native speaker is still welcome to read the table, and one is enough.
+
 About 20 minutes. For each line: would you say it there? If not, what would you say? Please note your country.
-Lines 1–12 matter most: people are about to test that unit.
+Lines 1–12 matter most: people are about to test that unit. The *Line* column shows what stood there before.
 
 | | Line | Situation | Doubt | Suggestion |
 |---|---|---|---|---|
 | 1 | ¡Hola! ¿Qué quieres? | A waitress to a customer she doesn't know | Blunt? (*Tú* is meant: it is a relaxed café) | ¿Qué te traigo? / ¿Qué va a tomar? / Spain: ¿Qué te pongo? |
 | 2 | ¿Pagada? ¿Por quién? | A friend, surprised that the bill is paid | Textbook | ¿Quién pagó? / Spain: ¿Quién la ha pagado? |
 | 3 | Por un hombre. Se llama Mateo. | The waitress answers | Stiff; *un hombre* about a customer | Un chico. / Un señor. Se llama Mateo. |
-| 4 | La cuenta está pagada. ¡Invita Carlos! | The waitress: Carlos has paid for you (new line) | Clear and natural in your country? | Ya está pagada. Te invita Carlos. |
+| 4 | La cuenta está pagada. ¡Invita Carlos! | The waitress: Carlos has paid for you (new line) | Clear and natural in your country? | **Changed:** Ya está pagada. Te invita Carlos. |
 | 5 | ¡Hola, hermana! ¿Qué tal? | A brother surprises his sister at the café | Do brothers say *hermana*? | ¡Hola, hermanita! / ¡Hola, Ana! |
-| 6 | Hoy el pan no cuesta nada. | The waitress; the bread is already paid for | Long-winded | Hoy el pan es gratis. / va por la casa |
+| 6 | Hoy el pan no cuesta nada. | The waitress; the bread is already paid for | Long-winded | **Changed:** Hoy el pan es gratis. (And in the lines around it: "¿Gratis?", "Hoy es gratis.") |
 | 7 | El pan está muy bueno. ¿Cuánto cuesta? | A customer who has just eaten it | After eating, rather *¿Cuánto es?* | ¿Cuánto es? |
 | 8 | Quiero un café, por favor. | A customer orders | Polite enough? | Un café, por favor. / Me da un café… |
 | 9 | ¿Qué tal? ¿Todo bien? | The waitress checks on the table | Both together? | ¿Todo bien? |
 | 10 | Quiero pan con queso, por favor. | Ordering a snack at a café | Does anyone order this? | un sándwich / una tostada / un bocadillo |
 | 11 | Muy bien. ¿Y tú? | The waitress, after an order, turns to the next person | *Muy bien* after every order | Perfecto. / Claro. |
 | 12 | ¿Perdón? | The waitress didn't understand | Natural everywhere? | ¿Cómo? / Mexico: ¿Mande? |
-| 13 | ¿Cómo te llamas? | A waitress wants the name for the cup | Sounds like getting to know someone | ¿Tu nombre? / ¿A nombre de quién? |
+| 13 | ¿Cómo te llamas? | A waitress wants the name for the cup | Sounds like getting to know someone | **Changed:** ¿A nombre de quién? —A nombre de Ana. |
 | 14 | —¿Un café? —¡Un café, por favor! | Accepting an offer | Repeats the offer | Sí, gracias. |
 | 15 | ¡Buenas noches! ¡Hasta luego! | To a neighbour, at night | Rather until tomorrow | ¡Hasta mañana! |
 | 16 | Encantado. / Encantada. | Two young people meet, **in Spain** (changed there) | Or something more casual? | ¡Hola! ¿Qué tal? |
-| 17 | El parque está todo derecho. | Giving directions | With *está*? | Sigue todo derecho. / Sigue todo recto. |
+| 17 | El parque está todo derecho. | Giving directions | With *está*? | **Changed:** Sigue todo derecho. / Spain: Sigue todo recto. (In the conversation and the note too) |
 | 18 | ¡No hay sonido! | A colleague in a video call | They'd mention the person | ¡No te oímos! / No se te oye. |
 | 19 | Ana no contesta el móvil. | **In Spain** | *Contestar **al*** or *coger*? | Ana no coge el móvil. |
 | 20 | Estoy un poco mal. | Asked how you are | Said like this? | No estoy muy bien. |

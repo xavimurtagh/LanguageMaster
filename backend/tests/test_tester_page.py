@@ -1,5 +1,6 @@
-"""The page that starts and times testers (docs/METHOD_TEST.md)."""
+"""The page that starts and times testers (docs/PHONE_TEST.md, docs/METHOD_TEST.md)."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def client(tmp_path):
     app.state.store = Store(str(tmp_path / "t.db"))
     app.include_router(learn.router)
     tester_page.add_to(app)
-    with TestClient(app, follow_redirects=False) as c:
+    with TestClient(app, base_url="http://localhost", follow_redirects=False) as c:
         yield c
 
 
@@ -39,7 +40,7 @@ def _finish(client, unit, lessons=exercises.LESSON_IDS):
 
 
 def test_the_real_app_never_has_it():
-    assert not [r for r in main_module.app.router.routes if getattr(r, "path", "").startswith("/test")]
+    assert not [r for r in main_module.app.router.routes if getattr(r, "path", "").startswith(("/test", "/go"))]
 
 
 @pytest.mark.parametrize("part", ["5", "6"])
@@ -87,3 +88,43 @@ def test_the_order_is_split(client):
     assert client.post("/test/start/Z/5?variant=es-ES").status_code == 404
     assert client.post("/test/start/A/5?variant=xx").status_code == 404
     assert {"es-05", "es-06"} <= {u.id for u in content.units("es")}
+
+
+PUBLIC = "https://some-words.trycloudflare.com"
+
+
+@pytest.mark.parametrize("asks", [
+    {"host": "some-words.trycloudflare.com"},
+    {"host": "localhost", "cf-connecting-ip": "203.0.113.5"},
+    {"host": "127.0.0.1:8000", "x-forwarded-for": "203.0.113.5"},
+    {"host": "192.168.1.20:8000"},
+])
+def test_only_this_laptop_sees_the_page(client, asks):
+    assert client.get("/test/?variant=es-ES", headers=asks).status_code == 404
+    assert client.get("/test", headers=asks).status_code == 404
+    assert client.post("/test/start/A/5?variant=es-ES", headers=asks).status_code == 404
+    assert client.get("/test/?variant=es-ES", headers={"host": "127.0.0.1:8000"}).status_code == 200
+
+
+def _links(client):
+    page = client.get("/test/?variant=es-ES").text
+    return re.findall(r'aria-label="Link for ([\w-]+), Unit (\d)" value="([^"]+)"', page)
+
+
+def test_a_link_opens_one_part_for_one_person(client):
+    assert _links(client) == []  # nothing to send while phones can't reach the app
+    client.app.state.public_url = PUBLIC
+    links = _links(client)
+    assert [(p, u) for p, u, _ in links] == [(p, u) for p in tester_page.PEOPLE for u in "56"]
+    assert len({link for *_, link in links}) == 12 and _links(client) == links  # sent once, good for later
+    phone = {"host": "some-words.trycloudflare.com", "cf-connecting-ip": "203.0.113.5"}
+    path = links[3][2].removeprefix(PUBLIC)  # A, unit 6
+    for _ in range(3):  # a chat app fetches it for its preview: nobody's clock starts
+        assert "Start" in client.get(path, headers=phone).text
+    assert "of 5 lessons" not in client.get("/test/?variant=es-ES").text
+    r = client.post(path, headers=phone)
+    assert r.status_code == 303 and r.headers["location"] == "/es/learn/?unit=es-06&lesson=words1"
+    _finish(client, "es-06", ["words1"])
+    assert client.post(path, headers=phone).headers["location"].endswith("lesson=words2")  # opened again: carries on
+    assert client.get("/test/?variant=es-ES").text.count("1 of 5 lessons") == 1
+    assert client.get("/go/guess", headers=phone).status_code == client.post("/go/guess", headers=phone).status_code == 404

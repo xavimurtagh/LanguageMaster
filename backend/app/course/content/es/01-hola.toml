@@ -257,7 +257,7 @@ title = "Order a coffee"
 setting = "Ana orders at the café. Eva writes a name on every cup."
 art = "cafe"
 words = ["por favor", "gracias", "de nada"]
-glossed = [["un café", "a coffee"]]
+glossed = [["un café", "a coffee"], ["¿a nombre de quién?", "what name is it for?"]]
 grammar = true
 
 [[scenes.lines]]
@@ -272,13 +272,13 @@ en = "Hi. A coffee, please."
 
 [[scenes.lines]]
 speaker = "Eva"
-text = "¿Cómo te llamas?"
-en = "What's your name?"
+text = "¿A nombre de quién?"
+en = "What name is it for?"
 
 [[scenes.lines]]
 speaker = "Ana"
-text = "Me llamo Ana."
-en = "My name is Ana."
+text = "A nombre de Ana."
+en = "It's for Ana."
 
 [[scenes.lines]]
 speaker = "Eva"
@@ -316,10 +316,10 @@ reply = "Hola. Un café, por favor."
 
 [[scenes.exchange]]
 speaker = "Eva"
-text = "¿Cómo te llamas?"
-en = "What's your name?"
-say = "My name is (your name)."
-reply = "Me llamo …"
+text = "¿A nombre de quién?"
+en = "What name is it for?"
+say = "It's for (your name)."
+reply = "A nombre de …"
 
 [[scenes.exchange]]
 speaker = "Eva"

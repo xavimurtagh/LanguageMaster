@@ -1,3 +1,5 @@
+import { stream } from "@/lib/player";
+
 /** Plays audio chunks strictly in arrival order; the backend streams one wav per
  * sentence, so overlapping playback would garble the buddy's reply. */
 export class AudioQueue {
@@ -20,14 +22,10 @@ export class AudioQueue {
     const url = this.queue.shift();
     if (!url) return;
     this.playing = true;
-    const audio = new Audio(url);
-    const done = () => {
+    void stream.play(url).then(() => {
       URL.revokeObjectURL(url);
       this.playing = false;
       this.playNext();
-    };
-    audio.onended = done;
-    audio.onerror = done;
-    audio.play().catch(done);
+    });
   }
 }

@@ -1,6 +1,7 @@
 # Learner test: Spanish unit 1
 
-*Testing unit 5? Use [METHOD_TEST.md](METHOD_TEST.md); the set-up below is the same.*
+*Start with [PHONE_TEST.md](PHONE_TEST.md), the short test on people's own phones. This guide tests unit 1 with complete beginners. The
+set-up at the end is the same for all tests.*
 
 **The question:** after two lessons (about 15 minutes of learning, to be confirmed), can a complete
 beginner greet someone, say their name and ask for the other person's, out loud, without the app?
@@ -94,8 +95,7 @@ could advertise. They will show you most of the big problems, which is what you 
 
 ## Set-up
 Allow an hour, most of it waiting for downloads (about 1.3 GB, plus the tools). Kai is switched
-off, so nothing here needs a graphics card or CUDA. Use the laptop itself,
-because a phone on the same Wi-Fi isn't allowed to use its microphone this way.
+off, so nothing here needs a graphics card or CUDA. For a phone, do steps 1 to 3, then *On a phone* below.
 
 **1. Install the tools**
 - [Python 3.12.10](https://www.python.org/downloads/release/python-31210/), from the *Files* list at
@@ -106,7 +106,7 @@ because a phone on the same Wi-Fi isn't allowed to use its microphone this way.
 - Windows only: Microsoft's
   [Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 
-**2. Get the code.** [Download the ZIP](https://github.com/xavimurtagh/LanguageMaster/archive/refs/heads/project/bold-galileo-egd90k.zip)
+**2. Get the code.** [Download the ZIP](https://github.com/xavimurtagh/LanguageMaster/archive/refs/heads/project/wonderful-turing-k6hea3.zip)
 and unzip it into `C:\mono` on Windows (long folder names can break the install) or your home folder
 on a Mac.
 
@@ -166,6 +166,31 @@ their voice are never stored.
 *Replace the files*. That keeps the downloaded voices (a new one is fetched on the next start). Then run `npm run build` in `frontend`, the
 `pip install` line in `backend`, and start it as usual.
 
+### On a phone
+A phone allows an app its microphone only at an `https` address. A free Cloudflare program makes one that leads to your laptop; you need no
+account. **Install it once**, then close the window and open a new one:
+
+```bat
+winget install --id Cloudflare.cloudflared
+```
+
+On a Mac: `brew install cloudflared`. From then on, start the app from the `backend` folder like this:
+
+```bat
+.venv\Scripts\python scripts\learner_test.py --phone
+```
+
+After a while it prints an address that ends in `trycloudflare.com/es/`. Send it to yourself and open it on your phone in Safari or Chrome.
+- **For other people**, open <http://localhost:8000/test/> on the laptop: it has a link for each tester that starts them in the right unit and
+  times them. To let someone just look around, send them the first address.
+- **It works only while the laptop is on and that window is open.** Switch off sleep mode. The address is a new one each time you start it.
+- **Anyone with the address can open the app**, so send it only to people you know. The test page itself answers only on the laptop.
+  Each phone gets its own progress. What people say travels through Cloudflare to your laptop, is checked there and isn't stored.
+- **No microphone?** Open the link in Safari or Chrome itself, not inside WhatsApp or Instagram, and allow the microphone when asked.
+
+This route was rehearsed on Linux with a stand-in for Cloudflare. Nobody has tried it on a real phone or on Windows yet.
+
+### Kai, and what was tried
 **Kai on this laptop (optional, off by default).** Talk needs an AI model: a download of about 5 GB, and a
 graphics card with 6–8 GB of memory if you want quick answers. To see it, run `set LM_KAI=true` in the same
 window before you start the app (Mac or Linux: `export LM_KAI=true`). Install [Ollama](https://ollama.com/download),
@@ -212,8 +237,8 @@ textbook, and write what you would say. Please say which country you're from.
 | Spanish | Who says it, and meaning | OK? |
 |---|---|---|
 | Hola. Un café, por favor. | Ana: Hi. A coffee, please. | |
-| ¿Cómo te llamas? | Eva: What's your name? | |
-| Me llamo Ana. | Ana: My name is Ana. | |
+| ¿A nombre de quién? | Eva: What name is it for? | |
+| A nombre de Ana. | Ana: It's for Ana. | |
 | Un café, Ana. | Eva: A coffee, Ana. | |
 | ¡Gracias! | Ana: Thank you! | |
 | De nada. ¡Hasta luego! | Eva: You're welcome. See you later! | |
