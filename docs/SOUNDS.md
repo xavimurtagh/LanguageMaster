@@ -29,6 +29,7 @@ Open a new chat on this repository and paste:
 1. **The coach can't tell *pero* from *perro*.** The sound recogniser writes both as the same r, so the coach accepts both (REAL_MODELS.md §11). rr needs a check of its own.
 2. **The Latin American voice says single words unclearly.** A speech recogniser understood 23 of 46 at normal speed and 11 of 46 at lesson speed; whole
    sentences 77 of 83. Sound practice lives on single words, so this comes first. Spain's voice was fine on single words.
+   Measured again with another list of words: *Which voice for single words*, below.
 3. **Counting the taps of rr from the sound looks possible, but isn't proven.** A quick try on 31 Dec 2026, eight pairs like *pero / perro* with four voices, counting short
    dips in loudness (400–3,500 Hz, 24 ms window, 1.5 dB) and the length of the consonant. With the two Latin American voices the rr was longer in 15 of 16 pairs and had more taps in 13 of 16. With
    the two voices of Spain it worked in only 6 and 5 of 16: either the count is too simple or those voices don't roll their rr. Somebody has to listen.
@@ -79,12 +80,39 @@ Some native speakers never roll it, and nobody needs it to be understood in a se
 ## Order of work
 1. **A clearer Latin American voice.** Try a Mexican voice from Piper, the family Spain's voice comes from. Check its licence for use in a paid app. Measure single words the way item 2 above was
    measured, make ten sample files, and let the owner listen. If none is good enough, sound practice uses words cut from whole sentences.
+   **Measured on 31 Dec 2026; the owner still has to listen and choose** (*Which voice for single words*, below).
 2. **The tongue counter as an experiment,** without a screen: closures with a real release, on computer voices, on open recordings of many real speakers (candidates: Mozilla Common Voice, and the Latin American
    Spanish sets on OpenSLR; check each licence), and on the owner's recordings. Report how often it is right. Under 9 in 10: leave it out and go on.
 3. **The page with rr only**, all five parts, on a phone. The owner tries it for three days before anything else is built.
 4. **The other 14 sounds**, in the order of `after`. The mouth: one drawing with a movable tongue, reused for all.
 5. **Links** from the coach and from the end of a unit; sounds that come back like cards.
 6. **Japanese**, together with the Japanese chat: about ten, such as *tsu*, *fu*, the Japanese r, long vowels, small っ, ん, the silent *u* in *desu*.
+
+## Which voice for single words (step 1, measured 31 Dec 2026)
+Whisper small wrote down single words of the course, each voice through the app's own code. A word counts if it sounds the same in Latin America (accents, *b/v*, *s/z* and figures don't
+matter). The first measurement's word list and rules weren't kept, so its 23 and 11 of 46 can't be compared with these. "Lesson" is speed 0.8.
+
+| Voice | Normal | Lesson | May a paid app use it? |
+|---|---|---|---|
+| **Man of Spain's voice (Sharvard), given Latin American sounds** | **105 of 130** | **101 of 130** | yes, with credit (CC BY 3.0; base voice CC BY 4.0) |
+| `es_ES-carlfm-medium`, given Latin American sounds | 91 of 130 | 91 of 130 | yes (public domain; base voice CC0) |
+| Today's woman (`ef_dora`) | 90 of 130 | 72 of 130 | yes (Apache 2.0) |
+| Today's man (`em_alex`) | 84 of 130 | 74 of 130 | yes (Apache 2.0) |
+| Woman of Spain's voice (Sharvard), given Latin American sounds | 34 of 46 | 35 of 46 | as the man |
+| `es_MX-claude-high`, Mexico | 32 of 46 | 27 of 46 | unclear: labelled Apache 2.0, base voice not documented |
+| `es_AR-daniela-high`, Argentina | 18 of 46 | 22 of 46 | no: built on lessac, research use only |
+| `es_ES-davefx-medium`, given Latin American sounds | 19 of 46 | 16 of 46 | yes (CC0) |
+| `es_MX-ald-medium`, Mexico | 5 of 46 | 5 of 46 | doubtful: the uploader may not hold the rights |
+
+- **Licences:** [Piper's page on commercial use](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) and the model cards, read on 31 Dec 2026. Not legal advice.
+  The base voice of Sharvard is Hi-Fi TTS (CC BY 4.0), which asks for credit too; **the privacy page names only Sharvard**.
+- **"Given Latin American sounds"** is `tts_lang="es-419"` with the voice of Spain: it says *grasias* (the sound recogniser heard θ once in 12 sentences). The speaker is still from Spain.
+  The model file is the one the app already downloads.
+- **Words cut from course sentences** (35 of the first 46 words have one), the man, lesson speed: 28 of 35, against 22 for the same words said alone and 31 for the Sharvard man. It only works when the cut is lined up
+  sound by sound (the coach's model); with Whisper's word times it was 15 of 35. Cut from one fixed sentence it failed.
+- **Said at normal speed, then slowed down** (ffmpeg `atempo`): today's man 35 of 46 instead of 27, the woman 31 instead of 28. A cheap help if the voice stays.
+- **Chatterbox for Latin America** (MIT): 10 of 19, with made-up words after the real one and a crash on *es*. Not usable as it is.
+- **Not known:** how any of it sounds to a person, and whether the Sharvard man rolls his *rr* (item 3 above doubts it). Samples and scripts are in the project's files, `sounds-voice/`, not in the repository.
 
 ## Don't
 - Don't give a score for the accent, and don't compare with a "native".

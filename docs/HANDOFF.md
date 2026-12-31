@@ -25,8 +25,8 @@ branch of its own, merge this one into it first, and tell the owner which branch
    **The phrasebook page is built and hidden** (`PHRASES.md`): once a native has read it, `scripts/plan.py publish phrasebook` opens it.
 6. **Single words in the Latin American voice are often unclear** (measured 31 Dec 2026). A speech recogniser got about half of them right at normal
    speed and a quarter at the slow speed of the lessons, where a stray vowel comes in front ("pan" as "el pan"); whole sentences came through (77 of 83), and so did
-   the voice of Spain, single words included. It is in the live lessons too. Other lead-in words, a full stop and the style of longer sentences didn't help. Next to try: a Mexican voice
-   from Piper, the family the voice of Spain comes from; its licence has to be checked, and a person has to listen to it.
+   the voice of Spain, single words included. It is in the live lessons too. Other lead-in words, a full stop and the style of longer sentences didn't help. Other voices are
+   measured (`SOUNDS.md`, *Which voice for single words*): the man of Spain's voice, given Latin American sounds, is clearest. The owner has to listen and choose; nothing has changed in the app.
 7. **On phones:** `learner_test.py --phone` opens the app through a Cloudflare quick tunnel (`LEARNER_TEST.md`, *On a phone*). `/test/` answers only on the
    laptop; testers get `/go/<code>` links. All course sound goes through one player (`lib/player.ts`), because an iPhone silences a new one that no tap has
    started. **Not tried yet:** a real phone, the real tunnel, Windows.
