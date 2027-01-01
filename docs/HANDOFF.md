@@ -31,7 +31,10 @@ project; without any, push your branch, tell the owner, and open no pull request
    voices stay**, for their accent. A word alone is now said at normal speed and slowed down after, which helps a little (`SOUNDS.md`, *Which voice for single words*).
 7. **On phones:** `learner_test.py --phone` opens the app through a Cloudflare quick tunnel (`LEARNER_TEST.md`, *On a phone*). `/test/` answers only on the
    laptop; testers get `/go/<code>` links. All course sound goes through one player (`lib/player.ts`), because an iPhone silences a new one that no tap has
-   started. **Not tried yet:** a real phone, the real tunnel, Windows.
+   started. **Rehearsed on 1 Jan 2027** with the real voices at phone size, from a tester's link to the end of unit 5: the speak button was below the edge of the
+   screen in the café conversation, and the end of a lesson sent testers to the cards (`tester_page.cards_today` now keeps them in their unit). **Open:** the coach marked
+   about 1 word in 6 yellow in unit 5's lines when the app's own voices said them (33 of 204), nearly always a sound the recogniser dropped. Ask the owner whether
+   their own well-said words turn yellow before changing it. **Not tried yet:** a real phone, the real tunnel, Windows.
 8. **The pronunciation part gets a chat of its own:** the brief and the prompt are in `SOUNDS.md`. Leave the Sounds page, `backend/app/pronunciation/`,
    `drafts/es/sounds.toml` and the choice of a new Latin American voice to it. **The page for rr is built and hidden:** `LM_SOUNDS=true`, or
    `learner_test.py --sounds`, shows it. The owner tries it for three days before the other 14 sounds are built.

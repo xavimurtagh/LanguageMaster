@@ -49,6 +49,15 @@ const ok = (n, c) => { console.log(c ? 'PASS' : 'FAIL', n); if (!c) bad++; };
     await p.locator('.hold-btn').first().tap(); await p.waitForTimeout(2500);
     ok(`${T}: what they say is sent`, sent.length === 1 && sent[0] > 1000);
     await p.screenshot({ path: `${SP}/phone-${webm ? 'new' : 'old'}.png` });
+    await p.setViewportSize({ width: 390, height: 664 }); // what Safari's own bars leave of it
+    const clear = (sel) => p.waitForFunction((s) => { const a = [...document.querySelectorAll(s)].at(-1)?.getBoundingClientRect(); const f = document.querySelector('.player-foot')?.getBoundingClientRect(); return a && f && a.top >= 0 && a.bottom <= f.top; }, sel, { timeout: 3000 }).then(() => true, () => false);
+    await p.goto(`${B}/es/learn/?unit=es-05&lesson=dialogue`); await p.tap('.task .primary'); await p.waitForSelector('.task .hold-btn');
+    ok(`${T}: in the conversation, what to say and the button are in view`, (await clear('.task .say-goal')) && (await clear('.task .hold-btn')));
+    await p.tap('text=Skip this turn'); await p.waitForTimeout(300);
+    ok(`${T}: on the next turn too`, (await clear('.task .say-goal')) && (await clear('.task .hold-btn')));
+    await p.goto(`${B}/es/learn/?unit=es-05&lesson=phrases`); await p.waitForSelector('.scene');
+    for (let i = 0; i < 9 && !(await p.locator('.tell-pictures.many').count()); i++) { await p.locator('.player-foot .primary, .player-foot button').last().tap(); await p.waitForTimeout(150); }
+    ok(`${T}: telling the whole story, the button is in view`, await clear('.speak-it .hold-btn'));
     ok(`${T}: no errors ${errs}`, errs.length === 0);
     await c.close();
   }));
