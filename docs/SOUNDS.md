@@ -116,12 +116,19 @@ matter). The first measurement's word list and rules weren't kept, so its 23 and
 - **Words cut from course sentences** (35 of the first 46 words have one), the man, lesson speed: 28 of 35, against 22 for the same words said alone and 31 for the Sharvard man. It only works when the cut is lined up
   sound by sound (the coach's model); with Whisper's word times it was 15 of 35. Cut from one fixed sentence it failed.
 - **Chatterbox for Latin America** (MIT): 10 of 19, with made-up words after the real one and a crash on *es*. Not usable as it is.
-- **A voice from Colombia (1 Jan 2027, proposed, not in the app).** No ready-made voice from Colombia, Peru or Chile that we found may be used in a paid app (the MMS ones are CC BY-NC). So: Qwen3-TTS 0.6B
-  (Apache 2.0) speaking like a volunteer from Google's Colombian recordings (OpenSLR 72; CC BY-SA 4.0 according to secondary sources, its own page not read yet; whether share-alike reaches the audio is unsettled).
-  Six speakers tried on 12 course sentences. Woman 610 and man 9334: 12 of 12 each; today's two: 11 of 12 each. Too few to call better: the gain sought is the accent, which a person has to judge.
-  Single words: the woman 9 of 12 (today's 7), the man 8 of 18 (today's 14; he puts "te" in front), so cut those from sentences.
-  It is slow (about 7 s of work per second of speech on two cores) and sometimes runs on after the line, so lines must be made ahead, limited in length and checked by Whisper.
-  The course has about 2,150 Spanish texts. Kai's live voice would stay as it is.
+- **Voices from Colombia and Peru (1 Jan 2027; picked: Colombia; not in the app until the owner has reviewed them).** No ready-made voice from Colombia, Peru or Chile that we found may be used in a paid app
+  (the MMS ones are CC BY-NC). So: Qwen3-TTS 0.6B (Apache 2.0) speaking like a volunteer from Google's recordings ([Colombia](https://www.openslr.org/72/), [Peru](https://www.openslr.org/73/); both CC BY-SA 4.0,
+  read at the source: paid use allowed, with credit; whether share-alike reaches the audio we make is unsettled). Six speakers tried per country.
+
+  | Voice | 12 course sentences | 12 single words |
+  |---|---|---|
+  | Colombia, woman 610 and man 9334 | 12 and 12 | 12 and 12 |
+  | Peru, woman 02121 and man 01208 | 12 and 12 | 12 and 11 |
+  | Today's woman and man | 11 and 11 | 7 and 8 |
+
+  Small numbers, normal speed, and chosen as the best of six. **The recording the voice copies must end in half a second of silence and its text in a full stop**; without that its last sound leaks into the next line
+  ("te cantar") and the voice often runs on. Still cap the length of each line, try again when it runs on, and check every line with Whisper. About 7 s of work per second of speech on two cores, so the
+  2,150 Spanish texts have to be made ahead. Kai's live voice would stay as it is. Lesson speed: slow the recording down (`slowed`).
 - **Not known:** how the slowed-down words sound to a person. Samples and scripts are in the project's files, `sounds-voice/`, not in the repository.
 
 ## Don't
