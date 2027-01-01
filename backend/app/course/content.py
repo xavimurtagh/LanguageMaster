@@ -81,7 +81,17 @@ class Overridable(BaseModel):
         return self
 
 
-class Word(Overridable):
+# A number ("12") or a time ("2:30", "7:00 morning"), drawn by the app; "?" is a clock without hands.
+_PIC = r"^(|\?|\d{1,2}|100|([1-9]|1[0-2]):(00|15|30|45)( (morning|afternoon|night))?)$"
+
+
+class Pictured(Overridable):
+    """Something with a picture of its number or its time: shown with its card and after every answer."""
+
+    pic: str = Field(default="", pattern=_PIC)
+
+
+class Word(Pictured):
     term: str
     meaning: str
     example: str
@@ -90,6 +100,7 @@ class Word(Overridable):
     accept: list[str] = Field(default_factory=list)  # other right answers when the meaning is asked
     form: str = ""  # shown on its card: who a verb form speaks of, how to be formal, where the others are taught
     note: str = ""  # shown on its card: how other regions say it (docs/SPANISH_VARIANTS.md)
+    lesson: Literal["words1", "words2", "grammar"] | None = None  # where it is taught; default: half and half
 
 
 class Kanji(BaseModel):
@@ -102,7 +113,7 @@ class Kanji(BaseModel):
     words: list[str] = Field(min_length=1)  # words from the course that use it, "日本 (にほん)"
 
 
-class Cloze(Overridable):
+class Cloze(Pictured):
     sentence: str  # with ___ for the gap
     options: list[str] = Field(min_length=2)
     answer: int
@@ -124,14 +135,33 @@ class Grammar(Overridable):
     practice: list[Cloze] = Field(default_factory=list)
 
 
-class Phrase(Overridable):
+class Row(BaseModel):
+    """One picture of a set, with what is said for it."""
+
+    text: str
+    en: str
+    pic: str = Field(pattern=_PIC)
+
+
+class PictureSet(BaseModel):
+    """A few numbers or times seen and heard together, then asked at once: no cards, they are what the
+    words after it stand on. Shown just before the word `before`, else after the lesson's words."""
+
+    lesson: Literal["words1", "words2", "grammar"]
+    before: str | None = None
+    title: str
+    note: str = ""
+    rows: list[Row] = Field(min_length=4)  # one right answer and three wrong ones
+
+
+class Phrase(Pictured):
     text: str
     en: str
     tokens: list[str] | None = None  # tiles; default: words split on spaces
     accept: list[str] = Field(default_factory=list)  # other correct translations
 
 
-class Line(Overridable):
+class Line(Pictured):
     speaker: str
     text: str
     en: str
@@ -271,6 +301,7 @@ class Unit(Overridable):
     after_kana: str | None = None  # Japanese: the kana set this unit needs
     kanji: list[Kanji] = Field(default_factory=list)  # Japanese: kanji this unit introduces
     words: list[Word] = Field(min_length=1)
+    sets: list[PictureSet] = Field(default_factory=list)
     grammar: list[Grammar] = Field(default_factory=list)
     phrases: list[Phrase] = Field(default_factory=list)
     dialogue: list[Line] = Field(default_factory=list)
@@ -286,6 +317,16 @@ class Unit(Overridable):
     @property
     def less_help(self) -> bool:
         return self.mission is not None
+
+    @model_validator(mode="after")
+    def _every_word_has_its_lesson(self):
+        placed = [w.lesson for w in self.words if w.lesson]
+        if placed and len(placed) != len(self.words):
+            raise ValueError("say the lesson of every word, or of none")
+        for s in self.sets:
+            if s.before and s.before not in [w.term for w in self.words if w.lesson == s.lesson]:
+                raise ValueError(f"{s.title!r} comes before a word its lesson doesn't teach")
+        return self
 
     @model_validator(mode="after")
     def _an_episode_is_whole(self):

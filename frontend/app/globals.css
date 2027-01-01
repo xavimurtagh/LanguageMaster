@@ -770,6 +770,48 @@ a.button {
 .player .choice:disabled { opacity: 1; cursor: default; }
 .player .choice.right { border-color: var(--ok); background: var(--ok-bg); box-shadow: 0 var(--press) 0 var(--ok); }
 .player .choice.wrong { border-color: var(--bad-ink); background: var(--bad-bg); box-shadow: 0 var(--press) 0 var(--bad-ink); }
+/* Numbers and times, drawn (components/Figure.tsx). Sizes in rem, so they grow with the text. */
+.figure { --fig: 5rem; display: inline-flex; flex-direction: column; align-items: center; gap: 0.35rem; max-width: 100%; color: var(--ink); }
+.figure.s { --fig: 4.4rem; flex-direction: row; gap: 0.6rem; }
+.figure.l { --fig: 8rem; }
+.figure svg { display: block; max-width: 100%; }
+.figure-dots { fill: var(--course); }
+.figure-clock { width: var(--fig); height: var(--fig); }
+.figure-clock .face { fill: var(--card); stroke: var(--outline); stroke-width: 4; }
+.figure-clock .past { fill: var(--mark); }
+.figure-clock text { font: 700 10px var(--font-body); fill: var(--ink); }
+.figure-clock .ask { font-size: 38px; fill: var(--course); }
+.figure-clock line { stroke: var(--ink); stroke-linecap: round; }
+.figure-clock .hour { stroke: var(--course); stroke-width: 7; }
+.figure-clock .minute { stroke-width: 4; }
+.figure-clock .pin { fill: var(--ink); }
+.figure-says { display: inline-flex; align-items: center; gap: 0.35rem; font: 700 1.5rem/1.1 var(--font-display); }
+.figure.l .figure-says { font-size: 2.2rem; }
+.figure-sky { width: 1.1em; height: 1.1em; }
+.figure-sky .sun { fill: var(--sun); stroke: var(--ink); stroke-width: 1.5; }
+.figure-sky .moon { fill: var(--sun); stroke: var(--ink); stroke-width: 1.5; }
+.figure-sky .ray { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.info-card > .figure.l, .prompt > .figure.l { display: flex; width: fit-content; margin: 0.6rem auto 0.8rem; }
+.figure-note { margin: 0 0 0.8rem; }
+.figure-all { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-bottom: 0.8rem; }
+.figure-set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: 0.65rem; }
+.figure-set.times { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.figure-set button {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; padding: 0.8rem 0.5rem;
+  background: var(--card); overflow-wrap: anywhere;
+}
+.figure-set button.now { background: var(--sun-bg); }
+.figure-set .figure { justify-content: flex-end; flex: 1; }
+.figure-set b { font-family: var(--font-display); font-size: 1.25rem; }
+.figure-set small { color: var(--dim); font-size: 0.9rem; }
+.player .choices.pictured { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.choices.pictured .choice { position: relative; flex-direction: column; justify-content: flex-end; gap: 0.4rem; padding: 0.9rem 0.5rem 0.7rem; text-align: center; }
+.choices.pictured .choice-key { position: absolute; top: 0.5rem; left: 0.5rem; }
+.choices.pictured .choice-mark { position: absolute; top: 0.5rem; right: 0.5rem; }
+@media (max-width: 520px) {
+  .choices.pictured .choice-key { display: none; } /* no keyboard, and with large text it would cover the picture */
+}
+.review-back .figure { display: flex; width: fit-content; margin: 0.6rem auto; }
 .choice-key {
   flex: none; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 7px;
   border: 2px solid var(--outline); font: 700 0.8rem var(--font-body); color: var(--ink);
@@ -905,7 +947,8 @@ a.button {
 .info-card.center { text-align: center; }
 .info-card h3 { margin: 0.2rem 0 0.6rem; font-size: 1.25rem; }
 .info-kicker { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); }
-.info-term { font-size: 2.2rem; margin-top: 0.3rem; display: flex; align-items: center; flex-wrap: wrap; }
+.info-term { font-size: min(2.2rem, 11vw); margin-top: 0.3rem; display: flex; align-items: center; flex-wrap: wrap; overflow-wrap: anywhere; }
+.info-term > span:first-child { min-width: 0; }
 .info-meaning { font-size: 1.15rem; margin: 0.4rem 0 0.9rem; }
 .info-example { border-top: 1px solid var(--line); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 1.05rem; }
 .info-note { margin: 0.9rem 0 0; color: var(--dim); line-height: 1.5; }

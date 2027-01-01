@@ -1,4 +1,5 @@
 import type { Ref } from "react";
+import Figure from "@/components/Figure";
 import Icon from "@/components/Icon";
 import { SceneArt } from "@/components/Scene";
 import { COURSES, type CourseCode, coursePath } from "@/lib/course";
@@ -137,6 +138,7 @@ export default function ReviewFace({ card, lang, revealed, words, hint, onWords,
               Also right: <span lang={lang}>{about.accept.slice(0, 3).map((a) => (ends.test(a) ? a : `${a}.`)).join(" ")}</span>
             </p>
           )}
+          {card.figure && <Figure pic={card.figure} />}
           {about?.new.map((n) => (
             <p key={n.t}>
               <b className="review-new" lang={lang}>

@@ -206,6 +206,14 @@ def unit_overview(unit_id: str, request: Request, user: User) -> dict:
     }
 
 
+def _came_knowing(request: Request, user: str, lang: str) -> bool:
+    """They were placed past the first units, by the test or their own word. People in our own test are put
+    there without being asked (scripts/tester_page.py), so they are taught like beginners."""
+    store = request.app.state.store
+    profile = store.get_profile(user, lang)
+    return bool(profile and profile["onboarded"]) and exercises.may_guess(store.known_items(user, lang), lang)
+
+
 @router.get("/learn/lesson/{unit_id}/{lesson}")
 def unit_lesson(unit_id: str, lesson: str, request: Request, user: User, seed: int = 0) -> dict:
     unit = _unit_or_404(unit_id, request, user)
@@ -219,7 +227,7 @@ def unit_lesson(unit_id: str, lesson: str, request: Request, user: User, seed: i
         "item": f"{unit.id}/{lesson}",
         "title": title,
         "unit": {"id": unit.id, "order": unit.order, "title": unit.title, "title_en": unit.title_en},
-        "items": exercises.unit_lesson(unit, lesson, seed),
+        "items": exercises.unit_lesson(unit, lesson, seed, guess=_came_knowing(request, user, unit.lang)),
     }
 
 

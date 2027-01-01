@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import Figure from "@/components/Figure";
 import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
 import Mission from "@/components/Mission";
@@ -13,7 +14,7 @@ import { Furi, FuriganaContext, Md, Target } from "@/components/Target";
 import { api, errorText } from "@/lib/api";
 import { COURSES, coursePath, isCourse } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
-import { autoPlay, autoPlayAll, play, stopAudio } from "@/lib/learn";
+import { autoPlay, autoPlayAll, play, playAll, stopAudio } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
 import { chime, setSoundOn, soundOn } from "@/lib/sfx";
 import { useRecorder } from "@/lib/useRecorder";
@@ -21,7 +22,7 @@ import type { CheckResult, Course, LText, Lesson, LessonInfo, LessonItem, Lesson
 
 // "error": the answer couldn't be checked (no connection); nothing is counted.
 type Tone = "right" | "almost" | "wrong" | "error";
-type Feedback = { tone: Tone; title: string; answer?: string; roma?: string | null; note?: string; form?: string | null; audio?: LText; said?: LText };
+type Feedback = { tone: Tone; title: string; answer?: string; roma?: string | null; note?: string; form?: string | null; audio?: LText; said?: LText; pic?: string };
 
 const SHEET: Record<Tone, { title: string; icon: "check" | "almost" | "cross" }> = {
   right: { title: "Right", icon: "check" },
@@ -101,17 +102,44 @@ function PanelCard({ info, lang, showRoma }: { info: Extract<LessonInfo, { type:
   );
 }
 
-function InfoCard({ item, lang, showRoma, guessed, onHeard, onAsk, onHelp }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean; guessed: boolean; onHeard: () => void; onAsk: (term: string) => void; onHelp: (line: number) => void }) {
+function InfoCard({ item, lang, showRoma, guessed, saying, onSaying, onHeard, onAsk, onHelp }: { item: Extract<LessonItem, { kind: "info" }>; lang: string; showRoma: boolean; guessed: boolean; saying: number; onSaying: (i: number) => void; onHeard: () => void; onAsk: (term: string) => void; onHelp: (line: number) => void }) {
   const info = item.info;
   const [shown, setShown] = useState<Set<number>>(new Set());
   if (info.type === "scene") {
     return <SceneCard scene={info} lang={lang} onHeard={onHeard} onAsk={onAsk} onHelp={onHelp} renderLine={(l) => <Target t={l} showRoma={showRoma} />} />;
   }
   if (info.type === "panel") return <PanelCard info={info} lang={lang} showRoma={showRoma} />;
+  if (info.type === "pictures") {
+    return (
+      <div className="info-card">
+        <div className="info-kicker">Look and listen</div>
+        <h3>{info.title}</h3>
+        {info.note && (
+          <p className="figure-note">
+            <Md text={info.note} />
+          </p>
+        )}
+        {/* On a phone nothing sounds by itself before the first tap, and a lesson may begin here. */}
+        <button className="figure-all" onClick={() => playAll(lang, info.rows.map((r) => ({ text: r.text ?? "", voice: r.voice, by: r.by })), onSaying)}>
+          <Icon name="sound" size={20} /> Hear them all
+        </button>
+        <div className={`figure-set${info.rows[0].pic.includes(":") ? " times" : ""}`}>
+          {info.rows.map((r, i) => (
+            <button key={r.text} className={i === saying ? "now" : undefined} onClick={() => play(lang, r.text ?? "", { voice: r.voice, by: r.by })}>
+              <Figure pic={r.pic} />
+              <b lang={lang}>{r.text}</b>
+              <small>{r.en}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (info.type === "word") {
     return (
       <div className="info-card">
         <div className="info-kicker">{guessed ? "New to you, so here it is" : "New word"}</div>
+        {info.pic && <Figure pic={info.pic} size="l" />}
         <div className="info-term">
           <span lang={lang}>
             <Furi text={info.term} ruby={info.ruby} />
@@ -250,6 +278,7 @@ export function Prompt({ item, lang, showRoma }: { item: LessonItem; lang: strin
   const listenOnly = !p.text && p.audio;
   return (
     <div className="prompt">
+      {p.pic && <Figure pic={p.pic} size="l" />}
       {listenOnly ? (
         <div className="listen-big">
           <button className="play-big" aria-label="Play again" onClick={() => play(p.lang, p.audio!, { voice: p.voice, by: p.by, fast: p.fast })}>
@@ -285,12 +314,13 @@ export function Choose({ item, onAnswer, locked, showRoma }: { item: Extract<Les
     return () => window.removeEventListener("keydown", key);
   }, [item, locked, onAnswer]);
   return (
-    <div className="choices">
+    <div className={`choices${item.choices[0].pic ? " pictured" : ""}`}>
       {item.choices.map((c, i) => {
         const mark = locked === null ? null : i === item.answer ? "right" : i === locked ? "wrong" : null;
         return (
           <button key={i} className={`choice${mark ? ` ${mark}` : ""}`} disabled={locked !== null} onClick={() => onAnswer(i === item.answer, i)}>
             <kbd className="choice-key" aria-hidden="true">{i + 1}</kbd>
+            {c.pic && <Figure pic={c.pic} />}
             <Target t={c} showRoma={showRoma && locked !== null} />
             {/* Never colour alone: a mark, and words for screen readers. */}
             {mark && (
@@ -515,6 +545,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
       )}
       {shown ? (
         <>
+          {item.prompt?.pic && <Figure pic={item.prompt.pic} size="l" />}
           <div className="prompt-text">
             <Target t={item.prompt!} showRoma={showRoma} big={!cue} />
             <Audio lang={lang} text={item.prompt?.audio ?? text} voice={item.prompt?.voice} by={item.prompt?.by} />
@@ -598,6 +629,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const [onMission, setOnMission] = useState(false);
   const skipTurn = useRef<() => void>(() => undefined);
   const [guessed, setGuessed] = useState(false); // the card on screen follows a wrong guess
+  const [saying, setSaying] = useState(-1); // the picture of a set being said
   const rightKinds = useRef(new Map<string, Set<string>>()); // per word: the kinds of question got right
   const [answers, setAnswers] = useState(0); // answers given, to ask before leaving
   const hasKanji = useMemo(() => JSON.stringify(lesson.items).includes('"furi":"'), [lesson]);
@@ -620,6 +652,8 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     const p = item.prompt;
     if (item.kind === "info" && item.info.type === "dialogue")
       void autoPlayAll(lang, item.info.lines.map((l) => ({ text: l.text ?? "", voice: l.voice })));
+    else if (item.kind === "info" && item.info.type === "pictures")
+      void autoPlayAll(lang, item.info.rows.map((r) => ({ text: r.text ?? "", voice: r.voice, by: r.by })), setSaying);
     else if (item.kind === "info" && item.info.type === "word" && p?.audio)
       void autoPlayAll(lang, [{ text: p.audio, voice: p.voice, by: p.by }, { text: item.info.example, voice: item.info.example_voice }]);
     else if (item.kind === "speak" && item.cue?.audio) autoPlay(item.cue.lang, item.cue.audio, { voice: item.cue.voice });
@@ -673,11 +707,12 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     const ok = tone !== "wrong";
     const full = (item as { full?: LText }).full;
     // A right answer still shows the whole sentence once, read aloud: reinforcement.
-    const said = ok && full?.text ? full : undefined;
+    // After a wrong one it goes with the picture of a number or a time, unless the answer says it already.
+    const said = full?.text && (ok || (item.pic && fb.answer !== full.text)) ? full : undefined;
     const enough = tone === "right" && dropKnown() ? "You know this word. It's done for today." : undefined;
     // Guessed right, so its card won't come: what it says about the verb form does.
     const form = ok && item.kind === "choose" ? item.form : undefined;
-    setFeedback({ tone, title: SHEET[tone].title, said, form, ...fb, note: fb.note || enough });
+    setFeedback({ tone, title: SHEET[tone].title, said, form, pic: item.pic, ...fb, note: fb.note || enough });
     if (!isGuess) setAsked((a) => new Set(a).add(item.id));
     setAnswers((n) => n + 1);
     chime(tone);
@@ -893,7 +928,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
 
       <div className="player-body" key={`${pos}-${item.id}`}>
         {item.kind === "info" ? (
-          <InfoCard item={item} lang={lang} showRoma={showRoma} guessed={guessed} onHeard={onScene} onAsk={onAsk} onHelp={onHelp} />
+          <InfoCard item={item} lang={lang} showRoma={showRoma} guessed={guessed} saying={saying} onSaying={setSaying} onHeard={onScene} onAsk={onAsk} onHelp={onHelp} />
         ) : (
           <>
             {item.instruction && <h3 className="instruction">{item.instruction}</h3>}
@@ -968,6 +1003,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
                 {feedback.said.en && <span className="dim small said-en">{feedback.said.en}</span>}
               </div>
             )}
+            {feedback.pic && <Figure pic={feedback.pic} size="s" label={feedback.pic === "?" ? undefined : feedback.pic} />}
             {feedback.form && (
               <div className="small">
                 <Md text={feedback.form} />

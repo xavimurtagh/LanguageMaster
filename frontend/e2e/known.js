@@ -2,6 +2,8 @@ const {chromium}=require('playwright');const [,,B,SP]=process.argv;let bad=0;con
 (async()=>{const br=await chromium.launch();
 for(const [lang,unit,w,scheme,zoom] of [['es','es-08',390,'light',1],['ja','ja-06',1280,'dark',1],['ja','ja-06',320,'light',2]])for(const who of zoom>1?['none']:['knows','none','lucky']){const T=`${unit} ${w} ${who}`;const c=await br.newContext({viewport:{width:w,height:844},colorScheme:scheme});const p=await c.newPage();p.setDefaultTimeout(10000);const errs=[];p.on('pageerror',e=>errs.push(e.message));let sent;p.on('request',r=>{if(r.url().endsWith('/learn/complete'))sent=r.postDataJSON()});
 await p.goto(`${B}/${lang}/`);await p.waitForTimeout(300);if(lang==='es')await p.request.put(`${B}/api/profile/variant`,{data:{lang:'es',variant:'es-ES'}});
+// only who was placed past the first units guesses
+const ids=(await(await p.request.get(`${B}/api/learn/course?lang=${lang}`)).json()).path.map(n=>n.id);await p.request.put(`${B}/api/learn/known`,{data:{lang,known:ids.slice(0,ids.indexOf(unit))}});
 const L=await(await p.request.get(`${B}/api/learn/lesson/${unit}/words1?seed=0`)).json();await p.goto(`${B}/${lang}/learn/?unit=${unit}&lesson=words1`);await p.waitForSelector('.player-body');if(zoom>1)await p.addStyleTag({content:'html{font-size:200%!important}'});
 let steps=0,typed=0,done=0,lucky=0,shot={},fit=true,q=[...L.items],asked=new Set();
 const snap=async n=>{fit=fit&&await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);if(!shot[n]){shot[n]=1;await p.screenshot({path:`${SP}/known-${unit}-${w}-${n}.png`,fullPage:true})}};

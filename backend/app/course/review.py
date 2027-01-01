@@ -71,10 +71,11 @@ def _card(card: dict, lang: str, before: set[int], met: list[str], pictures: dic
     one that has left the course stays an ordinary card."""
     knew, last, own = card.pop("knew"), card.pop("last"), card.pop("deck_id") is not None
     phrase = drawn.get(card["phrase"])
-    out = {**card, "picture": pictures.get(card["term"]), "stage": deck.READ, "first": False, "about": None,
+    out = {**card, "picture": pictures.get(card["term"]), "figure": None, "stage": deck.READ, "first": False, "about": None,
            "phrase": phrases.card(phrase, lang) if phrase else None, "line": None}
     if own and not phrase:
         return out
+    out["figure"] = exercises.figures(lang).get(phrase.text if phrase else card["term"])
     if lang == "ja":
         out["line"] = exercises.said(lang, card["term"])  # with furigana, as in the lessons
     item = deck.details(lang).get(phrase.text if phrase else card["term"])

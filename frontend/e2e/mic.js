@@ -6,11 +6,16 @@ let bad = 0;
 const ok = (n, c) => { console.log(c ? 'PASS' : 'FAIL', n); if (!c) bad++; };
 (async () => {
   const br = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
-  await Promise.all([['quick tap', 80], ['slow tap', 650], ['held a second, then spoke', 1100], ['held while speaking', 4200]].map(async ([T, hold]) => {
+  await Promise.all([['quick tap', 80], ['slow tap', 650], ['held a second, then spoke', 1100], ['held while speaking', 4200], ['tap, and a microphone that hides the quiet', 80]].map(async ([T, hold]) => {
     const c = await br.newContext({ viewport: { width: 390, height: 664 }, permissions: ['microphone'] });
     const p = await c.newPage(); p.setDefaultTimeout(12000);
     const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     const sent = []; p.on('request', (r) => r.url().includes('/assess') && sent.push(Date.now()));
+    // Some phones send nothing at all between words, so that the word is the quietest sound there is.
+    if (T.includes('hides')) await p.addInitScript(() => {
+      const real = AnalyserNode.prototype.getFloatTimeDomainData;
+      AnalyserNode.prototype.getFloatTimeDomainData = function (wave) { real.call(this, wave); if (Math.hypot(...wave) / Math.sqrt(wave.length) < 0.15) wave.fill(0); };
+    });
     await p.addInitScript(() => {
       navigator.mediaDevices.getUserMedia = async () => {
         await new Promise((r) => setTimeout(r, 400));

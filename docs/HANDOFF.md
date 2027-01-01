@@ -37,7 +37,8 @@ project; without any, push your branch, tell the owner, and open no pull request
    their own well-said words turn yellow before changing it.
    **Tried on 1 Jan 2027** by the owner: Windows, the real tunnel and an iPhone work, and it looks and sounds good there. Fixed the same day, from their notes and the testers':
    - *"That was too short to hear"* (iPhone, unit 5): a tap slower than 0.35 s counted as holding, and a finger's knock as speech, so the recording ended before the
-     words (`useRecorder.ts`, `HoldToTalk.tsx`; `e2e/mic.js`). **The fix hasn't been on a real iPhone yet.**
+     words (`useRecorder.ts`, `HoldToTalk.tsx`; `e2e/mic.js`). The owner tried it on the iPhone the same day: it works.
+     Later that day a second fault: with a microphone that sends nothing at all between words, the word itself was taken for the noise of the room, so the recording didn't stop by itself. Fixed.
    - *"un té" heard as "unte":* the recogniser now gets the words that may come (`exercises.may_be_said`; in the coach, the Spanish line itself), and a space in the
      wrong place no longer counts (`exercises.fits`, `coach._understood`, `answers.check_es`). Said alone by computer voices, "un té" came out wrong nearly every time; with the hint, 3 of 4 voices were understood. The hint
      didn't make it hear words that weren't said. Not in Japanese: there it would hide a missing long vowel or small っ.
@@ -46,6 +47,11 @@ project; without any, push your branch, tell the owner, and open no pull request
    - *Wrong answers* are of the same kind as the right one, met ones first (`course/choices.py`). Two that could both be right never stand together.
    - *The street* wasn't understood: it now says that each house is a unit and the aim is to go through them all from unit 1, and every house and station carries "Unit 1", "Unit 2".
    - *Skipping:* a lesson or a whole house or station, and back (`PUT /api/learn/skip`, table `skipped`). "Next" goes on after the last lesson done, not from the start.
+   - *Unit 6 was too big a jump* (1 Jan 2027, testers who did units 5 and 6; they were frustrated). It began at 10, 12, 15, 20, 50 and 100, and 1 to 9 were never taught. Now
+     1 to 9, the hours, 11 to 15 and the tens come first, as sets of pictures with sound (`[[sets]]`), and each number or time has a picture (`pic`: dots to count, a clock) on its card, as an
+     answer to pick, **after every answer** and on its review card (`components/Figure.tsx`, `e2e/numbers.js`, `tests/test_pictures.py`). No native has read the new lines and no beginner has tried it yet.
+   - *Guessing a word before it is taught* was a waste of time for people who know nothing. Only who was placed past units 1 to 4 still does it (`exercises.may_guess`); everyone else, testers
+     included, sees and hears a word first and is asked right after. In both languages, unit 5 included. **Next:** one more person does unit 6 (`PHONE_TEST.md`). Japanese numbers and times have no pictures yet.
    - *Cards:* after a hint, Hard is the highlighted grade and a line says why.
    The speed of speech as people progress, and "También, ¿con leche?" sounding like a statement, are with the voice chat.
 8. **The pronunciation part gets a chat of its own:** the brief and the prompt are in `SOUNDS.md`. Leave the Sounds page, `backend/app/pronunciation/`,
