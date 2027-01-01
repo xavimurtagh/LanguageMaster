@@ -262,8 +262,9 @@ def sayings(lang: str) -> set[str]:
 
 def met(lang: str, variant: str | None, done: dict, known: set[str] | frozenset[str], access: billing.Access) -> set[str]:
     """The notes a learner has had: in a lesson, or before they came here. Not those of a locked unit."""
-    return {ref for ref, n in _notes(lang, variant).items() for u in [n["unit"]]
-            if (f"{u['id']}/{u['lesson']}" in done or u["id"] in known) and not access.locked(u["id"], lang)}
+    # From the units, not from _notes: the home page only counts them, and needn't wait for the Japanese to be read.
+    return {f"{u.id}/{i}" for u in content.units(lang, variant) if u.grammar
+            and (f"{u.id}/{_lesson(u)}" in done or u.id in known) and not access.locked(u.id, lang) for i in range(len(u.grammar))}
 
 
 @router.get("/grammar")

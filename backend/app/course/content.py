@@ -6,8 +6,9 @@ course costs nothing to run beyond serving files and cached audio.
 
 import re
 import tomllib
-from functools import lru_cache
+from functools import lru_cache, wraps
 from pathlib import Path
+from threading import RLock
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -22,13 +23,28 @@ CONTENT_DIR = Path(__file__).parent / "content"
 DRAFTS_DIR = Path(__file__).resolve().parents[2] / "drafts"
 
 _made: list = []
+_making = RLock()  # one for all: what is made here is often made of other things made here
 
 
 def made_once(make):
-    """Kept once made, like lru_cache, until the drafts are switched on or off. For anything
-    worked out from the course files."""
-    _made.append(lru_cache(maxsize=None)(make))
-    return _made[-1]
+    """Kept once made, until the drafts are switched on or off. For anything worked out from the course
+    files. Who asks while it is being made waits for it: ten learners who each made it took 6 s, not 0.5."""
+    kept: dict = {}
+
+    @wraps(make)
+    def get(*args):
+        try:
+            return kept[args]
+        except KeyError:
+            pass
+        with _making:
+            if args not in kept:
+                kept[args] = make(*args)
+            return kept[args]
+
+    get.cache_clear = kept.clear
+    _made.append(get)
+    return get
 
 
 # Override tables a course file may use, by the variant they belong to.

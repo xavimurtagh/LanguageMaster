@@ -1,6 +1,10 @@
 """The grammar page (app/course/grammar.py): only what the learner has met, only sentences the lessons teach,
 and one right answer to every question."""
 
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -99,6 +103,36 @@ def test_a_beginner_has_nothing_yet(client, lang):
     assert p["met"] == 0 and not p["pairs"] and not p["words"] and p["table"] is None and p["order"] is None
     assert not any("body" in n for t in p["topics"] for n in t["notes"])
     assert client.get(f"/api/learn/course?lang={lang}").json()["grammar"] == 0
+
+
+def test_the_home_page_only_counts_the_notes(client, monkeypatch):
+    """Reading all the Japanese for one number kept ten learners waiting 6 s after every restart."""
+    knows(client, "ja", 3)
+    monkeypatch.setattr(g, "_notes", lambda *_: pytest.fail("the notes were made"))
+    assert client.get("/api/learn/course?lang=ja").json()["grammar"] == sum(len(u.grammar) for u in content.units("ja") if u.order <= 3)
+
+
+def test_what_everyone_asks_for_is_made_once():
+    made, start = [], threading.Barrier(5)
+
+    @content.made_once
+    def slow(x):
+        made.append(x)
+        time.sleep(0.05)
+        return [x]
+
+    def ask(_):
+        start.wait()
+        return slow("a")
+
+    try:
+        with ThreadPoolExecutor(5) as pool:
+            got = list(pool.map(ask, range(5)))
+        assert made == ["a"] and all(x is got[0] for x in got)
+        slow.cache_clear()
+        assert slow("a") == ["a"] and made == ["a", "a"]
+    finally:
+        content._made.remove(slow)
 
 
 def test_a_note_opens_with_its_own_lesson(client):

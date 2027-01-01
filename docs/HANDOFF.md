@@ -1,8 +1,9 @@
 # LanguageMaster: handoff for a new session
 
 Read this first in a new chat, then the two or three docs it names for your task. Repo: `xavimurtagh/LanguageMaster`.
-**The newest work is on branch `project/project-thread-vw6gas`** (1 Jan 2027): both languages, both plans, all drafts, Listen, the phrasebook page, the practice page for rr and the grammar page. It holds everything of `project/project-thread-wjag3z`. If your chat has a
-branch of its own, merge this one into it first, and tell the owner which branch holds the newest work. No pull request unless asked.
+**One trunk: branch `project/wonderful-turing-k6hea3`** (since 1 Jan 2027). It holds all finished work: both languages, both plans, all drafts, Listen, the phrasebook page,
+the practice page for rr and the grammar page. Merge it into your branch before you begin and before you finish. How finished work gets into it is in the instructions of the owner's
+project; without any, push your branch, tell the owner, and open no pull request. Short rules for every chat are in `CLAUDE.md`.
 
 ## Now
 1. **The test hasn't started.** The owner found the five-person test (`METHOD_TEST.md`) hard to get done, so there is a short one: three people on
@@ -141,6 +142,8 @@ branch of its own, merge this one into it first, and tell the owner which branch
 6. **No guilt mechanics.** Days practised, not streaks; privacy first; an honest paywall (easy cancel, trial reminder).
 
 ## What I learnt (avoid repeating mistakes)
+- **Nothing on the home page may prepare Japanese text** (1 Jan 2027). Counting the grammar notes read them all first, and ten learners at once after a restart waited 6 s.
+  `content.made_once` now lets one do the work while the others wait. Three browser checks failed "now and then" because of it: look for the cause, don't run them again.
 - **Content quality is the product.** Write, then have a *separate* proofreader pass.
   - The most common bugs: gap-fills with two right answers; missing `accept` variants; words used before they're taught.
 - **The furigana engine can be wrong in context.** Known cases are fixed: 何時, 十分 after 時, 富士山, kana numbers. Always dump the readings for new Japanese text, and run

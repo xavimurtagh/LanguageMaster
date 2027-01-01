@@ -106,7 +106,7 @@ off, so nothing here needs a graphics card or CUDA. For a phone, do steps 1 to 3
 - Windows only: Microsoft's
   [Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 
-**2. Get the code.** [Download the ZIP](https://github.com/xavimurtagh/LanguageMaster/archive/refs/heads/project/project-thread-wjag3z.zip)
+**2. Get the code.** [Download the ZIP](https://github.com/xavimurtagh/LanguageMaster/archive/refs/heads/project/wonderful-turing-k6hea3.zip)
 and unzip it into `C:\mono` on Windows (long folder names can break the install) or your home folder
 on a Mac.
 
