@@ -80,7 +80,7 @@ Some native speakers never roll it, and nobody needs it to be understood in a se
 ## Order of work
 1. **A clearer Latin American voice.** Try a Mexican voice from Piper, the family Spain's voice comes from. Check its licence for use in a paid app. Measure single words the way item 2 above was
    measured, make ten sample files, and let the owner listen. If none is good enough, sound practice uses words cut from whole sentences.
-   **Measured on 31 Dec 2026; the owner still has to listen and choose** (*Which voice for single words*, below).
+   **Done, 1 Jan 2027: today's two voices stay** (*Which voice for single words*, below).
 2. **The tongue counter as an experiment,** without a screen: closures with a real release, on computer voices, on open recordings of many real speakers (candidates: Mozilla Common Voice, and the Latin American
    Spanish sets on OpenSLR; check each licence), and on the owner's recordings. Report how often it is right. Under 9 in 10: leave it out and go on.
 3. **The page with rr only**, all five parts, on a phone. The owner tries it for three days before anything else is built.
@@ -89,12 +89,17 @@ Some native speakers never roll it, and nobody needs it to be understood in a se
 6. **Japanese**, together with the Japanese chat: about ten, such as *tsu*, *fu*, the Japanese r, long vowels, small っ, ん, the silent *u* in *desu*.
 
 ## Which voice for single words (step 1, measured 31 Dec 2026)
+**Decided on 1 Jan 2027: today's voices stay.** The owner listened: today's man sounds more Latin American than the man of Spain with Latin American sounds, and left the choice to us. The
+score below is about being clear, not about the accent; and today's voices seem to roll their rr, where the voices of Spain may not (item 3 above).
+**Changed instead** (`tts_kokoro.py`, `slowed`): a word alone is said at normal speed and the recording slowed down. At lesson speed the woman went from 72 to 84 of 130, the man from 74 to 85.
+That is a modest gain. **For the Sounds page, cut words from sentences** where there is one (28 of 35 below), and try that on more words first.
+
 Whisper small wrote down single words of the course, each voice through the app's own code. A word counts if it sounds the same in Latin America (accents, *b/v*, *s/z* and figures don't
 matter). The first measurement's word list and rules weren't kept, so its 23 and 11 of 46 can't be compared with these. "Lesson" is speed 0.8.
 
 | Voice | Normal | Lesson | May a paid app use it? |
 |---|---|---|---|
-| **Man of Spain's voice (Sharvard), given Latin American sounds** | **105 of 130** | **101 of 130** | yes, with credit (CC BY 3.0; base voice CC BY 4.0) |
+| Man of Spain's voice (Sharvard), given Latin American sounds | 105 of 130 | 101 of 130 | yes, with credit (CC BY 3.0; base voice CC BY 4.0) |
 | `es_ES-carlfm-medium`, given Latin American sounds | 91 of 130 | 91 of 130 | yes (public domain; base voice CC0) |
 | Today's woman (`ef_dora`) | 90 of 130 | 72 of 130 | yes (Apache 2.0) |
 | Today's man (`em_alex`) | 84 of 130 | 74 of 130 | yes (Apache 2.0) |
@@ -110,9 +115,8 @@ matter). The first measurement's word list and rules weren't kept, so its 23 and
   The model file is the one the app already downloads.
 - **Words cut from course sentences** (35 of the first 46 words have one), the man, lesson speed: 28 of 35, against 22 for the same words said alone and 31 for the Sharvard man. It only works when the cut is lined up
   sound by sound (the coach's model); with Whisper's word times it was 15 of 35. Cut from one fixed sentence it failed.
-- **Said at normal speed, then slowed down** (ffmpeg `atempo`): today's man 35 of 46 instead of 27, the woman 31 instead of 28. A cheap help if the voice stays.
 - **Chatterbox for Latin America** (MIT): 10 of 19, with made-up words after the real one and a crash on *es*. Not usable as it is.
-- **Not known:** how any of it sounds to a person, and whether the Sharvard man rolls his *rr* (item 3 above doubts it). Samples and scripts are in the project's files, `sounds-voice/`, not in the repository.
+- **Not known:** how the slowed-down words sound to a person. Samples and scripts are in the project's files, `sounds-voice/`, not in the repository.
 
 ## Don't
 - Don't give a score for the accent, and don't compare with a "native".
