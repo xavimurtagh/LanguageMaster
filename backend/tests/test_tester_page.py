@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app import auth, main as main_module
-from app.course import api as learn, content, exercises
+from app.course import api as learn, content, exercises, review
 from app.store import Store
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -22,6 +22,7 @@ def client(tmp_path):
     app = FastAPI()
     app.state.store = Store(str(tmp_path / "t.db"))
     app.include_router(learn.router)
+    app.include_router(review.router)
     tester_page.add_to(app)
     with TestClient(app, base_url="http://localhost", follow_redirects=False) as c:
         yield c
@@ -71,6 +72,15 @@ def test_rehearsing_starts_anew_each_time(client):
     _start(client, tester_page.TRY_OUT, "5")
     _finish(client, "es-05", ["words1"])
     assert _start(client, tester_page.TRY_OUT, "5").endswith("lesson=words1")
+
+
+def test_nobody_is_sent_from_their_unit_to_the_cards(client):
+    for person, part in ((tester_page.TRY_OUT, "5"), ("B", "6")):
+        _start(client, person, part)
+        _finish(client, f"es-0{part}", ["words1"])
+        assert client.get("/api/review/today?lang=es").json() == {"due": 0, "new": 0, "peek": None}
+    _start(client, "C", "then")  # anyone else still gets theirs
+    assert client.get("/api/review/today?lang=es").json()["new"] > 0
 
 
 def test_then_and_now_opens_without_a_made_up_number(client):

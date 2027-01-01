@@ -15,7 +15,7 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from app import auth
-from app.course import content, exercises
+from app.course import content, exercises, review
 from app.languages import variants
 
 TRY_OUT = "Try-out"  # for rehearsing: a new start each time
@@ -34,6 +34,7 @@ def _on_this_laptop(request: Request) -> None:
 
 router = APIRouter(prefix="/test", dependencies=[Depends(_on_this_laptop)])
 links = APIRouter(prefix="/go")
+lessons_only = APIRouter()
 
 
 def _db(request: Request) -> sqlite3.Connection:
@@ -190,5 +191,14 @@ def go(code: str, request: Request) -> Response:
     return start(row["person"], row["part"], row["variant"], request)
 
 
+@lessons_only.get("/api/review/today")
+def cards_today(request: Request, user: review.User, lang: str = "es", tz: review.Minutes = 0) -> dict:
+    """No cards for someone testing a unit: the end of a lesson would send them there first, and the
+    minutes and the phrases met would no longer be the unit's."""
+    if any(row["user_id"] == user for (_, part), row in _started(request).items() if part != "then"):
+        return {"due": 0, "new": 0, "peek": None}
+    return review.today(request, user, lang, tz)
+
+
 def add_to(app: FastAPI) -> None:
-    app.router.routes[:0] = [*router.routes, *links.routes]  # before the website, which answers every other address
+    app.router.routes[:0] = [*router.routes, *links.routes, *lessons_only.routes]  # before the website, which answers every other address

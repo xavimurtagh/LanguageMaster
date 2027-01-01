@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
@@ -471,8 +471,15 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
   );
   const pictures = item.pictures ?? [];
   const rec = useRecorder(onAudio, pictures.length > 1 ? 3000 : undefined); // a story needs time to think
+  // On a phone the button, and then what came through, would be below the edge of the screen.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.lastElementChild?.scrollIntoView({ block: "nearest" });
+    // With large text not all of it fits: then what to say comes first, unless there is an answer to read.
+    if (!result && !error && !rec.error) box.current?.querySelector(".say-goal")?.scrollIntoView({ block: "nearest" });
+  }, [shown, result, error, rec.error]);
   return (
-    <div className="speak-it">
+    <div className="speak-it" ref={box}>
       {pictures.length > 0 && (
         <div className={`tell-pictures${pictures.length > 1 ? " many" : ""}`}>
           {pictures.map((p, i) => (
@@ -615,6 +622,10 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   }, [item, lang]);
 
   useEffect(() => () => stopAudio(), []);
+  // Each step starts at its top, before a step that needs more brings its button into view.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [item]);
   const onSpoken = useCallback(() => setSpoken(true), []);
   // Lines of the lesson's scene they needed explained; it only counts once the scene was heard or read.
   const helped = useRef(new Set<number>());

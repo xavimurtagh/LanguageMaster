@@ -96,6 +96,15 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
   );
   const rec = useRecorder(answer);
 
+  // On a phone the picture and the goals fill the screen: bring what they can do now into view.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (at === null) return;
+    box.current?.lastElementChild?.scrollIntoView({ block: "nearest" });
+    // With large text not all of it fits: then what to say comes first, unless there is an answer to read.
+    if (heard === null && !error && !rec.error) goalRef.current?.scrollIntoView({ block: "nearest" });
+  }, [at, show, heard, error, rec.error]);
+
   useEffect(() => {
     skip.current = () => {
       if (!turn) return;
@@ -137,7 +146,7 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
     );
 
   return (
-    <div className="task">
+    <div className="task" ref={box}>
       <SceneArt picture={{ art: item.art, time: null, who: [speaker.speaker], speaker: speaker.speaker }} talking={!ended} />
       {goals}
       {said && (
