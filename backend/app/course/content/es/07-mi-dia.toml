@@ -10,24 +10,28 @@ term = "trabajar"
 meaning = "to work"
 example = "Trabajo en una oficina."
 example_en = "I work in an office."
+form = "*Trabajar* is the verb's own name, *to work*. In the example, *trabajo* is the *I* form. Later in this unit you'll learn how the ending says who."
 
 [[words]]
 term = "estudiar"
 meaning = "to study"
 example = "Mi hermana estudia en la universidad."
 example_en = "My sister studies at university."
+form = "In the example, *estudia* is the *he* or *she* form, which is also the formal *you*."
 
 [[words]]
 term = "hablar"
 meaning = "to speak"
 example = "¿Hablas español?"
 example_en = "Do you speak Spanish?"
+form = "In the example, *hablas* is the *you* form for a friend. To be formal, ask *¿Habla español?*"
 
 [[words]]
 term = "comer"
 meaning = "to eat"
 example = "Como pan con queso."
 example_en = "I eat bread with cheese."
+form = "In the example, *como* is the *I* form."
 es_ES = { note = "In Spain, *comer* often means having lunch. Having dinner is *cenar*." }
 
 [[words]]
@@ -35,12 +39,14 @@ term = "vivir"
 meaning = "to live"
 example = "Mi familia vive en Quito."
 example_en = "My family lives in Quito."
+form = "In the example, *vive* is the *he*, *she* or *it* form: a family counts as one."
 
 [[words]]
 term = "leer"
 meaning = "to read"
 example = "Mi madre lee mucho."
 example_en = "My mother reads a lot."
+form = "In the example, *lee* is the *he* or *she* form, which is also the formal *you*."
 
 [[words]]
 term = "el trabajo"

@@ -12,6 +12,7 @@ meaning = "it hurts (me), I have a pain in"
 accept = ["tengo dolor de"]
 example = "Me duele un poco."
 example_en = "It hurts a little."
+form = "It works like *me gusta*: this is the form for one thing. For several, like legs, it is *me duelen*, later in this unit."
 
 [[words]]
 term = "la cabeza"

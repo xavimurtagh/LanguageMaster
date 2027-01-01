@@ -23,7 +23,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from app.course import content, deck, kana
+from app.course import choices, content, deck, kana
 from app.course.answers import ja_romaji
 from app.tutor.ruby import annotate
 from app.course.content import Cloze, Line, MissionTurn, Phrase, Scene, SceneCheck, Turn, Unit, Word
@@ -163,12 +163,9 @@ def _pick(ctx: Ctx, pool: list, exclude, k: int = 3) -> list:
 # -- words -------------------------------------------------------------------
 
 
-def _word_pools(unit: Unit) -> tuple[list[str], list[str]]:
-    """Distractor pools for terms and meanings: this unit first, then the rest."""
-    # Same variant as the unit, so a question never offers both "el móvil" and "el celular".
-    others = [w for u in content.units(unit.lang, unit.variant) if u.id != unit.id for w in u.words]
-    words = list(unit.words) + others
-    return [w.term for w in words], [w.meaning for w in words]
+def _form(w: Word, example: str) -> str | None:
+    """What to know about a verb form. Left out where it speaks of an example that isn't the one shown."""
+    return w.form if w.form and ("In the example" not in w.form or example == w.example) else None
 
 
 def _word_info(ctx: Ctx, w: Word, example: tuple[str, str] | None = None) -> dict:
@@ -188,6 +185,7 @@ def _word_info(ctx: Ctx, w: Word, example: tuple[str, str] | None = None) -> dic
             "example_roma": _roma(ctx.lang, text),
             "example_en": en,
             "note": w.note or None,
+            "form": _form(w, text),
         },
         "prompt": {"audio": _speakable(w.term), "lang": ctx.lang},
         "term": w.term,
@@ -209,7 +207,6 @@ def _speakable(term: str) -> str:
 
 
 def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int, meaning: bool = True) -> list[dict]:
-    terms, meanings = _word_pools(unit)
     lang = ctx.lang
     out = []
     listen = {w.term for w in ctx.rng.sample(words, (len(words) + 1) // 2)}
@@ -217,12 +214,12 @@ def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int, meaning: b
         if meaning:
             out.append(_choose(
                 ctx, "meaning", "What does this mean?", {**_t(lang, w.term), "audio": _speakable(w.term)},
-                _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
+                _en(w.meaning), [_en(r.meaning) for r in choices.rivals(ctx, unit, w)],
                 term=w.term,
             ))
         out.append(_choose(
             ctx, "recall", "Pick the word", _en(w.meaning),
-            _t(lang, w.term), [_t(lang, t) for t in _pick(ctx, terms, accepted_words(ctx.lang, w))],
+            _t(lang, w.term), [_t(lang, r.term) for r in choices.rivals(ctx, unit, w)],
             term=w.term,
         ))
         if w.term not in listen:
@@ -230,7 +227,7 @@ def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int, meaning: b
         out.append(_choose(
             ctx, "listening", "What did you hear?",
             {"text": None, "lang": lang, "audio": _speakable(w.term), "roma": None},
-            _t(lang, w.term), [_t(lang, t) for t in _pick(ctx, terms, [w.term])],
+            _t(lang, w.term), [_t(lang, r.term) for r in choices.rivals(ctx, unit, w)],
             term=w.term,
         ))
     ctx.rng.shuffle(out)
@@ -271,12 +268,11 @@ def _guess_word(ctx: Ctx, unit: Unit, w: Word, example: tuple[str, str] | None =
     """Met in a sentence before its card. The player drops the card and most drills after a
     right guess; a wrong one leads to the card and never counts as a mistake."""
     text, en = example or (w.example, w.example_en)
-    _terms, meanings = _word_pools(unit)
     return _choose(
         ctx, "meaning", "Take a guess: what does this mean?",
         {**_t(ctx.lang, w.term), "audio": _speakable(w.term)},
-        _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
-        term=w.term, guess=True, context=_t(ctx.lang, text), full={**_t(ctx.lang, text), "en": en},
+        _en(w.meaning), [_en(r.meaning) for r in choices.rivals(ctx, unit, w)],
+        term=w.term, guess=True, form=_form(w, text), context=_t(ctx.lang, text), full={**_t(ctx.lang, text), "en": en},
     )
 
 
@@ -299,11 +295,10 @@ def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
                 _en(k.meaning), [_en(m) for m in _pick(ctx, meanings, [k.meaning])],
             ))
     if part == 2:  # a quick look back at the first half
-        terms, meanings = _word_pools(unit)
         for w in ctx.rng.sample(unit.words[:half], min(3, half)):
             drills.insert(ctx.rng.randrange(len(drills) - 1), _choose(
                 ctx, "review", "Remember this one?", {**_t(ctx.lang, w.term), "audio": _speakable(w.term)},
-                _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
+                _en(w.meaning), [_en(r.meaning) for r in choices.rivals(ctx, unit, w)],
                 term=w.term,
             ))
     return items + drills
@@ -578,11 +573,10 @@ def _turn(ctx: Ctx, turn: Turn) -> dict:
 
 
 def _hear_word(ctx: Ctx, unit: Unit, w: Word, instruction: str) -> dict:
-    _terms, meanings = _word_pools(unit)
     return _choose(
         ctx, "listening", instruction,
         {"text": None, "lang": ctx.lang, "audio": _speakable(w.term), "roma": None},
-        _en(w.meaning), [_en(m) for m in _pick(ctx, meanings, [w.meaning])],
+        _en(w.meaning), [_en(r.meaning) for r in choices.rivals(ctx, unit, w)],
         term=w.term, full=_t(ctx.lang, w.term),
     )
 
@@ -627,7 +621,6 @@ def _episode_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
     """Heard before it is read; then its words are guessed where they were met, and only the
     ones the learner didn't know are taught and practised."""
     new = [w for t in scene.words for w in unit.words if w.term == t]
-    terms, _meanings = _word_pools(unit)
     marks = [(_bare(w.term), w.meaning, w.term) for w in new] + [(t, en, None) for t, en in scene.glossed]
     heard = _scene_info(ctx, scene)
     heard["info"] |= {"listen": True, "glossed": []}  # what they mean would give the story away
@@ -647,7 +640,7 @@ def _episode_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
     for i, w in enumerate(new):
         drills.append(_choose(
             ctx, "recall", "Pick the word", _en(w.meaning),
-            _t(ctx.lang, w.term), [_t(ctx.lang, t) for t in _pick(ctx, terms, accepted_words(ctx.lang, w))], term=w.term,
+            _t(ctx.lang, w.term), [_t(ctx.lang, r.term) for r in choices.rivals(ctx, unit, w)], term=w.term,
         ))
         if i % 2 == 0:
             drills.append(_hear_word(ctx, unit, w, "What does this mean?"))
@@ -709,15 +702,35 @@ def _plain(text: str, accents: bool = False) -> str:
     return f" {' '.join(re.findall(r'[^\W_]+', letters))} "
 
 
+def _run_together(phrase: str, said: str) -> bool:
+    """Is the phrase there if the spaces fell in the wrong place? Short words are often heard as one
+    ("unte", "tesín leche"). Only a whole run of words counts, or a longer piece that can't be chance."""
+    def glue(words: list[str]) -> str:
+        return re.sub(r"(.)\1", r"\1", "".join(words))
+
+    want, words = glue(_plain(phrase).split()), _plain(said).split()
+    runs = {glue(words[i:j]) for i in range(len(words)) for j in range(i + 1, len(words) + 1)}
+    return want in runs or (len(want) >= 4 and want in glue(words))
+
+
 def fits(turn: MissionTurn, said: str) -> str | None:
     """Where a mission goes after what the learner said; None if it can't be made out."""
     said = unicodedata.normalize("NFC", said)
 
-    def has(phrases: str) -> bool:
+    def exactly(phrases: str) -> bool:
         return any(_plain(p, p.startswith("=")) in _plain(said, p.startswith("=")) for p in phrases.split("|"))
 
-    return next((a.go for a in turn.answers
-                 if all(has(n) for n in a.need) and not (a.never and has(a.never))), None)
+    def nearly(phrases: str) -> bool:
+        return exactly(phrases) or any(_run_together(p, said) for p in phrases.split("|") if not p.startswith("="))
+
+    return next((a.go for has in (exactly, nearly) for a in turn.answers
+                 if all(has(n) for n in a.need) and not (a.never and nearly(a.never))), None)
+
+
+def may_be_said(turn: MissionTurn) -> str:
+    """The words a turn listens for: without them, a word or two alone are often misheard."""
+    words = [p.lstrip("=") for a in turn.answers for n in a.need for p in n.split("|")]
+    return ", ".join(dict.fromkeys([turn.reply, *words]))
 
 
 def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
@@ -726,7 +739,6 @@ def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
     by_term = {w.term: w for w in unit.words}
     new = [by_term[t] for t in scene.words]
     before = [by_term[t] for s in unit.scenes[:unit.scenes.index(scene)] for t in s.words]
-    terms, _meanings = _word_pools(unit)
 
     out = [_scene_info(ctx, scene)]
     for c in scene.checks:
@@ -740,7 +752,7 @@ def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
 
     mixed = [_choose(
         ctx, "recall", "Pick the word", _en(w.meaning),
-        _t(ctx.lang, w.term), [_t(ctx.lang, t) for t in _pick(ctx, terms, accepted_words(ctx.lang, w))],
+        _t(ctx.lang, w.term), [_t(ctx.lang, r.term) for r in choices.rivals(ctx, unit, w)],
         term=w.term,
     ) for w in new]
     mixed += [_hear_word(ctx, unit, w, "Remember this one?")

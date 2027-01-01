@@ -36,6 +36,7 @@ meaning = "do you have…? (polite)"
 accept = ["¿tiene usted?", "¿usted tiene?"]
 example = "¿Tiene esta camisa en blanco?"
 example_en = "Do you have this shirt in white?"
+form = "The formal *you* form of *tener*, as you'd use in a shop. To a friend it is *¿Tienes…?*"
 
 [[words]]
 term = "me queda bien"
@@ -43,6 +44,7 @@ meaning = "it fits me, it suits me"
 accept = ["me queda"]
 example = "Esta camisa me queda bien."
 example_en = "This shirt fits me well."
+form = "It works like *me gusta*: this is the form for one thing. For several, like shoes, say *me quedan bien*."
 
 [[words]]
 term = "rojo"

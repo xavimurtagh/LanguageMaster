@@ -68,7 +68,9 @@ Faces help: a story picture can set `mood` for the speaker (shock, angry, tired,
 1. **Done: stop drilling known words** (rule 1). Two different right answers and the picking questions for a word stop; a
    few are still typed from memory. From unit 5, a word is guessed in a sentence before it is taught: a right guess drops
    its card, a wrong one opens it and isn't a mistake. Measured on Spanish unit 8, first lesson: 14 steps for someone
-   who knows the words, 23 for someone who knows none.
+   who knows the words, 23 for someone who knows none. Since 1 Jan 2027 the wrong answers are of the same kind as the right
+   one ("I want" beside "I have" and "you are", not beside coffee and tea), and the card of a verb says which form it is,
+   what the formal one is and which unit covers the rest. Testers found the old choices too easy and the forms unexplained.
 2. **Done: Spanish unit 5 as the stage 2 trial.** Ana and Lucía at Eva's café, in three parts: heard first, asked about
    in Spanish, then read with words to tap; only the unknown ones are taught. Then the learner tells the story back and
    runs a mission: Eva is out of milk, and someone has paid the bill. It is the last free unit, so it is also what

@@ -104,6 +104,7 @@ term = "おきます"
 meaning = "to get up, to wake up"
 example = "六時に おきます。"
 example_en = "I get up at six."
+form = "The polite form, the one to use with people you don't know well. It is the same for *I*, *you*, *he* and *she*. The casual form comes in unit 12."
 accept = ["おきる"]
 
 [[words]]

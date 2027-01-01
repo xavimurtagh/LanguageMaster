@@ -482,7 +482,7 @@ export type Talk = {
 export type ListenRound = { lang: string; variant: string | null; natural: boolean; talks: Talk[] };
 
 export type LessonInfo =
-  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; note?: string | null; example_voice?: Voice }
+  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; note?: string | null; form?: string | null; example_voice?: Voice }
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
@@ -500,6 +500,7 @@ export type LessonItem =
       answer: number;
       enough?: boolean; // one right answer and the word needs no more questions
       guess?: boolean; // not taught yet: its card follows, and is dropped if the guess is right
+      form?: string | null; // about its verb form, in case the card is dropped
       context?: LText; // the sentence it was met in
       line?: number; // in a replay: the line it asks about
     })
@@ -571,12 +572,13 @@ export interface CourseLesson {
   id: string;
   title: string;
   done: boolean;
+  skipped: boolean;
   best: number | null;
 }
 
 export type CourseNode =
-  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null; locked: boolean; known: boolean }
-  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null; known: boolean };
+  | { type: "unit"; id: string; order: number; level: string; title: string; title_en: string; can_do: string; lessons: CourseLesson[]; done: number; total: number; stamped_at: string | null; locked: boolean; known: boolean; skipped: boolean }
+  | { type: "kana"; id: string; title: string; script: string; chars: string[]; count: number; done: number; total: number; best: number | null; stamped_at: string | null; known: boolean; skipped: boolean };
 
 export interface Course extends VariantState {
   lang: string;

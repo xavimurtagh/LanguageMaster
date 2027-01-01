@@ -35,7 +35,8 @@ export default function HoldToTalk({
   }
   function release() {
     if (pressed.current === null) return;
-    tapped.current = Date.now() - pressed.current < TAP_MS;
+    // A slow tap is still a tap: whoever lets go before they can have spoken is about to.
+    tapped.current = Date.now() - pressed.current < TAP_MS || !recorder.saidSomething();
     pressed.current = null;
     if (tapped.current) recorder.handsFree();
     else recorder.stop();

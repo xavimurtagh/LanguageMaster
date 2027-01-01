@@ -42,12 +42,13 @@ def _unit_or_404(unit_id: str, request: Request, user: str) -> content.Unit:
     return unit
 
 
-def _lesson_list(unit: content.Unit, done: dict) -> list[dict]:
+def _lesson_list(unit: content.Unit, done: dict, skipped: Collection[str] = ()) -> list[dict]:
     out = []
     for lesson_id, title in exercises.lessons(unit):
         p = done.get(f"{unit.id}/{lesson_id}")
         out.append({"id": lesson_id, "title": title, "done": p is not None,
-                    "best": p["best"] if p else None})
+                    "best": p["best"] if p else None,
+                    "skipped": p is None and f"{unit.id}/{lesson_id}" in skipped})
     return out
 
 
@@ -61,8 +62,9 @@ def _stamped_at(firsts: list[str | None]) -> str | None:
 
 def _unit_node(
     unit: content.Unit, done: dict, access: billing.Access = billing.Access(), known: Collection[str] = (),
+    skipped: Collection[str] = (),
 ) -> dict:
-    lessons = _lesson_list(unit, done)
+    lessons = _lesson_list(unit, done, skipped)
     firsts = [(done.get(f"{unit.id}/{l['id']}") or {}).get("first") for l in lessons]
     return {
         "type": "unit",
@@ -79,10 +81,11 @@ def _unit_node(
         "stamped_at": _stamped_at(firsts),
         "locked": access.locked(unit.id, unit.lang),
         "known": unit.id in known,
+        "skipped": any(l["skipped"] for l in lessons) and all(l["done"] or l["skipped"] for l in lessons),
     }
 
 
-def _kana_node(set_id: str, done: dict, known: Collection[str] = ()) -> dict:
+def _kana_node(set_id: str, done: dict, known: Collection[str] = (), skipped: Collection[str] = ()) -> dict:
     _sid, title, script, chars = kana.set_by_id(set_id)
     p = done.get(f"kana/{set_id}")
     return {
@@ -97,41 +100,56 @@ def _kana_node(set_id: str, done: dict, known: Collection[str] = ()) -> dict:
         "best": p["best"] if p else None,
         "stamped_at": p["first"] if p else None,
         "known": set_id in known,
+        "skipped": p is None and f"kana/{set_id}" in skipped,
     }
 
 
 def course_path(
     lang: str, done: dict, variant: str | None = None, access: billing.Access = billing.Access(),
-    known: Collection[str] = (),
+    known: Collection[str] = (), skipped: Collection[str] = (),
 ) -> list[dict]:
     """The course in learning order. For Japanese the kana sets come first and
     each unit sits right after the kana set it needs. Kana sets are never locked."""
     units = list(content.units(lang, variant))
     if lang != "ja":
-        return [_unit_node(u, done, access, known) for u in units]
+        return [_unit_node(u, done, access, known, skipped) for u in units]
     path = []
     for set_id in kana.SET_IDS:
-        path.append(_kana_node(set_id, done, known))
-        path.extend(_unit_node(u, done, access, known) for u in units if u.after_kana == set_id)
+        path.append(_kana_node(set_id, done, known, skipped))
+        path.extend(_unit_node(u, done, access, known, skipped) for u in units if u.after_kana == set_id)
     placed = {n["id"] for n in path}
-    path.extend(_unit_node(u, done, access, known) for u in units if u.id not in placed)
+    path.extend(_unit_node(u, done, access, known, skipped) for u in units if u.id not in placed)
     return path
 
 
-def _recommended(path: list[dict]) -> dict | None:
-    """The first unfinished step the learner can open; if every open one is done,
-    the first locked unit (the home page then offers Plus). In Japanese this keeps
-    a free learner on the kana sets that come after a locked unit. What the learner
-    knew already is passed over, though it stays open."""
-    todo = [n for n in path if n["done"] < n["total"] and not n["known"]]
+def _recommended(path: list[dict], last: str | None = None) -> dict | None:
+    """The next unfinished step after the lesson they did `last`, so that who jumped ahead isn't sent back to the
+    start; then the ones left behind it. If every open one is done, the first locked unit (the home page then
+    offers Plus). In Japanese this keeps a free learner on the kana sets that come after a locked unit. What the
+    learner knew already or skipped is passed over, though it stays open."""
+    steps = [(n, l) for n in path for l in n.get("lessons", [None])]
+    at = next((i for i, (n, l) in enumerate(steps) if _item(n, l) == last), -1)
+    todo = [(bool(n.get("locked")), i <= at, i) for i, (n, l) in enumerate(steps)
+            if not (l or n)["done"] and not n["known"] and not (l or n).get("skipped")]
     if not todo:
         return None
-    node = min(todo, key=lambda n: bool(n.get("locked")))  # min keeps path order on ties
-    if node["type"] == "kana":
+    node, lesson = steps[min(todo)[2]]
+    if lesson is None:
         return {"type": "kana", "id": node["id"], "title": node["title"]}
-    lesson = next(l for l in node["lessons"] if not l["done"])
     return {"type": "unit", "id": node["id"], "title": node["title"],
             "lesson": lesson["id"], "lesson_title": lesson["title"], "locked": node["locked"]}
+
+
+def _item(node: dict, lesson: dict | None) -> str:
+    """What a step is called in the learner's progress."""
+    return f"{node['id']}/{lesson['id']}" if lesson else f"kana/{node['id']}"
+
+
+def _last_done(path: list[dict], done: dict, since: str | None) -> str | None:
+    """The lesson they did last, unless they chose where to start after it."""
+    items = {_item(n, l) for n in path for l in n.get("lessons", [None])}
+    last = max((i for i in items if i in done), key=lambda i: done[i]["last"], default=None)
+    return last if last and (since is None or done[last]["last"] > since) else None
 
 
 def _can_replay(unit_id: str, path: list[dict]) -> bool:
@@ -151,13 +169,14 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
     state = variant_state(lang, store.get_variant(user, lang))
     access = billing.access(request, user, lang)
     done, known = store.lesson_progress(user, lang), store.known_items(user, lang)
-    path = course_path(lang, done, state["variant"], access, known)
+    path = course_path(lang, done, state["variant"], access, known, store.skipped(user, lang))
     goal = store.get_goal(user, lang)
     replay = next((u for u in reversed(exercises.REPLAYS) if _can_replay(u, path)), None)
     now = datetime.now(timezone.utc)  # one clock for "today" and the week, even at midnight
     today = (now + timedelta(minutes=tz)).date()
     return {
-        "lang": lang, **state, "plan": access.plan, "path": path, "recommended": _recommended(path),
+        "lang": lang, **state, "plan": access.plan, "path": path,
+        "recommended": _recommended(path, _last_done(path, done, store.placed_at(user, lang))),
         # The free unit of a learner placed past the free ones.
         "gift": {"unit": access.gift, "used": access.gift_used} if access.gift else None,
         "goal": _goal(lang, goal, state["variant"], done, access, known) if goal else None,
@@ -360,7 +379,8 @@ async def mission_turn(unit_id: str, turn_id: str, request: Request, user: User,
         if not audio or len(audio) > MAX_AUDIO_BYTES:
             raise HTTPException(400, "Empty or oversized recording.")
         fair_use("assess", user)
-        text = await request.app.state.providers[0].transcribe(audio, LANGUAGES[unit.lang].stt_code)
+        text = await request.app.state.providers[0].transcribe(
+            audio, LANGUAGES[unit.lang].stt_code, hint=exercises.may_be_said(turn))
     return {"heard": text.strip(), "go": exercises.fits(turn, text)}
 
 
@@ -459,6 +479,26 @@ def set_known(body: KnownIn, request: Request, user: User) -> dict:
     level = placement.level_of(body.lang, body.known)
     store.complete_onboarding(user, body.lang, level)
     return {"ok": True, "level": level}
+
+
+class SkipIn(BaseModel):
+    lang: str
+    id: str  # a unit, or a kana set
+    lesson: str | None = None  # none: all of it that isn't done
+    on: bool = True  # false: bring it back
+
+
+@router.put("/learn/skip")
+def skip(body: SkipIn, request: Request, user: User) -> dict:
+    """Pass over a lesson or a unit. It isn't counted as finished, and it stays open."""
+    store = request.app.state.store
+    path = course_path(_lang(body.lang), store.lesson_progress(user, body.lang), learner_variant(request, user, body.lang))
+    items = [_item(n, l) for n in path if n["id"] == body.id for l in n.get("lessons", [None])
+             if not (l or n)["done"] and (body.lesson is None or (l and l["id"] == body.lesson))]
+    if not items and body.on:
+        raise HTTPException(400, "There is nothing there to skip.")
+    store.set_skipped(user, body.lang, items, body.on)
+    return {"ok": True}
 
 
 # -- audio -------------------------------------------------------------------

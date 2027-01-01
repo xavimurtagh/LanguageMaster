@@ -25,6 +25,7 @@ meaning = "to meet, to see each other"
 accept = ["encontrarse"]
 example = "¿Nos vemos mañana?"
 example_en = "Shall we meet tomorrow?"
+form = "In the example, *nos vemos* is the *we* form. You'll learn it later in this unit."
 es_ES = { accept = ["encontrarse", "quedar"], note = "To arrange to meet, friends in Spain also say *quedar*: *¿Quedamos mañana?*" }
 
 [[words]]

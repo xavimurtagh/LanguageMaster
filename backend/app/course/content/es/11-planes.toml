@@ -65,6 +65,7 @@ meaning = "do you want (to)…?"
 accept = ["¿tú quieres?", "¿quiere?"]
 example = "¿Quieres bailar?"
 example_en = "Do you want to dance?"
+form = "The *you* form of *querer*, for a friend. To be formal, ask *¿Quiere…?* You'll learn how this verb changes in unit 12."
 
 [[words]]
 term = "claro"

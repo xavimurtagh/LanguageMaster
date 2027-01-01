@@ -36,6 +36,7 @@ meaning = "my name is (I call myself)"
 accept = ["mi nombre es"]
 example = "Me llamo Carlos."
 example_en = "My name is Carlos."
+form = "The *I* form of *llamarse*, to be called. About somebody else, and to someone you speak to formally, it is *se llama*. No need to learn that yet: verb forms start in unit 2."
 
 [[words]]
 term = "¿cómo te llamas?"
@@ -43,6 +44,7 @@ meaning = "what's your name?"
 accept = ["¿cuál es tu nombre?", "¿cómo se llama?", "¿cómo se llama usted?", "¿tú cómo te llamas?"]
 example = "Hola, ¿cómo te llamas?"
 example_en = "Hi, what's your name?"
+form = "The *you* form for a friend. To be formal, with a stranger or someone older, ask *¿Cómo se llama?* Verb forms start in unit 2."
 
 [[words]]
 term = "mucho gusto"

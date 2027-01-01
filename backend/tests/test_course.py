@@ -455,10 +455,30 @@ def test_a_mission_can_always_be_finished(unit):
     ("¿Cómo te llamas?", "start", None),  # not a tea
     ("Quiero un te", "start", "milk"),  # but typed without its accent it is one
     ("TÉ", "start", "milk"),
+    # As real recognisers wrote it, with the spaces in the wrong place.
+    ("¡Unte!", "start", "milk"),
+    ("Un tesín leche.", "start", "more"),
+    ("un tés sin leche", "no-milk", "more"),
+    ("Luncafé", "start", "milk"),
+    ("La cuentapor favor", "done", "paid"),
+    ("Me llamo Antes", "start", None),
+    ("¡Así!", "milk", "no-milk"),  # what a short "sí" is often taken for
 ])
 def test_what_the_learner_says_decides_the_cafe_mission(said, turn, go):
     unit = content.unit("es-05")
     assert exercises.fits(next(t for t in unit.mission.turns if t.id == turn), said) == go
+
+
+def test_a_space_in_the_wrong_place_is_almost_right():
+    from app.course.answers import check_es
+    assert check_es("unte", ["un té"])["verdict"] == check_es("denada", ["de nada"])["verdict"] == "almost"
+    assert check_es("un pan", ["un té"])["verdict"] == "wrong"
+
+
+def test_the_recogniser_is_told_what_may_be_said():
+    start = content.unit("es-05").mission.turns[0]
+    hint = exercises.may_be_said(start)
+    assert hint.startswith(start.reply) and "té" in hint and "agua" in hint and "=" not in hint and "|" not in hint
 
 
 def test_a_name_is_left_for_the_learner():
@@ -650,7 +670,7 @@ def test_lesson_and_completion_flow(client):
     r = client.post("/api/learn/complete", json={"item": "es-01/words1", "correct": 20, "total": 20})
     assert r.json()["cards_added"] == 0
     unit = client.get("/api/learn/unit/es-01").json()
-    assert unit["lessons"][0] == {"id": "words1", "title": "Say your name", "done": True, "best": 1.0}
+    assert unit["lessons"][0] == {"id": "words1", "title": "Say your name", "done": True, "best": 1.0, "skipped": False}
     assert unit["done"] == 1
     course = client.get("/api/learn/course?lang=es").json()
     assert course["recommended"]["lesson"] == "words2"
@@ -906,7 +926,7 @@ def test_a_mission_turn_is_heard_or_read(client, monkeypatch):
     assert client.post(url, params={"text": "Un café con leche"}).json() == {"heard": "Un café con leche", "go": "no-milk"}
     assert client.post(url, params={"text": "banana"}).json()["go"] is None
 
-    async def says(audio, lang):
+    async def says(audio, lang, hint=''):
         assert (audio, lang) == (b"wav", "es")
         return " Quiero agua. "
 

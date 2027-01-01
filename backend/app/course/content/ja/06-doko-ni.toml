@@ -59,6 +59,7 @@ term = "あります"
 meaning = "there is, to be (things)"
 example = "かばんに 本が あります。"
 example_en = "There's a book in the bag."
+form = "The polite form, as with all verbs ending in ます. It is for things; for people and animals use the next word."
 accept = ["ある"]
 
 [[words]]

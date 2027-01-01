@@ -11,6 +11,7 @@ meaning = "I like (it)"
 accept = ["a mí me gusta"]
 example = "Me gusta el café con leche."
 example_en = "I like coffee with milk."
+form = "The form for one thing you like: it says *it pleases me*. For several things it is *me gustan*, later in this unit."
 
 [[words]]
 term = "¿te gusta?"
@@ -18,6 +19,7 @@ meaning = "do you like (it)?"
 accept = ["¿a ti te gusta?", "¿le gusta?"]
 example = "¿Te gusta el té?"
 example_en = "Do you like tea?"
+form = "*Te* is for a friend. To be formal, ask *¿Le gusta?* *Le* comes later in this unit."
 
 [[words]]
 term = "la música"
@@ -55,6 +57,7 @@ term = "cocinar"
 meaning = "to cook"
 example = "Mi padre cocina muy bien."
 example_en = "My father cooks very well."
+form = "In the example, *cocina* is the *he* or *she* form."
 
 [[words]]
 term = "viajar"
@@ -73,6 +76,7 @@ term = "correr"
 meaning = "to run"
 example = "Corro en el parque."
 example_en = "I run in the park."
+form = "In the example, *corro* is the *I* form."
 
 [[words]]
 term = "tampoco"
