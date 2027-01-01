@@ -11,12 +11,14 @@ meaning = "to wake up"
 accept = ["despertar"]
 example = "Me despierto a las seis."
 example_en = "I wake up at six."
+form = "In the example, *me despierto* is the *I* form. Later in this unit you'll see why *se* becomes *me* and the *e* becomes *ie*."
 
 [[words]]
 term = "levantarse"
 meaning = "to get up"
 example = "Mi padre se levanta a las cinco."
 example_en = "My father gets up at five."
+form = "In the example, *se levanta* is the *he* or *she* form, which is also the formal *you*."
 
 [[words]]
 term = "ducharse"
@@ -24,6 +26,7 @@ meaning = "to take a shower"
 accept = ["bañarse", "darse una ducha", "tomar una ducha"]
 example = "Me ducho por la mañana."
 example_en = "I take a shower in the morning."
+form = "In the example, *me ducho* is the *I* form."
 note = "In Mexico and many other countries people say *bañarse*, also for a shower."
 es_ES = { note = "" }
 
@@ -33,6 +36,7 @@ meaning = "to brush your teeth"
 accept = ["cepillarse los dientes"]
 example = "Me lavo los dientes por la noche."
 example_en = "I brush my teeth at night."
+form = "In the example, *me lavo* is the *I* form."
 
 [[words]]
 term = "temprano"
@@ -47,6 +51,7 @@ meaning = "to go to bed"
 accept = ["irse a la cama", "ir a la cama", "irse a dormir"]
 example = "Me acuesto a las once."
 example_en = "I go to bed at eleven."
+form = "In the example, *me acuesto* is the *I* form: the *o* becomes *ue*."
 
 [[words]]
 term = "empezar"
@@ -54,6 +59,7 @@ meaning = "to start, to begin"
 accept = ["comenzar", "iniciar"]
 example = "Mi trabajo empieza a las nueve."
 example_en = "My job starts at nine."
+form = "In the example, *empieza* is the *he*, *she* or *it* form. You'll see why the *e* becomes *ie* later in this unit."
 
 [[words]]
 term = "volver"
@@ -61,6 +67,7 @@ meaning = "to come back, to return"
 accept = ["regresar"]
 example = "Vuelvo a casa a las seis."
 example_en = "I come back home at six."
+form = "In the example, *vuelvo* is the *I* form. You'll see why the *o* becomes *ue* later in this unit."
 
 [[words]]
 term = "poder"

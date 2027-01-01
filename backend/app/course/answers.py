@@ -107,6 +107,9 @@ def check_es(answer: str, accepted: list[str]) -> dict:
                 note = "Remember the ñ: " + ", ".join(w for w in n.split() if "ñ" in w)
             return {"verdict": "almost", "expected": a, "note": note}
     for a, n in zip(accepted, norms):
+        if _strip_accents(given).replace(" ", "") == _strip_accents(n).replace(" ", ""):
+            return {"verdict": "almost", "expected": a, "note": "Watch the spaces between the words."}
+    for a, n in zip(accepted, norms):
         if len(n) >= 6 and _levenshtein(_strip_accents(given), _strip_accents(n), 1) <= 1:
             return {"verdict": "almost", "expected": a, "note": "Small typo - check the spelling."}
     return {"verdict": "wrong", "expected": accepted[0], "note": ""}

@@ -36,18 +36,21 @@ term = "hace"
 meaning = "ago (hace + a time)"
 example = "Comí hace una hora."
 example_en = "I ate an hour ago."
+form = "One fixed word here: it stays *hace* whoever did it, and however long ago it was."
 
 [[words]]
 term = "llegar"
 meaning = "to arrive"
 example = "Mi hermano llegó ayer de México."
 example_en = "My brother arrived from Mexico yesterday."
+form = "In the example, *llegó* is the past: *he* or *she* arrived. It is also the formal *you*. You'll learn the past later in this unit."
 
 [[words]]
 term = "comprar"
 meaning = "to buy"
 example = "Ayer compré pan y leche."
 example_en = "Yesterday I bought bread and milk."
+form = "In the example, *compré* is the past, in the *I* form. You'll learn it later in this unit."
 
 [[words]]
 term = "terminar"
@@ -55,6 +58,7 @@ meaning = "to finish"
 accept = ["acabar", "finalizar"]
 example = "¿Terminaste el trabajo?"
 example_en = "Did you finish the work?"
+form = "In the example, *terminaste* is the past, in the *you* form for a friend. To be formal, ask *¿Terminó…?* You'll learn it later in this unit."
 es_ES = { example = "¿Terminaste el trabajo ayer?", example_en = "Did you finish the work yesterday?" }
 
 [[words]]
@@ -62,18 +66,21 @@ term = "conocer"
 meaning = "to meet (for the first time)"
 example = "Ayer conocí a tu hermano."
 example_en = "Yesterday I met your brother."
+form = "In the example, *conocí* is the past, in the *I* form."
 
 [[words]]
 term = "escribir"
 meaning = "to write"
 example = "Le escribí un correo a mi madre."
 example_en = "I wrote an email to my mother."
+form = "In the example, *escribí* is the past, in the *I* form."
 
 [[words]]
 term = "recibir"
 meaning = "to receive, to get"
 example = "Recibí tu correo, gracias."
 example_en = "I got your email, thanks."
+form = "In the example, *recibí* is the past, in the *I* form."
 es_ES = { example = "Ayer recibí tu correo, gracias.", example_en = "I got your email yesterday, thanks." }
 
 [[words]]

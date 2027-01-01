@@ -35,6 +35,7 @@ meaning = "we are (who we are, where we're from)"
 accept = ["nosotros somos", "nosotras somos"]
 example = "Somos de Colombia."
 example_en = "We're from Colombia."
+form = "The *we* form of *ser*, to be. You'll learn the *we* form of other verbs later in this unit."
 
 [[words]]
 term = "tenemos"
@@ -42,6 +43,7 @@ meaning = "we have"
 accept = ["nosotros tenemos", "nosotras tenemos"]
 example = "Tenemos dos hijos."
 example_en = "We have two children."
+form = "The *we* form of *tener*, to have. You'll learn the *we* form of other verbs later in this unit."
 
 [[words]]
 term = "juntos"

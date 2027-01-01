@@ -80,9 +80,40 @@ export default function LearnPage() {
   const [error, setError] = useState<string | null>(null);
   const [round, setRound] = useState(0); // reloads the course after a choice
 
+  const [skipped, setSkipped] = useState<{ title: string; ids: string[]; lesson?: string } | null>(null); // just now
+
+  /** Pass over a lesson, or all that is left of some units or kana sets; `on` false brings it back. */
+  async function skip(ids: string[], on: boolean, lesson?: string, title?: string) {
+    setError(null);
+    try {
+      for (const id of ids) {
+        const node = course?.path.find((n) => n.id === id);
+        if (on && node && node.done === node.total) continue; // a finished kana set beside the one they skip
+        const resp = await api("/api/learn/skip", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lang, id, lesson, on }),
+        });
+        if (!resp.ok) throw new Error();
+      }
+      const resp = await api(`/api/learn/course?lang=${lang}&tz=${timeZone()}`);
+      if (!resp.ok) throw new Error();
+      setCourse(await resp.json());
+      setSkipped(on && title ? { title, ids, lesson } : null);
+    } catch {
+      setError("That wasn't saved. Check your connection and try again.");
+    }
+  }
+
+  function skipNext() {
+    const next = course?.recommended;
+    if (next) skip([next.id], true, next.type === "unit" ? next.lesson : undefined, next.type === "unit" ? next.lesson_title : next.title);
+  }
+
   useEffect(() => {
     let live = true; // a slower, older answer must not replace a newer one
     setCourse(null);
+    setSkipped(null);
     setError(null);
     api(`/api/learn/course?lang=${lang}&tz=${timeZone()}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -103,6 +134,7 @@ export default function LearnPage() {
   const started = course?.path.some((n) => n.done > 0 || n.known) ?? false;
   const askRomaji = lang === "ja" && course !== null && !started && romaji === null;
   const way = course ? legs(course.path) : [];
+  const units = course?.path.filter((n) => n.type === "unit").length ?? 0;
   const region = course?.variants.find((v) => v.code === course.variant)?.region;
 
   return (
@@ -136,7 +168,17 @@ export default function LearnPage() {
 
             {/* With enough of them due the cards are the warm-up; else they follow the lesson. */}
             {cards && warmUp(cards) && <CardsPanel cards={cards} lang={lang} />}
-            <UpNext course={course} lang={lang} />
+            <UpNext course={course} lang={lang} onSkip={skipNext} />
+            <p className="skipped-now" role="status">
+              {skipped && (
+                <>
+                  Skipped: {skipped.title}.{" "}
+                  <button className="linklike" onClick={() => skip(skipped.ids, false, skipped.lesson)}>
+                    Bring it back
+                  </button>
+                </>
+              )}
+            </p>
             {cards && !warmUp(cards) && <CardsPanel cards={cards} lang={lang} />}
 
             <nav className="side-trips" aria-label="More practice">
@@ -184,24 +226,46 @@ export default function LearnPage() {
 
             <GoalSection key={lang} course={course} lang={lang} />
 
-            {way.map((leg) => {
+            {way.map((leg, i) => {
               const spots = leg.groups.map((g) => spotOf(g));
               const open = spots.filter((x) => x.at).length;
               const known = spots.filter((x) => x.known).length;
+              const numbers = leg.groups.flatMap((g) => (g.kind === "unit" ? [g.node.order] : []));
               const Way = lang === "es" ? Street : RailLine;
               return (
                 <section key={leg.level || "kana"} className="leg" aria-labelledby={`leg-${leg.level || "kana"}`}>
                   <div className="leg-head">
                     <h2 id={`leg-${leg.level || "kana"}`}>
-                      {lang === "es" ? `Calle ${leg.level}` : `${leg.level} Line`}
+                      {numbers.length > 0 && `Units ${numbers[0]} to ${numbers[numbers.length - 1]}`}
                     </h2>
                     <span>
-                      {open} of {spots.length} {lang === "es" ? "homes open" : "stations stamped"}
+                      {open} of {spots.length} finished
                       {known > 0 && `, ${known} known`}
                     </span>
-                    {LEVEL_NAMES[leg.level] && <p>{LEVEL_NAMES[leg.level]}</p>}
+                    <p>
+                      {lang === "es" ? `Calle ${leg.level}` : `${leg.level} Line`}
+                      {LEVEL_NAMES[leg.level] && ` · ${LEVEL_NAMES[leg.level]}`}
+                    </p>
                   </div>
-                  <Way groups={leg.groups} nextId={course.recommended?.id} />
+                  {i === 0 && (
+                    <details className="way-help" open={!course.path.some((n) => n.stamped_at)}>
+                      <summary>{lang === "es" ? "How this street works" : "How this line works"}</summary>
+                      {lang === "es" ? (
+                        <p>
+                          <b>Each house is a unit.</b> The aim is to go through all {units} of them in order, from unit 1: each one
+                          builds on those before it. Tap a house to see its lessons, and finish them to open its shutters. If you
+                          already know what&apos;s in one, you can skip it.
+                        </p>
+                      ) : (
+                        <p>
+                          <b>Each station is a unit</b>, after two that teach the letters. The aim is to go through all of them in
+                          order, from the top to unit {units}: each one builds on those before it. Tap a station to see its lessons,
+                          and finish them to get its stamp. If you already know what&apos;s in one, you can skip it.
+                        </p>
+                      )}
+                    </details>
+                  )}
+                  <Way groups={leg.groups} nextId={course.recommended?.id} onSkip={skip} />
                 </section>
               );
             })}

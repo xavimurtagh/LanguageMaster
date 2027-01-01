@@ -15,7 +15,9 @@ WEAK_MIN_COUNT = 2  # one slip is noise; a weak sound recurs
 async def assess(
     audio: bytes, text: str, lang: LanguageConfig, stt: STTProvider, recognizer
 ) -> Assessment:
-    heard = await stt.transcribe(audio, lang.stt_code)
+    # Alone, "un té" is written "unte" and "un pan" something worse. In Japanese a hint would hide the long
+    # vowels and small っ that only this transcript shows.
+    heard = await stt.transcribe(audio, lang.stt_code, hint=text.strip(" …") if lang.code == "es" else "")
     if lang.code == "es":
         distincion = lang.variant == "es-ES"  # Spain: θ in "gracias"; either is accepted
         phones = None

@@ -42,11 +42,11 @@ class FasterWhisperSTT:
     def __init__(self, settings: Settings) -> None:
         self._model = load_model(settings)
 
-    async def transcribe(self, audio: bytes, language: str) -> str:
-        return await asyncio.to_thread(self._transcribe_sync, audio, language)
+    async def transcribe(self, audio: bytes, language: str, hint: str = "") -> str:
+        return await asyncio.to_thread(self._transcribe_sync, audio, language, hint)
 
-    def _transcribe_sync(self, audio: bytes, language: str) -> str:
+    def _transcribe_sync(self, audio: bytes, language: str, hint: str) -> str:
         segments, _info = self._model.transcribe(
-            io.BytesIO(audio), language=language, vad_filter=True
+            io.BytesIO(audio), language=language, vad_filter=True, hotwords=hint or None
         )
         return " ".join(seg.text.strip() for seg in segments).strip()

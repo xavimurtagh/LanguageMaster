@@ -77,6 +77,7 @@ reading = "おもう"
 meaning = "to think"
 example = "わたしも そう 思う。"
 example_en = "I think so too."
+form = "The plain form, for friends and family, and the one in dictionaries. The polite form is 思います."
 accept = ["思います", "かんがえる", "かんがえます"]
 
 [[words]]
@@ -85,6 +86,7 @@ reading = "くる"
 meaning = "to come"
 example = "ケンも パーティーに 来る？"
 example_en = "Is Ken coming to the party too?"
+form = "The plain form, for friends and family, and the one in dictionaries. The polite form is きます."
 accept = ["来ます"]
 
 [[words]]

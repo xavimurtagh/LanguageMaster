@@ -110,6 +110,9 @@ def _understood(target: list[str], heard_text: str) -> set[int]:
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
             found.update(range(i1, i2))
+        elif op == "replace" and i2 - i1 != j2 - j1 and difflib.SequenceMatcher(
+                None, "".join(tgt[i1:i2]), "".join(heard[j1:j2])).ratio() >= 0.9:
+            found.update(range(i1, i2))  # the same sounds, cut into words elsewhere: "unte" is "un té"
         elif op == "replace":
             for k, i in enumerate(range(i1, i2)):
                 j = j1 + k

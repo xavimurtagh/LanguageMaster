@@ -160,6 +160,13 @@ CREATE TABLE IF NOT EXISTS known_items (
     item TEXT NOT NULL,                -- "es-01", "h3"
     PRIMARY KEY (user_id, language, item)
 );
+-- Lessons the learner chose to pass over; they stay open and can be brought back.
+CREATE TABLE IF NOT EXISTS skipped (
+    user_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    item TEXT NOT NULL,                -- "es-05/words1", "kana/h3"
+    PRIMARY KEY (user_id, language, item)
+);
 CREATE INDEX IF NOT EXISTS idx_lessons_user ON lessons (user_id, language, item);
 CREATE INDEX IF NOT EXISTS idx_turns_user ON turns (user_id, language, id);
 CREATE TABLE IF NOT EXISTS decks (
@@ -193,11 +200,12 @@ _MIGRATIONS = [
     "ALTER TABLE cards ADD COLUMN phrase_at TEXT",  # when it was first met
     "ALTER TABLE course_settings ADD COLUMN pace TEXT",
     "ALTER TABLE cards ADD COLUMN given_at TEXT",  # when the course gave it, a few a day (see Store.give)
+    "ALTER TABLE course_settings ADD COLUMN placed_at TEXT",  # when they last chose where to start
 ]
 
 _USER_TABLES = [
     "profiles", "turns", "cards", "reviews", "texts", "missions", "level_history", "pron_attempts",
-    "lessons", "listens", "course_settings", "known_items", "decks",
+    "lessons", "listens", "course_settings", "known_items", "skipped", "decks",
 ]
 
 # Imported cards due now, let in per day: new ones, and ones Anki had already taught. A deck
@@ -990,13 +998,38 @@ class Store:
         return {r["item"] for r in rows}
 
     def set_known_items(self, user_id: str, language: str, items: list[str]) -> None:
-        """Replaces them: the last placement counts."""
+        """Replaces them: the last placement counts, and what was skipped before it is forgotten."""
         with self._conn() as conn:
+            now = _now_iso()
+            conn.execute(
+                """INSERT INTO course_settings (user_id, language, placed_at, updated_at) VALUES (?,?,?,?)
+                   ON CONFLICT(user_id, language) DO UPDATE SET placed_at=excluded.placed_at""",
+                (user_id, language, now, now),
+            )
+            conn.execute("DELETE FROM skipped WHERE user_id=? AND language=?", (user_id, language))
             conn.execute("DELETE FROM known_items WHERE user_id=? AND language=?", (user_id, language))
             conn.executemany(
                 "INSERT INTO known_items (user_id, language, item) VALUES (?,?,?)",
                 [(user_id, language, i) for i in dict.fromkeys(items)],
             )
+
+    def placed_at(self, user_id: str, language: str) -> str | None:
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT placed_at FROM course_settings WHERE user_id=? AND language=?", (user_id, language)
+            ).fetchone()
+        return row["placed_at"] if row else None
+
+    def skipped(self, user_id: str, language: str) -> set[str]:
+        with self._conn() as conn:
+            rows = conn.execute("SELECT item FROM skipped WHERE user_id=? AND language=?", (user_id, language))
+            return {r["item"] for r in rows}
+
+    def set_skipped(self, user_id: str, language: str, items: list[str], on: bool) -> None:
+        sql = ("INSERT OR IGNORE INTO skipped (user_id, language, item) VALUES (?,?,?)" if on
+               else "DELETE FROM skipped WHERE user_id=? AND language=? AND item=?")
+        with self._conn() as conn:
+            conn.executemany(sql, [(user_id, language, i) for i in items])
 
     def practised_days(
         self, user_id: str, language: str, tz_offset_minutes: int = 0, days: int = 7,

@@ -6,7 +6,7 @@ the practice page for rr and the grammar page. Merge it into your branch before 
 project; without any, push your branch, tell the owner, and open no pull request. Short rules for every chat are in `CLAUDE.md`.
 
 ## Now
-1. **The test hasn't started.** The owner found the five-person test (`METHOD_TEST.md`) hard to get done, so there is a short one: three people on
+1. **The test has begun** (1 Jan 2027: the owner on an iPhone, and some testers; no score sheets yet). The owner found the five-person test (`METHOD_TEST.md`) hard to get done, so there is a short one: three people on
    their own phones, by link (`PHONE_TEST.md`). The owner tries it alone first. Ask for the score sheet and decide with the table in that guide. Don't
    convert units 6–18 before that.
 2. **A separate chat checks the language** of both courses (`CONTENT_REVIEW.md`; results in `docs/review/`).
@@ -34,7 +34,20 @@ project; without any, push your branch, tell the owner, and open no pull request
    started. **Rehearsed on 1 Jan 2027** with the real voices at phone size, from a tester's link to the end of unit 5: the speak button was below the edge of the
    screen in the café conversation, and the end of a lesson sent testers to the cards (`tester_page.cards_today` now keeps them in their unit). **Open:** the coach marked
    about 1 word in 6 yellow in unit 5's lines when the app's own voices said them (33 of 204), nearly always a sound the recogniser dropped. Ask the owner whether
-   their own well-said words turn yellow before changing it. **Not tried yet:** a real phone, the real tunnel, Windows.
+   their own well-said words turn yellow before changing it.
+   **Tried on 1 Jan 2027** by the owner: Windows, the real tunnel and an iPhone work, and it looks and sounds good there. Fixed the same day, from their notes and the testers':
+   - *"That was too short to hear"* (iPhone, unit 5): a tap slower than 0.35 s counted as holding, and a finger's knock as speech, so the recording ended before the
+     words (`useRecorder.ts`, `HoldToTalk.tsx`; `e2e/mic.js`). **The fix hasn't been on a real iPhone yet.**
+   - *"un té" heard as "unte":* the recogniser now gets the words that may come (`exercises.may_be_said`; in the coach, the Spanish line itself), and a space in the
+     wrong place no longer counts (`exercises.fits`, `coach._understood`, `answers.check_es`). Said alone by computer voices, "un té" came out wrong nearly every time; with the hint, 3 of 4 voices were understood. The hint
+     didn't make it hear words that weren't said. Not in Japanese: there it would hide a missing long vowel or small っ.
+   - *Verb forms:* a card says which form it is, the formal one, and the unit that covers it (`form` in the TOML). No native has read these 64 notes. Add `form` when a drafted unit opens:
+     `tests/test_choices.py` asks for it.
+   - *Wrong answers* are of the same kind as the right one, met ones first (`course/choices.py`). Two that could both be right never stand together.
+   - *The street* wasn't understood: it now says that each house is a unit and the aim is to go through them all from unit 1, and every house and station carries "Unit 1", "Unit 2".
+   - *Skipping:* a lesson or a whole house or station, and back (`PUT /api/learn/skip`, table `skipped`). "Next" goes on after the last lesson done, not from the start.
+   - *Cards:* after a hint, Hard is the highlighted grade and a line says why.
+   The speed of speech as people progress, and "También, ¿con leche?" sounding like a statement, are with the voice chat.
 8. **The pronunciation part gets a chat of its own:** the brief and the prompt are in `SOUNDS.md`. Leave the Sounds page, `backend/app/pronunciation/`,
    `drafts/es/sounds.toml` and the choice of a new Latin American voice to it. **The page for rr is built and hidden:** `LM_SOUNDS=true`, or
    `learner_test.py --sounds`, shows it. The owner tries it for three days before the other 14 sounds are built.
@@ -126,7 +139,7 @@ project; without any, push your branch, tell the owner, and open no pull request
 
 ## How to add content (the cheap, high-value work)
 - Copy an existing unit TOML. Each unit has:
-  - 12 words (Japanese words with kanji need `reading`; `accept` lists other right answers to the English; `note` says how other regions say it)
+  - 12 words (Japanese words with kanji need `reading`; `accept` lists other right answers to the English; `note` says how other regions say it; `form` says which form a verb is in, see `tests/test_choices.py`)
   - 2 grammar points, each with 2–3 gap-fills that have **exactly one** correct option
   - 5 phrases (with `accept` alternatives; Japanese also needs `tokens`)
   - a 4-line dialogue (lines 2 and 4 are the learner's lines)

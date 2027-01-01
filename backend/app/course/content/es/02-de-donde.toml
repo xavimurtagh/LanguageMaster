@@ -11,6 +11,7 @@ meaning = "I am"
 accept = ["yo soy"]
 example = "Soy de Colombia."
 example_en = "I'm from Colombia."
+form = "The *I* form of *ser*, to be. The forms for *you*, *he* and *she* come next; *we* and *they* wait until unit 19."
 
 [[words]]
 term = "eres"
@@ -18,6 +19,7 @@ meaning = "you are"
 accept = ["tú eres"]
 example = "¿Eres de México?"
 example_en = "Are you from Mexico?"
+form = "The *you* form of *ser*, for a friend. The formal *you* (*usted*) takes *es*, the next word."
 note = "In Argentina, Uruguay and much of Central America, friends say *vos sos* instead of *tú eres*."
 es_ES = { note = "" }
 
@@ -27,6 +29,7 @@ meaning = "he/she is, it is"
 accept = ["él es", "ella es"]
 example = "Ella es de Chile."
 example_en = "She's from Chile."
+form = "The form of *ser* for *he*, *she* and *it*, and for the formal *you*: *¿Usted es de Chile?*"
 
 [[words]]
 term = "de"
