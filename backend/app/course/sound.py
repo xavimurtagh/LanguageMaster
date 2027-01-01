@@ -24,7 +24,7 @@ from app.languages import LanguageConfig
 
 _locks: dict[str, asyncio.Lock] = {}
 _latest: dict[Path, bytes] = {}
-_VOICE_VERSION = 7  # goes up when the same text is said better, so old audio isn't served
+_VOICE_VERSION = 8  # goes up when the same text is said better, so old audio isn't served
 _TRACK_VERSION = 1  # the same for how lines become a talk
 
 NATURAL = 1.0

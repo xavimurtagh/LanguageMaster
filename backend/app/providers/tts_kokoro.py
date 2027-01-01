@@ -6,6 +6,7 @@ import struct
 import threading
 import wave
 from dataclasses import replace
+from fractions import Fraction
 
 from app.config import Settings
 from app.languages import LANGUAGES, LanguageConfig
@@ -48,6 +49,34 @@ def after_the_pause(samples, sample_rate: int, speed: float = 1.0):
     if pause is None or pause * _FRAME_S > _PAUSE_BY_S / speed:
         return None
     return samples[max(0, start - 3) * frame:]  # keep 30 ms, so the first sound isn't clipped
+
+
+# A word alone comes out clearer said at normal speed and slowed down after: asked to speak slowly,
+# the voice puts a vowel in front ("pan" as "el pan"). Sentences don't need it (docs/SOUNDS.md).
+_ONE_WORD = re.compile(r"\W*\w+\W*")
+
+
+def slowed(samples, sample_rate: int, speed: float):
+    """The same recording, longer, at the same pitch (speed 0.5 to 1)."""
+    import av  # [speech] extra
+    import numpy as np
+
+    graph = av.filter.Graph()
+    source = graph.add_abuffer(format="flt", sample_rate=sample_rate, layout="mono", time_base=Fraction(1, sample_rate))
+    steps = [source, graph.add("atempo", f"{speed:.4f}"), graph.add("abuffersink")]
+    for a, b in zip(steps, steps[1:]):
+        a.link_to(b)
+    graph.configure()
+    frame = av.AudioFrame.from_ndarray(np.asarray(samples, dtype=np.float32).reshape(1, -1), format="flt", layout="mono")
+    frame.sample_rate, frame.pts = sample_rate, 0
+    source.push(frame)
+    source.push(None)
+    out = []
+    while True:
+        try:
+            out.append(steps[-1].pull().to_ndarray().reshape(-1))
+        except (av.error.EOFError, av.error.BlockingIOError):
+            return np.concatenate(out) if out else np.zeros(0, dtype=np.float32)
 
 
 def deeper_or_higher(wav: bytes, pitch: float) -> bytes:
@@ -119,6 +148,9 @@ class KokoroTTS:
         else:
             is_phonemes = False
 
+        if lang.code == "es" and 0.5 <= speed < 1 and _ONE_WORD.fullmatch(text):
+            return self._slow_word(text, lang, speed)
+
         def say(what: str):
             with self._lock:  # one ONNX run at a time; it already uses every core
                 return self._kokoro.create(
@@ -132,3 +164,9 @@ class KokoroTTS:
                 return pcm_float_to_wav(phrase, sample_rate)
         samples, sample_rate = say(text)
         return pcm_float_to_wav(samples, sample_rate)
+
+    def _slow_word(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
+        with wave.open(io.BytesIO(self._synthesize_sync(text, lang, 1.0))) as w:
+            rate, pcm = w.getframerate(), w.readframes(w.getnframes())
+        samples = [i / 32767 for (i,) in struct.iter_unpack("<h", pcm)]
+        return pcm_float_to_wav(slowed(samples, rate, speed), rate)
