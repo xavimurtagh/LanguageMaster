@@ -103,7 +103,8 @@ is in `drafts/es/plan/grammar.toml`.
 - **Sound cards:** how the mouth makes it, the nearest English sound, a memory hook, and word pairs that differ only there (*pero, perro*).
   They appear the first time a word needs one, and when the coach hears that sound go wrong.
 - **What's written, what you hear:** *para allá* becomes *pa'llá*. One at a time, from A2.
-- **Speed:** slow voices are for the first hearing only. From unit 5, natural speed first; from B2, news speed, noise and bad phone lines.
+- **Speed:** slow voices are for the first hearing only. From unit 5, natural speed first; from B2, news speed, noise and bad phone lines. **Built on 1 Jan 2027** (`PACE` in
+  `course/api.py`): a little slow in units 1–4, natural from unit 5, a little quicker from unit 10.
 - **Accents:** Latin America or Spain as the home accent, as now. From B1, one new accent an episode, only to understand.
 
 ### People and places
