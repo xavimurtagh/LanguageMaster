@@ -176,6 +176,17 @@ pairs = [
 ]
 line = "El perro rojo corre rápido."
 line_en = "The red dog runs fast."
+promise = "This one takes most people weeks, a minute a day. People understand you meanwhile, and some native speakers never roll it."
+# The Latin American voices make the two words of a pair more different than Spain's do (docs/SOUNDS.md).
+accent = "es-419"
+frames = ["La palabra es {}.", "Ahora digo {}."]
+steps = [
+  { title = "The quick r", how = "One light tap, just behind your top teeth. Say \"pot o' tea\" fast, the American way: that is almost para ti. The rolling rr is made in the same place.", words = [["para ti", "for you"], ["pero", "but"], ["cara", "face"]] },
+  { title = "Whisper it", how = "Tongue loose, no voice yet. Whisper tr… tr… and let out more and more air, until the tip starts to shake by itself. Then try the words.", say = "tr… tr… tr…", words = [["tres", "three"], ["cuatro", "four"], ["otro", "other"], ["padre", "father"]] },
+  { title = "Hold it", how = "Whisper the tr once more and keep it going as long as your breath lasts. Once it runs, switch your voice on, like a toy car.", say = "trrrrr" },
+  { title = "Between vowels", how = "Keep the air coming straight through the word. If it stops, go back to trrr and start again from there.", words = [["arroz", "rice"], ["perro", "dog"], ["correr", "to run"]] },
+  { title = "At the start", how = "An r that opens a word rolls too. Put your tongue up first, then blow.", words = [["rojo", "red"], ["rápido", "fast"], ["Roma", "Rome"]] },
+]
 
 [[sounds]]
 id = "es-n-j"

@@ -232,7 +232,7 @@ def _everything(variant):
     for story in content.stories("es", variant):
         yield from ((story.id, t) for t in (*(p.text for p in story.panels), story.turn.text, story.turn.reply))
     for card in content.sounds("es", variant):
-        yield from ((card.id, t) for t in (*(w for w, _ in card.words), card.line))
+        yield from ((card.id, t) for t in (*(w for w, _ in card.words), *(w for s in card.steps for w, _ in s.words), card.line))
 
 
 @pytest.mark.parametrize("variant,foreign", [(SPAIN, LATAM_ONLY), (LATAM, SPAIN_ONLY)])
@@ -279,6 +279,7 @@ def test_a_native_reader_gets_every_line_of_the_drafts():
         data = tomllib.loads(path.read_text("utf-8"))
         for card in data.get("sounds", ()):
             del card["phones"]  # for the pronunciation coach
+            card.pop("accent", None)  # which voices say it
         for sentence in data.get("sentences", ()):
             del sentence["family"]  # a name for us; its title is on the sheet
         assert not [t for t in strings(data) if t not in page], path.name

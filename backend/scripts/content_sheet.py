@@ -44,7 +44,8 @@ TAUGHT = {
     "Reply": ("text",),
     "PhraseSet": ("title",),
     "PhraseCard": ("text",),
-    "SoundCard": ("spelled", "line"),
+    "SoundCard": ("spelled", "line", "frames"),
+    "SoundStep": ("say",),
     "SoundPair": ("a", "b"),
     "Sentence": ("text", "accept"),
     "Family": ("title",),
@@ -72,7 +73,8 @@ ENGLISH = {
     "Reply": ("en",),
     "PhraseSet": ("title_en",),
     "PhraseCard": ("en", "cue", "note"),
-    "SoundCard": ("title", "like", "how", "hook", "line_en"),
+    "SoundCard": ("title", "like", "how", "hook", "line_en", "promise"),
+    "SoundStep": ("title", "how"),
     "SoundPair": ("a_en", "b_en"),
     "Sentence": ("en", "when"),
     "Family": ("title_en", "note"),
@@ -109,7 +111,7 @@ def lines(item: BaseModel, where: str, meaning: bool) -> list[str]:
     if meaning:
         for field in ENGLISH.get(kind, ()):
             add(field, getattr(item, field))
-    for pairs in {"Grammar": ("examples",), "SoundCard": ("words",), "Sentence": ("new",), "PhraseCard": ("words", "swaps")}.get(kind, ()):
+    for pairs in {"Grammar": ("examples",), "SoundCard": ("words",), "SoundStep": ("words",), "Sentence": ("new",), "PhraseCard": ("words", "swaps")}.get(kind, ()):
         for n, (text, english) in enumerate(getattr(item, pairs)):
             if meaning or kind != "PhraseCard" or pairs == "swaps":  # word by word only says something with the English
                 out.append(f"{where}.{pairs}[{n}]: {text}" + (f"  = {english}" if meaning else ""))

@@ -106,7 +106,7 @@ off, so nothing here needs a graphics card or CUDA. For a phone, do steps 1 to 3
 - Windows only: Microsoft's
   [Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 
-**2. Get the code.** [Download the ZIP](https://github.com/xavimurtagh/LanguageMaster/archive/refs/heads/project/wonderful-turing-k6hea3.zip)
+**2. Get the code.** [Download the ZIP](https://github.com/xavimurtagh/LanguageMaster/archive/refs/heads/project/project-thread-wjag3z.zip)
 and unzip it into `C:\mono` on Windows (long folder names can break the install) or your home folder
 on a Mac.
 
@@ -189,6 +189,16 @@ After a while it prints an address that ends in `trycloudflare.com/es/`. Send it
 - **No microphone?** Open the link in Safari or Chrome itself, not inside WhatsApp or Instagram, and allow the microphone when asked.
 
 This route was rehearsed on Linux with a stand-in for Cloudflare. Nobody has tried it on a real phone or on Windows yet.
+
+### The Sounds page (for the owner, not for testers)
+The practice page for the rolling *rr* is hidden until it is switched on. Start the app with `--sounds`, and with `--phone` too if you want it there:
+
+```bat
+.venv\Scripts\python scripts\learner_test.py --sounds --phone
+```
+
+Open **Speak**, then **The rolling rr**. Use the same browser each day and not a private window, so that it remembers your step. Over the phone link the
+address is new each time you start the app, and the step is forgotten: tap *Next step* to get back to it.
 
 ### Kai, and what was tried
 **Kai on this laptop (optional, off by default).** Talk needs an AI model: a download of about 5 GB, and a

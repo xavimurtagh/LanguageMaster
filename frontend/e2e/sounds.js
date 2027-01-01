@@ -1,0 +1,37 @@
+// Sounds, from the drafts: the five parts of rr, the ears judged and the mouth not, the recording kept here. And that nobody sees it without them.
+const {chromium}=require('playwright');const [,,B,SP]=process.argv;let bad=0;const ok=(n,c)=>{console.log(c?'PASS':'FAIL',n);if(!c)bad++};const LIVE=B.replace('8768','8765');
+const runs=[[390,844,'light',1,'es-419'],[1280,800,'dark',1,'es-ES'],[320,640,'light',2,'es-419'],[320,640,'dark',1,'es-419']];
+(async()=>{const br=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',`--use-file-for-fake-audio-capture=${__dirname}/files/mic.wav`]});
+const one=async([w,h,scheme,zoom,variant])=>{const T=`${w}-${scheme}`;const c=await br.newContext({viewport:{width:w,height:h},colorScheme:scheme,permissions:['microphone']});const p=await c.newPage();p.setDefaultTimeout(12000);
+const errs=[],heard=[],sent=[];p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>{if(r.url().includes('/api/')&&r.status()>=400)errs.push(r.status()+' '+r.url())});p.on('request',r=>{if(r.method()!=='GET')sent.push(r.url())});
+await p.exposeFunction('heardIt',u=>heard.push(u));await p.addInitScript(()=>{const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.heardIt(this.src);return o.call(this)}});
+// on Speak the tab bar itself is too wide at 320 px with 200% text, with or without the sounds
+const look=async n=>{if(zoom>1)await p.addStyleTag({content:'html{font-size:200%!important}'});await p.waitForTimeout(150);const r=await p.evaluate(()=>{const wide=[...document.querySelectorAll('main *')].filter(e=>!e.closest('svg,.sr-only')&&e.getBoundingClientRect().right>innerWidth+1).slice(0,3).map(e=>e.className||e.tagName);const small=[...document.querySelectorAll('main button, main a')].filter(e=>e.offsetParent&&!e.closest('p')&&e.getBoundingClientRect().height<43.5).map(e=>e.textContent.slice(0,20));return{wide,small,page:document.documentElement.scrollWidth-innerWidth}});ok(`${T} ${n} fits ${r.wide} ${r.small}`,(r.page<=0||n==="speak")&&!r.wide.length&&!r.small.length);await p.screenshot({path:`${SP}/so-${T}-${n}.png`,fullPage:true})};
+const text=u=>new URL(u).searchParams.get('text');const tap=t=>p.click(`main button:has-text("${t}")`);const quiet=()=>p.waitForFunction(()=>!document.querySelector('.sound-play.on'));
+// without the drafts: no link, and the address says so
+await p.goto(`${LIVE}/es/speak/`);await p.waitForSelector('.drill');ok(`${T} no link to it`,await p.locator('.sound-tile').count()===0);await p.goto(`${LIVE}/es/sounds/`);await p.waitForSelector('text=Not ready yet');await look('closed');
+await p.goto(`${B}/es/speak/`);await p.request.put(`${B}/api/profile/variant`,{data:{lang:'es',variant}});await p.waitForSelector('.sound-tile');await look('speak');await p.click('.sound-tile');await p.waitForSelector('.mouth');ok(`${T} Speak stays the open tab`,(await p.innerText('.tabbar [aria-current=page]')).includes('Speak'));
+// 1 hear it
+await tap('One after the other');await quiet();ok(`${T} the pair, one after the other ${heard.map(text)}`,heard.map(text).join()==='pero,perro'&&heard.every(u=>new URL(u).searchParams.get('variant')==='es-419'&&new URL(u).searchParams.get('fast')));await look('1-hear');
+// 2 ears: two wrong, which is enough for today; then all right
+await tap('Next: Which one?');await p.waitForSelector('text=Six quick ones');ok(`${T} a new part has the focus`,await p.evaluate(()=>document.activeElement.tagName==='H2'&&scrollY===0));
+const round=async wrong=>{const asked=[];for(let i=0;i<6;i++){await p.waitForSelector(`text=${i+1} of 6`);await p.waitForTimeout(60);const u=heard.at(-1);asked.push(u);const said=text(u).toLowerCase().replace(/[.]/g,'').split(' ').at(-1);
+const names=await p.locator('.sound-options b').allInnerTexts();const at=names.indexOf(said);await p.locator('.sound-options button').nth(i<wrong?1-at:at).click();await p.waitForSelector(i<wrong?'text=It was':'text=Yes:');ok(`${T} ${said} is marked`,(await p.innerText('.option.right b'))===said&&await p.locator('.option.wrong').count()===(i<wrong?1:0));
+if(i===0&&wrong){const n=heard.length;await tap('This one, then the other');await quiet();ok(`${T} both to compare`,heard.slice(n).map(text).sort().join()==='pero,perro');await look('2-wrong')}
+await p.click(i<5?'text=Next one':'text=How did I do?')}return asked};
+await tap('Play the first one');const asked=await round(2);ok(`${T} words alone, then sentences, two voices`,asked.slice(0,2).every(u=>!text(u).includes(' '))&&asked.slice(2).every(u=>text(u).includes(' '))&&new Set(asked.map(u=>new URL(u).searchParams.get('voice'))).size===2);
+await p.waitForSelector('text=You heard 4 of 6');ok(`${T} too few: no push to go on`,await p.locator('text=Next: Make it').count()===0);await look('2-few');await tap('Finish for today');await p.waitForSelector('text=First day of practice');await look('enough');await tap('Go on anyway');await p.waitForSelector('.sound-step');
+await p.click('.sound-parts button >> nth=1');await tap('Play the first one');await round(0);await p.waitForSelector('text=You heard 6 of 6');await tap('Next: Make it');
+// 3 make it
+await p.waitForSelector('text=Step 1 of 5');await look('3-make');
+const record=async()=>{await p.click('.hold-btn');await p.waitForSelector('.talk-recording');await p.waitForTimeout(900);await p.click('.hold-btn');await p.waitForSelector('text=Got it.')};
+await p.click('.sound-words >> text=pero');await record();let n=heard.length;await tap('You');await quiet();ok(`${T} their own voice comes back`,heard.length===n+1&&heard.at(-1).startsWith('blob:'));n=heard.length;await tap('The voice, then you');await quiet();ok(`${T} the voice, then theirs`,heard.length===n+2&&text(heard[n])==='pero'&&heard[n+1].startsWith('blob:'));await look('3-recorded');
+ok(`${T} no verdict on what they said`,!await p.locator('.sound-say .right, .sound-say .wrong, .pron-result').count());
+await p.click('.sound-words >> text=cara');ok(`${T} another word starts without a recording`,await p.locator('text=Got it.').count()===0);
+await tap('Next step');await tap('Next step');await p.waitForSelector('text=Step 3 of 5');ok(`${T} a noise has no voice to copy`,!await p.locator('main button:has-text("The voice")').count());await look('3-noise');await p.reload();await p.click('.sound-parts button >> nth=2');await p.waitForSelector('text=Step 3 of 5');ok(`${T} the step is remembered`,true);
+// 4 and 5
+await tap('Next: In a line');await tap('The voice');await quiet();ok(`${T} the line`,text(heard.at(-1))==='El perro rojo corre rápido.');await look('4-line');await tap('Next: Hear yourself');n=heard.length;await tap('The voice');await quiet();ok(`${T} both words`,heard.slice(n).map(text).join()==='pero,perro');await record();await look('5-yourself');
+await p.route('**/api/audio*',r=>r.abort());await tap('Slower');await p.waitForSelector('main [role=alert]');ok(`${T} a lost sound is explained`,true);await p.unroute('**/api/audio*');
+await tap('Finish for today');await p.waitForSelector('text=Few people get this one in a day');await look('done');ok(`${T} the same day counts once`,(await p.innerText('.calm-end')).includes('First day'));
+ok(`${T} nothing recorded was sent ${sent}`,!sent.some(u=>/assess|transcribe|speak|sounds/.test(u)));ok(`${T} no errors ${errs.join('|')}`,!errs.length);await c.close()};
+await Promise.all(runs.map(r=>one(r).catch(e=>ok(`${r.slice(0,3)} ${e.message.split('\n').slice(0,4).join(' ')}`,false))));await br.close();process.exit(bad?1:0)})();

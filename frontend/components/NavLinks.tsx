@@ -33,7 +33,7 @@ function under(path: string, prefix: string): boolean {
 const TABS: { section: string; label: string; icon: IconName; also: string[] }[] = [
   { section: "/", label: "Learn", icon: "learn", also: ["/learn", "/talk", "/listen", "/phrasebook"] },
   { section: "/review", label: "Cards", icon: "review", also: ["/anki"] },
-  { section: "/speak", label: "Speak", icon: "speak", also: [] },
+  { section: "/speak", label: "Speak", icon: "speak", also: ["/sounds"] },
   { section: "/read", label: "Stories", icon: "story", also: [] },
   { section: "/progress", label: "Me", icon: "me", also: ["/onboarding", "/account", "/login", "/privacy"] },
 ];

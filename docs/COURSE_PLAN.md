@@ -217,7 +217,7 @@ Nothing here waits for a programmer to invent something; the content for steps 1
 | 4 | **Phrasebook page**, free, with sound. A reason to open the app before a trip. The page is built and stays hidden until its sentences are published | 2 |
 | 5 | **Listen**: built. It gets longer with every draft that is published | done |
 | 6 | **Units 23–32 and the 19 stories**, a few at a time | 1 and 2, ten drawings |
-| 6b | **Sounds**: a page for each sound, rr first ([SOUNDS.md](SOUNDS.md)). It gets a chat of its own and can start now | a clearer Latin American voice |
+| 6b | **Sounds**: a page for each sound, rr first ([SOUNDS.md](SOUNDS.md)). The page for rr is built and hidden; the owner tries it first | a clearer Latin American voice |
 | 7 | **The Kai trial**, as decided in FLUENCY.md | a rented graphics card |
 | 8 | **"Where are you stuck?"**, then **season 1** | 1, 7, more voices |
 | 9 | Grammar shelf, phrase cards, monthly "same question, one month later" | nothing |
@@ -250,7 +250,7 @@ cd backend
 
 - On Windows, write `.venv\Scripts\python` instead of `.venv/bin/python`.
 - **To try the drafts** on your own computer, start the server with `LM_DRAFTS=true` (never while testing with learners). Units and stories then show up in the app, and the
-  sentences and pack words in Review, and the phrasebook gets its card on the home page; pack talks and sound cards have no screen yet. Never set it on the real server.
+  sentences and pack words in Review, and the phrasebook gets its card on the home page; pack talks and 14 of the 15 sound cards have no screen yet. Never set it on the real server.
 - **Drafts obey the course's tests** (`tests/test_drafts.py`): the course, variant, story and sheet tests run on them too.
 - **Cards:** `app/course/phrases.py` the phrases with a picture, `deck.py` what else the course puts in and how each card is asked; `app/course/review.py` is its API; `store.give` hands
   out the day's new cards. Pack words and sentences unlock by `after`. A pack's talk still needs a screen.

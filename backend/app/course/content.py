@@ -464,6 +464,21 @@ class SoundPair(BaseModel):
     b_en: str
 
 
+class SoundStep(BaseModel):
+    """One thing for the mouth to try, and what to say with it. Days may pass before the next one."""
+
+    title: str
+    how: str
+    say: str = ""  # a noise to make, not a word: nobody says it for them
+    words: list[tuple[str, str]] = Field(default_factory=list)  # from easy to hard
+
+    @model_validator(mode="after")
+    def _has_something_to_say(self):
+        if not self.say and not self.words:
+            raise ValueError(f"nothing to say in {self.title!r}")
+        return self
+
+
 class SoundCard(Overridable):
     """One sound (or a habit, like running words together): how to make it, and words to try it in."""
 
@@ -479,6 +494,11 @@ class SoundCard(Overridable):
     pairs: list[SoundPair] = Field(default_factory=list)
     line: str  # a sentence full of it
     line_en: str
+    # The practice page shows only cards with steps (app/course/sounds.py).
+    promise: str = ""  # said first: how long it takes, and what that means for the learner
+    frames: list[str] = Field(default_factory=list)  # sentences that fit either word of a pair, at {}
+    steps: list[SoundStep] = Field(default_factory=list)
+    accent: str | None = None  # the variant whose voices say it, where the learner's own say it unclearly
 
 
 class KanaWord(BaseModel):
@@ -491,9 +511,9 @@ class KanaSetContent(BaseModel):
     words: list[KanaWord] = Field(default_factory=list)
 
 
-def _read(lang: str, pattern: str) -> list[dict]:
+def _read(lang: str, pattern: str, drafts: bool = False) -> list[dict]:
     """The course files that match, and the drafts too when they are being tried."""
-    folders = [CONTENT_DIR, DRAFTS_DIR] if settings.drafts else [CONTENT_DIR]
+    folders = [CONTENT_DIR, DRAFTS_DIR] if settings.drafts or drafts else [CONTENT_DIR]
     out = []
     for path in (p for folder in folders for p in sorted((folder / lang).glob(pattern))):
         with open(path, "rb") as f:
@@ -623,8 +643,15 @@ def sounds(lang: str, variant: str | None = None) -> tuple[SoundCard, ...]:
     """The sound cards of a course, in the order they are needed."""
     v = find_variant(lang, variant)
     others = tuple(o for o in variants(lang) if v and o.code != v.code)
-    cards = [SoundCard.model_validate(c) for data in _read(lang, "sounds.toml") for c in data["sounds"]]
+    cards = [SoundCard.model_validate(c) for data in _read(lang, "sounds.toml", settings.sounds) for c in data["sounds"]]
     return tuple(_resolve(cards, v, others) if v else cards)
+
+
+def sound_texts(card: SoundCard) -> list[str]:
+    """Everything a sound card may ask to hear."""
+    either = [w for p in card.pairs for w in (p.a, p.b)]
+    return [card.line, *either, *(f.format(w) for f in card.frames for w in either),
+            *(w for w, _ in card.words), *(w for s in card.steps for w, _ in s.words)]
 
 
 @made_once

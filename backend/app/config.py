@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     # Show what is written but not published yet (backend/drafts, docs/COURSE_PLAN.md): to try
     # new units and stories on your own computer. Never in production.
     drafts: bool = False
+    # Only the Sounds page of those drafts (docs/SOUNDS.md), the rest as learners see it.
+    sounds: bool = False
 
     # Any OpenAI-compatible chat endpoint: Ollama (default), vLLM, Groq, OpenRouter...
     llm_base_url: str = "http://localhost:11434/v1"

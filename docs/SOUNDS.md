@@ -18,7 +18,7 @@ Open a new chat on this repository and paste:
 - **One chat per area.** Units and stories can go on in another chat meanwhile; only this one touches the Sounds part.
 
 ## What exists
-- **15 Spanish sound cards**, drafted, no screen: `backend/drafts/es/sounds.toml` (class `SoundCard` in `course/content.py`): the nearest English sound, what the
+- **15 Spanish sound cards**, drafted, a page only for rr (below): `backend/drafts/es/sounds.toml` (class `SoundCard` in `course/content.py`): the nearest English sound, what the
   mouth does, a memory hook, five words, word pairs that differ only there, a sentence. Spain has its own text for *z* and *j*. Japanese has none yet.
 - **The coach** (`/speak`, `backend/app/pronunciation/`): writes down the sounds it hears and compares them with the ones expected. `phones` on a card uses
   its spelling, so a card can be offered when the coach hears that sound go wrong.
@@ -78,6 +78,21 @@ One deep voice (78–112 Hz), from the owner: the 12 words with a Spanish *rr* a
 
 **Recommendation:** leave the tongue counter out and build step 3 with "hear yourself" and no verdict. If more learners' recordings come in, test "English r or not" instead of counting.
 
+## The page for rr: step 3 (1 Jan 2027)
+Built and hidden: `LM_SOUNDS=true` (or `learner_test.py --sounds`, `LEARNER_TEST.md`) puts it into Speak. All five parts below, no verdict on what the learner says.
+
+- **Code:** `app/course/sounds.py` (`/api/sounds`), `components/SoundPractice.tsx`, `Mouth.tsx`, `lib/sounds.ts`; browser check `e2e/sounds.js`. A card shows up once it has `steps` in
+  `sounds.toml`. The recording is played back from the browser's memory and never sent. The step and the days are kept in the browser only.
+- **The listening part has right and wrong answers**, so the voices must make the two words different. Measured with the recogniser on the sounds it uses, each made once, both Latin American
+  voices: *pero / perro* alone, and *caro / carro* and *ahora / ahorra* in "La palabra es …" and "Ahora digo …", all lean to the right side. Alone, *caro* (man) and *ahora* (both) lean to *rr*,
+  so those pairs are only asked in a sentence. The same recogniser was fooled by single words before: **a person still has to listen.**
+- **Spain's voices** keep the pairs less apart (the man says *perro* and *carro* in a sentence almost like *r*), so learners of Spain's Spanish hear the Latin American voices on this page (`accent`).
+- **Speed:** normal, not a beginner's; "Slower" gives the lesson speed.
+- **Words cut out of sentences** weren't tried here: the sentence itself does the same job in the listening part.
+- **Guesses to check in the three days:** five of six right before going on to the mouth; one step a day; whether the whisper step is loud enough for the recorder, which stops by itself
+  only after it has heard something (a tap stops it too), and whether the browser's noise filter swallows it.
+- **Not tried:** a real phone, a real microphone, the app with its real voices, anyone's ears. No native speaker has read the texts.
+
 ## What a learner sees
 A page **Sounds** inside Speak: a tile for every sound met so far, and one suggestion for today. A sound takes one to two minutes:
 
@@ -120,7 +135,7 @@ Some native speakers never roll it, and nobody needs it to be understood in a se
    **Done, 1 Jan 2027: today's two voices stay** (*Which voice for single words*, below).
 2. **The tongue counter as an experiment,** without a screen: closures with a real release, on computer voices, on open recordings of many real speakers (candidates: Mozilla Common Voice, and the Latin American
    Spanish sets on OpenSLR; check each licence), and on the owner's recordings. Report how often it is right. Under 9 in 10: leave it out and go on.
-3. **The page with rr only**, all five parts, on a phone. The owner tries it for three days before anything else is built.
+3. **The page with rr only**, all five parts, on a phone: built, see above. The owner tries it for three days before anything else is built.
 4. **The other 14 sounds**, in the order of `after`. The mouth: one drawing with a movable tongue, reused for all.
 5. **Links** from the coach and from the end of a unit; sounds that come back like cards.
 6. **Japanese**, together with the Japanese chat: about ten, such as *tsu*, *fu*, the Japanese r, long vowels, small っ, ん, the silent *u* in *desu*.

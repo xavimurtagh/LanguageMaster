@@ -92,7 +92,7 @@ Faces help: a story picture can set `mood` for the speaker (shock, angry, tired,
 repeated retelling each have research behind them. No study tests this exact mix, so step 4 matters.
 
 ## Pronunciation help
-*The 15 Spanish sound cards are drafted (`backend/drafts/es/sounds.toml`); the screen isn't built. The plan for it, rr included: [SOUNDS.md](SOUNDS.md).*
+*The 15 Spanish sound cards are drafted (`backend/drafts/es/sounds.toml`); the page for rr is built and hidden. The plan for it: [SOUNDS.md](SOUNDS.md).*
 
 Hearing the difference comes first, then making it.
 1. **Sound cards**, about 12 for Spanish and 10 for Japanese: a drawing of the mouth, the nearest English

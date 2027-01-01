@@ -12,7 +12,7 @@ import { pickedVoice } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { useRecorder } from "@/lib/useRecorder";
-import type { Profile, PronAssessment, PronIssue, PronPractice, RubySeg } from "@/lib/types";
+import type { Profile, PronAssessment, PronIssue, PronPractice, RubySeg, SoundCard, Sounds } from "@/lib/types";
 import { APP_NAME } from "@/lib/brand";
 
 const STATUS: Record<"good" | "close" | "unclear", { icon: IconName; label: string }> = {
@@ -42,6 +42,7 @@ export default function SpeakPage() {
   const lang = useCourse();
   const [level, setLevel] = useState("A2");
   const [practice, setPractice] = useState<PronPractice | null>(null);
+  const [sounds, setSounds] = useState<SoundCard[]>([]);
   const [phrase, setPhrase] = useState("");
   const [custom, setCustom] = useState("");
   const [ruby, setRuby] = useState<RubySeg[] | undefined>(undefined);
@@ -83,6 +84,10 @@ export default function SpeakPage() {
       .then((p: Profile) => p.onboarded && setLevel(p.level))
       .catch(() => {});
     loadPractice(code);
+    api(`/api/sounds?lang=${code}`)
+      .then((r) => r.json())
+      .then((s: Sounds) => setSounds(s.sounds ?? []))
+      .catch(() => {}); // the rest of the page works without them
     const text = new URLSearchParams(window.location.search).get("text");
     if (text) setPhrase(text);
     return () => audioRef.current?.clear();
@@ -277,6 +282,17 @@ export default function SpeakPage() {
         </section>
 
         <div className="speak-lists">
+          {sounds.length > 0 && (
+            <section>
+              <h2 className="label">One sound at a time</h2>
+              {sounds.map((s) => (
+                <a key={s.id} className="sound-tile" href={coursePath(lang, "/sounds")}>
+                  <b>{s.title}</b>
+                  <span className="dim">A minute or two a day: hear it, make it, hear yourself.</span>
+                </a>
+              ))}
+            </section>
+          )}
           {practice && practice.weak.length > 0 && (
             <section>
               <h2 className="label">Sounds to work on</h2>

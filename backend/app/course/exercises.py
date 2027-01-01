@@ -1069,6 +1069,7 @@ def course_texts(lang: str) -> frozenset[str]:
     for p in (p for v in variants for s in content.phrasebook(lang, v) for p in s.phrases):
         out.update({p.text, *(r.text for r in p.hear)})
     out.update(said for _figure, said in content.book_numbers(lang))
+    out.update(text for v in variants for card in content.sounds(lang, v) for text in content.sound_texts(card))
     if lang == "ja":
         _mn, sets = content.kana_content()
         for s in kana.SETS:

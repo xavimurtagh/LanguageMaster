@@ -1,6 +1,6 @@
 import { BACKEND_URL } from "@/lib/config";
 import { type CourseCode, coursePath } from "@/lib/course";
-import { voice as player } from "@/lib/player";
+import { type Heard, voice as player } from "@/lib/player";
 import { soundOn } from "@/lib/sfx";
 import type { ReviewCard, Voice } from "@/lib/types";
 
@@ -77,8 +77,13 @@ export function play(lang: string, text: string, how: Said = {}): void {
 /** Like play, but says when it's over. Resolves true if it was heard to the end, false if
  * it couldn't play (a browser allows no sound before the first tap) or something else took over. */
 export async function playThrough(lang: string, text: string, how: Said = {}): Promise<boolean> {
+  return (await playUrl(audioUrl(lang, text, how))) === "heard";
+}
+
+/** Any sound in place of the one that is playing, such as the learner's own recording, and how it ended. */
+export function playUrl(url: string): Promise<Heard> {
   turn++;
-  return (await player.play(audioUrl(lang, text, how))) === "heard";
+  return player.play(url);
 }
 
 /** Minutes east of UTC, so the server's "today" is the learner's. */

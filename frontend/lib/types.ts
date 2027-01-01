@@ -94,6 +94,24 @@ export type BookPhrase = {
 export type BookSection = { id: string; title: LText; title_en: string; pics: string[]; phrases: BookPhrase[] };
 export type Book = VariantState & { lang: string; sections: BookSection[]; numbers: { figure: string; line: LText }[] };
 
+export type SoundWord = { text: string; en: string };
+/** A sound to practise: how it is made, two words that differ only there, and what to try, from easy to hard. */
+export type SoundCard = {
+  id: string;
+  title: string;
+  promise: string;
+  like: string;
+  how: string;
+  hook: string;
+  accent: string | null; // whose voices say it, if not the learner's own variant
+  pairs: [SoundWord, SoundWord][]; // the sound itself comes first
+  frames: string[]; // sentences for either word, at {}
+  steps: { title: string; how: string; say: string; words: SoundWord[] }[];
+  line: string;
+  line_en: string;
+};
+export type Sounds = VariantState & { lang: string; sounds: SoundCard[] };
+
 export interface VariantState {
   variant: string | null;
   variant_chosen: boolean;

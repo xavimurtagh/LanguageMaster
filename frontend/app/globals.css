@@ -1465,3 +1465,47 @@ a.up-next-go {
 .deck-picture { display: block; max-width: 100%; max-height: 16rem; margin-top: 0.8rem; border-radius: var(--radius); }
 .anki-rest { margin-top: 0.75rem; padding-top: 1rem; border-top: 2px solid var(--line); }
 .anki-rest p { margin: 0 0 0.8rem; font-size: 1rem; }
+
+/* Sounds: one sound in five short parts. */
+.sound { overflow-wrap: anywhere; }
+.sound h2 { margin: 0; font-size: min(1.9rem, 12vw); line-height: 1.1; outline: none; }
+.sound p { margin: 0; }
+.sound-tile { display: grid; gap: 0.15rem; min-height: 64px; padding: 0.8rem 1rem; background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius); box-shadow: 0 var(--press) 0 var(--outline); color: inherit; text-decoration: none; }
+.sound-tile b { font-family: var(--font-display); font-size: 1.25rem; }
+.sound-parts { display: flex; gap: 0.5rem; }
+.sound-parts button { flex: 1; min-width: 0; min-height: 44px; padding: 0; font-weight: 700; }
+.sound-parts button[aria-current] { background: var(--sun); color: #1e2a3b; }
+.sound-play { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 52px; padding: 0.4rem 0.7rem; }
+.sound-play svg { flex: none; }
+.sound-play > span { min-width: 0; }
+.sound-play.on { background: var(--sun); color: #1e2a3b; }
+.sound-pair, .sound-two, .sound-options, .sound-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0.7rem; }
+.sound-pair .sound-play { min-height: 76px; text-align: left; }
+.sound-pair b, .sound-options b { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; }
+.sound-options .option { position: relative; min-height: 76px; padding: 0.6rem 0.9rem; }
+.sound-options .option svg { position: absolute; top: 0.6rem; right: 0.6rem; }
+.sound-steps button { min-height: 48px; }
+.sound-about { margin: 0; display: grid; gap: 0.1rem; }
+.sound-about dt { font-size: 0.9rem; font-weight: 700; color: var(--dim); }
+.sound-about dd { margin: 0 0 0.6rem; }
+.sound-score { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+.sound-step { display: grid; gap: 0.3rem; }
+.sound-step h3 { margin: 0; font-size: 1.35rem; }
+.sound-say { display: grid; gap: 0.8rem; padding: min(1rem, 4vw); background: var(--course-bg); border: 2px solid var(--outline); border-radius: var(--radius); }
+.sound-say > * { min-width: 0; }
+.sound-say .hold-btn { padding: 0.45rem min(0.8rem, 2vw); gap: min(0.6rem, 2vw); }
+.sound-say .hold-btn svg { flex: none; }
+.sound-words { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sound-words .chip { min-height: 44px; }
+.sound-target b { display: block; font-family: var(--font-display); font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.2; }
+.mouth { width: 100%; max-width: 17rem; align-self: center; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.mouth-face { fill: var(--card); }
+.mouth-inside { fill: var(--sunken); }
+.mouth-tooth { fill: #fff; }
+.mouth-tongue, .mouth-tip { fill: #e58a7b; }
+.mouth-tip { transform-origin: 96px 140px; }
+.mouth-tip.flutter { animation: mouth-tip 0.07s ease-in-out infinite alternate; }
+.mouth-tip.tap { animation: mouth-tip 0.12s ease-in-out 0.3s 2 alternate; }
+.mouth-air { stroke: var(--link); stroke-dasharray: 8 6; }
+.mouth-spot { stroke: var(--link); stroke-dasharray: 3 5; }
+@keyframes mouth-tip { to { transform: rotate(9deg); } }

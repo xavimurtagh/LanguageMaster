@@ -42,9 +42,9 @@ function whenQuiet(stream: MediaStream, pause: number, done: () => void): () => 
   };
 }
 
-/** Records speech; calls onAudio with the finished clip. `start` and `stop` for a button that
+/** Records speech; calls onAudio with the finished clip and its type. `start` and `stop` for a button that
  * is held; after `handsFree` it stops by itself when the learner stops speaking for `pause` ms. */
-export function useRecorder(onAudio: (audio: ArrayBuffer) => void, pause = PAUSE_MS) {
+export function useRecorder(onAudio: (audio: ArrayBuffer, type: string) => void, pause = PAUSE_MS) {
   const [recording, setRecording] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -87,7 +87,7 @@ export function useRecorder(onAudio: (audio: ArrayBuffer) => void, pause = PAUSE
         droppedRef.current = false;
         if (goneRef.current || dropped) return; // they moved on: nobody is waiting for this
         const blob = new Blob(chunks, { type: recorder.mimeType });
-        if (blob.size > 1000) onAudioRef.current(await blob.arrayBuffer());
+        if (blob.size > 1000) onAudioRef.current(await blob.arrayBuffer(), blob.type);
         else setError("That was too short to hear. Tap the button, speak, and it stops by itself.");
       };
       recorder.start();
