@@ -110,7 +110,7 @@ matter). The first measurement's word list and rules weren't kept, so its 23 and
 | `es_MX-ald-medium`, Mexico | 5 of 46 | 5 of 46 | doubtful: the uploader may not hold the rights |
 
 - **Licences:** [Piper's page on commercial use](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) and the model cards, read on 31 Dec 2026. Not legal advice.
-  The base voice of Sharvard is Hi-Fi TTS (CC BY 4.0), which asks for credit too; **the privacy page names only Sharvard**.
+  The base voice of Sharvard is Hi-Fi TTS (CC BY 4.0), which asks for credit too; the privacy page names both.
 - **"Given Latin American sounds"** is `tts_lang="es-419"` with the voice of Spain: it says *grasias* (the sound recogniser heard θ once in 12 sentences). The speaker is still from Spain.
   The model file is the one the app already downloads.
 - **Words cut from course sentences** (35 of the first 46 words have one), the man, lesson speed: 28 of 35, against 22 for the same words said alone and 31 for the Sharvard man. It only works when the cut is lined up
