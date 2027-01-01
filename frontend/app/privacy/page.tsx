@@ -71,8 +71,11 @@ export default function PrivacyPage() {
             <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard corpus</a> (University of Edinburgh,{" "}
             <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) and on{" "}
             <a href="https://www.openslr.org/109/">Hi-Fi TTS</a> (
-            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), through Piper. The others are Kokoro
-            voices (Apache 2.0).
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), through Piper. The Latin American lines
+            of the course speak like two volunteers in{" "}
+            <a href="https://www.openslr.org/72/">Google&apos;s recordings from Colombia</a> (
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), made with Qwen3-TTS (Apache
+            2.0). The others are Kokoro voices (Apache 2.0).
           </p>
 
           <h3>Keeping and deleting</h3>
