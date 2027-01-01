@@ -52,15 +52,30 @@ always chosen on other speakers than the ones scored.
 | **Both agree, otherwise silent** | **98.6%** | **98.7%** | **98.7%** (97.8–99.4) | 85% |
 
 - **The count alone misses the 9-in-10 rule** for *rr* (1 in 8 good ones is called *r*; about 1 in 4 with men from Argentina, 1 in 5 with men from Chile). Don't show it alone.
-- **The two together pass on native speakers.** The pairing was chosen after seeing the results, so confirm it on new recordings.
+- **The two together pass on native speakers reading sentences.** The pairing was chosen after seeing the results; on new recordings it failed (below).
 - **English r** (40 English speakers, 271 sounds): the count alone calls 16% *rr*; both together 0.4%. The quick *butter* sound: 4% (181 sounds).
 - **Noise** (300 of the sounds): at phone quality with light noise, 2.5% of all *rr* get a wrong answer from the pair; with loud noise 8%, and *rr* gets fewer answers. It needs a quiet room.
 - **Computer voices** (11 pairs, 4 voices): with single words the count finds *rr* in only 20 of 44, in sentences 29 of 44. *r* is right in 37 and 43 of 44. The voices, Spain's woman above all, often don't roll it
   on single words, so they are poor models for *rr*. Somebody has to listen.
-- **Not tested:** learners, single words said by real people, real phones, speakers from Spain or Mexico. The study in item 3 is still unread (arxiv.org is blocked).
+- **Not tested here:** learners, single words said by real people, real phones, speakers from Spain or Mexico. The study in item 3 is still unread (arxiv.org is blocked).
 - **Data:** the three Google sets are CC BY-SA 4.0 (OpenSLR 61, 71, 72), LibriSpeech is CC BY 4.0. Only measured, nothing of it is in the app. Scripts: `backend/experiments/tongue_counter/`.
 
-**Recommendation:** no counter that stands on the count alone. Before step 3 shows any verdict, try "both agree, otherwise silent" on the owner's and a Spanish speaker's recordings.
+### On real recordings (1 Jan 2027): it fails
+One deep voice (78–112 Hz), from the owner: the 12 words with a Spanish *rr* and again with an English one, and "Digo perro otra vez" both ways. The pair check, unchanged:
+
+| Said | Right | Silent | Wrong |
+|---|---|---|---|
+| Spanish *rr* (7) | 7 | 0 | 0 |
+| Quick *r* (12) | 1 | 2 | **9 called *rr*** |
+| English r in place of *rr* (7) | 1 | 3 | **3 praised as *rr*** |
+
+- **Why:** each beat of a deep voice looks like a tap; one word got a count of 40. The recogniser also leans to *rr* on single words, so the two can be wrong together.
+- **Deep voices were weak in the first test too:** below 110 Hz the count alone had only 68% of the quick *r* right (150 sounds); the average hid it.
+- **A repair didn't help:** fitting the count to the pitch of the voice, tuned on the 105 speakers only, still called 9 of 12 *r* an *rr* and praised 3 of 7 English ones (`pitch.py`).
+- **A lead, not a result:** the recogniser has a sign of its own for the English r. It was strong in 6 of the 7 English ones, in none of the 7 Spanish *rr*, in 1 of the 12 quick *r*, and in 1 of the
+  1,355 native sounds. Seen afterwards, on one voice, so it needs other learners' recordings before it may decide anything.
+
+**Recommendation:** leave the tongue counter out and build step 3 with "hear yourself" and no verdict. If more learners' recordings come in, test "English r or not" instead of counting.
 
 ## What a learner sees
 A page **Sounds** inside Speak: a tile for every sound met so far, and one suggestion for today. A sound takes one to two minutes:
@@ -81,7 +96,7 @@ Weeks, a minute a day. The app says so on the first screen, and that **people un
 3. **Whisper *tr… tr…***, tongue loose, more and more air. No voice yet: that makes it easier. Then *tres, cuatro, otro*, then *dr*.
 4. **Hold it:** *trrr*, then the voice on top.
 5. **Between vowels:** *arroz, perro, correr*. **Then at the start:** *rojo, rápido, Roma*. Then the line: *El perro rojo corre rápido.*
-6. **Tongue counter** (if step 2 of the work below succeeds): their own recording as a row of beats: one for a quick r, two or more for rr. No score, no "wrong"; "one tap: that's *pero*. Two or more make *perro*." If the count
+6. **Tongue counter** (left out: step 2 of the work below failed on real recordings): their own recording as a row of beats: one for a quick r, two or more for rr. No score, no "wrong"; "one tap: that's *pero*. Two or more make *perro*." If the count
    isn't sure, it says nothing and plays both recordings.
 
 Some native speakers never roll it, and nobody needs it to be understood in a sentence. Don't make anyone feel they failed.
@@ -90,7 +105,7 @@ Some native speakers never roll it, and nobody needs it to be understood in a se
 | Sounds | Check | State |
 |---|---|---|
 | vowels, d, b, g, j, ll, ñ, l, z in Spain | the coach's recogniser: did it hear the sound, or the English one? | exists; measure per sound how often it is right before showing a verdict |
-| rr against r | closures counted and the recogniser, only where both agree | works on native speakers reading; not tried on learners |
+| rr against r | closures counted and the recogniser, only where both agree | tried; fails on single words in a deep voice: no verdict |
 | p, t, k without a puff | length of the breath after the sound, in ms | to be tried |
 | stress (*hablo, habló*) | which beat is longest, loudest, highest | to be tried |
 | silent h | the recogniser hears an h | exists |
