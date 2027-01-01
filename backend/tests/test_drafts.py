@@ -17,6 +17,7 @@ sys.path.insert(0, str(BACKEND / "scripts"))
 
 import content_sheet  # noqa: E402
 import plan  # noqa: E402
+import reader_pack  # noqa: E402
 import reader_sheet  # noqa: E402
 
 from app.course import content  # noqa: E402
@@ -293,6 +294,18 @@ def test_a_sheet_for_a_native_reader():
     assert page.count("<h2") == 5 and "Latin America" in page and "¿Por qué no?" in page
     with pytest.raises(SystemExit):
         reader_sheet.page(["es-p99"], LATAM)
+
+
+@pytest.mark.parametrize("variant", [LATAM, SPAIN])
+def test_the_pack_for_a_native_reader(variant):
+    cards, book = reader_pack.parts(variant)
+    rows = [r for part in (cards, book) for _, _, some in part for r in some]
+    assert len({r.key for r in rows}) == len(rows) > 370 and max(len(r.more) for r in rows) <= 4  # a number each, a to d
+    page = reader_pack.page(variant)
+    for r in rows:
+        for text in (r.text, r.en, *(w for m in r.more for w in m)):
+            assert reader_pack._text(text) in page, text
+    assert {key for key, _ in reader_pack.DOUBTS[variant]} <= {r.key for r in rows}
 
 
 @pytest.fixture

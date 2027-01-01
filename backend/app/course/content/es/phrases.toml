@@ -57,7 +57,7 @@ words = [["Con", "with"], ["permiso.", "permission"]]
 cue = "People are blocking the door of the bus. You need to get out."
 note = "In Spain, *Perdón* or *¿Me dejas pasar?* is more common."
 picture = { art = "station", who = ["Sofía"], mood = "happy", shows = ["bus", "running-shoe"] }
-es_ES = { text = "Perdón, ¿me dejas pasar?", words = [["Perdón,", "sorry"], ["¿me", "me"], ["dejas", "do you let"], ["pasar?", "to pass"]] }
+es_ES = { text = "Perdón, ¿me dejas pasar?", note = "", words = [["Perdón,", "sorry"], ["¿me", "me"], ["dejas", "do you let"], ["pasar?", "to pass"]] }
 
 [[sets.phrases]]
 id = "es-f01-06"
@@ -399,7 +399,7 @@ cue = "Your friend sits on the edge of the sofa and doesn't dare move."
 swaps = [["Esta es mi casa.", "This is my house."]]
 note = "Literally \"this is your house\". In Mexico, someone who says *tu casa* may even mean *their own* house: you're always welcome."
 picture = { art = "home", who = ["Eva", "Diego"], mood = "happy", shows = ["house-with-garden", "red-heart"] }
-es_ES = { text = "Estás en tu casa.", words = [["Estás", "you are"], ["en", "in"], ["tu", "your"], ["casa.", "house"]] }
+es_ES = { text = "Estás en tu casa.", note = "Literally \"you're in your own home\".", words = [["Estás", "you are"], ["en", "in"], ["tu", "your"], ["casa.", "house"]] }
 
 [[sets]]
 id = "es-f05"

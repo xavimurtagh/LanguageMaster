@@ -22,7 +22,8 @@ project; without any, push your branch, tell the owner, and open no pull request
    without any native reader wasn't said: ask.
 5. **The cards are part of the course** (`PHRASES.md`): 220 Spanish and 190 Japanese phrases with a drawn hint, then the sentences of finished units, a few
    a day. The phrases are live before a native has read them, because the
-   owner asked for them in the app, so they come first for the native reader. The three phrasebook PDFs are in `docs/phrasebook/`.
+   owner asked for them in the app, so they come first for the native reader. **The pack for that reader is ready** (1 Jan 2027, `PHRASES.md`): one PDF for a
+   phone, made by `scripts/reader_pack.py`. The owner looks for a reader and passes on the answers; no one has read it yet. The three phrasebook PDFs are in `docs/phrasebook/`.
    **The phrasebook page is built and hidden** (`PHRASES.md`): once a native has read it, `scripts/plan.py publish phrasebook` opens it.
 6. **Single words in the Latin American voice are often unclear** (measured 31 Dec 2026). A speech recogniser got about half of them right at normal
    speed and a quarter at the slow speed of the lessons, where a stray vowel comes in front ("pan" as "el pan"); whole sentences came through (77 of 83), and so did
