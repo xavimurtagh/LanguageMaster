@@ -245,6 +245,7 @@ cd backend
 .venv/bin/python scripts/plan.py publish sentences   # the 1,460 sentences, into Review
 .venv/bin/python scripts/plan.py publish phrasebook   # opens the phrasebook (ja-phrasebook for Japanese)
 .venv/bin/python scripts/reader_sheet.py sentences:1-10   # a sheet with room for a reader's notes
+.venv/bin/python scripts/reader_pack.py                   # the cards and the phrasebook as a PDF to send to a reader
 .venv/bin/python scripts/content_sheet.py es-p01 --drafts --meaning   # print it for a reader
 ```
 
@@ -261,7 +262,8 @@ cd backend
 
 ## For a native reader, in this order
 Print with `content_sheet.py … --drafts`. Ask two people: one from Latin America, one from Spain (`--variant es-ES`).
-1. **The phrasebook:** 154 sentences and 151 answers. People will say these to strangers.
+1. **The phrase cards and the phrasebook,** in one PDF: `reader_pack.py` ([PHRASES.md](PHRASES.md)). The 220 cards come first, because learners already see
+   them. The phrasebook has 154 sentences and 151 answers that people will say to strangers.
 2. **The sentences for Review,** units 1–10 first. People will learn these by heart. Would you say it? Is the English right? Is it warm or cold?
 3. **Units 23–32.**
 4. **Word packs:** 740 sentences and 37 short talks. Which sound translated? Which jokes don't work?

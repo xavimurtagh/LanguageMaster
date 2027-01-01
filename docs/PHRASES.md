@@ -12,6 +12,11 @@ Most learners will never bring an Anki deck, so the app has to bring the cards.
 **Claude wrote them and machines checked them. No native speaker has read them.** They are the first thing in the app a native should read:
 `python scripts/content_sheet.py cards-es --meaning` (or `cards-ja`) prints them all.
 
+**The pack for a Spanish reader** (1 Jan 2027): `python scripts/reader_pack.py` makes one PDF for a phone, `--variant es-ES` the one for Spain. First our own
+doubts (5 minutes), then the 220 cards (about 25), then the phrasebook (about 15). Every line has a number, and the reader only writes back the numbers that
+sound wrong. The numbers follow the order of the files, so don't add or remove a phrase between sending it and working in the answers. The app's word-by-word
+glosses aren't in it. Japanese has no pack yet.
+
 ## What a learner sees
 1. **A new phrase.** Picture, sentence and sound. "What could it mean?" They guess first.
 2. **The meaning,** word by word, so the order of the words and the shape of the verb are visible. Then one or two sentences built the same way
