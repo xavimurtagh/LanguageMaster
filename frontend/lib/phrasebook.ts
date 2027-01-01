@@ -11,10 +11,10 @@ const SAME = [
 ].map((line) => line.split(" "));
 
 /** So common that finding them says nothing. */
-const SMALL = new Set("a an the i im my me is are am to of for in on at do does can could you your it this that and or with some please where how what im whats wheres no not dont".split(" "));
+export const SMALL = new Set("a an the i im my me is are am to of for in on at do does can could you your it this that and or with some please where how what im whats wheres no not dont".split(" "));
 
 /** Lower case, no accents or marks: "¿Dónde está?" and "donde esta" are the same to a search. */
-function words(text: string): string[] {
+export function words(text: string): string[] {
   return text
     .toLowerCase()
     .normalize("NFD")
@@ -26,7 +26,7 @@ function words(text: string): string[] {
 }
 
 /** What a line can be found by: how it is written, read and spelled. */
-function forms(t: LText): string[] {
+export function forms(t: LText): string[] {
   const reading = t.ruby?.map((s) => s.furi ?? s.t).join("") ?? "";
   return [t.text ?? "", reading, t.roma ?? ""];
 }

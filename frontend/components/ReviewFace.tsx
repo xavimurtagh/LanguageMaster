@@ -1,7 +1,7 @@
 import type { Ref } from "react";
 import Icon from "@/components/Icon";
 import { SceneArt } from "@/components/Scene";
-import { COURSES, type CourseCode } from "@/lib/course";
+import { COURSES, type CourseCode, coursePath } from "@/lib/course";
 import { Target } from "@/components/Target";
 import { deckFile, inlineMarkdown, play, playCard } from "@/lib/learn";
 import { useRomaji } from "@/lib/romaji";
@@ -153,7 +153,7 @@ export default function ReviewFace({ card, lang, revealed, words, hint, onWords,
           )}
           {/* With the answer, not the question: in many decks the picture gives the word away. */}
           {card.image && <img className="deck-picture" src={deckFile(card.image)} alt="From your deck" />}
-          {about?.pattern && (about.pattern.note || about.pattern.alike.length > 0) && (
+          {about?.pattern && (about.pattern.note || about.pattern.ref || about.pattern.alike.length > 0) && (
             <div className="review-pattern">
               <b>
                 {about.pattern.title ? (
@@ -177,6 +177,11 @@ export default function ReviewFace({ card, lang, revealed, words, hint, onWords,
                     </li>
                   ))}
                 </ul>
+              )}
+              {about.pattern.ref && (
+                <a className="review-how" href={coursePath(lang, `/grammar#${about.pattern.ref}`)}>
+                  How it works
+                </a>
               )}
             </div>
           )}

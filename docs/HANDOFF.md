@@ -1,7 +1,7 @@
 # LanguageMaster: handoff for a new session
 
 Read this first in a new chat, then the two or three docs it names for your task. Repo: `xavimurtagh/LanguageMaster`.
-**The newest work is on branch `project/project-thread-wjag3z`** (1 Jan 2027): both languages, both plans, all drafts, Listen, the phrasebook page and the practice page for rr. It holds everything of `project/wonderful-turing-k6hea3`. If your chat has a
+**The newest work is on branch `project/project-thread-vw6gas`** (1 Jan 2027): both languages, both plans, all drafts, Listen, the phrasebook page, the practice page for rr and the grammar page. It holds everything of `project/project-thread-wjag3z`. If your chat has a
 branch of its own, merge this one into it first, and tell the owner which branch holds the newest work. No pull request unless asked.
 
 ## Now
@@ -33,6 +33,8 @@ branch of its own, merge this one into it first, and tell the owner which branch
 8. **The pronunciation part gets a chat of its own:** the brief and the prompt are in `SOUNDS.md`. Leave the Sounds page, `backend/app/pronunciation/`,
    `drafts/es/sounds.toml` and the choice of a new Latin American voice to it. **The page for rr is built and hidden:** `LM_SOUNDS=true`, or
    `learner_test.py --sounds`, shows it. The owner tries it for three days before the other 14 sounds are built.
+9. **The grammar page is built and open** (`GRAMMAR.md`): notes by what you want to say, pairs that get mixed up, small words, verb tables. Its sentences are
+   the lessons' own; the verb tables and the pairs still need the native reader.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the

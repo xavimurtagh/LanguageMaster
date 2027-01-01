@@ -152,6 +152,12 @@ export default function LearnPage() {
                   <span>{course.listen} min of what you know</span>
                 </a>
               )}
+              {course.grammar > 0 && (
+                <a href={coursePath(lang, "/grammar")}>
+                  <b>Grammar</b>
+                  <span>look up what you&apos;ve met</span>
+                </a>
+              )}
               {course.phrasebook && (
                 <a href={coursePath(lang, "/phrasebook")}>
                   <b>Phrasebook</b>

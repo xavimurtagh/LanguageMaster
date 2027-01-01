@@ -1,50 +1,14 @@
 "use client";
 
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { Md, Target } from "@/components/Target";
 import { api } from "@/lib/api";
 import { type CourseCode, coursePath } from "@/lib/course";
-import { pickedVoice, playThrough, stopAudio } from "@/lib/learn";
+import { pickedVoice } from "@/lib/learn";
 import { find } from "@/lib/phrasebook";
+import { type Speak, useHash, useSpeak } from "@/lib/speak";
 import type { Book, BookPhrase, LText, Voice } from "@/lib/types";
-
-type How = { slow?: boolean; fast?: boolean; voice?: Voice };
-type Speak = { saying: string | null; say: (text: string, how?: How) => void };
-
-/** Says a line, and which one is being said: the first time a voice may take a moment. */
-function useSpeak(lang: string): Speak & { silent: boolean } {
-  const [saying, setSaying] = useState<string | null>(null);
-  const [silent, setSilent] = useState(false);
-  const turn = useRef(0);
-  useEffect(() => stopAudio, []);
-  const say = useCallback(
-    (text: string, how: How = {}) => {
-      const mine = ++turn.current;
-      setSaying(text);
-      setSilent(false);
-      void playThrough(lang, text, how).then((done) => {
-        if (turn.current !== mine) return; // another line took over
-        setSaying(null);
-        setSilent(!done);
-      });
-    },
-    [lang],
-  );
-  return { saying, say, silent };
-}
-
-/** The part of the address after #: the place that is open. The phone's back button works. */
-function useHash(): string {
-  const [hash, setHash] = useState("");
-  useEffect(() => {
-    const read = () => setHash(window.location.hash.slice(1));
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
-  return hash;
-}
 
 const Pics = ({ names }: { names: readonly string[] }) => (
   <span className="book-pics" aria-hidden="true">
@@ -313,7 +277,7 @@ function Lines({ items, other, kept, onKeep, saying, say }: Speak & {
   );
 }
 
-const Sounding = ({ on }: { on: boolean }) => (
+export const Sounding = ({ on }: { on: boolean }) => (
   <span className={`book-sound${on ? " on" : ""}`} aria-hidden="true">
     <Icon name="sound" size={20} />
   </span>

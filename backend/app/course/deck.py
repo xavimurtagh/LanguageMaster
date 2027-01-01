@@ -130,5 +130,5 @@ def patterns(lang: str) -> dict[str, dict]:
            for f in content.families(lang).values() if f.title}
     for u in content.units(lang):
         for i, g in enumerate(u.grammar):
-            out[f"{u.id}/{i}"] = {"title": None, "title_en": g.title, "note": ""}
+            out[f"{u.id}/{i}"] = {"title": None, "title_en": g.title, "note": "", "ref": f"{u.id}/{i}"}
     return out

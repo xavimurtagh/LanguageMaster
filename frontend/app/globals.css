@@ -983,6 +983,58 @@ a.button {
   position: sticky; bottom: calc(5rem + env(safe-area-inset-bottom)); margin: 0; padding: 0.7rem 0.9rem;
   background: var(--sun-bg); border: 2px solid var(--outline); border-radius: var(--radius);
 }
+/* The grammar page, on top of the phrasebook's: notes to look up, pairs, small words, verbs. */
+.gram mark { background: var(--sun-bg); color: inherit; border-radius: 4px; padding: 0 0.12em; font-weight: 700; }
+.gram h3 { margin: 0; font-size: 1.2rem; }
+.gram p { margin: 0; }
+.gram-head { display: grid; gap: 0.4rem; }
+.gram-head p { color: var(--dim); font-size: 1.05rem; }
+.gram-part { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+.gram-body { font-size: 1.1rem; line-height: 1.65; }
+.gram-list { display: grid; gap: 0.5rem; }
+.gram-list a { display: grid; gap: 0.1rem; align-content: center; min-height: 56px; padding: 0.55rem 0.9rem; color: var(--ink); text-decoration: none; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); }
+.gram-list a:hover { border-color: var(--outline); }
+.gram-list small { font-size: 0.92rem; color: var(--dim); }
+.gram-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0.7rem; }
+.gram-cards li { display: grid; }
+.gram-cards a { display: grid; align-content: center; min-height: 64px; padding: 0.6rem 0.9rem; color: var(--ink); text-decoration: none; background: var(--card); border: 2px solid var(--outline); border-radius: var(--radius); box-shadow: 0 var(--press) 0 var(--outline); }
+.gram-cards a:active { transform: translateY(var(--press)); box-shadow: none; }
+.gram-lines { display: grid; gap: 0.5rem; }
+.gram-lines li { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); }
+.gram-ask { display: grid; gap: 0.1rem; padding: 0.8rem 1rem; background: var(--sun-bg); border: 2px solid var(--outline); border-radius: var(--radius); font-size: 1.25rem; line-height: 1.3; }
+.gram-ask small { font-size: 0.85rem; }
+.gram-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.2rem; }
+.gram-sides section { display: grid; align-content: start; gap: 0.5rem; }
+.gram-sides h3 { font-size: 1.5rem; }
+.gram-sides h3 .romaji { font-weight: 400; }
+.gram-trap { padding-left: 0.9rem; border-left: 4px solid var(--sun); line-height: 1.55; }
+.gram-try { gap: 0.7rem; margin-top: 0.6rem; padding: 1rem min(1rem, 4vw); background: var(--sunken); border-radius: var(--radius); }
+.gram-try .prompt { margin: 0; }
+.gram-why { display: grid; gap: 0.8rem; }
+.gram-words { display: grid; gap: 1.1rem; margin: 0; }
+.gram-words > div { display: grid; gap: 0.5rem; }
+.gram-words dt { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.2; }
+.gram-words dt .romaji { font-family: var(--font-body); font-weight: 400; }
+.gram-words dd { display: grid; gap: 0.35rem; margin: 0; }
+.gram-words dd p a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); }
+.gram-order { display: grid; gap: 1.1rem; }
+.gram-order li { display: grid; gap: 0.3rem; }
+.gram-built { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; width: 100%; padding: 0.6rem; text-align: left; background: var(--card); }
+.gram-piece { display: grid; padding: 0.35rem 0.6rem; background: var(--sunken); border-radius: 8px; }
+.gram-piece:last-child { background: var(--sun-bg); }
+.gram-piece .target { font-weight: 700; font-size: 1.15rem; }
+.gram-piece .romaji { font-weight: 400; }
+.gram-table { display: grid; gap: 0.9rem; }
+.gram-table .chips { margin: 0; gap: 0.5rem; }
+.gram-table .chip { min-height: 44px; padding: 0.3rem 0.9rem; font-size: 1rem; }
+.gram-table ul { display: grid; gap: 0.5rem; }
+.gram-table li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; }
+.gram-who { flex: 1 1 8rem; display: grid; min-width: 0; }
+.gram-who small { font-size: 0.9rem; color: var(--dim); }
+.gram-table li button { flex: 1 1 9rem; min-height: 52px; padding: 0.3rem 0.8rem; text-align: left; font-size: 1.25rem; background: var(--card); }
+.gram-table li button .romaji { font-size: 0.85rem; }
+.gram-table li button.on { border-color: var(--link); }
+.review-how { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); }
 .book-shown { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 1.5rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom)); border: 0; background: var(--paper); color: var(--ink); }
 .book-shown[open] { display: grid; grid-template-rows: 1fr auto; gap: 1rem; }
 .book-shown p { margin: 0; align-self: center; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 13vw, 6rem); line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; overflow: auto; max-height: 100%; }

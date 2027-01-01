@@ -94,6 +94,48 @@ export type BookPhrase = {
 export type BookSection = { id: string; title: LText; title_en: string; pics: string[]; phrases: BookPhrase[] };
 export type Book = VariantState & { lang: string; sections: BookSection[]; numbers: { figure: string; line: LText }[] };
 
+/** English, or words of the language with furigana, in a note of the grammar page. */
+export type Rich = { t: string; b?: boolean; i?: boolean; lang?: string; ruby?: RubySeg[] | null }[];
+export type GapQuestion = Extract<LessonItem, { kind: "choose" }>;
+export type MarkedText = LText & { mark: boolean };
+/** A sentence of the lessons with one word marked, and the same one as a question. */
+export type GrammarLine = { unit: number; line: LText; en: string; pieces: MarkedText[]; quiz: GapQuestion };
+export type GrammarNote = {
+  id: string;
+  title: string;
+  name: Rich;
+  ask: string; // what it lets you say
+  unit: { id: string; order: number; title: string; title_en: string; lesson: string };
+} & (
+  | { met: true; body: Rich; examples: { line: LText; en: string }[]; quiz: GapQuestion[] }
+  | { met: false; locked: boolean }
+);
+export type GrammarPair = {
+  id: string;
+  title: string;
+  name: Rich;
+  notes: string[];
+  ask: string;
+  trap: Rich;
+  sides: { name: LText; when: string; lines: GrammarLine[] }[];
+};
+export type VerbForm = { say: string; whole: boolean; line: LText; pieces: MarkedText[] };
+export type Grammar = VariantState & {
+  lang: string;
+  met: number;
+  topics: { title: string; notes: GrammarNote[] }[];
+  pairs: GrammarPair[];
+  words: { word: LText; jobs: ({ does: string; note: string | null } & GrammarLine)[] }[];
+  table: {
+    title: string;
+    intro: Rich;
+    about: string;
+    tabs: { id: string; title: string; says: string; rows: { name: string; en: string; note: string }[] }[];
+    verbs: { verb: LText; en: string; kind: string; forms: Record<string, VerbForm[]> }[];
+  } | null;
+  order: { title: string; intro: Rich; lines: { line: LText; en: string; pieces: { line: LText; en: string }[] }[] } | null;
+};
+
 export type SoundWord = { text: string; en: string };
 /** A sound to practise: how it is made, two words that differ only there, and what to try, from easy to hard. */
 export type SoundCard = {
@@ -182,7 +224,7 @@ export interface CardAbout {
   new: { t: string; en: string }[];
   accept: string[];
   /** What it shares with others, and those of them the learner has met. */
-  pattern: { title: string | null; title_en: string; note: string; alike: { t: string; en: string }[] } | null;
+  pattern: { title: string | null; title_en: string; note: string; /** Its note on the grammar page. */ ref?: string; alike: { t: string; en: string }[] } | null;
 }
 
 export type Pace = "calm" | "steady" | "fast";
@@ -551,6 +593,8 @@ export interface Course extends VariantState {
   listen: number | null;
   /** Whether this course has a phrasebook yet. */
   phrasebook: boolean;
+  /** How many grammar notes they have met and can look up. */
+  grammar: number;
   /** Null until they say why they are learning. */
   goal: Goal | null;
   recommended:

@@ -195,7 +195,7 @@ testers also said the app felt too much like Duolingo: the same thing again and 
 
 | They miss | We have, or plan |
 |---|---|
-| Explanations, and a way to look them up again | A **grammar shelf**: every note you have met, searchable, with the line of the story where you met it. The notes exist; the page doesn't |
+| Explanations, and a way to look them up again | A **grammar shelf**: every note you have met, searchable, with the lesson where you met it. **Built** (`GRAMMAR.md`) |
 | Speaking | An answer aloud in every scene, a retelling and a mission in every episode |
 | Producing, not only recognizing | Words you'll need to say are asked from English; the rest only have to be understood |
 | Real speed | Natural voices at natural speed, then faster |
@@ -220,7 +220,7 @@ Nothing here waits for a programmer to invent something; the content for steps 1
 | 6b | **Sounds**: a page for each sound, rr first ([SOUNDS.md](SOUNDS.md)). The page for rr is built and hidden; the owner tries it first | a clearer Latin American voice |
 | 7 | **The Kai trial**, as decided in FLUENCY.md | a rented graphics card |
 | 8 | **"Where are you stuck?"**, then **season 1** | 1, 7, more voices |
-| 9 | Grammar shelf, phrase cards, monthly "same question, one month later" | nothing |
+| 9 | Grammar shelf (built), phrase cards, monthly "same question, one month later" | nothing |
 | 10 | Seasons 2 and 3, then Japanese, then B2 | people who finish season 1 |
 
 **What the test changes**

@@ -125,7 +125,7 @@ def _t(lang: str, text: str) -> dict:
     return out
 
 
-said = _t  # for the parts of the course outside the lessons (phrases.py)
+said, part = _t, _part  # for the parts of the course outside the lessons (phrases.py, grammar.py)
 
 
 def _en(text: str) -> dict:
@@ -1070,6 +1070,9 @@ def course_texts(lang: str) -> frozenset[str]:
         out.update({p.text, *(r.text for r in p.hear)})
     out.update(said for _figure, said in content.book_numbers(lang))
     out.update(text for v in variants for card in content.sounds(lang, v) for text in content.sound_texts(card))
+    from app.course import grammar  # it is made of these exercises
+
+    out |= grammar.sayings(lang)
     if lang == "ja":
         _mn, sets = content.kana_content()
         for s in kana.SETS:

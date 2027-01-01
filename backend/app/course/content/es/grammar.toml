@@ -1,0 +1,370 @@
+# The grammar page (app/course/grammar.py). No new Spanish here but the verb tables: every line is one the lessons
+# teach, in both variants, with [right|wrong] at the word it is about. Notes are "unit/number", from 0.
+
+[[topics]]
+title = "Who you are, what you have"
+notes = [
+  ["es-01/0", "say your name, ask for someone's"],
+  ["es-02/0", "say who you are and where you're from"],
+  ["es-02/1", "say a nationality"],
+  ["es-03/0", "say how you feel"],
+  ["es-03/1", "choose between the two words for 'to be'"],
+  ["es-04/1", "say what you have, and talk about family"],
+]
+
+[[topics]]
+title = "Things and places"
+notes = [
+  ["es-04/0", "say 'the' and 'a'"],
+  ["es-08/0", "say there is something, or where it is"],
+  ["es-08/1", "ask the way"],
+  ["es-10/0", "describe things: colors, sizes"],
+  ["es-10/1", "say 'this' and 'these'"],
+  ["es-17/0", "compare two things"],
+  ["es-17/1", "say what is better or worse"],
+  ["es-20/2", "say whose it is: ours, yours, theirs"],
+]
+
+[[topics]]
+title = "What you do"
+notes = [
+  ["es-07/0", "say what you do: work, speak, study"],
+  ["es-07/1", "say what you do: eat, read, live"],
+  ["es-12/0", "talk about your morning: get up, shower"],
+  ["es-12/1", "use verbs that change in the middle"],
+  ["es-18/0", "say what is happening right now"],
+  ["es-19/0", "say what we do"],
+  ["es-19/1", "talk to several people, and about them"],
+  ["es-21/0", "say what we do to ourselves, or to each other"],
+]
+
+[[topics]]
+title = "What happened"
+notes = [
+  ["es-13/0", "say what you did: bought, worked"],
+  ["es-13/1", "say what you did: ate, wrote"],
+  ["es-14/0", "say where you went and how it was"],
+  ["es-14/1", "say 'I did', 'I had', 'I was'"],
+  ["es-15/0", "say how things used to be"],
+  ["es-15/1", "choose between the two pasts"],
+  ["es-19/2", "say what you have done"],
+  ["es-20/0", "say what we did"],
+  ["es-20/1", "say what they did, or you all did"],
+]
+
+[[topics]]
+title = "Likes, aches and wishes"
+notes = [
+  ["es-05/0", "say what you want, order something"],
+  ["es-09/0", "say what you like"],
+  ["es-09/1", "say 'me too' and 'me neither'"],
+  ["es-16/0", "say what hurts"],
+]
+
+[[topics]]
+title = "Plans, duties and requests"
+notes = [
+  ["es-11/0", "talk about your plans"],
+  ["es-16/1", "say what you have to do"],
+  ["es-22/0", "ask a friend to do something"],
+  ["es-22/1", "say 'help me', 'tell me', 'wait for us'"],
+  ["es-22/2", "ask several people, or someone you call usted"],
+]
+
+[[topics]]
+title = "Small words"
+notes = [
+  ["es-05/1", "say with or without"],
+  ["es-18/1", "say 'it' and 'them' without repeating yourself"],
+  ["es-21/1", "say 'me', 'you' and 'us'"],
+  ["es-21/2", "say 'to him', 'to her', 'to them'"],
+]
+
+[[topics]]
+title = "Numbers, times and days"
+notes = [
+  ["es-06/0", "count to a hundred"],
+  ["es-06/1", "ask and tell the time"],
+  ["es-11/1", "say on which day"],
+]
+
+# -- pairs that are easy to mix up ------------------------------------------------
+
+[[pairs]]
+id = "ser-estar"
+title = "Ser or estar?"
+notes = ["es-02/0", "es-03/0"]
+ask = "Are you saying what it is, or how or where it is?"
+trap = "It isn't about how long it lasts. A park never moves, and it is still *está lejos*: where things are is always **estar**."
+sides = [
+  { name = "ser", when = "what it is: who, from where, what job, what time", lines = [
+    "Carlos [es|está] de México.", "Pedro [es|está] mexicano.", "Ella [es|está] de Panamá.", "Mi madre [es|está] profesora.", "La clase [es|está] a las siete."] },
+  { name = "estar", when = "how it is now, and where it is", lines = [
+    "Ana [está|es] cansada.", "Hoy [estoy|soy] muy bien.", "Pablo [está|es] contento.", "El parque [está|es] lejos.", "Mi hijo [está|es] enfermo."] },
+]
+
+[[pairs]]
+id = "hay-esta"
+title = "Hay or está?"
+notes = ["es-08/0"]
+ask = "Is it new to the conversation, or do you both know which one?"
+trap = "English says *there is* and *is*. Look at the little word after the gap: **un, una** or a number goes with **hay**; **el, la** with **está**."
+sides = [
+  { name = "hay", when = "there is one: un, una, a number, mucha gente", lines = [
+    "[Hay|Está] una farmacia en mi calle.", "¿[Hay|Está] un supermercado cerca?", "[Hay|Están] dos parques en mi ciudad.", "[Hay|Está] mucha gente en la playa."] },
+  { name = "está, están", when = "where that one is: el, la, los, las, mi", lines = [
+    "¿Dónde [está|hay] el banco?", "La farmacia [está|hay] en la calle Lima.", "Los bancos [están|hay] en la calle Bolívar.", "El parque [está|hay] lejos de mi casa."] },
+]
+
+[[pairs]]
+id = "gusta-gustan"
+title = "Gusta or gustan?"
+notes = ["es-09/0"]
+ask = "What is doing the pleasing: one thing, or several?"
+trap = "Don't look at who likes it. *Me gusta* is really 'it pleases me', so the verb follows the thing. **Doler**, to hurt, works the same way."
+sides = [
+  { name = "gusta", when = "one thing, or something you do", lines = [
+    "Me [gusta|gustan] mucho la música.", "¿Te [gusta|gustan] bailar?", "A Pedro le [gusta|gustan] el fútbol.", "Me [duele|duelen] la espalda."] },
+  { name = "gustan", when = "more than one thing", lines = [
+    "Me [gustan|gusta] las películas.", "¿Te [gustan|gusta] las películas mexicanas?", "Me [duelen|duele] las piernas."] },
+]
+
+[[pairs]]
+id = "dias"
+title = "El lunes or los lunes?"
+notes = ["es-11/1"]
+ask = "Is it one Monday, or every Monday?"
+trap = "English puts 'on' in front of both. Spanish has no word for it here: never *en lunes*."
+sides = [
+  { name = "el", when = "one day: this Monday, next Friday", lines = [
+    "[El|Los] lunes tengo clase.", "[El|Los] viernes voy a salir.", "[El|Los] martes como con mi madre."] },
+  { name = "los", when = "every week", lines = [
+    "[Los|El] viernes bailo salsa.", "[Los|El] viernes trabajo en casa.", "[Los|El] lunes nos levantamos temprano."] },
+]
+
+[[pairs]]
+id = "fui-iba"
+title = "Fui or iba?"
+notes = ["es-13/0", "es-15/1"]
+ask = "Is it something that happened, or the way things were?"
+trap = "English often says 'I went' for both. If 'used to' or 'was …ing' fits too, it is **iba**."
+sides = [
+  { name = "fui, compré, comí", when = "it happened, and was over: ayer, una vez", lines = [
+    "Ayer [fui|iba] a la playa.", "El sábado pasado [fui|iba] a la playa y nadé mucho.", "Cuando era niña, [fui|iba] a México una vez."] },
+  { name = "iba, era, jugaba", when = "how things were, or what you did every day", lines = [
+    "[Era|Fue] la una cuando llegué a casa.", "Cuando [era|fui] niña, tenía un perro.", "De niño, [jugaba|jugué] en la calle todos los días.", "Cuando era niño, mi casa [era|fue] muy grande."] },
+]
+
+[[pairs]]
+id = "lo-le"
+title = "Lo or le?"
+notes = ["es-18/1", "es-21/2"]
+ask = "Is it the thing itself, or the person who gets it?"
+trap = "English says 'her' for both: I see *her*, I give *her* a book. If you can say 'to her', it is **le**. In Spain you will also hear *le* for a man you see or call: *le llamo*."
+sides = [
+  { name = "lo, la, los, las", when = "the thing you have, see, read or send", lines = [
+    "—¿Tienes el mensaje? —Sí, [lo|le] tengo.", "—¿Ves la tele? —No, no [la|le] veo.", "—¿Mandas las fotos? —Sí, [las|les] mando ahora mismo."] },
+  { name = "le, les", when = "the person who gets it, or who likes it", lines = [
+    "Hoy es el cumpleaños de Ana. [Le|La] regalo un libro.", "Mis abuelos viven en Perú. Siempre [les|los] escribo.", "A mi madre [le|la] gusta cocinar."] },
+]
+
+[[pairs]]
+id = "tu-usted"
+title = "Tú or usted?"
+notes = ["es-16/1", "es-22/2"]
+ask = "Is it a friend, or someone you'd call Sir or Ma'am?"
+trap = "**Usted** means 'you' but takes the *he / she* form: *usted tiene*. To ask for something the vowel swaps: *espera* to a friend, *espere* to usted."
+sides = [
+  { name = "tú", when = "friends, family, children", lines = [
+    "Pedro, [espera|espere] un momento, por favor.", "Ana, [ven|venga] a mi casa. Tengo un regalo."] },
+  { name = "usted", when = "the doctor, a stranger, an older person", lines = [
+    "Usted [debe|debes] descansar tres días.", "Usted [tiene|tienes] que descansar y tomar estas pastillas.", "Señora, [espere|espera] aquí, por favor."] },
+]
+
+# -- small words, each with its jobs ----------------------------------------------
+
+[[words]]
+word = "a"
+jobs = [
+  { does = "at a time", note = "es-06/1", line = "La clase es [a|en|de] las siete." },
+  { does = "before a plan", note = "es-11/0", line = "Mañana voy [a|de|en] trabajar." },
+  { does = "before a person you call, see or wait for", line = "—¿Esperas [a|de|en] Ana? —Sí, la espero." },
+]
+
+[[words]]
+word = "de"
+jobs = [
+  { does = "from", note = "es-02/0", line = "Soy [de|a|en] Colombia." },
+  { does = "of, for what English says with 's", line = "El padre [de|a|en] Ana es de Cuba." },
+]
+
+[[words]]
+word = "en"
+jobs = [
+  { does = "in, on, at a place", line = "Mi abuela vivía [en|a|de] un pueblo." },
+  { does = "by, for how you travel", line = "Siempre iba a la escuela [en|a|de] bicicleta." },
+]
+
+[[words]]
+word = "me"
+jobs = [
+  { does = "myself", note = "es-12/0", line = "[Me|Te|Se] levanto a las siete." },
+  { does = "me, to me", note = "es-21/1", line = "Mis abuelos siempre [me|te|nos] regalan libros." },
+]
+
+[[words]]
+word = "te"
+jobs = [
+  { does = "yourself", note = "es-12/0", line = "¿A qué hora [te|me|se] levantas?" },
+  { does = "you, to you (a friend)", note = "es-21/1", line = "[Te|Me|Nos] llamo mañana." },
+]
+
+[[words]]
+word = "se"
+jobs = [
+  { does = "himself, herself", note = "es-12/0", line = "Mi hermana [se|me|te] ducha por la noche." },
+  { does = "each other", note = "es-21/0", line = "Ana y Carlos [se|nos|me] ven todos los días." },
+]
+
+[[words]]
+word = "nos"
+jobs = [
+  { does = "us, to us", note = "es-21/1", line = "Ana [nos|me|te] llama todos los días." },
+  { does = "each other, when we do it", note = "es-21/0", line = "¿[Nos|Se|Me] vemos mañana?" },
+]
+
+[[words]]
+word = "lo, la"
+jobs = [{ does = "it, him, her", note = "es-18/1", line = "—¿Tienes el mensaje? —Sí, [lo|la|los] tengo." }]
+
+[[words]]
+word = "los, las"
+jobs = [{ does = "them", note = "es-18/1", line = "—¿Mandas las fotos? —Sí, [las|la|los] mando ahora mismo." }]
+
+[[words]]
+word = "le, les"
+jobs = [
+  { does = "to him, to her", note = "es-21/2", line = "Hoy es el cumpleaños de Ana. [Le|Les|Me] regalo un libro." },
+  { does = "to them", note = "es-21/2", line = "Mis abuelos viven en Perú. Siempre [les|le|nos] escribo." },
+]
+
+# -- verbs: who does it is in the ending --------------------------------------------
+
+[table]
+title = "Verb endings"
+intro = "The ending says who does it. That is why *yo* and *tú* are usually left out."
+about = "who does it, now and in the past"
+
+# A row: what it is called, in English, what the voice says before the form, the note that teaches it.
+[[table.tabs]]
+id = "now"
+title = "Now"
+says = "I speak"
+rows = [
+  ["yo", "I", "yo", "es-07/0"], ["tú", "you, a friend", "tú", "es-07/0"], ["él, ella, usted", "he, she, you (formal)", "ella", "es-07/0"],
+  ["nosotros", "we", "nosotros", "es-19/0"], ["vosotros", "you all, friends", "vosotros", "es-19/1"], ["ellos, ustedes", "they, you all", "ellos", "es-19/1"],
+]
+
+[[table.tabs]]
+id = "past"
+title = "It happened"
+says = "I spoke"
+rows = [
+  ["yo", "I", "yo", "es-13/0"], ["tú", "you, a friend", "tú", "es-13/0"], ["él, ella, usted", "he, she, you (formal)", "ella", "es-13/0"],
+  ["nosotros", "we", "nosotros", "es-20/0"], ["vosotros", "you all, friends", "vosotros", "es-20/1"], ["ellos, ustedes", "they, you all", "ellos", "es-20/1"],
+]
+
+[[table.tabs]]
+id = "used"
+title = "It used to be"
+says = "I used to speak"
+rows = [["yo", "I", "yo", "es-15/0"], ["tú", "you, a friend", "tú", "es-15/0"], ["él, ella, usted", "he, she, you (formal)", "ella", "es-15/0"]]
+
+# What comes after | is the ending; a form without one is learned whole.
+[[table.verbs]]
+verb = "hablar"
+en = "speak"
+kind = "All regular -ar verbs go like this: trabajar, comprar, estudiar."
+after = 7
+now = "habl|o habl|as habl|a habl|amos habl|áis habl|an"
+past = "habl|é habl|aste habl|ó habl|amos habl|asteis habl|aron"
+used = "habl|aba habl|abas habl|aba"
+
+[[table.verbs]]
+verb = "comer"
+en = "eat"
+kind = "All regular -er verbs go like this."
+after = 7
+now = "com|o com|es com|e com|emos com|éis com|en"
+past = "com|í com|iste com|ió com|imos com|isteis com|ieron"
+used = "com|ía com|ías com|ía"
+
+[[table.verbs]]
+verb = "vivir"
+en = "live"
+kind = "All regular -ir verbs go like this: escribir, recibir, abrir."
+after = 7
+now = "viv|o viv|es viv|e viv|imos viv|ís viv|en"
+past = "viv|í viv|iste viv|ió viv|imos viv|isteis viv|ieron"
+used = "viv|ía viv|ías viv|ía"
+
+[[table.verbs]]
+verb = "ser"
+en = "be: what it is"
+kind = "On its own: learn it whole. In the past it is the same as ir."
+after = 2
+now = "soy eres es somos sois son"
+past = "fui fuiste fue fuimos fuisteis fueron"
+used = "era eras era"
+
+[[table.verbs]]
+verb = "estar"
+en = "be: how, where"
+kind = "On its own now and in the past; regular for how it used to be."
+after = 3
+now = "estoy estás está estamos estáis están"
+past = "estuve estuviste estuvo estuvimos estuvisteis estuvieron"
+used = "est|aba est|abas est|aba"
+
+[[table.verbs]]
+verb = "tener"
+en = "have"
+kind = "Tengo is its own, then the e becomes ie: tienes."
+after = 4
+now = "teng|o tien|es tien|e ten|emos ten|éis tien|en"
+past = "tuve tuviste tuvo tuvimos tuvisteis tuvieron"
+used = "ten|ía ten|ías ten|ía"
+
+[[table.verbs]]
+verb = "ir"
+en = "go"
+kind = "On its own: learn it whole. In the past it is the same as ser."
+after = 11
+now = "voy vas va vamos vais van"
+past = "fui fuiste fue fuimos fuisteis fueron"
+used = "iba ibas iba"
+
+[[table.verbs]]
+verb = "hacer"
+en = "do, make"
+kind = "Hago and the past are its own; the rest goes like comer."
+after = 14
+now = "hag|o hac|es hac|e hac|emos hac|éis hac|en"
+past = "hice hiciste hizo hicimos hicisteis hicieron"
+used = "hac|ía hac|ías hac|ía"
+
+[[table.verbs]]
+verb = "querer"
+en = "want"
+kind = "e becomes ie, but not for nosotros. Empezar does the same."
+after = 12
+now = "quier|o quier|es quier|e quer|emos quer|éis quier|en"
+used = "quer|ía quer|ías quer|ía"
+
+[[table.verbs]]
+verb = "poder"
+en = "can"
+kind = "o becomes ue, but not for nosotros. Volver does the same."
+after = 12
+now = "pued|o pued|es pued|e pod|emos pod|éis pued|en"
+used = "pod|ía pod|ías pod|ía"

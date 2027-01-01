@@ -1,0 +1,302 @@
+# The grammar page (app/course/grammar.py). No new Japanese here but the verb table: every line is one the lessons
+# teach, with [right|wrong] at the word it is about. Notes are "unit/number", from 0.
+
+[[topics]]
+title = "Say what something is"
+notes = [
+  ["ja-01/0", "say who you are"],
+  ["ja-01/1", "use people's names politely"],
+  ["ja-02/0", "ask a question"],
+  ["ja-02/1", "say where you're from"],
+  ["ja-03/0", "point at things: this, that"],
+  ["ja-03/1", "say whose it is"],
+]
+
+[[topics]]
+title = "Say where it is"
+notes = [
+  ["ja-06/0", "say there is something, or someone"],
+  ["ja-06/1", "say on, under, in, next to"],
+]
+
+[[topics]]
+title = "Describe, like, compare"
+notes = [
+  ["ja-07/0", "describe things, and say what they're not"],
+  ["ja-07/1", "say what you like"],
+  ["ja-08/1", "name a color, say 'too'"],
+  ["ja-14/0", "compare two things"],
+  ["ja-14/1", "say what you like best"],
+]
+
+[[topics]]
+title = "Say what you do and did"
+notes = [
+  ["ja-05/0", "say what you do, and don't do"],
+  ["ja-09/0", "say what you did, and didn't do"],
+  ["ja-10/1", "say what is happening right now"],
+  ["ja-11/1", "say where you live, whom you know"],
+  ["ja-13/0", "say what you have done in your life"],
+]
+
+[[topics]]
+title = "Invite, ask, wish"
+notes = [
+  ["ja-09/1", "invite someone, and say yes or no"],
+  ["ja-10/0", "ask someone to do something"],
+  ["ja-11/0", "ask if you may, say you may not"],
+  ["ja-13/1", "say what you want to do"],
+]
+
+[[topics]]
+title = "With friends, and what you think"
+notes = [
+  ["ja-12/0", "talk to friends, without ます"],
+  ["ja-12/1", "say what you think"],
+]
+
+[[topics]]
+title = "Numbers, prices and times"
+notes = [
+  ["ja-04/0", "count to 10,000"],
+  ["ja-04/1", "ask for a price"],
+  ["ja-05/1", "say when, and where to"],
+  ["ja-08/0", "count things: one, two, three of them"],
+]
+
+# -- pairs that are easy to mix up ------------------------------------------------
+
+[[pairs]]
+id = "kore-kono"
+title = "これ or この?"
+notes = ["ja-03/0", "ja-04/1"]
+ask = "Does the thing's name come right after it?"
+trap = "English says 'this' for both: *this* is a pen, *this* pen."
+sides = [
+  { name = "これ", when = "this one, on its own", lines = ["[これ|この]は いくらですか。", "[これ|この]は なんですか。", "[これ|この]を 一つ ください。"] },
+  { name = "この", when = "this …, with the thing right after it", lines = ["[この|これ] ペンは いくらですか。", "[この|これ] パンは 二百円です。", "[この|これ] 本は 高くないです。"] },
+]
+
+[[pairs]]
+id = "arimasu-imasu"
+title = "あります or います?"
+notes = ["ja-06/0"]
+ask = "Can it move by itself?"
+trap = "English says 'there is' for both. A party and money are あります too: they aren't alive."
+sides = [
+  { name = "あります", when = "things, plants, events", lines = ["かばんに 本が [あります|います]。", "トイレは どこに [あります|います]か。", "ペンは つくえの 上に [あります|います]。", "土曜日に パーティーが [あります|います]。"] },
+  { name = "います", when = "people and animals", lines = ["あ、ねこが [います|あります]。", "先生は がっこうに [います|あります]。", "くろい ねこが [います|あります]。"] },
+]
+
+[[pairs]]
+id = "wa-ga"
+title = "は or が?"
+notes = ["ja-01/0", "ja-06/0"]
+ask = "Is it what you're talking about, or is it the news?"
+trap = "This is the hardest pair in Japanese, and English has nothing like it. Both can be right, with another meaning. These sentences are the clear cases: start with them."
+sides = [
+  { name = "は", when = "what you're talking about: the question or the news comes after it", lines = ["トイレ[は|が] どこに ありますか。", "これ[は|が] なんですか。", "ねこ[は|が] どこに いますか。", "あれ[は|が] だれですか。"] },
+  { name = "が", when = "the news itself: something is there, or you ask who or what", lines = ["あ、いぬ[が|は] います。", "かばんの 中に 本[が|は] あります。", "スポーツの 中で 何[が|は] いちばん すきですか。", "友だちの 中で だれ[が|は] いちばん はやいですか。"] },
+]
+
+[[pairs]]
+id = "o-ga"
+title = "を or が?"
+notes = ["ja-05/0", "ja-07/1"]
+ask = "Do you do something to it, or is it just so?"
+trap = "In English you 'like' something the way you 'eat' something. In Japanese すき isn't something you do: it says what the thing is to you."
+sides = [
+  { name = "を", when = "what you eat, drink, read, buy", lines = ["パン[を|が] 食べます。", "まいにち コーヒー[を|が] 飲みます。", "日曜日に 本[を|が] 読みました。"] },
+  { name = "が", when = "with すき, きらい, あります and います", lines = ["わたしは ねこ[が|を] すきです。", "コーヒー[が|を] きらいです。", "つくえに 本[が|を] あります。", "テニス[が|を] いちばん すきです。"] },
+]
+
+[[pairs]]
+id = "i-na"
+title = "くない or じゃない?"
+notes = ["ja-07/0"]
+ask = "Is it an い-adjective?"
+trap = "きれい and きらい end in い but aren't い-adjectives. Learn them with な: きれいな."
+sides = [
+  { name = "くない", when = "い-adjectives: 高い loses its い", lines = ["この 本は 高[くない|じゃない]です。", "この 本は あまり 高[くない|じゃない]です。", "この パンは 高[くない|じゃない]です。"] },
+  { name = "じゃない", when = "な-adjectives and nouns: nothing is lost", lines = ["ケンさんの つくえは きれい[じゃない|くない]です。", "コーヒーは あまり すき[じゃない|くない]です。"] },
+]
+
+[[pairs]]
+id = "ni-de"
+title = "に or で?"
+notes = ["ja-06/0", "ja-13/1"]
+ask = "Is someone just there, or doing something there?"
+trap = "English says 'in' for both: live *in* Osaka, swim *in* the sea. Going somewhere takes に or へ."
+sides = [
+  { name = "に", when = "where someone or something is, or lives", lines = ["先生は がっこう[に|で] います。", "わたしは おおさか[に|で] すんでいます。", "ねこは つくえの 下[に|で] います。"] },
+  { name = "で", when = "where you do something", lines = ["うみ[で|に] およぎたいです。", "うみ[で|に] およいだ ことが ありますか。"] },
+]
+
+# -- small words, each with its jobs ----------------------------------------------
+
+[[words]]
+word = "は"
+jobs = [{ does = "marks what you're talking about; said wa", note = "ja-01/0", line = "わたし[は|を|に] がくせいです。" }]
+
+[[words]]
+word = "か"
+jobs = [{ does = "makes it a question", note = "ja-02/0", line = "にほんじんです[か|は|の]。" }]
+
+[[words]]
+word = "の"
+jobs = [
+  { does = "of, 's: the owner comes first", note = "ja-03/1", line = "アナさん[の|は|を] かばんです。" },
+  { does = "links a thing and its place", note = "ja-06/1", line = "ねこは つくえ[の|に|を] 下に います。" },
+]
+
+[[words]]
+word = "を"
+jobs = [{ does = "marks what you eat, read, want; said o", note = "ja-05/0", line = "パン[を|に|か] 食べます。" }]
+
+[[words]]
+word = "が"
+jobs = [
+  { does = "marks what there is", note = "ja-06/0", line = "あ、ねこ[が|を|に] います。" },
+  { does = "marks what you like", note = "ja-07/1", line = "わたしは いぬ[が|を|に] すきです。" },
+]
+
+[[words]]
+word = "に"
+jobs = [
+  { does = "at a time, on a day", note = "ja-05/1", line = "六時[に|を|が] おきます。" },
+  { does = "where something is", note = "ja-06/0", line = "先生は がっこう[に|を|で] います。" },
+  { does = "to a place", note = "ja-05/1", line = "いつか 東京[に|を|で] 行きたいです。" },
+]
+
+[[words]]
+word = "へ"
+jobs = [{ does = "to a place, like に; said e", note = "ja-05/1", line = "日本[へ|を|が] 行きます。" }]
+
+[[words]]
+word = "で"
+jobs = [
+  { does = "where you do something", note = "ja-13/1", line = "うみ[で|に|へ] およぎたいです。" },
+  { does = "all together, in total", line = "ぜんぶ[で|を|へ] 六百円です。" },
+]
+
+[[words]]
+word = "と"
+jobs = [
+  { does = "and, between two things", note = "ja-04/1", line = "コーヒー[と|は|を] パンを ください。" },
+  { does = "with someone", line = "きのう、先生[と|を|へ] コーヒーを 飲みました。" },
+  { does = "after what you think", note = "ja-12/1", line = "たぶん 高い[と|を|が] 思います。" },
+]
+
+[[words]]
+word = "も"
+jobs = [{ does = "too; it takes the place of は, が and を", note = "ja-08/1", line = "わたし[も|を|に] ねこが すきです。" }]
+
+[[words]]
+word = "から"
+jobs = [{ does = "from", note = "ja-02/1", line = "イギリス[から|を|の] きました。" }]
+
+[[words]]
+word = "より"
+jobs = [{ does = "than", note = "ja-14/0", line = "なつは ふゆ[より|から|を] あついです。" }]
+
+# -- how a sentence is built --------------------------------------------------------
+
+[order]
+title = "How a sentence is built"
+intro = "The verb comes last. Before it, most pieces have a small word *behind* them that says what the piece is for. English needs the order to tell who does what; Japanese has the small words, so the pieces before the verb can change places."
+lines = [
+  { pieces = [["わたしは", "as for me"], ["パンを", "bread"], ["食べません。", "don't eat"]] },
+  { pieces = [["八時に", "at eight"], ["がっこうへ", "to school"], ["行きます。", "go"]] },
+  { pieces = [["つくえの 上に", "on the desk"], ["ペンが", "a pen"], ["あります。", "there is"]] },
+  { pieces = [["きのう、", "yesterday"], ["先生と", "with the teacher"], ["コーヒーを", "coffee"], ["飲みました。", "drank"]] },
+]
+
+# -- verbs: who does it never changes them -------------------------------------------
+
+[table]
+title = "One verb, every ending"
+intro = "I, you, she, they: the verb stays the same. The ending says something else: whether you do it, did it, want it, and how polite you are."
+about = "do, don't, did, please do, want to"
+
+# A row: what it is called, in English, what the voice says before the form, the note that teaches it.
+[[table.tabs]]
+id = "forms"
+title = "Forms"
+says = ""
+rows = [
+  ["〜ます", "do, will do", "", "ja-05/0"],
+  ["〜ません", "don't, won't", "", "ja-05/0"],
+  ["〜ました", "did", "", "ja-09/0"],
+  ["〜ませんでした", "didn't", "", "ja-09/0"],
+  ["〜ましょう", "let's", "", "ja-09/1"],
+  ["〜て", "before ください: please do; before います: doing it now", "", "ja-10/0"],
+  ["〜る, 〜う", "do, to friends; the form in a dictionary", "", "ja-12/0"],
+  ["〜ない", "don't, to friends", "", "ja-12/0"],
+  ["〜た", "did, to friends; before ことが あります", "", "ja-13/0"],
+  ["〜なかった", "didn't, to friends", "", "ja-13/0"],
+  ["〜たいです", "want to", "", "ja-13/1"],
+]
+
+# What comes after | changes; a form without one is learned whole.
+[[table.verbs]]
+verb = "食べます"
+en = "eat"
+kind = "A る-verb, the easy kind: only the ending changes."
+after = 5
+forms = "食べ|ます 食べ|ません 食べ|ました 食べ|ませんでした 食べ|ましょう 食べ|て 食べ|る 食べ|ない 食べ|た 食べ|なかった 食べ|たいです"
+
+[[table.verbs]]
+verb = "見ます"
+en = "see, watch"
+kind = "A る-verb, the easy kind: only the ending changes."
+after = 10
+forms = "見|ます 見|ません 見|ました 見|ませんでした 見|ましょう 見|て 見|る 見|ない 見|た 見|なかった 見|たいです"
+
+[[table.verbs]]
+verb = "飲みます"
+en = "drink"
+kind = "み before ます: んで, んだ. 読みます and 休みます do the same."
+after = 5
+forms = "飲|みます 飲|みません 飲|みました 飲|みませんでした 飲|みましょう 飲|んで 飲|む 飲|まない 飲|んだ 飲|まなかった 飲|みたいです"
+
+[[table.verbs]]
+verb = "書きます"
+en = "write"
+kind = "き before ます: いて, いた. ききます does the same."
+after = 10
+forms = "書|きます 書|きません 書|きました 書|きませんでした 書|きましょう 書|いて 書|く 書|かない 書|いた 書|かなかった 書|きたいです"
+
+[[table.verbs]]
+verb = "行きます"
+en = "go"
+kind = "Like 書きます, but for 行って and 行った."
+after = 5
+forms = "行|きます 行|きません 行|きました 行|きませんでした 行|きましょう 行|って 行|く 行|かない 行|った 行|かなかった 行|きたいです"
+
+[[table.verbs]]
+verb = "話します"
+en = "speak"
+kind = "し before ます: して, した."
+after = 10
+forms = "話|します 話|しません 話|しました 話|しませんでした 話|しましょう 話|して 話|す 話|さない 話|した 話|さなかった 話|したいです"
+
+[[table.verbs]]
+verb = "まちます"
+en = "wait"
+kind = "ち or り before ます: って, った. とります does the same."
+after = 10
+forms = "ま|ちます ま|ちません ま|ちました ま|ちませんでした ま|ちましょう ま|って ま|つ ま|たない ま|った ま|たなかった ま|ちたいです"
+
+[[table.verbs]]
+verb = "します"
+en = "do"
+kind = "On its own: learn it whole. There are only two of these."
+after = 9
+forms = "します しません しました しませんでした しましょう して する しない した しなかった したいです"
+
+[[table.verbs]]
+verb = "来ます"
+en = "come"
+kind = "On its own: its kanji is read き, く or こ. There are only two of these."
+after = 12
+forms = "来ます 来ません 来ました 来ませんでした 来ましょう 来て 来る 来ない 来た 来なかった 来たいです"

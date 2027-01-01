@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from app import billing
 from app.auth import current_user, fair_use
-from app.course import answers, content, exercises, goals, kana, placement, sound, talks
+from app.course import answers, content, exercises, goals, grammar, kana, placement, sound, talks
 from app.languages import LANGUAGES, CastVoice, find_variant, language_config, tts_speed, variant_state, variants
 from app.tutor.ruby import reading_of
 
@@ -166,6 +166,7 @@ def course(request: Request, user: User, lang: str = "es", tz: int = 0) -> dict:
         # Minutes of what they have met, ready to be heard without text (listen.py).
         "listen": talks.minutes(talks.open_to(store, user, lang, state["variant"], access)),
         "phrasebook": bool(content.phrasebook(lang)),
+        "grammar": len(grammar.met(lang, state["variant"], done, set(known), access)),  # notes they can look up
         # The last 7 local days with any practice, for the week on the home page.
         "today": today.isoformat(),
         "practised": store.practised_days(user, lang, tz, now=now),
