@@ -15,7 +15,9 @@ TEMP_CREATIVE = 0.8  # graded stories and adaptations
 
 
 class STTProvider(Protocol):
-    async def transcribe(self, audio: bytes, language: str) -> str: ...
+    async def transcribe(self, audio: bytes, language: str, hint: str = "") -> str:
+        """`hint`: words that may come, for what is too short to be told from its sound alone ("Un té")."""
+        ...
 
 
 class LLMProvider(Protocol):

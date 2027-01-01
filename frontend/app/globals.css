@@ -330,6 +330,7 @@ ruby rt { font-size: 0.55em; color: var(--dim); }
 .pace label.on { border-color: var(--outline); background: var(--sun-bg); }
 .pace input { flex: none; width: 1.2rem; height: 1.2rem; accent-color: var(--ink); }
 .pace label span { display: grid; min-width: 0; }
+.review-advice { margin: 0.8rem 0; line-height: 1.5; }
 .review-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
 .review-grades button { display: grid; gap: 0.1rem; min-height: 60px; padding: 0.5rem; }
 .review-grades small { font-size: 0.85rem; font-weight: 400; }
@@ -479,7 +480,7 @@ ruby rt { font-size: 0.55em; color: var(--dim); }
 .sublinks { display: flex; flex-wrap: wrap; gap: 0.4rem; max-width: 1100px; margin: 0.9rem auto 0; padding: 0 1rem; }
 .sublinks a {
   padding: 0.35rem 0.8rem; border-radius: 999px; border: 2px solid var(--line); color: var(--ink);
-  text-decoration: none; font-size: 0.9rem; min-height: 44px; display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 0.9rem; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center;
 }
 @media (max-width: 520px) {
   .sublinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); }
@@ -908,6 +909,7 @@ a.button {
 .info-meaning { font-size: 1.15rem; margin: 0.4rem 0 0.9rem; }
 .info-example { border-top: 1px solid var(--line); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 1.05rem; }
 .info-note { margin: 0.9rem 0 0; color: var(--dim); line-height: 1.5; }
+.info-form { margin: 0.9rem 0 0; padding: 0.6rem 0.8rem; border-left: 4px solid var(--sun); background: var(--sunken); border-radius: 0 8px 8px 0; line-height: 1.5; }
 .grammar-body { line-height: 1.6; }
 .examples { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
 .examples li { font-size: 1.05rem; }
@@ -1123,6 +1125,10 @@ a.button {
 .up-next-kicker { font-size: 0.92rem; }
 .up-next p { margin: 0; }
 .up-next-lesson { font-weight: 700; font-size: 0.92rem; }
+.up-next-skip { justify-self: start; min-height: 44px; font-size: 0.95rem; color: inherit; }
+.skipped-now { margin: 0 0 0.8rem; }
+.skipped-now:empty { display: none; }
+.skipped-now .linklike { min-height: 44px; }
 a.up-next-go {
   margin-top: 0.6rem; display: flex; align-items: center; justify-content: center;
   min-height: 54px; font-size: 1.1rem; border-radius: var(--radius); text-decoration: none;
@@ -1168,12 +1174,16 @@ a.up-next-go {
 .leg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 0 0 0.8rem; color: var(--dim); }
 .leg-head h2 { margin: 0; font-size: 1.4rem; color: var(--ink); }
 .leg-head p { flex-basis: 100%; margin: 0; font-size: 0.9rem; }
+.way-help { margin: 0 0 1rem; }
+.way-help summary { min-height: 44px; padding: 0.6rem 0; cursor: pointer; font-weight: 700; }
+.way-help p { margin: 0; max-width: 38rem; line-height: 1.5; }
 .meter { height: 10px; border-radius: 5px; background: var(--paper); border: 2px solid var(--outline); overflow: hidden; margin-top: 0.3rem; }
 .meter b { display: block; height: 100%; background: var(--sun); }
 
+.lesson-pills li { max-width: 100%; }
 .lesson-pills { list-style: none; padding: 0; margin: 0 0 0.1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .lesson-pill {
-  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0.3rem 0.85rem; border-radius: 999px;
+  display: inline-flex; flex-wrap: wrap; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0.3rem 0.85rem; border-radius: 1.4rem;
   border: 2px solid var(--line); background: var(--sunken); color: var(--ink); text-decoration: none; font-size: 0.88rem;
 }
 .lesson-pill:hover { border-color: var(--outline); }
@@ -1334,7 +1344,7 @@ a.up-next-go {
 .up-next.platform { background: var(--card); grid-template-columns: minmax(0, 1fr); }
 .platform-view { position: relative; padding: 1.6rem 1.1rem 7.2rem; border-bottom: 2px solid #1e2a3b; }
 .platform-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.platform-text { display: grid; gap: 0.35rem; padding: 0.9rem 1.1rem 1.2rem; }
+.platform-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding: 0.9rem 1.1rem 1.2rem; }
 .up-next.platform a.up-next-go { /* a ticket, with its punched hole */
   position: relative; width: 100%; max-width: 22rem; background: var(--ticket); color: var(--ticket-ink); border-color: #1e2a3b; box-shadow: 0 var(--press) 0 #1e2a3b;
   border-radius: 5px; padding-left: 3.4rem;
@@ -1383,7 +1393,8 @@ a.up-next-go {
 .home:active:not(:disabled) { transform: none; box-shadow: none; }
 .home:hover .home-name { text-decoration: underline; text-underline-offset: 0.2em; }
 .house { display: block; width: calc(100% + 1px); height: auto; /* no gap in the pavement */ }
-.home-name { padding: 0.4rem 0.25rem 0; font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; line-height: 1.15; overflow-wrap: anywhere; }
+.home-unit { padding-top: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--dim); }
+.home-name { padding: 0 0.25rem; font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; line-height: 1.15; overflow-wrap: anywhere; }
 .home-state { padding: 0.15rem 0.25rem 0.2rem; font-size: 0.8rem; line-height: 1.2; color: var(--dim); }
 .home.next .home-state { align-self: center; margin-top: 0.25rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--sun); color: #1e2a3b; font-weight: 700; }
 .home.locked .house { filter: saturate(0.55); opacity: 0.82; }
@@ -1420,6 +1431,8 @@ a.up-next-go {
 .unit-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem; }
 .unit-detail h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
 .unit-detail p { margin: 0.2rem 0 0; color: var(--dim); }
+.unit-skip { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.unit-skip .linklike { min-height: 44px; }
 .unit-en { font-family: var(--font-body); font-size: 0.95rem; font-weight: 400; color: var(--dim); letter-spacing: 0; }
 .unit-plus { justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 700; color: var(--ink); }
 

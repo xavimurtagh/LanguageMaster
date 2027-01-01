@@ -11,6 +11,7 @@ meaning = "how are you?"
 accept = ["¿cómo está?", "¿cómo está usted?", "¿qué tal?", "¿qué tal estás?"]
 example = "Hola, Pablo, ¿cómo estás?"
 example_en = "Hi, Pablo, how are you?"
+form = "The *you* form for a friend. To be formal, ask *¿Cómo está?* You'll learn these forms later in this unit."
 
 [[words]]
 term = "estoy"
@@ -18,6 +19,7 @@ meaning = "I am (feeling, location)"
 accept = ["yo estoy"]
 example = "Estoy bien, gracias."
 example_en = "I'm fine, thanks."
+form = "The *I* form of *estar*, to be. The forms for *you*, *he* and *she* come later in this unit."
 
 [[words]]
 term = "bien"

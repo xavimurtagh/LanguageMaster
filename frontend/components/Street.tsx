@@ -5,7 +5,7 @@ import Icon from "@/components/Icon";
 import { NumberTile } from "@/components/Keepsake";
 import { Motif, motifOf } from "@/components/Motif";
 import { Person } from "@/components/Scene";
-import UnitDetail, { type Group, type Spot, spokenSpot, spotOf } from "@/components/UnitDetail";
+import UnitDetail, { type Group, type OnSkip, type Spot, spokenSpot, spotOf } from "@/components/UnitDetail";
 
 const INK = "#1e2a3b";
 const TRIMS = ["#2450a4", "#2e7d4f", "#c8442e"];
@@ -85,8 +85,8 @@ function House({ n, spot }: { n: number; spot: Spot }) {
   );
 }
 
-/** The Spanish course as a street: a house per unit, and its lessons when you knock. */
-export default function Street({ groups, nextId }: { groups: Group[]; nextId?: string }) {
+/** The Spanish course as a street: a house per unit, and its lessons when you tap it. */
+export default function Street({ groups, nextId, onSkip }: { groups: Group[]; nextId?: string; onSkip: OnSkip }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <ol className="street">
@@ -102,6 +102,7 @@ export default function Street({ groups, nextId }: { groups: Group[]; nextId?: s
               onClick={() => setOpen(on ? null : s.id)}
             >
               <House n={g.node.order} spot={s} />
+              <span className="home-unit">Unit {s.mark}</span>
               <span className="home-name" lang="es">
                 {s.title}
               </span>
@@ -113,7 +114,9 @@ export default function Street({ groups, nextId }: { groups: Group[]; nextId?: s
                     <Icon name="lock" size={13} /> Plus
                   </>
                 ) : s.next ? (
-                  "Next door"
+                  "Up next"
+                ) : s.skipped ? (
+                  "Skipped"
                 ) : !s.at && s.done > 0 ? (
                   `${s.done} of ${s.total}`
                 ) : (
@@ -121,7 +124,7 @@ export default function Street({ groups, nextId }: { groups: Group[]; nextId?: s
                 )}
               </span>
             </button>
-            {on && <UnitDetail id={`${s.id}-detail`} group={g} spot={s} lang="es" nextId={nextId} />}
+            {on && <UnitDetail id={`${s.id}-detail`} group={g} spot={s} lang="es" nextId={nextId} onSkip={onSkip} />}
           </li>
         );
       })}

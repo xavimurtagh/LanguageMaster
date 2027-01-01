@@ -38,7 +38,7 @@ const B='http://localhost:8765', SP=process.argv[2];
     if(it.cue&&!shotTurn){shotTurn=1;
      ok(`${tag}: the answer isn't given away`,!(await p.textContent('.speak-it')).includes(it.prompt.text));
      await p.screenshot({path:`${SP}/${tag}-turn.png`});
-     const b=await p.locator('.hold-btn').boundingBox();await p.mouse.move(b.x+30,b.y+20);await p.mouse.down();await p.waitForSelector('.talk-recording');await p.waitForTimeout(700);await p.mouse.up();
+     const b=await p.locator('.hold-btn').boundingBox();await p.mouse.move(b.x+30,b.y+20);await p.mouse.down();await p.waitForSelector('.talk-recording');await p.waitForTimeout(1600);await p.mouse.up();
      await p.waitForSelector('.speak-result');ok(`${tag}: words shown after speaking`,(await p.textContent('.speak-it .prompt-text')).includes(it.prompt.text));
      if(it.after)ok(`${tag}: they answer back`,(await p.textContent('.speak-it')).includes(it.after.text));
      await p.screenshot({path:`${SP}/${tag}-spoken.png`,fullPage:true});await chk('after speaking');spoke++;
@@ -59,7 +59,7 @@ const B='http://localhost:8765', SP=process.argv[2];
   let played=[];p.on('request',r=>{if(r.url().includes('/api/audio'))played.push(new URL(r.url()).searchParams.get('text'))});
   await p.route('**/pronunciation/assess**',async r=>{const x=await r.fetch();await new Promise(z=>setTimeout(z,1500));await r.fulfill({response:x})});
   await p.goto(`${B}/es/learn/?unit=es-01&lesson=grammar`);await p.waitForSelector('.hold-btn');
-  const b=await p.locator('.hold-btn').boundingBox();await p.mouse.move(b.x+30,b.y+20);await p.mouse.down();await p.waitForSelector('.talk-recording');await p.waitForTimeout(700);await p.mouse.up();
+  const b=await p.locator('.hold-btn').boundingBox();await p.mouse.move(b.x+30,b.y+20);await p.mouse.down();await p.waitForSelector('.talk-recording');await p.waitForTimeout(1600);await p.mouse.up();
   await p.waitForSelector('text=Checking');await p.click('.player-foot button:has-text("Skip")');await p.waitForTimeout(2300);
   ok('skipping mid-check: next turn untouched',await p.isVisible('.player-foot button:has-text("Skip")')&&!played.includes('De nada.'));await ctx.close(); }
  const jobs=[['words1','light',390,true],['words2','dark',390,false],['grammar','light',320,true],['phrases','light',390,true],['dialogue','dark',390,false],['phrases','light',1280,false]];

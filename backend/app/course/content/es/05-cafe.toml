@@ -11,6 +11,7 @@ meaning = "I want, I'd like"
 accept = ["yo quiero", "quisiera", "me gustaría"]
 example = "Quiero un café, por favor."
 example_en = "I'd like a coffee, please."
+form = "The *I* form of *querer*, to want. To a friend it is *quieres*, and to be formal *quiere*. You'll learn how it changes in unit 12."
 
 [[words]]
 term = "el café"
@@ -60,6 +61,7 @@ meaning = "how much is it?"
 accept = ["¿cuánto es?", "¿cuánto vale?", "¿cuánto cuesta esto?", "¿qué precio tiene?"]
 example = "¿Cuánto cuesta el té?"
 example_en = "How much is the tea?"
+form = "The *it* form of *costar*, to cost. For several things it is *¿Cuánto cuestan?*, which you'll meet in unit 10."
 
 [[words]]
 term = "la cuenta"
@@ -412,7 +414,7 @@ say = "With or without milk?"
 reply = "Sí, con leche, por favor."
 answers = [
   { need = ["no|sin"], go = "more" },
-  { need = ["sí|con|leche|por favor"], go = "no-milk" },
+  { need = ["sí|así|seguro|claro|con|leche|por favor"], go = "no-milk" },
 ]
 
 [[mission.turns]]

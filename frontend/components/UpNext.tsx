@@ -87,12 +87,13 @@ function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
       go: { href: coursePath(lang, "/plus"), label: "See Plus" },
     };
   }
-  const go = { href: lessonHref(lang, rec), label: lang === "es" ? "Knock" : "Get on" };
-  const kicker = lang === "es" ? "Next door · 5 min" : "Next train · 5 min";
+  const go = { href: lessonHref(lang, rec), label: "Start" };
+  const kicker = "Your next lesson · 5 min";
   if (rec.type === "unit" && node?.type === "unit") {
     const index = node.lessons.findIndex((l) => l.id === rec.lesson);
     return {
-      ...base, kicker, go, en: node.title_en,
+      ...base, go, en: node.title_en,
+      kicker: `Unit ${node.order} of ${course.path.filter((n) => n.type === "unit").length} · 5 min`,
       text: rec.id === course.gift?.unit ? `${node.can_do}. This unit is free for you; the ones after it are part of Plus.` : node.can_do,
       lesson: `Lesson ${index + 1} of ${node.lessons.length}: ${rec.lesson_title}`,
     };
@@ -109,7 +110,7 @@ function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
 }
 
 /** The one thing to do now, drawn as the course's own place. */
-export default function UpNext({ course, lang }: { course: Course; lang: CourseCode }) {
+export default function UpNext({ course, lang, onSkip }: { course: Course; lang: CourseCode; onSkip?: () => void }) {
   const groups = legs(course.path).flatMap((l) => l.groups);
   const n = nextUp(course, lang, groups);
   const title = (
@@ -126,6 +127,11 @@ export default function UpNext({ course, lang }: { course: Course; lang: CourseC
         <a className="button primary up-next-go" href={n.go.href}>
           {n.go.label}
         </a>
+      )}
+      {onSkip && course.recommended && !(course.recommended.type === "unit" && course.recommended.locked) && (
+        <button className="linklike up-next-skip" onClick={onSkip}>
+          Skip this lesson
+        </button>
       )}
     </>
   );

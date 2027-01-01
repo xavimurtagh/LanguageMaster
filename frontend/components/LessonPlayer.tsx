@@ -21,7 +21,7 @@ import type { CheckResult, Course, LText, Lesson, LessonInfo, LessonItem, Lesson
 
 // "error": the answer couldn't be checked (no connection); nothing is counted.
 type Tone = "right" | "almost" | "wrong" | "error";
-type Feedback = { tone: Tone; title: string; answer?: string; roma?: string | null; note?: string; audio?: LText; said?: LText };
+type Feedback = { tone: Tone; title: string; answer?: string; roma?: string | null; note?: string; form?: string | null; audio?: LText; said?: LText };
 
 const SHEET: Record<Tone, { title: string; icon: "check" | "almost" | "cross" }> = {
   right: { title: "Right", icon: "check" },
@@ -130,6 +130,11 @@ function InfoCard({ item, lang, showRoma, guessed, onHeard, onAsk, onHelp }: { i
           {showRoma && info.example_roma && <div className="romaji">{info.example_roma}</div>}
           <div className="dim">{info.example_en}</div>
         </div>
+        {info.form && (
+          <p className="info-form">
+            <b>Which form is this?</b> <Md text={info.form} />
+          </p>
+        )}
         {info.note && (
           <p className="info-note">
             <Md text={info.note} />
@@ -670,7 +675,9 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
     // A right answer still shows the whole sentence once, read aloud: reinforcement.
     const said = ok && full?.text ? full : undefined;
     const enough = tone === "right" && dropKnown() ? "You know this word. It's done for today." : undefined;
-    setFeedback({ tone, title: SHEET[tone].title, said, ...fb, note: fb.note || enough });
+    // Guessed right, so its card won't come: what it says about the verb form does.
+    const form = ok && item.kind === "choose" ? item.form : undefined;
+    setFeedback({ tone, title: SHEET[tone].title, said, form, ...fb, note: fb.note || enough });
     if (!isGuess) setAsked((a) => new Set(a).add(item.id));
     setAnswers((n) => n + 1);
     chime(tone);
@@ -959,6 +966,11 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
                 </span>
                 {feedback.said.roma && <span className="romaji"> {feedback.said.roma}</span>}
                 {feedback.said.en && <span className="dim small said-en">{feedback.said.en}</span>}
+              </div>
+            )}
+            {feedback.form && (
+              <div className="small">
+                <Md text={feedback.form} />
               </div>
             )}
             {feedback.note && <div className="small">{feedback.note}</div>}

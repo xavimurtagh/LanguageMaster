@@ -49,6 +49,7 @@ term = "jugar"
 meaning = "to play (games, sports)"
 example = "De niña jugaba en el parque."
 example_en = "As a girl I used to play in the park."
+form = "In the example, *jugaba* is what *I* used to do. You'll learn this second kind of past later in this unit."
 note = "In Latin America you'll often hear *jugar fútbol*. *Jugar al fútbol* is right everywhere."
 es_ES = { note = "" }
 

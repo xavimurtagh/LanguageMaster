@@ -74,6 +74,7 @@ term = "perder"
 meaning = "to lose; to miss (a train, a bus)"
 example = "Ayer perdimos el tren."
 example_en = "Yesterday we missed the train."
+form = "In the example, *perdimos* is the past, in the *we* form. You'll learn it later in this unit."
 
 [[words]]
 term = "encontrar"
@@ -81,7 +82,8 @@ meaning = "to find"
 accept = ["hallar"]
 example = "¿Encontraste la maleta?"
 example_en = "Did you find the suitcase?"
-es_ES = { example = "¿Has encontrado la maleta?", example_en = "Have you found the suitcase?" }
+form = "In the example, *encontraste* is the past, in the *you* form for a friend."
+es_ES = { example = "¿Has encontrado la maleta?", example_en = "Have you found the suitcase?", form = "In the example, *has encontrado* is *you have found*, in the *you* form for a friend, as in unit 19." }
 
 [[words]]
 term = "por fin"

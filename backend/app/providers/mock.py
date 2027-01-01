@@ -45,7 +45,7 @@ class MockSTT:
         "ja": "こんにちは、日本語を勉強しています",
     }
 
-    async def transcribe(self, audio: bytes, language: str) -> str:
+    async def transcribe(self, audio: bytes, language: str, hint: str = "") -> str:
         return self.CANNED.get(language, "hello, I am practicing")
 
 

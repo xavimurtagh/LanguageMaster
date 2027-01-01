@@ -53,7 +53,7 @@ TAUGHT = {
 ENGLISH = {
     "Unit": ("title_en", "can_do"),
     "Story": ("title_en", "about"),
-    "Word": ("meaning", "example_en", "note"),
+    "Word": ("meaning", "example_en", "form", "note"),
     "Line": ("en",),
     "SceneLine": ("en",),
     "Panel": ("en",),

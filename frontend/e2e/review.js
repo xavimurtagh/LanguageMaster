@@ -21,7 +21,7 @@ ok(`${T} five phrases with a picture among them (${news})`,news===5);ok(T+' the 
 // By ear: no words to read until they ask.
 await p.waitForSelector('.ear-btn');const term=heard.at(-1).get('text');ok(T+' only heard',!(await p.innerText('.review-card')).includes(term));await look('ear');
 await p.click('text=Slower');await p.waitForTimeout(100);ok(T+' slower',heard.at(-1).get('slow')==='true');await p.click('text=Show the words');ok(T+' words shown',(await p.innerText('.review-card')).includes(term));
-await show();await p.waitForSelector('.review-back');await grade();await p.waitForSelector('.ear-btn');ok(T+' the next is only heard too',true);
+await show();await p.waitForSelector('.review-back');ok(T+' after help: Hard at most',/Hard at most/.test(await p.innerText('.review-advice'))&&(await p.innerText('.review-grades .primary')).includes('Hard'));await look('helped');await grade();ok(T+' no advice without help',await p.locator('.review-advice').count()===0);await p.waitForSelector('.ear-btn');ok(T+' the next is only heard too',true);
 for(let i=0;i<80;i++){await settle();if(await p.locator('.calm-end').count()){if((await p.innerText('.calm-end h2')).includes('All caught'))break;await p.click('.calm-end .primary');continue}await show();await p.waitForSelector('.review-back');await grade()}
 await p.waitForSelector('.pace');await p.waitForSelector('.anki-rest');await look('rest');ok(T+' understood by ear',Number(await p.innerText('.standing dd >> nth=0'))>10);ok(T+' none said yet',await p.innerText('.standing dd >> nth=1')==='0');
 await p.click('.pace label:has-text("Calm")');await p.waitForSelector('.pace label.on:has-text("Calm")');await p.reload();await p.waitForSelector('.pace label.on:has-text("Calm")');ok(T+' pace kept',true);

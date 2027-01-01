@@ -10,6 +10,7 @@ term = "hay"
 meaning = "there is, there are"
 example = "Hay una farmacia en mi calle."
 example_en = "There's a pharmacy on my street."
+form = "One form for everything: it stays *hay* for one thing or for many."
 
 [[words]]
 term = "el banco"
@@ -48,6 +49,7 @@ meaning = "where is…?"
 accept = ["¿dónde queda?"]
 example = "¿Dónde está el parque?"
 example_en = "Where's the park?"
+form = "The *he*, *she* or *it* form of *estar*, and the formal *you*. For several it is *¿Dónde están?* You'll learn it later in this unit."
 
 [[words]]
 term = "cerca de"

@@ -57,6 +57,7 @@ meaning = "I have"
 accept = ["yo tengo"]
 example = "Tengo dos hermanas."
 example_en = "I have two sisters."
+form = "The *I* form of *tener*, to have. The other forms come later in this unit."
 
 [[words]]
 term = "tienes"
@@ -64,6 +65,7 @@ meaning = "you have"
 accept = ["tú tienes"]
 example = "¿Tienes hermanos?"
 example_en = "Do you have siblings?"
+form = "The *you* form of *tener*, for a friend. The formal *you* is *tiene*, which also means *he has* and *she has*. It comes later in this unit."
 
 [[words]]
 term = "mi"

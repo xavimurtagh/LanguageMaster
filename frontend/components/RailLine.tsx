@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Icon from "@/components/Icon";
 import { Keepsake } from "@/components/Keepsake";
-import UnitDetail, { type Group, spokenSpot, spotOf } from "@/components/UnitDetail";
+import UnitDetail, { type Group, type OnSkip, spokenSpot, spotOf } from "@/components/UnitDetail";
 
 const INK = "#1e2a3b";
 
@@ -22,7 +22,7 @@ function TrainFront() {
 }
 
 /** The Japanese course as a railway line: a station sign per unit, and its lessons under it. */
-export default function RailLine({ groups, nextId }: { groups: Group[]; nextId?: string }) {
+export default function RailLine({ groups, nextId, onSkip }: { groups: Group[]; nextId?: string; onSkip: OnSkip }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <ol className="rail">
@@ -41,7 +41,7 @@ export default function RailLine({ groups, nextId }: { groups: Group[]; nextId?:
               </span>
               <span className="sign-name">
                 <b lang="ja">{s.title}</b>
-                <span>{s.en}</span>
+                <span>{g.kind === "unit" ? `Unit ${s.mark} · ${s.en}` : s.en}</span>
               </span>
               {s.at ? (
                 <Keepsake lang="ja" place={g.kind === "unit" ? { unit: g.node.order } : { kana: s.mark }} at={s.at} />
@@ -52,14 +52,16 @@ export default function RailLine({ groups, nextId }: { groups: Group[]; nextId?:
                   <Icon name="lock" size={13} /> Plus
                 </span>
               ) : s.next ? (
-                <span className="sign-state">Next</span>
+                <span className="sign-state">Up next</span>
+              ) : s.skipped ? (
+                <span className="sign-state">Skipped</span>
               ) : s.done > 0 ? (
                 <span className="sign-state">
                   {s.done} of {s.total}
                 </span>
               ) : null}
             </button>
-            {on && <UnitDetail id={`${s.id}-detail`} group={g} spot={s} lang="ja" nextId={nextId} />}
+            {on && <UnitDetail id={`${s.id}-detail`} group={g} spot={s} lang="ja" nextId={nextId} onSkip={onSkip} />}
           </li>
         );
       })}

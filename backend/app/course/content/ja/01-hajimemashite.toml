@@ -42,6 +42,7 @@ term = "です"
 meaning = "is, am, are (polite)"
 example = "がくせいです。"
 example_en = "I'm a student."
+form = "The polite form, right with anyone you don't know well. It is the same for *I*, *you*, *he*, *she* and *they*."
 
 [[words]]
 term = "よろしくおねがいします"

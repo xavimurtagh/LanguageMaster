@@ -63,6 +63,13 @@ def test_regional_accents_are_not_penalized():
     assert a.issues == []
 
 
+def test_words_cut_in_the_wrong_place_were_still_understood():
+    from app.pronunciation.coach import _understood
+    assert _understood(["Quiero", "un", "té"], "Quiero unte.") == {0, 1, 2}
+    assert _understood(["un", "té", "sin", "leche"], "Un tesín leche") == {0, 1, 2, 3}
+    assert _understood(["un", "té"], "un café") == {0}
+
+
 def test_short_phrases_are_not_nitpicked():
     """Real recognizer outputs for native voices saying a phrase on its own: understood,
     but with a vowel misheard or a sound added at the edge."""

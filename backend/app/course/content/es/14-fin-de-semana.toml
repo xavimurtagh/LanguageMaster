@@ -16,6 +16,7 @@ term = "invitar"
 meaning = "to invite"
 example = "Pedro me invitó a su fiesta."
 example_en = "Pedro invited me to his party."
+form = "In the example, *invitó* is the past: *he* or *she* invited."
 
 [[words]]
 term = "el concierto"
@@ -47,6 +48,7 @@ term = "nadar"
 meaning = "to swim"
 example = "Nadé mucho en la playa."
 example_en = "I swam a lot at the beach."
+form = "In the example, *nadé* is the past, in the *I* form."
 
 [[words]]
 term = "el tiempo"

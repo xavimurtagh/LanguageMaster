@@ -68,6 +68,7 @@ export default function ReviewPage() {
   }, [load]);
 
   const current = paused ? undefined : queue?.[0];
+  const helped = hint || words; // they needed the picture, or to see what was to be heard
   const phrase = paused || current || queue === null ? undefined : fresh[met];
 
   /** Seen for the first time: it joins the cards, and after the last one they are all asked. */
@@ -245,12 +246,18 @@ export default function ReviewPage() {
                 {error}
               </p>
             )}
+            {revealed && helped && (
+              <p className="review-advice" role="note">
+                You needed some help, so choose <b>Hard</b> at most. The card comes back sooner, and next time you can
+                do it from {current.stage === SAY ? "memory" : "the sound"} alone.
+              </p>
+            )}
             {revealed ? (
               <div className="review-grades">
                 {GRADES.map((g) => (
                   <button
                     key={g.rating}
-                    className={g.rating === 3 ? "primary" : undefined}
+                    className={g.rating === (helped ? 2 : 3) ? "primary" : undefined}
                     disabled={busy}
                     onClick={() => grade(g.rating)}
                   >
