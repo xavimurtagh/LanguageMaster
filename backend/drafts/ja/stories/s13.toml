@@ -13,8 +13,9 @@ time = "afternoon"
 who = ["アナ", "ゆみ"]
 speaker = "アナ"
 mood = "happy"
-text = "まだ おんせんに 入った ことが ありません。"
-en = "I've never been in a hot spring yet."
+text = "わたし、おんせんに 入った ことが ないんです。"
+en = "You know, I've never been in a hot spring."
+glossed = [["ないんです", "I haven't, you see (softer than ありません)"]]
 
 [[panels]]
 art = "hotel"
@@ -22,8 +23,8 @@ time = "afternoon"
 who = ["ゆみ", "アナ"]
 speaker = "ゆみ"
 mood = "shock"
-text = "ほんとう？ はじめて？ 行きましょう！"
-en = "Really? Your first time? Let's go!"
+text = "え？ ほんとう？ じゃあ、行きましょう！"
+en = "What, really? Then let's go!"
 
 [[panels]]
 art = "hotel"
@@ -31,9 +32,9 @@ time = "afternoon"
 who = ["アナ", "ゆみ"]
 speaker = "アナ"
 mood = "unsure"
-text = "あかい のれんと あおい のれん。わたしは どこですか。"
-en = "A red curtain and a blue curtain… Where do I go?"
-glossed = [["のれん", "the cloth curtain in a doorway"]]
+text = "あかい のれんと あおい のれん。わたしは どっちですか。"
+en = "A red curtain and a blue curtain… Which one is mine?"
+glossed = [["のれん", "the cloth curtain in a doorway"], ["どっち", "which of the two"]]
 
 [[panels]]
 art = "hotel"
@@ -41,7 +42,7 @@ time = "afternoon"
 who = ["ゆみ", "アナ"]
 speaker = "ゆみ"
 mood = "happy"
-text = "あかい のれん。あおいのは ケン！"
+text = "あかい のれんですよ。あおいのは ケン！"
 en = "The red one. The blue one is for Ken!"
 glossed = [["のれん", "the cloth curtain in a doorway"]]
 
@@ -51,9 +52,9 @@ time = "afternoon"
 who = ["アナ", "ゆみ"]
 speaker = "アナ"
 mood = "happy"
-text = "いいですね。あ、山に さるが います。"
-en = "This is nice. Oh, there's a monkey on the mountain."
-glossed = [["さる", "monkey"]]
+text = "ああ、きもちいい…。あ、山に さるが いますよ！"
+en = "Ah, that feels good… Oh, there's a monkey on the mountain!"
+glossed = [["きもちいい", "it feels good"], ["さる", "monkey"]]
 
 [[panels]]
 art = "onsen"
@@ -61,8 +62,8 @@ time = "afternoon"
 who = ["ゆみ", "アナ"]
 speaker = "ゆみ"
 mood = "shock"
-text = "アナ、タオルは だめ！ タオルは あたまの 上！"
-en = "Ana, no towel in there! The towel goes on your head!"
+text = "あ、アナさん、タオルは だめですよ！ タオルは あたまの 上！"
+en = "Oh, Ana, no towels in the water! The towel goes on your head!"
 glossed = [["タオル", "towel"], ["だめ", "not allowed"], ["あたま", "head"]]
 
 [[panels]]
@@ -99,9 +100,9 @@ panel = 7
 
 [turn]
 speaker = "ゆみ"
-text = "アナ、いつか もういちど 行く？"
-en = "Ana, shall we go again some day?"
+text = "アナさん、また いっしょに 行きませんか。"
+en = "Ana, shall we go together again?"
 say = "I'd love to go."
 reply = "ぜひ 行きたいです。"
-after = "さるも たぶん 来ると 思う。"
-after_en = "I think the monkey will probably come too."
+after = "さるも たぶん 来ますよ。"
+after_en = "The monkey will probably come too."

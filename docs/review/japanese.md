@@ -48,6 +48,9 @@ Rules without a link are Claude's own knowledge of standard grammar, not looked 
 
 ## 2. For a native speaker
 
+Since 2 Jan 2027, numbers 3 and 23 are changed in the course, and 1 in unit 3 and the cards; new wordings for 4, 5, 13, 14, 15, 19, 20, 21, 25 and 26 wait for the owner's yes (part 6).
+Ask about the new ones instead. Numbers 1, 7 and 10 now carry a note.
+
 About 20 minutes. For each line: would you say it there? If not, what would you say?
 
 | | Line | Situation | Doubt | Suggestion |
@@ -118,3 +121,35 @@ About 20 minutes. For each line: would you say it there? If not, what would you 
   play to the end, most of them within a second.
 - **Not solved:** in single words that start with a vowel, a soft consonant slips in before it. `docs/REAL_MODELS.md` has the details. Someone
   who speaks Japanese should listen to あお, いえ, うみ, えき and おちゃ and say how bad it is.
+
+## 6. Read again for how people talk (2 Jan 2027)
+
+By Claude, as a careful reader, not a native speaker. Read: 14 units, 10 stories, 190 phrase cards, the kana words, the grammar page, and the drafts: the phrasebook, 4 stories,
+the titles, grammar and phrases of units 15 to 54. Not read: the 76 word packs and the word lists of units 15 to 54; the page where Kai writes texts.
+
+**Changed in the course**, because the line was wrong, rude, or contradicted another:
+
+| Line | Was | Now | Why |
+|---|---|---|---|
+| ja-13.dialogue[0..1] | Tanaka asks Ana whether she has been to Tokyo | … to Osaka | She told him in unit 11 that she lives and works in Tokyo |
+| ja-03.words[10], phrases[4] | あれは だれですか。 | これは だれの ほん / かばんですか。 | *あれ* for a person is rude; [textbooks](https://oercollective.caul.edu.au/japanese/?p=615) keep これ, それ, あれ for things. あの ひと isn't taught yet |
+| ja-f03-04, swap | あれはだれですか。 | どなたですか。 | The same. A note gives あの ひとは だれですか |
+| ja-f11-04 | もう いいです。 = "That's enough, thank you" | もう じゅうぶんです。 | もう いいです can sound fed up. Our own knowledge; searches settled nothing |
+| ja-f08-07, swap | もういい。 | もうじゅうぶんです。 | The same, ruder still |
+| ja-f11-04, swap | けっこうです "more formal" | "formal, and quite firm" | It can [sound cold](https://president.jp/articles/-/59111) |
+| ja-f09-08, swap | わたしもください。 | わたしにもください。 | "To me too" takes に |
+| ja-10.dialogue[3], ja-s9 (twice) | もういちど ゆっくり 話して ください。 | もういちど ゆっくり おねがいします。 | To have a sentence repeated you ask 言って or おねがいします; 話して asks for the whole story. Our own knowledge |
+| ja-01 さようなら, ja-07 きらい, ja-11 いけません | no warning | a note each | For long goodbyes; strong; for rules and signs |
+| Phrasebook draft | もう 帰りますか。 / 靴を 脱ぎますか。 | もう 帰るんですか。 / 靴は 脱ぎますか。 | Surprise; は for the thing you ask about |
+
+**Right but stiff:** 31 pieces in `backend/drafts/ja/rewrites.toml`, each with its reason. Learners still see the old ones. The four older draft stories were loosened in place.
+
+**What came back again and again**
+1. *ね* and *よ* are missing from the units (`COURSE_PLAN_JA.md`, "Spoken Japanese").
+2. Everyone speaks the same polite Japanese, also a son to his mother.
+3. The phrase cards are the most natural part; the dialogues of units 1 to 10 the least.
+
+**For a native speaker, about the new lines:** is おはしは ごりようですか what a clerk says (ja-s35)? Do people under sixty still say ちょっと そこまで (ja-s36)? Is
+「ちょっと」は「すみません」ですよ how you would explain it (ja-s38)? Would Yumi say しらない？ for "have you seen it?" (ja-s40)?
+
+**Not checked:** nobody has listened. That the voice reads every line as the furigana shows was compared by script: 4,429 texts, no difference.

@@ -1,0 +1,102 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s41"
+after = 14
+title = "あついですね"
+title_en = "It's hot, isn't it?"
+laugh = 7
+about = "Two people, one platform, and nothing to talk about but the weather."
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "tired"
+text = "あついですね。"
+en = "It's hot, isn't it?"
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "tired"
+text = "そうですね。とても あついですね。"
+en = "Yes, it is. It's very hot."
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "unsure"
+text = "えっと…あしたも あついと 思います。"
+en = "Um… I think it'll be hot tomorrow too."
+glossed = [["えっと", "um"]]
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "unsure"
+text = "そうですね…。"
+en = "Yes… it will…"
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "…ねこの しゃしん、見ますか。"
+en = "…Do you want to see some photos of my cat?"
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "わあ、かわいい！ 大きいですね！"
+en = "Oh, how cute! It's big, isn't it!"
+glossed = [["かわいい", "cute"]]
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "shock"
+text = "あ、電車！"
+en = "Oh no, the train!"
+
+[[panels]]
+art = "station"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "だいじょうぶですよ。しゃしんは まだ ありますよ。"
+en = "It's all right. I still have more photos."
+
+[[questions]]
+text = "今日の 天気は どうですか。"
+en = "What's the weather like today?"
+options = ["あついです", "さむいです", "雨です"]
+panel = 0
+
+[[questions]]
+text = "何の しゃしんですか。"
+en = "What are the photos of?"
+options = ["ねこの しゃしんです", "いぬの しゃしんです", "山の しゃしんです"]
+panel = 4
+
+[turn]
+speaker = "たなか"
+text = "今日は あついですね。"
+en = "It's hot today, isn't it?"
+say = "Yes, it is. It's very hot."
+reply = "そうですね。とても あついですね。"
+after = "…ねこの しゃしん、見ますか。"
+after_en = "…Do you want to see some photos of my cat?"

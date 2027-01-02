@@ -99,3 +99,28 @@ def test_status_counts_everything():
     page = plan.status()
     for lang in plan.LANGS:
         assert f"{len(plan.words_by(99, lang))} words" in page
+
+
+def test_rewordings_wait_until_they_are_wanted(monkeypatch, tmp_path):
+    """Learners keep the old line. The course tests read the new ones too (test_drafts.py)."""
+    import shutil
+
+    for name in ("CONTENT_DIR", "DRAFTS_DIR"):
+        shutil.copytree(getattr(content, name), tmp_path / name)
+        monkeypatch.setattr(content, name, tmp_path / name)
+    content.try_drafts(False)
+    try:
+        waiting = content.rewrites("ja")
+        files = {r.file: tmp_path / "CONTENT_DIR" / "ja" / r.file for r in waiting}
+        for r in waiting:
+            assert files[r.file].read_text("utf-8").count(r.was) == 1 and r.was != r.now and r.why, r.was
+            assert content.as_read(files[r.file]) == files[r.file].read_text("utf-8")  # not shown
+        content.try_drafts()
+        tried = {f: content.as_read(path) for f, path in files.items()}
+        assert all(r.now in tried[r.file] for r in waiting)
+        assert plan.reword() == sorted(files)
+        assert {f: path.read_text("utf-8") for f, path in files.items()} == tried
+        assert not content.rewrites("ja")
+    finally:
+        monkeypatch.undo()
+        content.try_drafts(False)

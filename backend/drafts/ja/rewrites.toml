@@ -1,0 +1,309 @@
+# Lines of the course that are right but stiff, and how people would say them. Learners see the old line until the owner says yes.
+# LM_DRAFTS=true shows the new ones; `scripts/plan_ja.py reword` writes them into the course and removes this file.
+# `was` and `now` are pieces of the file as they stand in it. By Claude, not read by a native speaker.
+
+[[lines]]
+file = "08-kaimono.toml"
+why = "一つ is for counting; for the one bag you point at, people leave it out."
+was = '''
+text = "じゃあ、あかい かばんを 一つ ください。"
+en = "Then one red bag, please."'''
+now = '''
+text = "じゃあ、あかい かばんを ください。"
+en = "Then the red bag, please."'''
+
+[[lines]]
+file = "09-shuumatsu.toml"
+why = "はい and the repeated verb sound like a drill."
+was = '''
+text = "はい、いいですね。飲みましょう。"
+en = "Yes, sounds good. Let's do that."'''
+now = '''
+text = "いいですね。行きましょう。"
+en = "Sounds good. Let's go."'''
+
+[[lines]]
+file = "10-te-kudasai.toml"
+why = "What people ask when they see someone reading."
+was = '''
+text = "へえ。本の タイトルは 何ですか。"
+en = "Oh! What's the title of the book?"'''
+now = '''
+text = "へえ。何の 本ですか。"
+en = "Oh! What's the book about?"'''
+
+[[lines]]
+file = "10-te-kudasai.toml"
+why = "Another adult's name takes お."
+was = '''
+example = "なまえを 書いて ください。"'''
+now = '''
+example = "おなまえを 書いて ください。"'''
+
+[[lines]]
+file = "10-te-kudasai.toml"
+why = "Another adult's name takes お."
+was = '''
+["なまえを 書いて ください。", "Please write your name."]'''
+now = '''
+["おなまえを 書いて ください。", "Please write your name."]'''
+
+[[lines]]
+file = "10-te-kudasai.toml"
+why = "Another adult's name takes お."
+was = '''
+text = "なまえを 書いて ください。"
+en = "Please write your name."
+tokens = ["なまえ", "を", "書いて", "ください"]
+accept = ["おなまえを 書いて ください。"]'''
+now = '''
+text = "おなまえを 書いて ください。"
+en = "Please write your name."
+tokens = ["おなまえ", "を", "書いて", "ください"]
+accept = ["なまえを 書いて ください。"]'''
+
+[[lines]]
+file = "12-tomodachi.toml"
+why = "たぶん makes と 思う sound like a friend talking."
+was = '''
+text = "うん、アナは 来ると 思う。"
+en = "Yeah, I think Ana's coming."'''
+now = '''
+text = "うん、たぶん 来ると 思う。"
+en = "Yeah, I think she probably is."'''
+
+[[lines]]
+file = "stories/s3.toml"
+why = "A hotel asks for a name this way, and says さま to guests."
+was = '''
+text = "いらっしゃいませ。おなまえは？"
+en = "Welcome. Your name, please?"'''
+now = '''
+text = "いらっしゃいませ。おなまえを おねがいします。"
+en = "Welcome. Your name, please."'''
+
+[[lines]]
+file = "stories/s3.toml"
+why = "A hotel asks for a name this way, and says さま to guests."
+was = '''
+text = "アナさんですか。すみません、よやくは ありません。"
+en = "Ana? I'm sorry, there is no reservation."
+glossed = ['''
+now = '''
+text = "アナさまですね。すみません、よやくは ありません。"
+en = "Ms Ana, is it? I'm sorry, there is no reservation."
+glossed = [["さま", "さん, as hotels and shops say it to guests"], ["ね", "isn't it?"], '''
+
+[[lines]]
+file = "stories/s3.toml"
+why = "どこ asks for a place, so the answer is a place."
+was = '''
+text = "あれです。おちゃを どうぞ。"
+en = "It's that one over there. Have some tea."
+glossed = ['''
+now = '''
+text = "あそこです。おちゃを どうぞ。"
+en = "It's over there. Have some tea."
+glossed = [["あそこ", "over there"], '''
+
+[[lines]]
+file = "stories/s4.toml"
+why = "What you say at your own front door."
+was = '''
+text = "はじめまして、アナさん。ようこそ！"
+en = "Nice to meet you, Ana. Welcome!"'''
+now = '''
+text = "アナさん、いらっしゃい！ はじめまして。"
+en = "Ana, welcome! Nice to meet you."'''
+
+[[lines]]
+file = "stories/s4.toml"
+why = "What you say at your own front door."
+was = '''
+["ようこそ", "welcome"]'''
+now = '''
+["いらっしゃい", "welcome (to my home)"]'''
+
+[[lines]]
+file = "stories/s7.toml"
+why = "How people report something lost."
+was = '''
+text = "すみません、わたしの かさが ありません。"
+en = "Excuse me, I can't find my umbrella."'''
+now = '''
+text = "すみません、かさを なくしました。"
+en = "Excuse me, I've lost my umbrella."
+glossed = [["なくしました", "I've lost it"]]'''
+
+[[lines]]
+file = "stories/s7.toml"
+why = "How people report something lost."
+was = '''
+say = "Excuse me, I can't find my umbrella."
+reply = "すみません、わたしの かさが ありません。"'''
+now = '''
+say = "Excuse me, I've lost my umbrella."
+reply = "すみません、かさを なくしました。"'''
+
+[[lines]]
+file = "stories/s7.toml"
+why = "The staff bring good news: よ. And Ana notices, she doesn't ask."
+was = '''
+text = "アナさん。はい、ありました！どうぞ。"'''
+now = '''
+text = "アナさん…。はい、ありましたよ！どうぞ。"'''
+
+[[lines]]
+file = "stories/s7.toml"
+why = "The staff bring good news: よ. And Ana notices, she doesn't ask."
+was = '''
+text = "ありがとうございます！あ、わたしの かばんは どこですか。"
+en = "Thank you! Oh, where is my bag?"'''
+now = '''
+text = "ありがとうございます！あ、かばんも ありません！"
+en = "Thank you! Oh no, my bag is gone too!"'''
+
+[[lines]]
+file = "stories/s8.toml"
+why = "Nobody says です to their own mother."
+was = '''
+text = "ただいま！あ、おかしですか。とても すきです！"
+en = "I'm home! Oh, are those sweets? I love them!"'''
+now = '''
+text = "ただいま！あ、おかし！だいすき！"
+en = "I'm home! Oh, sweets! I love them!"'''
+
+[[lines]]
+file = "stories/s8.toml"
+why = "Nobody says です to their own mother."
+was = '''
+glossed = [["ただいま", "I'm home"]]'''
+now = '''
+glossed = [["ただいま", "I'm home"], ["だいすき", "I love it (to family and friends)"]]'''
+
+[[lines]]
+file = "stories/s8.toml"
+why = "Nobody says です to their own mother."
+was = '''
+text = "いいえ、おかしは ありません。"
+en = "No, there are no sweets."'''
+now = '''
+text = "おかし？ ないよ。"
+en = "Sweets? There aren't any."
+glossed = [["ないよ", "there isn't any (ありません, to family and friends)"]]'''
+
+[[lines]]
+file = "stories/s8.toml"
+why = "Nobody says です to their own mother."
+was = '''
+text = "おかあさんの 後ろに 何が ありますか。"
+en = "What's that behind you, Mom?"'''
+now = '''
+text = "おかあさん、後ろの それ、何？"
+en = "Mom, what's that behind you?"'''
+
+[[lines]]
+file = "stories/s8.toml"
+why = "Nobody says です to their own mother."
+was = '''
+text = "これは 本です。とても おいしい 本です！"
+en = "It's a book. A very tasty book!"'''
+now = '''
+text = "これ？ 本。とても おいしい 本！"
+en = "This? A book. A very tasty book!"'''
+
+[[lines]]
+file = "phrases.toml"
+why = "これだけ for what is in your hand."
+was = '''
+text = "それだけです。"
+en = "That's all."
+words = [["それだけです。", "only that"]]'''
+now = '''
+text = "これだけです。"
+en = "Just this, thanks."
+words = [["これだけです。", "only this"]]'''
+
+[[lines]]
+file = "phrases.toml"
+why = "これだけ for what is in your hand."
+was = '''
+swaps = [["これだけです。", "Just this."]]'''
+now = '''
+swaps = [["それだけです。", "That's all."]]'''
+
+[[lines]]
+file = "phrases.toml"
+why = "What you don't do takes は."
+was = '''
+text = "あさごはんを 食べません。"
+en = "I don't eat breakfast."
+words = [["あさごはんを ", "breakfast (object)"]'''
+now = '''
+text = "あさごはんは 食べません。"
+en = "I don't eat breakfast."
+words = [["あさごはんは ", "breakfast (topic)"]'''
+
+[[lines]]
+file = "phrases.toml"
+why = "What you don't do takes は."
+was = '''
+swaps = [["にくを食べません。", "I don't eat meat."]]'''
+now = '''
+swaps = [["にくは食べません。", "I don't eat meat."]]'''
+
+[[lines]]
+file = "phrases.toml"
+why = "What you tell a taxi driver."
+was = '''
+["みぎに行ってください。", "Go right, please."]'''
+now = '''
+["みぎにまがってください。", "Turn right, please."]'''
+
+[[lines]]
+file = "phrases.toml"
+why = "Another adult's name takes お."
+was = '''
+["なまえをおしえてください。"'''
+now = '''
+["おなまえをおしえてください。"'''
+
+[[lines]]
+file = "phrases.toml"
+why = "What you say to a guest."
+was = '''
+["まってください。", "Please wait."]'''
+now = '''
+["どうぞおかけください。", "Please have a seat. (more polite)"]'''
+
+[[lines]]
+file = "phrases.toml"
+why = "やります is how people volunteer."
+was = '''
+text = "わたしが します。"
+en = "I'll do it."
+words = [["わたしが ", "I (subject)"], ["します。", "do"]]'''
+now = '''
+text = "わたしが やります。"
+en = "I'll do it."
+words = [["わたしが ", "I (subject)"], ["やります。", "do"]]'''
+
+[[lines]]
+file = "phrases.toml"
+why = "The usual way to ask for a word."
+was = '''
+text = "にほんごで 何ですか。"
+en = "What is it in Japanese?"
+words = [["にほんごで ", "in Japanese"], ["何ですか。", "what is it"]]'''
+now = '''
+text = "にほんごで 何と いいますか。"
+en = "How do you say it in Japanese?"
+words = [["にほんごで ", "in Japanese"], ["何と ", "what (quote)"], ["いいますか。", "do you say"]]'''
+
+[[lines]]
+file = "phrases.toml"
+why = "The usual way to ask for a word."
+was = '''
+["えいごで何ですか。", "What is it in English?"]'''
+now = '''
+["えいごで何といいますか。", "How do you say it in English?"]'''

@@ -31,9 +31,9 @@ time = "morning"
 who = ["たなか", "アナ"]
 speaker = "たなか"
 mood = "angry"
-text = "すわっては いけません。わたしの いすです。"
-en = "You mustn't sit there. That's my chair."
-glossed = [["いす", "chair"]]
+text = "あ、そこは だめです。わたしの いすです。"
+en = "Oh, not there. That's my chair."
+glossed = [["だめ", "no, not allowed"], ["いす", "chair"]]
 
 [[panels]]
 art = "office"
@@ -41,8 +41,8 @@ time = "morning"
 who = ["アナ", "たなか"]
 speaker = "アナ"
 mood = "unsure"
-text = "すみません。ここは いいですか。"
-en = "Sorry. Is this one all right?"
+text = "すみません。じゃあ、ここは いいですか。"
+en = "Sorry. Is this one all right, then?"
 
 [[panels]]
 art = "office"
@@ -50,7 +50,7 @@ time = "morning"
 who = ["たなか", "アナ"]
 speaker = "たなか"
 mood = "angry"
-text = "いけません。ねこの いすです。いま 休んでいます。"
+text = "だめですよ。ねこの いすです。いま 休んでいます。"
 en = "No. That's the cat's chair. It is resting now."
 glossed = [["いす", "chair"]]
 
@@ -60,7 +60,7 @@ time = "morning"
 who = ["たなか", "アナ"]
 speaker = "たなか"
 mood = "happy"
-text = "あの 大きい いすは いいです。どうぞ。"
+text = "あの 大きい いすは いいですよ。どうぞ。"
 en = "That big chair is fine. Go ahead."
 glossed = [["いす", "chair"]]
 
@@ -80,8 +80,8 @@ time = "morning"
 who = ["アナ", "やまだ"]
 speaker = "アナ"
 mood = "shock"
-text = "やまださん？ コンビニの やまださんですか。"
-en = "Ms Yamada? Ms Yamada from the convenience store?"
+text = "え？ コンビニの やまださん？"
+en = "What? Ms Yamada from the convenience store?"
 glossed = [["コンビニ", "convenience store"]]
 
 [[questions]]
@@ -102,5 +102,5 @@ text = "アナさん、どうぞ。"
 en = "Go ahead, Ana."
 say = "May I sit here?"
 reply = "ここに すわっても いいですか。"
-after = "はい。ねこの いすは いけません。"
-after_en = "Yes. Not the cat's chair."
+after = "いいですよ。ねこの いすは だめです。"
+after_en = "Of course. Just not the cat's chair."

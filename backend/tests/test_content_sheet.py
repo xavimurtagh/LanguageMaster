@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import content_sheet  # noqa: E402
 
-from app.course.content import CONTENT_DIR  # noqa: E402
+from app.course.content import CONTENT_DIR, as_read  # noqa: E402
 
 # Not language to check: ids, pictures, names, and the same words cut into tiles.
 SKIP = {"id", "level", "lesson", "art", "time", "who", "speaker", "tokens", "after_kana", "goal"}
@@ -41,7 +41,7 @@ def test_every_line_of_the_course_is_on_the_sheet(lang):
     missing = {
         (path.name, text)
         for path in files
-        for text in strings(tomllib.loads(path.read_text("utf-8")))
+        for text in strings(tomllib.loads(as_read(path)))
         if text not in page
     }
     assert not missing

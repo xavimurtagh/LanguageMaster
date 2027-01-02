@@ -115,7 +115,7 @@ explanation = """
 To ask for permission, use the **て-form** + **も いいですか**: *入っても いいですか* (May I come in?). \
 Say yes with *はい、どうぞ*, or no politely with *すみません、ちょっと…*. \
 To say something is not allowed, use the **て-form** + **は いけません**: *入っては いけません* \
-(You must not go in). Here は is said *wa*.
+(You must not go in). Here は is said *wa*. It is strong: for rules, signs, and parents to their children.
 """
 examples = [
   ["すわっても いいですか。", "May I sit down?"],

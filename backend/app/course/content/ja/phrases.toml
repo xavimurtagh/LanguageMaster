@@ -239,7 +239,8 @@ text = "だれですか。"
 en = "Who is it?"
 words = [["だれですか。", "who is it"]]
 cue = "Somebody rings your bell at eleven at night."
-swaps = [["あれはだれですか。", "Who's that over there?"]]
+swaps = [["どなたですか。", "Who is it, please? (more polite)"]]
+note = "Of a person you can see, say *あの ひとは だれですか*. *あれ* is for things."
 picture = { art = "home", time = "night", who = ["アナ"], mood = "shock", shows = ["bell", "red-question-mark"] }
 
 [[sets.phrases]]
@@ -743,7 +744,7 @@ text = "もう すこし。"
 en = "A little more."
 words = [["もう ", "more"], ["すこし。", "a little"]]
 cue = "They're pouring your tea. Your glass is as big as a bucket."
-swaps = [["もういい。", "That's enough."]]
+swaps = [["もうじゅうぶんです。", "That's plenty, thank you."]]
 picture = { art = "cafe", who = ["けん", "ゆみ"], mood = "happy", shows = ["teapot", "pinching-hand"] }
 
 [[sets.phrases]]
@@ -848,7 +849,7 @@ text = "これも ください。"
 en = "This one too, please."
 words = [["これも ", "this too"], ["ください。", "please give me"]]
 cue = "Next to the register there's chocolate. They know what they're doing."
-swaps = [["わたしもください。", "Me too, please."]]
+swaps = [["わたしにもください。", "One for me too, please."]]
 picture = { art = "konbini", who = ["けん", "てんいん"], mood = "happy", shows = ["chocolate-bar", "credit-card"] }
 
 [[sets.phrases]]
@@ -1002,11 +1003,12 @@ picture = { art = "cafe", who = ["アナ", "けん"], mood = "shock", shows = ["
 
 [[sets.phrases]]
 id = "ja-f11-04"
-text = "もう いいです。"
-en = "That's enough, thank you."
-words = [["もう ", "already"], ["いいです。", "it's good"]]
+text = "もう じゅうぶんです。"
+en = "That's plenty, thank you."
+words = [["もう ", "already"], ["じゅうぶんです。", "it's enough"]]
 cue = "They're filling your plate for the fourth time."
-swaps = [["けっこうです。", "No, thank you. (more formal)"]]
+swaps = [["けっこうです。", "No, thank you. (formal, and quite firm)"]]
+note = "*もう いいです* can sound as if you are fed up."
 picture = { art = "home", who = ["アナ", "おかあさん"], mood = "tired", shows = ["cooked-rice", "raised-hand"] }
 
 [[sets.phrases]]
