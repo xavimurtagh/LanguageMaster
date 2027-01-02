@@ -9,10 +9,11 @@ rm -rf "$out"; mkdir -p "$out"; pids=()
 for port in 8765 8766 8767 8768; do
   if curl -s -o /dev/null "localhost:$port/"; then echo "Port $port is in use: stop that server first."; exit 1; fi
 done
+# --timeout-keep-alive: a busy server that hangs up after 5 quiet seconds (the default) can do so just as a script asks again: ECONNRESET.
 start() { # port, Kai on, paywall on, drafts and trials on
   env LM_PROVIDERS=mock LM_KAI=$2 LM_PAYWALL=$3 LM_FAIR_USE=false LM_DRAFTS=${4:-false} LM_NATURAL=${4:-false} LM_FRONTEND_DIR=../frontend/out \
     LM_DB_PATH="$out/$1.db" LM_MEDIA_DIR="$out/media" LM_AUDIO_CACHE_DIR="$out/audio" \
-    .venv/bin/uvicorn app.main:app --port "$1" >"$out/server-$1.log" 2>&1 & pids+=($!)
+    .venv/bin/uvicorn app.main:app --port "$1" --timeout-keep-alive 75 >"$out/server-$1.log" 2>&1 & pids+=($!)
 }
 start 8765 false true; start 8766 true true; start 8767 false false; start 8768 false true true
 trap 'kill "${pids[@]}" 2>/dev/null; wait "${pids[@]}" 2>/dev/null' EXIT

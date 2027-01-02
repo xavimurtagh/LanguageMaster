@@ -187,6 +187,7 @@ project; without any, push your branch, tell the owner, and open no pull request
 ## What I learnt (avoid repeating mistakes)
 - **Nothing on the home page may prepare Japanese text** (1 Jan 2027). Counting the grammar notes read them all first, and ten learners at once after a restart waited 6 s.
   `content.made_once` now lets one do the work while the others wait. Three browser checks failed "now and then" because of it: look for the cause, don't run them again.
+  "ECONNRESET" in a browser check was the test server closing a quiet connection after 5 s just as the script used it again; `run.sh` now keeps them open (2 Jan 2027).
 - **Content quality is the product.** Write, then have a *separate* proofreader pass.
   - The most common bugs: gap-fills with two right answers; missing `accept` variants; words used before they're taught.
 - **The furigana engine can be wrong in context.** Known cases are fixed: 何時, 十分 after 時, 富士山, kana numbers. Always dump the readings for new Japanese text, and run
