@@ -152,4 +152,4 @@ the titles, grammar and phrases of units 15 to 54. Not read: the 76 word packs a
 **For a native speaker, about the new lines:** is おはしは ごりようですか what a clerk says (ja-s35)? Do people under sixty still say ちょっと そこまで (ja-s36)? Is
 「ちょっと」は「すみません」ですよ how you would explain it (ja-s38)? Would Yumi say しらない？ for "have you seen it?" (ja-s40)?
 
-**Not checked:** nobody has listened. That the voice reads every line as the furigana shows was compared by script: 4,429 texts, no difference.
+**Not checked:** nobody has listened. That the voice reads every line as the furigana shows was compared by script: 4,447 texts, no difference.
