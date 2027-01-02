@@ -1,0 +1,106 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s43"
+after = 5
+goal = "family"
+title = "いってきます"
+title_en = "I'm off!"
+laugh = 7
+about = "Ken leaves home. And again. And again."
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["ケン", "おかあさん"]
+speaker = "ケン"
+mood = "happy"
+text = "いってきます！"
+en = "I'm off!"
+glossed = [["いってきます", "I'm off (when you leave home)"]]
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["おかあさん", "ケン"]
+speaker = "おかあさん"
+mood = "happy"
+text = "いってらっしゃい。"
+en = "Have a good day."
+glossed = [["いってらっしゃい", "have a good day (to someone leaving home)"]]
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["ケン", "おかあさん"]
+speaker = "ケン"
+mood = "shock"
+text = "ただいま！ かばん、かばん！"
+en = "I'm home! My bag, my bag!"
+glossed = [["ただいま", "I'm home"]]
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["おかあさん", "ケン"]
+speaker = "おかあさん"
+mood = "happy"
+text = "おかえり。"
+en = "Welcome home."
+glossed = [["おかえり", "welcome home"]]
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["ケン", "おかあさん"]
+speaker = "ケン"
+mood = "happy"
+text = "いってきます！"
+en = "I'm off!"
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["ケン", "おかあさん"]
+speaker = "ケン"
+mood = "shock"
+text = "ただいま！ ほん、ほん！"
+en = "I'm home! My book, my book!"
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["おかあさん", "ケン"]
+speaker = "おかあさん"
+mood = "tired"
+text = "おかえり。ケン、きょうは にちようびだよ。"
+en = "Welcome home. Ken, it's Sunday today."
+glossed = [["きょう", "today"], ["にちようび", "Sunday"], ["だよ", "it's (です, to family and friends)"]]
+
+[[panels]]
+art = "home"
+time = "morning"
+who = ["ケン", "おかあさん"]
+speaker = "ケン"
+mood = "sad"
+text = "…ただいま。"
+en = "…I'm home."
+
+[[questions]]
+text = "「いってきます！」"
+en = "Ken leaves. What does his mother say?"
+options = ["いってらっしゃい", "おかえり", "ただいま"]
+panel = 1
+
+[[questions]]
+text = "「ただいま！」"
+en = "Ken comes back in. What does his mother say?"
+options = ["おかえり", "いってらっしゃい", "いってきます"]
+panel = 3
+
+[turn]
+speaker = "おかあさん"
+text = "はい、かばん。"
+en = "Here's your bag."
+say = "I'm off!"
+reply = "いってきます！"
+after = "いってらっしゃい。"
+after_en = "Have a good day."

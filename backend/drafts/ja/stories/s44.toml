@@ -1,0 +1,95 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s44"
+after = 6
+title = "あった！"
+title_en = "Found it!"
+laugh = 7
+about = "Ken can't find his phone. Yumi calls to help."
+
+[[panels]]
+art = "cafe"
+who = ["ゆみ"]
+speaker = "ゆみ"
+mood = "happy"
+text = "もしもし、ケンさん？"
+en = "Hello, Ken?"
+glossed = [["もしもし", "hello (on the phone)"]]
+
+[[panels]]
+art = "home"
+who = ["ケン"]
+speaker = "ケン"
+mood = "sad"
+text = "もしもし。スマホが ない！"
+en = "Hello. My phone's gone!"
+glossed = [["スマホ", "smartphone"], ["ない", "isn't there, is gone (ありません, to friends)"]]
+
+[[panels]]
+art = "cafe"
+who = ["ゆみ"]
+speaker = "ゆみ"
+text = "つくえの 上には？"
+en = "What about on the desk?"
+glossed = [["〜には？", "what about (on, in)…?"]]
+
+[[panels]]
+art = "home"
+who = ["ケン"]
+speaker = "ケン"
+mood = "happy"
+text = "あった！ …あ、ペン。"
+en = "Found it! …Oh, a pen."
+glossed = [["あった！", "found it! there it is!"]]
+
+[[panels]]
+art = "cafe"
+who = ["ゆみ"]
+speaker = "ゆみ"
+text = "かばんの 中には？"
+en = "What about in your bag?"
+
+[[panels]]
+art = "home"
+who = ["ケン"]
+speaker = "ケン"
+mood = "happy"
+text = "あった！ …あ、パン。"
+en = "Found it! …Oh, some bread."
+
+[[panels]]
+art = "cafe"
+who = ["ゆみ"]
+speaker = "ゆみ"
+mood = "tired"
+text = "ケンさん…この でんわは？"
+en = "Ken… what about this phone?"
+glossed = [["でんわ", "phone; phone call"]]
+
+[[panels]]
+art = "home"
+who = ["ケン"]
+speaker = "ケン"
+mood = "shock"
+text = "…あった！"
+en = "…Found it!"
+
+[[questions]]
+text = "つくえの 上に 何が ありますか。"
+en = "What's on the desk?"
+options = ["ペン", "スマホ", "ほん"]
+panel = 3
+
+[[questions]]
+text = "かばんの 中に 何が ありますか。"
+en = "What's in the bag?"
+options = ["パン", "スマホ", "ペン"]
+panel = 5
+
+[turn]
+speaker = "ゆみ"
+text = "かばんの 中には？"
+en = "What about in your bag?"
+say = "Found it!"
+reply = "あった！"
+after = "よかった！"
+after_en = "Oh, good!"

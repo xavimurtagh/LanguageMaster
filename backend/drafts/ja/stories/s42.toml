@@ -1,0 +1,100 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s42"
+after = 2
+title = "どうも"
+title_en = "One word for everything"
+laugh = 7
+about = "Everyone says it all day. Ana wants to know which word it is."
+
+[[panels]]
+art = "street"
+time = "morning"
+who = ["たなか", "やまだ"]
+speaker = "たなか"
+mood = "happy"
+text = "あ、やまださん。どうも！"
+en = "Oh, Ms Yamada. Hello!"
+glossed = [["あ", "oh"], ["どうも", "hello (short, between adults)"]]
+
+[[panels]]
+art = "street"
+time = "morning"
+who = ["アナ", "ケン"]
+speaker = "アナ"
+mood = "happy"
+text = "「どうも」は「こんにちは」です！"
+en = "“Doumo” is hello!"
+
+[[panels]]
+art = "konbini"
+time = "morning"
+who = ["ケン", "てんいん"]
+speaker = "ケン"
+mood = "happy"
+text = "どうも。"
+en = "Thanks."
+glossed = [["どうも", "thanks (short)"]]
+
+[[panels]]
+art = "konbini"
+time = "morning"
+who = ["アナ", "ケン"]
+speaker = "アナ"
+mood = "shock"
+text = "え？「こんにちは」ですか。「ありがとうございます」ですか。"
+en = "Huh? Is it hello? Or is it thank you?"
+glossed = [["え？", "huh?"]]
+
+[[panels]]
+art = "konbini"
+time = "morning"
+who = ["ケン", "アナ"]
+speaker = "ケン"
+mood = "happy"
+text = "はい。"
+en = "Yes."
+
+[[panels]]
+art = "street"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "たなかさん、どうも！"
+en = "Mr Tanaka, hello!"
+
+[[panels]]
+art = "street"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "あ、アナさん。どうも どうも！"
+en = "Oh, Ana. Hello, hello!"
+
+[[panels]]
+art = "street"
+who = ["ケン", "アナ"]
+speaker = "ケン"
+mood = "shock"
+text = "アナさんは…にほんじんですか。"
+en = "Ana… are you Japanese?"
+
+[[questions]]
+text = "「やまださん、どうも！」"
+en = "In the street. What does Mr Tanaka mean?"
+options = ["こんにちは", "さようなら", "すみません"]
+panel = 0
+
+[[questions]]
+text = "「どうも。」"
+en = "In the shop. What does Ken mean?"
+options = ["ありがとうございます", "おはようございます", "いいえ"]
+panel = 2
+
+[turn]
+speaker = "てんいん"
+text = "ありがとうございます。"
+en = "Thank you."
+say = "Thanks. (the short word)"
+reply = "どうも。"
+after = "どうも ありがとうございます。"
+after_en = "Thank you very much."
