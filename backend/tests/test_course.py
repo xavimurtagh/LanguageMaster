@@ -33,6 +33,7 @@ KATAKANA = re.compile(r"[\u30a0-\u30ff]")  # includes ー
 
 def _texts(unit):
     yield from (w.term for w in unit.words)
+    yield from (r.text + r.kanji for s in unit.sets for r in s.rows)
     yield from (w.example for w in unit.words)
     for g in unit.grammar:
         yield from (t for t, _ in g.examples)

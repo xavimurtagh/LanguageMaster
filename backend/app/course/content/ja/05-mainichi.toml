@@ -62,6 +62,8 @@ words = ["行きます (いきます)"]
 
 [[words]]
 term = "何時"
+pic = "?"
+lesson = "words1"
 reading = "なんじ"
 meaning = "what time"
 example = "すみません、何時ですか。"
@@ -69,6 +71,8 @@ example_en = "Excuse me, what time is it?"
 
 [[words]]
 term = "四時"
+pic = "4:00"
+lesson = "words1"
 reading = "よじ"
 meaning = "four o'clock (時 = o'clock)"
 example = "四時に かえります。"
@@ -76,18 +80,24 @@ example_en = "I go home at four."
 
 [[words]]
 term = "はん"
+pic = "7:30"
+lesson = "words1"
 meaning = "half past (:30)"
 example = "七時はんです。"
 example_en = "It's half past seven."
 
 [[words]]
 term = "あさ"
+pic = "7:00 morning"
+lesson = "words1"
 meaning = "morning"
 example = "あさ コーヒーを 飲みます。"
 example_en = "I drink coffee in the morning."
 
 [[words]]
 term = "よる"
+pic = "11:00 night"
+lesson = "words1"
 meaning = "evening, night"
 example = "よる 十一時に ねます。"
 example_en = "I go to bed at eleven at night."
@@ -95,12 +105,14 @@ accept = ["ばん"]
 
 [[words]]
 term = "まいにち"
+lesson = "words1"
 meaning = "every day"
 example = "まいにち 七時に おきます。"
 example_en = "I get up at seven every day."
 
 [[words]]
 term = "おきます"
+lesson = "words2"
 meaning = "to get up, to wake up"
 example = "六時に おきます。"
 example_en = "I get up at six."
@@ -109,6 +121,7 @@ accept = ["おきる"]
 
 [[words]]
 term = "ねます"
+lesson = "words2"
 meaning = "to go to bed, to sleep"
 example = "十二時に ねます。"
 example_en = "I go to bed at twelve."
@@ -116,6 +129,7 @@ accept = ["ねる"]
 
 [[words]]
 term = "食べます"
+lesson = "words2"
 reading = "たべます"
 meaning = "to eat"
 example = "あさ パンを 食べます。"
@@ -124,6 +138,7 @@ accept = ["食べる"]
 
 [[words]]
 term = "飲みます"
+lesson = "words2"
 reading = "のみます"
 meaning = "to drink"
 example = "たなかさんは 日本人です。まいにち おちゃを 飲みます。"
@@ -132,6 +147,7 @@ accept = ["飲む"]
 
 [[words]]
 term = "行きます"
+lesson = "words2"
 reading = "いきます"
 meaning = "to go"
 example = "八時に がっこうへ 行きます。"
@@ -140,10 +156,35 @@ accept = ["行く"]
 
 [[words]]
 term = "かえります"
+lesson = "words2"
 meaning = "to go home, to return"
 example = "まいにち 五時に かえります。"
 example_en = "I go home at five every day."
 accept = ["かえる", "もどります", "もどる"]
+
+# What the words and prices stand on, seen and heard first, as in Spanish unit 6.
+[[sets]]
+lesson = "words1"
+before = "四時"
+title = "On the hour"
+note = "The number, then *じ*."
+rows = [
+  { text = "一時です。", en = "It's one o'clock.", pic = "1:00" },
+  { text = "三時です。", en = "It's three o'clock.", pic = "3:00" },
+  { text = "六時です。", en = "It's six o'clock.", pic = "6:00" },
+  { text = "八時です。", en = "It's eight o'clock.", pic = "8:00" },
+]
+
+[[sets]]
+lesson = "grammar"
+title = "Three to listen for"
+note = "Four, seven and nine sound different on the clock: *よじ*, *しちじ*, *くじ*."
+rows = [
+  { text = "四時です。", en = "It's four o'clock.", pic = "4:00" },
+  { text = "七時です。", en = "It's seven o'clock.", pic = "7:00" },
+  { text = "九時です。", en = "It's nine o'clock.", pic = "9:00" },
+  { text = "十時です。", en = "It's ten o'clock.", pic = "10:00" },
+]
 
 [[grammar]]
 title = "Verbs: 〜ます and 〜ません"
@@ -195,6 +236,7 @@ examples = [
 
 [[grammar.practice]]
 sentence = "六時___ おきます。"
+pic = "6:00"
 options = ["に", "を", "へ"]
 answer = 0
 en = "I get up at six."
@@ -202,6 +244,7 @@ explain = "A clock time takes に."
 
 [[grammar.practice]]
 sentence = "十一時___に ねます。"
+pic = "11:30"
 options = ["はん", "五分"]
 answer = 0
 en = "I go to bed at 11:30."
@@ -222,6 +265,7 @@ accept = ["何時ですか。", "すみません、いま 何時ですか。"]
 
 [[phrases]]
 text = "六時に おきます。"
+pic = "6:00"
 en = "I get up at six."
 tokens = ["六時", "に", "おきます"]
 accept = ["わたしは 六時に おきます。"]
@@ -252,11 +296,13 @@ en = "Ken, what time do you get up every day?"
 [[dialogue]]
 speaker = "ケン"
 text = "六時はんに おきます。アナさんは？"
+pic = "6:30"
 en = "I get up at 6:30. And you, Ana?"
 
 [[dialogue]]
 speaker = "アナ"
 text = "わたしは 八時に おきます。あさ コーヒーを 飲みますか。"
+pic = "8:00"
 en = "I get up at eight. Do you drink coffee in the morning?"
 
 [[dialogue]]
