@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "@/components/Icon";
 import { type CourseCode, coursePath } from "@/lib/course";
 import { pickedVoice } from "@/lib/learn";
 import { anySaved, canSave, dropUnits, savedUnits, saveUnit, sendDone } from "@/lib/offline";
@@ -25,7 +26,7 @@ export function NoConnection({ lang }: { lang: CourseCode }) {
     <p className="no-connection" role="status">
       <b>No connection.</b>{" "}
       {any === false
-        ? "No lessons are saved on this device. Once you're back online, you can save a unit from its page here."
+        ? "No lessons are saved on this device. Once you're back online, you can save one here with the button Save for offline."
         : "The lessons you saved work as usual. What you finish is kept here and sent to your account later."}
     </p>
   );
@@ -33,34 +34,53 @@ export function NoConnection({ lang }: { lang: CourseCode }) {
 
 type State = "asking" | "no" | "saving" | "yes" | "failed";
 
-/** Keep a unit, or the kana sets of one script, on this device. */
-export default function SaveOffline({ ids, lang, away }: { ids: string[]; lang: CourseCode; away: boolean }) {
+/** The same unit can be on screen twice, on the "up next" card and under its house: both show what one does. */
+const TOLD = "mono-saving";
+interface Told {
+  all: string;
+  state: State;
+  part: number;
+}
+
+/** Keep a unit, or the kana sets of one script, on this device. `brief`: on the "up next" card, where it can't be removed. */
+export default function SaveOffline({ ids, lang, away, brief }: { ids: string[]; lang: CourseCode; away: boolean; brief?: boolean }) {
   const [state, setState] = useState<State>("asking");
   const [part, setPart] = useState(0);
   const all = ids.join();
 
   useEffect(() => {
-    let live = true;
+    let live = true; // until the answer, or until something newer is told
+    setState("asking");
     if (canSave())
       savedUnits(lang).then((have) => live && setState(all.split(",").every((id) => have.includes(id)) ? "yes" : "no"));
+    const hear = (e: Event) => {
+      const told = (e as CustomEvent<Told>).detail;
+      if (told.all !== all) return;
+      live = false;
+      setState(told.state);
+      setPart(told.part);
+    };
+    window.addEventListener(TOLD, hear);
     return () => {
       live = false;
+      window.removeEventListener(TOLD, hear);
     };
   }, [all, lang]);
 
+  const tell = (now: State, part = 0) => window.dispatchEvent(new CustomEvent<Told>(TOLD, { detail: { all, state: now, part } }));
+
   async function save() {
-    setState("saving");
-    setPart(0);
+    tell("saving");
     try {
-      for (const [i, id] of ids.entries()) await saveUnit(id, pickedVoice(lang), (p) => setPart((i + p) / ids.length));
-      setState("yes");
+      for (const [i, id] of ids.entries()) await saveUnit(id, pickedVoice(lang), (p) => tell("saving", (i + p) / ids.length));
+      tell("yes");
     } catch {
-      setState("failed");
+      tell("failed");
     }
   }
   async function remove() {
     await dropUnits(ids).catch(() => undefined);
-    setState("no");
+    tell("no");
   }
 
   if (state === "asking") return null;
@@ -69,9 +89,11 @@ export default function SaveOffline({ ids, lang, away }: { ids: string[]; lang: 
       {state === "yes" ? (
         <>
           <span role="status">✓ Saved for offline</span>
-          <button className="linklike" onClick={remove}>
-            Remove
-          </button>
+          {!brief && (
+            <button className="linklike" onClick={remove}>
+              Remove
+            </button>
+          )}
         </>
       ) : state === "saving" ? (
         <span role="status">Saving, {Math.round(100 * part)}%. Keep this page open.</span>
@@ -79,7 +101,8 @@ export default function SaveOffline({ ids, lang, away }: { ids: string[]; lang: 
         <span>Not saved on this device, so it needs a connection.</span>
       ) : (
         <>
-          <button className="linklike" onClick={save}>
+          <button className="save-btn" onClick={save}>
+            <Icon name="download" size={20} />
             {state === "failed" ? "Try again" : "Save for offline"}
           </button>
           {state === "failed" && <span role="alert">That didn&apos;t work. Check your connection, and that there is space left.</span>}

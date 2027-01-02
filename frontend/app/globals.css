@@ -1479,6 +1479,9 @@ a.up-next-go {
 .unit-skip .linklike { min-height: 44px; }
 .save-offline { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; color: var(--dim); }
 .save-offline .linklike { min-height: 44px; }
+.save-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; font-weight: 700; text-align: left; max-width: 100%; overflow-wrap: anywhere; }
+.save-btn svg { flex: none; }
+.up-next .save-offline { margin-top: 0.5rem; color: inherit; font-size: 0.95rem; }
 .no-connection { margin: 0 0 1rem; padding: 0.7rem 1rem; border: 2px solid var(--outline); border-radius: var(--radius); background: var(--card); color: var(--ink); text-align: left; }
 .hear-self { display: grid; gap: 0.5rem; justify-items: start; }
 .hear-self p { margin: 0; }

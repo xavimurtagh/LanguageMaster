@@ -1,6 +1,7 @@
+import SaveOffline from "@/components/Offline";
 import { Platform } from "@/components/RailLine";
 import { Door } from "@/components/Street";
-import { type Group, type KanaNode, spotOf } from "@/components/UnitDetail";
+import { type Group, type KanaNode, type Offline, spotOf } from "@/components/UnitDetail";
 import { type CourseCode, coursePath } from "@/lib/course";
 import { lessonHref } from "@/lib/learn";
 import type { Course, CourseNode } from "@/lib/types";
@@ -110,8 +111,11 @@ function nextUp(course: Course, lang: CourseCode, groups: Group[]): Next {
 }
 
 /** The one thing to do now, drawn as the course's own place. */
-export default function UpNext({ course, lang, onSkip }: { course: Course; lang: CourseCode; onSkip?: () => void }) {
+export default function UpNext({ course, lang, onSkip, offline }: { course: Course; lang: CourseCode; onSkip?: () => void; offline?: Offline }) {
   const groups = legs(course.path).flatMap((l) => l.groups);
+  const rec = course.recommended;
+  const open = rec && !(rec.type === "unit" && rec.locked);
+  const ids = groups.map((g) => (g.kind === "unit" ? [g.node.id] : g.nodes.map((n) => n.id))).find((g) => rec && g.includes(rec.id));
   const n = nextUp(course, lang, groups);
   const title = (
     <h2 id="up-next-title">
@@ -128,7 +132,8 @@ export default function UpNext({ course, lang, onSkip }: { course: Course; lang:
           {n.go.label}
         </a>
       )}
-      {onSkip && course.recommended && !(course.recommended.type === "unit" && course.recommended.locked) && (
+      {offline?.plus && open && ids && <SaveOffline ids={ids} lang={lang} away={offline.away} brief />}
+      {onSkip && open && (
         <button className="linklike up-next-skip" onClick={onSkip}>
           Skip this lesson
         </button>
