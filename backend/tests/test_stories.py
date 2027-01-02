@@ -47,7 +47,7 @@ def test_japanese_stories_can_be_read(s):
     texts = _said(s) + [t for q in s.questions for t in (q.text, *q.options)] + [s.title]
     for text in texts:
         assert not set(_KANJI_RE.findall(text)) - _kanji_known_by(unit), text
-        chars = re.sub(r"[\s、。？！\u3400-\u9fff]", "", text)
+        chars = re.sub(r"[\s、。？！…「」\u3400-\u9fff]", "", text)
         assert kana.readable_with(chars, known), text
         assert not find_errors(text) and ja_romaji(text), text
 

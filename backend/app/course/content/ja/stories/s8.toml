@@ -38,30 +38,31 @@ en = "No, not very much."
 art = "home"
 who = ["おかあさん", "ケン"]
 speaker = "ケン"
-text = "ただいま！あ、おかしですか。とても すきです！"
-en = "I'm home! Oh, are those sweets? I love them!"
-glossed = [["ただいま", "I'm home"]]
+text = "ただいま！あ、おかし！だいすき！"
+en = "I'm home! Oh, sweets! I love them!"
+glossed = [["ただいま", "I'm home"], ["だいすき", "I love it (to family and friends)"]]
 
 [[panels]]
 art = "home"
 who = ["おかあさん", "ケン"]
 speaker = "おかあさん"
-text = "いいえ、おかしは ありません。"
-en = "No, there are no sweets."
+text = "おかし？ ないよ。"
+en = "Sweets? There aren't any."
+glossed = [["ないよ", "there isn't any (ありません, to family and friends)"]]
 
 [[panels]]
 art = "home"
 who = ["おかあさん", "ケン"]
 speaker = "ケン"
-text = "おかあさんの 後ろに 何が ありますか。"
-en = "What's that behind you, Mom?"
+text = "おかあさん、後ろの それ、何？"
+en = "Mom, what's that behind you?"
 
 [[panels]]
 art = "home"
 who = ["おかあさん", "ケン"]
 speaker = "おかあさん"
-text = "これは 本です。とても おいしい 本です！"
-en = "It's a book. A very tasty book!"
+text = "これ？ 本。とても おいしい 本！"
+en = "This? A book. A very tasty book!"
 
 [[questions]]
 text = "これは どこの おかしですか。"

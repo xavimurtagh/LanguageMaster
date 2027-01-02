@@ -15,11 +15,14 @@ project; without any, push your branch, tell the owner, and open no pull request
    of those is a two-week trial of Kai by voice message.
 
 4. **The rest of the course is planned and partly written.** Spanish, the cards and the order of building: `COURSE_PLAN.md`. Japanese:
-   `COURSE_PLAN_JA.md`. Drafts wait in `backend/drafts`, where no learner sees them: Spanish units 23–32, 19 Spanish and 4 Japanese stories, 37 word packs,
+   `COURSE_PLAN_JA.md`. Drafts wait in `backend/drafts`, where no learner sees them: Spanish units 23–32, 19 Spanish and 11 Japanese stories, 37 word packs,
    1,460 sentences for the cards, the phrasebooks, 15 sound cards, the outline to B2. Before writing anything new, run `backend/scripts/plan.py`
    (Spanish) or `backend/scripts/plan_ja.py` (Japanese). Don't publish a draft before a native speaker has read it.
    **Decided on 31 Dec 2026:** the Spanish stays general (Latin America and Spain); no waiting for a reader from every country. Whether drafts may open
    without any native reader wasn't said: ask.
+   **All the Japanese was read again for how people really talk** (2 Jan 2027, by Claude; still no native speaker): `review/japanese.md`, part 6. Mistakes and stiff
+   lines are changed (the owner said yes the same day). Seven new stories (ja-s35 to ja-s41) wait in `drafts/ja/stories` for the owner's yes: `LM_DRAFTS=true` shows them,
+   `scripts/plan.py publish ja-s35` puts one in the course.
 5. **The cards are part of the course** (`PHRASES.md`): 220 Spanish and 190 Japanese phrases with a drawn hint, then the sentences of finished units, a few
    a day. The phrases are live before a native has read them, because the
    owner asked for them in the app, so they come first for the native reader. **The pack for that reader is ready** (1 Jan 2027, `PHRASES.md`): one PDF for a

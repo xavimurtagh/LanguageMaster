@@ -12,9 +12,9 @@ time = "morning"
 who = ["ケン", "ゆみ"]
 speaker = "ケン"
 mood = "happy"
-text = "新しい カフェに 行く？ 電車が いちばん はやい！"
+text = "新しい カフェ、行かない？ 電車が いちばん はやいよ！"
 en = "Shall we go to the new café? The train is the fastest!"
-glossed = [["カフェ", "café"]]
+glossed = [["カフェ", "café"], ["行かない？", "shall we go? (行きませんか, to a friend)"]]
 
 [[panels]]
 art = "street"
@@ -22,7 +22,7 @@ time = "morning"
 who = ["ゆみ", "ケン"]
 speaker = "ゆみ"
 mood = "happy"
-text = "ううん、電車より 車の ほうが はやい。"
+text = "ううん、電車より 車の ほうが はやいよ。"
 en = "No, a car is faster than the train."
 
 [[panels]]
@@ -31,9 +31,9 @@ time = "morning"
 who = ["アナ", "ケン"]
 speaker = "アナ"
 mood = "happy"
-text = "いい 天気ですね。わたしは うちに かえって、ゆっくり 行きます。"
-en = "Nice weather, isn't it? I'll go home first, then take my time."
-glossed = [["うち", "my home"]]
+text = "いい 天気ですね。わたしは いちど うちに かえります。"
+en = "Nice weather, isn't it? I'll go home first."
+glossed = [["いちど", "once; here: first"], ["うち", "my home"]]
 
 [[panels]]
 art = "day"
@@ -59,9 +59,9 @@ time = "morning"
 who = ["ケン", "アナ"]
 speaker = "ケン"
 mood = "shock"
-text = "アナ！ いちばん はやい！ どうして？"
-en = "Ana! You're the first! How come?"
-glossed = [["どうして", "why, how come"]]
+text = "え？ アナ？ はやい！ なんで？"
+en = "What, Ana? That was fast! How come?"
+glossed = [["なんで", "why, how come (to a friend)"]]
 
 [[panels]]
 art = "cafe"
@@ -69,9 +69,9 @@ time = "morning"
 who = ["アナ", "ケン"]
 speaker = "アナ"
 mood = "happy"
-text = "カフェは わたしの うちの となりです。コーヒーも もう 飲みました。"
-en = "The café is next door to my place. I've already had my coffee."
-glossed = [["カフェ", "café"], ["うち", "my home"]]
+text = "わたしの うちは となりですよ。コーヒーも もう 飲みました。"
+en = "I live next door. I've already had my coffee."
+glossed = [["うち", "my home"]]
 
 [[questions]]
 text = "だれが いちばん はやいですか。"
@@ -91,5 +91,5 @@ text = "アナ、電車と 車と どちらが はやい？"
 en = "Ana, which is faster, the train or the car?"
 say = "The train is faster."
 reply = "電車の ほうが はやいです。"
-after = "ううん、アナが いちばん はやい！"
-after_en = "No, Ana is the fastest!"
+after = "でも、アナが いちばん はやいよ！"
+after_en = "But Ana is the fastest!"

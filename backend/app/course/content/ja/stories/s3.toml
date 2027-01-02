@@ -19,8 +19,8 @@ art = "hotel"
 time = "night"
 who = ["フロント", "アナ"]
 speaker = "フロント"
-text = "いらっしゃいませ。おなまえは？"
-en = "Welcome. Your name, please?"
+text = "いらっしゃいませ。おなまえを おねがいします。"
+en = "Welcome. Your name, please."
 glossed = [["おなまえ", "your name (polite)"]]
 
 [[panels]]
@@ -36,9 +36,9 @@ art = "hotel"
 time = "night"
 who = ["フロント", "アナ"]
 speaker = "フロント"
-text = "アナさんですか。すみません、よやくは ありません。"
-en = "Ana? I'm sorry, there is no reservation."
-glossed = [["ありません", "there isn't"]]
+text = "アナさまですね。すみません、よやくは ありません。"
+en = "Ms Ana, is it? I'm sorry, there is no reservation."
+glossed = [["さま", "さん, as hotels and shops say it to guests"], ["ね", "isn't it?"], ["ありません", "there isn't"]]
 
 [[panels]]
 art = "hotel"
@@ -71,9 +71,9 @@ art = "hotel"
 time = "night"
 who = ["フロント", "アナ"]
 speaker = "フロント"
-text = "あれです。おちゃを どうぞ。"
-en = "It's that one over there. Have some tea."
-glossed = [["どうぞ", "here you go, please"]]
+text = "あそこです。おちゃを どうぞ。"
+en = "It's over there. Have some tea."
+glossed = [["あそこ", "over there"], ["どうぞ", "here you go, please"]]
 
 [[questions]]
 text = "アナさんは どこから きましたか。"

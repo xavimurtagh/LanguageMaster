@@ -162,7 +162,8 @@ title = "すき・きらい, とても・あまり"
 explanation = """
 To say you like something, use **(thing)が すきです**; for "dislike", **〜が きらいです**. Use が, not を. \
 Both are な-adjectives: *すきじゃないです* = "I don't like (it)". **とても** (very) goes with positive \
-sentences; **あまり** (not very) only with negative ones: *あまり すきじゃないです*.
+sentences; **あまり** (not very) only with negative ones: *あまり すきじゃないです*. \
+**きらい** is strong. Of food someone offers you, or of a person, *あまり すきじゃないです* is kinder.
 """
 examples = [
   ["わたしは ねこが すきです。", "I like cats."],

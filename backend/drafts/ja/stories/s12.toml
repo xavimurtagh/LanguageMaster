@@ -21,8 +21,9 @@ time = "afternoon"
 who = ["ゆみ", "ケン"]
 speaker = "ゆみ"
 mood = "unsure"
-text = "ケン、だれと 話している？"
+text = "ケン、だれと 話してるの？"
 en = "Ken, who are you talking to?"
+glossed = [["話してるの？", "are you talking? (話しています, to a friend)"]]
 
 [[panels]]
 art = "cafe"
@@ -30,9 +31,9 @@ time = "afternoon"
 who = ["ケン", "ゆみ"]
 speaker = "ケン"
 mood = "shock"
-text = "え？ 友だち。何でも ない。"
+text = "え？ 友だち。なんでも ないよ。"
 en = "Huh? A friend. It's nothing."
-glossed = [["何でも ない", "it's nothing"]]
+glossed = [["なんでも ない", "it's nothing"]]
 
 [[panels]]
 art = "cafe"
@@ -40,7 +41,7 @@ time = "afternoon"
 who = ["ケン", "ゆみ"]
 speaker = "ケン"
 mood = "happy"
-text = "ううん、ゆみは しらない。うん、大きい ケーキ！"
+text = "ううん、ゆみは しらないよ。うん、大きい ケーキ！"
 en = "No, Yumi doesn't know. Yeah, a big cake!"
 glossed = [["ケーキ", "cake"]]
 
@@ -50,8 +51,8 @@ time = "afternoon"
 who = ["ゆみ", "ケン"]
 speaker = "ゆみ"
 mood = "angry"
-text = "ケーキ？ わたしは ここに いる。"
-en = "Cake? I'm right here."
+text = "ケーキ？ ねえ、わたし、ここに いるよ。"
+en = "Cake? Hey, I'm right here."
 glossed = [["ケーキ", "cake"]]
 
 [[panels]]
@@ -60,7 +61,7 @@ time = "afternoon"
 who = ["ケン", "ゆみ"]
 speaker = "ケン"
 mood = "happy"
-text = "うん、うん。土曜日は ゆみの たんじょうび。"
+text = "うん、うん。土曜日は ゆみの たんじょうびだよ。"
 en = "Uh-huh, uh-huh. Saturday is Yumi's birthday."
 glossed = [["たんじょうび", "birthday"]]
 
@@ -70,7 +71,7 @@ time = "afternoon"
 who = ["ゆみ", "ケン"]
 speaker = "ゆみ"
 mood = "unsure"
-text = "ううん。わたしの たんじょうびは 日曜日。"
+text = "ううん。わたしの たんじょうびは 日曜日だよ。"
 en = "Uh-uh. My birthday is on Sunday."
 glossed = [["たんじょうび", "birthday"]]
 
@@ -80,8 +81,8 @@ time = "afternoon"
 who = ["ケン", "ゆみ"]
 speaker = "ケン"
 mood = "shock"
-text = "ほんとう？ パーティーは 日曜日！ ゆみも 来る？"
-en = "Really? The party's on Sunday! Are you coming too, Yumi?"
+text = "え、ほんとう？ じゃあ、パーティーは 日曜日！ ゆみも 来る？"
+en = "What, really? Then the party's on Sunday! Are you coming too, Yumi?"
 
 [[questions]]
 text = "ケンは だれと 話している？"
@@ -101,5 +102,5 @@ text = "ゆみの パーティー、来る？"
 en = "Are you coming to Yumi's party?"
 say = "Yeah, I'll go."
 reply = "うん、行く。"
-after = "ゆみも たぶん 来ると 思う。"
+after = "ゆみも たぶん 来ると 思うよ。"
 after_en = "I think Yumi's probably coming too."

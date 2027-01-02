@@ -35,8 +35,8 @@ art = "office"
 time = "morning"
 who = ["たなか", "アナ"]
 speaker = "アナ"
-text = "すみません、もういちど ゆっくり 話して ください。"
-en = "Sorry, please say it once more, slowly."
+text = "すみません、もういちど ゆっくり おねがいします。"
+en = "Sorry, once more, slowly, please."
 
 [[panels]]
 art = "office"
@@ -84,7 +84,7 @@ panel = 6
 speaker = "たなか"
 text = "なまえを 書いて ください。"
 en = "Please write your name."
-say = "Sorry, please say it once more, slowly."
-reply = "すみません、もういちど ゆっくり 話して ください。"
+say = "Sorry, once more, slowly, please."
+reply = "すみません、もういちど ゆっくり おねがいします。"
 after = "なまえを、書いて ください。"
 after_en = "Please write your name."
