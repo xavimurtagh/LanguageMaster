@@ -18,6 +18,7 @@ router = APIRouter(prefix="/api")
 User = Annotated[str, Depends(current_user)]
 MAX_TEXT = 200
 MAX_AUDIO_BYTES = 10 * 1024 * 1024
+MAX_AGO = 366 * 86400  # a lesson finished without a connection may wait this long to be sent
 
 
 def _lang(lang: str) -> str:
@@ -397,6 +398,7 @@ class CompleteIn(BaseModel):
     correct: int = Field(ge=0)
     total: int = Field(ge=1, le=500)
     helped: int | None = Field(None, ge=0, le=500)  # lines of the scene they needed explained
+    ago: float | None = Field(None, ge=0, le=MAX_AGO)  # seconds since it was finished, if it was sent later
 
 
 @router.post("/learn/complete")
@@ -430,7 +432,7 @@ def complete(body: CompleteIn, request: Request, user: User) -> dict:
             cards.append((w.term, reading, w.meaning, w.example))
     correct = min(body.correct, body.total)
     before = store.lesson_progress(user, lang)
-    store.complete_lesson(user, lang, body.item, correct, body.total, body.helped)
+    store.complete_lesson(user, lang, body.item, correct, body.total, body.helped, body.ago)
     after = store.lesson_progress(user, lang)
     if head not in ("kana", "then"):
         billing.use_gift(request, user, unit.id, lang)

@@ -5,19 +5,21 @@ import GoalSection from "@/components/Goals";
 import CardsPanel, { useCardsToday, warmUp } from "@/components/CardsToday";
 import Icon from "@/components/Icon";
 import NavLinks from "@/components/NavLinks";
+import { NoConnection } from "@/components/Offline";
 import { RomajiGate } from "@/components/RomajiChoice";
 import RailLine from "@/components/RailLine";
 import Street from "@/components/Street";
 import { spotOf } from "@/components/UnitDetail";
 import UpNext, { legs } from "@/components/UpNext";
 import { VariantGate } from "@/components/VariantChoice";
-import { api } from "@/lib/api";
+import { api, ONLY_A_MOMENT, unreachable, within } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { COURSES, coursePath } from "@/lib/course";
 import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { useKai } from "@/lib/useKai";
-import { rememberVariant, thenHref, timeZone } from "@/lib/learn";
+import { pickedVoice, rememberVariant, thenHref, timeZone } from "@/lib/learn";
+import { anySaved, freshen, recallCourse, rememberCourse, sendDone, withUnsent } from "@/lib/offline";
 import type { Course } from "@/lib/types";
 
 const LEVEL_NAMES: Record<string, string> = {
@@ -80,6 +82,7 @@ export default function LearnPage() {
   const [error, setError] = useState<string | null>(null);
   const [round, setRound] = useState(0); // reloads the course after a choice
 
+  const [away, setAway] = useState(false); // no connection: the map as it last was
   const [skipped, setSkipped] = useState<{ title: string; ids: string[]; lesson?: string } | null>(null); // just now
 
   /** Pass over a lesson, or all that is left of some units or kana sets; `on` false brings it back. */
@@ -115,18 +118,44 @@ export default function LearnPage() {
     setCourse(null);
     setSkipped(null);
     setError(null);
-    api(`/api/learn/course?lang=${lang}&tz=${timeZone()}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((c: Course) => {
+    const show = (c: Course) => {
+      rememberVariant(lang, c.variant);
+      setCourse(c);
+    };
+    async function load() {
+      await within(sendDone(), ONLY_A_MOMENT).catch(() => undefined); // first, so that the map has it
+      const asked = api(`/api/learn/course?lang=${lang}&tz=${timeZone()}`);
+      try {
+        const resp = await (anySaved() ? within(asked, ONLY_A_MOMENT) : asked);
+        if (unreachable(resp)) throw new Error();
+        if (!resp.ok) return live && setError(`Can't reach the ${APP_NAME} server - check your connection.`);
+        const c: Course = await resp.json();
+        void rememberCourse(c);
+        const now = await withUnsent(c);
         if (!live) return;
-        rememberVariant(lang, c.variant);
-        setCourse(c);
-      })
-      .catch(() => live && setError(`Can't reach the ${APP_NAME} server - check your connection.`));
+        setAway(false);
+        show(now);
+        void freshen(c, pickedVoice(lang));
+      } catch {
+        const c = await recallCourse(lang);
+        if (!live) return;
+        setAway(true);
+        if (c) show(c);
+        else setError(`Can't reach the ${APP_NAME} server - check your connection.`);
+      }
+    }
+    void load();
     return () => {
       live = false;
     };
   }, [lang, round]);
+
+  useEffect(() => {
+    if (!away) return;
+    const again = () => setRound((n) => n + 1);
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, [away]);
 
   const [romaji, setRomaji] = useRomaji();
   const kai = useKai();
@@ -150,6 +179,8 @@ export default function LearnPage() {
         {error && <div className="error">{error}</div>}
         {!course && !error && <p className="dim">Loading your course…</p>}
 
+        {away && course && <NoConnection lang={lang} />}
+
         {course && choosing && (
           <VariantGate lang={lang} variants={course.variants} onChosen={() => setRound((n) => n + 1)} />
         )}
@@ -168,7 +199,7 @@ export default function LearnPage() {
 
             {/* With enough of them due the cards are the warm-up; else they follow the lesson. */}
             {cards && warmUp(cards) && <CardsPanel cards={cards} lang={lang} />}
-            <UpNext course={course} lang={lang} onSkip={skipNext} />
+            <UpNext course={course} lang={lang} onSkip={away ? undefined : skipNext} />
             <p className="skipped-now" role="status">
               {skipped && (
                 <>
@@ -224,7 +255,7 @@ export default function LearnPage() {
               </a>
             </nav>
 
-            <GoalSection key={lang} course={course} lang={lang} />
+            {(!away || course.goal) && <GoalSection key={lang} course={course} lang={lang} />}
 
             {way.map((leg, i) => {
               const spots = leg.groups.map((g) => spotOf(g));
@@ -265,7 +296,7 @@ export default function LearnPage() {
                       )}
                     </details>
                   )}
-                  <Way groups={leg.groups} nextId={course.recommended?.id} onSkip={skip} />
+                  <Way groups={leg.groups} nextId={course.recommended?.id} onSkip={skip} offline={{ plus: course.plan === "plus", away }} />
                 </section>
               );
             })}

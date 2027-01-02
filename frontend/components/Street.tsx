@@ -5,7 +5,7 @@ import Icon from "@/components/Icon";
 import { NumberTile } from "@/components/Keepsake";
 import { Motif, motifOf } from "@/components/Motif";
 import { Person } from "@/components/Scene";
-import UnitDetail, { type Group, type OnSkip, type Spot, spokenSpot, spotOf } from "@/components/UnitDetail";
+import UnitDetail, { type Group, type Offline, type OnSkip, type Spot, spokenSpot, spotOf } from "@/components/UnitDetail";
 
 const INK = "#1e2a3b";
 const TRIMS = ["#2450a4", "#2e7d4f", "#c8442e"];
@@ -86,7 +86,7 @@ function House({ n, spot }: { n: number; spot: Spot }) {
 }
 
 /** The Spanish course as a street: a house per unit, and its lessons when you tap it. */
-export default function Street({ groups, nextId, onSkip }: { groups: Group[]; nextId?: string; onSkip: OnSkip }) {
+export default function Street({ groups, nextId, onSkip, offline }: { groups: Group[]; nextId?: string; onSkip: OnSkip; offline: Offline }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <ol className="street">
@@ -124,7 +124,7 @@ export default function Street({ groups, nextId, onSkip }: { groups: Group[]; ne
                 )}
               </span>
             </button>
-            {on && <UnitDetail id={`${s.id}-detail`} group={g} spot={s} lang="es" nextId={nextId} onSkip={onSkip} />}
+            {on && <UnitDetail id={`${s.id}-detail`} group={g} spot={s} lang="es" nextId={nextId} onSkip={onSkip} offline={offline} />}
           </li>
         );
       })}

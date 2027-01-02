@@ -96,6 +96,21 @@ async def line(tts, cfg: LanguageConfig, text: str, speed: float) -> bytes:
     return path.read_bytes()
 
 
+async def small(tts, cfg: LanguageConfig, text: str, speed: float) -> tuple[bytes, str]:
+    """A line to be kept on a phone, and its type: an MP3 is an eighth of the size."""
+    wav = await line(tts, cfg, text, speed)
+    if not _mp3_there():
+        return wav, "audio/wav"
+    if stands_in(tts, cfg):
+        return await asyncio.to_thread(lambda: _mp3(*_samples(wav)[::-1])), "audio/mpeg"
+    path = cache_path(cfg, text, speed).with_suffix(".mp3")
+    async with _locks.setdefault(str(path), asyncio.Lock()):
+        if not path.is_file():
+            await asyncio.to_thread(lambda: _keep(path, _mp3(*_samples(wav)[::-1])))
+    _locks.pop(str(path), None)
+    return path.read_bytes(), "audio/mpeg"
+
+
 # -- a whole talk --------------------------------------------------------------------
 
 

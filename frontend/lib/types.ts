@@ -1,3 +1,5 @@
+import type { JaCheck } from "@/lib/answers";
+
 export interface RubySeg {
   t: string;
   furi: string | null;
@@ -427,6 +429,7 @@ export interface Me {
   username: string | null;
   is_guest: boolean;
   has_data: boolean;
+  key: string; // tells accounts apart in this browser, and says nothing else
   created_at?: string;
   recovery_code?: string; // only right after register / recover
 }
@@ -510,8 +513,8 @@ export type LessonItem =
       line?: number; // in a replay: the line it asks about
     })
   | (LessonItemBase & { kind: "tiles"; tiles: string[]; tile_ruby?: Record<string, RubySeg[]>; answer: string[]; lang: string })
-  // `also`: the other variant's way of saying it, right but answered with a note.
-  | (LessonItemBase & { kind: "type"; accepted: string[]; also?: string[]; answer_lang: string })
+  // `also`: the other variant's way of saying it, right but answered with a note. `check`: in a saved lesson.
+  | (LessonItemBase & { kind: "type"; accepted: string[]; also?: string[]; answer_lang: string; check?: JaCheck })
   // `cue`: someone speaks to the learner, whose turn it is; `after` is what they say back.
   // `recall`: said from memory, about `pictures`; the words show only when asked for.
   | (LessonItemBase & { kind: "speak"; cue?: LText & { speaker: string }; after?: LText; recall?: boolean; pictures?: Picture[] })

@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import HoldToTalk from "@/components/HoldToTalk";
+import HearYourself, { useOwnVoice } from "@/components/HearYourself";
 import Icon from "@/components/Icon";
 import { SceneArt } from "@/components/Scene";
-import { api, errorText } from "@/lib/api";
+import { api, errorText, unreachable } from "@/lib/api";
 import { autoPlay, play } from "@/lib/learn";
 import { useRecorder } from "@/lib/useRecorder";
 import type { LessonItem, MissionTurn } from "@/lib/types";
@@ -30,6 +31,9 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [alone, setAlone] = useState({ turns: 0, helped: 0 });
+  const [unheard, setUnheard] = useState(false); // no connection: they compare it themselves
+  const everUnheard = useRef(false);
+  const own = useOwnVoice();
   const turn = item.turns.find((t) => t.id === at);
   const ended = at === "end";
   const goalRef = useRef<HTMLParagraphElement>(null);
@@ -52,6 +56,8 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
       setShow(new Set());
       setHeard(null);
       setTyped("");
+      setUnheard(false);
+      own.forget();
       autoPlay(lang, next.text ?? "", { voice: next.voice });
       if (go === "end") onDone();
       else setTimeout(() => goalRef.current?.focus({ preventScroll: true }), 0);
@@ -60,7 +66,7 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
   );
 
   const answer = useCallback(
-    async (body: ArrayBuffer | string) => {
+    async (body: ArrayBuffer | string, type = "") => {
       if (!turn) return;
       const mine = ++asking.current;
       setBusy(true);
@@ -71,6 +77,7 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
           typeof body === "string"
             ? await api(`${url}?${new URLSearchParams({ text: body })}`, { method: "POST" })
             : await api(url, { method: "POST", body });
+        if (unreachable(resp)) throw new Error();
         const problem = resp.ok ? null : await errorText(resp);
         const r: { heard: string; go: string | null } | null = resp.ok ? await resp.json() : null;
         if (asking.current !== mine) return;
@@ -87,7 +94,12 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
           autoPlay(lang, item.again, { voice: turn.voice });
         }
       } catch {
-        if (asking.current === mine) setError("Can't reach the server.");
+        if (asking.current !== mine) return;
+        // Nobody to answer them: the words to compare with, and on they go.
+        everUnheard.current = true;
+        setUnheard(true);
+        if (typeof body !== "string") own.keep(body, type);
+        reveal("words");
       } finally {
         if (asking.current === mine) setBusy(false);
       }
@@ -176,7 +188,9 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
       {ended ? (
         <p className="say-goal" role="status">
           You did it.{" "}
-          {alone.helped === 0
+          {everUnheard.current
+            ? "Do it again with a connection, and they'll answer what you say."
+            : alone.helped === 0
             ? "And without looking at the words once."
             : `${alone.turns - alone.helped} of ${alone.turns} answers were all your own.`}
         </p>
@@ -207,7 +221,25 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
                 Show me the words
               </button>
             )}
-            <HoldToTalk recorder={rec} busy={busy} label={heard !== null ? "Try again" : "Tap and say it"} />
+            <HoldToTalk recorder={rec} busy={busy} label={unheard ? "Say it again" : heard !== null ? "Try again" : "Tap and say it"} quiet={unheard} />
+            {unheard &&
+              (own.mine ? (
+                <HearYourself mine={own.mine} onModel={() => play(lang, turn.reply.text ?? "")} />
+              ) : (
+                <p role="status">No connection, so this can&apos;t be checked. Compare it with the words above.</p>
+              ))}
+            {unheard && (
+              <button
+                className="primary"
+                onClick={() => {
+                  setSaid(null);
+                  setAlone((a) => ({ ...a, turns: a.turns + 1 }));
+                  enter(turn.go);
+                }}
+              >
+                Go on
+              </button>
+            )}
             {(rec.error || error) && <div className="error small">{rec.error || error}</div>}
             {heard !== null && (
               <p className="task-again" role="status">

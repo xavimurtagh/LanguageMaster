@@ -206,7 +206,7 @@ def _check_password(password: str) -> str:
 
 def _me(request: Request, user_id: str) -> dict:
     if settings.auth_mode == "single":
-        return {"mode": "single", "username": None, "is_guest": False, "has_data": True}
+        return {"mode": "single", "username": None, "is_guest": False, "has_data": True, "key": SINGLE_USER}
     user = _store(request).get_user(user_id) or {}
     return {
         "mode": "accounts",
@@ -214,6 +214,7 @@ def _me(request: Request, user_id: str) -> dict:
         "is_guest": user.get("username") is None,
         "has_data": _store(request).has_learning_data(user_id),
         "created_at": user.get("created_at"),
+        "key": token_hash(user_id)[:16],  # tells accounts apart in a browser that keeps lessons for several
     }
 
 
