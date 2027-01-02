@@ -72,7 +72,7 @@ Lines 1–12 matter most: people are about to test that unit. The *Line* column 
 | 2 | ¿Pagada? ¿Por quién? | A friend, surprised that the bill is paid | Textbook | ¿Quién pagó? / Spain: ¿Quién la ha pagado? |
 | 3 | Por un hombre. Se llama Mateo. | The waitress answers | Stiff; *un hombre* about a customer | Un chico. / Un señor. Se llama Mateo. |
 | 4 | La cuenta está pagada. ¡Invita Carlos! | The waitress: Carlos has paid for you (new line) | Clear and natural in your country? | **Changed:** Ya está pagada. Te invita Carlos. |
-| 5 | ¡Hola, hermana! ¿Qué tal? | A brother surprises his sister at the café | Do brothers say *hermana*? | ¡Hola, hermanita! / ¡Hola, Ana! |
+| 5 | ¡Hola, hermana! ¿Qué tal? | A brother surprises his sister at the café | Do brothers say *hermana*? | **Changed (2 Jan 2027):** Eva says "¿Tu hermano? ¡Está aquí!", and Mateo "¡Sorpresa, hermanita!" |
 | 6 | Hoy el pan no cuesta nada. | The waitress; the bread is already paid for | Long-winded | **Changed:** Hoy el pan es gratis. (And in the lines around it: "¿Gratis?", "Hoy es gratis.") |
 | 7 | El pan está muy bueno. ¿Cuánto cuesta? | A customer who has just eaten it | After eating, rather *¿Cuánto es?* | ¿Cuánto es? |
 | 8 | Quiero un café, por favor. | A customer orders | Polite enough? | Un café, por favor. / Me da un café… |

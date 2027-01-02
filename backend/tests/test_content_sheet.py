@@ -13,7 +13,7 @@ import content_sheet  # noqa: E402
 from app.course.content import CONTENT_DIR  # noqa: E402
 
 # Not language to check: ids, pictures, names, and the same words cut into tiles.
-SKIP = {"id", "level", "lesson", "art", "time", "who", "speaker", "tokens", "after_kana", "goal"}
+SKIP = {"variant", "id", "level", "lesson", "art", "time", "who", "speaker", "tokens", "after_kana", "goal"}
 SKIP |= {"need", "never", "go", "at", "es_ES", "words", "mood", "shows", "pics", "pic", "before"}
 
 

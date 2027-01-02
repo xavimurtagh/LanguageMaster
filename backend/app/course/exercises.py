@@ -26,6 +26,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
+from app.config import settings
 from app.course import choices, content, deck, kana
 from app.course.answers import ja_romaji
 from app.tutor.ruby import annotate
@@ -791,7 +792,23 @@ def _episode_lesson(ctx: Ctx, unit: Unit, scene: Scene, guess: bool) -> list[dic
     out.extend(drills)
     out.append(type_word(ctx, ctx.rng.choice(new)))
     out.extend(_turn(ctx, t) for t in scene.exchange)
+    if settings.natural and scene.natural and scene.natural.variant == unit.variant:
+        out.extend(_natural(ctx, scene))
     return out
+
+
+def _natural(ctx: Ctx, scene: Scene) -> list[dict]:
+    """The scene as people would really say it, at natural speed: heard, then read. Its small words can be tapped."""
+    told = scene.natural
+    heard, read = (_scene_info(ctx, scene.model_copy(update={"lines": told.lines, "glossed": []})) for _ in range(2))
+    for card, how in ((heard, "listen"), (read, "read")):
+        card["info"] |= {how: True, "natural": True, "title": "How people really say it",
+                         "setting": "The same scene, the way you'd hear it at a real café. You won't catch every word, and that's fine."}
+        for line in card["info"]["lines"]:
+            line["fast"] = True
+    for line in read["info"]["lines"]:
+        line["parts"] = _marked(ctx, line["text"], [(t, does, None) for t, does in told.small])
+    return [heard, read]
 
 
 def _tell(ctx: Ctx, instruction: str, text: str, say: str, pictures: list[dict]) -> dict:
@@ -1217,6 +1234,8 @@ def course_texts(lang: str) -> frozenset[str]:
             out.add(l.text)
         for s in u.scenes:
             out.update(l.text for l in s.lines)
+            if s.natural and s.natural.variant == u.variant:
+                out.update(l.text for l in s.natural.lines)
             for t in s.exchange:
                 out |= _turn_texts(t)
             out.update(x for c in s.checks if c.en for x in (c.question, *c.options))

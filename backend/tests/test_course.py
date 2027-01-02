@@ -407,6 +407,25 @@ def test_an_episode_is_heard_then_read_then_its_words_come(unit, guess):
         assert len(in_language) >= 2
 
 
+def test_a_scene_as_people_really_say_it_is_a_trial_at_the_end_of_its_lesson(monkeypatch):
+    unit = content.unit("es-05", "es-419")
+    plain = exercises.unit_lesson(unit, "grammar")
+    assert not any(i.get("info", {}).get("natural") for i in plain)  # hidden until the owner has tried it
+    monkeypatch.setattr(exercises.settings, "natural", True)
+    items = exercises.unit_lesson(unit, "grammar")
+    assert items[:-2] == plain
+    heard, read = (i["info"] for i in items[-2:])
+    assert heard["listen"] and heard["natural"] and read["read"] and read["natural"]
+    told = unit.scenes[2].natural
+    assert all(l["fast"] for l in heard["lines"] + read["lines"])
+    assert ["".join(p["t"] for p in l["parts"]) for l in read["lines"]] == [l.text for l in told.lines]
+    tapped = {p["t"].lower() for l in read["lines"] for p in l["parts"] if p.get("en")}
+    assert tapped == {t.lower() for t, _ in told.small}
+    assert {l.text for l in told.lines} <= exercises.course_texts("es")  # so that they are said once and kept
+    spain = exercises.unit_lesson(content.unit("es-05", "es-ES"), "grammar")
+    assert not any(i.get("info", {}).get("natural") for i in spain)  # written and recorded for Latin America only
+
+
 @pytest.mark.parametrize("unit", EPISODES, ids=_uid)
 def test_an_episode_is_told_back_and_used(unit):
     items = exercises.unit_lesson(unit, "phrases")

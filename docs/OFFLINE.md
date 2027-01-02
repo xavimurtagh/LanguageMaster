@@ -3,7 +3,8 @@
 Built on 2 Jan 2027, for the phone app. Checked in Chromium with made-up voices; **not on a real phone yet**.
 
 ## What the learner gets
-- Under each house or station: **Save for offline**. It keeps the unit's five lessons (or the kana sets of a script) and all their sounds on
+- **Save for offline**, a button with a download sign: on the Start card for the unit that is up next, and under each house or station (since
+  2 Jan 2027; the owner couldn't find the small link it was). Removing is under the house. It keeps the unit's five lessons (or the kana sets of a script) and all their sounds on
   the device. Measured with the Colombian voices: 90 to 130 sounds, about 1 MB a unit. The pages add 1 MB, once.
 - Without a connection the map opens as it last was, with a line that says so. Saved lessons work to the end, and the next one opens.
 - **Finished lessons are kept and sent later**, and count for the day they were done. This also works for someone who saved nothing and loses the connection

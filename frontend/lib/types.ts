@@ -494,8 +494,8 @@ export type LessonInfo =
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
-  // `listen`: heard before it is read; `read`: the text, whose words can be tapped.
-  | { type: "scene"; title: string; setting: string; art: SceneArtName; lines: SceneLine[]; glossed: { text: string; en: string }[]; listen?: boolean; read?: boolean }
+  // `listen`: heard before it is read; `read`: the text, whose words can be tapped. `natural`: the scene again, as people really say it.
+  | { type: "scene"; title: string; setting: string; art: SceneArtName; lines: SceneLine[]; glossed: { text: string; en: string }[]; listen?: boolean; read?: boolean; natural?: boolean }
   | { type: "panel"; picture: Picture; voice: Voice; line: LText & { en: string }; glossed: { text: string; en: string }[] }
   | { type: "kana-set"; title: string; body: string; script: string; grid: { kana: string; romaji: string }[] }
   | { type: "kana"; kana: string; romaji: string; mnemonic: string };

@@ -269,6 +269,7 @@ words = ["¿cuánto cuesta?", "la cuenta"]
 glossed = [
   ["bueno", "good"], ["gratis", "free"], ["está pagada", "is paid"], ["¿por quién?", "by whom?"],
   ["un hombre", "a man"], ["se llama", "his name is"], ["quién", "who"],
+  ["está aquí", "is here"], ["sorpresa", "surprise"], ["hermanita", "little sister"],
 ]
 grammar = true
 
@@ -308,9 +309,14 @@ text = "¿Mateo? ¡Mi hermano se llama Mateo!"
 en = "Mateo? My brother's name is Mateo!"
 
 [[scenes.lines]]
+speaker = "Eva"
+text = "¿Tu hermano? ¡Está aquí!"
+en = "Your brother? He's here!"
+
+[[scenes.lines]]
 speaker = "Mateo"
-text = "¡Hola, hermana! ¿Qué tal?"
-en = "Hi, sis! How's it going?"
+text = "¡Sorpresa, hermanita!"
+en = "Surprise, little sis!"
 
 [[scenes.checks]]
 question = "¿Cuánto cuesta el pan hoy?"
@@ -343,6 +349,37 @@ say = "No, thanks. The bill, please."
 reply = "No, gracias. La cuenta, por favor."
 after = "Muy bien. ¡Hasta luego!"
 after_en = "Great. See you later!"
+
+# A trial (LM_NATURAL): the same scene with the small words people really use. No native has read it yet.
+[scenes.natural]
+variant = "es-419"
+small = [
+  ["oye", "hey, listen: gets someone's attention"],
+  ["es que", "it's just that: an explanation is coming"],
+  ["pues", "well: buys a moment to think"],
+  ["¿cómo que", "what do you mean: you can't quite believe it"],
+  ["bueno", "okay, well: you accept it and move on"],
+  ["eh", "er: you're looking for words"],
+  ["a ver", "let's see: buys a moment to think"],
+  ["ay, ¿cómo era?", "oh, what was it?: you can't think of the word"],
+  ["o sea", "I mean: you say it again, better"],
+  ["mira", "look: points to something"],
+  ["pero bueno", "well, well: you're surprised"],
+  ["pues nada", "oh, nothing much: plays it down"],
+]
+lines = [
+  { speaker = "Ana", text = "Oye, qué rico está el pan. ¿Cuánto cuesta?", en = "Hey, this bread is so good. How much is it?" },
+  { speaker = "Eva", text = "No, nada. Es que hoy… pues, hoy el pan es gratis.", en = "No, nothing. It's just that today… well, today the bread is free." },
+  { speaker = "Ana", text = "¿Cómo que gratis? Bueno… entonces la cuenta, por favor.", en = "What do you mean, free? Okay… the bill then, please." },
+  { speaker = "Eva", text = "Eh, a ver, es que… la cuenta ya está pagada.", en = "Er, let's see, the thing is… the bill is already paid." },
+  { speaker = "Lucía", text = "¿Pagada? Pero, ¿por quién?", en = "Paid? But by whom?" },
+  { speaker = "Eva", text = "Pues… por un hombre. Se llama… ay, ¿cómo era? ¡Ah, sí! Mateo.", en = "Well… by a man. His name is… oh, what was it? Ah, yes! Mateo." },
+  { speaker = "Ana", text = "¿Mateo? No, espera. O sea… ¡mi hermano se llama Mateo!", en = "Mateo? No, wait. I mean… my brother's name is Mateo!" },
+  { speaker = "Eva", text = "Ah, ¿sí? Pues… mira, está ahí, en la puerta.", en = "Oh, really? Well… look, he's over there, at the door." },
+  { speaker = "Mateo", text = "¡Sorpresa, hermanita!", en = "Surprise, little sis!" },
+  { speaker = "Ana", text = "¡Mateo! Pero bueno, ¿qué haces aquí?", en = "Mateo! Well, well, what are you doing here?" },
+  { speaker = "Mateo", text = "Pues nada… es que te extrañaba.", en = "Oh, nothing… it's just that I missed you." },
+]
 
 [retell]
 title = "Tell the story"

@@ -97,7 +97,9 @@ async function through(p, L, seen) {
     await p.goto(`${v.url}/es/`); await house(p, 'es-01');
     await v.shot('before');
     ok('nothing is stored before a unit is saved', await p.evaluate(async () => !(await navigator.serviceWorker.getRegistration()) && localStorage.getItem('lm_saved') === null));
-    await p.click('text=Save for offline'); await p.waitForSelector('text=✓ Saved for offline', { timeout: 60000 });
+    await p.click('.up-next .save-btn'); await p.waitForSelector('#es-01-detail >> text=Saving'); // one tap, both places say so
+    await p.waitForSelector('.up-next >> text=✓ Saved for offline', { timeout: 60000 });
+    ok('saved from the card: the house knows too', (await p.locator('#es-01-detail >> text=✓ Saved for offline').count()) === 1 && (await p.locator('.save-btn').count()) === 0);
     await v.shot('saved');
     ok('saved, and it fits', await v.fits());
     const L = await v.json('/api/learn/lesson/es-01/words1?seed=0');
@@ -144,7 +146,7 @@ async function through(p, L, seen) {
       ok(`${mode}: the saved lesson opens`, true);
     }
     await v.cut('ok');
-    await p.goto(`${v.url}/es/`); await house(p, 'es-01'); await p.click('#es-01-detail >> text=Remove'); await p.waitForSelector('#es-01-detail >> text=Save for offline');
+    await p.goto(`${v.url}/es/`); await house(p, 'es-01'); await p.click('#es-01-detail >> text=Remove'); await p.waitForSelector('#es-01-detail .save-btn');
     ok('removed, nothing is left of it', await p.evaluate(() => new Promise((f) => { const o = indexedDB.open('mono'); o.onsuccess = () => { const q = o.result.transaction('sounds').objectStore('sounds').count(); q.onsuccess = () => f(q.result === 0); }; })));
     ok(`no page errors ${v.errs}`, !v.errs.length); await v.end();
   };

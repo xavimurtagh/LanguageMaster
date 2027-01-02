@@ -36,6 +36,8 @@ project; without any, push your branch, tell the owner, and open no pull request
    `backend/scripts/unrecorded.py` and have the new lines said too, or the voice changes in the middle of a conversation. How, and what is open: `SOUNDS.md`, *The voices from Colombia*.
    **Speech gets quicker along the course** (`PACE` in `course/api.py`): 0.8 in units 1–2, 0.9 from unit 3, natural from unit 5, 1.1 from unit 10, by the furthest unit with a finished
    lesson or known already. The slow button stays. The three steps are our guess, not measured with learners. Spanish only.
+   **A trial, hidden (2 Jan 2027):** unit 5's bill scene again as people really say it, with *pues*, *o sea* and *es que* (`METHOD.md`, step 2; `learner_test.py --natural`). The plain scene has a new
+   ending too, for everyone: Eva says Ana's brother is here before Mateo speaks. No native has read either. Newest `voices-colombia.zip`: 2 Jan 2027.
 7. **On phones:** `learner_test.py --phone` opens the app through a Cloudflare quick tunnel (`LEARNER_TEST.md`, *On a phone*). `/test/` answers only on the
    laptop; testers get `/go/<code>` links. All course sound goes through one player (`lib/player.ts`), because an iPhone silences a new one that no tap has
    started. **Rehearsed on 1 Jan 2027** with the real voices at phone size, from a tester's link to the end of unit 5: the speak button was below the edge of the
@@ -71,7 +73,7 @@ project; without any, push your branch, tell the owner, and open no pull request
 9. **The grammar page is built and open** (`GRAMMAR.md`): notes by what you want to say, pairs that get mixed up, small words, verb tables. Its sentences are
    the lessons' own; the verb tables and the pairs still need the native reader.
 
-10. **Lessons work without a connection** (built on 2 Jan 2027, `OFFLINE.md`): "Save for offline" under a house or a station keeps the unit with its sounds,
+10. **Lessons work without a connection** (built on 2 Jan 2027, `OFFLINE.md`): the "Save for offline" button on the Start card, and under each house or station, keeps the unit with its sounds,
    about 1 MB. Finished lessons wait on the device and are sent later, also for someone who saved nothing. Part of Plus, as `BUSINESS_MODEL.md` says; without the
    paywall everyone has it. On the laptop that takes `learner_test.py --plus`: on 2 Jan 2027 the owner couldn't find the link, because the app there opens as
    a free learner. Not tried on a real phone yet. Cards, Listen and Stories still need a connection: the cards are the next step.
