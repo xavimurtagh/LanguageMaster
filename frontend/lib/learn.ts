@@ -1,5 +1,6 @@
 import { BACKEND_URL } from "@/lib/config";
 import { type CourseCode, coursePath } from "@/lib/course";
+import { anySaved, savedSound } from "@/lib/offline";
 import { type Heard, voice as player } from "@/lib/player";
 import { soundOn } from "@/lib/sfx";
 import type { ReviewCard, Voice } from "@/lib/types";
@@ -67,6 +68,7 @@ export function audioUrl(lang: string, text: string, { slow, fast, variant, voic
   return `${BACKEND_URL}/api/audio?${params}`;
 }
 
+const SLOW = 0.7; // how fast the slow button speaks, as in course/api.py
 let turn = 0; // goes up whenever a sound starts or is stopped
 
 /** `variant` and `voice` only to play another accent or person than the learner's own. */
@@ -77,7 +79,21 @@ export function play(lang: string, text: string, how: Said = {}): void {
 /** Like play, but says when it's over. Resolves true if it was heard to the end, false if
  * it couldn't play (a browser allows no sound before the first tap) or something else took over. */
 export async function playThrough(lang: string, text: string, how: Said = {}): Promise<boolean> {
-  return (await playUrl(audioUrl(lang, text, how))) === "heard";
+  const url = audioUrl(lang, text, how);
+  if (!anySaved()) return (await playUrl(url)) === "heard";
+  const mine = ++turn;
+  player.stop();
+  // Saved for when there is no connection: then it is used always, as it comes at once.
+  const { slow, fast = false, variant, voice, by } = how;
+  const saved = await savedSound(
+    lang, variant ?? knownVariant(lang), text.replace(/〜/g, "").trim(), voice ?? pickedVoice(lang) ?? by ?? null, fast,
+  );
+  if (turn !== mine) return false;
+  if (!saved) return (await playUrl(url)) === "heard";
+  const speed = slow ? SLOW : fast ? Math.max(1, saved.speed) : saved.speed;
+  const heard = await player.play(saved.url, speed / saved.speed);
+  URL.revokeObjectURL(saved.url);
+  return heard === "heard";
 }
 
 /** Any sound in place of the one that is playing, such as the learner's own recording, and how it ended. */

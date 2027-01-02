@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import Figure from "@/components/Figure";
+import HearYourself, { useOwnVoice } from "@/components/HearYourself";
 import HoldToTalk from "@/components/HoldToTalk";
 import Icon from "@/components/Icon";
 import Mission from "@/components/Mission";
@@ -11,10 +12,12 @@ import LessonDone, { NextStep } from "@/components/LessonDone";
 import Replay from "@/components/Replay";
 import ThenNow from "@/components/ThenNow";
 import { Furi, FuriganaContext, Md, Target } from "@/components/Target";
-import { api, errorText } from "@/lib/api";
+import { checkHere } from "@/lib/answers";
+import { api, errorText, ONLY_A_MOMENT, unreachable, within } from "@/lib/api";
 import { COURSES, coursePath, isCourse } from "@/lib/course";
 import { useCourse } from "@/lib/useCourse";
 import { autoPlay, autoPlayAll, play, playAll, stopAudio } from "@/lib/learn";
+import { keepDone, rememberCourse } from "@/lib/offline";
 import { useRomaji } from "@/lib/romaji";
 import { chime, setSoundOn, soundOn } from "@/lib/sfx";
 import { useRecorder } from "@/lib/useRecorder";
@@ -382,7 +385,7 @@ export function Tiles({ item, onCheck, locked }: { item: Extract<LessonItem, { k
 // offered anyway: writing them is part of learning Spanish.
 const ES_KEYS = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
 
-export function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, { kind: "type" }>; onResult: (r: CheckResult | null) => void; locked: boolean }) {
+export function TypeIt({ item, variant, onResult, locked }: { item: Extract<LessonItem, { kind: "type" }>; variant?: string | null; onResult: (r: CheckResult | null) => void; locked: boolean }) {
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
@@ -399,15 +402,16 @@ export function TypeIt({ item, onResult, locked }: { item: Extract<LessonItem, {
     if (!value.trim() || busy) return;
     setBusy(true);
     try {
-      const resp = await api("/api/learn/check", {
+      const resp = await within(api("/api/learn/check", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ lang: item.answer_lang, answer: value, accepted: item.accepted, also: item.also ?? [] }),
-      });
+      }), ONLY_A_MOMENT);
+      if (unreachable(resp)) throw new Error();
       const result = resp.ok ? await resp.json() : null;
       if (open.current) onResult(result);
     } catch {
-      if (open.current) onResult(null);
+      if (open.current) onResult(checkHere(item, value, variant)); // no connection
     } finally {
       setBusy(false);
     }
@@ -477,6 +481,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
   const text = item.prompt?.text ?? "";
   // Skipping on is allowed while a recording is checked: its result is then ignored.
   const gone = useRef(false);
+  const { mine, keep, forget } = useOwnVoice(); // only without a connection
   useEffect(() => {
     gone.current = false;
     return () => {
@@ -484,11 +489,13 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
     };
   }, []);
   const onAudio = useCallback(
-    async (audio: ArrayBuffer) => {
+    async (audio: ArrayBuffer, type: string) => {
       setBusy(true);
       setError(null);
+      forget();
       try {
         const resp = await api(`/api/pronunciation/assess?${new URLSearchParams({ lang, text })}`, { method: "POST", body: audio });
+        if (unreachable(resp)) throw new Error();
         if (!resp.ok) {
           setError(await errorText(resp));
           return;
@@ -500,11 +507,16 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
         if (r.total > 0 && after?.text) autoPlay(lang, after.text, { voice: after.voice });
         onDone();
       } catch {
-        setError("Can't reach the server.");
+        if (gone.current) return;
+        setResult(null);
+        keep(audio, type);
+        setShown(true);
+        onDone();
       } finally {
         setBusy(false);
       }
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [lang, text, after, onDone],
   );
   const pictures = item.pictures ?? [];
@@ -514,8 +526,8 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
   useEffect(() => {
     box.current?.lastElementChild?.scrollIntoView({ block: "nearest" });
     // With large text not all of it fits: then what to say comes first, unless there is an answer to read.
-    if (!result && !error && !rec.error) box.current?.querySelector(".say-goal")?.scrollIntoView({ block: "nearest" });
-  }, [shown, result, error, rec.error]);
+    if (!result && !mine && !error && !rec.error) box.current?.querySelector(".say-goal")?.scrollIntoView({ block: "nearest" });
+  }, [shown, result, error, rec.error, mine]);
   return (
     <div className="speak-it" ref={box}>
       {pictures.length > 0 && (
@@ -567,7 +579,7 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
         </button>
       )}
       {!cue && !item.recall && <div className="dim">{item.prompt?.en}</div>}
-      <HoldToTalk recorder={rec} busy={busy} label={result ? "Say it again" : "Tap and say it"} quiet={result !== null} />
+      <HoldToTalk recorder={rec} busy={busy} label={result || mine ? "Say it again" : "Tap and say it"} quiet={result !== null || mine !== null} />
       {(rec.error || error) && <div className="error small">{rec.error || error}</div>}
       {result && (
         <div className="speak-result" role="status">
@@ -584,7 +596,8 @@ function SpeakIt({ item, lang, showRoma, onDone }: { item: Extract<LessonItem, {
           )}
         </div>
       )}
-      {result && result.total > 0 && after && cue && (
+      {mine && <HearYourself mine={mine} onModel={() => play(lang, item.prompt?.audio ?? text, { voice: item.prompt?.voice, by: item.prompt?.by })} />}
+      {((result && result.total > 0) || mine) && after && cue && (
         <Said lang={lang} t={after} speaker={cue.speaker} showRoma={showRoma} />
       )}
     </div>
@@ -618,7 +631,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   const [picked, setPicked] = useState<number | null>(null);
   const [spoken, setSpoken] = useState(false);
   const [missed, setMissed] = useState<Set<string>>(new Set());
-  const [finished, setFinished] = useState<{ cards: number; right: number; place: LessonPlace | null; missed: LessonItem[]; helped: Set<number> } | null>(null);
+  const [finished, setFinished] = useState<{ cards: number; right: number; place: LessonPlace | null; missed: LessonItem[]; helped: Set<number>; kept: boolean } | null>(null);
   // Practising the ones missed: a short extra round, not recorded as the lesson again.
   const [practising, setPractising] = useState(false);
   const [practiceDone, setPracticeDone] = useState(false);
@@ -764,26 +777,32 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
       return;
     }
     const correct = Math.max(0, graded - missed.size);
-    const resp = await api("/api/learn/complete", {
+    // A lesson of nothing but speaking has no right or wrong: done is done.
+    const done = {
+      item: lesson.item, correct: graded ? correct : 1, total: Math.max(graded, 1),
+      helped: sceneMet.current ? helped.current.size : null,
+    };
+    const resp = await within(api("/api/learn/complete", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      // A lesson of nothing but speaking has no right or wrong: done is done.
-      body: JSON.stringify({
-        item: lesson.item, correct: graded ? correct : 1, total: Math.max(graded, 1),
-        helped: sceneMet.current ? helped.current.size : null,
-      }),
-    }).catch(() => null);
-    const data = resp && resp.ok ? await resp.json() : null;
+      body: JSON.stringify(done),
+    }), ONLY_A_MOMENT).catch(() => null);
+    // No connection: it waits here. A replay is left out, as only the server knows what came before it.
+    const kept = (!resp || unreachable(resp)) && !lesson.then ? await keepDone({ ...done, lang }) : null;
+    const data = resp?.ok ? await resp.json() : kept;
     setFinished({
       cards: data?.cards_added ?? 0,
       right: correct,
       place: data?.place ?? null,
       missed: lesson.items.filter((i) => missed.has(i.id)),
       helped: new Set(helped.current),
+      kept: kept !== null,
     });
+    if (kept) return setNext(kept.course?.recommended ?? null);
     api(`/api/learn/course?lang=${lang}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((c: Course) => {
+        void rememberCourse(c);
         setNext(c.recommended);
         setThen(c.then);
       })
@@ -871,6 +890,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
         lesson={lesson}
         course={course}
         place={finished.place}
+        kept={finished.kept}
         cards={finished.cards}
         rightFirstTime={finished.right}
         graded={graded}
@@ -959,6 +979,7 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
             {item.kind === "type" && (
               <TypeIt
                 item={item}
+                variant={lesson.variant}
                 locked={feedback !== null}
                 onResult={(r) => {
                   if (!r) {

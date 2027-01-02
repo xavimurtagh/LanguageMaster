@@ -380,6 +380,42 @@ def check_ja(answer: str, accepted: list[str]) -> dict:
     return {"verdict": "wrong", "expected": accepted[0], "note": ""}
 
 
+@lru_cache(maxsize=2048)
+def _near(word: str) -> tuple[str, ...]:
+    """The course words one slip away from this one."""
+    known = _course_words()
+    return tuple(w for w in known if w != word and w not in known.get(word, ())
+                 and (_collapse_long(w) == _collapse_long(word) or _levenshtein(w, word, 1) <= 1))
+
+
+def ja_targets(accepted: list[str]) -> list[dict]:
+    """What check_ja knows about these answers, for a phone without a connection, where there is no
+    dictionary (frontend/lib/answers.ts). `other`: whole answers that look like a slip but hold another
+    word, and that word; `other_kana`: the same as kana spells them, は as "ha". e2e/typed.js compares the two checkers over the whole course."""
+    out = []
+    for a in accepted:
+        roma = ja_romaji(a)
+        if roma is None:
+            continue
+        spoken, other, in_kana = _canon(roma), {}, {}
+        by_letter = ja_romaji(a, spelled_particles=True) or ""
+        words, letters = [_canon(w) for w in roma.split()], [_canon(w) for w in by_letter.split()]
+        for i, word in enumerate(words):
+            before, after = "".join(words[:i]), "".join(words[i + 1:])
+            for said in _PARTICLES if word in _PARTICLES else _near(word):
+                given = before + said + after
+                close = _collapse_long(given) == _collapse_long(spoken) or _levenshtein(given, spoken, 1) <= 1
+                if said != word and given != spoken and close:
+                    other.setdefault(given, said)
+                    if len(letters) == len(words):
+                        as_typed = {"wa": "ha", "o": "wo", "e": "he"}.get(said, said) if word in _PARTICLES else said
+                        in_kana.setdefault("".join([*letters[:i], as_typed, *letters[i + 1:]]), said)
+        out.append({"text": a, "romaji": roma, "spoken": spoken,
+                    "spelled": _canon(by_letter), "other": other, "other_kana": in_kana,
+                    "readings": {s["t"]: s["furi"] for s in annotate(a, "ja") or [] if s["furi"]}})
+    return out
+
+
 def check(
     lang: str,
     answer: str,

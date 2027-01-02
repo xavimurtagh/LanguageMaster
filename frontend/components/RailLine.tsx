@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Icon from "@/components/Icon";
 import { Keepsake } from "@/components/Keepsake";
-import UnitDetail, { type Group, type OnSkip, spokenSpot, spotOf } from "@/components/UnitDetail";
+import UnitDetail, { type Group, type Offline, type OnSkip, spokenSpot, spotOf } from "@/components/UnitDetail";
 
 const INK = "#1e2a3b";
 
@@ -22,7 +22,7 @@ function TrainFront() {
 }
 
 /** The Japanese course as a railway line: a station sign per unit, and its lessons under it. */
-export default function RailLine({ groups, nextId, onSkip }: { groups: Group[]; nextId?: string; onSkip: OnSkip }) {
+export default function RailLine({ groups, nextId, onSkip, offline }: { groups: Group[]; nextId?: string; onSkip: OnSkip; offline: Offline }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <ol className="rail">
@@ -61,7 +61,7 @@ export default function RailLine({ groups, nextId, onSkip }: { groups: Group[]; 
                 </span>
               ) : null}
             </button>
-            {on && <UnitDetail id={`${s.id}-detail`} group={g} spot={s} lang="ja" nextId={nextId} onSkip={onSkip} />}
+            {on && <UnitDetail id={`${s.id}-detail`} group={g} spot={s} lang="ja" nextId={nextId} onSkip={onSkip} offline={offline} />}
           </li>
         );
       })}

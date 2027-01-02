@@ -135,7 +135,7 @@ Teaching Spanish to Germans needs **no new voice and no new course**: only the e
 2. **Works on phones in the browser**: the sound follows the iPhone's rule (one player, started by a tap; `lib/player.ts`), and recording
    falls back to MP4 where Safari can't make WebM. Both are checked in Chromium (`e2e/phone.js`), not yet on a real iPhone.
 3. **Wrap it as an app** (for example with Capacitor). Apple often refuses apps that are only a website, so it needs
-   real app features: lessons offline, the phone's microphone, a reminder the learner sets.
+   real app features: lessons offline (built on 2 Jan 2027, `OFFLINE.md`), the phone's microphone, a reminder the learner sets.
 4. **Payments:** check both stores' current rules on selling subscriptions before building. Apple's small business
    rate is 15%; put it into `BUSINESS_MODEL.md` when prices are fixed.
 5. **Google Play:** a new personal account must first run a test with at least 12 people for 14 days in a row.

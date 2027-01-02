@@ -10,7 +10,11 @@ export function getMe(refresh = false): Promise<Me> {
   if (!session || refresh) {
     session = fetch(`${BACKEND_URL}/api/auth/me`, { credentials: "include" }).then(async (r) => {
       if (!r.ok) throw new Error(`session: ${r.status}`);
-      return r.json();
+      const me: Me = await r.json();
+      try {
+        localStorage.setItem("lm_me", me.key); // whose saved lessons these are, without a connection (lib/offline.ts)
+      } catch {} // private mode: nothing can be saved there anyway
+      return me;
     });
     session.catch(() => {
       session = null;
@@ -34,6 +38,18 @@ export async function api(path: string, init: RequestInit = {}): Promise<Respons
   }
   return resp;
 }
+
+export const ONLY_A_MOMENT = 6000;
+
+/** The same promise, but it fails after `ms`. With one bar of signal a request can hang for a minute. */
+export function within<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new Error("too slow")), ms)));
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
+/** Did somebody in between answer, because the server itself couldn't be reached? */
+export const unreachable = (resp: Response): boolean => (resp.status >= 502 && resp.status <= 504) || resp.status >= 520;
 
 export async function errorText(resp: Response): Promise<string> {
   try {

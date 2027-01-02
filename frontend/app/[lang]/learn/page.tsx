@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import LessonPlayer from "@/components/LessonPlayer";
-import { api, errorText } from "@/lib/api";
+import { api, errorText, ONLY_A_MOMENT, unreachable, within } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { coursePath, isCourse } from "@/lib/course";
 import { rememberVariant } from "@/lib/learn";
+import { savedLesson } from "@/lib/offline";
 import { useCourse } from "@/lib/useCourse";
 import type { Lesson } from "@/lib/types";
 
@@ -39,8 +40,16 @@ export default function LessonPage() {
     setLesson(null);
     // A new shuffle each round, so practising again isn't a memory test of positions.
     const seed = round === 0 ? 0 : Math.floor(Math.random() * 1_000_000);
-    api(`${path}?seed=${seed}`)
+    const load = async (): Promise<Response | Lesson> => {
+      const saved = kana || unit ? await savedLesson(kana ? `kana/${kana}` : `${unit}/${name}`) : null;
+      if (!saved) return api(`${path}?seed=${seed}`);
+      // Saved here: used when there is no connection, or too little of one.
+      if (!navigator.onLine) return saved;
+      return within(api(`${path}?seed=${seed}`), ONLY_A_MOMENT).then((r) => (unreachable(r) ? saved : r), () => saved);
+    };
+    load()
       .then(async (r) => {
+        if (!(r instanceof Response)) return r;
         // A Plus unit for a free learner: the server says so, the paywall explains.
         if (r.status === 402) {
           window.location.replace(coursePath(course, "/plus"));
@@ -57,7 +66,13 @@ export default function LessonPage() {
         if (l.variant !== undefined) rememberVariant(l.lang, l.variant); // unit lessons say which
         setLesson(l);
       })
-      .catch((e) => setError(typeof e === "string" ? e : `Can't reach the ${APP_NAME} server.`));
+      .catch((e) =>
+        setError(
+          typeof e === "string" ? e
+            : navigator.onLine ? `Can't reach the ${APP_NAME} server.`
+            : "This lesson isn't saved on this device, so it needs a connection.",
+        ),
+      );
   }, [round, course]);
 
   return (

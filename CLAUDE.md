@@ -9,6 +9,7 @@ only the docs your task needs:
 | How a lesson works, and the evidence | `docs/METHOD.md` |
 | Sounds, rr, the pronunciation coach | `docs/SOUNDS.md`, `docs/REAL_MODELS.md` |
 | Grammar page, cards, phrasebook | `docs/GRAMMAR.md`, `docs/PHRASES.md` |
+| Lessons without a connection | `docs/OFFLINE.md` |
 | Testing with people, the app on a phone | `docs/PHONE_TEST.md`, `docs/LEARNER_TEST.md` |
 | Checking the Spanish or Japanese | `docs/CONTENT_REVIEW.md`, `docs/review/` |
 | How it looks | `docs/UI_OVERHAUL.md` |

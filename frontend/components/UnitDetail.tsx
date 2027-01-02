@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Icon from "@/components/Icon";
+import SaveOffline from "@/components/Offline";
 import { Keepsake } from "@/components/Keepsake";
 import { type CourseCode, coursePath } from "@/lib/course";
 import { lessonHref } from "@/lib/learn";
@@ -8,6 +9,9 @@ import type { CourseNode } from "@/lib/types";
 export type UnitNode = Extract<CourseNode, { type: "unit" }>;
 export type KanaNode = Extract<CourseNode, { type: "kana" }>;
 export type Group = { kind: "unit"; node: UnitNode } | { kind: "kana"; nodes: KanaNode[] };
+
+/** Lessons can be saved (part of Plus), and whether there is no connection now. */
+export type Offline = { plus: boolean; away: boolean };
 
 /** Pass over what isn't done in these units or kana sets, or (`on` false) bring it back. */
 export type OnSkip = (ids: string[], on: boolean) => void;
@@ -68,13 +72,14 @@ function Meter({ done, total }: { done: number; total: number }) {
 }
 
 /** What opens under a house or a station: what it's about, and its lessons. */
-export default function UnitDetail({ group, spot, lang, nextId, id, onSkip }: {
+export default function UnitDetail({ group, spot, lang, nextId, id, onSkip, offline }: {
   group: Group;
   spot: Spot;
   lang: CourseCode;
   nextId?: string;
   id: string;
   onSkip: OnSkip;
+  offline: Offline;
 }) {
   const kana = group.kind === "kana" ? group.nodes : null;
   const about = group.kind === "unit" ? group.node.can_do : kana![0].script === "hiragana" ? "Read the sounds of Japanese." : "Read borrowed words and names.";
@@ -141,7 +146,8 @@ export default function UnitDetail({ group, spot, lang, nextId, id, onSkip }: {
       {spot.known && <p>You knew this before you came.{!spot.locked && ` It stays open: finish it to earn its ${lang === "es" ? "number" : "stamp"}.`}</p>}
       {!spot.at && spot.done > 0 && <Meter done={spot.done} total={spot.total} />}
       {inside}
-      {!spot.locked && !spot.known && !spot.at && (
+      {offline.plus && !spot.locked && <SaveOffline ids={ids} lang={lang} away={offline.away} />}
+      {!offline.away && !spot.locked && !spot.known && !spot.at && (
         <div className="unit-skip">
           {!spot.skipped && (
             <button className="linklike" onClick={() => onSkip(ids, true)}>

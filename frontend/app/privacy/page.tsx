@@ -43,6 +43,10 @@ export default function PrivacyPage() {
               <strong>Anki decks you bring:</strong> their words, pictures and sounds, for you alone. The deck
               file itself is deleted as soon as its cards are added, or after a few hours if you don&apos;t add them.
             </li>
+            <li>
+              <strong>On your own device:</strong> the lessons you save for offline, with their sounds, and the ones you
+              finish without a connection, until they are sent to your account.
+            </li>
             <li>The date you last used the app, so unused guest accounts can be removed.</li>
           </ul>
 

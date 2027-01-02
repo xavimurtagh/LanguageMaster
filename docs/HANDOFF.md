@@ -69,6 +69,10 @@ project; without any, push your branch, tell the owner, and open no pull request
 9. **The grammar page is built and open** (`GRAMMAR.md`): notes by what you want to say, pairs that get mixed up, small words, verb tables. Its sentences are
    the lessons' own; the verb tables and the pairs still need the native reader.
 
+10. **Lessons work without a connection** (built on 2 Jan 2027, `OFFLINE.md`): "Save for offline" under a house or a station keeps the unit with its sounds,
+   about 1 MB. Finished lessons wait on the device and are sent later, also for someone who saved nothing. Part of Plus, as `BUSINESS_MODEL.md` says; without the
+   paywall, as in the tests, everyone has it. Not tried on a real phone yet. Cards, Listen and Stories still need a connection: the cards are the next step.
+
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
   Claude app, and runs the app on a **Windows** laptop. Commands go in separate code blocks.
@@ -128,6 +132,7 @@ project; without any, push your branch, tell the owner, and open no pull request
   - `app/course/talks.py` (what can be heard, and what comes next), `sound.py` (one file for a round: iPhones won't start a
     second one with the screen off), `listen.py` (the Listen API). `scripts/make_sound.py` makes all of it ahead.
   - `app/course/phrasebook.py`: the phrasebook, `/api/phrasebook`. It reads `content/<lang>/phrasebook.toml`, or the draft with `LM_DRAFTS=true`.
+  - `app/course/offline.py`: a unit to keep on the device, and its sounds (`OFFLINE.md`).
   - `app/course/placement.py`: the placement test. It keeps nothing between questions: the answers so far lead to the
     next one. `PUT /api/learn/known` saves the result (table `known_items`); known is not finished, so no stamp.
   - `app/tutor/ruby.py`: the furigana engine (Sudachi). Fix misreadings with `READING_OVERRIDES` or the number rules there.
@@ -146,6 +151,7 @@ project; without any, push your branch, tell the owner, and open no pull request
     `UpNext.tsx` is the card with the one thing to do now, here and after the placement test.
   - `app/[lang]/learn/page.tsx` with `components/LessonPlayer.tsx`: the lesson player.
   - `app/[lang]/phrasebook/page.tsx` with `components/Phrasebook.tsx`; `lib/phrasebook.ts` is its search.
+  - `lib/offline.ts` (what is kept on the device), `lib/answers.ts` (checks typed answers there), `offline/` (the service worker, filled in by `npm run build`).
   - `components/NavLinks.tsx`: tab bar, course switcher and the Me sub-links.
   - Check with `npx tsc --noEmit && npm run build`.
 - **Browser checks** (`frontend/e2e/`): one script per feature, run by `run.sh` against four servers with made-up voices (the fourth shows the drafts).

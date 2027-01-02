@@ -938,13 +938,24 @@ class Store:
     # -- course ------------------------------------------------------------
 
     def complete_lesson(
-        self, user_id: str, language: str, item: str, correct: int, total: int, helped: int | None = None
+        self, user_id: str, language: str, item: str, correct: int, total: int, helped: int | None = None,
+        ago: float | None = None,
     ) -> None:
+        """`ago`: seconds since it was finished, for a lesson done without a connection. Sent twice, because the
+        first answer never arrived, it still counts once."""
+        at = _now_iso()
         with self._conn() as conn:
+            if ago is not None:
+                done = datetime.now(timezone.utc) - timedelta(seconds=ago)
+                at = done.isoformat()
+                around = [(done + timedelta(seconds=s)).isoformat() for s in (-60, 60)]
+                if conn.execute("SELECT 1 FROM lessons WHERE user_id=? AND language=? AND item=? AND completed_at BETWEEN ? AND ?",
+                                (user_id, language, item, *around)).fetchone():
+                    return
             conn.execute(
                 """INSERT INTO lessons (user_id, language, item, correct, total, completed_at, helped)
                    VALUES (?,?,?,?,?,?,?)""",
-                (user_id, language, item, correct, total, _now_iso(), helped),
+                (user_id, language, item, correct, total, at, helped),
             )
 
     def first_helped(self, user_id: str, language: str) -> dict[str, int | None]:

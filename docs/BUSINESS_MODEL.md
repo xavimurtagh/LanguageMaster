@@ -16,7 +16,7 @@ change; re-check them on the day you set yours. The calculation is in the append
 | Bring your own Anki decks (decided Dec 2026) | Yes, 300 MB of pictures and sound | Yes | Yes |
 | Pronunciation coach | 10 checks a day | Unlimited (fair use) | Unlimited (fair use) |
 | Reading studio, graded readers | First 3 readers | All | All |
-| Offline (PWA) | No | Yes | Yes |
+| Offline (units saved on the device, built on 2 Jan 2027; `OFFLINE.md`) | No | Yes | Yes |
 | Kai, the AI conversation partner | 1 taster conversation | No | 300 min a month |
 | Ads | None in phase 1; between lessons in phase 2 | Never | Never |
 | Price, one language | €0 | **€4.99 a month or €39.99 a year** | **€11.99 a month or €79.99 a year** |
@@ -174,5 +174,5 @@ To turn payments on: create the Plus prices in Paddle (7-day trial on the yearly
 (JSON, keys `es/year`, `es/month`, `ja/year`, `ja/month`, `both/year`, `both/month`), and point the
 Paddle notification destination at `/api/billing/paddle`.
 Built but not open yet: the Survival phrasebook. Not built yet: any library of graded readers (so the Plus page doesn't mention
-readers), the coach's daily limit on Free (until then "unlimited" isn't a Plus benefit), offline, a trial reminder
+readers), the coach's daily limit on Free (until then "unlimited" isn't a Plus benefit), a trial reminder
 (Paddle has the email; the app doesn't), cancelling from Account (needs Paddle's customer portal API).
