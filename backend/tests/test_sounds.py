@@ -44,7 +44,9 @@ def test_nobody_sees_it_before_it_is_switched_on(client):
 
 def test_switched_on_it_shows_rr_and_no_other_draft(client, only_sounds):
     assert [c["id"] for c in cards(client)] == ["es-n-rr"] and cards(client, "ja") == []
-    assert not content.packs("es") and not content.phrasebook("es") and max(u.order for u in content.units("es")) == 22
+    assert not content.packs("es") and max(u.order for u in content.units("es")) == 22
+    for lang in ("es", "ja"):  # there once it is published, and not before
+        assert bool(content.phrasebook(lang)) == (content.CONTENT_DIR / lang / "phrasebook.toml").exists()
 
 
 @pytest.mark.parametrize("variant", VARIANTS)

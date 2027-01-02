@@ -16,7 +16,7 @@ project; without any, push your branch, tell the owner, and open no pull request
 
 4. **The rest of the course is planned and partly written.** Spanish, the cards and the order of building: `COURSE_PLAN.md`. Japanese:
    `COURSE_PLAN_JA.md`. Drafts wait in `backend/drafts`, where no learner sees them: Spanish units 23–32, 19 Spanish and 11 Japanese stories, 37 word packs,
-   1,460 sentences for the cards, the phrasebooks, 15 sound cards, the outline to B2. Before writing anything new, run `backend/scripts/plan.py`
+   1,460 sentences for the cards, the Japanese phrasebook, 15 sound cards, the outline to B2. Before writing anything new, run `backend/scripts/plan.py`
    (Spanish) or `backend/scripts/plan_ja.py` (Japanese). Don't publish a draft before a native speaker has read it.
    **Decided on 31 Dec 2026:** the Spanish stays general (Latin America and Spain); no waiting for a reader from every country. Whether drafts may open
    without any native reader wasn't said: ask.
@@ -26,8 +26,10 @@ project; without any, push your branch, tell the owner, and open no pull request
 5. **The cards are part of the course** (`PHRASES.md`): 220 Spanish and 190 Japanese phrases with a drawn hint, then the sentences of finished units, a few
    a day. The phrases are live before a native has read them, because the
    owner asked for them in the app, so they come first for the native reader. **The pack for that reader is ready** (1 Jan 2027, `PHRASES.md`): one PDF for a
-   phone, made by `scripts/reader_pack.py`. The owner looks for a reader and passes on the answers; no one has read it yet. The three phrasebook PDFs are in `docs/phrasebook/`.
-   **The phrasebook page is built and hidden** (`PHRASES.md`): once a native has read it, `scripts/plan.py publish phrasebook` opens it.
+   phone, made by `scripts/reader_pack.py`. **On 1 Jan 2027 the owner passed on that a native speaker went through the packs and had no complaints.** Not known yet: whether that was both
+   packs (Latin America and Spain), and to the end. Ask before writing more than that anywhere. The three phrasebook PDFs are in `docs/phrasebook/`.
+   **The Spanish phrasebook is open** (2 Jan 2027, `PHRASES.md`): free, from the first day, with a card on the home page. The Japanese one stays hidden. **Open:** 285 of its 338 Latin American
+   lines have no Colombian recording, so the voice changes from line to line until they are said too (`scripts/unrecorded.py`).
 6. **The Latin American course speaks with two voices from Colombia** (1 Jan 2027; the owner said yes to the samples, and hears them in the app next). Every line was said ahead of time and
    checked by computer; they are in one file, `voices-colombia.zip`, which isn't in the repository: it goes into `backend/models` as it is, and the start of `learner_test.py` says whether it is there.
    Without it, or for a line it lacks, the older voices speak (Kokoro, often unclear on single words). Kai and the voice of Spain are as they were. **Whoever changes or adds a Spanish line:** run
