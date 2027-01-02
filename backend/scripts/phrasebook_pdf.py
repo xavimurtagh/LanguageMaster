@@ -4,7 +4,7 @@
     pip install pypdf
     python scripts/phrasebook_pdf.py path/to/node_modules [es-419 es-ES ja]
 
-The sentences come from drafts/<lang>/phrasebook.toml. Needs a Chromium (CHROMIUM=path, else the pre-installed one).
+The sentences come from the course (Spanish) and from drafts/ja/phrasebook.toml. Needs a Chromium (CHROMIUM=path, else the pre-installed one).
 """
 
 import os

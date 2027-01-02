@@ -4,7 +4,7 @@ writes back the number of a line that sounds wrong, and what they would say inst
     python scripts/reader_pack.py                       Latin America
     python scripts/reader_pack.py --variant es-ES       Spain
 
-First our own doubts, then the phrase cards (learners already see them), then the phrasebook (hidden until it is read). The numbers
+First our own doubts, then the phrase cards, then the phrasebook. The numbers
 follow the order of the files: don't add or remove a phrase between sending a pack and working in the answers.
 Needs a Chromium (CHROMIUM=path, else the pre-installed one). To print and tick on paper: reader_sheet.py.
 """
@@ -139,7 +139,7 @@ send me its number and what you would say. Tell me your country and the last num
 <section class=part><h2 lang=es>1. Las tarjetas <small>(1–{last_card})</small></h2><p lang=es>Quien usa la app ya las está aprendiendo. En gris, arriba, está la situación en
 inglés. Con letra (1a, 1b), otras frases parecidas.</p>{chapters(cards)}</section>
 <section class=part><h2 lang=es>2. Para viajar <small>({last_card + 1}–{len(rows)})</small></h2><p lang=es>Frases para decir en la calle, en una tienda o en un hotel. Con letra, lo que te
-pueden contestar. Nadie las ve en la app hasta que alguien como tú las lea.</p>{chapters(book)}</section>
+pueden contestar.</p>{chapters(book)}</section>
 <article><b>✓</b><div><div class=es lang=es>¡Gracias!</div><div class=means lang=es>¿Falta alguna frase que usas todos los días? Mándamela también.</div></div></article>"""
 
 

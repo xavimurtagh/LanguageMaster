@@ -1,9 +1,10 @@
-// The phrasebook, from the drafts: places, tapping a line, what comes back, showing it, keeping it, finding it. And that nobody sees it without them.
-const {chromium}=require('playwright');const [,,B,SP]=process.argv;let bad=0;const ok=(n,c)=>{console.log(c?'PASS':'FAIL',n);if(!c)bad++};const LIVE=B.replace('8768','8765');
+// The phrasebook: places, tapping a line, what comes back, showing it, keeping it, finding it. Spanish as learners get it, free with the paywall up.
+// Japanese from the drafts, and that nobody sees it without them.
+const {chromium}=require('playwright');const [,,DRAFTS,SP]=process.argv;let bad=0;const ok=(n,c)=>{console.log(c?'PASS':'FAIL',n);if(!c)bad++};const LIVE=DRAFTS.replace('8768','8765');
 const runs=[['es',390,844,'light',1],['ja',390,844,'dark',1],['es',1280,800,'dark',1],['ja',1280,800,'light',1],['ja',320,640,'light',2],['es',320,640,'dark',2]];
 const FIND={es:{toilet:'¿Dónde está el baño?',bill:'La cuenta, por favor.','donde esta el bano':'¿Dónde está el baño?',doctor:'Necesito ver a un médico.',heard:['al fondo','¿Dónde está el baño?']},
  ja:{toilet:'トイレは どこですか。','toire wa doko':'トイレは どこですか。','トイレ':'トイレは どこですか。',heard:['kashikomarimashita','お願いします。']}};
-(async()=>{const br=await chromium.launch();const one=async([lang,w,h,scheme,zoom])=>{const T=`${lang}-${w}`;const c=await br.newContext({viewport:{width:w,height:h},colorScheme:scheme});const p=await c.newPage();p.setDefaultTimeout(12000);
+(async()=>{const br=await chromium.launch();const one=async([lang,w,h,scheme,zoom])=>{const B=lang==='es'?LIVE:DRAFTS;const T=`${lang}-${w}`;const c=await br.newContext({viewport:{width:w,height:h},colorScheme:scheme});const p=await c.newPage();p.setDefaultTimeout(12000);
 const errs=[],heard=[];p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>{if((r.url().includes('/pics/')||r.url().includes('/api/'))&&r.status()>=400)errs.push(r.status()+' '+r.url())});
 await p.exposeFunction('heardIt',u=>heard.push(new URL(u).searchParams));await p.addInitScript(()=>{const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.heardIt(this.src);return o.call(this)}});
 const big=()=>zoom>1?p.addStyleTag({content:'html{font-size:200%!important}'}):null;
@@ -11,8 +12,8 @@ const look=async n=>{await big();await p.waitForTimeout(150);const r=await p.eva
 const page=async n=>{await big();await p.waitForTimeout(150);ok(`${T} ${n} fits`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:`${SP}/bk-${T}-${n}.png`})};
 const said=()=>heard.at(-1);
 // where it isn't published nobody sees it
-await p.goto(`${LIVE}/${lang}/phrasebook/`);await p.waitForSelector('text=Not ready yet');await look('closed');if(lang==='es')await p.request.put(`${LIVE}/api/profile/variant`,{data:{lang,variant:'es-419'}});await p.evaluate(()=>localStorage.setItem('lm_romaji','0'));
-await p.goto(`${LIVE}/${lang}/`);await p.waitForSelector('.side-trips');ok(`${T} no card for it on the home page`,!/Phrasebook/.test(await p.innerText('.side-trips')));
+if(lang==='ja'){await p.goto(`${LIVE}/${lang}/phrasebook/`);await p.waitForSelector('text=Not ready yet');await look('closed');await p.evaluate(()=>localStorage.setItem('lm_romaji','0'));
+await p.goto(`${LIVE}/${lang}/`);await p.waitForSelector('.side-trips');ok(`${T} no card for it on the home page`,!/Phrasebook/.test(await p.innerText('.side-trips')))}
 // someone who comes straight here
 await p.goto(`${B}/${lang}/phrasebook/`);if(lang==='es'){await p.waitForSelector('.variant-gate');await p.click(w===1280?'text=Spain':'text=Latin America');await p.click('text=Open the phrasebook')}
 await p.waitForSelector('.book-places');const n=await p.locator('.book-places li').count();ok(`${T} places ${n}`,n===(lang==='es'?14:13));await look('places');

@@ -9,13 +9,14 @@ Most learners will never bring an Anki deck, so the app has to bring the cards.
 | Where they open | with the first lesson of a unit, 10 each | the same; 20 in units 5, 9, 10, 12 and 13 |
 | Source | `backend/app/course/content/es/phrases.toml` | `.../ja/phrases.toml` |
 
-**Claude wrote them and machines checked them. No native speaker has read them.** They are the first thing in the app a native should read:
+**Claude wrote them and machines checked them.** The Spanish ones were in the pack that a native speaker went through (1 Jan 2027, below). No native speaker has read the Japanese ones:
 `python scripts/content_sheet.py cards-es --meaning` (or `cards-ja`) prints them all.
 
 **The pack for a Spanish reader** (1 Jan 2027): `python scripts/reader_pack.py` makes one PDF for a phone, `--variant es-ES` the one for Spain. First our own
 doubts (5 minutes), then the 220 cards (about 25), then the phrasebook (about 15). Every line has a number, and the reader only writes back the numbers that
 sound wrong. The numbers follow the order of the files, so don't add or remove a phrase between sending it and working in the answers. The app's word-by-word
 glosses aren't in it. Japanese has no pack yet.
+**What came back:** on 1 Jan 2027 the owner passed on that a native speaker went through the packs and had no complaints. Not known: whether they read both packs, and to the end. No line was changed because of it.
 
 ## What a learner sees
 1. **A new phrase.** Picture, sentence and sound. "What could it mean?" They guess first.
@@ -66,7 +67,8 @@ speaker, a drawing for every name, no two phrases alike, both Spanishes.
 
 ## The phrasebook
 `docs/phrasebook/` has three PDFs (Spanish for Latin America, Spanish for Spain, Japanese), about 150 sentences each, by situation, with what you may hear
-back. A5 pages: readable on a phone, two to a sheet on paper. They are made from `backend/drafts/<lang>/phrasebook.toml` by `scripts/phrasebook_pdf.py`.
+back. A5 pages: readable on a phone, two to a sheet on paper. They are made by `scripts/phrasebook_pdf.py` from `phrasebook.toml`: the Spanish one
+in `backend/app/course/content/es`, the Japanese one in `backend/drafts/ja`. The PDFs still say that no native speaker has read them: change that for Spanish when the owner has said which packs were read, and how far.
 Different job from the cards: the book is for looking up at the counter, the cards are for having it in your head.
 
 **In the app** the same sentences are a page of their own, `/es/phrasebook` and `/ja/phrasebook`, free for everyone and open from the first day:
@@ -76,5 +78,8 @@ Different job from the cards: the book is for looking up at the counter, the car
 - The text comes all at once, so searching and showing work when the connection drops. The sound needs one. Making it work with no connection at all,
   with sound, is a good next step: about 330 short sounds for one learner.
 
-**It is hidden** until a native speaker has read the sentences and `scripts/plan.py publish phrasebook` (or `ja-phrasebook`) has moved them into the course: no card on
+**Spanish is open** (2 Jan 2027). **Japanese is hidden** until a native speaker has read the sentences and `scripts/plan.py publish ja-phrasebook` has moved them into the course: no card on
 the home page, and the address says "Not ready yet". To look at it before that, start the app with `LM_DRAFTS=true` on your own computer.
+
+**The voices:** of the 338 different lines and numbers of the Latin American book, 53 have a recording by the voices from Colombia, because the lessons use them too. The older voices say the other 285, so the voice
+changes from line to line until those are recorded (`SOUNDS.md`, *The voices from Colombia*). Spain has its own voices for every line.

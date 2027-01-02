@@ -42,7 +42,7 @@ counter-phonology engine, so 今日は→きょうは, 三本→さんぼん, �
 - **Listen** (`/listen`): a few minutes of what you have already met, as one sound without text,
   for the bus or the dishes. "Wait, what?" stops, shows the line and says it slowly.
 - **Phrasebook** (`/phrasebook`): sentences for the café, the taxi or the doctor, with what you may hear back; free, no lessons
-  needed. Hidden until a native speaker has read it.
+  needed. Spanish; the Japanese one is hidden until a native speaker has read it.
 - **Placement test** (`/es/onboarding`, `/ja/onboarding`; ~4 min, no AI needed): up to 12 questions made from
   the course itself, harder after a right answer and easier after a wrong one (Japanese checks kana first).
   The course then starts at the first unit you'd struggle with; earlier ones are marked "known".
