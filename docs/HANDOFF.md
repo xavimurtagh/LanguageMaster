@@ -25,10 +25,12 @@ project; without any, push your branch, tell the owner, and open no pull request
    owner asked for them in the app, so they come first for the native reader. **The pack for that reader is ready** (1 Jan 2027, `PHRASES.md`): one PDF for a
    phone, made by `scripts/reader_pack.py`. The owner looks for a reader and passes on the answers; no one has read it yet. The three phrasebook PDFs are in `docs/phrasebook/`.
    **The phrasebook page is built and hidden** (`PHRASES.md`): once a native has read it, `scripts/plan.py publish phrasebook` opens it.
-6. **Single words in the Latin American voice are often unclear** (measured 31 Dec 2026). A speech recogniser got about half of them right at normal
-   speed and a quarter at the slow speed of the lessons, where a stray vowel comes in front ("pan" as "el pan"); whole sentences came through (77 of 83), and so did
-   the voice of Spain, single words included. It is in the live lessons too. Other lead-in words, a full stop and the style of longer sentences didn't help. **Decided on 1 Jan 2027: today's
-   voices stay**, for their accent. A word alone is now said at normal speed and slowed down after, which helps a little (`SOUNDS.md`, *Which voice for single words*).
+6. **The Latin American course speaks with two voices from Colombia** (1 Jan 2027; the owner said yes to the samples, and hears them in the app next). Every line was said ahead of time and
+   checked by computer; they are in one file, `voices-colombia.zip`, which isn't in the repository: it goes into `backend/models` as it is, and the start of `learner_test.py` says whether it is there.
+   Without it, or for a line it lacks, the older voices speak (Kokoro, often unclear on single words). Kai and the voice of Spain are as they were. **Whoever changes or adds a Spanish line:** run
+   `backend/scripts/unrecorded.py` and have the new lines said too, or the voice changes in the middle of a conversation. How, and what is open: `SOUNDS.md`, *The voices from Colombia*.
+   **Speech gets quicker along the course** (`PACE` in `course/api.py`): 0.8 in units 1–2, 0.9 from unit 3, natural from unit 5, 1.1 from unit 10, by the furthest unit with a finished
+   lesson or known already. The slow button stays. The three steps are our guess, not measured with learners. Spanish only.
 7. **On phones:** `learner_test.py --phone` opens the app through a Cloudflare quick tunnel (`LEARNER_TEST.md`, *On a phone*). `/test/` answers only on the
    laptop; testers get `/go/<code>` links. All course sound goes through one player (`lib/player.ts`), because an iPhone silences a new one that no tap has
    started. **Rehearsed on 1 Jan 2027** with the real voices at phone size, from a tester's link to the end of unit 5: the speak button was below the edge of the
@@ -53,7 +55,7 @@ project; without any, push your branch, tell the owner, and open no pull request
    - *Guessing a word before it is taught* was a waste of time for people who know nothing. Only who was placed past units 1 to 4 still does it (`exercises.may_guess`); everyone else, testers
      included, sees and hears a word first and is asked right after. In both languages, unit 5 included. **Next:** one more person does unit 6 (`PHONE_TEST.md`). Japanese numbers and times have no pictures yet.
    - *Cards:* after a hint, Hard is the highlighted grade and a line says why.
-   The speed of speech as people progress, and "También, ¿con leche?" sounding like a statement, are with the voice chat.
+   - *Speech that gets quicker, and "¿También con leche?" as a question:* item 6.
 8. **The pronunciation part gets a chat of its own:** the brief and the prompt are in `SOUNDS.md`. Leave the Sounds page, `backend/app/pronunciation/`,
    `drafts/es/sounds.toml` and the choice of a new Latin American voice to it. **The page for rr is built and hidden:** `LM_SOUNDS=true`, or
    `learner_test.py --sounds`, shows it. The owner tries it for three days before the other 14 sounds are built.

@@ -36,6 +36,13 @@ docker compose up -d --build
 docker compose logs -f          # first start downloads ~6 GB of models
 ```
 
+The Colombian voices of the Spanish course are not downloaded. Copy the file in once (`SOUNDS.md`, *The voices from Colombia*), then restart the app:
+
+```bash
+docker compose cp voices-colombia.zip app:/models/voices-colombia.zip
+docker compose restart app
+```
+
 Caddy gets a Let's Encrypt certificate for `LM_DOMAIN` automatically. When
 `docker compose ps` shows all three services healthy, open `https://LM_DOMAIN`.
 

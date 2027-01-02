@@ -60,6 +60,7 @@ def voice(pause: float) -> KokoroTTS:
 
     tts = KokoroTTS.__new__(KokoroTTS)  # without loading the model
     tts._kokoro, tts._lock = FakeKokoro(pause), threading.Lock()
+    tts._recorded = None
     return tts
 
 

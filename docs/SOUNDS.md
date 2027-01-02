@@ -132,7 +132,7 @@ Some native speakers never roll it, and nobody needs it to be understood in a se
 ## Order of work
 1. **A clearer Latin American voice.** Try a Mexican voice from Piper, the family Spain's voice comes from. Check its licence for use in a paid app. Measure single words the way item 2 above was
    measured, make ten sample files, and let the owner listen. If none is good enough, sound practice uses words cut from whole sentences.
-   **Done, 1 Jan 2027: today's two voices stay** (*Which voice for single words*, below).
+   **Done, 1 Jan 2027: two voices from Colombia** (*The voices from Colombia*, below).
 2. **The tongue counter as an experiment,** without a screen: closures with a real release, on computer voices, on open recordings of many real speakers (candidates: Mozilla Common Voice, and the Latin American
    Spanish sets on OpenSLR; check each licence), and on the owner's recordings. Report how often it is right. Under 9 in 10: leave it out and go on.
 3. **The page with rr only**, all five parts, on a phone: built, see above. The owner tries it for three days before anything else is built.
@@ -141,7 +141,7 @@ Some native speakers never roll it, and nobody needs it to be understood in a se
 6. **Japanese**, together with the Japanese chat: about ten, such as *tsu*, *fu*, the Japanese r, long vowels, small っ, ん, the silent *u* in *desu*.
 
 ## Which voice for single words (step 1, measured 31 Dec 2026)
-**Decided on 1 Jan 2027: today's voices stay.** The owner listened: today's man sounds more Latin American than the man of Spain with Latin American sounds, and left the choice to us. The
+**Replaced later on 1 Jan 2027 by two voices from Colombia** (next section). First decided that day: today's voices stay. The owner listened: today's man sounds more Latin American than the man of Spain with Latin American sounds, and left the choice to us. The
 score below is about being clear, not about the accent; and today's voices seem to roll their rr, where the voices of Spain may not (item 3 above).
 **Changed instead** (`tts_kokoro.py`, `slowed`): a word alone is said at normal speed and the recording slowed down. At lesson speed the woman went from 72 to 84 of 130, the man from 74 to 85.
 That is a modest gain. **For the Sounds page, cut words from sentences** where there is one (28 of 35 below), and try that on more words first.
@@ -168,7 +168,7 @@ matter). The first measurement's word list and rules weren't kept, so its 23 and
 - **Words cut from course sentences** (35 of the first 46 words have one), the man, lesson speed: 28 of 35, against 22 for the same words said alone and 31 for the Sharvard man. It only works when the cut is lined up
   sound by sound (the coach's model); with Whisper's word times it was 15 of 35. Cut from one fixed sentence it failed.
 - **Chatterbox for Latin America** (MIT): 10 of 19, with made-up words after the real one and a crash on *es*. Not usable as it is.
-- **Voices from Colombia and Peru (1 Jan 2027; picked: Colombia; not in the app until the owner has reviewed them).** No ready-made voice from Colombia, Peru or Chile that we found may be used in a paid app
+- **Voices from Colombia and Peru (1 Jan 2027; picked: Colombia, now in the app, see below).** No ready-made voice from Colombia, Peru or Chile that we found may be used in a paid app
   (the MMS ones are CC BY-NC). So: Qwen3-TTS 0.6B (Apache 2.0) speaking like a volunteer from Google's recordings ([Colombia](https://www.openslr.org/72/), [Peru](https://www.openslr.org/73/); both CC BY-SA 4.0,
   read at the source: paid use allowed, with credit; whether share-alike reaches the audio we make is unsettled). Six speakers tried per country.
 
@@ -178,10 +178,23 @@ matter). The first measurement's word list and rules weren't kept, so its 23 and
   | Peru, woman 02121 and man 01208 | 12 and 12 | 12 and 11 |
   | Today's woman and man | 11 and 11 | 7 and 8 |
 
-  Small numbers, normal speed, and chosen as the best of six. **The recording the voice copies must end in half a second of silence and its text in a full stop**; without that its last sound leaks into the next line
-  ("te cantar") and the voice often runs on. Still cap the length of each line, try again when it runs on, and check every line with Whisper. About 7 s of work per second of speech on two cores, so the
-  2,150 Spanish texts have to be made ahead. Kai's live voice would stay as it is. Lesson speed: slow the recording down (`slowed`).
+  Small numbers, normal speed, and chosen as the best of six.
 - **Not known:** how the slowed-down words sound to a person. Samples and scripts are in the project's files, `sounds-voice/`, not in the repository.
+
+## The voices from Colombia (in the app since 1 Jan 2027)
+- **Who:** a woman and a man who read sentences for Google's open recordings (speakers 610 and 9334). Qwen3-TTS 0.6B says our lines in their voices. Too slow to speak on the spot, so all lines were said ahead: 2,186 by the
+  woman and 2,186 by the man, of 2,190. The privacy page gives the credit. **Open, for a lawyer before launch:** whether the "share alike" of CC BY-SA 4.0 reaches the sound we make.
+- **In the app:** `providers/recorded.py` reads the zip (`LM_RECORDED_VOICES_PATH`; `index.json` and MP3s at 24,000 Hz, natural speed). `tts_kokoro.py` uses it for the exact text in the Latin American course, slows or
+  quickens the recording without changing the pitch, and lets the older voice speak for anything else. Checked sound on disk is made anew when the file changes.
+- **New lines:** `backend/scripts/unrecorded.py todo.json` lists them. The steps are in the project's files, `sounds-voice/scripts` (`make.py`, `check.py`, `flat.py`, `again.py`, `pack.py`; `run.sh` shows the order), with the two
+  clips the voices copy in `sounds-voice/reference`. On a cloud machine without a graphics card it takes about 1.5 s per second of speech, in batches of 20 (48 ran out of memory).
+  `pack.py NEW.zip OLD.zip` adds them to the file there is; then give the owner the new file.
+- **What we learned:** the clip a voice copies must end in half a second of silence, and its text in a full stop. Without that its last sound leaks into the next line ("te cantar") and the voice runs on. Cap the length, try again
+  what ran on.
+- **How each line was checked:** Whisper small wrote it down; where that differed, the coach's sound recogniser had to hear at least 85% of the sounds. That second way lets through a line with one soft sound, mostly single
+  words, so **an ear should go over them**: 140 of them, in `sounds-voice/second-check.txt`. A computer's check, not a native's.
+- **Questions:** in a yes/no question the voice should go up at the end. Measured as the pitch of the last beat against what came before. "¿También con leche?" fell by 1 (woman) and 3 (man) semitones with the older voices;
+  now it goes up by 8 in both. Yes/no questions that stayed flat were said again, up to eight times; 2 of the woman's 175 still go up less than 2 semitones, none of the man's.
 
 ## Don't
 - Don't give a score for the accent, and don't compare with a "native".
