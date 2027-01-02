@@ -203,13 +203,13 @@ accept = ["ぜひ 行きたい。", "ほんとうに 行きたいです。", "�
 
 [[dialogue]]
 speaker = "たなか"
-text = "アナさんは 東京に 行った ことが ありますか。"
-en = "Ana, have you ever been to Tokyo?"
+text = "アナさんは おおさかに 行った ことが ありますか。"
+en = "Ana, have you ever been to Osaka?"
 
 [[dialogue]]
 speaker = "アナ"
-text = "はい、あります。おんせんにも 入りました。"
-en = "Yes, I have. I bathed in a hot spring there too."
+text = "はい、あります。友だちと 行きました。"
+en = "Yes, I have. I went with a friend."
 
 [[dialogue]]
 speaker = "たなか"

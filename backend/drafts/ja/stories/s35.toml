@@ -1,0 +1,104 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s35"
+after = 4
+title = "だいじょうぶです"
+title_en = "I'm fine, thanks"
+laugh = 6
+about = "Three quick questions at the register, and one answer for all of them."
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+mood = "happy"
+text = "いらっしゃいませ。おべんとう、あたためますか。"
+en = "Welcome. Shall I heat up your lunch box?"
+glossed = [["おべんとう", "lunch box, a boxed meal"], ["あたためますか", "shall I heat it up?"]]
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["アナ", "てんいん"]
+speaker = "アナ"
+mood = "unsure"
+text = "えっと…だいじょうぶです。"
+en = "Um… I'm fine, thanks."
+glossed = [["えっと", "um"], ["だいじょうぶ", "fine, all right; also: no, thank you"]]
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+mood = "happy"
+text = "おはしは ごりようですか。"
+en = "Would you like chopsticks?"
+glossed = [["おはし", "chopsticks"], ["ごりようですか", "will you be using…? (shop staff)"]]
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["アナ", "てんいん"]
+speaker = "アナ"
+mood = "happy"
+text = "だいじょうぶです。"
+en = "I'm fine, thanks."
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+mood = "happy"
+text = "ふくろは ごりようですか。"
+en = "Would you like a bag?"
+glossed = [["ふくろ", "bag"]]
+
+[[panels]]
+art = "konbini"
+time = "night"
+who = ["アナ", "てんいん"]
+speaker = "アナ"
+mood = "happy"
+text = "だいじょうぶです！ ありがとうございます。"
+en = "I'm fine! Thank you."
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ケン", "アナ"]
+speaker = "ケン"
+mood = "shock"
+text = "アナさん、それは…ペンですか。だいじょうぶですか。"
+en = "Ana, are those… pens? Are you all right?"
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["アナ", "ケン"]
+speaker = "アナ"
+mood = "unsure"
+text = "はい…だいじょうぶです。"
+en = "Yes… I'm fine."
+
+[[questions]]
+text = "だれの おべんとうですか。"
+en = "Whose lunch box is it?"
+options = ["アナさんの おべんとうです", "ケンさんの おべんとうです", "てんいんの おべんとうです"]
+panel = 0
+
+[[questions]]
+text = "それは おはしですか。"
+en = "Are those chopsticks?"
+options = ["いいえ、ペンです", "はい、おはしです"]
+panel = 6
+
+[turn]
+speaker = "てんいん"
+text = "おべんとう、あたためますか。"
+en = "Shall I heat up your lunch box?"
+say = "Yes, please."
+reply = "はい、おねがいします。"
+after = "おはしは ごりようですか。"
+after_en = "Would you like chopsticks?"

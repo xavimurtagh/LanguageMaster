@@ -17,9 +17,9 @@ glossed = [["おかあさん", "Mom; mother"]]
 art = "home"
 who = ["おかあさん", "アナ"]
 speaker = "おかあさん"
-text = "はじめまして、アナさん。ようこそ！"
-en = "Nice to meet you, Ana. Welcome!"
-glossed = [["ようこそ", "welcome"]]
+text = "アナさん、いらっしゃい！ はじめまして。"
+en = "Ana, welcome! Nice to meet you."
+glossed = [["いらっしゃい", "welcome (to my home)"]]
 
 [[panels]]
 art = "home"

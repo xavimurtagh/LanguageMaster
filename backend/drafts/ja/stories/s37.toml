@@ -1,0 +1,103 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s37"
+after = 7
+title = "いえいえ"
+title_en = "Oh, not at all"
+laugh = 7
+about = "Everyone praises Ana's Japanese. What do you say to that?"
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["アナ", "てんいん"]
+speaker = "アナ"
+mood = "happy"
+text = "こんにちは。コーヒーを おねがいします。"
+en = "Hello. A coffee, please."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+mood = "happy"
+text = "わあ、にほんご、じょうずですね！"
+en = "Wow, your Japanese is good!"
+glossed = [["わあ", "wow"], ["にほんご", "the Japanese language"], ["じょうず", "good at something"], ["ね", "isn't it? (asks you to agree)"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["アナ", "てんいん"]
+speaker = "アナ"
+mood = "happy"
+text = "はい、とても じょうずです！"
+en = "Yes, it's very good!"
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+mood = "unsure"
+text = "そう…ですね。"
+en = "It… is, isn't it."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["ケン", "アナ"]
+speaker = "ケン"
+mood = "happy"
+text = "アナさん、「いえいえ、まだまだ」ですよ。"
+en = "Ana, you say: “Oh no, I've a long way to go.”"
+glossed = [["いえいえ", "no, no; not at all"], ["まだまだ", "still a long way to go"], ["よ", "you know: tells someone something new"]]
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "アナさん、にほんごが じょうずですね。"
+en = "Ana, your Japanese is good."
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "いえいえ、まだまだです。"
+en = "Oh no, I've a long way to go."
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "shock"
+text = "「いえいえ」も じょうずですね！"
+en = "Even your “oh no” is good!"
+glossed = [["も", "also, even"]]
+
+[[questions]]
+text = "アナさんは 何を 飲みますか。"
+en = "What is Ana going to drink?"
+options = ["コーヒーを 飲みます", "おちゃを 飲みます", "みずを 飲みます"]
+panel = 0
+
+[[questions]]
+text = "アナさんの にほんごは じょうずですか。"
+en = "Is Ana's Japanese good?"
+options = ["はい、じょうずです", "いいえ、じょうずじゃないです"]
+panel = 7
+
+[turn]
+speaker = "たなか"
+text = "にほんご、じょうずですね！"
+en = "Your Japanese is good!"
+say = "Oh no, I've a long way to go."
+reply = "いえいえ、まだまだです。"
+after = "いえいえ、とても じょうずですよ。"
+after_en = "No, no, it's very good."

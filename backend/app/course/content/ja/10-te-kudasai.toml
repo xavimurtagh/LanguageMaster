@@ -105,7 +105,7 @@ example_en = "It's nine o'clock now."
 [[words]]
 term = "なまえ"
 meaning = "name"
-example = "なまえを 書いて ください。"
+example = "おなまえを 書いて ください。"
 example_en = "Please write your name."
 accept = ["おなまえ"]
 
@@ -127,7 +127,7 @@ Learn three by heart: *行きます → 行って*, *します → して*, *き
 examples = [
   ["ちょっと まって ください。", "Just a moment, please."],
   ["ゆっくり 話して ください。", "Please speak slowly."],
-  ["なまえを 書いて ください。", "Please write your name."],
+  ["おなまえを 書いて ください。", "Please write your name."],
 ]
 
 [[grammar.practice]]
@@ -197,10 +197,10 @@ tokens = ["もういちど", "読んで", "ください"]
 accept = ["もういっかい 読んで ください。"]
 
 [[phrases]]
-text = "なまえを 書いて ください。"
+text = "おなまえを 書いて ください。"
 en = "Please write your name."
-tokens = ["なまえ", "を", "書いて", "ください"]
-accept = ["おなまえを 書いて ください。"]
+tokens = ["おなまえ", "を", "書いて", "ください"]
+accept = ["なまえを 書いて ください。"]
 
 [[phrases]]
 text = "いま 何を していますか。"
@@ -220,10 +220,10 @@ en = "I'm reading a Japanese book."
 
 [[dialogue]]
 speaker = "たなか"
-text = "へえ。本の タイトルは 何ですか。"
-en = "Oh! What's the title of the book?"
+text = "へえ。何の 本ですか。"
+en = "Oh! What's the book about?"
 
 [[dialogue]]
 speaker = "アナ"
-text = "すみません、もういちど ゆっくり 話して ください。"
-en = "Sorry, please say that again slowly."
+text = "すみません、もういちど ゆっくり おねがいします。"
+en = "Sorry, once more, slowly, please."

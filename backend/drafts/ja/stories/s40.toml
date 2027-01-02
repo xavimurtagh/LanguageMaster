@@ -1,0 +1,104 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s40"
+after = 13
+title = "わたしの プリン"
+title_en = "My pudding"
+laugh = 7
+about = "Yumi's pudding is gone. Ken knows nothing. He has a spoon."
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "angry"
+text = "ねえ、わたしの プリン、しらない？"
+en = "Hey, you haven't seen my pudding, have you?"
+glossed = [["ねえ", "hey (to a friend)"], ["プリン", "custard pudding"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "unsure"
+text = "え？ しらないよ。"
+en = "Huh? No idea."
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "angry"
+text = "ほんとう？ じゃあ、それ、何？"
+en = "Really? Then what's that?"
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "sad"
+text = "あ…ごめん。食べちゃった。"
+en = "Ah… sorry. I ate it."
+glossed = [["ごめん", "sorry (to a friend)"], ["食べちゃった", "I ate it, oops (食べた, and it can't be undone)"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "angry"
+text = "もう！ なまえも 書いたよ！"
+en = "Honestly! I even wrote my name on it!"
+glossed = [["もう！", "honestly! (annoyed)"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "unsure"
+text = "え？ なまえは「アナ」だったよ。"
+en = "Huh? The name was “Ana”."
+glossed = [["だった", "was (to a friend)"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["アナ", "ゆみ"]
+speaker = "アナ"
+mood = "happy"
+text = "こんばんは！ ゆみさん、わたしの プリンは どこですか。"
+en = "Good evening! Yumi, where's my pudding?"
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+mood = "shock"
+text = "え？ しらないよ！"
+en = "Huh? No idea!"
+
+[[questions]]
+text = "だれが プリンを 食べた？"
+en = "Who ate the pudding?"
+options = ["ケン", "ゆみ", "アナ"]
+panel = 3
+
+[[questions]]
+text = "だれの プリンだった？"
+en = "Whose pudding was it?"
+options = ["アナの プリン", "ゆみの プリン", "ケンの プリン"]
+panel = 5
+
+[turn]
+speaker = "ゆみ"
+text = "ねえ、わたしの プリン、しらない？"
+en = "Hey, you haven't seen my pudding, have you?"
+say = "Huh? No idea."
+reply = "え？ しらないよ。"
+after = "ほんとう？ じゃあ、それ、何？"
+after_en = "Really? Then what's that?"

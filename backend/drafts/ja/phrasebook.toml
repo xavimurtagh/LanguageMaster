@@ -675,7 +675,7 @@ hear = [{ text = "いえいえ、そんな こと ないです。", en = "No, no
 [[sections.phrases]]
 text = "そろそろ 帰ります。"
 en = "I should be going."
-hear = [{ text = "もう 帰りますか。", en = "Going already?" }, { text = "気を つけて。", en = "Take care." }]
+hear = [{ text = "もう 帰るんですか。", en = "Going already?" }, { text = "気を つけて。", en = "Take care." }]
 
 [[sections.phrases]]
 text = "また あした。"
@@ -800,7 +800,7 @@ en = "May I come in?"
 hear = [{ text = "どうぞ、お入り ください。", en = "Please come in." }]
 
 [[sections.phrases]]
-text = "靴を 脱ぎますか。"
+text = "靴は 脱ぎますか。"
 en = "Should I take off my shoes?"
 hear = [{ text = "はい、こちらで お願いします。", en = "Yes, here, please." }]
 note = "If there's a step up and a shelf, yes."

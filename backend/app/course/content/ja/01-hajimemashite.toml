@@ -70,6 +70,7 @@ term = "さようなら"
 meaning = "goodbye"
 example = "せんせい、さようなら。"
 example_en = "Goodbye, teacher."
+note = "For a long goodbye, or from pupils to their teacher. Day to day, people say *じゃあ、また*, and *しつれいします* when they leave the office."
 accept = ["さよなら"]
 
 [[words]]

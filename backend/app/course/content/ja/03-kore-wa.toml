@@ -72,8 +72,8 @@ example_en = "It's Ana's bag."
 [[words]]
 term = "だれ"
 meaning = "who"
-example = "あれは だれですか。"
-example_en = "Who is that?"
+example = "これは だれの ほんですか。"
+example_en = "Whose book is this?"
 accept = ["どなた"]
 
 [[words]]
@@ -148,10 +148,10 @@ tokens = ["おちゃ", "を", "ください"]
 accept = ["おちゃ、ください。", "おちゃを おねがいします。", "おちゃ、おねがいします。"]
 
 [[phrases]]
-text = "あれは だれですか。"
-en = "Who is that?"
-tokens = ["あれ", "は", "だれ", "です", "か"]
-accept = ["それは だれですか。", "あの ひとは だれですか。", "あの ひとは どなたですか。"]
+text = "これは だれの かばんですか。"
+en = "Whose bag is this?"
+tokens = ["これ", "は", "だれ", "の", "かばん", "です", "か"]
+accept = ["これ、だれの かばんですか。", "この かばんは だれのですか。", "これは だれの バッグですか。"]
 
 [[dialogue]]
 speaker = "ケン"

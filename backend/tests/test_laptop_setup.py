@@ -118,3 +118,16 @@ def test_phones_need_one_more_program(monkeypatch, capsys):
     monkeypatch.setattr(learner_test.shutil, "which", lambda name: None)
     assert learner_test.main(phone=True) == 1
     assert "winget install --id Cloudflare.cloudflared" in capsys.readouterr().err
+
+
+def test_plus_is_switched_on_only_when_asked(tmp_path, monkeypatch):
+    """Without it the owner is a free learner, and "Save for offline" isn't there."""
+    for name in ("LM_PROVIDERS", "LM_FRONTEND_DIR", "LM_DB_PATH", "LM_PAYWALL", "HF_HUB_DISABLE_SYMLINKS_WARNING"):
+        monkeypatch.setenv(name, "as it was")  # main changes them; put back afterwards
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(learner_test, "problems", lambda site, port: [])
+    monkeypatch.setitem(sys.modules, "fetch_models", SimpleNamespace(main=lambda: 1))  # stops before the app starts
+    assert learner_test.main() == 1
+    assert os.environ["LM_PAYWALL"] == "as it was"
+    assert learner_test.main(plus=True) == 1
+    assert os.environ["LM_PAYWALL"] == "false"

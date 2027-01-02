@@ -95,7 +95,7 @@ notes = ["ja-01/0", "ja-06/0"]
 ask = "Is it what you're talking about, or is it the news?"
 trap = "This is the hardest pair in Japanese, and English has nothing like it. Both can be right, with another meaning. These sentences are the clear cases: start with them."
 sides = [
-  { name = "は", when = "what you're talking about: the question or the news comes after it", lines = ["トイレ[は|が] どこに ありますか。", "これ[は|が] なんですか。", "ねこ[は|が] どこに いますか。", "あれ[は|が] だれですか。"] },
+  { name = "は", when = "what you're talking about: the question or the news comes after it", lines = ["トイレ[は|が] どこに ありますか。", "これ[は|が] なんですか。", "ねこ[は|が] どこに いますか。", "あれ[は|が] がっこうです。"] },
   { name = "が", when = "the news itself: something is there, or you ask who or what", lines = ["あ、いぬ[が|は] います。", "かばんの 中に 本[が|は] あります。", "スポーツの 中で 何[が|は] いちばん すきですか。", "友だちの 中で だれ[が|は] いちばん はやいですか。"] },
 ]
 

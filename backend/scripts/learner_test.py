@@ -5,6 +5,7 @@ docs/METHOD_TEST.md.
     python scripts/learner_test.py --phone    also opens it to phones, at an https address
     python scripts/learner_test.py --sounds   with the Sounds page (docs/SOUNDS.md), for the owner to try
     python scripts/learner_test.py --natural  with unit 5's scene as people really say it (docs/METHOD.md), for the owner to try
+    python scripts/learner_test.py --plus     everyone has Plus: all units are open, and lessons can be saved (docs/OFFLINE.md)
 
 The same on Windows, Mac and Linux. Downloads the speech models the first time,
 then serves the built app at http://localhost:8000, and the page that starts and times
@@ -90,7 +91,7 @@ def _wait_until_up(port: int) -> None:
             time.sleep(1)
 
 
-def main(phone: bool = False, sounds: bool = False, natural: bool = False) -> int:
+def main(phone: bool = False, sounds: bool = False, plus: bool = False, natural: bool = False) -> int:
     site = BACKEND.parent / "frontend" / "out"
     found = problems(site, PORT)
     if phone and not shutil.which("cloudflared"):
@@ -102,10 +103,12 @@ def main(phone: bool = False, sounds: bool = False, natural: bool = False) -> in
 
     os.chdir(BACKEND)  # models, the test database and saved voices live here
     os.environ.update(LM_PROVIDERS="local", LM_FRONTEND_DIR=str(site), LM_DB_PATH="learner-test.db")
-    if sounds:  # both may be given; never with testers
+    if sounds:  # all may be given together; never this one with testers
         os.environ["LM_SOUNDS"] = "true"
     if natural:
         os.environ["LM_NATURAL"] = "true"
+    if plus:  # without it, whoever opens the plain address is a free learner (testers' links bring Plus)
+        os.environ["LM_PAYWALL"] = "false"
     if phone:  # everyone comes through the tunnel: tell them apart by the address it passes on
         os.environ["LM_TRUST_PROXY"] = "true"
     # Windows only, harmless, and alarming to read.
@@ -142,4 +145,5 @@ def main(phone: bool = False, sounds: bool = False, natural: bool = False) -> in
 
 
 if __name__ == "__main__":
-    sys.exit(main(phone="--phone" in sys.argv[1:], sounds="--sounds" in sys.argv[1:], natural="--natural" in sys.argv[1:]))
+    on = {name: f"--{name}" in sys.argv[1:] for name in ("phone", "sounds", "plus", "natural")}
+    sys.exit(main(**on))

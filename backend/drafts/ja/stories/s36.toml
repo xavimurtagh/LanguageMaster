@@ -1,0 +1,104 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s36"
+after = 5
+title = "ちょっと そこまで"
+title_en = "Just over there"
+laugh = 7
+about = "Her neighbor asks Ana where she is going. Ana tells her. Everything."
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["やまだ", "アナ"]
+speaker = "やまだ"
+mood = "happy"
+text = "アナさん、おはようございます。おでかけですか。"
+en = "Good morning, Ana. Off somewhere?"
+glossed = [["おでかけですか", "are you going out? (a greeting between neighbors)"]]
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["アナ", "やまだ"]
+speaker = "アナ"
+mood = "happy"
+text = "はい。八時に カフェへ 行きます。コーヒーを 飲みます。九時に かえります。"
+en = "Yes. At eight I'm going to a café. I'll have a coffee. At nine I'll come home."
+glossed = [["カフェ", "café"]]
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["やまだ", "アナ"]
+speaker = "やまだ"
+mood = "unsure"
+text = "そうですか…。いってらっしゃい。"
+en = "I see… Have a good time."
+glossed = [["そうですか", "I see; is that so?"], ["いってらっしゃい", "said to someone who is leaving"]]
+
+[[panels]]
+art = "doorstep"
+time = "afternoon"
+who = ["やまだ", "アナ"]
+speaker = "やまだ"
+mood = "happy"
+text = "あ、アナさん。おでかけですか。"
+en = "Oh, Ana. Off somewhere?"
+
+[[panels]]
+art = "doorstep"
+time = "afternoon"
+who = ["アナ", "やまだ"]
+speaker = "アナ"
+mood = "happy"
+text = "はい。一時に パンを 食べます。二時に おちゃを 飲みます。三時に…"
+en = "Yes. At one I'm having some bread. At two I'm having tea. At three…"
+
+[[panels]]
+art = "street"
+time = "afternoon"
+who = ["ケン", "アナ"]
+speaker = "ケン"
+mood = "happy"
+text = "アナさん、「ええ、ちょっと そこまで」ですよ。"
+en = "Ana, just say: “Yes, just over there.”"
+glossed = [["ええ", "yes (softer than はい)"], ["ちょっと そこまで", "just over there"], ["よ", "you know: at the end, it tells someone something new"]]
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["アナ", "やまだ"]
+speaker = "アナ"
+mood = "happy"
+text = "あ、やまださん。おでかけですか。"
+en = "Oh, Ms Yamada. Off somewhere?"
+
+[[panels]]
+art = "doorstep"
+time = "morning"
+who = ["やまだ", "アナ"]
+speaker = "やまだ"
+mood = "happy"
+text = "ええ、ちょっと そこまで。アメリカへ 行きます。"
+en = "Yes, just over there. I'm going to America."
+
+[[questions]]
+text = "アナさんは 何時に カフェへ 行きますか。"
+en = "What time does Ana go to the café?"
+options = ["八時です", "九時です", "三時です"]
+panel = 1
+
+[[questions]]
+text = "やまださんは どこへ 行きますか。"
+en = "Where is Ms Yamada going?"
+options = ["アメリカへ 行きます", "カフェへ 行きます", "がっこうへ 行きます"]
+panel = 7
+
+[turn]
+speaker = "やまだ"
+text = "おはようございます。おでかけですか。"
+en = "Good morning. Off somewhere?"
+say = "Yes, just over there."
+reply = "ええ、ちょっと そこまで。"
+after = "いってらっしゃい。"
+after_en = "Have a good time."

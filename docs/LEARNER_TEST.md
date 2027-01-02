@@ -193,6 +193,14 @@ After a while it prints an address that ends in `trycloudflare.com/es/`. Send it
 
 This route was rehearsed on Linux with a stand-in for Cloudflare. Nobody has tried it on a real phone or on Windows yet.
 
+### With Plus (for the owner)
+The plain address opens the app as a free learner: units 6 and up are locked, and lessons can't be saved for offline. Testers' links bring Plus with
+them. To have it yourself, start the app with `--plus`, and with `--phone` too if you want it there:
+
+```bat
+.venv\Scripts\python scripts\learner_test.py --plus --phone
+```
+
 ### The Sounds page (for the owner, not for testers)
 The practice page for the rolling *rr* is hidden until it is switched on. Start the app with `--sounds`, and with `--phone` too if you want it there:
 

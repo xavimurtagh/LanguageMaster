@@ -1,0 +1,96 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s39"
+after = 10
+goal = "work"
+title = "おつかれさまです"
+title_en = "You must be tired"
+laugh = 6
+about = "Everyone at work tells Ana the same thing. Does she look that bad?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "アナさん、おつかれさまです。"
+en = "Ana, “you must be tired”."
+glossed = [["おつかれさまです", "word for word: you must be tired"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "shock"
+text = "え？ いいえ、つかれていません。"
+en = "What? No, I'm not tired."
+glossed = [["つかれていません", "I'm not tired"]]
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "アナさん、おつかれさまです！"
+en = "Ana, “you must be tired”!"
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["アナ", "ゆみ"]
+speaker = "アナ"
+mood = "sad"
+text = "ゆみさん、わたしの かおを 見て ください。つかれていますか。"
+en = "Yumi, please look at my face. Do I look tired?"
+glossed = [["かお", "face"], ["つかれています", "I'm tired"]]
+
+[[panels]]
+art = "cafe"
+time = "afternoon"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+mood = "happy"
+text = "だいじょうぶですよ。「おつかれさまです」は、かいしゃの「こんにちは」です。"
+en = "You're fine! At the office, “otsukaresama desu” is “hello”."
+glossed = [["だいじょうぶ", "fine, all right"], ["かいしゃ", "company, office"]]
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "たなかさん、おつかれさまです！"
+en = "Mr Tanaka, “you must be tired”!"
+
+[[panels]]
+art = "office"
+time = "night"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "tired"
+text = "はい…。とても つかれています。"
+en = "Yes… I'm very tired."
+
+[[questions]]
+text = "アナさんは つかれていますか。"
+en = "Is Ana tired?"
+options = ["いいえ、つかれていません", "はい、とても つかれています"]
+panel = 1
+
+[[questions]]
+text = "たなかさんは つかれていますか。"
+en = "Is Mr Tanaka tired?"
+options = ["はい、とても つかれています", "いいえ、つかれていません"]
+panel = 6
+
+[turn]
+speaker = "たなか"
+text = "アナさん、おつかれさまです。"
+en = "Hello, Ana. (at work)"
+say = "Say the same back."
+reply = "おつかれさまです。"
+after = "あ、コーヒーを 飲みませんか。"
+after_en = "Oh, would you like a coffee?"
