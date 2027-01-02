@@ -570,41 +570,14 @@ class KanaSetContent(BaseModel):
     words: list[KanaWord] = Field(default_factory=list)
 
 
-class Rewrite(BaseModel):
-    """A piece of a content file, as it stands and as it should be."""
-
-    lang: str
-    file: str
-    why: str
-    was: str
-    now: str
-
-
 def _read(lang: str, pattern: str, drafts: bool = False) -> list[dict]:
     """The course files that match, and the drafts too when they are being tried."""
     folders = [CONTENT_DIR, DRAFTS_DIR] if settings.drafts or drafts else [CONTENT_DIR]
     out = []
     for path in (p for folder in folders for p in sorted((folder / lang).glob(pattern))):
-        out.append(tomllib.loads(as_read(path)))
+        with open(path, "rb") as f:
+            out.append(tomllib.load(f))
     return out
-
-
-def as_read(path: Path) -> str:
-    """A content file, with the new wording in it when the drafts are being tried."""
-    text = path.read_text("utf-8")
-    if settings.drafts and path.is_relative_to(CONTENT_DIR):
-        for r in rewrites(path.relative_to(CONTENT_DIR).parts[0]):
-            if path == CONTENT_DIR / r.lang / r.file:
-                text = text.replace(r.was, r.now)
-    return text
-
-
-@made_once
-def rewrites(lang: str) -> tuple[Rewrite, ...]:
-    """Lines of the course that are to sound more natural, once the owner says so (drafts/<lang>/rewrites.toml)."""
-    path = DRAFTS_DIR / lang / "rewrites.toml"
-    lines = tomllib.loads(path.read_text("utf-8"))["lines"] if path.exists() else []
-    return tuple(Rewrite(lang=lang, **line) for line in lines)
 
 
 @made_once

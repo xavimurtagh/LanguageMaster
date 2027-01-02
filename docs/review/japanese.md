@@ -48,7 +48,7 @@ Rules without a link are Claude's own knowledge of standard grammar, not looked 
 
 ## 2. For a native speaker
 
-Since 2 Jan 2027, numbers 3 and 23 are changed in the course, and 1 in unit 3 and the cards; new wordings for 4, 5, 13, 14, 15, 19, 20, 21, 25 and 26 wait for the owner's yes (part 6).
+Since 2 Jan 2027, numbers 3 and 23 are changed in the course, and 1 in unit 3 and the cards; 4, 5, 13, 14, 15, 19, 20, 21, 25 and 26 have new wordings (part 6).
 Ask about the new ones instead. Numbers 1, 7 and 10 now carry a note.
 
 About 20 minutes. For each line: would you say it there? If not, what would you say?
@@ -142,7 +142,36 @@ the titles, grammar and phrases of units 15 to 54. Not read: the 76 word packs a
 | ja-01 さようなら, ja-07 きらい, ja-11 いけません | no warning | a note each | For long goodbyes; strong; for rules and signs |
 | Phrasebook draft | もう 帰りますか。 / 靴を 脱ぎますか。 | もう 帰るんですか。 / 靴は 脱ぎますか。 | Surprise; は for the thing you ask about |
 
-**Right but stiff:** 31 pieces in `backend/drafts/ja/rewrites.toml`, each with its reason. Learners still see the old ones. The four older draft stories were loosened in place.
+**Right but stiff, now as people would say it** (the owner said yes on 2 Jan 2027). The four older draft stories were loosened too.
+
+| Where | Was | Now | Why |
+|---|---|---|---|
+| 08-kaimono | じゃあ、あかい かばんを 一つ ください。 | じゃあ、あかい かばんを ください。 | 一つ is for counting; for the one bag you point at, people leave it out. |
+| 09-shuumatsu | はい、いいですね。飲みましょう。 | いいですね。行きましょう。 | はい and the repeated verb sound like a drill. |
+| 10-te-kudasai | へえ。本の タイトルは 何ですか。 | へえ。何の 本ですか。 | What people ask when they see someone reading. |
+| 10-te-kudasai | なまえを 書いて ください。 | おなまえを 書いて ください。 | Another adult's name takes お. |
+| 12-tomodachi | うん、アナは 来ると 思う。 | うん、たぶん 来ると 思う。 | たぶん makes と 思う sound like a friend talking. |
+| ja-s3 | いらっしゃいませ。おなまえは？ | いらっしゃいませ。おなまえを おねがいします。 | A hotel asks for a name this way, and says さま to guests. |
+| ja-s3 | アナさんですか。すみません、よやくは ありません。 | アナさまですね。すみません、よやくは ありません。 | A hotel asks for a name this way, and says さま to guests. |
+| ja-s3 | あれです。おちゃを どうぞ。 | あそこです。おちゃを どうぞ。 | どこ asks for a place, so the answer is a place. |
+| ja-s4 | はじめまして、アナさん。ようこそ！ | アナさん、いらっしゃい！ はじめまして。 | What you say at your own front door. |
+| ja-s7 | すみません、わたしの かさが ありません。 | すみません、かさを なくしました。 | How people report something lost. |
+| ja-s7 | アナさん。はい、ありました！どうぞ。 | アナさん…。はい、ありましたよ！どうぞ。 | The staff bring good news: よ. And Ana notices, she doesn't ask. |
+| ja-s7 | ありがとうございます！あ、わたしの かばんは どこですか。 | ありがとうございます！あ、かばんも ありません！ | The staff bring good news: よ. And Ana notices, she doesn't ask. |
+| ja-s8 | ただいま！あ、おかしですか。とても すきです！ | ただいま！あ、おかし！だいすき！ | Nobody says です to their own mother. |
+| ja-s8 | いいえ、おかしは ありません。 | おかし？ ないよ。 | Nobody says です to their own mother. |
+| ja-s8 | おかあさんの 後ろに 何が ありますか。 | おかあさん、後ろの それ、何？ | Nobody says です to their own mother. |
+| ja-s8 | これは 本です。とても おいしい 本です！ | これ？ 本。とても おいしい 本！ | Nobody says です to their own mother. |
+| phrases | それだけです。 | これだけです。 | これだけ for what is in your hand. |
+| phrases | これだけです。 | それだけです。 | これだけ for what is in your hand. |
+| phrases | あさごはんを 食べません。 | あさごはんは 食べません。 | What you don't do takes は. |
+| phrases | にくを食べません。 | にくは食べません。 | What you don't do takes は. |
+| phrases | みぎに行ってください。 | みぎにまがってください。 | What you tell a taxi driver. |
+| phrases | なまえをおしえてください。 | おなまえをおしえてください。 | Another adult's name takes お. |
+| phrases | まってください。 | どうぞおかけください。 | What you say to a guest. |
+| phrases | わたしが します。 | わたしが やります。 | やります is how people volunteer. |
+| phrases | にほんごで 何ですか。 | にほんごで 何と いいますか。 | The usual way to ask for a word. |
+| phrases | えいごで何ですか。 | えいごで何といいますか。 | The usual way to ask for a word. |
 
 **What came back again and again**
 1. *ね* and *よ* are missing from the units (`COURSE_PLAN_JA.md`, "Spoken Japanese").

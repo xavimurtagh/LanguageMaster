@@ -367,11 +367,11 @@ picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "unsure", 
 
 [[sets.phrases]]
 id = "ja-f04-08"
-text = "それだけです。"
-en = "That's all."
-words = [["それだけです。", "only that"]]
+text = "これだけです。"
+en = "Just this, thanks."
+words = [["これだけです。", "only this"]]
 cue = "One battery. You came for the week's shopping."
-swaps = [["これだけです。", "Just this."]]
+swaps = [["それだけです。", "That's all."]]
 picture = { art = "konbini", who = ["けん", "てんいん"], mood = "happy", shows = ["battery", "shopping-cart"] }
 
 [[sets.phrases]]
@@ -472,11 +472,11 @@ picture = { art = "office", who = ["けん", "たなか"], mood = "sad", shows =
 
 [[sets.phrases]]
 id = "ja-f05-09"
-text = "あさごはんを 食べません。"
+text = "あさごはんは 食べません。"
 en = "I don't eat breakfast."
-words = [["あさごはんを ", "breakfast (object)"], ["食べません。", "I don't eat"]]
+words = [["あさごはんは ", "breakfast (topic)"], ["食べません。", "I don't eat"]]
 cue = "It's six o'clock. They put a whole fish in front of you."
-swaps = [["にくを食べません。", "I don't eat meat."]]
+swaps = [["にくは食べません。", "I don't eat meat."]]
 picture = { art = "hotel", time = "morning", who = ["アナ", "フロント"], mood = "tired", shows = ["fish", "sunrise"] }
 
 [[sets.phrases]]
@@ -630,7 +630,7 @@ text = "まっすぐ 行って ください。"
 en = "Go straight ahead, please."
 words = [["まっすぐ ", "straight"], ["行って ", "go"], ["ください。", "please"]]
 cue = "The taxi driver looks at you in the mirror."
-swaps = [["みぎに行ってください。", "Go right, please."]]
+swaps = [["みぎにまがってください。", "Turn right, please."]]
 picture = { art = "street", who = ["アナ"], mood = "unsure", shows = ["taxi", "up-arrow"] }
 
 [[sets.phrases]]
@@ -1140,7 +1140,7 @@ text = "おしえて ください。"
 en = "Please tell me."
 words = [["おしえて ", "teach, tell"], ["ください。", "please"]]
 cue = "Everyone laughed at the joke. You laughed too. You didn't get it."
-swaps = [["なまえをおしえてください。", "Please tell me your name."]]
+swaps = [["おなまえをおしえてください。", "Please tell me your name."]]
 picture = { art = "office", who = ["アナ", "ゆみ"], mood = "unsure", shows = ["face-with-tears-of-joy", "red-question-mark"] }
 
 [[sets.phrases]]
@@ -1149,7 +1149,7 @@ text = "すわって ください。"
 en = "Please sit down."
 words = [["すわって ", "sit"], ["ください。", "please"]]
 cue = "Your guest has been bowing since he came in."
-swaps = [["まってください。", "Please wait."]]
+swaps = [["どうぞおかけください。", "Please have a seat. (more polite)"]]
 picture = { art = "home", who = ["ゆみ", "たなか"], mood = "happy", shows = ["chair", "palm-down-hand"] }
 
 [[sets.phrases]]
@@ -1206,19 +1206,19 @@ picture = { art = "street", who = ["アナ", "ゆみ"], mood = "happy", shows = 
 
 [[sets.phrases]]
 id = "ja-f13-05"
-text = "わたしが します。"
+text = "わたしが やります。"
 en = "I'll do it."
-words = [["わたしが ", "I (subject)"], ["します。", "do"]]
+words = [["わたしが ", "I (subject)"], ["やります。", "do"]]
 cue = "Someone has to tell Mr. Tanaka about the mustache."
 picture = { art = "office", who = ["ゆみ", "アナ"], mood = "happy", shows = ["raised-hand", "index-pointing-up"] }
 
 [[sets.phrases]]
 id = "ja-f13-06"
-text = "にほんごで 何ですか。"
-en = "What is it in Japanese?"
-words = [["にほんごで ", "in Japanese"], ["何ですか。", "what is it"]]
+text = "にほんごで 何と いいますか。"
+en = "How do you say it in Japanese?"
+words = [["にほんごで ", "in Japanese"], ["何と ", "what (quote)"], ["いいますか。", "do you say"]]
 cue = "You hold up a corkscrew and look hopeful."
-swaps = [["えいごで何ですか。", "What is it in English?"]]
+swaps = [["えいごで何といいますか。", "How do you say it in English?"]]
 picture = { art = "konbini", who = ["アナ", "てんいん"], mood = "unsure", shows = ["bottle-with-popping-cork", "red-question-mark"] }
 
 [[sets.phrases]]

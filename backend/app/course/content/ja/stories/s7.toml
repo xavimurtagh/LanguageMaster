@@ -17,8 +17,9 @@ glossed = [["どうしましたか", "what's the matter?"]]
 art = "station"
 who = ["えきいん", "アナ"]
 speaker = "アナ"
-text = "すみません、わたしの かさが ありません。"
-en = "Excuse me, I can't find my umbrella."
+text = "すみません、かさを なくしました。"
+en = "Excuse me, I've lost my umbrella."
+glossed = [["なくしました", "I've lost it"]]
 
 [[panels]]
 art = "station"
@@ -54,7 +55,7 @@ en = "I wrote my name on it. Please have a look."
 art = "station"
 who = ["えきいん", "アナ"]
 speaker = "えきいん"
-text = "アナさん。はい、ありました！どうぞ。"
+text = "アナさん…。はい、ありましたよ！どうぞ。"
 en = "Ana. Yes, here it is!"
 glossed = [["ありました", "found it; it was there"], ["どうぞ", "here you go"]]
 
@@ -62,8 +63,8 @@ glossed = [["ありました", "found it; it was there"], ["どうぞ", "here yo
 art = "station"
 who = ["えきいん", "アナ"]
 speaker = "アナ"
-text = "ありがとうございます！あ、わたしの かばんは どこですか。"
-en = "Thank you! Oh, where is my bag?"
+text = "ありがとうございます！あ、かばんも ありません！"
+en = "Thank you! Oh no, my bag is gone too!"
 
 [[questions]]
 text = "アナさんの かさは どんな かさですか。"
@@ -87,7 +88,7 @@ panel = 7
 speaker = "えきいん"
 text = "こんにちは。どうしましたか。"
 en = "Hello. What's the matter?"
-say = "Excuse me, I can't find my umbrella."
-reply = "すみません、わたしの かさが ありません。"
+say = "Excuse me, I've lost my umbrella."
+reply = "すみません、かさを なくしました。"
 after = "ちょっと まって ください。"
 after_en = "Just a moment, please."

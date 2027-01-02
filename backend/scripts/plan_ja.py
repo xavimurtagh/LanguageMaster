@@ -5,7 +5,6 @@ Spanish has its own, scripts/plan.py.
     python scripts/plan_ja.py check         every rule a machine can check
     python scripts/plan_ja.py brief ja-15   everything the writer of a unit needs on one page
     python scripts/plan_ja.py new ja-15     start the unit's file from the plan (never overwrites)
-    python scripts/plan_ja.py reword        write the waiting rewordings (drafts/ja/rewrites.toml) into the course
 """
 
 import argparse
@@ -584,23 +583,9 @@ def status() -> str:
     return "\n".join(out)
 
 
-def reword() -> list[str]:
-    """Write the waiting rewordings into the course: what learners read from then on."""
-    done = content.rewrites("ja")
-    for r in done:
-        path = content.CONTENT_DIR / "ja" / r.file
-        text = path.read_text("utf-8")
-        if text.count(r.was) != 1:
-            raise SystemExit(f"{r.file} has changed: look for this by hand, then start again.\n{r.was}")
-        path.write_text(text.replace(r.was, r.now), "utf-8", newline="\n")
-    (content.DRAFTS_DIR / "ja" / "rewrites.toml").unlink(missing_ok=True)
-    content.try_drafts(False)
-    return sorted({r.file for r in done})
-
-
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("do", choices=["status", "check", "brief", "new", "reword"])
+    p.add_argument("do", choices=["status", "check", "brief", "new"])
     p.add_argument("unit", nargs="?", help="for brief and new, e.g. ja-15")
     a = p.parse_args()
     if a.do in ("brief", "new") and not a.unit:
@@ -611,8 +596,6 @@ def main() -> None:
         print(brief(a.unit))
     elif a.do == "new":
         print(f"Started {new(a.unit)}. Fill in every TODO, then rename it to NN-name.toml.")
-    elif a.do == "reword":
-        print("\n".join(["Changed:", *reword(), "Now run the tests, and update docs/review/japanese.md."]))
     else:
         problems = [f"{lang}  {x}" for lang in LANGS for x in check(lang)]
         print("\n".join(problems) or "The plan is in order.")
