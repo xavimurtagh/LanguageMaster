@@ -17,7 +17,7 @@ from pydantic import BaseModel
 from app import auth, billing, decks
 from app.auth import current_user, fair_use
 from app.course import api as learn
-from app.course import grammar, listen, phrasebook, phrases, review, sounds
+from app.course import grammar, listen, offline, phrasebook, phrases, review, sounds
 from app.config import settings
 from app.languages import LANGUAGES, LEVELS, LanguageConfig, Voice, language_config, tts_speed, variant_state, variants
 from app.models import OnboardingIn
@@ -93,6 +93,7 @@ app.include_router(auth.router)
 app.include_router(learn.router)
 app.include_router(review.router)
 app.include_router(listen.router)
+app.include_router(offline.router)
 app.include_router(billing.router)
 app.include_router(decks.router)
 app.include_router(phrases.router)

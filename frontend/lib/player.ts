@@ -11,8 +11,9 @@ class Player {
     return (this.el ??= new Audio());
   }
 
-  /** Resolves when it's over: heard to the end, stopped (or not allowed before the first tap), or unplayable. */
-  play(url: string): Promise<Heard> {
+  /** Resolves when it's over: heard to the end, stopped (or not allowed before the first tap), or unplayable.
+   * `rate`: slower or faster than it was recorded, at the same pitch. */
+  play(url: string, rate = 1): Promise<Heard> {
     this.stop();
     const el = this.element();
     return new Promise((resolve) => {
@@ -27,6 +28,7 @@ class Player {
       el.onerror = () => el.error && settle("broken");
       el.onpause = () => el.paused && !el.ended && settle("stopped"); // a phone call, headphones pulled out
       el.src = url;
+      el.defaultPlaybackRate = el.playbackRate = rate; // a new address goes back to the default
       el.play().catch(() => settle(el.error ? "broken" : "stopped"));
     });
   }

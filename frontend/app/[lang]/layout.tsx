@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { SendLater } from "@/components/Offline";
 import RememberCourse from "@/components/RememberCourse";
 import { COURSE_CODES, isCourse } from "@/lib/course";
 
@@ -21,6 +22,7 @@ export default async function CourseLayout({
   return (
     <div className="course" data-course={lang}>
       <RememberCourse lang={lang} />
+      <SendLater />
       {children}
     </div>
   );

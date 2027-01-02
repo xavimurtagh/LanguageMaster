@@ -82,6 +82,7 @@ export default function LessonDone({
   lesson,
   course,
   place,
+  kept,
   cards,
   rightFirstTime,
   graded,
@@ -94,6 +95,7 @@ export default function LessonDone({
   lesson: Lesson;
   course: CourseCode;
   place: LessonPlace | null;
+  kept: boolean; // finished without a connection: here now, in their account later
   cards: number;
   rightFirstTime: number;
   graded: number;
@@ -133,7 +135,12 @@ export default function LessonDone({
       )}
 
       <h2>{headline}</h2>
-      {!place && (
+      {kept && (
+        <p className="no-connection" role="status">
+          <b>No connection.</b> This lesson is kept on this device and sent to your account when you&apos;re back online.
+        </p>
+      )}
+      {!place && !kept && (
         <p className="error-text" role="alert">
           Your progress couldn&apos;t be saved - check your connection, then do this lesson again.
         </p>

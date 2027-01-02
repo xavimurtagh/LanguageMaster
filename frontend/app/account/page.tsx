@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import NavLinks, { MeLinks } from "@/components/NavLinks";
 import { api, errorText, getMe } from "@/lib/api";
+import { forgetAll } from "@/lib/offline";
 import type { Me } from "@/lib/types";
 import { APP_NAME } from "@/lib/brand";
 
@@ -82,6 +83,7 @@ export default function AccountPage() {
     );
     if (!ok) return;
     await api("/api/account", { method: "DELETE" });
+    await forgetAll(); // the lessons saved on this device
     localStorage.removeItem("lm_level");
     setMe(await getMe(true));
     setNotice("Your account and all its data have been deleted.");
