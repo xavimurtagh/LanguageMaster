@@ -1,0 +1,95 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s45"
+after = 8
+title = "おすすめは？"
+title_en = "What do you recommend?"
+laugh = 6
+about = "Ana asks one small question at the bakery. There are a lot of answers."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["アナ", "てんいん"]
+speaker = "アナ"
+mood = "happy"
+text = "すみません、おすすめは 何ですか。"
+en = "Excuse me, what do you recommend?"
+glossed = [["おすすめ", "what you recommend"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+mood = "happy"
+text = "この くろい パンです。おいしいですよ。"
+en = "This dark bread. It's good, you know."
+glossed = [["〜よ", "you know (you tell them something new)"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["アナ", "てんいん"]
+speaker = "アナ"
+mood = "happy"
+text = "じゃあ、それを 一つ ください。"
+en = "Then I'll have one of those, please."
+glossed = [["じゃあ", "then, in that case"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["てんいん", "アナ"]
+speaker = "てんいん"
+mood = "happy"
+text = "この 小さい パンも おすすめですよ。あ、あれも！"
+en = "I recommend this small bread too. Oh, and that one!"
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["アナ", "てんいん"]
+speaker = "アナ"
+mood = "unsure"
+text = "じゃあ…ぜんぶ ください。"
+en = "Then… I'll take them all, please."
+glossed = [["ぜんぶ", "all of it"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["たなか", "てんいん"]
+speaker = "たなか"
+mood = "happy"
+text = "すみません、おすすめは 何ですか。"
+en = "Excuse me, what do you recommend?"
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["てんいん", "たなか"]
+speaker = "てんいん"
+mood = "unsure"
+text = "パンは…ありません。おすすめは コーヒーです。"
+en = "Bread… there isn't any. I recommend the coffee."
+
+[[questions]]
+text = "アナさんの くろい パンは いくつですか。"
+en = "How many dark breads does Ana ask for at first?"
+options = ["一つ", "二つ", "三つ"]
+panel = 2
+
+[[questions]]
+text = "たなかさんの おすすめは 何ですか。"
+en = "What does the baker recommend to Mr Tanaka?"
+options = ["コーヒー", "くろい パン", "小さい パン"]
+panel = 6
+
+[turn]
+speaker = "てんいん"
+text = "いらっしゃいませ。"
+en = "Welcome."
+say = "What do you recommend?"
+reply = "おすすめは 何ですか。"
+after = "この 小さい パンです。おいしいですよ。"
+after_en = "This small bread. It's good, you know."

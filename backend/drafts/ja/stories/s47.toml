@@ -1,0 +1,104 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s47"
+after = 12
+title = "やばい！"
+title_en = "So good, so bad"
+laugh = 7
+about = "Is the cake terrible or wonderful? Ana needs one more word."
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "love"
+text = "この ケーキ、やばい！"
+en = "This cake is insane!"
+glossed = [["ケーキ", "cake"], ["やばい", "insanely good; or: oh no! (only with friends)"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["アナ", "ゆみ"]
+speaker = "アナ"
+mood = "unsure"
+text = "え？ おいしくないですか。"
+en = "Huh? Isn't it good?"
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["ケン", "アナ"]
+speaker = "ケン"
+mood = "love"
+text = "ううん、おいしいよ。やばい！"
+en = "No, it's good. It's insane!"
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "shock"
+text = "あ、もう 九時！ やばい！"
+en = "Oh, it's nine already! I'm in trouble!"
+glossed = [["もう", "already"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["アナ", "ゆみ"]
+speaker = "アナ"
+mood = "unsure"
+text = "「やばい」は、いいですか。わるいですか。"
+en = "Is “yabai” good? Or bad?"
+glossed = [["わるい", "bad"]]
+
+[[panels]]
+art = "cafe"
+time = "morning"
+who = ["ゆみ", "アナ"]
+speaker = "ゆみ"
+mood = "happy"
+text = "どっちも！ でも、かいしゃでは だめだよ。"
+en = "Both! But not at work, OK?"
+glossed = [["どっちも", "both"], ["だめ", "no good, not allowed"]]
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "たなかさん、ケーキです。どうぞ。"
+en = "Mr Tanaka, here's some cake."
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "love"
+text = "…やばい。"
+en = "…Insane."
+
+[[questions]]
+text = "ケーキは どう？"
+en = "How is the cake?"
+options = ["とても おいしい", "おいしくない", "高い"]
+panel = 2
+
+[[questions]]
+text = "いま、何時？"
+en = "What time is it when Ken jumps up?"
+options = ["九時", "八時", "七時"]
+panel = 3
+
+[turn]
+speaker = "ゆみ"
+text = "この ケーキ、どう？"
+en = "How do you like this cake?"
+say = "It's insane! (the word friends use)"
+reply = "やばい！"
+after = "でしょ？"
+after_en = "Right?"

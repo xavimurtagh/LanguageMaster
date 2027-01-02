@@ -1,0 +1,104 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s46"
+after = 11
+goal = "work"
+title = "いいです"
+title_en = "Good, or no thanks?"
+laugh = 7
+about = "Mr Tanaka says “good” to coffee. So Ana brings coffee."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "たなかさん、コーヒー、飲みますか。"
+en = "Mr Tanaka, will you have a coffee?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "あ、いいです。"
+en = "Oh, I'm fine, thanks."
+glossed = [["いいです", "here: I'm fine, no thank you"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "はい、どうぞ！"
+en = "Here you are!"
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "おかわり、どうですか。"
+en = "How about another cup?"
+glossed = [["おかわり", "another cup, a second helping"], ["どうですか", "how about…?"]]
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "shock"
+text = "いいです、いいです！"
+en = "No, no, I'm fine!"
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["やまだ", "アナ"]
+speaker = "やまだ"
+mood = "happy"
+text = "アナさん、この「いいです」は「いいえ」ですよ。「はい」は「いいですよ」です。"
+en = "Ana, this “ii desu” is a no. Yes is “ii desu yo”."
+glossed = [["いいですよ", "sure, go ahead"]]
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "sad"
+text = "すみません…。じゃあ、わたしが 飲んでも いいですか。"
+en = "I'm sorry… Then may I drink it?"
+
+[[panels]]
+art = "office"
+time = "afternoon"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "いいですよ！"
+en = "Please do!"
+
+[[questions]]
+text = "コーヒー、飲みますか。「あ、いいです。」"
+en = "What does Mr Tanaka mean?"
+options = ["いいえ", "はい"]
+panel = 1
+
+[[questions]]
+text = "飲んでも いいですか。「いいですよ！」"
+en = "And what does he mean now?"
+options = ["はい", "いいえ"]
+panel = 7
+
+[turn]
+speaker = "たなか"
+text = "ここに すわっても いいですか。"
+en = "May I sit here?"
+say = "Sure, go ahead!"
+reply = "いいですよ！"
+after = "ありがとうございます。"
+after_en = "Thank you."

@@ -1,0 +1,106 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s49"
+after = 14
+title = "なんでも いいよ"
+title_en = "Anything's fine"
+laugh = 7
+about = "What does Yumi want to eat? Anything. Almost anything."
+
+[[panels]]
+art = "street"
+time = "night"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "happy"
+text = "ねえ、何が 食べたい？"
+en = "Hey, what do you want to eat?"
+glossed = [["ねえ", "hey (to a friend)"]]
+
+[[panels]]
+art = "street"
+time = "night"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "happy"
+text = "なんでも いいよ。"
+en = "Anything's fine."
+glossed = [["なんでも いい", "anything's fine"]]
+
+[[panels]]
+art = "street"
+time = "night"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "happy"
+text = "じゃあ、ラーメンは？"
+en = "Then how about ramen?"
+glossed = [["ラーメン", "ramen, noodle soup"]]
+
+[[panels]]
+art = "street"
+time = "night"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "unsure"
+text = "うーん、ラーメンは ちょっと…"
+en = "Hmm, ramen's a bit…"
+glossed = [["うーん", "hmm"]]
+
+[[panels]]
+art = "street"
+time = "night"
+who = ["ケン", "ゆみ"]
+speaker = "ケン"
+mood = "unsure"
+text = "じゃあ、カレーは？"
+en = "Then how about curry?"
+glossed = [["カレー", "curry with rice"]]
+
+[[panels]]
+art = "street"
+time = "night"
+who = ["ゆみ", "ケン"]
+speaker = "ゆみ"
+mood = "happy"
+text = "カレーは きのう 食べた。でも、なんでも いいよ！"
+en = "I had curry yesterday. But anything's fine!"
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["おかあさん", "ケン"]
+speaker = "おかあさん"
+mood = "happy"
+text = "おかえり。ケン、何が 食べたい？"
+en = "Welcome home. Ken, what do you want to eat?"
+glossed = [["おかえり", "welcome home"]]
+
+[[panels]]
+art = "home"
+time = "night"
+who = ["ケン", "おかあさん"]
+speaker = "ケン"
+mood = "tired"
+text = "…なんでも いいよ。"
+en = "…Anything's fine."
+
+[[questions]]
+text = "ゆみさんは きのう 何を 食べた？"
+en = "What did Yumi eat yesterday?"
+options = ["カレー", "ラーメン", "パン"]
+panel = 5
+
+[[questions]]
+text = "ラーメンは どう？"
+en = "How does Yumi feel about ramen?"
+options = ["ちょっと…", "いちばん すき"]
+panel = 3
+
+[turn]
+speaker = "ケン"
+text = "ねえ、何が 食べたい？"
+en = "Hey, what do you want to eat?"
+say = "Anything's fine."
+reply = "なんでも いいよ。"
+after = "じゃあ、ラーメンは？"
+after_en = "Then how about ramen?"

@@ -1,0 +1,102 @@
+# A draft by Claude, not read by a native speaker. How people really talk: docs/COURSE_PLAN_JA.md, "Spoken Japanese".
+id = "ja-s48"
+after = 13
+goal = "work"
+title = "へえ、そうなんですか"
+title_en = "Oh, is that so?"
+laugh = 7
+about = "Mr Tanaka is a wonderful listener. Or is he?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "しゅうまつ、おんせんに 行きました。"
+en = "I went to a hot spring at the weekend."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "happy"
+text = "へえ、いいですね。"
+en = "Oh, nice."
+glossed = [["へえ", "oh! (I didn't know that)"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "happy"
+text = "山にも のぼりました。"
+en = "I climbed a mountain too."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "そうなんですか。"
+en = "Oh, is that so?"
+glossed = [["そうなんですか", "is that so? (you're listening)"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "unsure"
+text = "山で、ねこと 話しました。"
+en = "On the mountain I talked with a cat."
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+text = "なるほど。"
+en = "I see."
+glossed = [["なるほど", "I see, that makes sense (not to your boss)"]]
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["アナ", "たなか"]
+speaker = "アナ"
+mood = "angry"
+text = "…たなかさん、きいていますか。"
+en = "…Mr Tanaka, are you listening?"
+
+[[panels]]
+art = "office"
+time = "morning"
+who = ["たなか", "アナ"]
+speaker = "たなか"
+mood = "tired"
+text = "へえ、そうなんですか。"
+en = "Oh, is that so?"
+
+[[questions]]
+text = "アナさんは どこに 行きましたか。"
+en = "Where did Ana go?"
+options = ["おんせん", "うみ", "東京"]
+panel = 0
+
+[[questions]]
+text = "アナさんは だれと 話しましたか。"
+en = "Who did Ana say she talked with?"
+options = ["ねこ", "いぬ", "ゆみさん"]
+panel = 4
+
+[turn]
+speaker = "アナ"
+text = "しゅうまつ、おんせんに 行きました。"
+en = "I went to a hot spring at the weekend."
+say = "Oh, is that so?"
+reply = "へえ、そうなんですか。"
+after = "とても きれいでした。"
+after_en = "It was very beautiful."
