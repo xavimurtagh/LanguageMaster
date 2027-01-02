@@ -201,6 +201,15 @@ class Turn(Overridable):
     after_en: str | None = None
 
 
+class Natural(BaseModel):
+    """A scene again, the way people really say it: with *pues*, *o sea* and second thoughts. Heard once the
+    plain one is understood, so its words needn't have been met."""
+
+    variant: str  # the one Spanish it is written for, and recorded in (docs/METHOD.md)
+    lines: list[SceneLine] = Field(min_length=2)
+    small: list[tuple[str, str]] = Field(min_length=1)  # the small words, and what each one does
+
+
 class Scene(Overridable):
     """A lesson told as a story: listen first, then its words, then a conversation
     of your own. A unit either has one scene for every lesson, or none (its lessons
@@ -216,6 +225,7 @@ class Scene(Overridable):
     lines: list[SceneLine] = Field(min_length=2)
     checks: list[SceneCheck] = Field(min_length=1)
     exchange: list[Turn] = Field(min_length=1)
+    natural: Natural | None = None
 
     @model_validator(mode="after")
     def _checks_point_at_lines(self):

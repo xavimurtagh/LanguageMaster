@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     drafts: bool = False
     # Only the Sounds page of those drafts (docs/SOUNDS.md), the rest as learners see it.
     sounds: bool = False
+    # Scenes heard again the way people really talk (`natural` in the course files): a trial, in unit 5 only.
+    natural: bool = False
 
     # Any OpenAI-compatible chat endpoint: Ollama (default), vLLM, Groq, OpenRouter...
     llm_base_url: str = "http://localhost:11434/v1"

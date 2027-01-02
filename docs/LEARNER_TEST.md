@@ -203,6 +203,13 @@ The practice page for the rolling *rr* is hidden until it is switched on. Start 
 Open **Speak**, then **The rolling rr**. Use the same browser each day and not a private window, so that it remembers your step. Over the phone link the
 address is new each time you start the app, and the step is forgotten: tap *Next step* to get back to it.
 
+### The café scene as people really say it (for the owner, not for testers yet)
+At the end of unit 5's third lesson, *Ask for the bill*. It needs the newest `voices-colombia.zip` and Spanish from Latin America. Start the app with `--natural`, and with `--phone` too if you want it there:
+
+```bat
+.venv\Scripts\python scripts\learner_test.py --natural
+```
+
 ### Kai, and what was tried
 **Kai on this laptop (optional, off by default).** Talk needs an AI model: a download of about 5 GB, and a
 graphics card with 6–8 GB of memory if you want quick answers. To see it, run `set LM_KAI=true` in the same

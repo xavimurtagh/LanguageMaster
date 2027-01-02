@@ -120,6 +120,8 @@ def lines(item: BaseModel, where: str, meaning: bool) -> list[str]:
                 out.append(f"{where}.{pairs}[{n}]: {text}" + (f"  = {english}" if meaning else ""))
     for text, english in getattr(item, "glossed", ()):
         out.append(f"{where}.glossed: {text}" + (f"  = {english}" if meaning else ""))
+    for text, does in getattr(item, "small", ()):
+        out.append(f"{where}.small: {text}" + (f"  = {does}" if meaning else ""))
     for field in type(item).model_fields:
         value = getattr(item, field)
         if isinstance(value, BaseModel):

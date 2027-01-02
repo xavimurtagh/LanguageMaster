@@ -90,6 +90,10 @@ Faces help: a story picture can set `mood` for the speaker (shock, angry, tired,
 4. **Ready: the test**, first the short one with 3 people on their phones ([PHONE_TEST.md](PHONE_TEST.md)), then, only if in doubt, with 5 people who know a little Spanish, in [METHOD_TEST.md](METHOD_TEST.md). Some do unit 5 first,
    some unit 6, which still has the old form; the next day they swap. **Keep it if** at least 4 of 5 prefer unit 5 *and* they can say at
    least as much of it the next day without help. Otherwise change it before converting more units.
+   **A trial, hidden** (2 Jan 2027): *How people really say it*, at the end of unit 5's third lesson. The bill scene again, at natural speed, with the small words people
+   really use (*pues, bueno, o sea, es que, a ver*), first heard, then read; a tap on one says what it does. The owner asked for it: learners should hear Spanish as its
+   speakers talk, and take in the mannerisms by listening. Nothing is drilled or scored. `natural` in `05-cafe.toml`, shown with `LM_NATURAL=true` or `learner_test.py
+   --natural`; Latin America only. **Before learners see it:** the owner tries it, and a native reads the lines, because such words differ by country. Our evidence so far is the owner's ear.
 5. Units 2–4 as scenes, 6–10 as stage 2, then 11–22 as stage 3. What happens in each is outlined in
    `backend/drafts/es/plan/beats.toml`.
 
