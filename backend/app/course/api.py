@@ -504,12 +504,27 @@ def skip(body: SkipIn, request: Request, user: User) -> dict:
 # -- audio -------------------------------------------------------------------
 
 
+# How fast Spanish is said to a learner: by the last unit they have finished a lesson of, or knew
+# already. Natural from unit 5 (docs/COURSE_PLAN.md), then a little quicker than that.
+PACE = {"es": ((0, 0.8), (3, 0.9), (5, 1.0), (10, 1.1))}
+
+
+def learner_pace(request: Request, user: str, lang: str) -> float:
+    steps = PACE.get(lang)
+    if steps is None:
+        return tts_speed("A1")
+    store = request.app.state.store
+    met = {item.split("/")[0] for item in store.lesson_progress(user, lang)} | store.known_items(user, lang)
+    reached = max((u.order for u in content.units(lang) if u.id in met), default=0)
+    return max(speed for unit, speed in steps if unit <= reached)
+
+
 @router.get("/audio")
 async def audio(
     request: Request, user: User, lang: str, text: str, slow: bool = False, variant: str | None = None,
     voice: CastVoice | None = None, fast: bool = False,
 ) -> Response:
-    """Course audio (`fast`: at natural speed, not a beginner's), made once and then served from disk. Text outside the
+    """Course audio at the learner's pace (`fast`: at least natural speed), made once and then served from disk. Text outside the
     course still works, but counts towards fair use and isn't kept. The app puts
     `variant` in the address so the browser keeps each accent apart; without it,
     the learner's own variant is used."""
@@ -521,11 +536,13 @@ async def audio(
     text = text.strip()
     if not text or len(text) > MAX_TEXT:
         raise HTTPException(400, "Pick a sentence of up to 200 characters.")
-    speed = 0.7 if slow else 1.0 if fast else tts_speed("A1")
+    pace = learner_pace(request, user, lang)
+    speed = 0.7 if slow else max(1.0, pace) if fast else pace
     _stt, _llm, tts = request.app.state.providers
     if text not in exercises.course_texts(lang):
         fair_use("speak", user)
         return sound.in_parts(request, await sound.passing(tts, cfg, text, speed), "audio/wav", {})
     # Another voice than the right one isn't kept, here or in the browser.
-    keep = "no-store" if sound.stands_in(tts, cfg) else "private, max-age=604800"
+    # A day, not longer: the same line comes quicker once they are further on.
+    keep = "no-store" if sound.stands_in(tts, cfg) else "private, max-age=86400"
     return sound.in_parts(request, await sound.line(tts, cfg, text, speed), "audio/wav", {"Cache-Control": keep})

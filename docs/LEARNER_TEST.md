@@ -136,6 +136,9 @@ python3.12 -m venv .venv
 .venv/bin/pip install -e ".[speech]"
 ```
 
+**Add the Colombian voices (once).** They come as one file, `voices-colombia.zip`, from the project chat. Put it in the folder `backend\models` as it is: don't
+unzip it. (No such folder yet? It is made the first time you start the app.) Without the file the app works, with its older voices.
+
 **4. Start it (each time)**, from the `backend` folder. The first start downloads the voices and the
 speech recogniser, so it takes a while.
 

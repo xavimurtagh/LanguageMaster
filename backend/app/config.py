@@ -55,6 +55,10 @@ class Settings(BaseSettings):
     # Spanish is spoken by the Latin American voices.
     spain_voice_path: str = "models/es_ES-sharvard-medium.onnx"
 
+    # The voices from Colombia: the Latin American course's lines, recorded ahead (docs/SOUNDS.md).
+    # Without the file, or for a line it doesn't have, Kokoro's voices speak.
+    recorded_voices_path: str = "models/voices-colombia.zip"
+
     # Pronunciation coach: int8 ONNX phoneme recognizer (model.onnx + vocab.json).
     # Without it, Spanish feedback is word-level only. See docs/REAL_MODELS.md.
     phoneme_model_dir: str = "models/phoneme"

@@ -114,13 +114,20 @@ def main(phone: bool = False, sounds: bool = False) -> int:
         print("- A speech model didn't download. Check the internet connection and run this again.", file=sys.stderr)
         return 1
 
+    sys.path.insert(0, str(BACKEND))
+    from app.config import settings
+
+    there = Path(settings.recorded_voices_path).is_file()
+    print("The Colombian voices are there." if there else
+          "The Colombian voices aren't there, so the older ones speak. To add them, put voices-colombia.zip in backend\\models "
+          "(don't unzip it) and start again.")
+
     import uvicorn
 
     print(f"\nStarting. When it says 'startup complete', open http://localhost:{PORT}/es/ in a private window.")
     print(f"To test unit 5 with people (docs/METHOD_TEST.md), open http://localhost:{PORT}/test/ there instead.")
     print("The first start also downloads the speech recogniser (about 500 MB), so give it a few minutes.")
     print("Keep this window open. Ctrl+C stops the app.\n", flush=True)
-    sys.path.insert(0, str(BACKEND))
     import tester_page  # beside this file
     from app.main import app
 

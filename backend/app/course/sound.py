@@ -21,6 +21,7 @@ from fastapi import Request, Response
 
 from app.config import settings
 from app.languages import LanguageConfig
+from app.providers.recorded import VARIANT, mark
 
 _locks: dict[str, asyncio.Lock] = {}
 _latest: dict[Path, bytes] = {}
@@ -59,7 +60,8 @@ def stands_in(tts, cfg: LanguageConfig) -> bool:
 
 
 def cache_path(cfg: LanguageConfig, text: str, speed: float) -> Path:
-    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{cfg.tts_lang}|{cfg.tts_voice}|{cfg.pitch}|{speed}|{text}".encode()).hexdigest()
+    recorded = mark(settings.recorded_voices_path) if cfg.variant == VARIANT else ""
+    key = hashlib.sha256(f"{_VOICE_VERSION}|{settings.providers}|{cfg.tts_lang}|{cfg.tts_voice}|{cfg.pitch}|{speed}|{text}{recorded}".encode()).hexdigest()
     return Path(settings.audio_cache_dir) / cfg.code / f"{key[:2]}" / f"{key}.wav"
 
 

@@ -720,6 +720,32 @@ def test_course_audio_is_cached_on_disk(client, tmp_path):
     assert len(list((tmp_path / "audio").rglob("*.wav"))) == 3
 
 
+def test_speech_gets_quicker_along_the_course(client, monkeypatch):
+    asked = []
+
+    async def line(_tts, _cfg, _text, speed):
+        asked.append(speed)
+        return b"RIFF"
+
+    monkeypatch.setattr("app.course.sound.line", line)
+
+    def speeds(lang: str) -> list[float]:
+        asked.clear()
+        for how in ({}, {"fast": True}, {"slow": True}):
+            word = content.units(lang)[0].words[0].term
+            assert client.get("/api/audio", params={"lang": lang, "text": word, **how}).status_code == 200
+        return list(asked)
+
+    assert speeds("es") == [0.8, 1.0, 0.7]
+    client.post("/api/learn/complete", json={"item": "es-03/words1", "correct": 1, "total": 1}).raise_for_status()
+    assert speeds("es") == [0.9, 1.0, 0.7]
+    client.put("/api/learn/known", json={"lang": "es", "known": ["es-01", "es-02", "es-05"]}).raise_for_status()
+    assert speeds("es") == [1.0, 1.0, 0.7]
+    client.put("/api/learn/known", json={"lang": "es", "known": ["es-10"]}).raise_for_status()
+    assert speeds("es") == [1.1, 1.1, 0.7]  # never slower than natural, and "slowly" stays slow
+    assert speeds("ja") == [0.8, 1.0, 0.7]
+
+
 def test_other_audio_is_not_kept(client, tmp_path):
     r = client.get("/api/audio", params={"lang": "es", "text": "Una frase cualquiera"})
     assert r.status_code == 200

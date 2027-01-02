@@ -7,9 +7,11 @@ import threading
 import wave
 from dataclasses import replace
 from fractions import Fraction
+from pathlib import Path
 
 from app.config import Settings
 from app.languages import LANGUAGES, LanguageConfig
+from app.providers.recorded import VARIANT, RecordedVoices
 
 log = logging.getLogger("uvicorn.error")  # shown in the window the app runs in
 
@@ -57,7 +59,7 @@ _ONE_WORD = re.compile(r"\W*\w+\W*")
 
 
 def slowed(samples, sample_rate: int, speed: float):
-    """The same recording, longer, at the same pitch (speed 0.5 to 1)."""
+    """The same recording, longer or shorter, at the same pitch (speed 0.5 to 2)."""
     import av  # [speech] extra
     import numpy as np
 
@@ -108,6 +110,12 @@ class KokoroTTS:
             self._spain = PiperTTS(settings.spain_voice_path)
         except Exception as e:  # not downloaded: Spain's Spanish still works, with the wrong accent
             log.warning("The voices of Spain aren't there (%s). Run scripts/fetch_models.py.", e)
+        self._recorded = None
+        if Path(settings.recorded_voices_path).is_file():
+            try:
+                self._recorded = RecordedVoices(settings.recorded_voices_path)
+            except Exception as e:  # damaged: the other voices speak
+                log.warning("The recorded voices can't be read (%s).", e)
         self._warm_up_japanese()
 
     @staticmethod
@@ -126,9 +134,19 @@ class KokoroTTS:
         return lang.tts_voice.startswith("piper:") and self._spain is None
 
     async def synthesize(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
+        voice = (lang.voice or "f")[0]
+        if self._recorded is not None and lang.variant == VARIANT and self._recorded.has(text, voice):
+            return await asyncio.to_thread(self._from_recording, text, voice, speed, lang.pitch)
         # "…です。" leaves room for your name. The voices turn the dots into a sound of their own.
         wav = await self._speak(text.lstrip("… ") or text, lang, speed / lang.pitch)
         return wav if lang.pitch == 1 else await asyncio.to_thread(deeper_or_higher, wav, lang.pitch)
+
+    def _from_recording(self, text: str, voice: str, speed: float, pitch: float) -> bytes:
+        samples, rate = self._recorded.say(text, voice)
+        if speed != pitch:
+            samples = slowed(samples, rate, speed / pitch)
+        wav = pcm_float_to_wav(samples, rate)
+        return wav if pitch == 1 else deeper_or_higher(wav, pitch)
 
     async def _speak(self, text: str, lang: LanguageConfig, speed: float) -> bytes:
         if lang.tts_voice.startswith("piper:"):
