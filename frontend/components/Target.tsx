@@ -6,7 +6,8 @@ import type { LText, RubySeg } from "@/lib/types";
 
 export const FuriganaContext = createContext(true);
 
-/** Furigana over kanji; plain text when there is none (or it's switched off). */
+/** Furigana over kanji; plain text when there is none (or it's switched off). The <wbr>: without it Chrome keeps
+ * 一、二、三 with furigana on one line, which runs off a small screen with large text. */
 export function Furi({ text, ruby }: { text: string; ruby?: RubySeg[] | null }) {
   const on = useContext(FuriganaContext);
   if (!ruby || !on) return <>{text}</>;
@@ -19,7 +20,10 @@ export function Furi({ text, ruby }: { text: string; ruby?: RubySeg[] | null }) 
             <rt>{seg.furi}</rt>
           </ruby>
         ) : (
-          <span key={i}>{seg.t}</span>
+          <span key={i}>
+            {seg.t}
+            {/[、。]$/.test(seg.t) && <wbr />}
+          </span>
         ),
       )}
     </>

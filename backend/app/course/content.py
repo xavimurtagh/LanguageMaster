@@ -81,8 +81,8 @@ class Overridable(BaseModel):
         return self
 
 
-# A number ("12") or a time ("2:30", "7:00 morning"), drawn by the app; "?" is a clock without hands.
-_PIC = r"^(|\?|\d{1,2}|100|([1-9]|1[0-2]):(00|15|30|45)( (morning|afternoon|night))?)$"
+# A number ("12", "350", "10000") or a time ("2:30", "7:00 morning"), drawn by the app; "?" is a clock without hands.
+_PIC = r"^(|\?|[1-9]\d?|[1-9]\d0|[1-9]000|10000|([1-9]|1[0-2]):(00|15|30|45)( (morning|afternoon|night))?)$"
 
 
 class Pictured(Overridable):
@@ -141,6 +141,7 @@ class Row(BaseModel):
     text: str
     en: str
     pic: str = Field(pattern=_PIC)
+    kanji: str = ""  # Japanese: how it is written, shown beside it; then it needs no card of its own
 
 
 class PictureSet(BaseModel):

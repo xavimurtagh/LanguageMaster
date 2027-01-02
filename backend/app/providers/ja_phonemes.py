@@ -36,6 +36,7 @@ _SPELLED_OUT = (
     (re.compile("搭乗口"), "とうじょうぐち"),
     (re.compile("十分(?=[ぐく]らい|ほど|間|前|後)"), "じゅっぷん"),  # ten minutes; alone it is "enough"
     (re.compile("お入り"), "おはいり"),
+    (re.compile("八百(?!屋)"), "はっぴゃく"),  # alone it was read やお, as in 八百屋, the greengrocer's
 )
 _KANA_ONLY = re.compile(r"[^\u3040-\u30ffー]")
 _KANA = re.compile(r"[ぁ-ゖァ-ヺ]")

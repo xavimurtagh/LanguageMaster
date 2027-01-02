@@ -56,7 +56,11 @@ project; without any, push your branch, tell the owner, and open no pull request
      1 to 9, the hours, 11 to 15 and the tens come first, as sets of pictures with sound (`[[sets]]`), and each number or time has a picture (`pic`: dots to count, a clock) on its card, as an
      answer to pick, **after every answer** and on its review card (`components/Figure.tsx`, `e2e/numbers.js`, `tests/test_pictures.py`). **Tried on 2 Jan 2027:** unit 6 was much easier for the tester, and unit 5 works on the phone (the owner). No native has read the new lines.
    - *Guessing a word before it is taught* was a waste of time for people who know nothing. Only who was placed past units 1 to 4 still does it (`exercises.may_guess`); everyone else, testers
-     included, sees and hears a word first and is asked right after. In both languages, unit 5 included. **Next:** which way do the testers want, unit 5 (a story) or unit 6 (exercises)? The table in `PHONE_TEST.md` decides with that. Japanese numbers and times have no pictures yet.
+     included, sees and hears a word first and is asked right after. In both languages, unit 5 included. **Next:** which way do the testers want, unit 5 (a story) or unit 6 (exercises)? The table in `PHONE_TEST.md` decides with that.
+   - *The same for Japanese* (2 Jan 2027). Unit 4 opened with twelve kanji cards without sound and never said 1 to 10 aloud; unit 5 taught one hour, 四時. Now unit 4 begins with 1 to 5 and 6 to 10
+     (sound, dots, kana and the kanji: `kanji` on a row, which then has no card of its own; 百 and 円 keep theirs), later tens and hundreds with the ones whose sound changes. Unit 5 has the hours,
+     4, 7 and 9 on their own; unit 8 has 一つ to とお. Above 100 the picture is blocks: a square is 100, a bar 10. 八百 alone was spoken as やお; fixed in `ja_phonemes.py`. Long lines with furigana ran
+     off a small screen with large text; fixed. "Listen to more" showed the wrong speed for a moment; fixed. **No native has read the new lines, and no beginner has tried them.**
    - *Cards:* after a hint, Hard is the highlighted grade and a line says why.
    - *Speech that gets quicker, and "¿También con leche?" as a question:* item 6.
 8. **The pronunciation part gets a chat of its own:** the brief and the prompt are in `SOUNDS.md`. Leave the Sounds page, `backend/app/pronunciation/`,

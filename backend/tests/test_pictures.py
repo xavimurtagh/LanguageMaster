@@ -12,7 +12,7 @@ from app.course.exercises import LESSON_IDS, unit_lesson
 from app.languages import variants
 from tests.test_course import client  # noqa: F401
 
-UNITS = [u for v in variants("es") for u in content.units("es", v.code) if u.sets]
+UNITS = [u for v in variants("es") for u in content.units("es", v.code) if u.sets] + [u for u in content.units("ja") if u.sets]
 SAID = {"1": "uno", "2": "dos", "3": "tres", "4": "cuatro", "5": "cinco", "6": "seis", "7": "siete", "8": "ocho",
         "9": "nueve", "10": "diez", "11": "once", "12": "doce", "13": "trece", "14": "catorce", "15": "quince",
         "20": "veinte", "30": "treinta", "40": "cuarenta", "50": "cincuenta", "60": "sesenta", "70": "setenta",
@@ -20,8 +20,37 @@ SAID = {"1": "uno", "2": "dos", "3": "tres", "4": "cuatro", "5": "cinco", "6": "
 HOURS = {**{k: v for k, v in SAID.items() if int(k) <= 12}, "1": "una"}
 
 
-def _says(text: str, pic: str) -> bool:
+KANA = dict(zip("一二三四五六七八九十", "いち に さん よん ご ろく なな はち きゅう じゅう".split()))
+THINGS = dict(zip(range(1, 11), "一つ 二つ 三つ 四つ 五つ 六つ 七つ 八つ 九つ とお".split()))
+
+
+def _kanji(n: int) -> str:
+    """350 as 三百五十."""
+    out = ""
+    for size, sign in ((100, "百"), (10, "十")):
+        if n >= size:
+            out += ("" if n // size == 1 else "一二三四五六七八九"[n // size - 1]) + sign
+            n %= size
+    return out + ("一二三四五六七八九"[n - 1] if n else "")
+
+
+def _says_ja(text: str, pic: str) -> bool:
+    number, _, rest = pic.partition(":")
+    if rest:
+        minutes, _, part = rest.partition(" ")
+        said = _kanji(int(number)) + "時" in text
+        half = ("はん" in text) == (minutes == "30")
+        return {"": said and half, "morning": "あさ" in text, "night": "よる" in text and said}[part]
+    n = int(number)
+    if n >= 1000:
+        return {1000: "せん", 10000: "まん"}[n] in text
+    return _kanji(n) in text or n <= 10 and (KANA[_kanji(n)] == text or THINGS[n] in text)
+
+
+def _says(text: str, pic: str, lang: str = "es") -> bool:
     """Does the text say what the picture shows?"""
+    if lang == "ja":
+        return _says_ja(text, pic)
     words = re.findall(r"\w+", text.lower())
     number, _, rest = pic.partition(":")
     if not rest:
@@ -34,25 +63,26 @@ def _says(text: str, pic: str) -> bool:
     return HOURS[number] in words and extra in text and when in text and ("cuarto" in words or "media" in words) == bool(extra)
 
 
-def test_unit_6_has_pictures_in_both_variants():
-    assert [(u.id, u.variant) for u in UNITS] == [("es-06", v.code) for v in variants("es")]
+def test_the_units_about_numbers_have_pictures():
+    assert [u.id for u in UNITS] == ["es-06"] * len(variants("es")) + ["ja-04", "ja-05", "ja-08"]
 
 
-@pytest.mark.parametrize("unit", UNITS, ids=lambda u: u.variant)
+@pytest.mark.parametrize("unit", UNITS, ids=lambda u: f"{u.id}@{u.variant}")
 def test_each_picture_shows_what_is_said(unit):
     for s in unit.sets:
         for r in s.rows:
-            assert _says(r.text, r.pic), r
+            assert _says(r.text, r.pic, unit.lang), r
+            assert not r.kanji or KANA[r.kanji] == r.text
     for w in unit.words:
         if w.pic not in ("", "?"):
-            assert _says(w.example if ":" in w.pic else w.term, w.pic), w.term
+            assert _says(w.example if ":" in w.pic else w.term, w.pic, unit.lang), w.term
     for p in [*unit.phrases, *unit.dialogue]:
-        assert not p.pic or _says(p.text, p.pic), p.text
+        assert not p.pic or _says(p.text, p.pic, unit.lang), p.text
     for c in (c for g in unit.grammar for c in g.practice):
-        assert not c.pic or _says(c.sentence.replace("___", c.options[c.answer]), c.pic), c.sentence
+        assert not c.pic or _says(c.sentence.replace("___", c.options[c.answer]), c.pic, unit.lang), c.sentence
 
 
-@pytest.mark.parametrize("unit", UNITS, ids=lambda u: u.variant)
+@pytest.mark.parametrize("unit", UNITS, ids=lambda u: f"{u.id}@{u.variant}")
 def test_numbers_start_at_one_and_none_is_asked_before_it_was_shown(unit):
     for seed in range(5):
         met: set[str] = set()
@@ -64,14 +94,14 @@ def test_numbers_start_at_one_and_none_is_asked_before_it_was_shown(unit):
                 elif info.get("type") == "word":
                     met.add(info["term"])
                 elif i["kind"] in ("choose", "type") and i.get("pic"):
-                    answer = i["choices"][i["answer"]] if i["kind"] == "choose" else {"text": i["accepted"][0], "lang": "es"}
-                    asked = answer["text"] if answer["lang"] == "es" else i["prompt"].get("text") or i["prompt"]["audio"]
+                    answer = i["choices"][i["answer"]] if i["kind"] == "choose" else {"text": i["accepted"][0], "lang": unit.lang}
+                    asked = answer["text"] if answer["lang"] == unit.lang else i["prompt"].get("text") or i["prompt"]["audio"]
                     assert asked in met or i["skill"] == "grammar", (lesson, asked)
-            if lesson == "words1":
+            if lesson == "words1" and unit.id == "es-06":
                 assert {SAID[str(n)] for n in range(1, 11)} <= met
 
 
-@pytest.mark.parametrize("unit", UNITS, ids=lambda u: u.variant)
+@pytest.mark.parametrize("unit", UNITS, ids=lambda u: f"{u.id}@{u.variant}")
 def test_a_pictured_word_is_asked_with_pictures_of_its_own_sort(unit):
     def sort(pic):
         return ":" in pic
@@ -89,7 +119,7 @@ def test_a_pictured_word_is_asked_with_pictures_of_its_own_sort(unit):
                     assert i["prompt"]["pic"] == i["pic"] and not pics
 
 
-@pytest.mark.parametrize("unit", UNITS, ids=lambda u: u.variant)
+@pytest.mark.parametrize("unit", UNITS, ids=lambda u: f"{u.id}@{u.variant}")
 def test_the_picture_comes_back_with_every_answer(unit):
     pictured = {w.term: w.pic for w in unit.words if w.pic} | {p.text: p.pic for p in unit.phrases if p.pic}
     for lesson in LESSON_IDS:
@@ -112,6 +142,13 @@ def test_the_picture_comes_back_in_the_cards(client, monkeypatch):  # noqa: F811
     r = client.get("/api/review/due?lang=es").json()
     figures = {c["term"]: c["figure"] for c in r["cards"]}
     assert figures["doce"] == "12" and figures["y media"] == "2:30" and figures["¿a qué hora?"] is None
+
+
+def test_a_kanji_shown_in_a_set_has_no_card_of_its_own():
+    cards = [i["info"] for i in unit_lesson(content.unit("ja-04"), "words1") if i["kind"] == "info"]
+    assert [c["type"] for c in cards[:2]] == ["pictures", "pictures"]  # seen and heard before anything is written down
+    assert [r["kanji"] for c in cards[:2] for r in c["rows"]] == list("一二三四五六七八九十")
+    assert [c["kanji"] for c in cards if c["type"] == "kanji"] == ["百", "円"]
 
 
 @pytest.mark.parametrize("pic", ["13:00", "2:3", "101", "2:30 noon", "x"])

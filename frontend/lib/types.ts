@@ -487,7 +487,7 @@ export type ListenRound = { lang: string; variant: string | null; natural: boole
 
 export type LessonInfo =
   | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; note?: string | null; form?: string | null; pic?: string; example_voice?: Voice }
-  | { type: "pictures"; title: string; note: string | null; rows: (LText & { en: string; pic: string })[] }
+  | { type: "pictures"; title: string; note: string | null; rows: (LText & { en: string; pic: string; kanji?: string })[] }
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }
