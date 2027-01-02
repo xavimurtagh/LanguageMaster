@@ -163,6 +163,7 @@ export default function LearnPage() {
   const started = course?.path.some((n) => n.done > 0 || n.known) ?? false;
   const askRomaji = lang === "ja" && course !== null && !started && romaji === null;
   const way = course ? legs(course.path) : [];
+  const offline = { plus: course?.plan === "plus", away };
   const units = course?.path.filter((n) => n.type === "unit").length ?? 0;
   const region = course?.variants.find((v) => v.code === course.variant)?.region;
 
@@ -199,7 +200,7 @@ export default function LearnPage() {
 
             {/* With enough of them due the cards are the warm-up; else they follow the lesson. */}
             {cards && warmUp(cards) && <CardsPanel cards={cards} lang={lang} />}
-            <UpNext course={course} lang={lang} onSkip={away ? undefined : skipNext} />
+            <UpNext course={course} lang={lang} onSkip={away ? undefined : skipNext} offline={offline} />
             <p className="skipped-now" role="status">
               {skipped && (
                 <>
@@ -296,7 +297,7 @@ export default function LearnPage() {
                       )}
                     </details>
                   )}
-                  <Way groups={leg.groups} nextId={course.recommended?.id} onSkip={skip} offline={{ plus: course.plan === "plus", away }} />
+                  <Way groups={leg.groups} nextId={course.recommended?.id} onSkip={skip} offline={offline} />
                 </section>
               );
             })}
