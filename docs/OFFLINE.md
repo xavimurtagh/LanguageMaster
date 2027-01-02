@@ -42,6 +42,12 @@ The pages are then inside the app, and iPhones may allow no service worker there
 The rest is made to stay as it is. Not tried yet.
 
 ## To check on a real phone
+Start the app with Plus, or the link isn't there (the plain address opens it as a free learner):
+
+```bat
+.venv\Scripts\python scripts\learner_test.py --plus --phone
+```
+
 1. Save a unit, switch on airplane mode, close the browser, open the app again and do a lesson, sound included.
 2. Switch airplane mode off: the lesson is in the account.
 3. iPhone: Safari may clear what a site stored when it isn't opened for a week. A reason for the real app.

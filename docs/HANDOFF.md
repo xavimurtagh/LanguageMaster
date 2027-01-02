@@ -68,7 +68,8 @@ project; without any, push your branch, tell the owner, and open no pull request
 
 10. **Lessons work without a connection** (built on 2 Jan 2027, `OFFLINE.md`): "Save for offline" under a house or a station keeps the unit with its sounds,
    about 1 MB. Finished lessons wait on the device and are sent later, also for someone who saved nothing. Part of Plus, as `BUSINESS_MODEL.md` says; without the
-   paywall, as in the tests, everyone has it. Not tried on a real phone yet. Cards, Listen and Stories still need a connection: the cards are the next step.
+   paywall everyone has it. On the laptop that takes `learner_test.py --plus`: on 2 Jan 2027 the owner couldn't find the link, because the app there opens as
+   a free learner. Not tried on a real phone yet. Cards, Listen and Stories still need a connection: the cards are the next step.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the
