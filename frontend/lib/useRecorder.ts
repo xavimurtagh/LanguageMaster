@@ -20,6 +20,7 @@ function listenAlong(stream: MediaStream, pause: number, done: () => void): Ear 
   const longest = pause > PAUSE_MS ? 2 * LONGEST_MS : LONGEST_MS;
   const heard: [at: number, loud: number][] = [];
   let floor = 1; // the room itself: a fan or a street mustn't count as speech
+  let nothing = 0; // looks in a row without any sound at all
   // Looked at again each time: a word said at once is only known as speech when the quiet follows.
   const spokeAt = (): number | undefined => {
     const loud = heard.map(([, l]) => l > Math.max(QUIET, 2.5 * floor));
@@ -38,7 +39,10 @@ function listenAlong(stream: MediaStream, pause: number, done: () => void): Ear 
       meter.getFloatTimeDomainData(wave);
       const now = Date.now();
       const loud = Math.sqrt(wave.reduce((s, x) => s + x * x, 0) / wave.length);
-      if (loud > 0) floor = Math.min(floor, loud);
+      // A microphone that is still opening sends nothing. One that does so between sounds hides the quiet:
+      // without this, the word itself would be the quietest thing heard, and count as the room.
+      nothing = loud > 0 ? 0 : nothing + 1;
+      if (loud > 0 || (floor < 1 && nothing >= 3)) floor = Math.min(floor, loud);
       heard.push([now, loud]);
       const spoke = spokeAt();
       if ((spoke && now - spoke > pause) || now - from > longest) done();

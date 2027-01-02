@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const [,,B,SP]=process.argv;let bad=0;con
 const one=async(br,[w,scheme,zoom,who,variant])=>{const T=`${w} ${scheme}${zoom>1?' 200%':''} ${who}`;const c=await br.newContext({viewport:{width:w,height:844},colorScheme:scheme,permissions:['microphone']});const p=await c.newPage();p.setDefaultTimeout(10000);const errs=[];p.on('pageerror',e=>errs.push(e.message));const played=[];p.on('request',r=>{const u=new URL(r.url());if(u.pathname==='/api/audio')played.push(u.searchParams.get('text'))});
 const small=[];const check=async n=>{const f=await p.evaluate(()=>({w:document.documentElement.scrollWidth<=innerWidth,s:[...document.querySelectorAll('.player button:not(.tap-word)')].filter(b=>b.offsetParent&&(b.offsetHeight<43.5)).map(b=>b.innerText)}));if(!f.w)small.push(n+' overflows');if(f.s.length)small.push(n+' small '+f.s)};
 const shot=n=>p.screenshot({path:`${SP}/ep-${w}-${n}.png`,fullPage:true});
-await p.goto(`${B}/es/`);await p.waitForSelector('.variant-gate');await p.request.put(`${B}/api/profile/variant`,{data:{lang:'es',variant}});let steps=0,speaks=0;
+await p.goto(`${B}/es/`);await p.waitForSelector('.variant-gate');await p.request.put(`${B}/api/profile/variant`,{data:{lang:'es',variant}});if(who==='knows')await p.request.put(`${B}/api/learn/known`,{data:{lang:'es',known:['es-01','es-02','es-03','es-04']}});let steps=0,speaks=0;
 for(const l of ['words1','words2','grammar','phrases','dialogue']){const L=await(await p.request.get(`${B}/api/learn/lesson/es-05/${l}?seed=0`)).json();let sent;p.on('request',r=>{if(r.url().endsWith('/learn/complete'))sent=r.postDataJSON()});
  await p.goto(`${B}/es/learn/?unit=es-05&lesson=${l}`);await p.waitForSelector('.player-body');if(zoom>1)await p.addStyleTag({content:'html{font-size:200%!important}'});let asked=null,first=true,n=0;
  while(!await p.locator('.lesson-done').count()&&n++<70){await p.waitForTimeout(70);if(sent){await p.waitForSelector('.lesson-done');break}steps++; // sent: the old screen is about to go
@@ -24,7 +24,7 @@ for(const l of ['words1','words2','grammar','phrases','dialogue']){const L=await
   if(await p.locator('.type-it').count()){const t=await p.innerText('.player-body');const it=L.items.filter(i=>i.kind==='type').find(i=>t.includes(i.prompt.text));await p.fill('.type-it input',it.accepted[0]);await p.click('.check-btn');await p.waitForSelector('.player-foot.right');await p.click('.player-foot .primary');continue}
   if(!await p.locator('.choice').count()||await p.locator('.player-foot.right').count())continue;
   const h=await p.innerText('.instruction');const sig=(await p.locator('.choice .target').allInnerTexts()).join('|');const it=L.items.find(i=>i.kind==='choose'&&i.choices.map(x=>x.text).join('|')===sig&&i.instruction===h);if(!it)throw new Error(T+' no item '+h+sig);
-  if(it.guess&&who==='new'){await p.click("text=I don't know");await p.waitForSelector('.info-card');continue}
+  if(it.guess&&who==='new')throw new Error(T+' a beginner is asked to guess');
   if(h==='What happened?'&&!asked&&l==='words1'){await check('question');await shot('question')}
   await p.locator('.choice').nth(it.answer).click();await p.waitForSelector('.player-foot.right');await p.click('.player-foot .primary')}
  ok(`${T} ${l} finishes in ${n} with a fair score ${JSON.stringify(sent)}`,await p.locator('.lesson-done').count()===1&&sent.correct===sent.total);await p.waitForTimeout(150)}

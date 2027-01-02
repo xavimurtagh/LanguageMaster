@@ -178,6 +178,8 @@ export interface ReviewCard {
   due: string;
   /** A line kept from a story comes back with its picture. */
   picture: (Picture & { voice: Voice }) | null;
+  /** A number or a time, drawn: comes with the answer. */
+  figure: string | null;
   /** Files that came with a card from the learner's own Anki deck. */
   image: string | null;
   sound: string | null;
@@ -442,6 +444,7 @@ export interface LText {
   voice?: Voice; // who says it, in a scene or story
   by?: Voice; // who reads it, unless the learner has picked a voice
   fast?: boolean; // heard at natural speed
+  pic?: string; // a number or a time to draw (components/Figure.tsx)
 }
 
 export interface LessonItemBase {
@@ -452,6 +455,7 @@ export interface LessonItemBase {
   term?: string;
   explain?: string;
   full?: LText;
+  pic?: string; // shown with the answer, as a reminder
 }
 
 export type DayTime = "morning" | "afternoon" | "night";
@@ -482,7 +486,8 @@ export type Talk = {
 export type ListenRound = { lang: string; variant: string | null; natural: boolean; talks: Talk[] };
 
 export type LessonInfo =
-  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; note?: string | null; form?: string | null; example_voice?: Voice }
+  | { type: "word"; term: string; ruby?: RubySeg[] | null; roma: string | null; meaning: string; example: string; example_ruby?: RubySeg[] | null; example_roma: string | null; example_en: string; note?: string | null; form?: string | null; pic?: string; example_voice?: Voice }
+  | { type: "pictures"; title: string; note: string | null; rows: (LText & { en: string; pic: string })[] }
   | { type: "kanji"; kanji: string; meaning: string; readings: string; words: string[] }
   | { type: "grammar"; title: string; body: string; examples: (LText & { en: string })[] }
   | { type: "dialogue"; title: string; lines: (LText & { speaker: string; en: string })[] }

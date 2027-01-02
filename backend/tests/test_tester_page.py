@@ -68,6 +68,14 @@ def test_people_dont_share_an_account_but_a_second_click_carries_on(client):
     assert client.get("/api/learn/course?lang=es").json()["path"][4]["done"] == 1
 
 
+def test_a_tester_is_taught_like_a_beginner(client):
+    """They are put past the first units without knowing them: guessing was a waste of their time."""
+    for person, part in (("A", "5"), ("B", "6")):
+        _start(client, person, part)
+        items = client.get(f"/api/learn/lesson/es-0{part}/words1").json()["items"]
+        assert items and not any(i.get("guess") for i in items)
+
+
 def test_rehearsing_starts_anew_each_time(client):
     _start(client, tester_page.TRY_OUT, "5")
     _finish(client, "es-05", ["words1"])

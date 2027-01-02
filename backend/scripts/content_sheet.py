@@ -49,6 +49,7 @@ TAUGHT = {
     "SoundPair": ("a", "b"),
     "Sentence": ("text", "accept"),
     "Family": ("title",),
+    "Row": ("text",),
 }
 ENGLISH = {
     "Unit": ("title_en", "can_do"),
@@ -78,6 +79,8 @@ ENGLISH = {
     "SoundPair": ("a_en", "b_en"),
     "Sentence": ("en", "when"),
     "Family": ("title_en", "note"),
+    "PictureSet": ("title", "note"),
+    "Row": ("en",),
 }
 
 

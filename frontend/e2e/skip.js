@@ -22,7 +22,7 @@ await p.request.post(`${B}/api/learn/complete`,{data:{item:`${lang}-03/words1`,c
 await p.route('**/api/learn/skip',r=>r.abort());const was=await next();await p.click('text=Skip this lesson');await p.waitForSelector('.learn-main .error');ok(T+' a skip that fails says so',await next()===was);await p.unroute('**/api/learn/skip');
 // The card of a verb.
 await p.goto(`${B}/${lang}/learn?unit=${lang==='es'?'es-02&lesson=words1':'ja-01&lesson=words1'}`);await p.waitForSelector('.player');
-for(let i=0;i<12&&!await p.locator('.info-form').count();i++){await p.click('.player-foot .primary');await p.waitForTimeout(80)}
+for(let i=0;i<12&&!await p.locator('.info-form').count();i++){if(await p.locator('.choice').count()){await p.click("text=I don't know");await p.waitForSelector('.player-foot.wrong')}await p.click('.player-foot .primary');await p.waitForTimeout(80)}
 ok(T+' the card says which form',/Which form is this/.test(await p.innerText('.info-form')));await look('form');
 ok(T+' no errors '+errs.join('|'),errs.length===0);await c.close()};
 await Promise.all(runs.map(r=>one(r).catch(e=>ok(r.join('-')+' '+e.message.split('\n')[0],false))));await br.close();process.exit(bad?1:0)})();

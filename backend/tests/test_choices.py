@@ -72,7 +72,7 @@ def test_what_a_card_says_about_a_form_is_true_of_it():
 
 def test_the_card_and_the_guess_both_carry_it():
     unit, w = word("es-11", "¿quieres…?")
-    items = exercises.unit_lesson(unit, "words2")
+    items = exercises.unit_lesson(unit, "words2", guess=True)
     mine = [i for i in items if i.get("term") == w.term]
     assert next(i for i in mine if i["kind"] == "info")["info"]["form"] == w.form
     assert next(i for i in mine if i.get("guess"))["form"] == w.form  # a right guess drops the card

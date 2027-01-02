@@ -7,7 +7,7 @@ can mix things up while a given seed always gives the same lesson (testable,
 and cache-friendly).
 
 Exercise kinds the player understands:
-  info    - a card that teaches (word, grammar point, dialogue, kana)
+  info    - a card that teaches (word, a set of pictures, grammar point, dialogue, kana)
   choose  - pick one of several choices; `answer` is the index. With `guess`, the word
             hasn't been taught yet: its card follows and is dropped if the guess is right
   tiles   - build a sentence from word tiles; `answer` is the token list
@@ -16,6 +16,9 @@ Exercise kinds the player understands:
             `cue`, it's the learner's turn in a conversation; with `recall`, the words
             stay hidden until asked for
   mission - a conversation whose next turn depends on what the learner says (`fits`)
+
+A number or a time has a picture (`pic`, content.Pictured). On the prompt it is part of the question, on a
+choice it is the answer to pick, and on the item it comes back after every answer, as a reminder.
 """
 
 import random
@@ -26,7 +29,7 @@ from dataclasses import dataclass
 from app.course import choices, content, deck, kana
 from app.course.answers import ja_romaji
 from app.tutor.ruby import annotate
-from app.course.content import Cloze, Line, MissionTurn, Phrase, Scene, SceneCheck, Turn, Unit, Word
+from app.course.content import Cloze, Line, MissionTurn, Phrase, PictureSet, Row, Scene, SceneCheck, Turn, Unit, Word
 from app.course.content import Story
 from app.languages import CastVoice
 from app.languages import variants as lang_variants
@@ -160,6 +163,103 @@ def _pick(ctx: Ctx, pool: list, exclude, k: int = 3) -> list:
     return (near + far)[:k]
 
 
+# -- pictures of numbers and times -------------------------------------------
+
+
+def _pic(pic: str) -> dict:
+    return {"pic": pic} if pic else {}
+
+
+def _sort(pic: str) -> str | None:
+    """Numbers are only asked beside numbers, and times beside times."""
+    return None if pic in ("", "?") else "time" if ":" in pic else "number"
+
+
+def _taught(unit: Unit, lesson: str) -> list[Word | PictureSet]:
+    """What a lesson teaches, in order: its words, each set of pictures in its place."""
+    sets = [s for s in unit.sets if s.lesson == lesson]
+    words = [x for w in lesson_terms(unit, lesson) for x in (*(s for s in sets if s.before == w.term), w)]
+    return [*words, *(s for s in sets if s.before is None)]
+
+
+def _row(w: Word) -> Row:
+    return Row(text=w.term, en=w.meaning, pic=w.pic)
+
+
+def _numbers_met(unit: Unit, lesson: str, last: str | None = None) -> list[Row]:
+    """The unit's numbers up to this lesson, or up to the word `last` in it."""
+    rows: list[Row] = []
+    for x in (x for l in LESSON_IDS[:LESSON_IDS.index(lesson) + 1] for x in _taught(unit, l)):
+        rows += x.rows if isinstance(x, PictureSet) else [_row(x)]
+        if isinstance(x, Word) and x.term == last:
+            break
+    return list({r.text: r for r in rows if _sort(r.pic) == "number"}.values())
+
+
+def _wrong(ctx: Ctx, unit: Unit, w: Word) -> list[Row]:
+    """The three wrong answers for a word, with their pictures where its own has one."""
+    sort = _sort(w.pic)
+    if sort is None:
+        return [Row(text=r.term, en=r.meaning, pic="") for r in choices.rivals(ctx, unit, w)]
+    pool = (_numbers_met(unit, w.lesson or "words1", w.term) if sort == "number" else
+            [_row(x) for x in unit.words if _sort(x.pic) == sort])
+    return _three(ctx, _row(w), pool, close=sort == "number")
+
+
+def _three(ctx: Ctx, right: Row, pool: list[Row], close: bool) -> list[Row]:
+    """`close`: the ones that begin alike (seis, siete, sesenta, setenta), then the last ones met."""
+    others = [r for r in pool if r.pic != right.pic]
+    if not close:
+        return ctx.rng.sample(others, 3)
+    late = others[-6:]
+    return sorted(others, key=lambda r: (r.text[0] != right.text[0], r not in late, ctx.rng.random()))[:3]
+
+
+def _meaning(r: Row) -> dict:
+    """In English, with its picture: but not the empty clock, which only the right answer would have."""
+    return {**_en(r.en), **(_pic(r.pic) if _sort(r.pic) else {})}
+
+
+def _set_info(ctx: Ctx, s: PictureSet) -> dict:
+    return {
+        "id": ctx.next_id("info"),
+        "kind": "info",
+        "skill": "intro",
+        "info": {"type": "pictures", "title": s.title, "note": s.note or None,
+                 "rows": [{**_t(ctx.lang, r.text), "en": r.en, "pic": r.pic} for r in s.rows]},
+    }
+
+
+def _ask_picture(ctx: Ctx, r: Row, pool: list[Row], heard: bool, close: bool = False) -> dict:
+    """Hear it and pick its picture, or see the picture and pick what is said."""
+    wrong, full = _three(ctx, r, pool, close), {**_t(ctx.lang, r.text), "en": r.en}
+    if heard:
+        return _choose(
+            ctx, "listening", "Which one did you hear?",
+            {"text": None, "lang": ctx.lang, "audio": r.text, "roma": None},
+            _meaning(r), [_meaning(x) for x in wrong], full=full, **_pic(r.pic),
+        )
+    return _choose(
+        ctx, "recall", "How do you say it?", _meaning(r),
+        _t(ctx.lang, r.text), [_t(ctx.lang, x.text) for x in wrong], full=full, **_pic(r.pic),
+    )
+
+
+def _set_pool(unit: Unit, s: PictureSet) -> list[Row]:
+    """What a picture of the set is asked beside: with numbers, the ones before it too."""
+    if _sort(s.rows[0].pic) != "number":
+        return s.rows
+    met = _numbers_met(unit, s.lesson, s.before)
+    return [r for r in met if r.text != s.before]
+
+
+def _sets_again(ctx: Ctx, unit: Unit, lesson: str) -> list[dict]:
+    """One more question about each set, later in the lesson."""
+    sets = [s for s in unit.sets if s.lesson == lesson]
+    return [_ask_picture(ctx, ctx.rng.choice(s.rows), _set_pool(unit, s), heard=bool(n % 2),
+                         close=_sort(s.rows[0].pic) == "number") for n, s in enumerate(sets)]
+
+
 # -- words -------------------------------------------------------------------
 
 
@@ -186,6 +286,7 @@ def _word_info(ctx: Ctx, w: Word, example: tuple[str, str] | None = None) -> dic
             "example_en": en,
             "note": w.note or None,
             "form": _form(w, text),
+            **_pic(w.pic),
         },
         "prompt": {"audio": _speakable(w.term), "lang": ctx.lang},
         "term": w.term,
@@ -206,30 +307,37 @@ def _speakable(term: str) -> str:
     return term.replace("〜", "")
 
 
-def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int, meaning: bool = True) -> list[dict]:
+def _pick_word(ctx: Ctx, unit: Unit, w: Word) -> dict:
+    return _choose(
+        ctx, "recall", "Pick the word", _meaning(_row(w)),
+        _t(ctx.lang, w.term), [_t(ctx.lang, r.text) for r in _wrong(ctx, unit, w)],
+        term=w.term, **_pic(w.pic),
+    )
+
+
+def _word_drills(ctx: Ctx, unit: Unit, words: list[Word], typed: int, guessed: bool) -> list[dict]:
+    """Each word is picked for its meaning. Half of them are asked once more: by ear after a guess, which was
+    about the meaning; else for the meaning, because they were asked by ear just after their card."""
     lang = ctx.lang
     out = []
-    listen = {w.term for w in ctx.rng.sample(words, (len(words) + 1) // 2)}
+    again = {w.term for w in ctx.rng.sample(words, (len(words) + 1) // 2)}
     for w in words:
-        if meaning:
+        out.append(_pick_word(ctx, unit, w))
+        if w.term not in again:
+            continue
+        if guessed:
+            out.append(_choose(
+                ctx, "listening", "What did you hear?",
+                {"text": None, "lang": lang, "audio": _speakable(w.term), "roma": None},
+                _t(lang, w.term), [_t(lang, r.text) for r in _wrong(ctx, unit, w)],
+                term=w.term, **_pic(w.pic),
+            ))
+        else:
             out.append(_choose(
                 ctx, "meaning", "What does this mean?", {**_t(lang, w.term), "audio": _speakable(w.term)},
-                _en(w.meaning), [_en(r.meaning) for r in choices.rivals(ctx, unit, w)],
-                term=w.term,
+                _meaning(_row(w)), [_meaning(r) for r in _wrong(ctx, unit, w)],
+                term=w.term, **_pic(w.pic),
             ))
-        out.append(_choose(
-            ctx, "recall", "Pick the word", _en(w.meaning),
-            _t(lang, w.term), [_t(lang, r.term) for r in choices.rivals(ctx, unit, w)],
-            term=w.term,
-        ))
-        if w.term not in listen:
-            continue
-        out.append(_choose(
-            ctx, "listening", "What did you hear?",
-            {"text": None, "lang": lang, "audio": _speakable(w.term), "roma": None},
-            _t(lang, w.term), [_t(lang, r.term) for r in choices.rivals(ctx, unit, w)],
-            term=w.term,
-        ))
     ctx.rng.shuffle(out)
     # Typing comes last: recall is hardest once the words are familiar.
     typeable = [w for w in words if not w.term.startswith("〜")]
@@ -260,7 +368,8 @@ def _type_instruction(lang: str) -> str:
     return "Type it in Japanese (kana or romaji)" if lang == "ja" else "Type it in Spanish"
 
 
-# From this unit on, a new word is guessed before it is taught (docs/METHOD.md).
+# From this unit on, a new word may be guessed before it is taught: by who came with some of the language
+# (docs/METHOD.md). Who started from nothing is taught first: guessing was a waste of their time.
 GUESS_FROM = 5
 
 
@@ -271,19 +380,41 @@ def _guess_word(ctx: Ctx, unit: Unit, w: Word, example: tuple[str, str] | None =
     return _choose(
         ctx, "meaning", "Take a guess: what does this mean?",
         {**_t(ctx.lang, w.term), "audio": _speakable(w.term)},
-        _en(w.meaning), [_en(r.meaning) for r in choices.rivals(ctx, unit, w)],
+        _meaning(_row(w)), [_meaning(r) for r in _wrong(ctx, unit, w)], **_pic(w.pic),
         term=w.term, guess=True, form=_form(w, text), context=_t(ctx.lang, text), full={**_t(ctx.lang, text), "en": en},
     )
 
 
-def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
-    half = (len(unit.words) + 1) // 2
-    new = unit.words[:half] if part == 1 else unit.words[half:]
-    guess = unit.order >= GUESS_FROM
-    items = [i for w in new for i in ([_guess_word(ctx, unit, w)] if guess else []) + [_word_info(ctx, w)]]
+def _teach_word(ctx: Ctx, unit: Unit, w: Word, guess: bool, example: tuple[str, str] | None = None) -> list[dict]:
+    """Guessed and then shown, or shown and then asked: one word at a time."""
+    if guess:
+        return [_guess_word(ctx, unit, w, example), _word_info(ctx, w, example)]
+    return [_word_info(ctx, w, example), _hear_word(ctx, unit, w, "What does this mean?")]
+
+
+def _teach(ctx: Ctx, unit: Unit, lesson: str, guess: bool) -> list[dict]:
+    """The lesson's words and sets of pictures, each asked about at once."""
+    out = []
+    for x in _taught(unit, lesson):
+        if isinstance(x, Word):
+            out += _teach_word(ctx, unit, x, guess)
+            continue
+        out.append(_set_info(ctx, x))
+        pool = _set_pool(unit, x)
+        out += [_ask_picture(ctx, r, pool, heard=n != 1) for n, r in enumerate(ctx.rng.sample(x.rows, 3))]
+    return out
+
+
+def _words_lesson(ctx: Ctx, unit: Unit, part: int, guess: bool) -> list[dict]:
+    lesson = f"words{part}"
+    new = lesson_terms(unit, lesson)
+    guess = guess and unit.order >= GUESS_FROM
+    items = _teach(ctx, unit, lesson, guess)
     if part == 1:  # this unit's kanji come first: the words use them
         items = [_kanji_info(ctx, k) for k in unit.kanji] + items
-    drills = _word_drills(ctx, unit, new, typed=2, meaning=not guess)
+    drills = _word_drills(ctx, unit, new, typed=2, guessed=guess)
+    for again in _sets_again(ctx, unit, lesson):
+        drills.insert(ctx.rng.randrange(len(drills) - 1), again)
     if part == 2 and unit.kanji:  # and are checked once the words are known
         meanings = [k.meaning for k in unit.kanji] + [
             k.meaning for u in content.units(unit.lang, unit.variant) for k in u.kanji
@@ -295,11 +426,12 @@ def _words_lesson(ctx: Ctx, unit: Unit, part: int) -> list[dict]:
                 _en(k.meaning), [_en(m) for m in _pick(ctx, meanings, [k.meaning])],
             ))
     if part == 2:  # a quick look back at the first half
-        for w in ctx.rng.sample(unit.words[:half], min(3, half)):
+        first = lesson_terms(unit, "words1")
+        for w in ctx.rng.sample(first, min(3, len(first))):
             drills.insert(ctx.rng.randrange(len(drills) - 1), _choose(
                 ctx, "review", "Remember this one?", {**_t(ctx.lang, w.term), "audio": _speakable(w.term)},
-                _en(w.meaning), [_en(r.meaning) for r in choices.rivals(ctx, unit, w)],
-                term=w.term,
+                _meaning(_row(w)), [_meaning(r) for r in _wrong(ctx, unit, w)],
+                term=w.term, **_pic(w.pic),
             ))
     return items + drills
 
@@ -336,7 +468,8 @@ def build_sentence(ctx: Ctx, phrase: Phrase, pool: list[Phrase], skill="sentence
         "kind": "tiles",
         "skill": skill,
         "instruction": "Build the sentence",
-        "prompt": _en(phrase.en),
+        "prompt": {**_en(phrase.en), **_pic(phrase.pic)},
+        **_pic(phrase.pic),
         "tiles": tiles,
         "tile_ruby": {t: ruby[t] for t in set(tiles) if t in ruby},
         "answer": tokens,
@@ -351,7 +484,8 @@ def type_word(ctx: Ctx, w: Word) -> dict:
         "kind": "type",
         "skill": "recall",
         "instruction": _type_instruction(ctx.lang),
-        "prompt": _en(w.meaning),
+        "prompt": _meaning(_row(w)),
+        **_pic(w.pic),
         "accepted": accepted_words(ctx.lang, w),
         **_also(ctx.lang, w.other_forms),
         "answer_lang": ctx.lang,
@@ -359,25 +493,26 @@ def type_word(ctx: Ctx, w: Word) -> dict:
     }
 
 
-def _dictation(ctx: Ctx, text: str, en: str) -> dict:
+def _dictation(ctx: Ctx, text: str, en: str, pic: str = "") -> dict:
     return {
         "id": ctx.next_id("type"),
         "kind": "type",
         "skill": "listening",
         "instruction": "Type what you hear",
         "prompt": {"text": None, "lang": ctx.lang, "audio": text, "roma": None, "en": en},
+        **_pic(pic),
         "accepted": [text],
         "answer_lang": ctx.lang,
     }
 
 
-def _speak(ctx: Ctx, text: str, en: str) -> dict:
+def _speak(ctx: Ctx, text: str, en: str, pic: str = "") -> dict:
     return {
         "id": ctx.next_id("speak"),
         "kind": "speak",
         "skill": "speaking",
         "instruction": "Say it out loud",
-        "prompt": {**_t(ctx.lang, text), "audio": text, "en": en},
+        "prompt": {**_t(ctx.lang, text), "audio": text, "en": en, **_pic(pic)},
     }
 
 
@@ -405,7 +540,7 @@ def gap(ctx: Ctx, c: Cloze) -> dict:
         {**_gap_text(ctx.lang, c), "en": c.en},
         options[c.answer],
         [o for i, o in enumerate(options) if i != c.answer],
-        explain=c.explain,
+        explain=c.explain, **_pic(c.pic),
         full=_t(ctx.lang, c.sentence.replace("___", c.options[c.answer])),
     )
 
@@ -416,7 +551,7 @@ def listen_line(ctx: Ctx, line: Phrase | Line, ens: list[str], instruction: str)
         ctx, "listening", instruction,
         {"text": None, "lang": ctx.lang, "audio": line.text, "roma": None},
         _en(line.en), [_en(e) for e in _pick(ctx, ens, [line.en])],
-        full=_t(ctx.lang, line.text),
+        full=_t(ctx.lang, line.text), **_pic(line.pic),
     )
 
 
@@ -445,8 +580,11 @@ def _grammar_notes(ctx: Ctx, unit: Unit) -> list[dict]:
     return out
 
 
-def _grammar_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
-    out = _grammar_notes(ctx, unit)
+def _grammar_lesson(ctx: Ctx, unit: Unit, guess: bool) -> list[dict]:
+    out = [*_teach(ctx, unit, "grammar", guess and unit.order >= GUESS_FROM), *_grammar_notes(ctx, unit)]
+    again = [*(_pick_word(ctx, unit, w) for w in lesson_terms(unit, "grammar")), *_sets_again(ctx, unit, "grammar")]
+    ctx.rng.shuffle(again)
+    out += again
     for p in ctx.rng.sample(unit.phrases, min(2, len(unit.phrases))):
         out.append(build_sentence(ctx, p, unit.phrases))
     return out
@@ -460,7 +598,7 @@ def _phrases_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
     ctx.rng.shuffle(out)
     dictation = ctx.rng.sample(phrases, min(2, len(phrases)))
     for p in dictation:
-        out.append(_dictation(ctx, p.text, p.en))
+        out.append(_dictation(ctx, p.text, p.en, p.pic))
     rest = [p for p in phrases if p not in dictation] or phrases
     for p in ctx.rng.sample(rest, min(2, len(rest))):
         out.append({
@@ -468,13 +606,14 @@ def _phrases_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
             "kind": "type",
             "skill": "recall",
             "instruction": _type_instruction(ctx.lang),
-            "prompt": _en(p.en),
+            "prompt": {**_en(p.en), **_pic(p.pic)},
+            **_pic(p.pic),
             "accepted": [p.text, *p.accept],
             **_also(ctx.lang, p.other_forms),
             "answer_lang": ctx.lang,
         })
     for p in ctx.rng.sample(phrases, min(2, len(phrases))):
-        out.append(_speak(ctx, p.text, p.en))
+        out.append(_speak(ctx, p.text, p.en, p.pic))
     return out
 
 
@@ -500,14 +639,15 @@ def _dialogue_lesson(ctx: Ctx, unit: Unit) -> list[dict]:
             drills.append(_choose(
                 ctx, "reading", "What does this mean?",
                 {**_t(ctx.lang, line.text), "audio": line.text},
-                _en(line.en), [_en(e) for e in _pick(ctx, ens, [line.en])],
+                _en(line.en), [_en(e) for e in _pick(ctx, ens, [line.en])], **_pic(line.pic),
             ))
     out.extend(drills)
     # Answer for yourself: the reply lines become tiles and speaking practice.
     replies = [l for i, l in enumerate(lines) if i % 2 == 1] or list(lines)
     for line in replies[:2]:
-        out.append(build_sentence(ctx, Phrase(text=line.text, en=line.en, tokens=_line_tokens(ctx, line.text)), unit.phrases))
-    out.append(_speak(ctx, replies[0].text, replies[0].en))
+        said = Phrase(text=line.text, en=line.en, tokens=_line_tokens(ctx, line.text), pic=line.pic)
+        out.append(build_sentence(ctx, said, unit.phrases))
+    out.append(_speak(ctx, replies[0].text, replies[0].en, replies[0].pic))
     return out
 
 
@@ -576,8 +716,8 @@ def _hear_word(ctx: Ctx, unit: Unit, w: Word, instruction: str) -> dict:
     return _choose(
         ctx, "listening", instruction,
         {"text": None, "lang": ctx.lang, "audio": _speakable(w.term), "roma": None},
-        _en(w.meaning), [_en(r.meaning) for r in choices.rivals(ctx, unit, w)],
-        term=w.term, full=_t(ctx.lang, w.term),
+        _meaning(_row(w)), [_meaning(r) for r in _wrong(ctx, unit, w)],
+        term=w.term, full=_t(ctx.lang, w.term), **_pic(w.pic),
     )
 
 
@@ -617,9 +757,9 @@ def _bare(term: str) -> str:
     return (_article_free("es", term) or [term])[0].strip("¿?¡! ")
 
 
-def _episode_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
-    """Heard before it is read; then its words are guessed where they were met, and only the
-    ones the learner didn't know are taught and practised."""
+def _episode_lesson(ctx: Ctx, unit: Unit, scene: Scene, guess: bool) -> list[dict]:
+    """Heard before it is read; then its words are taught where they were met. Who came with some of the
+    language guesses them first, and is taught and asked only the ones they didn't know."""
     new = [w for t in scene.words for w in unit.words if w.term == t]
     marks = [(_bare(w.term), w.meaning, w.term) for w in new] + [(t, en, None) for t, en in scene.glossed]
     heard = _scene_info(ctx, scene)
@@ -632,17 +772,14 @@ def _episode_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
     out.append(read)
     for w in new:
         met = _in_scene(scene, w.term)
-        out.append({**_guess_word(ctx, unit, w, met), "enough": True})
-        out.append(_word_info(ctx, w, met))
+        first, then = _teach_word(ctx, unit, w, guess, met)
+        out += [{**first, "enough": True}, then] if guess else [first, then]
     if scene.grammar:
         out.extend(_grammar_notes(ctx, unit))
     drills = []
     for i, w in enumerate(new):
-        drills.append(_choose(
-            ctx, "recall", "Pick the word", _en(w.meaning),
-            _t(ctx.lang, w.term), [_t(ctx.lang, r.term) for r in choices.rivals(ctx, unit, w)], term=w.term,
-        ))
-        if i % 2 == 0:
+        drills.append(_pick_word(ctx, unit, w))
+        if guess and i % 2 == 0:  # the others heard it just after its card
             drills.append(_hear_word(ctx, unit, w, "What does this mean?"))
     ctx.rng.shuffle(drills)
     out.extend(drills)
@@ -750,11 +887,7 @@ def _scene_lesson(ctx: Ctx, unit: Unit, scene: Scene) -> list[dict]:
     if scene.grammar:
         out.extend(_grammar_notes(ctx, unit))
 
-    mixed = [_choose(
-        ctx, "recall", "Pick the word", _en(w.meaning),
-        _t(ctx.lang, w.term), [_t(ctx.lang, r.term) for r in choices.rivals(ctx, unit, w)],
-        term=w.term,
-    ) for w in new]
+    mixed = [_pick_word(ctx, unit, w) for w in new]
     mixed += [_hear_word(ctx, unit, w, "Remember this one?")
               for w in ctx.rng.sample(before, min(3 if new else 5, len(before)))]
     lines = [Phrase(text=l.text, en=l.en, tokens=_line_tokens(ctx, l.text)) for l in scene.lines]
@@ -813,25 +946,39 @@ def pictures(lang: str) -> dict[str, dict]:
             for v in reversed(vs) for s in content.stories(lang, v) for i, p in enumerate(s.panels)}
 
 
+@content.made_once
+def figures(lang: str) -> dict[str, str]:
+    """The picture of a number or a time that goes with a word or phrase, for its review card."""
+    vs = [v.code for v in lang_variants(lang)] or [None]
+    return {text: x.pic for v in vs for u in content.units(lang, v)
+            for x in (*u.words, *u.phrases) for text in [getattr(x, "term", None) or x.text] if x.pic}
+
+
 _BUILDERS = {
-    "words1": lambda ctx, u: _words_lesson(ctx, u, 1),
-    "words2": lambda ctx, u: _words_lesson(ctx, u, 2),
+    "words1": lambda ctx, u, guess: _words_lesson(ctx, u, 1, guess),
+    "words2": lambda ctx, u, guess: _words_lesson(ctx, u, 2, guess),
     "grammar": _grammar_lesson,
-    "phrases": _phrases_lesson,
-    "dialogue": _dialogue_lesson,
+    "phrases": lambda ctx, u, _guess: _phrases_lesson(ctx, u),
+    "dialogue": lambda ctx, u, _guess: _dialogue_lesson(ctx, u),
 }
 
 
-def unit_lesson(unit: Unit, lesson: str, seed: int = 0) -> list[dict]:
+def may_guess(unit_ids: set[str], lang: str) -> bool:
+    """Did they know the first units before they came? `unit_ids`: what they were placed past."""
+    return {u.id for u in content.units(lang) if u.order < GUESS_FROM} <= unit_ids
+
+
+def unit_lesson(unit: Unit, lesson: str, seed: int = 0, guess: bool = False) -> list[dict]:
+    """`guess`: from unit 5 on, its words are guessed before they are taught (see may_guess)."""
     if lesson not in _BUILDERS:
         raise KeyError(lesson)
     ctx = Ctx(unit.lang, random.Random(f"{unit.id}:{lesson}:{seed}"))
     scene = _scene_of(unit, lesson)
     if unit.less_help:
-        items = _episode_lesson(ctx, unit, scene) if scene else (
+        items = _episode_lesson(ctx, unit, scene, guess) if scene else (
             _retell_lesson if lesson == "phrases" else _mission_lesson)(ctx, unit)
     else:
-        items = _scene_lesson(ctx, unit, scene) if scene else _BUILDERS[lesson](ctx, unit)
+        items = _scene_lesson(ctx, unit, scene) if scene else _BUILDERS[lesson](ctx, unit, guess)
     _give_voices(items, unit)
     return items
 
@@ -856,7 +1003,8 @@ def _give_voices(items: list[dict], unit: Unit) -> None:
         if item.get("cue"):
             continue
         info = item.get("info", {})
-        texts = [item.get("prompt"), item.get("full"), *item.get("choices", []), *info.get("examples", [])]
+        texts = [item.get("prompt"), item.get("full"), *item.get("choices", []), *info.get("examples", []),
+                 *info.get("rows", [])]
         for t in texts:
             said = t and "voice" not in t and (t.get("audio") or (t["lang"] == unit.lang and t.get("text")))
             if said:
@@ -908,6 +1056,8 @@ def lesson_terms(unit: Unit, lesson: str) -> list[Word]:
     scene = _scene_of(unit, lesson)
     if scene:
         return [w for w in unit.words if w.term in scene.words]
+    if unit.words[0].lesson:
+        return [w for w in unit.words if w.lesson == lesson]
     half = (len(unit.words) + 1) // 2
     if lesson == "words1":
         return list(unit.words[:half])
@@ -1052,6 +1202,7 @@ def course_texts(lang: str) -> frozenset[str]:
     for u in (u for v in variants for u in content.units(lang, v)):
         for w in u.words:
             out.update({_speakable(w.term), w.example})
+        out.update(r.text for s in u.sets for r in s.rows)
         for g in u.grammar:
             out.update(t for t, _ in g.examples)
         for p in u.phrases:

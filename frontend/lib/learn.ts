@@ -110,15 +110,26 @@ export function autoPlay(lang: string, text: string, how: Said = {}): void {
   if (soundOn()) play(lang, text, how);
 }
 
-/** Several lines one after the other; stops when anything else plays. */
-export async function autoPlayAll(lang: string, lines: { text: string; voice?: Voice; by?: Voice }[]): Promise<void> {
-  if (!soundOn()) return;
-  for (const l of lines) {
-    if (!(await playThrough(lang, l.text, { voice: l.voice, by: l.by }))) return;
+type Line = { text: string; voice?: Voice; by?: Voice };
+let round = 0; // the last set of lines begun
+
+/** Several lines one after the other; stops when anything else plays. `onLine` hears which one is being said,
+ * and -1 once it's over or was stopped (unless it was begun again). */
+export async function playAll(lang: string, lines: Line[], onLine?: (i: number) => void): Promise<void> {
+  const me = ++round;
+  for (const [i, l] of lines.entries()) {
+    onLine?.(i);
+    if (!(await playThrough(lang, l.text, { voice: l.voice, by: l.by }))) break;
     const mine = turn;
     await new Promise((r) => setTimeout(r, 350));
-    if (turn !== mine) return;
+    if (turn !== mine) break;
   }
+  if (me === round) onLine?.(-1);
+}
+
+/** The same without a tap: only while the lesson's sound is on. */
+export async function autoPlayAll(lang: string, lines: Line[], onLine?: (i: number) => void): Promise<void> {
+  if (soundOn()) await playAll(lang, lines, onLine);
 }
 
 export function stopAudio(): void {

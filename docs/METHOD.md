@@ -23,7 +23,7 @@ situation*. Each stage takes one kind of help away.
 | | 1. With help (units 1–4) | 2. Less help (5–10) | 3. On your own (11–22) |
 |---|---|---|---|
 | Story | short scene, line by line | 1-minute episode, heard first without text | 2-minute episode at natural speed |
-| New words | taught one at a time | met in the episode; tap the ones you need | guessed first, then checked |
+| New words | taught one at a time | met in the episode; tap the ones you need | guessed first, then checked, by who came with some of the language; else shown first |
 | Drills | every new word | only words you missed or tapped | none in the lesson; Review carries them |
 | Questions | in English | in simple Spanish or Japanese | in the language, about why, not only what |
 | Speaking | say it, then answer from memory | answer, then retell the episode in 3 sentences | a mission with a surprise in it |
@@ -37,7 +37,9 @@ situation*. Each stage takes one kind of help away.
 3. **Old words come back in new episodes.** A test checks that each episode reuses words from earlier units.
 4. **Every unit ends in a mission:** order the meal, find the flat, calm the neighbour. Something goes wrong
    (no table, wrong bus). This works without AI: a few branches, each with accepted answers.
-5. **Tell the same story again, faster.** Retelling something with less time each round helps fluency.
+5. **Show it before asking it.** What a picture can show (a number, a time) is learned from the picture, in small steps, and
+   the same picture comes back after every answer and on the review card, as a reminder.
+6. **Tell the same story again, faster.** Retelling something with less time each round helps fluency.
 
 ## Funny, with a drama under it
 **Does comedy get in the way of learning? No, if the joke is in the situation.** A learner who laughs has understood, and we didn't have to test it.
@@ -66,8 +68,9 @@ Faces help: a story picture can set `mood` for the speaker (shock, angry, tired,
 
 ## Build it in this order
 1. **Done: stop drilling known words** (rule 1). Two different right answers and the picking questions for a word stop; a
-   few are still typed from memory. From unit 5, a word is guessed in a sentence before it is taught: a right guess drops
-   its card, a wrong one opens it and isn't a mistake. Measured on Spanish unit 8, first lesson: 14 steps for someone
+   few are still typed from memory. From unit 5, **who was placed past units 1 to 4** guesses a word in a sentence before it is taught: a right guess drops
+   its card, a wrong one opens it and isn't a mistake. Everyone else sees the card first and is asked by ear right after it (since 1 Jan 2027: for testers
+   who knew nothing, guessing was almost a waste of time). Measured on Spanish unit 8, first lesson: 14 steps for someone
    who knows the words, 23 for someone who knows none. Since 1 Jan 2027 the wrong answers are of the same kind as the right
    one ("I want" beside "I have" and "you are", not beside coffee and tea), and the card of a verb says which form it is,
    what the formal one is and which unit covers the rest. Testers found the old choices too easy and the forms unexplained.

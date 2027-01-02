@@ -7,12 +7,16 @@ can_do = "Count to 100, tell the time and ask when something happens"
 
 [[words]]
 term = "diez"
+pic = "10"
+lesson = "words1"
 meaning = "ten"
 example = "Mi hijo tiene diez años."
 example_en = "My son is ten years old."
 
 [[words]]
 term = "doce"
+pic = "12"
+lesson = "words1"
 meaning = "twelve"
 example = "El pan cuesta doce pesos."
 example_en = "The bread is twelve pesos."
@@ -20,12 +24,16 @@ es_ES = { example = "Tengo doce euros.", example_en = "I have twelve euros." }
 
 [[words]]
 term = "quince"
+pic = "15"
+lesson = "words1"
 meaning = "fifteen"
 example = "Mi hermana tiene quince años."
 example_en = "My sister is fifteen."
 
 [[words]]
 term = "veinte"
+pic = "20"
+lesson = "words1"
 meaning = "twenty"
 example = "Son veinte pesos, por favor."
 example_en = "That's twenty pesos, please."
@@ -33,6 +41,8 @@ es_ES = { example = "Son veinte euros, por favor.", example_en = "That's twenty 
 
 [[words]]
 term = "cincuenta"
+pic = "50"
+lesson = "grammar"
 meaning = "fifty"
 example = "El té cuesta cincuenta pesos."
 example_en = "The tea is fifty pesos."
@@ -40,6 +50,8 @@ es_ES = { example = "Tengo cincuenta euros.", example_en = "I have fifty euros."
 
 [[words]]
 term = "cien"
+pic = "100"
+lesson = "grammar"
 meaning = "one hundred"
 example = "Tengo cien pesos."
 example_en = "I have a hundred pesos."
@@ -47,6 +59,8 @@ es_ES = { example = "Tengo cien euros.", example_en = "I have a hundred euros." 
 
 [[words]]
 term = "¿qué hora es?"
+pic = "?"
+lesson = "words2"
 meaning = "what time is it?"
 accept = ["¿qué horas son?", "¿qué hora tienes?"]
 example = "—¿Qué hora es? —Es la una."
@@ -54,34 +68,105 @@ example_en = "—What time is it? —It's one o'clock."
 form = "*Es* is the *it* form of *ser*. In the answer it becomes *son* from two o'clock on, later in this unit."
 
 [[words]]
-term = "¿a qué hora?"
-meaning = "at what time?"
-example = "¿A qué hora es la clase?"
-example_en = "What time is the class?"
-
-[[words]]
 term = "y media"
+pic = "2:30"
+lesson = "words2"
 meaning = "half past"
 example = "Son las dos y media."
 example_en = "It's half past two."
 
 [[words]]
 term = "y cuarto"
+pic = "8:15"
+lesson = "words2"
 meaning = "quarter past"
 example = "Son las ocho y cuarto."
 example_en = "It's quarter past eight."
 
 [[words]]
 term = "de la mañana"
+pic = "7:00 morning"
+lesson = "words2"
 meaning = "in the morning (with times)"
 example = "Son las siete de la mañana."
 example_en = "It's seven in the morning."
 
 [[words]]
 term = "de la tarde"
+pic = "5:00 afternoon"
+lesson = "words2"
 meaning = "in the afternoon (with times)"
 example = "La clase es a las cinco de la tarde."
 example_en = "The class is at five in the afternoon."
+
+[[words]]
+term = "¿a qué hora?"
+lesson = "words2"
+meaning = "at what time?"
+example = "¿A qué hora es la clase?"
+example_en = "What time is the class?"
+
+# What the words above stand on, seen and heard before them (the owner's testers, 1 Jan 2027).
+[[sets]]
+lesson = "words1"
+before = "diez"
+title = "Count from 1 to 5"
+rows = [
+  { text = "uno", en = "one", pic = "1" },
+  { text = "dos", en = "two", pic = "2" },
+  { text = "tres", en = "three", pic = "3" },
+  { text = "cuatro", en = "four", pic = "4" },
+  { text = "cinco", en = "five", pic = "5" },
+]
+
+[[sets]]
+lesson = "words1"
+before = "diez"
+title = "And from 6 to 9"
+rows = [
+  { text = "seis", en = "six", pic = "6" },
+  { text = "siete", en = "seven", pic = "7" },
+  { text = "ocho", en = "eight", pic = "8" },
+  { text = "nueve", en = "nine", pic = "9" },
+]
+
+[[sets]]
+lesson = "words2"
+before = "y media"
+title = "On the hour"
+note = "One o'clock is *Es la una*. From two o'clock on it's *Son las*."
+rows = [
+  { text = "Es la una.", en = "It's one o'clock.", pic = "1:00" },
+  { text = "Son las dos.", en = "It's two o'clock.", pic = "2:00" },
+  { text = "Son las cinco.", en = "It's five o'clock.", pic = "5:00" },
+  { text = "Son las ocho.", en = "It's eight o'clock.", pic = "8:00" },
+]
+
+[[sets]]
+lesson = "grammar"
+before = "cincuenta"
+title = "From 11 to 15"
+note = "These have names of their own."
+rows = [
+  { text = "once", en = "eleven", pic = "11" },
+  { text = "doce", en = "twelve", pic = "12" },
+  { text = "trece", en = "thirteen", pic = "13" },
+  { text = "catorce", en = "fourteen", pic = "14" },
+  { text = "quince", en = "fifteen", pic = "15" },
+]
+
+[[sets]]
+lesson = "grammar"
+title = "Count in tens"
+note = "Many begin like a number you know: *cuatro*, *cuarenta*; *ocho*, *ochenta*."
+rows = [
+  { text = "treinta", en = "thirty", pic = "30" },
+  { text = "cuarenta", en = "forty", pic = "40" },
+  { text = "sesenta", en = "sixty", pic = "60" },
+  { text = "setenta", en = "seventy", pic = "70" },
+  { text = "ochenta", en = "eighty", pic = "80" },
+  { text = "noventa", en = "ninety", pic = "90" },
+]
 
 [[grammar]]
 title = "Numbers 0-100"
@@ -101,6 +186,7 @@ es_ES = { examples = [["Tengo veinticinco años.", "I'm twenty-five years old."]
 
 [[grammar.practice]]
 sentence = "Diez más cinco son ___."
+pic = "15"
 options = ["quince", "cinco", "cincuenta"]
 answer = 0
 en = "Ten plus five is fifteen."
@@ -108,6 +194,7 @@ explain = "10 + 5 = 15 → quince."
 
 [[grammar.practice]]
 sentence = "Mi padre tiene cuarenta ___ dos años."
+pic = "42"
 options = ["y", "con", "de"]
 answer = 0
 en = "My father is forty-two."
@@ -115,6 +202,7 @@ explain = "From 31 on, tens and units are joined with y."
 
 [[grammar.practice]]
 sentence = "Son ___ pesos, por favor."
+pic = "100"
 options = ["cien", "ciento"]
 answer = 0
 en = "That's a hundred pesos, please."
@@ -137,6 +225,7 @@ examples = [
 
 [[grammar.practice]]
 sentence = "___ las cuatro y cuarto."
+pic = "4:15"
 options = ["Son", "Es"]
 answer = 0
 en = "It's quarter past four."
@@ -144,6 +233,7 @@ explain = "Any hour except one → son las."
 
 [[grammar.practice]]
 sentence = "Es ___ una de la tarde."
+pic = "1:00 afternoon"
 options = ["la", "las"]
 answer = 0
 en = "It's one in the afternoon."
@@ -151,6 +241,7 @@ explain = "One o'clock is singular: es la una."
 
 [[grammar.practice]]
 sentence = "La clase es ___ las siete."
+pic = "7:00"
 options = ["a", "en", "de"]
 answer = 0
 en = "The class is at seven."
@@ -163,6 +254,7 @@ accept = ["¿Qué horas son?"]
 
 [[phrases]]
 text = "Son las tres y media."
+pic = "3:30"
 en = "It's half past three."
 accept = ["Son las tres y treinta."]
 
@@ -172,10 +264,12 @@ en = "What time is the class?"
 
 [[phrases]]
 text = "Es la una de la tarde."
+pic = "1:00 afternoon"
 en = "It's one in the afternoon."
 
 [[phrases]]
 text = "Tengo veinte años."
+pic = "20"
 en = "I'm twenty years old."
 accept = ["Yo tengo veinte años."]
 
@@ -187,6 +281,7 @@ en = "Hi, Luis. What time is it?"
 [[dialogue]]
 speaker = "Luis"
 text = "Son las diez y cuarto."
+pic = "10:15"
 en = "It's quarter past ten."
 
 [[dialogue]]
@@ -197,4 +292,5 @@ en = "Thanks. What time is the class?"
 [[dialogue]]
 speaker = "Luis"
 text = "Es a las once y media."
+pic = "11:30"
 en = "It's at half past eleven."

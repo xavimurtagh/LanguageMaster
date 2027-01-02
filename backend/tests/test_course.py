@@ -373,10 +373,20 @@ def test_scene_lessons_listen_first_speak_early_and_end_in_conversation(unit):
 EPISODES = [u for u in ALL_UNITS if u.less_help]
 
 
+def _each_word_is_taught_before_it_is_asked(items, terms, guess):
+    for term in terms:
+        mine = [i for i in items if i.get("term") == term]
+        card = next(i for i in mine if i["kind"] == "info")
+        assert mine.index(card) == (1 if guess else 0), term
+        after = items[items.index(card) + 1]
+        assert guess or (after["term"] == term and after["kind"] == "choose"), term  # asked at once, one by one
+
+
 @pytest.mark.parametrize("unit", EPISODES, ids=_uid)
-def test_an_episode_is_heard_then_read_then_guessed(unit):
+@pytest.mark.parametrize("guess", [True, False])
+def test_an_episode_is_heard_then_read_then_its_words_come(unit, guess):
     for scene in unit.scenes:
-        items = exercises.unit_lesson(unit, scene.lesson)
+        items = exercises.unit_lesson(unit, scene.lesson, guess=guess)
         assert items[0]["info"]["listen"]
         reading = next(n for n, i in enumerate(items) if i.get("info", {}).get("read"))
         checks = items[1:reading]
@@ -388,7 +398,9 @@ def test_an_episode_is_heard_then_read_then_guessed(unit):
         for t, _en in scene.glossed:  # and so can every word that isn't taught
             assert any(p["t"].lower() == t.lower() for l in lines for p in l["parts"]) or t in ("quieres", "quién"), t
         guesses = [i for i in items if i.get("guess")]
-        assert {g["term"] for g in guesses} == set(scene.words) and all(g["enough"] for g in guesses)
+        assert {g["term"] for g in guesses} == (set(scene.words) if guess else set())
+        assert all(g["enough"] for g in guesses)
+        _each_word_is_taught_before_it_is_asked(items, set(scene.words), guess)
         assert [i["kind"] for i in items[-len(scene.exchange):]] == ["speak"] * len(scene.exchange)
         in_language = [i for i in items if i["kind"] == "speak" and "cue" in i]
         assert len(in_language) >= 2
@@ -902,11 +914,38 @@ def test_mount_fuji_typed_in_kanji():
     assert check("ja", "富士山に のぼりたいです", ["ふじさんに のぼりたいです。"])["verdict"] == "correct"
 
 
+def test_who_started_from_nothing_never_guesses():
+    """They would only be picking at random (the owner's testers, 1 Jan 2027)."""
+    for u in ALL_UNITS:
+        for lesson in exercises.LESSON_IDS:
+            items = exercises.unit_lesson(u, lesson)
+            assert not any(i.get("guess") for i in items), (u.id, lesson)
+            if not u.scenes:
+                _each_word_is_taught_before_it_is_asked(items, {w.term for w in exercises.lesson_terms(u, lesson)}, False)
+
+
+def test_only_who_was_placed_past_the_first_units_guesses(client, monkeypatch):
+    monkeypatch.setattr(main_module.settings, "paywall", False)
+
+    def guesses(unit="es-08"):
+        return sum(bool(i.get("guess")) for i in client.get(f"/api/learn/lesson/{unit}/words1").json()["items"])
+
+    def placed(n):
+        known = [f"es-0{i}" for i in range(1, n + 1)]
+        assert client.put("/api/learn/known", json={"lang": "es", "known": known}).status_code == 200
+
+    assert guesses() == 0
+    placed(3)
+    assert guesses() == 0  # a few words of hello don't make a guess worth it
+    placed(4)
+    assert guesses() > 3 and guesses("es-05") > 3
+
+
 def test_later_words_are_guessed_before_they_are_taught():
     for lang in ("es", "ja"):
         for u in content.units(lang):
             for part in ("words1", "words2"):
-                items = exercises.unit_lesson(u, part)
+                items = exercises.unit_lesson(u, part, guess=True)
                 guesses = [i for i in items if i.get("guess")]
                 if u.less_help:
                     continue  # an episode: tested above
