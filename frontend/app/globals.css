@@ -764,7 +764,7 @@ a.button {
 .player .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; }
 .player .choice {
   overflow-wrap: anywhere;
-  display: flex; align-items: center; gap: 0.8rem; min-height: 56px; padding: 0.7rem 0.9rem;
+  display: flex; align-items: center; gap: min(0.8rem, 4vw); min-height: 56px; padding: 0.7rem min(0.9rem, 4.5vw); /* vw: room for the words when the text is large */
   font-size: 1.1rem; text-align: left; background: var(--card);
 }
 .player .choice:disabled { opacity: 1; cursor: default; }
@@ -819,6 +819,7 @@ a.button {
 .choice-mark { margin-left: auto; display: inline-flex; }
 .choice.right .choice-mark { color: var(--ok); }
 .choice.wrong .choice-mark { color: var(--bad-ink); }
+@media (max-width: 340px) { .choice:has(.choice-mark) .choice-key { display: none; } } /* room for the mark beside a long word in large text */
 .tile-answer { min-height: 3.6rem; border-bottom: 2px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.45rem; padding-bottom: 0.6rem; margin-bottom: 1.1rem; align-items: center; }
 .tile-bank { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 1rem; }
 .tile { font-size: 1.15rem; min-height: 48px; padding: 0.45rem 0.85rem; background: var(--card); }

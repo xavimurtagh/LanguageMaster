@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import ListenEnd from "@/components/ListenEnd";
 import RubyText from "@/components/RubyText";
@@ -59,7 +59,8 @@ export default function Listen({ round: given, lang, onMore }: { round: ListenRo
   const send = useMemo(() => heardLog(lang), [lang]);
   const mainRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // before anything shows: the other speed was marked for a moment
     try {
       const chosen = localStorage.getItem(SPEED_KEY);
       if (chosen) setSlower(chosen === "1");

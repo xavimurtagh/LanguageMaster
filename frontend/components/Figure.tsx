@@ -1,5 +1,5 @@
 /** The picture of a number (the numeral and that many dots, in rows) or of a time (a clock face, with the sun
- * or the moon if it says which part of the day). `pic` is written in the course: "12", "2:30", "7:00 morning",
+ * or the moon if it says which part of the day). `pic` is written in the course: "12", "350", "2:30", "7:00 morning",
  * or "?" for a clock without hands. What it shows is always written beside it too, so it is hidden from screen
  * readers, unless it stands alone (`label`). */
 export default function Figure({ pic, size = "m", label }: { pic: string; size?: "s" | "m" | "l"; label?: string }) {
@@ -7,11 +7,11 @@ export default function Figure({ pic, size = "m", label }: { pic: string; size?:
   const clock = pic === "?" || pic.includes(":");
   return (
     <span className={`figure ${size}`} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
-      {clock ? <Clock time={time} /> : <Dots n={Number(pic)} />}
+      {clock ? <Clock time={time} /> : Number(pic) > 100 ? <Blocks n={Number(pic)} /> : <Dots n={Number(pic)} />}
       {pic !== "?" && (
         <span className="figure-says">
           {part && <Sky part={part} />}
-          {time}
+          {clock ? time : Number(pic).toLocaleString("en")}
         </span>
       )}
     </span>
@@ -30,6 +30,25 @@ function Dots({ n }: { n: number }) {
         const at = i % wide;
         return <circle key={i} cx={(at + 0.5) * step + (wide === 10 && at > 4 ? 4 : 0)} cy={(Math.floor(i / wide) + 0.5) * step} r={step * 0.38} />;
       })}
+    </svg>
+  );
+}
+
+/** A square is a hundred and a bar is ten: 350 is three squares and five bars. Ten squares in a row from 1,000 on. */
+function Blocks({ n }: { n: number }) {
+  const squares = Math.floor(n / 100);
+  const bars = (n % 100) / 10;
+  const wide = squares >= 10 ? (squares > 10 ? 10 : 5) : Math.min(squares, 5);
+  const rows = Math.ceil(squares / wide);
+  const across = wide * 24 + (bars ? 4 + bars * 6 : 0);
+  return (
+    <svg className="figure-dots" viewBox={`0 0 ${across} ${rows * 24}`} style={{ width: `calc(var(--fig) * ${Math.min(1.3, across / 100)})` }}>
+      {Array.from({ length: squares }, (_, i) => (
+        <rect key={i} x={(i % wide) * 24 + 1} y={Math.floor(i / wide) * 24 + 1} width="22" height="22" rx="2" />
+      ))}
+      {Array.from({ length: bars }, (_, i) => (
+        <rect key={`b${i}`} x={wide * 24 + 4 + i * 6} y="1" width="4" height="22" rx="1" />
+      ))}
     </svg>
   );
 }

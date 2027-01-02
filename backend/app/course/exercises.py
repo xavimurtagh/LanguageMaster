@@ -201,8 +201,10 @@ def _wrong(ctx: Ctx, unit: Unit, w: Word) -> list[Row]:
     sort = _sort(w.pic)
     if sort is None:
         return [Row(text=r.term, en=r.meaning, pic="") for r in choices.rivals(ctx, unit, w)]
-    pool = (_numbers_met(unit, w.lesson or "words1", w.term) if sort == "number" else
-            [_row(x) for x in unit.words if _sort(x.pic) == sort])
+    pool = [_row(x) for x in unit.words if _sort(x.pic) == sort]
+    if sort == "number":
+        met = _numbers_met(unit, w.lesson or "words1", w.term)
+        pool = met if len(met) > 3 else pool  # the first ones have too few before them
     return _three(ctx, _row(w), pool, close=sort == "number")
 
 
@@ -226,7 +228,8 @@ def _set_info(ctx: Ctx, s: PictureSet) -> dict:
         "kind": "info",
         "skill": "intro",
         "info": {"type": "pictures", "title": s.title, "note": s.note or None,
-                 "rows": [{**_t(ctx.lang, r.text), "en": r.en, "pic": r.pic} for r in s.rows]},
+                 "rows": [{**_t(ctx.lang, r.text), "en": r.en, "pic": r.pic, **({"kanji": r.kanji} if r.kanji else {})}
+                          for r in s.rows]},
     }
 
 
@@ -393,10 +396,15 @@ def _teach_word(ctx: Ctx, unit: Unit, w: Word, guess: bool, example: tuple[str, 
 
 
 def _teach(ctx: Ctx, unit: Unit, lesson: str, guess: bool) -> list[dict]:
-    """The lesson's words and sets of pictures, each asked about at once."""
+    """The lesson's words and sets of pictures, each asked about at once. The unit's kanji come before the
+    first word, which may use them: but not the ones a set has shown."""
     out = []
+    shown = {k for s in unit.sets if s.lesson == lesson for r in s.rows for k in r.kanji}
+    kanji = [k for k in unit.kanji if k.char not in shown] if lesson == "words1" else []
     for x in _taught(unit, lesson):
         if isinstance(x, Word):
+            out += [_kanji_info(ctx, k) for k in kanji]
+            kanji = []
             out += _teach_word(ctx, unit, x, guess)
             continue
         out.append(_set_info(ctx, x))
@@ -410,8 +418,6 @@ def _words_lesson(ctx: Ctx, unit: Unit, part: int, guess: bool) -> list[dict]:
     new = lesson_terms(unit, lesson)
     guess = guess and unit.order >= GUESS_FROM
     items = _teach(ctx, unit, lesson, guess)
-    if part == 1:  # this unit's kanji come first: the words use them
-        items = [_kanji_info(ctx, k) for k in unit.kanji] + items
     drills = _word_drills(ctx, unit, new, typed=2, guessed=guess)
     for again in _sets_again(ctx, unit, lesson):
         drills.insert(ctx.rng.randrange(len(drills) - 1), again)

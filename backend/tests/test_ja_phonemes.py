@@ -20,6 +20,8 @@ KOKORO_JA_SYMBOLS = set("abdefhijkmnoprstuvwzɕɡɨɯɲɴɸɾʔʥʦʨʣʲβçŋ�
         ("日本へ", "ɲihoɴ e"),  # override: にほん, not にっぽん
         ("日本人です", "ɲihoɲʥiɴ desɨ"),
         ("三本", "saɴ boɴ"),
+        ("八百", "haʔpʲakɯ"),  # not やお, as in 八百屋
+        ("八百屋", "jaoja"),
         ("一分", "iʔpɯɴ"),
         ("お母さん", "okaːsaɴ"),
         ("これは いちまん円です。", "koɾe βa iʨi maɴeɴ desɨ."),  # not まる, "circle"

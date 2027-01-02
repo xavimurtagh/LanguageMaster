@@ -127,7 +127,10 @@ function InfoCard({ item, lang, showRoma, guessed, saying, onSaying, onHeard, on
           {info.rows.map((r, i) => (
             <button key={r.text} className={i === saying ? "now" : undefined} onClick={() => play(lang, r.text ?? "", { voice: r.voice, by: r.by })}>
               <Figure pic={r.pic} />
-              <b lang={lang}>{r.text}</b>
+              <b>
+                <Target t={r} showRoma={showRoma} />
+              </b>
+              {r.kanji && <span lang={lang}>{r.kanji}</span>}
               <small>{r.en}</small>
             </button>
           ))}
