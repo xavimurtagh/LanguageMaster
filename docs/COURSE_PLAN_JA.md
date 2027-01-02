@@ -13,7 +13,7 @@ The plan itself is data: `backend/drafts/ja/plan/` (its README says how to use i
 | Units | 14 | 40 more, to unit 54: words, grammar, phrases, episode, mission, culture note |
 | Words | 168 | 2,550 in all: 672 in units, 1,710 in 76 word packs |
 | Kanji | 65 | 625 in all |
-| Picture stories | 10 | 11 written and waiting, 20 more as ideas with a twist |
+| Picture stories | 17 | 4 written and waiting, 20 more as ideas with a twist |
 
 - 1,120 words and 265 kanji by the end of A2 (unit 30); 2,550 and 625 by the end of unit 54.
 - 625 kanji is about the size often given for the N3 exam ([unofficial](https://nihondex.com/learn/kanji/jlpt)); our words fall short of it.
@@ -49,7 +49,7 @@ The plan itself is data: `backend/drafts/ja/plan/` (its README says how to use i
 ## Spoken Japanese (2 Jan 2027)
 The phrase cards sound like people; the units and stories sounded like a textbook. What was missing is small: *ね* and *よ* at the end of a line, *えっと* and *あ、*
 before it, the sentence left open (*ちょっと…*), the answers everyone gives (*いえいえ*, *だいじょうぶです*), and no *です* to your own mother.
-- **Seven stories teach it, each around one such habit**, ja-s35 to ja-s41 in `backend/drafts/ja/stories`: *だいじょうぶです* at the register, *ちょっと そこまで* to a neighbor,
+- **Seven stories teach it, each around one such habit**, ja-s35 to ja-s41, in the course since 2 Jan 2027: *だいじょうぶです* at the register, *ちょっと そこまで* to a neighbor,
   *いえいえ* to a compliment, *ちょっと…* for no, *おつかれさまです* at work, *食べちゃった* among friends, and the weather when there is nothing to say.
 - **Open: *ね* and *よ* are in no unit, live or planned**, though hardly a sentence is said without them. Proposal: a grammar note of their own in unit 7, and from there
   on in the dialogues. Ask the owner first; it changes what is taught.
