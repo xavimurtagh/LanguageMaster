@@ -196,7 +196,8 @@ write what you would say. Please say which country you're from.
 | ¿Pagada? ¿Por quién? | Lucía: Paid? By whom? | |
 | Por un hombre. Se llama Mateo. | Eva: By a man. His name is Mateo. | |
 | ¿Mateo? ¡Mi hermano se llama Mateo! | Ana: Mateo? My brother's name is Mateo! | |
-| ¡Hola, hermana! ¿Qué tal? | Mateo: Hi, sis! How's it going? | |
+| ¿Tu hermano? ¡Está aquí! | Eva: Your brother? He's here! | |
+| ¡Sorpresa, hermanita! | Mateo: Surprise, little sis! | |
 | ¿Cuánto cuesta el pan hoy? Nada / Un poco / Un café | Question: How much is the bread today? | |
 | ¿Quién es Mateo? El hermano de Ana / El hermano de Eva / El padre de Ana | Question: Who is Mateo? | |
 | ¿Qué tal el pan? ¿Está bueno? | Eva: How's the bread? Is it good? | |

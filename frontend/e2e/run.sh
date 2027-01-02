@@ -9,8 +9,8 @@ rm -rf "$out"; mkdir -p "$out"; pids=()
 for port in 8765 8766 8767 8768; do
   if curl -s -o /dev/null "localhost:$port/"; then echo "Port $port is in use: stop that server first."; exit 1; fi
 done
-start() { # port, Kai on, paywall on, drafts on
-  env LM_PROVIDERS=mock LM_KAI=$2 LM_PAYWALL=$3 LM_FAIR_USE=false LM_DRAFTS=${4:-false} LM_FRONTEND_DIR=../frontend/out \
+start() { # port, Kai on, paywall on, drafts and trials on
+  env LM_PROVIDERS=mock LM_KAI=$2 LM_PAYWALL=$3 LM_FAIR_USE=false LM_DRAFTS=${4:-false} LM_NATURAL=${4:-false} LM_FRONTEND_DIR=../frontend/out \
     LM_DB_PATH="$out/$1.db" LM_MEDIA_DIR="$out/media" LM_AUDIO_CACHE_DIR="$out/audio" \
     .venv/bin/uvicorn app.main:app --port "$1" >"$out/server-$1.log" 2>&1 & pids+=($!)
 }
@@ -20,14 +20,14 @@ for port in 8765 8766 8767 8768; do
   for _ in $(seq 60); do curl -sf -o /dev/null "localhost:$port/api/health" && break; sleep 0.5; done
 done
 run() {
-  case $1 in notes | place2) port=8766 ;; known | trip2 | grammar | numbers | offline | typed) port=8767 ;; book | sounds) port=8768 ;; *) port=8765 ;; esac
+  case $1 in notes | place2) port=8766 ;; known | trip2 | grammar | numbers | offline | typed) port=8767 ;; book | sounds | natural) port=8768 ;; *) port=8765 ;; esac
   # the two oldest scripts take only the folder
   case $1 in unit1 | player) set -- "$1" "$out" ;; *) set -- "$1" "http://localhost:$port" "$out" ;; esac
   timeout 180 node "$here/$1.js" "${@:2}" >"$out/$1.txt" 2>&1; code=$?
   echo "$1: exit $code, $(grep -c PASS "$out/$1.txt") passed, $(grep -c FAIL "$out/$1.txt") failed"
   grep FAIL "$out/$1.txt" | head -5; [ $code = 0 ] && ! grep -q FAIL "$out/$1.txt" || touch "$out/failed"
 }
-all=(look done edge st unit1 player notes tap place goal gift known anki trip2 place2 now episode then phrases review listen book grammar sounds phone mic skip numbers offline typed)
+all=(look done edge st unit1 player notes tap place goal gift known anki trip2 place2 now episode then phrases review listen book grammar sounds phone mic skip natural numbers offline typed)
 names=("${@:-${all[@]}}"); [ $# = 0 ] && names=("${all[@]}")
 for ((i = 0; i < ${#names[@]}; i += 6)); do
   tests=(); for n in "${names[@]:i:6}"; do run "$n" & tests+=($!); done; wait "${tests[@]}"

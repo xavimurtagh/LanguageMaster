@@ -625,7 +625,7 @@ export function SceneCard({
     for (let i = 0; i < all; i++) {
       setAt(i);
       if (!scene.listen) setSeen((n) => Math.max(n, i + 1));
-      const heard = await playThrough(lang, scene.lines[i].text ?? "", { voice: scene.lines[i].voice });
+      const heard = await playThrough(lang, scene.lines[i].text ?? "", { voice: scene.lines[i].voice, fast: scene.lines[i].fast });
       if (run.current !== mine) return;
       await wait(heard ? 350 : 1500); // without sound, leave time to read
       if (run.current !== mine) return;
@@ -651,7 +651,7 @@ export function SceneCard({
     <div className="scene">
       <h3>{scene.title}</h3>
       <SceneArt picture={pictureAt(scene, at ?? Math.max(0, seen - 1))} talking={at !== null} />
-      <p>{scene.read ? "Now read it. Tap a marked word if you don't know it." : scene.setting}</p>
+      <p>{scene.read ? scene.natural ? "Now read it. Tap a marked word to see what it does." : "Now read it. Tap a marked word if you don't know it." : scene.setting}</p>
       {scene.listen && !heard && seen === 0 && <p className="dim">Listen first. The text comes later.</p>}
       {scene.glossed.map((g) => (
         <p key={g.text} className="scene-gloss">
@@ -677,7 +677,8 @@ export function SceneCard({
                               setAsked(new Set(asked).add(`${i}:${k}`));
                               onHelp(i);
                               if (p.term) onAsk(p.term);
-                              play(lang, p.t, { voice: l.voice });
+                              // A small word says little by itself: hear it in its line.
+                              play(lang, scene.natural ? l.text ?? "" : p.t, { voice: l.voice, fast: l.fast });
                             }}
                           >
                             {p.t}
@@ -692,7 +693,7 @@ export function SceneCard({
                   )}
                   <span className="bubble-tools">
                     {at === null && (
-                      <button className="icon-btn" aria-label={`Hear ${l.speaker} again`} onClick={() => play(lang, l.text ?? "", { voice: l.voice })}>
+                      <button className="icon-btn" aria-label={`Hear ${l.speaker} again`} onClick={() => play(lang, l.text ?? "", { voice: l.voice, fast: l.fast })}>
                         <Icon name="sound" size={18} />
                       </button>
                     )}
