@@ -71,6 +71,8 @@ export default function Mission({ item, lang, skip, onStart, onDone }: {
       const mine = ++asking.current;
       setBusy(true);
       setError(null);
+      setUnheard(false);
+      own.forget();
       try {
         const url = `/api/learn/mission/${item.unit}/${turn.id}`;
         const resp =

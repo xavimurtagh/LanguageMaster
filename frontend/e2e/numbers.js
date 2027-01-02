@@ -80,9 +80,8 @@ const one = async (br, [w, colorScheme, zoom, lang = 'es', unit = 'es-06', lesso
   await p.goto(`${B}/${lang}/review/`);
   let figure = false;
   for (let n = 0; n < 12 && !figure; n++) {
-    await p.waitForTimeout(150);
     const show = p.locator('button', { hasText: /show|answer|check/i }).first();
-    if (!await show.count()) break;
+    if (!await show.waitFor().then(() => true, () => false)) break; // the cards may take a moment to come
     await show.click(); await p.waitForTimeout(100);
     figure = await p.locator('.review-back .figure').count() > 0;
     if (figure) { await look('review'); break; }
