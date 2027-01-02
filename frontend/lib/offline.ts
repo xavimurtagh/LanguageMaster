@@ -1,9 +1,9 @@
 /** Lessons kept on this device, for when there is no connection (docs/OFFLINE.md): the lessons of a saved
- * unit with their sounds, the course map as it last was, and the lessons finished since, until they are sent.
+ * unit with their sounds, the course map as it last was, and the lessons finished since, until they are sent. With them the cards of the next days, and what was answered on them.
  * It is all in the browser's own database, so an app from a store can use it unchanged. Only the pages
  * themselves need the service worker (offline/sw.js). Someone who never saved a unit notices none of this. */
 import { api, getMe, ONLY_A_MOMENT, unreachable, within } from "@/lib/api";
-import type { Course, CourseLesson, CourseNode, Lesson, LessonPlace, Voice } from "@/lib/types";
+import type { Course, CourseLesson, CourseNode, Lesson, LessonPlace, ReviewCard, Voice } from "@/lib/types";
 
 type SoundAsked = { text: string; voice: Voice | null; fast: boolean; key: string; speed: number };
 type Pack = { id: string; lang: string; variant: string | null; lessons: Lesson[]; sounds: SoundAsked[]; at_once: number };
@@ -16,11 +16,19 @@ type Unit = {
 };
 type Sound = { id: string; key: string; type: string; speed: number; data: ArrayBuffer };
 type Done = { n?: number; who: string; lang: string; item: string; correct: number; total: number; helped: number | null; at: number };
+type Cards = {
+  key: string; who: string; lang: string; variant: string | null; voice: Voice | null;
+  at: number; // when they came from the server
+  cards: (ReviewCard & { from: number })[]; // `from`: due, by this device's clock
+  sounds: string[];
+};
+type Grade = { n?: number; who: string; lang: string; card: number; rating: number; at: number };
 
-const A_DAY = 86_400_000;
+const A_MINUTE = 60_000;
+const A_DAY = 1440 * A_MINUTE;
 // Each "1" if so: whoever has neither never waits for the database.
 const SAVED = "lm_saved"; // a unit was saved
-const UNSENT = "lm_unsent"; // a finished lesson is waiting here
+const UNSENT = "lm_unsent"; // a finished lesson or an answered card is waiting here
 
 // -- the database -----------------------------------------------------------------
 
@@ -28,15 +36,22 @@ let opened: Promise<IDBDatabase> | null = null;
 
 function open(): Promise<IDBDatabase> {
   return (opened ??= new Promise<IDBDatabase>((resolve, reject) => {
-    const ask = indexedDB.open("mono", 1);
-    ask.onupgradeneeded = () => {
-      ask.result.createObjectStore("units", { keyPath: "key" });
-      ask.result.createObjectStore("sounds", { keyPath: "id" });
-      ask.result.createObjectStore("courses");
-      ask.result.createObjectStore("done", { keyPath: "n", autoIncrement: true });
+    const ask = indexedDB.open("mono", 2);
+    ask.onupgradeneeded = (e) => {
+      if (e.oldVersion < 1) {
+        ask.result.createObjectStore("units", { keyPath: "key" });
+        ask.result.createObjectStore("sounds", { keyPath: "id" });
+        ask.result.createObjectStore("courses");
+        ask.result.createObjectStore("done", { keyPath: "n", autoIncrement: true });
+      }
+      ask.result.createObjectStore("cards", { keyPath: "key" });
+      ask.result.createObjectStore("grades", { keyPath: "n", autoIncrement: true });
     };
     ask.onsuccess = () => {
-      ask.result.onversionchange = () => ask.result.close();
+      ask.result.onversionchange = () => {
+        ask.result.close();
+        opened = null;
+      };
       resolve(ask.result);
     };
     ask.onerror = ask.onblocked = () => reject(ask.error ?? new Error("storage"));
@@ -46,7 +61,7 @@ function open(): Promise<IDBDatabase> {
   }));
 }
 
-type Store = "units" | "sounds" | "courses" | "done";
+type Store = "units" | "sounds" | "courses" | "done" | "cards" | "grades";
 
 /** One step in the database; resolves once it is really written. */
 async function db<T>(store: Store, write: boolean, step: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
@@ -111,13 +126,25 @@ async function unpack(resp: Response): Promise<Omit<Sound, "id" | "key">[]> {
 /** Gone from Plus, or from the course. */
 class NotYours extends Error {}
 
-async function fetchUnit(id: string, voice: Voice | null, onPart?: (part: number) => void): Promise<void> {
+/** Returns its language. */
+async function fetchUnit(id: string, voice: Voice | null, onPart?: (part: number) => void): Promise<string> {
   const kind = /-/.test(id) ? "unit" : "kana";
   const resp = await api(`/api/offline/${kind}/${encodeURIComponent(id)}${voice ? `?voice=${voice}` : ""}`);
   if (resp.status === 402 || resp.status === 404) throw new NotYours();
   if (!resp.ok) throw new Error(`${resp.status}`);
   const pack: Pack = await resp.json();
   const me = (await getMe()).key;
+  const sounds = await fetchSounds(pack, kind === "unit" ? id : null, onPart);
+  const unit: Unit = {
+    key: `${me}|${id}`, who: me, id, lang: pack.lang, variant: pack.variant, voice, at: Date.now(),
+    lessons: pack.lessons, sounds,
+  };
+  await db("units", true, (t) => t.put(unit));
+  return pack.lang;
+}
+
+/** The sounds in the list that aren't here yet. Returns the ids of them all. */
+async function fetchSounds(pack: Pick<Pack, "lang" | "variant" | "sounds" | "at_once">, unit: string | null, onPart?: (part: number) => void): Promise<string[]> {
   const wanted = pack.sounds.map((s) => ({ ...s, id: soundId(pack.lang, pack.variant, s.text, s.voice, s.fast) }));
   const missing = [];
   for (const s of wanted) if ((await db<Sound | undefined>("sounds", false, (t) => t.get(s.id)))?.key !== s.key) missing.push(s);
@@ -129,7 +156,7 @@ async function fetchUnit(id: string, voice: Voice | null, onPart?: (part: number
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        lang: pack.lang, variant: pack.variant, unit: kind === "unit" ? id : null,
+        lang: pack.lang, variant: pack.variant, unit,
         sounds: some.map(({ text, voice, fast }) => ({ text, voice, fast })),
       }),
     });
@@ -137,28 +164,30 @@ async function fetchUnit(id: string, voice: Voice | null, onPart?: (part: number
     const sounds = await unpack(got);
     for (const [n, s] of some.entries()) await db("sounds", true, (t) => t.put({ ...sounds[n], id: s.id, key: s.key }));
   }
-  const unit: Unit = {
-    key: `${me}|${id}`, who: me, id, lang: pack.lang, variant: pack.variant, voice, at: Date.now(),
-    lessons: pack.lessons, sounds: wanted.map((s) => s.id),
-  };
-  await db("units", true, (t) => t.put(unit));
+  return wanted.map((s) => s.id);
 }
 
-/** Sounds no saved unit plays any more. */
+/** Sounds no saved unit and no kept card plays any more. The cards stay for as long as a unit of their course does. */
 async function tidy(): Promise<void> {
-  const used = new Set((await db<Unit[]>("units", false, (t) => t.getAll())).flatMap((u) => u.sounds));
+  const units = await db<Unit[]>("units", false, (t) => t.getAll());
+  const decks = await db<Cards[]>("cards", false, (t) => t.getAll());
+  const kept = decks.filter((c) => units.some((u) => u.who === c.who && u.lang === c.lang));
+  for (const c of decks) if (!kept.includes(c)) await db("cards", true, (t) => t.delete(c.key));
+  const used = new Set([...units, ...kept].flatMap((x) => x.sounds));
   for (const id of await db("sounds", false, (t) => t.getAllKeys())) if (!used.has(id as string)) await db("sounds", true, (t) => t.delete(id));
 }
 
 /** Keep a unit or a kana set here. `onPart`: how much of it is there, 0 to 1. What arrived before a
  * connection broke needn't come again. */
-export function saveUnit(id: string, voice: Voice | null, onPart?: (part: number) => void): Promise<void> {
-  return inTurn("units", async () => {
+export async function saveUnit(id: string, voice: Voice | null, onPart?: (part: number) => void): Promise<void> {
+  const lang = await inTurn("units", async () => {
     await keepPages();
-    await fetchUnit(id, voice, onPart);
+    const lang = await fetchUnit(id, voice, (p) => onPart?.(0.8 * p));
     localStorage.setItem(SAVED, "1");
     void navigator.storage?.persist?.().catch(() => undefined); // ask the browser not to clear it by itself
+    return lang;
   });
+  await keepCards(lang, voice, (p) => onPart?.(0.8 + 0.2 * p)).catch(() => undefined); // the unit is there all the same
 }
 
 export function dropUnits(ids: string[]): Promise<void> {
@@ -193,6 +222,90 @@ export async function freshen(course: Course, voice: Voice | null): Promise<void
     }
     await tidy();
   }).catch(() => undefined);
+}
+
+// -- the cards --------------------------------------------------------------------
+
+const PICS = "kept-pics"; // a cache of its own, which offline/sw.js looks into
+const AGAIN_SOON = 10 * A_MINUTE; // not asked for more often than this
+
+/** For someone with a saved unit of this course: the cards of the next days, with their sounds and pictures. */
+export async function keepCards(lang: string, voice: Voice | null, onPart?: (part: number) => void): Promise<void> {
+  const units = await unitsHere(lang);
+  if (!units.length || (await answered(lang)).length) return; // what was answered here goes first
+  const key = `${who()}|${lang}`;
+  const had = await db<Cards | undefined>("cards", false, (t) => t.get(key));
+  if (had && Date.now() - had.at < AGAIN_SOON && had.voice === voice && had.variant === units[0].variant) return;
+  await inTurn("units", async () => {
+    const asked = Date.now();
+    const resp = await api(`/api/offline/cards?lang=${lang}&tz=${-new Date().getTimezoneOffset()}${voice ? `&voice=${voice}` : ""}`);
+    if (resp.status === 402) return void (await db("cards", true, (t) => t.delete(key)));
+    if (!resp.ok) throw new Error(`${resp.status}`);
+    const pack: Pick<Pack, "lang" | "variant" | "sounds" | "at_once"> & { now: string; cards: ReviewCard[] } = await resp.json();
+    const sounds = await fetchSounds(pack, null, onPart);
+    await keepPics(pack.cards);
+    const from = (c: ReviewCard) => asked + Date.parse(c.due) - Date.parse(pack.now);
+    await db("cards", true, (t) => t.put({
+      key, who: who()!, lang, variant: pack.variant, voice, at: asked, sounds,
+      cards: pack.cards.map((c) => ({ ...c, from: from(c) })),
+    } satisfies Cards));
+    await tidy();
+  });
+}
+
+async function keepPics(cards: ReviewCard[]): Promise<void> {
+  const cache = await caches.open(PICS);
+  for (const pic of new Set(cards.flatMap((c) => c.phrase?.picture.shows ?? []))) {
+    const path = `/pics/${pic}.svg`;
+    if (!(await cache.match(path))) await cache.add(path);
+  }
+}
+
+/** The kept cards that are due, soonest first; null if none were kept. */
+export async function cardsHere(lang: string): Promise<ReviewCard[] | null> {
+  if (!anySaved()) return null;
+  const kept = await db<Cards | undefined>("cards", false, (t) => t.get(`${who()}|${lang}`)).catch(() => undefined);
+  return kept ? kept.cards.filter((c) => c.from <= Date.now()).sort((a, b) => a.from - b.from) : null;
+}
+
+/** A card was answered, here or on the server: the kept one is done with, or comes back in a minute with more help. */
+export async function cardDone(lang: string, card: number, rating: number): Promise<void> {
+  if (!anySaved()) return;
+  const t = (await open()).transaction("cards", "readwrite").objectStore("cards");
+  await new Promise<void>((resolve, reject) => {
+    const ask: IDBRequest<Cards | undefined> = t.get(`${who()}|${lang}`);
+    ask.onsuccess = () => {
+      const kept = ask.result;
+      if (!kept) return;
+      const back = (c: Cards["cards"][number]) => ({ ...c, from: Date.now() + A_MINUTE, first: false, stage: Math.max(0, c.stage - 1) as ReviewCard["stage"] });
+      kept.cards = kept.cards.flatMap((c) => (c.id !== card ? [c] : rating === 1 ? [back(c)] : []));
+      t.put(kept);
+    };
+    t.transaction.oncomplete = () => resolve();
+    t.transaction.onerror = t.transaction.onabort = () => reject(t.transaction.error ?? new Error("storage"));
+  });
+}
+
+/** Keep an answer until it can be sent. False if nothing can be kept here. */
+export async function keepGrade(lang: string, card: number, rating: number, at: number): Promise<boolean> {
+  const me = who();
+  if (!me || !anySaved()) return false;
+  try {
+    await db("grades", true, (t) => t.add({ who: me, lang, card, rating, at } satisfies Grade));
+    localStorage.setItem(UNSENT, "1");
+  } catch {
+    return false;
+  }
+  await cardDone(lang, card, rating).catch(() => undefined);
+  return true;
+}
+
+/** Answers that aren't sent yet. */
+async function answered(lang?: string): Promise<Grade[]> {
+  if (!flag(UNSENT)) return [];
+  const me = who();
+  const all = await db<Grade[]>("grades", false, (t) => t.getAll()).catch(() => []);
+  return all.filter((g) => g.who === me && (!lang || g.lang === lang));
 }
 
 // -- using what is here -----------------------------------------------------------
@@ -302,7 +415,7 @@ export async function keepDone(d: Omit<Done, "who" | "at" | "n">): Promise<{ pla
   };
 }
 
-/** Send what was finished without a connection, oldest first. The server counts each once, however often it is sent. */
+/** Send what was finished and answered without a connection, oldest first. The server counts each once, however often it is sent. */
 export async function sendDone(): Promise<void> {
   if (!flag(UNSENT) || !navigator.onLine) return;
   await within(getMe(), ONLY_A_MOMENT); // only what was done by whoever is here now is sent
@@ -318,7 +431,17 @@ export async function sendDone(): Promise<void> {
       // Sent, or a lesson the course no longer has. Anything else (Plus has ended) may be solved later.
       if (resp.ok || [400, 404, 422].includes(resp.status)) await db("done", true, (t) => t.delete(n!));
     }
-    if (!(await db("done", false, (t) => t.count()))) localStorage.removeItem(UNSENT);
+    const grades = (await answered()).slice(0, 500);
+    if (grades.length) {
+      const resp = await within(api("/api/review/late", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ grades: grades.map((g) => ({ card_id: g.card, rating: g.rating, ago: Math.max(0, (Date.now() - g.at) / 1000) })) }),
+      }), ONLY_A_MOMENT);
+      if (!resp.ok) return;
+      for (const g of grades) await db("grades", true, (t) => t.delete(g.n!));
+    }
+    if (!(await db("done", false, (t) => t.count())) && !(await db("grades", false, (t) => t.count()))) localStorage.removeItem(UNSENT);
   });
 }
 
@@ -326,6 +449,7 @@ export async function sendDone(): Promise<void> {
 export async function forgetAll(): Promise<void> {
   const me = who();
   for (const d of await waiting()) await db("done", true, (t) => t.delete(d.n!));
+  for (const g of await answered()) await db("grades", true, (t) => t.delete(g.n!));
   const keys = await db("courses", false, (t) => t.getAllKeys()).catch(() => []);
   for (const k of keys) if (String(k).startsWith(`${me}|`)) await db("courses", true, (t) => t.delete(k));
   const units = await db<Unit[]>("units", false, (t) => t.getAll()).catch(() => []);

@@ -20,7 +20,13 @@ const send = (path: string, method: string, body: object) =>
   );
 
 /** Nothing left to review: where they stand, a few more if they like, and how many come a day. */
-export default function ReviewRest({ lang, done, onMore }: { lang: CourseCode; done: number; onMore: (phrases?: boolean) => Promise<unknown> }) {
+export default function ReviewRest({ lang, done, away, onMore }: {
+  lang: CourseCode;
+  done: number;
+  /** No connection: only the cards on this device are done. */
+  away: boolean;
+  onMore: (phrases?: boolean) => Promise<unknown>;
+}) {
   const [at, setAt] = useState<Standing | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -49,6 +55,17 @@ export default function ReviewRest({ lang, done, onMore }: { lang: CourseCode; d
   const started = at !== null && (waiting > 0 || at.understand > 0);
   const extra = at ? Math.min(at.more, at.phrases || at.waiting) : 0; // phrases with a picture first
 
+  if (away)
+    return (
+      <section className="calm-end">
+        <span className="label">{done > 0 ? `${done} reviewed` : "Nothing due"}</span>
+        <h2>Done for now</h2>
+        <p>That&apos;s all that is due on this device. New cards come when you&apos;re back online.</p>
+        <a className="button primary big-btn" href={coursePath(lang)}>
+          Back to your lessons
+        </a>
+      </section>
+    );
   return (
     <section className="calm-end">
       <span className="label">{done > 0 ? `${done} reviewed` : "Nothing due"}</span>

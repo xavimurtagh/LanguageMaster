@@ -6,7 +6,7 @@ import { join } from "node:path";
 const out = new URL("../out/", import.meta.url);
 const read = (path) => readFileSync(new URL(`.${path}`, out));
 const langs = readdirSync(out).filter((d) => /^[a-z]{2}$/.test(d));
-const pages = ["/", "/offline/", ...langs.flatMap((l) => [`/${l}/`, `/${l}/learn/`])];
+const pages = ["/", "/offline/", ...langs.flatMap((l) => [`/${l}/`, `/${l}/learn/`, `/${l}/review/`])];
 
 const files = new Set(pages);
 for (const page of pages) {

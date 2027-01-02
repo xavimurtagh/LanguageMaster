@@ -71,10 +71,11 @@ project; without any, push your branch, tell the owner, and open no pull request
 9. **The grammar page is built and open** (`GRAMMAR.md`): notes by what you want to say, pairs that get mixed up, small words, verb tables. Its sentences are
    the lessons' own; the verb tables and the pairs still need the native reader.
 
-10. **Lessons work without a connection** (built on 2 Jan 2027, `OFFLINE.md`): the "Save for offline" button on the Start card, and under each house or station, keeps the unit with its sounds,
+10. **Lessons and cards work without a connection** (built on 2 Jan 2027, `OFFLINE.md`): the "Save for offline" button on the Start card, and under each house or station, keeps the unit with its sounds,
    about 1 MB. Finished lessons wait on the device and are sent later, also for someone who saved nothing. Part of Plus, as `BUSINESS_MODEL.md` says; without the
    paywall everyone has it. On the laptop that takes `learner_test.py --plus`: on 2 Jan 2027 the owner couldn't find the link, because the app there opens as
-   a free learner. Not tried on a real phone yet. Cards, Listen and Stories still need a connection: the cards are the next step.
+   a free learner. Not tried on a real phone yet. The cards of the next three days come along with a saved unit
+   (same day); their answers are sent later. New phrases, own Anki cards, Listen and Stories still need a connection.
 
 ## How the owner wants us to work
 - Small steps, each checked; few credits (no subagents unless asked). Plain language: the owner isn't a programmer, reads in the

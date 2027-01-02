@@ -4,6 +4,7 @@
 // so an update shows at once.
 const VERSION = "__VERSION__";
 const FILES = ["__FILES__"];
+const PICS = "kept-pics"; // the small pictures of the kept cards, put there by lib/offline.ts
 const NO_PAGE = "/offline/"; // for the pages that aren't here
 const WAIT_MS = 4000; // with a saved page to show, this long for the server
 
@@ -50,6 +51,19 @@ async function page(request, path) {
   }
 }
 
+/** A kept picture at once; if it was drawn anew, the new one comes next time. */
+async function picture(e) {
+  const path = new URL(e.request.url).pathname;
+  const kept = await caches.match(path, { cacheName: PICS });
+  if (!kept) return fetch(e.request);
+  const renew = async () => {
+    const resp = await fetch(path);
+    if (resp.ok) await (await caches.open(PICS)).put(path, resp);
+  };
+  e.waitUntil(renew().catch(() => undefined));
+  return kept;
+}
+
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
@@ -59,5 +73,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(page(e.request, url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`));
   } else if (FILES.includes(url.pathname)) {
     e.respondWith(caches.match(url.pathname).then((had) => had ?? fetch(e.request)));
+  } else if (url.pathname.startsWith("/pics/")) {
+    e.respondWith(picture(e));
   }
 });

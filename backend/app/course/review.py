@@ -5,12 +5,12 @@ units (deck.py)."""
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app import billing
 from app.auth import current_user
 from app.course import content, deck, exercises, phrases
-from app.course.api import _lang, _stamped_at, learner_variant
+from app.course.api import MAX_AGO, _lang, _stamped_at, learner_variant
 from app.course.phrases import Minutes
 from app.languages import LANGUAGES
 from app.models import GradeIn
@@ -51,7 +51,7 @@ def _pace(request: Request, user: str, lang: str) -> str:
     return pace if pace in deck.PACES else deck.PACE
 
 
-def _hand_out(request: Request, user: str, lang: str, tz: int) -> tuple[set[int], list[content.PhraseCard]]:
+def hand_out(request: Request, user: str, lang: str, tz: int) -> tuple[set[int], list[content.PhraseCard]]:
     """The day's new cards. The pace is one number for all of them: today's phrases with a picture,
     which are met one by one, and as many from the units as still fit. Returns the units they knew
     before, and those phrases."""
@@ -97,6 +97,13 @@ def _card(card: dict, lang: str, before: set[int], met: list[str], pictures: dic
     return out
 
 
+def as_shown(request: Request, user: str, lang: str, before: set[int], cards: list[dict]) -> list[dict]:
+    """Cards from the store as the app shows them."""
+    pictures, drawn = exercises.pictures(lang), content.phrase_cards(lang, learner_variant(request, user, lang))
+    met = [c["term"] for c in request.app.state.store.learned(user, lang)]
+    return [_card(c, lang, before, met, pictures, drawn) for c in cards]
+
+
 @router.get("/due")
 def due(request: Request, user: User, lang: str = "es", limit: int = 20, tz: Minutes = 0) -> dict:
     """The next cards. `total`: all that are due. `again`: when none are, today's new cards for
@@ -104,13 +111,10 @@ def due(request: Request, user: User, lang: str = "es", limit: int = 20, tz: Min
     if lang not in LANGUAGES:
         return {"cards": [], "total": 0, "again": []}
     store = request.app.state.store
-    before, _ = _hand_out(request, user, lang, tz)
+    before, _ = hand_out(request, user, lang, tz)
     cards = store.due_cards(user, lang, limit=limit)
     again = [] if cards else store.due_cards(user, lang, limit=limit, ahead=True)
-    pictures = exercises.pictures(lang)
-    met = [c["term"] for c in store.learned(user, lang)]
-    drawn = content.phrase_cards(lang, learner_variant(request, user, lang))
-    cards, again = ([_card(c, lang, before, met, pictures, drawn) for c in some] for some in (cards, again))
+    cards, again = (as_shown(request, user, lang, before, some) for some in (cards, again))
     return {"cards": cards, "again": again, "total": store.due_count(user, lang)}
 
 
@@ -119,7 +123,7 @@ def today(request: Request, user: User, lang: str = "es", tz: Minutes = 0) -> di
     """What the cards hold today, for the home page and the end of a lesson: how many are due, how
     many phrases are new, and the picture of the first."""
     _lang(lang)
-    _, new = _hand_out(request, user, lang, tz)
+    _, new = hand_out(request, user, lang, tz)
     return {"due": request.app.state.store.due_count(user, lang), "new": len(new),
             "peek": phrases.card(new[0], lang)["picture"] if new else None}
 
@@ -130,6 +134,22 @@ def grade(body: GradeIn, request: Request, user: User) -> dict:
     if due is None:
         return {"ok": False, "error": "unknown card"}
     return {"ok": True, "due": due}
+
+
+class LateGrade(GradeIn):
+    ago: float = Field(ge=0, le=MAX_AGO)  # seconds since it was answered
+
+
+class LateIn(BaseModel):
+    grades: list[LateGrade] = Field(max_length=500)
+
+
+@router.post("/late")
+def late(body: LateIn, request: Request, user: User) -> dict:
+    """Cards answered without a connection, oldest first. One that is gone since is passed over."""
+    for g in body.grades:
+        request.app.state.store.grade_card(g.card_id, g.rating, user, g.ago)
+    return {"ok": True}
 
 
 @router.get("/standing")
