@@ -32,6 +32,7 @@ words = ["お金 (おかね)"]
 
 [[words]]
 term = "一つ"
+pic = "1"
 reading = "ひとつ"
 meaning = "one (thing)"
 example = "これを 一つ ください。"
@@ -40,6 +41,7 @@ accept = ["いっこ"]
 
 [[words]]
 term = "二つ"
+pic = "2"
 reading = "ふたつ"
 meaning = "two (things)"
 example = "パンを 二つ ください。"
@@ -48,6 +50,7 @@ accept = ["にこ"]
 
 [[words]]
 term = "三つ"
+pic = "3"
 reading = "みっつ"
 meaning = "three (things)"
 example = "コーヒーを 三つ おねがいします。"
@@ -56,6 +59,7 @@ accept = ["さんこ"]
 
 [[words]]
 term = "四つ"
+pic = "4"
 reading = "よっつ"
 meaning = "four (things)"
 example = "パンを 四つ 食べます。"
@@ -64,6 +68,7 @@ accept = ["よんこ"]
 
 [[words]]
 term = "五つ"
+pic = "5"
 reading = "いつつ"
 meaning = "five (things)"
 example = "これを 五つ ください。"
@@ -120,6 +125,18 @@ example = "すみません、お金が ありません。"
 example_en = "Sorry, I don't have any money."
 accept = ["かね"]
 
+# What the words and prices stand on, seen and heard first, as in Spanish unit 6.
+[[sets]]
+lesson = "grammar"
+title = "Six to ten things"
+rows = [
+  { text = "六つ", en = "six (things)", pic = "6" },
+  { text = "七つ", en = "seven (things)", pic = "7" },
+  { text = "八つ", en = "eight (things)", pic = "8" },
+  { text = "九つ", en = "nine (things)", pic = "9" },
+  { text = "とお", en = "ten (things)", pic = "10" },
+]
+
 [[grammar]]
 title = "Counting things: 一つ、二つ…"
 explanation = """
@@ -135,6 +152,7 @@ examples = [
 
 [[grammar.practice]]
 sentence = "パンを ___ ください。"
+pic = "2"
 options = ["二つ", "二"]
 answer = 0
 en = "Two pieces of bread, please."
@@ -149,6 +167,7 @@ explain = "いくつ = how many."
 
 [[grammar.practice]]
 sentence = "これ___ 二つ ください。"
+pic = "2"
 options = ["を", "が"]
 answer = 0
 en = "Two of these, please."
@@ -190,6 +209,7 @@ explain = "も takes the place of を: コーヒーも."
 
 [[phrases]]
 text = "これを 二つ ください。"
+pic = "2"
 en = "Two of these, please."
 tokens = ["これ", "を", "二つ", "ください"]
 accept = ["これを 二つ おねがいします。", "これ、二つ ください。"]

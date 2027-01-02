@@ -1,11 +1,11 @@
-// Unit 6 for someone who starts from nothing: every number and time is seen and heard before it is asked, is
-// never guessed, and its picture comes back with every answer, in the lesson and in the cards.
+// Unit 6, and the Japanese units with numbers and times, for someone who starts from nothing: every number and
+// time is seen and heard before it is asked, is never guessed, and its picture comes back with every answer, in the lesson and in the cards.
 const { chromium } = require('playwright');
 const [, , B, SP] = process.argv;
 let bad = 0;
 const ok = (n, c) => { console.log(c ? 'PASS' : 'FAIL', n); if (!c) bad++; };
-const one = async (br, [w, colorScheme, zoom]) => {
-  const T = `${w} ${colorScheme}${zoom > 1 ? ' 200%' : ''}`;
+const one = async (br, [w, colorScheme, zoom, lang = 'es', unit = 'es-06', lessons = ['words1', 'words2', 'grammar', 'phrases', 'dialogue']]) => {
+  const T = `${unit} ${w} ${colorScheme}${zoom > 1 ? ' 200%' : ''}`;
   const c = await br.newContext({ viewport: { width: w, height: 844 }, colorScheme, deviceScaleFactor: 1 });
   const p = await c.newPage(); p.setDefaultTimeout(8000);
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
@@ -14,27 +14,31 @@ const one = async (br, [w, colorScheme, zoom]) => {
     const real = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () { window.said.push(new URL(this.src).searchParams.get('text')); return real.call(this); };
   });
-  await p.goto(`${B}/es/`); await p.waitForSelector('.variant-gate');
-  await p.request.put(`${B}/api/profile/variant`, { data: { lang: 'es', variant: 'es-ES' } });
+  await p.request.get(`${B}/api/auth/me`); await p.goto(`${B}/${lang}/`);
+  if (lang === 'es') { await p.waitForSelector('.variant-gate'); await p.request.put(`${B}/api/profile/variant`, { data: { lang, variant: 'es-ES' } }); } else await p.waitForLoadState();
+  // What is written, without the small reading over it.
+  const plain = (sel) => p.locator(sel).evaluateAll((all) => all.map((x) => { const c = x.cloneNode(true); c.querySelectorAll('rt, .romaji').forEach((r) => r.remove()); return c.textContent; }));
   const wide = []; const taken = new Set();
   const look = async (name) => {
+    const over = await p.evaluate(() => [document.documentElement, ...document.querySelectorAll('.choice, .figure-set button, .info-card, .player-foot')]
+      .filter((e) => e.scrollWidth > e.clientWidth + (e === document.documentElement ? 0 : 1)).map((e) => `${e.className || e.tagName} ${e.scrollWidth}/${e.clientWidth} ${e.innerText.slice(0, 20)}`));
+    if (over.length) wide.push(`${name}: ${over}`);
     if (taken.has(name)) return; taken.add(name);
-    if (!await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.choice, .figure-set button, .info-card, .player-foot')].every((e) => e.scrollWidth <= e.clientWidth + 1))) wide.push(name);
-    await p.screenshot({ path: `${SP}/numbers-${w}-${name}.png`, fullPage: true });
+    await p.screenshot({ path: `${SP}/numbers-${unit}-${w}-${name}.png`, fullPage: true });
   };
-  for (const lesson of ['words1', 'words2', 'grammar', 'phrases', 'dialogue']) {
-    const L = await (await p.request.get(`${B}/api/learn/lesson/es-06/${lesson}?seed=0`)).json();
-    await p.goto(`${B}/es/learn/?unit=es-06&lesson=${lesson}`); await p.waitForSelector('.player-body');
+  for (const lesson of lessons) {
+    const L = await (await p.request.get(`${B}/api/learn/lesson/${unit}/${lesson}?seed=0`)).json();
+    await p.goto(`${B}/${lang}/learn/?unit=${unit}&lesson=${lesson}`); await p.waitForSelector('.player-body');
     if (zoom > 1) await p.addStyleTag({ content: 'html{font-size:200%!important}' });
     let missed = false, reminded = 0, pictured = 0, sets = 0;
     for (let n = 0; n < 90 && !await p.locator('.lesson-done').count(); n++) {
       await p.waitForSelector('.player-foot button, .lesson-done');
       if (await p.locator('.lesson-done').count()) break;
       const step = `${lesson}-${await p.getAttribute('.segments', 'aria-valuenow')}`;
-      const next = async () => { await p.click('.player-foot .primary'); await p.waitForFunction((s) => document.querySelector('.lesson-done') || document.querySelector('.segments')?.getAttribute('aria-valuenow') !== s, step.split('-')[1]); };
+      const next = async (b = '.player-foot .primary') => { await p.click(b); await p.waitForFunction((s) => document.querySelector('.lesson-done') || document.querySelector('.segments')?.getAttribute('aria-valuenow') !== s, step.split('-')[1]); };
       if (await p.locator('.figure-set').count()) {
         sets++;
-        const first = lesson === 'words1' && sets === 1;
+        const first = unit === 'es-06' && lesson === 'words1' && sets === 1;
         if (first) { await p.waitForTimeout(100); await p.click('text=Hear them all'); await p.waitForFunction(() => document.querySelector('.figure-set .now')); }
         await look(`${lesson}-set${sets}`);
         if (first) {
@@ -45,8 +49,8 @@ const one = async (br, [w, colorScheme, zoom]) => {
         await next(); continue;
       }
       if (await p.locator('.info-card').count()) { if (await p.locator('.info-card .figure').count()) await look(`${lesson}-card`); await next(); continue; }
-      if (await p.locator('.speak-it').count()) { await look(`${lesson}-speak`); await p.click('text=Skip this one'); await p.waitForTimeout(30); continue; }
-      const text = await p.innerText('.player-body'); const head = await p.innerText('.instruction');
+      if (await p.locator('.speak-it').count()) { await look(`${lesson}-speak`); await next('text=Skip this one'); continue; }
+      const [text] = await plain('.player-body'); const head = await p.innerText('.instruction');
       let it; const heard = await p.locator('.play-big').count() ? await p.evaluate(() => window.said.at(-1)) : null;
       if (await p.locator('.type-it').count()) {
         it = L.items.find((i) => i.kind === 'type' && (heard ? i.prompt.audio === heard : i.prompt.text && text.includes(i.prompt.text)));
@@ -54,10 +58,10 @@ const one = async (br, [w, colorScheme, zoom]) => {
       } else if (await p.locator('.tiles').count()) {
         it = L.items.find((i) => i.kind === 'tiles' && text.includes(i.prompt.text));
         await look(`${lesson}-tiles`);
-        for (const t of it.answer) await p.locator('.tile-bank .tile:not([disabled])', { hasText: new RegExp(`^${t}$`) }).first().click();
+        for (const t of it.answer) await p.locator('.tile-bank .tile').evaluateAll((all, t) => all.find((x) => { const c = x.cloneNode(true); c.querySelectorAll('rt').forEach((r) => r.remove()); return !x.disabled && c.textContent === t; }).click(), t);
         await p.click('.check-btn');
       } else {
-        const sig = (await p.locator('.choice .target').allTextContents()).join('|');
+        const sig = (await plain('.choice .target')).join('|');
         it = L.items.find((i) => i.kind === 'choose' && i.instruction === head && i.choices.map((x) => x.text).join('|') === sig && (heard ? i.prompt.audio === heard : i.prompt.text && text.includes(i.prompt.text.split('___')[0].trim())));
         if (!it) throw new Error(`${T} ${lesson}: no item for ${head} ${sig}`);
         if (it.guess) throw new Error(`${T} a beginner is asked to guess ${it.term}`);
@@ -73,7 +77,7 @@ const one = async (br, [w, colorScheme, zoom]) => {
     }
     ok(`${T} ${lesson} is done: ${sets} sets, ${pictured} questions with pictures, ${reminded} reminders`, await p.locator('.lesson-done').count() === 1 && reminded > 0);
   }
-  await p.goto(`${B}/es/review/`);
+  await p.goto(`${B}/${lang}/review/`);
   let figure = false;
   for (let n = 0; n < 12 && !figure; n++) {
     await p.waitForTimeout(150);
@@ -91,6 +95,8 @@ const one = async (br, [w, colorScheme, zoom]) => {
 };
 (async () => {
   const br = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
-  await Promise.all([[390, 'light', 1], [1280, 'dark', 1], [320, 'dark', 2]].map((x) => one(br, x)));
+  await Promise.all([[390, 'light', 1], [1280, 'dark', 1], [320, 'dark', 2],
+    [390, 'dark', 1, 'ja', 'ja-04', ['words1', 'grammar']], [320, 'light', 2, 'ja', 'ja-04', ['words1', 'grammar']],
+    [1280, 'light', 1, 'ja', 'ja-05', ['words1', 'grammar']], [390, 'light', 1, 'ja', 'ja-08', ['words1', 'grammar']]].map((x) => one(br, x).catch((e) => ok(`${x[4] ?? 'es-06'} ${x[0]}: ${e.message.slice(0, 300)}`, false))));
   await br.close(); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log('FAIL', e.message.slice(0, 600)); process.exit(1); });

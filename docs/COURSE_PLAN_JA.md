@@ -25,6 +25,7 @@ The plan itself is data: `backend/drafts/ja/plan/` (its README says how to use i
 - **Romaji** is a crutch. My proposal: offer to turn it off at unit 5, and keep it one tap away.
 - **Kanji** come about 12 a unit up to A2 and 15 after, each in a word you already know, in two short steps. Up to A2 a word shows its kanji only once
   all of them are taught. From B1 all words have their normal kanji, with furigana; only taught ones are tested. Who only wants to talk may skip them.
+- **Numbers and times** are seen and heard first, a few at a time, with a picture (units 4, 5 and 8, since 2 Jan 2027), as in Spanish unit 6.
 - **Grammar:** two points a unit with a lesson, and one "in passing" that a scene shows and one line explains.
 
 | Units | Main new things |
