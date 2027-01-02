@@ -193,6 +193,8 @@ matter). The first measurement's word list and rules weren't kept, so its 23 and
   what ran on.
 - **How each line was checked:** Whisper small wrote it down; where that differed, the coach's sound recogniser had to hear at least 85% of the sounds. That second way lets through a line with one soft sound, mostly single
   words, so **an ear should go over them**: 140 of them, in `sounds-voice/second-check.txt`. A computer's check, not a native's.
+- **Lines as people really talk** (2 Jan 2027, `METHOD.md`, step 2): with *pues…* and second thoughts one go is not enough. Two spellings of each line ("…" makes a pause), six takes of each (`nat.py`), and the
+  best picked by words heard, pauses and how much the voice moves (`natj.py`, `nats2.py`). The owner found the result "very natural". `keep.py` puts the chosen ones with the other recordings.
 - **Questions:** in a yes/no question the voice should go up at the end. Measured as the pitch of the last beat against what came before. "¿También con leche?" fell by 1 (woman) and 3 (man) semitones with the older voices;
   now it goes up by 8 in both. Yes/no questions that stayed flat were said again, up to eight times; 2 of the woman's 175 still go up less than 2 semitones, none of the man's.
 

@@ -685,11 +685,12 @@ export default function LessonPlayer({ lesson, onRestart }: { lesson: Lesson; on
   // Lines of the lesson's scene they needed explained; it only counts once the scene was heard or read.
   const helped = useRef(new Set<number>());
   const sceneMet = useRef(false);
-  const onHelp = useCallback((line: number) => void helped.current.add(line), []);
+  const again = item?.kind === "info" && item.info.type === "scene" && !!item.info.natural; // what is said there isn't counted
+  const onHelp = useCallback((line: number) => void (again || helped.current.add(line)), [again]);
   const onScene = useCallback(() => {
-    sceneMet.current = true;
+    if (!again) sceneMet.current = true;
     setSpoken(true);
-  }, []);
+  }, [again]);
 
   function toggleFuri() {
     setShowFuri(!showFuri);
