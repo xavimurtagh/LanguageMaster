@@ -2,11 +2,13 @@
 
 `GET /api/offline/unit/<id>` and `/kana/<id>` give a unit's lessons, just as they are online, with
 what the app needs to check typed answers by itself and a list of the sounds they play. The app then
-asks for those sounds a few at a time (`POST /api/offline/sounds`). Part of Plus (docs/BUSINESS_MODEL.md)."""
+asks for those sounds a few at a time (`POST /api/offline/sounds`). `/cards` gives the cards of the next
+days in the same way. Part of Plus (docs/BUSINESS_MODEL.md)."""
 
 import json
 import struct
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
+from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -14,12 +16,15 @@ from pydantic import BaseModel, Field
 
 from app import billing
 from app.auth import current_user
-from app.course import answers, content, exercises, kana, sound
+from app.course import answers, content, exercises, kana, review, sound
 from app.course.api import PACE, _lang, _unit_or_404, kana_lesson, learner_pace, learner_variant, unit_lesson
+from app.course.phrases import Minutes
 from app.languages import CastVoice, LanguageConfig, language_config, variants
 
 router = APIRouter(prefix="/api/offline")
 User = Annotated[str, Depends(current_user)]
+CARDS_FOR = timedelta(days=3)  # a weekend away
+MOST_CARDS = 100
 AT_ONCE = 12  # sounds in one request: one that has to be made first takes about a second
 
 
@@ -61,15 +66,27 @@ def _texts(item: dict, lang: str) -> Iterator[tuple[str | None, dict]]:
 
 
 def sounds(items: list[dict], lang: str, picked: str | None) -> list[Said]:
-    """Each once. `picked`: the voice the learner chose for the course, as in `audioUrl` (lib/learn.ts)."""
+    return _each_once((t for item in items for t in _texts(item, lang)), lang, picked)
+
+
+def _each_once(texts: Iterable[tuple[str | None, dict]], lang: str, picked: str | None) -> list[Said]:
+    """`picked`: the voice the learner chose for the course, as in `audioUrl` (lib/learn.ts)."""
     known, out = exercises.course_texts(lang), {}
-    for item in items:
-        for text, who in _texts(item, lang):
-            text = (text or "").replace("〜", "").strip()
-            if text in known:
-                said = Said(text=text, voice=who.get("voice") or picked or who.get("by"), fast=bool(who.get("fast")))
-                out[(said.text, said.voice, said.fast)] = said
+    for text, who in texts:
+        text = (text or "").replace("〜", "").strip()
+        if text in known:
+            said = Said(text=text, voice=who.get("voice") or picked or who.get("by"), fast=bool(who.get("fast")))
+            out[(said.text, said.voice, said.fast)] = said
     return list(out.values())
+
+
+def _card_texts(card: dict) -> Iterator[tuple[str | None, dict]]:
+    """What a card plays (`playCard` in lib/learn.ts, ReviewFace.tsx, Phrase.tsx)."""
+    if card["phrase"]:
+        yield from ((t["text"], card["phrase"]) for t in (card["phrase"]["line"], *card["phrase"]["swaps"]))
+    else:
+        yield card["term"], card["picture"] or {}
+        yield card["example"], {}
 
 
 # -- checking a typed answer without the server ------------------------------------
@@ -99,13 +116,17 @@ def _key(tts, cfg: LanguageConfig, text: str, speed: float) -> str:
     return sound.cache_path(cfg, text, speed).stem[:24] + "?" * sound.stands_in(tts, cfg)
 
 
+def _listed(request: Request, user: str, lang: str, variant: str | None, said: list[Said],
+            unit: content.Unit | None = None) -> list[dict]:
+    tts, speeds = request.app.state.providers[2], _speeds(request, user, lang, unit)
+    return [{**s.model_dump(), "speed": speeds[s.fast],
+             "key": _key(tts, language_config(lang, variant, s.voice), s.text, speeds[s.fast])} for s in said]
+
+
 def _pack(request: Request, user: str, lang: str, id: str, lessons: list[dict], voice: str | None,
           unit: content.Unit | None = None) -> dict:
     variant = learner_variant(request, user, lang)
-    tts, speeds = request.app.state.providers[2], _speeds(request, user, lang, unit)
-    listed = [{**s.model_dump(), "speed": speeds[s.fast],
-               "key": _key(tts, language_config(lang, variant, s.voice), s.text, speeds[s.fast])}
-              for s in sounds([i for l in lessons for i in l["items"]], lang, voice)]
+    listed = _listed(request, user, lang, variant, sounds([i for l in lessons for i in l["items"]], lang, voice), unit)
     return {
         "id": id, "lang": lang, "variant": variant, "sounds": listed, "at_once": AT_ONCE,
         "lessons": [{**l, "items": [_with_answers(i, lang) for i in l["items"]]} for l in lessons],
@@ -126,6 +147,21 @@ def kana_pack(set_id: str, request: Request, user: User, voice: CastVoice | None
         raise HTTPException(404, "Kana set not found.")
     _require_plus(request, user, "ja")
     return _pack(request, user, "ja", set_id, [kana_lesson(set_id, user)], voice)
+
+
+@router.get("/cards")
+def cards_pack(request: Request, user: User, lang: str = "es", tz: Minutes = 0, voice: CastVoice | None = None) -> dict:
+    """The cards that are due now or in the next days, soonest first. Not those of their own Anki decks: what
+    is on them isn't the course's, so it can't be kept with its sound."""
+    _require_plus(request, user, _lang(lang))
+    before, _ = review.hand_out(request, user, lang, tz)
+    known, now = exercises.course_texts(lang), datetime.now(timezone.utc)
+    rows = [c for c in request.app.state.store.due_cards(user, lang, now=now + CARDS_FOR, limit=3 * MOST_CARDS)
+            if c["deck_id"] is None and c["term"].replace("〜", "").strip() in known][:MOST_CARDS]
+    cards, variant = review.as_shown(request, user, lang, before, rows), learner_variant(request, user, lang)
+    said = _each_once((t for c in cards for t in _card_texts(c)), lang, voice)
+    return {"lang": lang, "variant": variant, "now": now.isoformat(), "cards": cards, "at_once": AT_ONCE,
+            "sounds": _listed(request, user, lang, variant, said)}
 
 
 class SoundsIn(BaseModel):

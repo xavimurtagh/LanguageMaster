@@ -2,25 +2,36 @@
 
 import { useEffect, useState } from "react";
 import { CardArt } from "@/components/Scene";
-import { api } from "@/lib/api";
+import { api, ONLY_A_MOMENT, within } from "@/lib/api";
 import { type CourseCode, coursePath } from "@/lib/course";
 import { timeZone } from "@/lib/learn";
+import { anySaved, cardsHere, sendDone } from "@/lib/offline";
 import type { CardsToday } from "@/lib/types";
 
-/** What the cards hold today; null until it's known (or if it can't be). */
-export function useCardsToday(lang: CourseCode): CardsToday | null {
+async function ask(lang: CourseCode): Promise<CardsToday | null> {
+  await within(sendDone(), ONLY_A_MOMENT).catch(() => undefined); // first, so that the answered ones aren't counted
+  try {
+    const asked = api(`/api/review/today?lang=${lang}&tz=${timeZone()}`);
+    const resp = await (anySaved() ? within(asked, ONLY_A_MOMENT) : asked);
+    if (!resp.ok) throw new Error();
+    return await resp.json();
+  } catch {
+    const here = await cardsHere(lang); // without a connection: those that are kept on this device
+    return here && { due: here.length, new: 0, peek: null };
+  }
+}
+
+/** What the cards hold today; null until it's known (or if it can't be). `round`: another number asks again. */
+export function useCardsToday(lang: CourseCode, round = 0): CardsToday | null {
   const [cards, setCards] = useState<CardsToday | null>(null);
   useEffect(() => {
     let live = true; // a slower, older answer must not replace a newer one
     setCards(null);
-    api(`/api/review/today?lang=${lang}&tz=${timeZone()}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => live && setCards(d))
-      .catch(() => undefined); // an extra: the page is complete without it
+    void ask(lang).then((d) => live && setCards(d)); // an extra: the page is complete without it
     return () => {
       live = false;
     };
-  }, [lang]);
+  }, [lang, round]);
   return cards;
 }
 

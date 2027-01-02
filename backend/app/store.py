@@ -618,17 +618,25 @@ class Store:
             ).fetchall()
         return {r["phrase"] for r in rows}, sum(datetime.fromisoformat(r["phrase_at"]) >= since for r in rows)
 
-    def grade_card(self, card_id: int, rating: int, user_id: str) -> str | None:
+    def grade_card(self, card_id: int, rating: int, user_id: str, ago: float | None = None) -> str | None:
         """Apply an FSRS review; returns the new due date, or None if the card
-        doesn't exist or belongs to someone else."""
+        doesn't exist or belongs to someone else. `ago`: seconds since it was answered, for a card answered
+        without a connection. Sent twice, or answered again elsewhere since, it changes nothing."""
+        at = datetime.now(timezone.utc) - timedelta(seconds=ago or 0)
         with self._conn() as conn:
+            if ago is not None:
+                conn.execute("BEGIN IMMEDIATE")  # the same answers sent by two pages at once
             row = conn.execute(
-                "SELECT fsrs_json, user_id, language FROM cards WHERE id=? AND user_id=?",
+                "SELECT fsrs_json, due, user_id, language FROM cards WHERE id=? AND user_id=?",
                 (card_id, user_id),
             ).fetchone()
             if row is None:
                 return None
-            state = scheduler.review(json.loads(row["fsrs_json"]), rating)
+            # A forgotten card comes back after a minute at the soonest: nearer than this it is the same answer.
+            if ago is not None and conn.execute("SELECT 1 FROM reviews WHERE card_id=? AND reviewed_at>=?",
+                                                (card_id, (at - timedelta(seconds=20)).isoformat())).fetchone():
+                return row["due"]
+            state = scheduler.review(json.loads(row["fsrs_json"]), rating, at)
             due = scheduler.due_iso(state)
             conn.execute(
                 "UPDATE cards SET fsrs_json=?, due=?, feed=NULL WHERE id=?",
@@ -637,7 +645,7 @@ class Store:
             conn.execute(
                 """INSERT INTO reviews (card_id, user_id, language, rating, reviewed_at)
                    VALUES (?,?,?,?,?)""",
-                (card_id, row["user_id"], row["language"], rating, _now_iso()),
+                (card_id, row["user_id"], row["language"], rating, at.isoformat()),
             )
         return due
 

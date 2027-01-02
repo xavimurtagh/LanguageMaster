@@ -44,8 +44,8 @@ export default function PrivacyPage() {
               file itself is deleted as soon as its cards are added, or after a few hours if you don&apos;t add them.
             </li>
             <li>
-              <strong>On your own device:</strong> the lessons you save for offline, with their sounds, and the ones you
-              finish without a connection, until they are sent to your account.
+              <strong>On your own device:</strong> the lessons you save for offline and the cards of the next days, with their
+              sounds, and what you finish or answer without a connection, until it is sent to your account.
             </li>
             <li>The date you last used the app, so unused guest accounts can be removed.</li>
           </ul>

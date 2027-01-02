@@ -5,9 +5,10 @@ import NavLinks from "@/components/NavLinks";
 import { NewPhrase, PhraseReview } from "@/components/Phrase";
 import ReviewFace, { SAY } from "@/components/ReviewFace";
 import ReviewRest, { ReviewPause } from "@/components/ReviewRest";
-import { api } from "@/lib/api";
+import { api, ONLY_A_MOMENT, unreachable, within } from "@/lib/api";
 import { APP_NAME } from "@/lib/brand";
 import { autoPlay, playCard, stopAudio, timeZone } from "@/lib/learn";
+import { anySaved, cardDone, cardsHere, keepGrade, sendDone } from "@/lib/offline";
 import { soundOn } from "@/lib/sfx";
 import { useCourse } from "@/lib/useCourse";
 import type { PhraseCard, ReviewCard } from "@/lib/types";
@@ -19,6 +20,8 @@ const GRADES = [
   { rating: 3, name: "Good", hint: "I knew it" },
   { rating: 4, name: "Easy", hint: "instantly" },
 ];
+
+const A_SET = 20; // as many as the server gives at once
 
 export default function ReviewPage() {
   const lang = useCourse();
@@ -32,6 +35,7 @@ export default function ReviewPage() {
   const [revealed, setRevealed] = useState(false);
   const [words, setWords] = useState(false); // show what was to be heard
   const [hint, setHint] = useState(false);
+  const [away, setAway] = useState(false); // no connection: the cards kept on this device
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const answerRef = useRef<HTMLDivElement>(null);
@@ -40,16 +44,19 @@ export default function ReviewPage() {
   /** `more`: today's phrases are done and they want another handful. */
   const load = useCallback(async (more = false) => {
     setError(null);
+    await within(sendDone(), ONLY_A_MOMENT).catch(() => undefined); // first, or they would be asked again
     try {
-      const [due, phrases] = await Promise.all([
+      const asked = Promise.all([
         api(`/api/review/due?lang=${lang}&tz=${timeZone()}`),
         api(`/api/phrases/new?lang=${lang}&tz=${timeZone()}${more ? "&more=true" : ""}`),
       ]);
+      const [due, phrases] = await (anySaved() ? within(asked, ONLY_A_MOMENT) : asked);
       if (!due.ok || !phrases.ok) throw new Error();
       const got: { cards: ReviewCard[]; again: ReviewCard[]; total: number } = await due.json();
       const next: { phrases: PhraseCard[] } = await phrases.json();
       const second = got.cards.length === 0 && next.phrases.length === 0 && got.again.length > 0;
       const cards = second ? got.again : got.cards;
+      setAway(false);
       setQueue(cards);
       setFresh(next.phrases);
       setMet(0);
@@ -58,6 +65,15 @@ export default function ReviewPage() {
       if (second) setPaused(true); // nothing has to be done: offer it
       return cards.length;
     } catch {
+      const here = await cardsHere(lang);
+      if (here) {
+        setAway(true);
+        setQueue(here.slice(0, A_SET));
+        setFresh([]);
+        setTotal(here.length);
+        setAgain(false);
+        return here.length;
+      }
       setError("Couldn't load your cards. Check your connection and try again.");
       return 0;
     }
@@ -98,14 +114,26 @@ export default function ReviewPage() {
       if (!current || busy) return;
       setBusy(true);
       setError(null);
-      try {
-        const resp = await api(`/api/review/grade`, {
+      const at = Date.now();
+      const sent = async () => {
+        const asked = api(`/api/review/grade`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ card_id: current.id, rating }),
         });
+        const resp = await (anySaved() ? within(asked, ONLY_A_MOMENT) : asked);
+        if (!resp.ok && !unreachable(resp)) return false;
         if (!resp.ok) throw new Error();
-      } catch {
+        await cardDone(lang, current.id, rating).catch(() => undefined);
+        return true;
+      };
+      // Without a connection it is kept here, for someone who saves lessons, and sent later.
+      const keep = async () => {
+        const kept = await keepGrade(lang, current.id, rating, at);
+        if (kept) setAway(true);
+        return kept;
+      };
+      if (!(await (away ? keep() : sent().catch(keep)))) {
         setError("That wasn't saved. Check your connection and choose again.");
         setBusy(false);
         return;
@@ -120,7 +148,7 @@ export default function ReviewPage() {
       if (last && (await load()) > 0) setPaused(true); // more are due: ask, don't just go on
       setBusy(false);
     },
-    [current, busy, queue, load],
+    [current, busy, queue, load, lang, away],
   );
 
   // Hear the card with the question, and its example with the answer; one they say, only after.
@@ -163,6 +191,11 @@ export default function ReviewPage() {
       </header>
 
       <main className="page-narrow cards-page">
+        {away && queue !== null && (
+          <p className="no-connection" role="status">
+            <b>No connection.</b> These are the cards kept on this device. Your answers are kept too, and sent to your account later.
+          </p>
+        )}
         {queue === null && !error && <p className="muted">Loading…</p>}
 
         {queue === null && error && (
@@ -193,6 +226,7 @@ export default function ReviewPage() {
           <ReviewRest
             lang={lang}
             done={done}
+            away={away}
             onMore={(phrases) => {
               setDone(0);
               return load(phrases);

@@ -19,7 +19,7 @@ import { useRomaji } from "@/lib/romaji";
 import { useCourse } from "@/lib/useCourse";
 import { useKai } from "@/lib/useKai";
 import { pickedVoice, rememberVariant, thenHref, timeZone } from "@/lib/learn";
-import { anySaved, freshen, recallCourse, rememberCourse, sendDone, withUnsent } from "@/lib/offline";
+import { anySaved, freshen, keepCards, recallCourse, rememberCourse, sendDone, withUnsent } from "@/lib/offline";
 import type { Course } from "@/lib/types";
 
 const LEVEL_NAMES: Record<string, string> = {
@@ -78,9 +78,9 @@ function Week({ today, practised }: { today: string; practised: string[] }) {
 export default function LearnPage() {
   const lang = useCourse();
   const [course, setCourse] = useState<Course | null>(null);
-  const cards = useCardsToday(lang);
   const [error, setError] = useState<string | null>(null);
   const [round, setRound] = useState(0); // reloads the course after a choice
+  const cards = useCardsToday(lang, round);
 
   const [away, setAway] = useState(false); // no connection: the map as it last was
   const [skipped, setSkipped] = useState<{ title: string; ids: string[]; lesson?: string } | null>(null); // just now
@@ -135,7 +135,7 @@ export default function LearnPage() {
         if (!live) return;
         setAway(false);
         show(now);
-        void freshen(c, pickedVoice(lang));
+        void freshen(c, pickedVoice(lang)).then(() => keepCards(lang, pickedVoice(lang))).catch(() => undefined);
       } catch {
         const c = await recallCourse(lang);
         if (!live) return;
